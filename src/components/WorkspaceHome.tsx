@@ -36,7 +36,7 @@ import {
   rectsIntersect,
   selectAllVisible,
 } from '../utils/workspaceSelection';
-import { CustomSelect } from './CustomSelect';
+import { CustomSelect, SelectOption } from './CustomSelect';
 import {
   CheckIcon,
   ChevronLeftIcon,
@@ -45,7 +45,7 @@ import {
   PresentationIcon,
   UploadIcon,
 } from './Icons';
-import { StatusBadge } from './StatusBadge';
+import { getStatusToneClasses, StatusBadge } from './StatusBadge';
 import { WorkspaceContextMenu, WorkspaceRowContextMenu } from './WorkspaceContextMenu';
 import { WorkspaceLaunchpadHeader } from './WorkspaceLaunchpadHeader';
 import { WorkspacePreviewRail } from './WorkspacePreviewRail';
@@ -134,6 +134,30 @@ export function WorkspaceHome({
   }, []);
 
   const stats = useMemo(() => computeLibraryStats(items), [items]);
+
+  const formatOptions = useMemo<SelectOption[]>(
+    () => [
+      { value: 'all', label: 'All formats', badgeCount: stats.total },
+      { value: 'Formal Document', label: 'Formal Documents', badgeCount: stats.formalCount },
+      { value: '16:9 Presentation', label: '16:9 Presentations', badgeCount: stats.deckCount },
+    ],
+    [stats.total, stats.formalCount, stats.deckCount]
+  );
+
+  const statusOptionsWithCounts = useMemo<SelectOption[]>(
+    () =>
+      STATUS_OPTIONS.map((opt) => {
+        if (opt.value === 'all') {
+          return { ...opt, badgeCount: stats.total };
+        }
+        return {
+          ...opt,
+          badgeCount: stats.statusCounts[opt.value] || 0,
+          badgeClassName: getStatusToneClasses(opt.value).cls,
+        };
+      }),
+    [stats.total, stats.statusCounts]
+  );
 
   const filtered = useMemo(
     () =>
@@ -793,50 +817,10 @@ export function WorkspaceHome({
               aria-label="Local Workspace Library"
               className="min-h-[320px] irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-clip flex flex-col"
             >
-              {/* Card-Integrated Explorer Toolbar: Format Tabs + Metadata + Filters */}
+              {/* Card-Integrated Explorer Toolbar: Metadata on Left + Format / Status / Sort Dropdowns on Right */}
               <div className="shrink-0 px-space-4 py-space-3 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex flex-col lg:flex-row lg:items-center justify-between gap-space-3">
-                <div className="flex flex-wrap items-center gap-x-space-3 gap-y-space-2 min-w-0">
-                  {items.length > 0 ? (
-                    <div
-                      role="group"
-                      aria-label="Filter by format"
-                      className="inline-flex flex-wrap items-center gap-1 p-1 rounded-sm bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted"
-                    >
-                      {(
-                        [
-                          { value: 'all', label: 'All items', count: stats.total },
-                          { value: 'Formal Document', label: 'Formal Documents', count: stats.formalCount },
-                          { value: '16:9 Presentation', label: '16:9 Presentations', count: stats.deckCount },
-                        ] as const
-                      ).map((tab) => {
-                        const active = filterMode === tab.value;
-                        return (
-                          <button
-                            key={tab.value}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => setFilterMode(tab.value)}
-                            className={`inline-flex items-center gap-1.5 min-h-[30px] px-space-3 py-1 rounded-sm text-label-sm whitespace-nowrap transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] ${
-                              active
-                                ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-[0_1px_2px_rgba(15,23,42,0.08)]'
-                                : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                            }`}
-                          >
-                            <span>{tab.label}</span>
-                            <span
-                              className={`font-code text-code-md tabular-nums ${
-                                active
-                                  ? 'text-light-primary dark:text-dark-primary'
-                                  : 'text-text-muted dark:text-dark-on-surface-muted'
-                              }`}
-                            >
-                              {tab.count}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  ) : (
+                <div className="flex flex-wrap items-center gap-x-space-3 gap-y-space-1 min-w-0">
+                  {items.length === 0 && (
                     <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
                       Workspace Library
                     </h2>
@@ -872,19 +856,30 @@ export function WorkspaceHome({
                 </div>
 
                 {items.length > 0 && (
-                  <div className="flex items-center gap-space-2 shrink-0">
-                    <div className="flex-1 sm:flex-initial sm:w-36">
+                  <div className="flex flex-wrap items-center gap-space-2 shrink-0">
+                    <div className="flex-1 min-w-[148px] sm:flex-initial sm:w-44">
+                      <CustomSelect
+                        triggerId="filter-format-trigger"
+                        ariaLabel="Filter by format"
+                        value={filterMode}
+                        options={formatOptions}
+                        onChange={(v) => setFilterMode(v as 'all' | AuthoringMode)}
+                        triggerClassName="min-h-[36px] py-1"
+                      />
+                    </div>
+
+                    <div className="flex-1 min-w-[140px] sm:flex-initial sm:w-40">
                       <CustomSelect
                         triggerId="filter-status-trigger"
                         ariaLabel="Filter by lifecycle status"
                         value={filterStatus}
-                        options={STATUS_OPTIONS}
+                        options={statusOptionsWithCounts}
                         onChange={setFilterStatus}
                         triggerClassName="min-h-[36px] py-1"
                       />
                     </div>
 
-                    <div className="flex-1 sm:flex-initial sm:w-40">
+                    <div className="flex-1 min-w-[144px] sm:flex-initial sm:w-40">
                       <CustomSelect
                         triggerId="sort-library-trigger"
                         ariaLabel="Sort library"

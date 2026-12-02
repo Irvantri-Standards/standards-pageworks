@@ -1,6 +1,6 @@
 import React from 'react';
 
-export function StatusBadge({ id, status }: { id?: string; status?: string }) {
+export function getStatusToneClasses(status?: string): { cls: string; dot: string } {
   const s = String(status || 'Draft').trim();
   let cls =
     'bg-light-neutral-bg dark:bg-dark-neutral-bg text-light-on-neutral-bg dark:text-dark-on-neutral-bg border-border-subtle dark:border-dark-surface-muted';
@@ -23,6 +23,13 @@ export function StatusBadge({ id, status }: { id?: string; status?: string }) {
       'bg-light-danger-bg dark:bg-dark-danger-bg text-light-on-danger-bg dark:text-dark-on-danger-bg border-status-danger/20';
     dot = 'bg-status-danger dark:bg-dark-danger';
   }
+
+  return { cls, dot };
+}
+
+export function StatusBadge({ id, status }: { id?: string; status?: string }) {
+  const s = String(status || 'Draft').trim();
+  const { cls, dot } = getStatusToneClasses(s);
 
   return (
     <span
