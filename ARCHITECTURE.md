@@ -7,7 +7,7 @@
 - **Bundler / Dev Server**: Vite `8.3.0` (`@vitejs/plugin-react`), serving on port `3000` (`npm run dev`)
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`, `@import "tailwindcss";` in `src/index.css`)
 - **Client-Side PDF Finishing**: `pdf-lib` (`^1.17.1`) for ISO 32000-1 metadata, `/Lang`, and `/Outlines` bookmark injection
-- **Unit Testing**: Node built-in `node:test` + `node:assert/strict`, executed via `npx --yes tsx --test`
+- **Unit Testing**: Node built-in `node:test` + `node:assert/strict`, executed via `npm test` (`tsx --test src/utils/*.test.ts`)
 - **Deployment Target**: Offline-first static client SPA (`npm run build` → `dist/`, with `copy-unbundled-src-assets` copying `src/assets` into `dist/src/assets`)
 
 ---
@@ -21,7 +21,7 @@
 | `src/index.css` | Tailwind CSS v4 `@theme` design tokens, custom typography utilities, fixed `.a4-sheet` / `.slide-sheet` print scales, `irvantri` theme overrides, and `@media print` geometry rules. |
 | `src/types/pageworks.ts` | Canonical TypeScript domain types (`ThemeMode`, `AuthoringMode`, `DocumentStatus`, `DocumentSection`, `DocumentCover`, `DistributionRow`, `RevisionRow`, `ContentsSettings`, `BackpageSettings`, `FormalDocumentDraft`, `SlideLayoutKind`, `SlideItem`, `PresentationDraft`, `WorkspaceItem`, `ConfirmDialogConfig`). |
 | `src/components/` | UI views, rails, dialogs, preview panes, and custom SVG icons: `WorkspaceHome.tsx`, `WorkspacePreviewRail.tsx`, `DocumentEditor.tsx`, `DocumentOutlineRail.tsx`, `DocumentSectionPanels.tsx`, `A4PreviewPane.tsx`, `PresentationEditor.tsx`, `ExportDialog.tsx`, `CommandPaletteDialog.tsx`, `ConfirmDialog.tsx`, `CustomSelect.tsx`, `StatusBadge.tsx`, and `Icons.tsx`. |
-| `src/utils/` | Pure domain logic, preflight validators, print/export builders, `pdf-lib` finishing, `localStorage` persistence, and `node:test` suites: `storage.ts`, `preflight.ts`, `exportFiles.ts`, `pdfFinish.ts`, `workspace.ts`, `workspaceSelection.ts`, `theme.ts`, plus `workspace.test.ts`, `workspaceSelection.test.ts`, and `exportFiles.test.ts`. |
+| `src/utils/` | Pure domain logic, preflight validators, Markdown table parsing, print/export builders, `pdf-lib` finishing, `localStorage` persistence, and `node:test` suites: `storage.ts`, `preflight.ts`, `markdownTable.ts`, `exportFiles.ts`, `pdfFinish.ts`, `workspace.ts`, `workspaceSelection.ts`, `theme.ts`, plus `workspace.test.ts`, `workspaceSelection.test.ts`, `exportFiles.test.ts`, `storage.test.ts`, `markdownTable.test.ts`, and `preflight.test.ts`. |
 
 ---
 
@@ -32,7 +32,7 @@ All application state is persisted client-side in `localStorage`. No network bac
 | Constant | Key String | Owner Module | Purpose |
 | --- | --- | --- | --- |
 | `LIBRARY_KEY` | `pageworks-workspace-library-v1` | `src/utils/storage.ts` | Serialized `WorkspaceItem[]` array containing all Formal Documents and 16:9 Presentations in the workspace library. |
-| `DRAFT_KEY` | `pageworks-formal-doc-draft-v1` | `src/utils/storage.ts` | Most recently saved `FormalDocumentDraft` snapshot, merged back into `loadWorkspaceLibrary()`. *(See `ROADMAP.md` BUG-02 regarding deletion cleanup.)* |
+| `DRAFT_KEY` | `pageworks-formal-doc-draft-v1` | `src/utils/storage.ts` | Most recently saved `FormalDocumentDraft` snapshot, merged back into `loadWorkspaceLibrary()` and pruned automatically by `saveWorkspaceLibrary()` when deleted. |
 | `PALETTE_MRU_KEY` | `pageworks-palette-mru-v1` | `src/utils/storage.ts` | Up to 8 most recently used command IDs for `CommandPaletteDialog.tsx`. |
 | `THEME_KEY` | `pageworks-theme-v1` | `src/utils/theme.ts` | Selected `ThemeMode` (`light` \| `irvantri` \| `dark` \| `system`). |
 | `WORKSPACE_PANEL_PREFS_KEY` | `pageworks.workspace.panelPrefs.v1` | `src/utils/workspace.ts` | Left workspace rail `leftAutoHide` flag and clamped `leftWidth` (`200–360px`, default `228px`). |
@@ -67,3 +67,6 @@ The following files are verified, stable building blocks. **Do not modify them u
 - `src/components/CustomSelect.tsx` — Accessible custom listbox dropdown used across Workspace, Editors, and Export dialogs.
 - `src/components/StatusBadge.tsx` — Controlled semantic status badge mapping all 6 `DocumentStatus` values.
 - `src/components/CommandPaletteDialog.tsx` — Keyboard-driven `Cmd/Ctrl+K` quick-jump and MRU command palette.
+- `src/utils/storage.ts` — Unit-tested `localStorage` persistence, strict `docId` identity matching, `DRAFT_KEY` pruning, strict JSON import validation, and quota error reporting.
+- `src/utils/markdownTable.ts` — Unit-tested Markdown pipe table parser (headers, alignments, normalized multi-column rows).
+- `src/utils/preflight.ts` — Unit-tested E01/E02/E04/E05/C02/C04 normative preflight engine.

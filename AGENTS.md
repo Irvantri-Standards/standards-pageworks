@@ -49,18 +49,19 @@ npm run build         # runs: vite build
 
 ### Unit Tests (`node:test`)
 
-Three unit test suites currently exist in `src/utils/`:
+Six unit test suites exist in `src/utils/`:
 - `src/utils/workspace.test.ts`
 - `src/utils/workspaceSelection.test.ts`
 - `src/utils/exportFiles.test.ts`
+- `src/utils/storage.test.ts`
+- `src/utils/markdownTable.test.ts`
+- `src/utils/preflight.test.ts`
 
-Run all existing unit tests via `tsx`:
+Run all unit tests via `package.json`:
 
 ```bash
-npx --yes tsx --test src/utils/workspace.test.ts src/utils/workspaceSelection.test.ts src/utils/exportFiles.test.ts
+npm test              # runs: tsx --test src/utils/*.test.ts
 ```
-
-> Note: `package.json` does not yet define an `npm test` script (tracked under Milestone 6 in `ROADMAP.md`).
 
 ---
 
