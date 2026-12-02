@@ -1094,7 +1094,7 @@ export function WorkspaceHome({
                   <table className="w-full table-fixed text-left border-collapse">
                     <thead className="sticky top-0 z-10 bg-light-canvas dark:bg-dark-canvas">
                       <tr className="border-b border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                        <th scope="col" className="hidden sm:table-cell w-24 pl-space-4 pr-space-3 py-2">
+                        <th scope="col" className="hidden sm:table-cell w-36 pl-space-4 pr-space-3 py-2">
                           Code
                         </th>
                         <th scope="col" className="pl-space-4 sm:pl-space-3 pr-space-3 py-2">
@@ -1143,7 +1143,7 @@ export function WorkspaceHome({
                                 : 'hover:bg-light-surface-tint/40 dark:hover:bg-dark-surface-tint/30'
                             }`}
                           >
-                            <td className="hidden sm:table-cell pl-space-4 pr-space-3 py-2 font-code text-code-md text-light-deep dark:text-dark-deep tabular-nums whitespace-nowrap">
+                            <td title={item.code || '—'} className="hidden sm:table-cell pl-space-4 pr-space-3 py-2 font-code text-code-md text-light-deep dark:text-dark-deep tabular-nums truncate">
                               {item.code || '—'}
                             </td>
 
