@@ -1106,7 +1106,7 @@ export function PresentationEditor({
               type="button"
               disabled={isFinishing}
               onClick={() => finishDeckInputRef.current?.click()}
-              className="min-h-space-11 px-3.5 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap shrink-0"
+              className="min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap shrink-0"
             >
               {isFinishing ? 'Finishing…' : 'Choose saved PDF…'}
             </button>
@@ -1143,7 +1143,7 @@ export function PresentationEditor({
       </dialog>
 
       {/* Print target (Preserves Normative .slide-sheet Scale & 16:9 Page Breaks) */}
-      <div id="print-export-root" className="hidden print:block bg-white text-light-on-surface">
+      <div id="print-export-root" className="hidden print:block bg-light-surface text-light-on-surface">
         {deck.slides.map((slide) => (
           <article
             key={slide.id}

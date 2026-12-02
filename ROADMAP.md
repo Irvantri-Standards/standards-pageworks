@@ -17,6 +17,7 @@
 - [x] Prune unused dependencies from `package.json` (`@google/genai`, `dotenv`, `express`, `lucide-react`, `motion`, `autoprefixer`, `esbuild`, `@types/express`) and ignore `package-lock.json` in `.gitignore`.
 - [x] Fix scoped print cleanup lifecycle (`exportFiles.ts`) to clean up on `afterprint` / print media exit without a premature timeout, and extend E05 §5.2.2 `# Heading` preflight validation to all `app*` appendices (`preflight.ts`).
 - [x] Expand A4 Markdown rendering (bullets, ordered lists, italics, inline code, footnotes, local figures) in `A4PreviewPane.tsx` and multi-column `Comparison Table` rendering in `PresentationEditor.tsx` (`markdownInline.ts`).
+- [x] Consolidate all UI icons into Heroicons v2.0 (24×24 outline) inside `src/components/Icons.tsx`, remove all stray inline `<svg>` tags, align off-token utility classes, and codify Heroicons v2.0 in `DESIGN.md` / `AGENTS.md`.
 - [ ] Modularize oversized UI components (`WorkspaceHome.tsx`, `DocumentSectionPanels.tsx`, `DocumentEditor.tsx`, `PresentationEditor.tsx`, `A4PreviewPane.tsx`, `ExportDialog.tsx`) into focused sub-components without changing visual output.
 
 ---

@@ -28,7 +28,7 @@ Before modifying any code:
 ## 3. Forbidden Actions
 
 - **Do NOT modify `vite.config.ts` guards**: Never remove the `copy-unbundled-src-assets` plugin or alter the `DISABLE_HMR` (`hmr` / `watch`) configuration.
-- **Do NOT mix icon libraries**: All UI icons must remain inline SVGs in `src/components/Icons.tsx`. Do not import `lucide-react` or other third-party icon libraries into components.
+- **Do NOT mix icon libraries**: All UI icons must be **Heroicons v2.0** (24×24 outline, `strokeWidth="1.5"`) exported from `src/components/Icons.tsx` (never inline `<svg>` in other components or import `lucide-react`/other icon packs).
 - **Do NOT commit secrets or API keys**: Never hardcode credentials, tokens, or private keys in source files or `.env.example`.
 - **Do NOT use `window.alert`, `window.confirm`, or `window.open`**: Use the shared `ConfirmDialog` (`src/components/ConfirmDialog.tsx`) and inline status/error notices.
 - **Do NOT bypass preflight gates**: Digital PDF and Approved-only Press PDF exports must respect normative preflight checks (`src/utils/preflight.ts`).

@@ -601,7 +601,7 @@ export function ExportDialog({
               type="button"
               disabled={isFinishing}
               onClick={() => finishInputRef.current?.click()}
-              className="min-h-space-11 px-3.5 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg shrink-0 hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap"
+              className="min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg shrink-0 hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap"
             >
               {isFinishing ? 'Finishing…' : 'Choose saved PDF…'}
             </button>
@@ -681,7 +681,7 @@ export function ExportDialog({
       </dialog>
 
       {/* Hidden-on-screen Print Target for Real Browser PDF Saving (Preserves Normative .a4-sheet Scale) */}
-      <div id="print-export-root" className="hidden print:block bg-white text-light-on-surface">
+      <div id="print-export-root" className="hidden print:block bg-light-surface text-light-on-surface">
         {scopeComputation.printSections.map(({ sec, pageNum }) => (
           <article
             key={sec.id}

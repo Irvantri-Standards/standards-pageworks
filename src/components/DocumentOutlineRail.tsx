@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { DocumentSection } from '../types/pageworks';
 import {
+  ArrowDownIcon,
+  ArrowUpIcon,
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -8,6 +10,7 @@ import {
   DuplicateIcon,
   EllipsisVerticalIcon,
   GripDotsIcon,
+  ListBulletIcon,
   PlusIcon,
   TrashIcon,
 } from './Icons';
@@ -360,21 +363,7 @@ export function DocumentOutlineRail({
                 }}
                 className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
               >
-                <svg
-                  className="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="1.5"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
-                  />
-                </svg>
+                <ListBulletIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
                 <span>New appendix</span>
               </button>
             </div>
@@ -424,21 +413,7 @@ export function DocumentOutlineRail({
               }}
               className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              <svg
-                className="w-4 h-4 text-text-muted shrink-0"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="1.5"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"
-                />
-              </svg>
+              <ArrowUpIcon className="w-4 h-4 text-text-muted" />
               <span>Move to top</span>
             </button>
             <button
@@ -452,21 +427,7 @@ export function DocumentOutlineRail({
               }}
               className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              <svg
-                className="w-4 h-4 text-text-muted shrink-0"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="1.5"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"
-                />
-              </svg>
+              <ArrowDownIcon className="w-4 h-4 text-text-muted" />
               <span>Move to bottom</span>
             </button>
             <button

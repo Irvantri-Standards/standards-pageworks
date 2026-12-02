@@ -1042,7 +1042,7 @@ export function WorkspaceHome({
                     aria-expanded={newMenuOpen}
                     aria-controls="new-document-popover"
                     onClick={() => setNewMenuOpen((prev) => !prev)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-space-2 min-h-space-11 px-3.5 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-space-2 min-h-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
                   >
                     <PlusIcon className="w-4 h-4" />
                     <span className="text-label-lg">New Document</span>
@@ -1110,7 +1110,7 @@ export function WorkspaceHome({
                   id="btn-import-file"
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-space-2 min-h-space-11 px-3.5 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change whitespace-nowrap shrink-0"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-space-2 min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change whitespace-nowrap shrink-0"
                 >
                   <UploadIcon className="w-4 h-4" />
                   <span className="text-label-lg">Import file…</span>
@@ -1356,7 +1356,7 @@ export function WorkspaceHome({
                                 >
                                   {item.title || 'Untitled'}
                                 </span>
-                                <span className="text-[12px] leading-[17px] text-text-muted dark:text-dark-on-surface-muted truncate">
+                                <span className="text-code-md text-text-muted dark:text-dark-on-surface-muted truncate">
                                   {item.mode} · {itemSummary.unitCountLabel}
                                 </span>
                               </div>

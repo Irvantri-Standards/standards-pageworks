@@ -100,8 +100,9 @@ Loaded from Google Fonts in `index.html`:
 
 ## 4. Icon Convention
 
-- **Single Source of Truth**: Every UI icon lives as an inline SVG component in `src/components/Icons.tsx` (`IrvantriLogo`, `ThemeIcon`, `CheckIcon`, `ChevronDownIcon`, `ChevronLeftIcon`, `ChevronRightIcon`, `SearchIcon`, `CloseIcon`, `PlusIcon`, `TrashIcon`, `DuplicateIcon`, `DocumentIcon`, `PresentationIcon`, `UploadIcon`, `WarningIcon`, `CheckCircleIcon`, `ArrowRightIcon`, `ArrowLeftIcon`, `GripDotsIcon`, `EllipsisVerticalIcon`).
-- **Strict Rule**: Do **not** import `lucide-react` or add external icon packs. Add any new icon directly to `src/components/Icons.tsx` using matching `viewBox="0 0 24 24"` and `strokeWidth="1.5"` conventions with `aria-hidden="true"` (except brand emblems with `role="img"` and `aria-label`).
+- **Mandatory Icon Set**: Every UI icon across the website must be **Heroicons v2.0** (24×24 outline, `viewBox="0 0 24 24"`, `strokeWidth="1.5"`, `strokeLinecap="round"`, `strokeLinejoin="round"`), except the custom `IrvantriLogo` brand emblem.
+- **Single Source of Truth**: All UI icons live exclusively as inline SVG components in `src/components/Icons.tsx` (`IrvantriLogo`, `ThemeIcon`, `CheckIcon`, `ChevronDownIcon`, `ChevronLeftIcon`, `ChevronRightIcon`, `SearchIcon`, `CloseIcon`, `PlusIcon`, `TrashIcon`, `DuplicateIcon`, `DocumentIcon`, `PresentationIcon`, `UploadIcon`, `WarningIcon`, `CheckCircleIcon`, `ArrowRightIcon`, `ArrowLeftIcon`, `ArrowUpIcon`, `ArrowDownIcon`, `GripDotsIcon`, `EllipsisVerticalIcon`, `EyeSlashIcon`, `AdjustmentsHorizontalIcon`, `ListBulletIcon`, `TableCellsIcon`, `InformationCircleIcon`, `NumberedListIcon`, `PencilIcon`, `LinkIcon`).
+- **Strict Rule**: Do **not** inline ad-hoc `<svg>` tags inside other components and do **not** import `lucide-react` or other icon libraries. Add any new Heroicons v2.0 24×24 outline icon directly to `src/components/Icons.tsx` with `aria-hidden="true"`.
 
 ---
 

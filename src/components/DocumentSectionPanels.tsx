@@ -9,7 +9,16 @@ import {
   RevisionRow,
 } from '../types/pageworks';
 import { CustomSelect } from './CustomSelect';
-import { PlusIcon, TrashIcon } from './Icons';
+import {
+  InformationCircleIcon,
+  LinkIcon,
+  ListBulletIcon,
+  NumberedListIcon,
+  PencilIcon,
+  PlusIcon,
+  TableCellsIcon,
+  TrashIcon,
+} from './Icons';
 
 interface DocumentSectionPanelsProps {
   activeSection: DocumentSection;
@@ -640,21 +649,7 @@ export function DocumentSectionPanels({
         className="mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-space-5"
       >
         <div className="flex items-start gap-space-3">
-          <svg
-            className="w-6 h-6 text-light-primary dark:text-dark-primary mt-0.5 shrink-0"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth="1.5"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
-            />
-          </svg>
+          <ListBulletIcon className="w-6 h-6 text-light-primary dark:text-dark-primary mt-0.5" />
           <div className="flex flex-col gap-space-1">
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
               Auto-generated lists &amp; contents
@@ -1166,21 +1161,7 @@ export function DocumentSectionPanels({
                 onClick={() => insertSlashSnippet('table')}
                 className="w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
-                <svg
-                  className="w-5 h-5 text-light-primary dark:text-dark-primary shrink-0"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="1.5"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0 1 12 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125M2.25 5.625v1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m-17.25 0h7.5c.621 0 1.125.504 1.125 1.125"
-                  />
-                </svg>
+                <TableCellsIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
                   <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                     Table with caption
@@ -1197,21 +1178,7 @@ export function DocumentSectionPanels({
                 onClick={() => insertSlashSnippet('callout')}
                 className="w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
-                <svg
-                  className="w-5 h-5 text-light-primary dark:text-dark-primary shrink-0"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="1.5"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"
-                  />
-                </svg>
+                <InformationCircleIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
                   <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                     Callout
@@ -1228,21 +1195,7 @@ export function DocumentSectionPanels({
                 onClick={() => insertSlashSnippet('clause')}
                 className="w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
-                <svg
-                  className="w-5 h-5 text-light-primary dark:text-dark-primary shrink-0"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="1.5"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M8.242 5.992h12m-12 6.003H20.24m-12 5.999h12"
-                  />
-                </svg>
+                <NumberedListIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
                   <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                     Requirement clause
@@ -1259,21 +1212,7 @@ export function DocumentSectionPanels({
                 onClick={() => insertSlashSnippet('signoff')}
                 className="w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
-                <svg
-                  className="w-5 h-5 text-light-primary dark:text-dark-primary shrink-0"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="1.5"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125"
-                  />
-                </svg>
+                <PencilIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
                   <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                     Sign-off block
@@ -1293,21 +1232,7 @@ export function DocumentSectionPanels({
                 onClick={() => insertSlashSnippet('xref')}
                 className="w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
-                <svg
-                  className="w-5 h-5 text-light-primary dark:text-dark-primary shrink-0"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="1.5"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"
-                  />
-                </svg>
+                <LinkIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
                   <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                     Cross-reference

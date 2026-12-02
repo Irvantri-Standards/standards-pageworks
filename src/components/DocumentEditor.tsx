@@ -21,6 +21,7 @@ import { DocumentOutlineRail } from './DocumentOutlineRail';
 import { DocumentSectionPanels } from './DocumentSectionPanels';
 import { ExportDialog } from './ExportDialog';
 import {
+  AdjustmentsHorizontalIcon,
   ArrowLeftIcon,
   ChevronDownIcon,
   ChevronRightIcon,
@@ -631,21 +632,7 @@ export function DocumentEditor({
                     onClick={() => setEditorOptsOpen((p) => !p)}
                     className="inline-flex items-center gap-1.5 min-h-space-11 px-space-2 py-1 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change"
                   >
-                    <svg
-                      className="w-4 h-4 shrink-0"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth="1.5"
-                      stroke="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"
-                      />
-                    </svg>
+                    <AdjustmentsHorizontalIcon className="w-4 h-4" />
                     <span>Editor</span>
                   </button>
 
