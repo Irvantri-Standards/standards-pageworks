@@ -1,7 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { ConfirmDialog } from './components/ConfirmDialog';
-import { DocumentEditor } from './components/DocumentEditor';
-import { PresentationEditor } from './components/PresentationEditor';
+const DocumentEditor = lazy(() =>
+  import('./components/DocumentEditor').then((m) => ({ default: m.DocumentEditor }))
+);
+const PresentationEditor = lazy(() =>
+  import('./components/PresentationEditor').then((m) => ({ default: m.PresentationEditor }))
+);
 import { WorkspaceHome } from './components/WorkspaceHome';
 import {
   ConfirmDialogConfig,
@@ -113,25 +117,41 @@ export default function App() {
         </div>
       )}
       {view === 'document' && activeFormalDraft ? (
-        <DocumentEditor
-          initialDraft={activeFormalDraft}
-          libraryItems={items}
-          onUpdateLibraryItems={setItems}
-          onBackHome={handleBackHome}
-          onSwitchLibraryItem={handleOpenItem}
-          themeMode={themeMode}
-          onCycleTheme={handleCycleTheme}
-          onRequestConfirm={setConfirmConfig}
-        />
+        <Suspense
+          fallback={
+            <div className="flex-1 flex items-center justify-center bg-light-canvas dark:bg-dark-canvas text-body-md text-text-muted dark:text-dark-on-surface-muted">
+              Loading document editor…
+            </div>
+          }
+        >
+          <DocumentEditor
+            initialDraft={activeFormalDraft}
+            libraryItems={items}
+            onUpdateLibraryItems={setItems}
+            onBackHome={handleBackHome}
+            onSwitchLibraryItem={handleOpenItem}
+            themeMode={themeMode}
+            onCycleTheme={handleCycleTheme}
+            onRequestConfirm={setConfirmConfig}
+          />
+        </Suspense>
       ) : view === 'presentation' && activePresentation ? (
-        <PresentationEditor
-          initialDeck={activePresentation}
-          onUpdateLibraryItems={setItems}
-          onBackHome={handleBackHome}
-          themeMode={themeMode}
-          onCycleTheme={handleCycleTheme}
-          onRequestConfirm={setConfirmConfig}
-        />
+        <Suspense
+          fallback={
+            <div className="flex-1 flex items-center justify-center bg-light-canvas dark:bg-dark-canvas text-body-md text-text-muted dark:text-dark-on-surface-muted">
+              Loading presentation editor…
+            </div>
+          }
+        >
+          <PresentationEditor
+            initialDeck={activePresentation}
+            onUpdateLibraryItems={setItems}
+            onBackHome={handleBackHome}
+            themeMode={themeMode}
+            onCycleTheme={handleCycleTheme}
+            onRequestConfirm={setConfirmConfig}
+          />
+        </Suspense>
       ) : (
         <WorkspaceHome
           items={items}

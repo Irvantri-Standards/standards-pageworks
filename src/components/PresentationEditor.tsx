@@ -14,7 +14,6 @@ import {
   sanitizeFilenamePart,
   triggerScopedPrint,
 } from '../utils/exportFiles';
-import { finishPdfBytes } from '../utils/pdfFinish';
 import { parseSlideComparisonTable } from '../utils/markdownInline';
 import { countWordsInText, runPresentationPreflight } from '../utils/preflight';
 import { formatTimestamp, savePresentationItem } from '../utils/storage';
@@ -452,6 +451,7 @@ export function PresentationEditor({
         title: `Slide ${slide.num}: ${slide.title || slide.layout}`,
         pageNumber: idx + 1,
       }));
+      const { finishPdfBytes } = await import('../utils/pdfFinish');
       const finishedBytes = await finishPdfBytes(bytes, {
         title: `${deck.code} · ${deck.title}`,
         author: deck.owner || 'Irvantri Standards',

@@ -18,7 +18,6 @@ import {
   sanitizeFilenamePart,
   triggerScopedPrint,
 } from '../utils/exportFiles';
-import { finishPdfBytes } from '../utils/pdfFinish';
 import { GlobalPreflightIssue, parseExportPageRange } from '../utils/preflight';
 import { A4SheetContent } from './A4PreviewPane';
 import { CustomSelect } from './CustomSelect';
@@ -247,6 +246,7 @@ export function ExportDialog({
         title: sec.num ? `${sec.num}. ${sec.label}` : sec.label,
         pageNumber: idx + 1,
       }));
+      const { finishPdfBytes } = await import('../utils/pdfFinish');
       const finishedBytes = await finishPdfBytes(bytes, {
         title: `${code} · ${title}`,
         author: owner,
