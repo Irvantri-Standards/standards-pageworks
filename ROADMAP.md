@@ -14,7 +14,8 @@
 ## Active Milestone — Milestone 7: Studio Launchpad & Authoring Upgrades
 
 - [x] **M7-01 — Scroll-Driven Morphing Studio Launchpad**: Implement `WorkspaceLaunchpadHeader.tsx`, `WorkspaceLaunchpadArt.tsx`, and unit-tested `launchpadMorph.ts` with wide-screen decorative A4/16:9 artwork, FLIP scroll morphing into a 56px sticky bar, and Light/Irvantri/Dark theme support.
-- [ ] **M7-02 — Next Authoring Capabilities**: Define follow-up authoring upgrades (e.g., drag-and-drop local image embedding for E05 §5.6.2 figures, reusable templates, or additional exports).
+- [x] **M7-02 — Full-Width Studio Launchpad Homepage Parity**: Remove `WorkspaceSidebarRail.tsx` in favor of the full-width morphing Studio Launchpad (brand eyebrow, fluid headline, 3 fading trust badges, `w-[270px]` wide-screen A4/16:9 art, centered 3-column 56px sticky bar), inline format filter underline tabs, and compact starter samples inside the `+ New Document` menu.
+- [ ] **M7-03 — Next Authoring Capabilities**: Define follow-up authoring upgrades (e.g., drag-and-drop local image embedding for E05 §5.6.2 figures, reusable templates, or additional exports).
 
 ---
 

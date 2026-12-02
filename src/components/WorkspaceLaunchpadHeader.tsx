@@ -12,9 +12,12 @@ import {
 } from '../utils/launchpadMorph';
 import { getThemeTooltip } from '../utils/theme';
 import {
+  BoltIcon,
+  CheckCircleIcon,
   ChevronDownIcon,
   DuplicateIcon,
   IrvantriLogo,
+  LockClosedIcon,
   PlusIcon,
   SearchIcon,
   ThemeIcon,
@@ -288,9 +291,9 @@ export function WorkspaceLaunchpadHeader({
           <span className="w-[24%] bg-brand-accent" />
           <span className="flex-1 bg-light-primary-hover dark:bg-dark-surface-muted" />
         </div>
-        <div className="pw-lp-art absolute inset-0 opacity-90">
-          <LaunchpadA4SheetArt className="hidden @[1180px]:block absolute -left-4 -bottom-12 w-[196px]" />
-          <LaunchpadSlideArt className="hidden @[1180px]:block absolute -right-2 -bottom-8 w-[196px]" />
+        <div className="pw-lp-art absolute inset-0">
+          <LaunchpadA4SheetArt className="hidden @[1180px]:block absolute -left-8 -bottom-12 w-[270px]" />
+          <LaunchpadSlideArt className="hidden @[1180px]:block absolute -right-6 -bottom-8 w-[270px]" />
         </div>
       </div>
 
@@ -305,127 +308,119 @@ export function WorkspaceLaunchpadHeader({
           <span
             data-lp-from="backup"
             aria-hidden="true"
-            className="invisible inline-flex items-center gap-1.5 min-h-[30px] px-2.5 text-label-sm whitespace-nowrap"
+            className="invisible inline-flex items-center justify-center gap-space-2 h-11 min-w-11 md:px-2.5 text-label-sm whitespace-nowrap"
           >
-            <span className="w-4 h-4 shrink-0" />
-            <span data-lp-label="" className="hidden sm:inline">
+            <span className="w-3.5 h-3.5 shrink-0" />
+            <span data-lp-label="" className="hidden md:inline">
               Backup JSON
             </span>
           </span>
           <span
             data-lp-from="theme"
             aria-hidden="true"
-            className="invisible inline-flex items-center justify-center min-h-[30px] min-w-[30px]"
+            className="invisible inline-block w-11 h-11"
           />
         </div>
 
-        <div className="px-space-4 sm:px-space-6 pt-space-2 pb-space-6 flex flex-col items-center text-center">
-          <div className="flex items-center justify-center gap-space-3">
-            <span data-lp-from="logo" aria-hidden="true" className="invisible w-9 h-9 shrink-0" />
-            <span
-              data-lp-from="title"
-              aria-hidden="true"
-              className="invisible font-headline font-extrabold text-[28px] sm:text-[34px] leading-[1.12] tracking-[-0.03em] whitespace-nowrap"
-            >
-              Standards Pageworks
+        <div className="mx-auto max-w-3xl px-space-4 sm:px-space-6 pt-space-2 pb-space-12 flex flex-col items-center text-center">
+          <div className="flex items-center justify-center gap-space-2">
+            <span data-lp-from="logo" aria-hidden="true" className="invisible inline-block w-7 h-7" />
+            <span className="pw-lp-fade pw-lp-quiet text-label-sm uppercase">
+              Irvantri Standards
             </span>
           </div>
 
-          <p className="pw-lp-fade mt-space-2 text-body-md pw-lp-quiet max-w-[60ch] text-balance">
+          <span
+            data-lp-from="title"
+            aria-hidden="true"
+            className="invisible mt-space-3 font-headline font-extrabold text-[clamp(28px,8vw,48px)] leading-[1.12] tracking-[-0.03em] whitespace-nowrap"
+          >
+            Standards Pageworks
+          </span>
+
+          <p className="pw-lp-fade pw-lp-quiet mt-space-3 text-body-lg md:text-[16px] md:leading-[24px] max-w-[52ch] text-balance">
             Controlled A4 standards documents and 16:9 executive decks, authored offline in your browser.
           </p>
 
-          <div
-            className={`mt-space-5 w-full ${
-              hasItems ? 'max-w-2xl' : 'max-w-md'
-            } flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-space-2`}
-          >
+          <div className="mt-space-6 w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-space-2">
             {hasItems && (
-              <div
+              <span
                 data-lp-from="search"
                 aria-hidden="true"
-                className="invisible flex-1 min-w-0 h-11 text-[15px]"
+                className="invisible block w-full sm:w-auto sm:flex-1 min-w-0 h-12 text-[16px]"
               />
             )}
             <div className="flex items-center justify-center gap-space-2 shrink-0">
               <span
                 data-lp-from="new"
                 aria-hidden="true"
-                className="invisible inline-flex items-center justify-center h-11 px-space-4 text-label-lg whitespace-nowrap"
+                className="invisible flex-1 sm:flex-initial inline-flex items-center justify-center gap-space-2 h-12 px-space-4 whitespace-nowrap"
               >
                 <span className="w-4 h-4 shrink-0" />
-                <span data-lp-label="" className="ml-2">
+                <span data-lp-label="" className="inline-flex items-center gap-space-2 text-label-lg">
                   New Document
+                  <span className="w-4 h-4 shrink-0" />
                 </span>
-                <span className="w-4 h-4 ml-1 shrink-0" />
               </span>
               <span
                 data-lp-from="import"
                 aria-hidden="true"
-                className="invisible inline-flex items-center justify-center h-11 px-space-4 text-label-lg whitespace-nowrap"
+                className="invisible flex-1 sm:flex-initial inline-flex items-center justify-center gap-space-2 h-12 px-space-4 whitespace-nowrap"
               >
                 <span className="w-4 h-4 shrink-0" />
-                <span data-lp-label="" className="ml-2">
+                <span data-lp-label="" className="text-label-lg">
                   Import file…
                 </span>
               </span>
             </div>
           </div>
+
+          <ul className="pw-lp-fade pw-lp-quiet mt-space-5 flex flex-wrap items-center justify-center gap-x-space-6 gap-y-space-2 text-body-md">
+            <li className="inline-flex items-center gap-1.5">
+              <BoltIcon className="w-4 h-4 text-[#66B2FF]" />
+              Works offline
+            </li>
+            <li className="inline-flex items-center gap-1.5">
+              <CheckCircleIcon className="w-4 h-4 text-[#66B2FF]" />
+              Live normative checks
+            </li>
+            <li className="inline-flex items-center gap-1.5">
+              <LockClosedIcon className="w-4 h-4 text-[#66B2FF]" />
+              Stored only in this browser
+            </li>
+          </ul>
         </div>
       </div>
 
-      {/* Collapsed 56px Bar Measurement Skeleton (invisible mirrors for FLIP to-rects) */}
+      {/* Collapsed 56px Bar Measurement Skeleton (3-column grid for FLIP to-rects) */}
       <div
         ref={barFlowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[56px] px-space-4 sm:px-space-5 flex items-center gap-space-3"
+        className="invisible pointer-events-none absolute inset-x-0 bottom-0 grid grid-cols-[minmax(max-content,1fr)_minmax(0,36rem)_minmax(max-content,1fr)] items-center gap-space-3 px-space-4 sm:px-space-5"
+        style={{ height: `${BAR_HEIGHT}px` }}
       >
-        <div className="flex items-center gap-space-2 shrink-0">
-          <span data-lp-to="logo" className="invisible w-7 h-7 shrink-0" />
+        <span className="justify-self-start flex items-center gap-space-2">
+          <span data-lp-to="logo" className="inline-block w-6 h-6" />
           <span
             data-lp-to="title"
-            className="invisible hidden md:inline font-headline font-extrabold text-[15px] leading-[1.12] tracking-[-0.02em] whitespace-nowrap"
+            className="hidden md:inline font-headline font-extrabold text-[17px] leading-[1.12] tracking-[-0.03em] whitespace-nowrap"
           >
             Standards Pageworks
           </span>
-        </div>
+        </span>
 
-        <div className="flex-1 min-w-0 flex items-center justify-center">
-          {hasItems && (
-            <div
-              data-lp-to="search"
-              className="invisible w-full max-w-md h-9 text-[13px]"
-            />
-          )}
-        </div>
+        {hasItems ? (
+          <span data-lp-to="search" className="w-full h-10 text-[14px]" />
+        ) : (
+          <span />
+        )}
 
-        <div className="flex items-center gap-space-1.5 shrink-0">
-          <span
-            data-lp-to="new"
-            className="invisible inline-flex items-center justify-center h-9 px-space-3 text-label-lg whitespace-nowrap"
-          >
-            <span className="w-4 h-4 shrink-0" />
-            <span data-lp-label="" className="hidden sm:inline ml-1.5">
-              New
-            </span>
-          </span>
-          <span
-            data-lp-to="import"
-            className="invisible inline-flex items-center justify-center h-9 w-9 sm:w-auto sm:px-2.5 text-label-sm whitespace-nowrap"
-          >
-            <span className="w-4 h-4 shrink-0" />
-          </span>
-          <span
-            data-lp-to="backup"
-            className="invisible hidden sm:inline-flex items-center justify-center h-9 w-9"
-          >
-            <span className="w-4 h-4 shrink-0" />
-          </span>
-          <span
-            data-lp-to="theme"
-            className="invisible inline-flex items-center justify-center h-9 w-9"
-          />
-        </div>
+        <span className="justify-self-end flex items-center gap-space-2">
+          <span data-lp-to="new" className="inline-block w-11 h-11" />
+          <span data-lp-to="import" className="inline-block w-11 h-11" />
+          <span data-lp-to="backup" className="hidden sm:inline-block w-11 h-11" />
+          <span data-lp-to="theme" className="inline-block w-11 h-11" />
+        </span>
       </div>
 
       {/* Interactive Morphing Controls Layer */}
@@ -434,8 +429,8 @@ export function WorkspaceLaunchpadHeader({
           ref={bindMorph('logo')}
           type="button"
           onClick={handleScrollToTop}
-          aria-label="Scroll to top of Standards Pageworks"
-          title="Standards Pageworks"
+          aria-label="Irvantri Standards, back to top"
+          title="Back to top"
           className="pw-lp-morph pw-lp-logo pointer-events-auto rounded-sm"
         >
           <span className="pw-lp-logo-inverse absolute inset-0 flex items-center justify-center">
@@ -458,7 +453,7 @@ export function WorkspaceLaunchpadHeader({
             ref={bindMorph('search')}
             className="pw-lp-morph pw-lp-field pointer-events-auto flex items-center"
           >
-            <SearchIcon className="pw-lp-field-icon w-4 h-4 absolute left-3 pointer-events-none" />
+            <SearchIcon className="pw-lp-field-icon w-5 h-5 absolute left-3 pointer-events-none" />
             <input
               ref={searchInputRef}
               id="library-search"
@@ -468,11 +463,11 @@ export function WorkspaceLaunchpadHeader({
               placeholder="Search by code, title, or content…"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full h-full pl-9 pr-space-3 sm:pr-16 bg-transparent border-0 rounded-[inherit] text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted"
+              className="w-full h-full pl-10 pr-space-3 sm:pr-16 bg-transparent border-0 rounded-[inherit] text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted"
             />
             <kbd
               aria-hidden="true"
-              className="hidden sm:inline-flex absolute right-2.5 px-1.5 py-0.5 border border-border-subtle dark:border-dark-surface-muted rounded-sm font-code text-code-md text-text-muted dark:text-dark-on-surface-muted pointer-events-none"
+              className="hidden sm:inline-flex absolute right-3 px-1.5 border border-border-subtle dark:border-dark-surface-muted rounded-sm font-code text-code-md text-text-muted dark:text-dark-on-surface-muted pointer-events-none"
             >
               {SHORTCUT_LABEL}
             </kbd>
@@ -497,17 +492,17 @@ export function WorkspaceLaunchpadHeader({
             title="New Document"
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
-              setMenuAlign(rect.left + 260 > window.innerWidth - 8 ? 'right' : 'left');
+              setMenuAlign(rect.left + 296 > window.innerWidth - 8 ? 'right' : 'left');
               onToggleNewMenu();
             }}
-            className="pw-lp-btn pw-lp-new w-full h-full px-space-3"
+            className="pw-lp-btn pw-lp-new w-full h-full"
           >
             <PlusIcon className="w-4 h-4" />
             <span className="pw-lp-label text-label-lg">
-              <span className="inline-flex items-center gap-1">
-                <span>New Document</span>
+              <span className="inline-flex items-center gap-space-2">
+                New Document
                 <ChevronDownIcon
-                  className={`w-3.5 h-3.5 transition-transform duration-state-change ${
+                  className={`w-4 h-4 transition-transform duration-state-change ${
                     newMenuOpen ? 'rotate-180' : ''
                   }`}
                 />
@@ -523,8 +518,8 @@ export function WorkspaceLaunchpadHeader({
           type="button"
           onClick={onImport}
           aria-label="Import file"
-          title="Import .pageworks.json, .md, .txt, or .html"
-          className="pw-lp-morph pw-lp-btn pw-lp-outline pointer-events-auto px-space-3"
+          title="Import .pageworks.json, .md, .html, or .txt"
+          className="pw-lp-morph pw-lp-btn pw-lp-outline pointer-events-auto"
         >
           <UploadIcon className="w-4 h-4" />
           <span className="pw-lp-label text-label-lg">Import file…</span>
@@ -537,10 +532,10 @@ export function WorkspaceLaunchpadHeader({
           onClick={onBackup}
           aria-label="Backup workspace JSON"
           title="Download full workspace backup (.json)"
-          className="pw-lp-morph pw-lp-btn pw-lp-quiet-btn pointer-events-auto px-2"
+          className="pw-lp-morph pw-lp-btn pw-lp-quiet-btn pointer-events-auto text-label-sm"
         >
-          <DuplicateIcon className="w-4 h-4" />
-          <span className="pw-lp-label text-label-sm">Backup JSON</span>
+          <DuplicateIcon className="w-3.5 h-3.5" />
+          <span className="pw-lp-label">Backup JSON</span>
         </button>
 
         <button

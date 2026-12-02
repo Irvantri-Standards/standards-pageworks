@@ -20,12 +20,9 @@ import {
 } from '../utils/storage';
 import { downloadJsonFile, sanitizeFilenamePart } from '../utils/exportFiles';
 import {
-  clampLeftRailWidth,
   computeLibraryStats,
   filterAndSortWorkspaceItems,
   getWorkspaceItemSummary,
-  loadWorkspacePanelPrefs,
-  saveWorkspacePanelPrefs,
   WorkspaceSortKey,
 } from '../utils/workspace';
 import {
@@ -43,18 +40,14 @@ import { CustomSelect } from './CustomSelect';
 import {
   CheckIcon,
   DocumentIcon,
-  DuplicateIcon,
   EllipsisVerticalIcon,
-  PlusIcon,
   PresentationIcon,
-  TrashIcon,
   UploadIcon,
 } from './Icons';
 import { StatusBadge } from './StatusBadge';
 import { WorkspaceContextMenu, WorkspaceRowContextMenu } from './WorkspaceContextMenu';
 import { WorkspaceLaunchpadHeader } from './WorkspaceLaunchpadHeader';
 import { WorkspacePreviewRail } from './WorkspacePreviewRail';
-import { WorkspaceSidebarRail } from './WorkspaceSidebarRail';
 
 interface WorkspaceHomeProps {
   items: WorkspaceItem[];
@@ -110,12 +103,6 @@ export function WorkspaceHome({
   const [filterStatus, setFilterStatus] = useState('all');
   const [sortBy, setSortBy] = useState<WorkspaceSortKey>('updated-desc');
 
-  // Left panel layout state (persisted across sessions; mirrors DocumentOutlineRail)
-  const [leftWidth, setLeftWidth] = useState<number>(() => loadWorkspacePanelPrefs().leftWidth);
-  const [leftAutoHide, setLeftAutoHide] = useState<boolean>(
-    () => loadWorkspacePanelPrefs().leftAutoHide
-  );
-
   // File-explorer selection state (empty on load -> right panel hidden until selected)
   const [selection, setSelection] = useState<ExplorerSelectionState>(() => clearSelection());
   const [marqueeBox, setMarqueeBox] = useState<MarqueeBox | null>(null);
@@ -135,10 +122,6 @@ export function WorkspaceHome({
   const marqueeJustFinishedRef = useRef(false);
   const noticeTimerRef = useRef<number | null>(null);
   const dragDepthRef = useRef(0);
-
-  useEffect(() => {
-    saveWorkspacePanelPrefs({ leftAutoHide, leftWidth });
-  }, [leftAutoHide, leftWidth]);
 
   const showNotice = useCallback((msg: string) => {
     setNotice(msg);
@@ -250,27 +233,6 @@ export function WorkspaceHome({
       window.removeEventListener('blur', closeMenu);
     };
   }, [contextMenu]);
-
-  // Drag-to-resize left workspace panel (mirrors DocumentEditor's outline resizer)
-  const startLeftResizerDrag = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const startX = e.clientX;
-    const startWidth = leftWidth;
-    document.body.style.userSelect = 'none';
-    document.body.style.cursor = 'col-resize';
-
-    const onMove = (ev: MouseEvent) => {
-      setLeftWidth(clampLeftRailWidth(startWidth + (ev.clientX - startX)));
-    };
-    const onUp = () => {
-      document.body.style.userSelect = '';
-      document.body.style.cursor = '';
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseup', onUp);
-    };
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onUp);
-  };
 
   // File-explorer marquee drag selection + empty-space click clear
   const handleLibraryMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -711,53 +673,11 @@ export function WorkspaceHome({
 
       {/* Main Workspace with Auto-Hide Left Rail & Auto-Shown Right Inspector */}
       <div className="flex-1 flex min-h-0 overflow-hidden relative">
-        <WorkspaceSidebarRail
-          leftWidth={leftWidth}
-          leftAutoHide={leftAutoHide}
-          onToggleAutoHide={() => setLeftAutoHide((prev) => !prev)}
-          stats={stats}
-          filterMode={filterMode}
-          onChangeFilterMode={setFilterMode}
-          filterStatus={filterStatus}
-          onChangeFilterStatus={setFilterStatus}
-          onLoadSample={handleLoadSample}
-        />
-        {/* Vertical Resizer when Left Panel is Docked */}
-        {!leftAutoHide && (
-          <div
-            id="workspace-left-resizer"
-            role="separator"
-            aria-orientation="vertical"
-            aria-label="Resize workspace panel"
-            aria-valuemin={200}
-            aria-valuemax={360}
-            aria-valuenow={leftWidth}
-            tabIndex={0}
-            title="Drag to resize workspace panel"
-            onMouseDown={startLeftResizerDrag}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                setLeftWidth((w) => Math.max(200, w - 16));
-              } else if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                setLeftWidth((w) => Math.min(360, w + 16));
-              }
-            }}
-            className="hidden lg:flex w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary items-center justify-center group transition-colors duration-state-change"
-          >
-            <span
-              className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
-              aria-hidden="true"
-            />
-          </div>
-        )}
-
         {/* Center Main Library Surface */}
         <main
           ref={mainScrollRef}
           id="main-workspace"
-          className="flex-1 min-w-0 min-h-0 flex flex-col bg-light-canvas dark:bg-dark-canvas overflow-y-auto overflow-x-hidden"
+          className="flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain bg-light-canvas dark:bg-dark-canvas"
         >
           <WorkspaceLaunchpadHeader
             scrollRootRef={mainScrollRef}
@@ -823,12 +743,42 @@ export function WorkspaceHome({
                     </span>
                   </span>
                 </button>
+
+                <div className="my-1 border-t border-border-subtle dark:border-dark-surface-muted" />
+                <p className="px-space-2 pt-0.5 pb-0.5 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+                  Load starter sample
+                </p>
+                <div className="grid grid-cols-2 gap-space-1 px-space-1 pb-0.5">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setNewMenuOpen(false);
+                      handleLoadSample('Formal Document');
+                    }}
+                    className="min-h-[34px] px-space-2 py-1 rounded-sm text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change text-center whitespace-nowrap"
+                  >
+                    A4 Guide
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setNewMenuOpen(false);
+                      handleLoadSample('16:9 Presentation');
+                    }}
+                    className="min-h-[34px] px-space-2 py-1 rounded-sm text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change text-center whitespace-nowrap"
+                  >
+                    16:9 Deck
+                  </button>
+                </div>
               </div>
             )}
           />
 
+          <div style={{ minHeight: 'calc(100% - 56px)' }}>
           {notice && (
-            <div className="shrink-0 px-space-4 sm:px-space-5 pt-space-2">
+            <div className="px-space-4 sm:px-space-5 pt-space-3">
               <p
                 role="status"
                 aria-live="polite"
@@ -840,7 +790,11 @@ export function WorkspaceHome({
             </div>
           )}
           {/* Streamlined Single-Row Workspace Library Header */}
-          <div className="shrink-0 px-space-4 sm:px-space-5 pt-space-3 pb-space-2 flex flex-col sm:flex-row sm:items-center justify-between gap-space-2">
+          <div
+            id="workspace-library"
+            tabIndex={-1}
+            className="px-space-4 sm:px-space-5 pt-space-5 pb-space-2 flex flex-col sm:flex-row sm:items-center justify-between gap-space-2 scroll-mt-16 focus:outline-none"
+          >
             <div className="flex flex-wrap items-baseline gap-x-space-3 gap-y-0.5 min-w-0">
               <h2 className="font-headline text-headline-md text-light-deep dark:text-dark-deep shrink-0">
                 {viewHeading}
@@ -899,11 +853,50 @@ export function WorkspaceHome({
             )}
           </div>
 
+          {/* Inline Format Filter Tabs */}
+          {items.length > 0 && (
+            <div className="px-space-4 sm:px-space-5 pb-space-3">
+              <div
+                role="group"
+                aria-label="Filter by format"
+                className="flex items-end gap-space-5 border-b border-border-subtle dark:border-dark-surface-muted overflow-x-auto"
+              >
+                {(
+                  [
+                    { value: 'all', label: 'All items', count: stats.total },
+                    { value: 'Formal Document', label: 'Formal Documents', count: stats.formalCount },
+                    { value: '16:9 Presentation', label: '16:9 Presentations', count: stats.deckCount },
+                  ] as const
+                ).map((tab) => {
+                  const active = filterMode === tab.value;
+                  return (
+                    <button
+                      key={tab.value}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setFilterMode(tab.value)}
+                      className={`-mb-px inline-flex items-center gap-1.5 min-h-space-11 border-b-2 text-body-md whitespace-nowrap transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] ${
+                        active
+                          ? 'border-light-primary dark:border-dark-primary text-light-deep dark:text-dark-deep font-semibold'
+                          : 'border-transparent text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                      }`}
+                    >
+                      {tab.label}
+                      <span className="font-code text-code-md tabular-nums text-text-muted dark:text-dark-on-surface-muted">
+                        {tab.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* Primary File-Explorer Library Surface */}
-          <div className="flex-1 shrink-0 px-space-4 sm:px-space-5 pb-space-6 flex flex-col">
+          <div className="px-space-4 sm:px-space-5 pb-space-6">
             <section
               aria-label="Local Workspace Library"
-              className="flex-1 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col"
+              className="min-h-[320px] irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-clip flex flex-col"
             >
               {/* Compact Selection Action Strip on Mobile/Tablet (< lg where desktop right rail is hidden) */}
               {hasSelection && (
@@ -1156,6 +1149,7 @@ export function WorkspaceHome({
                 </div>
               )}
             </section>
+          </div>
           </div>
         </main>
 

@@ -110,7 +110,7 @@ Loaded from Google Fonts in `index.html`:
 
 ### Layout Shells
 - **Viewport Frame**: Full-viewport non-scrolling shell (`h-screen overflow-hidden flex flex-col` on `body` and `#root`) with internal scrollable panes.
-- **Workspace Home (`WorkspaceHome.tsx`)**: Left collapsible/resizable workspace rail (`200–360px`) + centered Studio Launchpad & explorer table + right contextual `WorkspacePreviewRail` + top-right Theme/Backup controls (no global header or footer bar).
+- **Workspace Home (`WorkspaceHome.tsx`)**: Full-width scroll-driven morphing Studio Launchpad (`WorkspaceLaunchpadHeader.tsx` + wide-screen `WorkspaceLaunchpadArt.tsx`, collapsing into a centered 3-column `56px` sticky bar) + inline format filter underline tabs + explorer table (`overflow-clip` rounded card with `top-[56px]` sticky `<thead>`) + right contextual `WorkspacePreviewRail` (no left sidebar rail and no global footer bar).
 - **Document Editor (`DocumentEditor.tsx`)**: `.pw-print-shell` containing top `.chrome-bar`, left `DocumentOutlineRail` (with section counter and rail-bottom saved status), center `.writing-column` (`writing-column--paper` max-width `794px`, with header word count), right `A4PreviewPane`, and `#print-export-root` (no bottom status bar).
 - **Presentation Editor (`PresentationEditor.tsx`)**: `.pw-print-shell` containing top `.chrome-bar`, left slide list rail (with rail-bottom saved status), center slide editor + speaker notes (with header word count), right 16:9 `slide-sheet` preview, and `#print-export-root` (no bottom status bar).
 
