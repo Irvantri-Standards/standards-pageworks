@@ -39,6 +39,7 @@ import {
 import { CustomSelect } from './CustomSelect';
 import {
   CheckIcon,
+  ChevronLeftIcon,
   DocumentIcon,
   EllipsisVerticalIcon,
   PresentationIcon,
@@ -103,8 +104,9 @@ export function WorkspaceHome({
   const [filterStatus, setFilterStatus] = useState('all');
   const [sortBy, setSortBy] = useState<WorkspaceSortKey>('updated-desc');
 
-  // File-explorer selection state (empty on load -> right panel hidden until selected)
+  // File-explorer selection & preview rail visibility (decoupled from row three-dot actions)
   const [selection, setSelection] = useState<ExplorerSelectionState>(() => clearSelection());
+  const [previewOpen, setPreviewOpen] = useState(false);
   const [marqueeBox, setMarqueeBox] = useState<MarqueeBox | null>(null);
   const [contextMenu, setContextMenu] = useState<WorkspaceRowContextMenu | null>(null);
 
@@ -195,13 +197,17 @@ export function WorkspaceHome({
         if (effectiveSelection.selectedIds.size > 0) {
           e.preventDefault();
           setSelection(clearSelection());
+          setPreviewOpen(false);
+        } else if (previewOpen) {
+          e.preventDefault();
+          setPreviewOpen(false);
         }
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [visibleIds, effectiveSelection.selectedIds.size, newMenuOpen, contextMenu]);
+  }, [visibleIds, effectiveSelection.selectedIds.size, newMenuOpen, contextMenu, previewOpen]);
 
   // Close top-bar New Document popover on outside pointer down
   useEffect(() => {
@@ -295,6 +301,7 @@ export function WorkspaceHome({
         selectedIds: nextIds,
         anchorId: hitIds[0] ?? effectiveSelection.anchorId,
       });
+      if (nextIds.size > 0) setPreviewOpen(true);
     };
 
     const onMove = (ev: MouseEvent) => {
@@ -324,6 +331,7 @@ export function WorkspaceHome({
       } else if (!startedOnRow) {
         // Plain click on empty library space clears selection and hides right panel
         setSelection(clearSelection());
+        setPreviewOpen(false);
       }
     };
 
@@ -335,13 +343,13 @@ export function WorkspaceHome({
     if (marqueeJustFinishedRef.current) return;
     e.stopPropagation();
     setContextMenu(null);
-    setSelection(
-      applyRowSelection(effectiveSelection, id, visibleIds, {
-        ctrlKey: e.ctrlKey,
-        metaKey: e.metaKey,
-        shiftKey: e.shiftKey,
-      })
-    );
+    const nextSel = applyRowSelection(effectiveSelection, id, visibleIds, {
+      ctrlKey: e.ctrlKey,
+      metaKey: e.metaKey,
+      shiftKey: e.shiftKey,
+    });
+    setSelection(nextSel);
+    setPreviewOpen(nextSel.selectedIds.size > 0);
   };
 
   const handleRowDoubleClick = (
@@ -355,14 +363,11 @@ export function WorkspaceHome({
   };
 
   const openRowContextMenuAt = (clientX: number, clientY: number, rowItem: WorkspaceItem) => {
-    // Explorer rule: preserve multi-selection if right-clicking an already selected row; otherwise select exclusively
-    let targetIds: string[];
-    if (effectiveSelection.selectedIds.has(rowItem.id)) {
-      targetIds = visibleIds.filter((id) => effectiveSelection.selectedIds.has(id));
-    } else {
-      setSelection({ selectedIds: new Set([rowItem.id]), anchorId: rowItem.id });
-      targetIds = [rowItem.id];
-    }
+    // Preserve multi-selection if the row is already selected; otherwise target only this row
+    // WITHOUT opening the preview panel so the table does not shift away from the popover anchor.
+    const targetIds = effectiveSelection.selectedIds.has(rowItem.id)
+      ? visibleIds.filter((id) => effectiveSelection.selectedIds.has(id))
+      : [rowItem.id];
 
     const menuW = 220;
     const menuH = targetIds.length > 1 ? 210 : 225;
@@ -611,13 +616,6 @@ export function WorkspaceHome({
 
   const handleDeleteSelected = () => handleDeleteItems(selectedItems);
 
-  const viewHeading =
-    filterMode === 'Formal Document'
-      ? 'Formal Documents'
-      : filterMode === '16:9 Presentation'
-        ? '16:9 Presentations'
-        : 'Workspace Library';
-
   return (
     <div
       onDragEnter={(e) => {
@@ -789,115 +787,117 @@ export function WorkspaceHome({
               </p>
             </div>
           )}
-          {/* Streamlined Single-Row Workspace Library Header */}
-          <div
-            id="workspace-library"
-            tabIndex={-1}
-            className="px-space-4 sm:px-space-5 pt-space-5 pb-space-2 flex flex-col sm:flex-row sm:items-center justify-between gap-space-2 scroll-mt-16 focus:outline-none"
-          >
-            <div className="flex flex-wrap items-baseline gap-x-space-3 gap-y-0.5 min-w-0">
-              <h2 className="font-headline text-headline-md text-light-deep dark:text-dark-deep shrink-0">
-                {viewHeading}
-              </h2>
-              <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted flex flex-wrap items-center gap-x-space-2 gap-y-0.5 tabular-nums">
-                <span>
-                  {stats.total} {stats.total === 1 ? 'item' : 'items'} stored locally
-                </span>
-                {items.length > 0 && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>{stats.approvedCount} approved</span>
-                    <span aria-hidden="true">·</span>
-                    <span>
-                      {stats.openCheckCount === 0
-                        ? 'All checks pass'
-                        : `${stats.openCheckCount} open ${
-                            stats.openCheckCount === 1 ? 'check' : 'checks'
-                          }`}
-                    </span>
-                  </>
-                )}
-                {hasSelection && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-light-primary dark:text-dark-primary font-medium">
-                      {selectedItems.length} selected
-                    </span>
-                  </>
-                )}
-              </p>
-            </div>
-
-            {items.length > 0 && (
-              <div className="flex items-center gap-space-2 shrink-0">
-                <div className="flex-1 sm:w-36">
-                  <CustomSelect
-                    triggerId="filter-status-trigger"
-                    ariaLabel="Filter by lifecycle status"
-                    value={filterStatus}
-                    options={STATUS_OPTIONS}
-                    onChange={setFilterStatus}
-                  />
-                </div>
-
-                <div className="flex-1 sm:w-40">
-                  <CustomSelect
-                    triggerId="sort-library-trigger"
-                    ariaLabel="Sort library"
-                    value={sortBy}
-                    options={SORT_OPTIONS}
-                    onChange={(v) => setSortBy(v as WorkspaceSortKey)}
-                  />
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Inline Format Filter Tabs */}
-          {items.length > 0 && (
-            <div className="px-space-4 sm:px-space-5 pb-space-3">
-              <div
-                role="group"
-                aria-label="Filter by format"
-                className="flex items-end gap-space-5 border-b border-border-subtle dark:border-dark-surface-muted overflow-x-auto"
-              >
-                {(
-                  [
-                    { value: 'all', label: 'All items', count: stats.total },
-                    { value: 'Formal Document', label: 'Formal Documents', count: stats.formalCount },
-                    { value: '16:9 Presentation', label: '16:9 Presentations', count: stats.deckCount },
-                  ] as const
-                ).map((tab) => {
-                  const active = filterMode === tab.value;
-                  return (
-                    <button
-                      key={tab.value}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setFilterMode(tab.value)}
-                      className={`-mb-px inline-flex items-center gap-1.5 min-h-space-11 border-b-2 text-body-md whitespace-nowrap transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] ${
-                        active
-                          ? 'border-light-primary dark:border-dark-primary text-light-deep dark:text-dark-deep font-semibold'
-                          : 'border-transparent text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                      }`}
-                    >
-                      {tab.label}
-                      <span className="font-code text-code-md tabular-nums text-text-muted dark:text-dark-on-surface-muted">
-                        {tab.count}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Primary File-Explorer Library Surface */}
-          <div className="px-space-4 sm:px-space-5 pb-space-6">
+          {/* Primary File-Explorer Library Surface (Option A: Card-Integrated Header) */}
+          <div id="workspace-library" tabIndex={-1} className="px-space-4 sm:px-space-5 pt-space-4 pb-space-6 scroll-mt-16 focus:outline-none">
             <section
               aria-label="Local Workspace Library"
               className="min-h-[320px] irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-clip flex flex-col"
             >
+              {/* Card-Integrated Explorer Toolbar: Format Tabs + Metadata + Filters */}
+              <div className="shrink-0 px-space-4 py-space-3 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex flex-col lg:flex-row lg:items-center justify-between gap-space-3">
+                <div className="flex flex-wrap items-center gap-x-space-3 gap-y-space-2 min-w-0">
+                  {items.length > 0 ? (
+                    <div
+                      role="group"
+                      aria-label="Filter by format"
+                      className="inline-flex flex-wrap items-center gap-1 p-1 rounded-sm bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted"
+                    >
+                      {(
+                        [
+                          { value: 'all', label: 'All items', count: stats.total },
+                          { value: 'Formal Document', label: 'Formal Documents', count: stats.formalCount },
+                          { value: '16:9 Presentation', label: '16:9 Presentations', count: stats.deckCount },
+                        ] as const
+                      ).map((tab) => {
+                        const active = filterMode === tab.value;
+                        return (
+                          <button
+                            key={tab.value}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => setFilterMode(tab.value)}
+                            className={`inline-flex items-center gap-1.5 min-h-[30px] px-space-3 py-1 rounded-sm text-label-sm whitespace-nowrap transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[2px] ${
+                              active
+                                ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-[0_1px_2px_rgba(15,23,42,0.08)]'
+                                : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                            }`}
+                          >
+                            <span>{tab.label}</span>
+                            <span
+                              className={`font-code text-code-md tabular-nums ${
+                                active
+                                  ? 'text-light-primary dark:text-dark-primary'
+                                  : 'text-text-muted dark:text-dark-on-surface-muted'
+                              }`}
+                            >
+                              {tab.count}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
+                      Workspace Library
+                    </h2>
+                  )}
+
+                  <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted flex flex-wrap items-center gap-x-space-2 gap-y-0.5 tabular-nums">
+                    <span>
+                      {stats.total} {stats.total === 1 ? 'item' : 'items'}
+                    </span>
+                    {items.length > 0 && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{stats.approvedCount} approved</span>
+                        <span aria-hidden="true">·</span>
+                        <span>
+                          {stats.openCheckCount === 0
+                            ? 'All checks pass'
+                            : `${stats.openCheckCount} open ${
+                                stats.openCheckCount === 1 ? 'check' : 'checks'
+                              }`}
+                        </span>
+                      </>
+                    )}
+                    {hasSelection && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-light-primary dark:text-dark-primary font-medium">
+                          {selectedItems.length} selected
+                        </span>
+                      </>
+                    )}
+                  </p>
+                </div>
+
+                {items.length > 0 && (
+                  <div className="flex items-center gap-space-2 shrink-0">
+                    <div className="flex-1 sm:flex-initial sm:w-36">
+                      <CustomSelect
+                        triggerId="filter-status-trigger"
+                        ariaLabel="Filter by lifecycle status"
+                        value={filterStatus}
+                        options={STATUS_OPTIONS}
+                        onChange={setFilterStatus}
+                        triggerClassName="min-h-[36px] py-1"
+                      />
+                    </div>
+
+                    <div className="flex-1 sm:flex-initial sm:w-40">
+                      <CustomSelect
+                        triggerId="sort-library-trigger"
+                        ariaLabel="Sort library"
+                        value={sortBy}
+                        options={SORT_OPTIONS}
+                        onChange={(v) => setSortBy(v as WorkspaceSortKey)}
+                        triggerClassName="min-h-[36px] py-1"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
               {/* Compact Selection Action Strip on Mobile/Tablet (< lg where desktop right rail is hidden) */}
               {hasSelection && (
                 <div className="flex lg:hidden shrink-0 px-space-4 py-space-2 bg-light-surface-tint dark:bg-dark-surface-tint border-b border-border-subtle dark:border-dark-surface-muted items-center justify-between gap-space-2 flex-wrap">
@@ -1153,8 +1153,24 @@ export function WorkspaceHome({
           </div>
         </main>
 
-        {/* Right Live Preview & Multi-Selection Inspector (Auto-shown ONLY when 1+ items selected) */}
+        {/* Dedicated Symbol-Only Edge Button to Open Preview Panel */}
+        {!previewOpen && (
+          <button
+            id="btn-toggle-workspace-preview"
+            type="button"
+            onClick={() => setPreviewOpen(true)}
+            aria-label="Open preview panel"
+            title="Open preview panel"
+            className="hidden lg:inline-flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-20 w-7 h-12 rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-[0_2px_8px_rgba(15,23,42,0.08)] transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[2px]"
+          >
+            <ChevronLeftIcon className="w-4 h-4" />
+          </button>
+        )}
+
+        {/* Right Live Preview & Multi-Selection Inspector */}
         <WorkspacePreviewRail
+          isOpen={previewOpen}
+          onClosePanel={() => setPreviewOpen(false)}
           selectedItems={selectedItems}
           onOpenItem={onOpenItem}
           onDuplicateItem={(target) => {

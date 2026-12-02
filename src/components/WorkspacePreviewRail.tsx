@@ -14,6 +14,8 @@ import {
 import { StatusBadge } from './StatusBadge';
 
 interface WorkspacePreviewRailProps {
+  isOpen: boolean;
+  onClosePanel: () => void;
   selectedItems: WorkspaceItem[];
   onOpenItem: (item: WorkspaceItem) => void;
   onDuplicateItem: (item: WorkspaceItem) => void;
@@ -33,6 +35,8 @@ const DEFAULT_BACKPAGE = {
 };
 
 export function WorkspacePreviewRail({
+  isOpen,
+  onClosePanel,
   selectedItems,
   onOpenItem,
   onDuplicateItem,
@@ -69,9 +73,43 @@ export function WorkspacePreviewRail({
     [selectedItems]
   );
 
-  // Automatically hidden when no document is selected
-  if (selectedItems.length === 0) {
+  if (!isOpen) {
     return null;
+  }
+
+  // Open via edge toggle before any row is selected
+  if (selectedItems.length === 0) {
+    return (
+      <aside
+        id="workspace-inspector-rail"
+        aria-label="Preview panel"
+        className="chrome-rail hidden lg:flex w-72 xl:w-[336px] shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex-col min-h-0"
+      >
+        <div className="shrink-0 px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+          <span className="text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
+            Preview
+          </span>
+          <button
+            id="btn-close-inspector"
+            type="button"
+            onClick={onClosePanel}
+            aria-label="Close preview panel"
+            title="Close preview panel"
+            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] -mr-1 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0"
+          >
+            <CloseIcon className="w-4 h-4" />
+          </button>
+        </div>
+        <div className="flex-1 min-h-0 flex flex-col items-center justify-center text-center px-space-6 py-space-8 gap-space-2">
+          <p className="text-label-lg text-light-deep dark:text-dark-deep">
+            No document selected
+          </p>
+          <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted max-w-[26ch]">
+            Select a row in the library to inspect its live cover or slide preview and normative checks.
+          </p>
+        </div>
+      </aside>
+    );
   }
 
   // Multi-selection summary inspector (2+ documents selected)
@@ -91,9 +129,9 @@ export function WorkspacePreviewRail({
           <button
             id="btn-close-inspector"
             type="button"
-            onClick={onClearSelection}
-            aria-label="Clear selection"
-            title="Clear selection (Esc)"
+            onClick={onClosePanel}
+            aria-label="Close preview panel"
+            title="Close preview panel"
             className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] -mr-1 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0"
           >
             <CloseIcon className="w-4 h-4" />
@@ -262,9 +300,9 @@ export function WorkspacePreviewRail({
         <button
           id="btn-close-inspector"
           type="button"
-          onClick={onClearSelection}
-          aria-label="Close preview"
-          title="Close preview (Esc)"
+          onClick={onClosePanel}
+          aria-label="Close preview panel"
+          title="Close preview panel"
           className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] -mr-1 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0"
         >
           <CloseIcon className="w-4 h-4" />
