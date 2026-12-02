@@ -113,11 +113,27 @@ export function DocumentOutlineRail({
   return (
     <>
       {autoHide && (
-        <div
-          aria-hidden="true"
-          onMouseEnter={() => setHoverOpen(true)}
-          className="absolute inset-y-0 left-0 w-4 z-20"
-        />
+        <>
+          <div
+            aria-hidden="true"
+            onMouseEnter={() => setHoverOpen(true)}
+            className="absolute inset-y-0 left-0 w-4 z-20"
+          />
+          {!hoverOpen && (
+            <button
+              type="button"
+              onClick={() => {
+                setHoverOpen(false);
+                onToggleAutoHide();
+              }}
+              aria-label="Show outline panel"
+              title="Pin outline panel"
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-r-md bg-light-surface dark:bg-dark-surface border border-l-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
+            >
+              <ChevronRightIcon className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </>
       )}
 
       <aside
@@ -132,44 +148,43 @@ export function DocumentOutlineRail({
             ? `absolute inset-y-0 left-0 z-30 shadow-[0_12px_32px_rgba(15,23,42,0.14)] ${
                 hoverOpen ? 'translate-x-0' : '-translate-x-full'
               }`
-            : ''
+            : 'relative'
         }`}
       >
-        <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
-          <div className="flex items-center gap-space-2 px-space-2 min-w-0">
-            <span className="text-label-lg text-light-deep dark:text-dark-deep">
-              Outline
-            </span>
-            <span
-              id="status-section-pos"
-              title={`Section ${activeIndex + 1} of ${sections.length}`}
-              className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
-            >
-              {activeIndex + 1}/{sections.length}
-            </span>
-          </div>
-          <button
-            id="btn-toggle-outline"
-            type="button"
-            onClick={() => {
-              setHoverOpen(false);
-              onToggleAutoHide();
-            }}
-            aria-label="Auto-hide outline panel"
-            aria-pressed={autoHide}
-            title="Auto-hide outline panel"
-            className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] rounded-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0 ${
-              autoHide
-                ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-                : 'text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
-            }`}
+        <button
+          id="btn-toggle-outline"
+          type="button"
+          onClick={() => {
+            setHoverOpen(false);
+            onToggleAutoHide();
+          }}
+          aria-label="Auto-hide outline panel"
+          aria-pressed={autoHide}
+          title={autoHide ? 'Pin outline panel' : 'Auto-hide outline panel'}
+          className={`absolute left-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-r-md border border-l-0 border-border-subtle dark:border-dark-surface-muted shadow-[0_2px_6px_rgba(15,23,42,0.08)] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
+            autoHide
+              ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+              : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
+          }`}
+        >
+          {autoHide ? (
+            <ChevronRightIcon className="w-3.5 h-3.5" />
+          ) : (
+            <ChevronLeftIcon className="w-3.5 h-3.5" />
+          )}
+        </button>
+
+        <div className="shrink-0 min-h-[44px] pl-space-3 pr-[20px] py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+          <span className="px-space-2 text-label-lg text-light-deep dark:text-dark-deep truncate">
+            Outline
+          </span>
+          <span
+            id="status-section-pos"
+            title={`Section ${activeIndex + 1} of ${sections.length}`}
+            className="pr-space-2 font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
           >
-            {autoHide ? (
-              <ChevronRightIcon className="w-4 h-4" />
-            ) : (
-              <ChevronLeftIcon className="w-4 h-4" />
-            )}
-          </button>
+            {activeIndex + 1}/{sections.length}
+          </span>
         </div>
 
         <div className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-4">
@@ -292,7 +307,7 @@ export function DocumentOutlineRail({
                       <EllipsisVerticalIcon className="w-4 h-4" />
                     </button>
 
-                    <span className="w-6 flex items-center justify-center shrink-0 pr-space-2">
+                    <span className="flex items-center justify-end shrink-0 pr-space-2">
                       {renderStatus(sec)}
                     </span>
                   </li>

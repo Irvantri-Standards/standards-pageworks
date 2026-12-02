@@ -616,13 +616,7 @@ export function DocumentEditor({
                   {sectionGroupText}
                 </span>
 
-                <div className="flex items-center gap-space-3 shrink-0">
-                  <span
-                    id="status-word-count"
-                    className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap"
-                  >
-                    {totalRealisedWords} words
-                  </span>
+                <div className="flex items-center gap-space-2 shrink-0">
                   <div ref={editorOptsRef} className="relative">
                   <button
                     id="btn-editor-options"
@@ -647,12 +641,24 @@ export function DocumentEditor({
                       aria-label="Editor options and section stats"
                       className="absolute right-0 top-full mt-1 z-30 w-60 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5"
                     >
-                      {activeSec.type === 'prose' && (
-                        <div className="px-2.5 py-1.5 mb-0.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between font-code text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
-                          <span id="section-word-count">{sectionWordCount} words</span>
-                          <span id="section-line-count">{sectionLineCount} lines</span>
+                      <div className="px-2.5 py-1.5 mb-0.5 border-b border-border-subtle dark:border-dark-surface-muted flex flex-col gap-0.5 font-code text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                        <div className="flex items-center justify-between gap-space-2">
+                          <span className="font-body text-[12px]">Document</span>
+                          <span id="status-word-count" className="text-light-on-surface dark:text-dark-on-surface">
+                            {totalRealisedWords} words
+                          </span>
                         </div>
-                      )}
+                        {activeSec.type === 'prose' && (
+                          <div className="flex items-center justify-between gap-space-2">
+                            <span className="font-body text-[12px]">Section</span>
+                            <span>
+                              <span id="section-word-count">{sectionWordCount} words</span>
+                              <span aria-hidden="true"> · </span>
+                              <span id="section-line-count">{sectionLineCount} lines</span>
+                            </span>
+                          </div>
+                        )}
+                      </div>
 
                       <button
                         id="toggle-line-numbers"
