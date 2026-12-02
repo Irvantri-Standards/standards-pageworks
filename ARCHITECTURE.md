@@ -8,7 +8,7 @@
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`, `@import "tailwindcss";` in `src/index.css`)
 - **Client-Side PDF Finishing**: `pdf-lib` (`^1.17.1`) for ISO 32000-1 metadata, `/Lang`, and `/Outlines` bookmark injection
 - **Unit Testing**: Node built-in `node:test` + `node:assert/strict`, executed via `npm test` (`tsx --test src/utils/*.test.ts`)
-- **Deployment Target**: Offline-first static client SPA (`npm run build` → `dist/`, with `copy-unbundled-src-assets` copying `src/assets` into `dist/src/assets`)
+- **Deployment Target**: Offline-first static client SPA deployed on Cloudflare Workers / Pages (`https://standards-pageworks.haryirfantri.workers.dev/`, `bun run build` → `dist/`, with `copy-unbundled-src-assets` copying `src/assets` into `dist/src/assets`)
 
 ---
 
@@ -21,7 +21,7 @@
 | `src/index.css` | Tailwind CSS v4 `@theme` design tokens, custom typography utilities, fixed `.a4-sheet` / `.slide-sheet` print scales, `irvantri` theme overrides, and `@media print` geometry rules. |
 | `src/types/pageworks.ts` | Canonical TypeScript domain types (`ThemeMode`, `AuthoringMode`, `DocumentStatus`, `DocumentSection`, `DocumentCover`, `DistributionRow`, `RevisionRow`, `ContentsSettings`, `BackpageSettings`, `FormalDocumentDraft`, `SlideLayoutKind`, `SlideItem`, `PresentationDraft`, `WorkspaceItem`, `ConfirmDialogConfig`). |
 | `src/components/` | UI views, rails, dialogs, preview panes, and custom SVG icons: `WorkspaceHome.tsx`, `WorkspaceSidebarRail.tsx`, `WorkspaceContextMenu.tsx`, `WorkspacePreviewRail.tsx`, `DocumentEditor.tsx`, `DocumentOutlineRail.tsx`, `DocumentSectionPanels.tsx`, `DocumentCoverPanel.tsx`, `DocumentStructuredPanels.tsx`, `A4PreviewPane.tsx`, `PresentationEditor.tsx`, `PresentationExportDialog.tsx`, `SlideSheetBody.tsx`, `ExportDialog.tsx`, `CommandPaletteDialog.tsx`, `ConfirmDialog.tsx`, `CustomSelect.tsx`, `StatusBadge.tsx`, and `Icons.tsx`. |
-| `src/utils/` | Pure domain logic, preflight validators, Markdown table parsing, print/export builders, `pdf-lib` finishing, `localStorage` persistence, and `node:test` suites: `storage.ts`, `preflight.ts`, `markdownTable.ts`, `exportFiles.ts`, `pdfFinish.ts`, `workspace.ts`, `workspaceSelection.ts`, `theme.ts`, plus `workspace.test.ts`, `workspaceSelection.test.ts`, `exportFiles.test.ts`, `storage.test.ts`, `markdownTable.test.ts`, and `preflight.test.ts`. |
+| `src/utils/` | Pure domain logic, preflight validators, Markdown table parsing, print/export builders, `pdf-lib` finishing, `localStorage` persistence, and `node:test` suites: `storage.ts`, `preflight.ts`, `markdownTable.ts`, `markdownInline.ts`, `exportFiles.ts`, `pdfFinish.ts`, `workspace.ts`, `workspaceSelection.ts`, `theme.ts`, plus `workspace.test.ts`, `workspaceSelection.test.ts`, `exportFiles.test.ts`, `storage.test.ts`, `markdownTable.test.ts`, `markdownInline.test.ts`, and `preflight.test.ts`. |
 
 ---
 
@@ -51,7 +51,10 @@ All application state is persisted client-side in `localStorage`. No network bac
    - Step 2 (`pdfFinish.ts`): User selects the browser-saved PDF; `finishPdfBytes()` loads it in `pdf-lib`, injects ISO 32000-1 metadata, `/Lang`, and `/Outlines` bookmarks (`PageMode: UseOutlines`), and downloads the finished PDF via `downloadBlobFile()`.
 5. **Local Backup & Import**:
    - Export uses `downloadJsonFile()` / `downloadTextFile()` with `sanitizeFilenamePart()` and deferred `URL.revokeObjectURL` cleanup.
-   - Import uses `parseImportedFiles()` supporting `.pageworks.json` / `.json` (library bundles, single wrapped `WorkspaceItem`, raw `FormalDocumentDraft`, raw `PresentationDraft`), `.md`, `.txt`, and `.html`.
+   - Import uses `parseImportedFilesDetailed()` / `parseImportedFiles()` supporting `.pageworks.json` / `.json` (library bundles, single wrapped `WorkspaceItem`, raw `FormalDocumentDraft`, raw `PresentationDraft`), `.md`, `.txt`, and `.html`.
+6. **Code-Splitting & Print DOM Invariants**:
+   - **Lazy Loading**: `DocumentEditor` and `PresentationEditor` are loaded via `React.lazy` in `src/App.tsx`, and `src/utils/pdfFinish.ts` (`pdf-lib`) is dynamically imported inside `ExportDialog.tsx` and `PresentationExportDialog.tsx` only on Step 2 finishing—keeping the initial bundle under Vite's 500 kB chunk budget.
+   - **Print Hierarchy**: `#print-export-root` **must** remain a direct child of `.pw-print-shell` (rendered via React Fragment `<>...</>` in `ExportDialog.tsx` and `PresentationExportDialog.tsx`), because `@media print` hides `.pw-print-shell > :not(#print-export-root)`.
 
 ---
 
@@ -70,3 +73,4 @@ The following files are verified, stable building blocks. **Do not modify them u
 - `src/utils/storage.ts` — Unit-tested `localStorage` persistence, strict `docId` identity matching, `DRAFT_KEY` pruning, strict JSON import validation, and quota error reporting.
 - `src/utils/markdownTable.ts` — Unit-tested Markdown pipe table parser (headers, alignments, normalized multi-column rows).
 - `src/utils/preflight.ts` — Unit-tested E01/E02/E04/E05/C02/C04 normative preflight engine.
+- `src/utils/markdownInline.ts` — Unit-tested inline Markdown tokenizer, local-image E05 §5.6.2 guard, and multi-column slide comparison table parser.

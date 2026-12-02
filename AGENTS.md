@@ -22,6 +22,8 @@ Before modifying any code:
 - **No unsolicited dependencies**: Do not add, upgrade, or remove packages in `package.json` unless explicitly specified in the task scope.
 - **No silent mock fallbacks**: Never mask runtime errors, invalid user input, or storage/import failures with hardcoded mock data or silent fallbacks. Surface explicit validation or error notices instead.
 - **Pure logic stays in `src/utils/`**: Keep validation rules, serialization, selection math, and export/print helpers decoupled from React view components so they remain unit-testable via `node:test`.
+- **Prioritise modularisation for size & speed**: Keep new UI features and domain helpers cleanly split into focused modules without affecting functionality, and lazy-load heavy optional dependencies (such as `pdf-lib` and secondary editor views) to keep Vite chunks under 500 kB. Refactor legacy oversized files in dedicated handoffs rather than bundling them into unrelated bug fixes.
+- **Keep `bun.lock` in sync for Cloudflare**: Whenever `package.json` changes outside AI Studio, regenerate and commit `bun.lock` (`npx --yes bun install`) so Cloudflare's `bun install --frozen-lockfile` never fails, and keep `package-lock.json` untracked/ignored.
 
 ---
 
@@ -32,6 +34,7 @@ Before modifying any code:
 - **Do NOT commit secrets or API keys**: Never hardcode credentials, tokens, or private keys in source files or `.env.example`.
 - **Do NOT use `window.alert`, `window.confirm`, or `window.open`**: Use the shared `ConfirmDialog` (`src/components/ConfirmDialog.tsx`) and inline status/error notices.
 - **Do NOT bypass preflight gates**: Digital PDF and Approved-only Press PDF exports must respect normative preflight checks (`src/utils/preflight.ts`).
+- **Do NOT statically import heavy lazy-loaded modules**: Keep `DocumentEditor`, `PresentationEditor`, and `src/utils/pdfFinish.ts` (`pdf-lib`) dynamically imported so the initial Workspace Home bundle stays lean.
 
 ---
 
@@ -49,12 +52,13 @@ npm run build         # runs: vite build
 
 ### Unit Tests (`node:test`)
 
-Six unit test suites exist in `src/utils/`:
+Seven unit test suites exist in `src/utils/`:
 - `src/utils/workspace.test.ts`
 - `src/utils/workspaceSelection.test.ts`
 - `src/utils/exportFiles.test.ts`
 - `src/utils/storage.test.ts`
 - `src/utils/markdownTable.test.ts`
+- `src/utils/markdownInline.test.ts`
 - `src/utils/preflight.test.ts`
 
 Run all unit tests via `package.json`:
@@ -65,6 +69,13 @@ npm test              # runs: tsx --test src/utils/*.test.ts
 
 ---
 
+### Live Website Smoke-Test
+
+- **Live Deployment URL**: `https://standards-pageworks.haryirfantri.workers.dev/`
+- After pushing any code or UI handoff (allow ~30–60 seconds for Cloudflare auto-deploy), run a targeted remote-browser smoke test against the live URL covering the affected user flows to catch visual or runtime regressions that static checks miss. *(Docs-only commits may skip the live browser pass.)*
+
+---
+
 ## 5. Handoff Completion Checklist
 
 Before concluding any task:
@@ -72,4 +83,6 @@ Before concluding any task:
 - [ ] All relevant `src/utils/*.test.ts` tests pass (add/update tests for any changed pure logic).
 - [ ] `npm run lint` (`tsc --noEmit`) passes with 0 errors.
 - [ ] `npm run build` (`vite build`) succeeds cleanly.
+- [ ] If `package.json` changed, `bun.lock` was regenerated (`npx --yes bun install`) and committed.
+- [ ] For code/UI handoffs, a targeted live website check passed on `https://standards-pageworks.haryirfantri.workers.dev/` after deploy.
 - [ ] Report a clear diff summary of modified/created files.

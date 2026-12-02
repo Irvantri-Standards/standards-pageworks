@@ -120,6 +120,7 @@ Loaded from Google Fonts in `index.html`:
 - **Preflight Warning & Ready Banners**: Amber warning containers (`bg-light-warning-bg` / `dark:bg-dark-warning-bg`) listing standard codes (`E01`, `E02`, `E04`, `E05`, `C02`, `C04`) with `Fix` buttons; green confirmation banners (`bg-light-success-bg` / `dark:bg-dark-success-bg`) when 0 checks remain.
 - **Export Blocked / Locked States**: Disabled muted buttons with clear labels (`Blocked`, `Invalid range`, `Locked` for non-`Approved` Press PDF).
 - **Error Notices**: Accessible `role="alert"` inline feedback in danger color tokens (`text-status-danger` / `dark:text-dark-danger`) for invalid page ranges, unreadable PDFs in Step 2 finishing, or import/storage errors.
+- **Fixed-Table Overflow Guardrail**: In `table-fixed` tables (such as the Workspace Library explorer table), narrow columns like `Code` (`w-36`) must pair `truncate` with a `title` tooltip—never bare `whitespace-nowrap`—so long identifiers (e.g., `IS-STD-001-COPY`) never overlap adjacent columns.
 
 ---
 
