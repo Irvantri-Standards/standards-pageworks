@@ -15,6 +15,7 @@
 - [x] Add an explicit `"test"` script in `package.json` running all `src/utils/*.test.ts` suites via `tsx`.
 - [x] Rename `package.json` `"name"` from `"react-example"` to `"standards-pageworks"`.
 - [x] Prune unused dependencies from `package.json` (`@google/genai`, `dotenv`, `express`, `lucide-react`, `motion`, `autoprefixer`, `esbuild`, `@types/express`) and ignore `package-lock.json` in `.gitignore`.
+- [x] Fix scoped print cleanup lifecycle (`exportFiles.ts`) to clean up on `afterprint` / print media exit without a premature timeout, and extend E05 §5.2.2 `# Heading` preflight validation to all `app*` appendices (`preflight.ts`).
 - [ ] Modularize oversized UI components (`WorkspaceHome.tsx`, `DocumentSectionPanels.tsx`, `DocumentEditor.tsx`, `PresentationEditor.tsx`, `A4PreviewPane.tsx`, `ExportDialog.tsx`) into focused sub-components without changing visual output.
 
 ---

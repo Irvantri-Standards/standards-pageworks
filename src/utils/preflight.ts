@@ -293,7 +293,7 @@ export function runDocumentPreflight(params: {
         }
         if (inFence) continue;
 
-        if ((sec.group === 'chapters' || sec.id === 'appA') && /^#\s+\S/.test(trimmed)) {
+        if ((sec.group === 'chapters' || sec.id.startsWith('app')) && /^#\s+\S/.test(trimmed)) {
           items.push({
             msg: 'This line starts a new chapter (# Heading). Demote to ## or split into a new section.',
             standard: 'E05 §5.2.2',

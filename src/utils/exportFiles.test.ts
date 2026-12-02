@@ -6,6 +6,7 @@ import {
   getDynamicPageCss,
   getPrintableSections,
   sanitizeFilenamePart,
+  triggerScopedPrint,
 } from './exportFiles';
 import { finishPdfBytes } from './pdfFinish';
 import {
@@ -133,4 +134,127 @@ test('finishPdfBytes injects ISO 32000-1 title, author, language, and clickable 
   assert.equal(reloaded.getCreator(), 'Standards Pageworks');
   assert.ok(reloaded.catalog.get(PDFName.of('Lang')));
   assert.ok(reloaded.catalog.get(PDFName.of('Outlines')));
+});
+
+test('triggerScopedPrint retains print class and style until afterprint fires, then cleans up', () => {
+  const originalDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+
+  const classes = new Set<string>();
+  const elementsById = new Map<string, { id: string; textContent: string; remove: () => void }>();
+  const afterprintListeners = new Set<() => void>();
+  const mediaListeners = new Set<(event: { matches: boolean }) => void>();
+  const rafQueue: Array<() => void> = [];
+  let printCalls = 0;
+  let setTimeoutCalls = 0;
+
+  const mockDocument = {
+    documentElement: {
+      classList: {
+        add: (...names: string[]) => names.forEach((n) => classes.add(n)),
+        remove: (...names: string[]) => names.forEach((n) => classes.delete(n)),
+        contains: (name: string) => classes.has(name),
+      },
+    },
+    head: {
+      appendChild: (el: { id: string; textContent: string; remove: () => void }) => {
+        if (el.id) elementsById.set(el.id, el);
+        return el;
+      },
+    },
+    getElementById: (id: string) => elementsById.get(id) ?? null,
+    createElement: () => {
+      const el = {
+        id: '',
+        textContent: '',
+        remove: () => {
+          if (el.id) elementsById.delete(el.id);
+        },
+      };
+      return el;
+    },
+  };
+
+  const mockWindow = {
+    addEventListener: (event: string, listener: () => void) => {
+      if (event === 'afterprint') afterprintListeners.add(listener);
+    },
+    removeEventListener: (event: string, listener: () => void) => {
+      if (event === 'afterprint') afterprintListeners.delete(listener);
+    },
+    matchMedia: () => ({
+      matches: false,
+      addEventListener: (event: string, listener: (e: { matches: boolean }) => void) => {
+        if (event === 'change') mediaListeners.add(listener);
+      },
+      removeEventListener: (event: string, listener: (e: { matches: boolean }) => void) => {
+        if (event === 'change') mediaListeners.delete(listener);
+      },
+    }),
+    requestAnimationFrame: (cb: () => void) => {
+      rafQueue.push(cb);
+      return rafQueue.length;
+    },
+    print: () => {
+      printCalls += 1;
+    },
+    setTimeout: () => {
+      setTimeoutCalls += 1;
+      return 0;
+    },
+  };
+
+  Object.defineProperty(globalThis, 'document', {
+    value: mockDocument,
+    configurable: true,
+    writable: true,
+  });
+  Object.defineProperty(globalThis, 'window', {
+    value: mockWindow,
+    configurable: true,
+    writable: true,
+  });
+
+  try {
+    triggerScopedPrint('doc-press');
+
+    assert.equal(classes.has('pw-print-doc-press'), true);
+    const styleEl = mockDocument.getElementById('pw-dynamic-page-style');
+    assert.ok(styleEl);
+    assert.equal(styleEl.textContent, '@page { size: 216mm 303mm; margin: 0; }');
+    assert.equal(printCalls, 0);
+
+    // Flush both animation frames
+    while (rafQueue.length > 0) {
+      const next = rafQueue.shift();
+      next?.();
+    }
+
+    assert.equal(printCalls, 1);
+    assert.equal(setTimeoutCalls, 0);
+    // Print styles must remain intact while Print Preview is open
+    assert.equal(classes.has('pw-print-doc-press'), true);
+    assert.ok(mockDocument.getElementById('pw-dynamic-page-style'));
+
+    // Fire afterprint and verify full idempotent cleanup
+    for (const listener of [...afterprintListeners]) {
+      listener();
+    }
+
+    assert.equal(classes.has('pw-print-doc-press'), false);
+    assert.equal(mockDocument.getElementById('pw-dynamic-page-style'), null);
+    assert.equal(afterprintListeners.size, 0);
+    assert.equal(mediaListeners.size, 0);
+  } finally {
+    if (originalDocument) {
+      Object.defineProperty(globalThis, 'document', originalDocument);
+    } else {
+      delete (globalThis as Record<string, unknown>).document;
+    }
+    if (originalWindow) {
+      Object.defineProperty(globalThis, 'window', originalWindow);
+    } else {
+      delete (globalThis as Record<string, unknown>).window;
+    }
+  }
 });

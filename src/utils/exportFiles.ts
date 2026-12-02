@@ -206,14 +206,28 @@ export function triggerScopedPrint(variant: PrintDocumentVariant, onBeforePrint?
   }
   styleEl.textContent = getDynamicPageCss(variant);
 
+  const printMediaQuery =
+    typeof window.matchMedia === 'function' ? window.matchMedia('print') : null;
+
+  let cleaned = false;
   const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
     html.classList.remove(...PRINT_MODE_CLASSES);
     const existing = document.getElementById(DYNAMIC_PAGE_STYLE_ID);
     if (existing) existing.remove();
     window.removeEventListener('afterprint', cleanup);
+    printMediaQuery?.removeEventListener?.('change', handlePrintMediaChange);
   };
 
+  function handlePrintMediaChange(event: MediaQueryListEvent) {
+    if (!event.matches) {
+      cleanup();
+    }
+  }
+
   window.addEventListener('afterprint', cleanup, { once: true });
+  printMediaQuery?.addEventListener?.('change', handlePrintMediaChange);
 
   onBeforePrint?.();
 
@@ -221,8 +235,6 @@ export function triggerScopedPrint(variant: PrintDocumentVariant, onBeforePrint?
   window.requestAnimationFrame(() => {
     window.requestAnimationFrame(() => {
       window.print();
-      // Fallback cleanup in case afterprint does not fire (e.g. headless/sandboxed environments)
-      window.setTimeout(cleanup, 1500);
     });
   });
 }

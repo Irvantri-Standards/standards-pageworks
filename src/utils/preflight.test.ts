@@ -40,3 +40,37 @@ test('runDocumentPreflight rejects impossible calendar dates in revision history
     true
   );
 });
+
+test('runDocumentPreflight flags # Heading inside additional app* appendices under E05 §5.2.2', () => {
+  const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const draft = sample.draft!;
+  draft.sections = [
+    ...draft.sections,
+    {
+      id: 'appB-extra',
+      group: 'back',
+      label: 'Appendix B — Extra',
+      type: 'prose',
+      body: '# Rogue Heading',
+    },
+  ];
+
+  const result = runDocumentPreflight({
+    cover: draft.cover,
+    sections: draft.sections,
+    distributionRows: draft.distributionRows,
+    revisionRows: draft.revisionRows,
+    distIncludePdf: true,
+    revIncludePdf: true,
+  });
+
+  assert.equal(
+    result.allIssues.some(
+      ({ sec, item }) =>
+        sec.id === 'appB-extra' &&
+        item.standard === 'E05 §5.2.2' &&
+        item.fixType === 'demote-h1'
+    ),
+    true
+  );
+});
