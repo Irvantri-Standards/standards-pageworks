@@ -16,7 +16,7 @@ import {
   createSamplePresentation,
   formatTimestamp,
   generateUniqueCopyCode,
-  parseImportedFiles,
+  parseImportedFilesDetailed,
 } from '../utils/storage';
 import { downloadJsonFile, sanitizeFilenamePart } from '../utils/exportFiles';
 import { getThemeTooltip } from '../utils/theme';
@@ -510,18 +510,20 @@ export function WorkspaceHome({
   };
 
   const handleImportFiles = async (files: FileList | File[]) => {
-    const imported = await parseImportedFiles(files, items.length);
+    const { items: imported, errors } = await parseImportedFilesDetailed(files, items.length);
     if (imported.length > 0) {
       onUpdateItems([...imported, ...items]);
       setSelection({
         selectedIds: new Set(imported.map((d) => d.id)),
         anchorId: imported[0].id,
       });
-      showNotice(
+      const baseMsg =
         imported.length === 1
           ? `Imported "${imported[0].title}" into local browser library.`
-          : `Imported ${imported.length} items into local browser library.`
-      );
+          : `Imported ${imported.length} items into local browser library.`;
+      showNotice(errors.length > 0 ? `${baseMsg} ${errors[0]}` : baseMsg);
+    } else if (errors.length > 0) {
+      showNotice(`Import failed: ${errors.join(' ')}`);
     }
   };
 

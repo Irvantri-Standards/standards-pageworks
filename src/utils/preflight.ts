@@ -234,7 +234,7 @@ export function runDocumentPreflight(params: {
                 standard: 'E01 §5.1.4',
               });
             }
-            if (!ISO_DATE_RE.test(row.date.trim())) {
+            if (!isValidCalendarIsoDate(row.date.trim())) {
               items.push({
                 msg: `Revision history row ${rIdx + 1} has invalid ISO 8601 date "${row.date}".`,
                 standard: 'C04 §5.2',

@@ -13,10 +13,13 @@ import {
 import {
   buildFormalDraftForItem,
   buildNewPresentationDraft,
+  clearLastStorageError,
+  getLastStorageError,
   loadWorkspaceLibrary,
   saveActiveFormalDraft,
   savePresentationItem,
   saveWorkspaceLibrary,
+  setStorageErrorHandler,
 } from './utils/storage';
 import { applyThemeMode, getSavedTheme, nextThemeMode } from './utils/theme';
 
@@ -33,6 +36,12 @@ export default function App() {
   );
   const [themeMode, setThemeMode] = useState<ThemeMode>(() => getSavedTheme());
   const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
+  const [storageError, setStorageError] = useState<string | null>(() => getLastStorageError());
+
+  useEffect(() => {
+    setStorageErrorHandler(setStorageError);
+    return () => setStorageErrorHandler(null);
+  }, []);
 
   useEffect(() => {
     applyThemeMode(themeMode);
@@ -88,6 +97,21 @@ export default function App() {
 
   return (
     <>
+      {storageError && (
+        <div
+          role="alert"
+          className="shrink-0 px-space-4 py-space-2 bg-light-danger-bg dark:bg-dark-danger-bg text-light-on-danger-bg dark:text-dark-on-danger-bg border-b border-status-danger/25 flex items-center justify-between gap-space-4 text-body-md"
+        >
+          <span>{storageError}</span>
+          <button
+            type="button"
+            onClick={() => clearLastStorageError()}
+            className="text-label-lg underline shrink-0 hover:opacity-80"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
       {view === 'document' && activeFormalDraft ? (
         <DocumentEditor
           initialDraft={activeFormalDraft}

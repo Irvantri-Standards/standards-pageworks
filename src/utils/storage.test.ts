@@ -7,7 +7,11 @@ import {
   createSamplePresentation,
   DRAFT_KEY,
   generateUniqueCopyCode,
+  clearLastStorageError,
+  getLastStorageError,
   loadWorkspaceLibrary,
+  parseImportedFilesDetailed,
+  setStorageErrorHandler,
   saveActiveFormalDraft,
   savePresentationItem,
   saveWorkspaceLibrary,
@@ -146,4 +150,64 @@ test('saveWorkspaceLibrary clears DRAFT_KEY when the active Formal Document is d
     assert.equal(reloaded.length, 1);
     assert.equal(reloaded[0].id, 'doc-a');
   });
+});
+
+function makeMockFile(name: string, content: string): File {
+  return {
+    name,
+    text: async () => content,
+  } as unknown as File;
+}
+
+test('parseImportedFilesDetailed rejects malformed JSON and unsupported files cleanly (BUG-05)', async () => {
+  const result = await parseImportedFilesDetailed(
+    [
+      makeMockFile('broken.json', '{ not valid json'),
+      makeMockFile('random.json', JSON.stringify({ hello: 'world' })),
+      makeMockFile('notes.csv', 'a,b,c'),
+    ],
+    0
+  );
+
+  assert.equal(result.items.length, 0);
+  assert.equal(result.errors.length, 3);
+  assert.match(result.errors[0], /not valid JSON/i);
+  assert.match(result.errors[1], /not a recognized Standards Pageworks JSON/i);
+  assert.match(result.errors[2], /unsupported file type/i);
+});
+
+test('saveWorkspaceLibrary surfaces QuotaExceededError via storage error handler (BUG-05)', () => {
+  const prev = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const seenErrors: (string | null)[] = [];
+  setStorageErrorHandler((msg) => seenErrors.push(msg));
+
+  Object.defineProperty(globalThis, 'localStorage', {
+    value: {
+      getItem: () => null,
+      setItem: () => {
+        const err = new Error('Quota exceeded');
+        err.name = 'QuotaExceededError';
+        throw err;
+      },
+      removeItem: () => {},
+    },
+    configurable: true,
+    writable: true,
+  });
+
+  try {
+    const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+    saveWorkspaceLibrary([sample]);
+    assert.match(getLastStorageError() || '', /Browser storage is full/i);
+    assert.equal(seenErrors.length, 1);
+    clearLastStorageError();
+    assert.equal(getLastStorageError(), null);
+  } finally {
+    setStorageErrorHandler(null);
+    if (prev) {
+      Object.defineProperty(globalThis, 'localStorage', prev);
+    } else {
+      delete (globalThis as { localStorage?: unknown }).localStorage;
+    }
+  }
 });

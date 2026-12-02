@@ -12,6 +12,57 @@ export const LIBRARY_KEY = 'pageworks-workspace-library-v1';
 export const DRAFT_KEY = 'pageworks-formal-doc-draft-v1';
 export const PALETTE_MRU_KEY = 'pageworks-palette-mru-v1';
 
+export type StorageWriteErrorHandler = (message: string | null) => void;
+
+let storageErrorHandler: StorageWriteErrorHandler | null = null;
+let lastStorageError: string | null = null;
+
+export function setStorageErrorHandler(handler: StorageWriteErrorHandler | null): void {
+  storageErrorHandler = handler;
+}
+
+export function getLastStorageError(): string | null {
+  return lastStorageError;
+}
+
+export function clearLastStorageError(): void {
+  lastStorageError = null;
+  storageErrorHandler?.(null);
+}
+
+function formatStorageWriteError(err: unknown): string {
+  const errName =
+    typeof err === 'object' && err !== null && 'name' in err
+      ? String((err as { name?: unknown }).name)
+      : '';
+  const errCode =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? Number((err as { code?: unknown }).code)
+      : -1;
+  if (
+    errName === 'QuotaExceededError' ||
+    errName === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+    errCode === 22 ||
+    errCode === 1014
+  ) {
+    return 'Browser storage is full — latest changes could not be saved locally. Export a JSON backup or delete older items.';
+  }
+  return 'Could not save to browser storage (check private browsing or storage permissions). Export a JSON backup to avoid losing changes.';
+}
+
+function reportStorageWriteError(err: unknown): void {
+  const message = formatStorageWriteError(err);
+  lastStorageError = message;
+  storageErrorHandler?.(message);
+}
+
+function markStorageWriteSuccess(): void {
+  if (lastStorageError !== null) {
+    lastStorageError = null;
+    storageErrorHandler?.(null);
+  }
+}
+
 export function generateUniqueCopyCode(
   baseCode: string,
   existingCodes: Iterable<string>
@@ -457,8 +508,9 @@ export function saveWorkspaceLibrary(items: WorkspaceItem[]): void {
         localStorage.removeItem(DRAFT_KEY);
       }
     }
-  } catch {
-    // ignore
+    markStorageWriteSuccess();
+  } catch (err) {
+    reportStorageWriteError(err);
   }
 }
 
@@ -471,8 +523,8 @@ export function saveActiveFormalDraft(draft: FormalDocumentDraft): WorkspaceItem
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
     }
-  } catch {
-    // ignore
+  } catch (err) {
+    reportStorageWriteError(err);
   }
 
   const lib = loadWorkspaceLibrary();
@@ -545,117 +597,258 @@ export function savePresentationItem(deck: PresentationDraft): WorkspaceItem[] {
   return lib;
 }
 
-export async function parseImportedFiles(
+export interface ImportFilesResult {
+  items: WorkspaceItem[];
+  errors: string[];
+}
+
+function isPlainRecord(val: unknown): val is Record<string, unknown> {
+  return typeof val === 'object' && val !== null && !Array.isArray(val);
+}
+
+function isValidFormalDraftShape(val: unknown): val is FormalDocumentDraft {
+  return (
+    isPlainRecord(val) &&
+    isPlainRecord(val.cover) &&
+    Array.isArray(val.sections) &&
+    val.sections.length > 0
+  );
+}
+
+function isValidPresentationDraftShape(val: unknown): val is PresentationDraft {
+  return (
+    isPlainRecord(val) &&
+    Array.isArray(val.slides) &&
+    val.slides.length > 0 &&
+    val.slides.every((s) => isPlainRecord(s) && typeof s.id === 'string')
+  );
+}
+
+function normalizeImportedWorkspaceItem(
+  raw: unknown,
+  fallbackCode: string,
+  fallbackTitle: string,
+  nowIso: string
+): WorkspaceItem | null {
+  if (!isPlainRecord(raw)) return null;
+
+  if (isValidPresentationDraftShape(raw.presentation)) {
+    const deck = raw.presentation;
+    const newDeckId =
+      (typeof raw.id === 'string' && raw.id.trim()) ||
+      (typeof deck.docId === 'string' && deck.docId.trim()) ||
+      `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    return {
+      id: newDeckId,
+      code: (typeof raw.code === 'string' && raw.code) || deck.code || fallbackCode,
+      title: (typeof raw.title === 'string' && raw.title) || deck.title || fallbackTitle,
+      mode: '16:9 Presentation',
+      status: (typeof raw.status === 'string' && raw.status) || deck.status || 'Draft',
+      createdAt: (typeof raw.createdAt === 'string' && raw.createdAt) || deck.createdAt || nowIso,
+      updatedAt: (typeof raw.updatedAt === 'string' && raw.updatedAt) || deck.updatedAt || nowIso,
+      presentation: {
+        ...deck,
+        docId: newDeckId,
+        activeSlideId: deck.activeSlideId || deck.slides[0]?.id || 'slide-1',
+        createdAt: deck.createdAt || nowIso,
+        updatedAt: deck.updatedAt || nowIso,
+      },
+    };
+  }
+
+  if (isValidFormalDraftShape(raw.draft)) {
+    const docDraft = raw.draft;
+    const newDocId =
+      (typeof raw.id === 'string' && raw.id.trim()) ||
+      (typeof docDraft.docId === 'string' && docDraft.docId.trim()) ||
+      `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    return {
+      id: newDocId,
+      code:
+        (typeof raw.code === 'string' && raw.code) ||
+        docDraft.cover['cov-id'] ||
+        fallbackCode,
+      title:
+        (typeof raw.title === 'string' && raw.title) ||
+        docDraft.cover['cov-title'] ||
+        fallbackTitle,
+      mode: 'Formal Document',
+      status:
+        (typeof raw.status === 'string' && raw.status) ||
+        docDraft.cover['cov-status'] ||
+        'Draft',
+      createdAt:
+        (typeof raw.createdAt === 'string' && raw.createdAt) || docDraft.createdAt || nowIso,
+      updatedAt:
+        (typeof raw.updatedAt === 'string' && raw.updatedAt) || docDraft.updatedAt || nowIso,
+      draft: {
+        ...docDraft,
+        docId: newDocId,
+        distributionRows: Array.isArray(docDraft.distributionRows)
+          ? docDraft.distributionRows
+          : createDefaultDistributionRows(),
+        revisionRows: Array.isArray(docDraft.revisionRows)
+          ? docDraft.revisionRows
+          : createDefaultRevisionRows(),
+      },
+    };
+  }
+
+  return null;
+}
+
+export async function parseImportedFilesDetailed(
   files: FileList | File[],
   existingCount: number
-): Promise<WorkspaceItem[]> {
+): Promise<ImportFilesResult> {
   const nowIso = new Date().toISOString();
   const imported: WorkspaceItem[] = [];
+  const errors: string[] = [];
   let seq = existingCount + 1;
 
   for (const file of Array.from(files)) {
     const text = await file.text();
-    const nameNoExt = file.name.replace(/\.(pageworks\.json|json|md|html|txt)$/i, '');
-    let code = `IMP-${String(seq).padStart(3, '0')}`;
-    let title = nameNoExt;
-    let mode: 'Formal Document' | '16:9 Presentation' = 'Formal Document';
-    let status = 'Draft';
-    let importedDraft: FormalDocumentDraft | undefined;
-    let importedPresentation: PresentationDraft | undefined;
+    const nameNoExt = file.name.replace(/\.(pageworks\.json|json|md|html|htm|txt)$/i, '');
+    const fallbackCode = `IMP-${String(seq).padStart(3, '0')}`;
 
     if (/\.json$/i.test(file.name)) {
+      let parsed: unknown;
       try {
-        const parsed = JSON.parse(text);
-        if (Array.isArray(parsed?.items)) {
-          parsed.items.forEach((it: WorkspaceItem) => {
-            imported.push({
-              ...it,
-              id: it.id || `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-              createdAt: it.createdAt || nowIso,
-              updatedAt: it.updatedAt || nowIso,
-            });
-          });
-          seq += parsed.items.length;
-          continue;
+        parsed = JSON.parse(text);
+      } catch {
+        errors.push(`"${file.name}" is not valid JSON.`);
+        continue;
+      }
+
+      if (!isPlainRecord(parsed)) {
+        errors.push(`"${file.name}" does not contain a valid Standards Pageworks JSON object.`);
+        continue;
+      }
+
+      // Workspace bundle: { items: WorkspaceItem[] }
+      if (Array.isArray(parsed.items)) {
+        let addedFromBundle = 0;
+        let skippedFromBundle = 0;
+        parsed.items.forEach((rawItem) => {
+          const normalized = normalizeImportedWorkspaceItem(
+            rawItem,
+            `IMP-${String(seq).padStart(3, '0')}`,
+            nameNoExt,
+            nowIso
+          );
+          if (normalized) {
+            imported.push(normalized);
+            seq += 1;
+            addedFromBundle += 1;
+          } else {
+            skippedFromBundle += 1;
+          }
+        });
+        if (addedFromBundle === 0) {
+          errors.push(`"${file.name}" contains no valid Standards Pageworks items.`);
+        } else if (skippedFromBundle > 0) {
+          errors.push(
+            `Skipped ${skippedFromBundle} malformed item${skippedFromBundle === 1 ? '' : 's'} in "${file.name}".`
+          );
         }
-        // Single wrapped WorkspaceItem (either Formal Document or 16:9 Presentation)
-        if (parsed?.presentation && Array.isArray(parsed.presentation.slides)) {
-          const deck = parsed.presentation as PresentationDraft;
-          const newDeckId =
-            parsed.id || deck.docId || `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-          imported.push({
-            id: newDeckId,
-            code: parsed.code || deck.code || code,
-            title: parsed.title || deck.title || title,
-            mode: '16:9 Presentation',
-            status: parsed.status || deck.status || status,
-            createdAt: parsed.createdAt || deck.createdAt || nowIso,
-            updatedAt: parsed.updatedAt || deck.updatedAt || nowIso,
-            presentation: { ...deck, docId: newDeckId },
-          });
-          seq += 1;
-          continue;
-        }
-        if (parsed?.draft?.sections && parsed?.draft?.cover) {
-          const docDraft = parsed.draft as FormalDocumentDraft;
-          const newDocId =
-            parsed.id || docDraft.docId || `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-          imported.push({
-            id: newDocId,
-            code: parsed.code || docDraft.cover['cov-id'] || code,
-            title: parsed.title || docDraft.cover['cov-title'] || title,
-            mode: 'Formal Document',
-            status: parsed.status || docDraft.cover['cov-status'] || status,
-            createdAt: parsed.createdAt || docDraft.createdAt || nowIso,
-            updatedAt: parsed.updatedAt || docDraft.updatedAt || nowIso,
-            draft: { ...docDraft, docId: newDocId },
-          });
-          seq += 1;
-          continue;
-        }
-        // Raw exported PresentationDraft (.pageworks.json from Save JSON / Download JSON)
-        if (Array.isArray(parsed?.slides)) {
-          const deck = parsed as PresentationDraft;
-          const newDeckId =
-            deck.docId || `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-          code = deck.code || code;
-          title = deck.title || title;
-          mode = '16:9 Presentation';
-          status = deck.status || status;
-          importedPresentation = {
+        continue;
+      }
+
+      // Single wrapped WorkspaceItem
+      const wrapped = normalizeImportedWorkspaceItem(parsed, fallbackCode, nameNoExt, nowIso);
+      if (wrapped) {
+        imported.push(wrapped);
+        seq += 1;
+        continue;
+      }
+
+      // Raw PresentationDraft (.pageworks.json)
+      if (isValidPresentationDraftShape(parsed)) {
+        const deck = parsed;
+        const newDeckId =
+          (typeof deck.docId === 'string' && deck.docId.trim()) ||
+          `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        imported.push({
+          id: newDeckId,
+          code: deck.code || fallbackCode,
+          title: deck.title || nameNoExt,
+          mode: '16:9 Presentation',
+          status: deck.status || 'Draft',
+          createdAt: deck.createdAt || nowIso,
+          updatedAt: deck.updatedAt || nowIso,
+          presentation: {
             ...deck,
             docId: newDeckId,
-            activeSlideId: deck.activeSlideId || deck.slides[0]?.id || 's1',
+            activeSlideId: deck.activeSlideId || deck.slides[0]?.id || 'slide-1',
             createdAt: deck.createdAt || nowIso,
             updatedAt: deck.updatedAt || nowIso,
-          };
-        } else {
-          code = parsed?.cover?.['cov-id'] || parsed?.code || code;
-          title = parsed?.cover?.['cov-title'] || parsed?.title || title;
-          mode = parsed?.mode === '16:9 Presentation' ? '16:9 Presentation' : 'Formal Document';
-          status = parsed?.cover?.['cov-status'] || parsed?.status || status;
-          if (parsed?.sections && parsed?.cover) {
-            importedDraft = parsed as FormalDocumentDraft;
-          }
-        }
-      } catch {
-        // fallback to defaults
+          },
+        });
+        seq += 1;
+        continue;
       }
-    } else if (/\.html?$/i.test(file.name)) {
+
+      // Raw FormalDocumentDraft (.pageworks.json)
+      if (isValidFormalDraftShape(parsed)) {
+        const docDraft = parsed;
+        const newDocId =
+          (typeof docDraft.docId === 'string' && docDraft.docId.trim()) ||
+          `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        imported.push({
+          id: newDocId,
+          code: docDraft.cover['cov-id'] || fallbackCode,
+          title: docDraft.cover['cov-title'] || nameNoExt,
+          mode: 'Formal Document',
+          status: docDraft.cover['cov-status'] || 'Draft',
+          createdAt: docDraft.createdAt || nowIso,
+          updatedAt: docDraft.updatedAt || nowIso,
+          draft: {
+            ...docDraft,
+            docId: newDocId,
+            distributionRows: Array.isArray(docDraft.distributionRows)
+              ? docDraft.distributionRows
+              : createDefaultDistributionRows(),
+            revisionRows: Array.isArray(docDraft.revisionRows)
+              ? docDraft.revisionRows
+              : createDefaultRevisionRows(),
+          },
+        });
+        seq += 1;
+        continue;
+      }
+
+      errors.push(`"${file.name}" is not a recognized Standards Pageworks JSON file.`);
+      continue;
+    }
+
+    if (/\.html?$/i.test(file.name)) {
+      let title = nameNoExt;
       const doc = new DOMParser().parseFromString(text, 'text/html');
       const h1 = doc.querySelector('h1, title');
       if (h1 && h1.textContent?.trim()) title = h1.textContent.trim();
-      const bodyText = (doc.body?.textContent || '').trim().slice(0, 4000);
-      if (bodyText) {
-        importedDraft = {
-          docId: `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      const bodyText = (doc.body?.textContent || '').trim();
+      if (!bodyText) {
+        errors.push(`"${file.name}" does not contain extractable HTML text.`);
+        continue;
+      }
+      const docId = `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      imported.push({
+        id: docId,
+        code: fallbackCode,
+        title,
+        mode: 'Formal Document',
+        status: 'Draft',
+        createdAt: nowIso,
+        updatedAt: nowIso,
+        draft: {
+          docId,
           createdAt: nowIso,
           updatedAt: nowIso,
           activeId: 'ch1',
           cover: createDefaultCover({
             'cov-title': title,
-            'cov-id': code,
-            'cov-status': status,
+            'cov-id': fallbackCode,
+            'cov-status': 'Draft',
           }),
           sections: [
             { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
@@ -674,60 +867,70 @@ export async function parseImportedFiles(
           ],
           distributionRows: createDefaultDistributionRows(),
           revisionRows: createDefaultRevisionRows(),
-        };
-      }
-    } else if (/\.md$/i.test(file.name) || /\.txt$/i.test(file.name)) {
-      const m = /^#\s+(.+)$/m.exec(text);
-      if (m) title = m[1].trim();
-      importedDraft = {
-        docId: `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        createdAt: nowIso,
-        updatedAt: nowIso,
-        activeId: 'ch1',
-        cover: createDefaultCover({
-          'cov-title': title,
-          'cov-id': code,
-          'cov-status': status,
-        }),
-        sections: [
-          { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
-          { id: 'dist', group: 'front', label: 'Distribution list', type: 'distribution', body: '' },
-          { id: 'toc', group: 'front', label: 'Contents', type: 'auto', body: '' },
-          {
-            id: 'ch1',
-            group: 'chapters',
-            num: '1',
-            label: title,
-            type: 'prose',
-            body: text.trim() || '**1.1.1** Imported content.',
-          },
-          { id: 'history', group: 'back', label: 'Revision history', type: 'revisions', body: '' },
-          { id: 'backpage', group: 'back', label: 'Back page', type: 'backpage', body: '' },
-        ],
-        distributionRows: createDefaultDistributionRows(),
-        revisionRows: createDefaultRevisionRows(),
-      };
+        },
+      });
+      seq += 1;
+      continue;
     }
 
-    const newId =
-      importedPresentation?.docId ||
-      importedDraft?.docId ||
-      `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    imported.push({
-      id: newId,
-      code,
-      title,
-      mode,
-      status,
-      createdAt: nowIso,
-      updatedAt: nowIso,
-      ...(importedDraft ? { draft: importedDraft } : {}),
-      ...(importedPresentation ? { presentation: importedPresentation } : {}),
-    });
-    seq += 1;
+    if (/\.md$/i.test(file.name) || /\.txt$/i.test(file.name)) {
+      let title = nameNoExt;
+      const m = /^#\s+(.+)$/m.exec(text);
+      if (m) title = m[1].trim();
+      const docId = `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      imported.push({
+        id: docId,
+        code: fallbackCode,
+        title,
+        mode: 'Formal Document',
+        status: 'Draft',
+        createdAt: nowIso,
+        updatedAt: nowIso,
+        draft: {
+          docId,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          activeId: 'ch1',
+          cover: createDefaultCover({
+            'cov-title': title,
+            'cov-id': fallbackCode,
+            'cov-status': 'Draft',
+          }),
+          sections: [
+            { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
+            { id: 'dist', group: 'front', label: 'Distribution list', type: 'distribution', body: '' },
+            { id: 'toc', group: 'front', label: 'Contents', type: 'auto', body: '' },
+            {
+              id: 'ch1',
+              group: 'chapters',
+              num: '1',
+              label: title,
+              type: 'prose',
+              body: text.trim() || '**1.1.1** Imported content.',
+            },
+            { id: 'history', group: 'back', label: 'Revision history', type: 'revisions', body: '' },
+            { id: 'backpage', group: 'back', label: 'Back page', type: 'backpage', body: '' },
+          ],
+          distributionRows: createDefaultDistributionRows(),
+          revisionRows: createDefaultRevisionRows(),
+        },
+      });
+      seq += 1;
+      continue;
+    }
+
+    errors.push(`"${file.name}" has an unsupported file type (use .json, .md, .txt, or .html).`);
   }
 
-  return imported;
+  return { items: imported, errors };
+}
+
+export async function parseImportedFiles(
+  files: FileList | File[],
+  existingCount: number
+): Promise<WorkspaceItem[]> {
+  const { items } = await parseImportedFilesDetailed(files, existingCount);
+  return items;
 }
 
 export function getPaletteMru(): string[] {
