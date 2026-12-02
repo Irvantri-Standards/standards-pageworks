@@ -307,7 +307,7 @@ export function DocumentOutlineRail({
                       <EllipsisVerticalIcon className="w-4 h-4" />
                     </button>
 
-                    <span className="flex items-center justify-end shrink-0 pr-space-2">
+                    <span className="w-8 flex items-center justify-end shrink-0 pr-space-2">
                       {renderStatus(sec)}
                     </span>
                   </li>

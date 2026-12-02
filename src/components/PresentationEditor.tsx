@@ -222,7 +222,7 @@ export function PresentationEditor({
 
           <div className="hidden sm:flex items-center gap-space-2 shrink-0">
             <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
-              Standards Pageworks
+              Pageworks
             </span>
             <span className="text-border-default" aria-hidden="true">
               /

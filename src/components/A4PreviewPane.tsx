@@ -637,6 +637,11 @@ export function A4PreviewPane({
     sections.findIndex((s) => s.id === activeId)
   );
   const activeSec = sections[activeSecIndex];
+  const printableActiveIdx = printableSections.findIndex((s) => s.id === activeId);
+  const pagePosLabel =
+    printableActiveIdx >= 0
+      ? `${printableActiveIdx + 1}/${printableSections.length}`
+      : `—/${printableSections.length}`;
 
   const availableW = Math.max(180, viewportWidth - 32);
   const cols = previewMode === 'spread' ? 2 : 1;
@@ -721,11 +726,27 @@ export function A4PreviewPane({
   return (
     <>
       {autoHide && (
-        <div
-          aria-hidden="true"
-          onMouseEnter={() => setHoverOpen(true)}
-          className="absolute inset-y-0 right-0 w-4 z-20"
-        />
+        <>
+          <div
+            aria-hidden="true"
+            onMouseEnter={() => setHoverOpen(true)}
+            className="absolute inset-y-0 right-0 w-4 z-20"
+          />
+          {!hoverOpen && (
+            <button
+              type="button"
+              onClick={() => {
+                setHoverOpen(false);
+                onToggleAutoHide();
+              }}
+              aria-label="Show page preview panel"
+              title="Pin page preview panel"
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
+            >
+              <ChevronLeftIcon className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </>
       )}
 
       <aside
@@ -740,39 +761,46 @@ export function A4PreviewPane({
             ? `absolute inset-y-0 right-0 z-30 shadow-[-12px_0_32px_rgba(15,23,42,0.14)] ${
                 hoverOpen ? 'translate-x-0' : 'translate-x-full'
               }`
-            : ''
+            : 'relative'
         }`}
       >
+        <button
+          id="btn-toggle-pages"
+          type="button"
+          onClick={() => {
+            setHoverOpen(false);
+            onToggleAutoHide();
+          }}
+          aria-label="Auto-hide page preview panel"
+          aria-pressed={autoHide}
+          title={autoHide ? 'Pin page preview panel' : 'Auto-hide page preview panel'}
+          className={`absolute right-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md border border-r-0 border-border-subtle dark:border-dark-surface-muted shadow-[0_2px_6px_rgba(15,23,42,0.08)] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
+            autoHide
+              ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+              : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
+          }`}
+        >
+          {autoHide ? (
+            <ChevronLeftIcon className="w-3.5 h-3.5" />
+          ) : (
+            <ChevronRightIcon className="w-3.5 h-3.5" />
+          )}
+        </button>
+
         <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
-          <div className="flex items-center gap-space-2">
-            <button
-              id="btn-toggle-pages"
-              type="button"
-              onClick={() => {
-                setHoverOpen(false);
-                onToggleAutoHide();
-              }}
-              aria-label="Auto-hide page preview panel"
-              aria-pressed={autoHide}
-              title="Auto-hide page preview panel"
-              className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] rounded-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0 ${
-                autoHide
-                  ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-                  : 'text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
-              }`}
-            >
-              {autoHide ? (
-                <ChevronLeftIcon className="w-4 h-4" />
-              ) : (
-                <ChevronRightIcon className="w-4 h-4" />
-              )}
-            </button>
-            <span className="text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
-              Page preview
-            </span>
-          </div>
-          <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted pr-space-2 whitespace-nowrap">
-            A4 · Always light
+          <span
+            id="status-page-pos"
+            title={
+              printableActiveIdx >= 0
+                ? `Page ${printableActiveIdx + 1} of ${printableSections.length}`
+                : `Excluded from PDF (${printableSections.length} printable pages)`
+            }
+            className="pl-space-2 font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+          >
+            {pagePosLabel}
+          </span>
+          <span className="pr-space-2 text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
+            Page Preview
           </span>
         </div>
 

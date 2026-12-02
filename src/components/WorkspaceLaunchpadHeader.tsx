@@ -405,7 +405,7 @@ export function WorkspaceLaunchpadHeader({
             data-lp-to="title"
             className="hidden md:inline font-headline font-extrabold text-[17px] leading-[1.12] tracking-[-0.03em] whitespace-nowrap"
           >
-            Standards Pageworks
+            Pageworks
           </span>
         </span>
 
@@ -445,7 +445,7 @@ export function WorkspaceLaunchpadHeader({
           ref={bindMorph('title')}
           className="pw-lp-morph pw-lp-ink pointer-events-auto font-headline font-extrabold leading-[1.12] tracking-[-0.03em] whitespace-nowrap m-0"
         >
-          Standards Pageworks
+          <span className="pw-lp-title-prefix">Standards </span>Pageworks
         </h1>
 
         {hasItems && (

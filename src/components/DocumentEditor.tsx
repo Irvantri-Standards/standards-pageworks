@@ -481,7 +481,7 @@ export function DocumentEditor({
 
           <div className="hidden sm:flex items-center gap-space-2 shrink-0">
             <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
-              Standards Pageworks
+              Pageworks
             </span>
             <span className="text-border-default" aria-hidden="true">
               /
@@ -621,17 +621,18 @@ export function DocumentEditor({
                   <button
                     id="btn-editor-options"
                     type="button"
+                    aria-label="Editor options"
+                    title="Editor options"
                     aria-expanded={editorOptsOpen}
                     aria-controls="editor-options-popover"
                     onClick={() => setEditorOptsOpen((p) => !p)}
-                    className={`inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[30px] px-space-2 py-1 rounded-sm text-label-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
+                    className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] rounded-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
                       editorOptsOpen
                         ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                         : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
                     }`}
                   >
                     <AdjustmentsHorizontalIcon className="w-4 h-4" />
-                    <span>Editor</span>
                   </button>
 
                   {editorOptsOpen && (
@@ -639,7 +640,7 @@ export function DocumentEditor({
                       id="editor-options-popover"
                       role="region"
                       aria-label="Editor options and word count"
-                      className="absolute right-0 top-full mt-1 z-30 w-56 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5"
+                      className="absolute right-0 top-full mt-1 z-30 w-48 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5"
                     >
                       <button
                         id="toggle-paper-width"

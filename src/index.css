@@ -456,6 +456,15 @@ html[data-theme="irvantri"] .pw-lp {
   color: var(--lp-ink);
 }
 
+.pw-lp-title-prefix {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: pre;
+  max-width: calc((1 - var(--pc)) * 10ch);
+  opacity: calc(1 - var(--pc));
+}
+
 .pw-lp[data-measured="false"] .pw-lp-morphs {
   visibility: hidden;
 }

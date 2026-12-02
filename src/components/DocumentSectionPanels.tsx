@@ -367,11 +367,15 @@ export function DocumentSectionPanels({
                 setSlashMenuPos({ top: slashBtnTop + 32, left: 0 });
                 setSlashOpen((prev) => !prev);
               }}
-              className={`absolute left-0 z-20 w-7 h-7 rounded-sm bg-transparent border border-transparent text-text-muted/70 dark:text-dark-on-surface-muted/70 hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:border-border-subtle dark:hover:border-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] items-center justify-center transition-colors duration-state-change ${
-                showSlashBtn || slashOpen ? 'inline-flex' : 'hidden'
+              className={`absolute left-0.5 z-20 w-6 h-6 rounded-sm bg-transparent focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] items-center justify-center transition-colors duration-state-change ${
+                slashOpen
+                  ? 'inline-flex text-light-primary dark:text-dark-primary bg-light-surface-tint/70 dark:bg-dark-surface-tint/70'
+                  : showSlashBtn
+                    ? 'inline-flex text-text-muted/40 dark:text-dark-on-surface-muted/40 hover:text-light-on-surface/75 dark:hover:text-dark-on-surface/75 hover:bg-light-surface-muted/60 dark:hover:bg-dark-surface-muted/60'
+                    : 'hidden'
               }`}
             >
-              <PlusIcon className="w-4 h-4" />
+              <PlusIcon className="w-3.5 h-3.5" />
             </button>
           </div>
 
