@@ -630,7 +630,11 @@ export function DocumentEditor({
                     aria-expanded={editorOptsOpen}
                     aria-controls="editor-options-popover"
                     onClick={() => setEditorOptsOpen((p) => !p)}
-                    className="inline-flex items-center gap-1.5 min-h-space-11 px-space-2 py-1 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+                    className={`inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[30px] px-space-2 py-1 rounded-sm text-label-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
+                      editorOptsOpen
+                        ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                        : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                    }`}
                   >
                     <AdjustmentsHorizontalIcon className="w-4 h-4" />
                     <span>Editor</span>
@@ -641,78 +645,90 @@ export function DocumentEditor({
                       id="editor-options-popover"
                       role="region"
                       aria-label="Editor options and section stats"
-                      className="absolute right-0 top-full mt-space-1 z-30 w-64 bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted rounded-md shadow-[0_8px_24px_rgba(15,23,42,0.08)] p-space-3 flex flex-col gap-space-3"
+                      className="absolute right-0 top-full mt-1 z-30 w-60 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5"
                     >
                       {activeSec.type === 'prose' && (
-                        <div className="flex items-center justify-between text-code-md font-code text-text-muted dark:text-dark-on-surface-muted pb-space-2 border-b border-border-subtle dark:border-dark-surface-muted tabular-nums">
+                        <div className="px-2.5 py-1.5 mb-0.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between font-code text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
                           <span id="section-word-count">{sectionWordCount} words</span>
                           <span id="section-line-count">{sectionLineCount} lines</span>
                         </div>
                       )}
 
-                      <div className="flex flex-col gap-space-1">
-                        <button
-                          id="toggle-line-numbers"
-                          type="button"
-                          disabled={activeSec.type !== 'prose'}
-                          aria-pressed={showLineNumbers}
-                          onClick={() => setShowLineNumbers((p) => !p)}
-                          className={`w-full flex items-center justify-between gap-space-2 min-h-space-11 px-space-2 py-space-2 rounded-sm border text-label-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed ${
-                            showLineNumbers && activeSec.type === 'prose'
-                              ? 'border-light-primary/25 dark:border-dark-primary/25 bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-                              : 'border-transparent text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                          }`}
-                        >
-                          <span className="inline-flex items-center gap-space-2">
-                            <span>Line numbers</span>
+                      <button
+                        id="toggle-line-numbers"
+                        type="button"
+                        disabled={activeSec.type !== 'prose'}
+                        aria-pressed={showLineNumbers}
+                        onClick={() => setShowLineNumbers((p) => !p)}
+                        className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-45 disabled:cursor-not-allowed"
+                      >
+                        <span>Line numbers</span>
+                        {activeSec.type !== 'prose' ? (
+                          <span className="text-[11px] leading-[14px] text-text-muted dark:text-dark-on-surface-muted whitespace-nowrap">
+                            Markdown only
                           </span>
-                          {activeSec.type !== 'prose' && (
-                            <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                              Markdown only
-                            </span>
-                          )}
-                        </button>
+                        ) : (
+                          <span
+                            aria-hidden="true"
+                            className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
+                              showLineNumbers
+                                ? 'bg-light-primary dark:bg-dark-primary justify-end'
+                                : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
+                            }`}
+                          >
+                            <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+                          </span>
+                        )}
+                      </button>
 
-                        <button
-                          id="toggle-paper-width"
-                          type="button"
-                          aria-pressed={paperWidth}
-                          title="Constrain editor to A4 paper width (210mm)"
-                          onClick={() => setPaperWidth((p) => !p)}
-                          className={`w-full flex items-center justify-between gap-space-2 min-h-space-11 px-space-2 py-space-2 rounded-sm border text-label-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
+                      <button
+                        id="toggle-paper-width"
+                        type="button"
+                        aria-pressed={paperWidth}
+                        title="Constrain editor to A4 paper width (210mm)"
+                        onClick={() => setPaperWidth((p) => !p)}
+                        className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+                      >
+                        <span>Paper width</span>
+                        <span
+                          aria-hidden="true"
+                          className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
                             paperWidth
-                              ? 'border-light-primary/25 dark:border-dark-primary/25 bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-                              : 'border-transparent text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                              ? 'bg-light-primary dark:bg-dark-primary justify-end'
+                              : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
                           }`}
                         >
-                          <span className="inline-flex items-center gap-space-2">
-                            <span>Paper width</span>
-                          </span>
-                        </button>
+                          <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+                        </span>
+                      </button>
 
-                        <button
-                          id="toggle-auto-wrap"
-                          type="button"
-                          disabled={activeSec.type !== 'prose'}
-                          aria-pressed={autoWrap}
-                          title="Wrap long lines automatically"
-                          onClick={() => setAutoWrap((p) => !p)}
-                          className={`w-full flex items-center justify-between gap-space-2 min-h-space-11 px-space-2 py-space-2 rounded-sm border text-label-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed ${
-                            autoWrap && activeSec.type === 'prose'
-                              ? 'border-light-primary/25 dark:border-dark-primary/25 bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-                              : 'border-transparent text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                          }`}
-                        >
-                          <span className="inline-flex items-center gap-space-2">
-                            <span>Auto-wrap</span>
+                      <button
+                        id="toggle-auto-wrap"
+                        type="button"
+                        disabled={activeSec.type !== 'prose'}
+                        aria-pressed={autoWrap}
+                        title="Wrap long lines automatically"
+                        onClick={() => setAutoWrap((p) => !p)}
+                        className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-45 disabled:cursor-not-allowed"
+                      >
+                        <span>Auto-wrap</span>
+                        {activeSec.type !== 'prose' ? (
+                          <span className="text-[11px] leading-[14px] text-text-muted dark:text-dark-on-surface-muted whitespace-nowrap">
+                            Markdown only
                           </span>
-                          {activeSec.type !== 'prose' && (
-                            <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                              Markdown only
-                            </span>
-                          )}
-                        </button>
-                      </div>
+                        ) : (
+                          <span
+                            aria-hidden="true"
+                            className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
+                              autoWrap
+                                ? 'bg-light-primary dark:bg-dark-primary justify-end'
+                                : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
+                            }`}
+                          >
+                            <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+                          </span>
+                        )}
+                      </button>
                     </div>
                   )}
                   </div>
