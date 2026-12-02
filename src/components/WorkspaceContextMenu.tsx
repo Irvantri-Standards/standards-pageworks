@@ -50,7 +50,7 @@ export function WorkspaceContextMenu({
                 : `Actions for ${targetItems[0].title || 'document'}`
             }
             style={{ left: `${contextMenu.left}px`, top: `${contextMenu.top}px` }}
-            className="fixed z-50 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_12px_32px_rgba(15,23,42,0.16)] p-space-1 flex flex-col"
+            className="fixed z-50 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5"
           >
             {isMulti && (
               <p className="px-2.5 py-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums">

@@ -285,7 +285,7 @@ export function PresentationEditor({
           aria-label="Slide outline"
           className="chrome-rail w-56 shrink-0 bg-light-surface dark:bg-dark-surface border-r border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0"
         >
-          <div className="shrink-0 px-space-3 py-2 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between">
+          <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
             <span className="text-label-lg text-light-deep dark:text-dark-deep">Slides</span>
             <span className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums">
               16:9 · E04
@@ -615,7 +615,7 @@ export function PresentationEditor({
           aria-label="Live 16:9 slide preview"
           className="chrome-rail w-80 xl:w-[440px] shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0"
         >
-          <div className="shrink-0 px-space-4 py-space-3 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between">
+          <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
             <span className="text-label-lg text-light-deep dark:text-dark-deep">
               Slide preview
             </span>

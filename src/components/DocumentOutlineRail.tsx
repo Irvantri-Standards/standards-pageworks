@@ -135,7 +135,7 @@ export function DocumentOutlineRail({
             : ''
         }`}
       >
-        <div className="shrink-0 px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+        <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
           <div className="flex items-center gap-space-2 px-space-2 min-w-0">
             <span className="text-label-lg text-light-deep dark:text-dark-deep">
               Outline
@@ -334,13 +334,14 @@ export function DocumentOutlineRail({
 
         <div
           ref={addMenuRef}
-          className="shrink-0 relative p-space-3 border-t border-border-subtle dark:border-dark-surface-muted"
+          className="shrink-0 p-space-3 border-t border-border-subtle dark:border-dark-surface-muted"
         >
+          <div className="relative">
           {addMenuOpen && (
             <div
               role="menu"
               aria-label="Add document section"
-              className="absolute left-space-3 right-space-3 bottom-full mb-space-1 z-30 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_8px_24px_rgba(15,23,42,0.08)] p-space-2 flex flex-col gap-space-1"
+              className="absolute left-0 right-0 bottom-full mb-1 z-30 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5"
             >
               <button
                 type="button"
@@ -349,7 +350,7 @@ export function DocumentOutlineRail({
                   setAddMenuOpen(false);
                   onAddSection('chapter');
                 }}
-                className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
+                className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
               >
                 <DocumentIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
                 <span>New chapter</span>
@@ -361,7 +362,7 @@ export function DocumentOutlineRail({
                   setAddMenuOpen(false);
                   onAddSection('appendix');
                 }}
-                className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
+                className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
               >
                 <ListBulletIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
                 <span>New appendix</span>
@@ -379,6 +380,7 @@ export function DocumentOutlineRail({
             <PlusIcon className="w-4 h-4" />
             <span className="text-label-lg">Add section</span>
           </button>
+          </div>
           <div
             id="status-timestamps"
             title={`Saved in this browser · Created: ${createdAtLabel} · Modified: ${updatedAtLabel}`}
@@ -400,7 +402,7 @@ export function DocumentOutlineRail({
             role="menu"
             aria-label="Chapter actions"
             style={{ left: `${chapterMenu.left}px`, top: `${chapterMenu.top}px` }}
-            className="fixed z-40 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_8px_24px_rgba(15,23,42,0.08)] p-space-2 flex flex-col gap-space-1"
+            className="fixed z-40 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5"
           >
             <button
               type="button"
@@ -411,7 +413,7 @@ export function DocumentOutlineRail({
                 setChapterMenu(null);
                 onChapterAction('move-top', target);
               }}
-              className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <ArrowUpIcon className="w-4 h-4 text-text-muted" />
               <span>Move to top</span>
@@ -425,7 +427,7 @@ export function DocumentOutlineRail({
                 setChapterMenu(null);
                 onChapterAction('move-bottom', target);
               }}
-              className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <ArrowDownIcon className="w-4 h-4 text-text-muted" />
               <span>Move to bottom</span>
@@ -438,7 +440,7 @@ export function DocumentOutlineRail({
                 setChapterMenu(null);
                 onChapterAction('duplicate', target);
               }}
-              className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+              className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
             >
               <DuplicateIcon className="w-4 h-4 text-text-muted" />
               <span>Duplicate chapter</span>

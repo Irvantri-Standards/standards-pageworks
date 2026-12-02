@@ -743,7 +743,7 @@ export function A4PreviewPane({
             : ''
         }`}
       >
-        <div className="shrink-0 px-space-3 py-space-2 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+        <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
           <div className="flex items-center gap-space-2">
             <button
               id="btn-toggle-pages"
@@ -755,16 +755,16 @@ export function A4PreviewPane({
               aria-label="Auto-hide page preview panel"
               aria-pressed={autoHide}
               title="Auto-hide page preview panel"
-              className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0 ${
+              className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] rounded-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0 ${
                 autoHide
                   ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                   : 'text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
               }`}
             >
               {autoHide ? (
-                <ChevronLeftIcon className="w-5 h-5" />
+                <ChevronLeftIcon className="w-4 h-4" />
               ) : (
-                <ChevronRightIcon className="w-5 h-5" />
+                <ChevronRightIcon className="w-4 h-4" />
               )}
             </button>
             <span className="text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">

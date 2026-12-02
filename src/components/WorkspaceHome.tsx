@@ -721,7 +721,7 @@ export function WorkspaceHome({
                 aria-label="Create new"
                 className={`absolute ${
                   align === 'right' ? 'right-0' : 'left-0'
-                } top-full mt-space-2 w-64 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_12px_32px_rgba(15,23,42,0.14)] p-space-2 z-40 flex flex-col gap-space-1 text-left`}
+                } top-full mt-1 w-64 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 z-40 flex flex-col gap-0.5 text-left`}
               >
                 <p className="px-space-2 pt-space-1 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                   Create new
@@ -865,6 +865,8 @@ export function WorkspaceHome({
                         options={formatOptions}
                         onChange={(v) => setFilterMode(v as 'all' | AuthoringMode)}
                         triggerClassName="min-h-[36px] py-1"
+                        showCheckmark={false}
+                        menuWidth="auto"
                       />
                     </div>
 
@@ -876,6 +878,8 @@ export function WorkspaceHome({
                         options={statusOptionsWithCounts}
                         onChange={setFilterStatus}
                         triggerClassName="min-h-[36px] py-1"
+                        showCheckmark={false}
+                        menuWidth="auto"
                       />
                     </div>
 
@@ -887,6 +891,8 @@ export function WorkspaceHome({
                         options={SORT_OPTIONS}
                         onChange={(v) => setSortBy(v as WorkspaceSortKey)}
                         triggerClassName="min-h-[36px] py-1"
+                        showCheckmark={false}
+                        menuWidth="match"
                       />
                     </div>
                   </div>

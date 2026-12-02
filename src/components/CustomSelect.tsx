@@ -22,6 +22,8 @@ interface CustomSelectProps {
   listboxClassName?: string;
   renderValue?: (option: SelectOption | undefined) => string;
   isValueHighlighted?: boolean;
+  showCheckmark?: boolean;
+  menuWidth?: 'match' | 'auto';
 }
 
 export function CustomSelect({
@@ -37,6 +39,8 @@ export function CustomSelect({
   listboxClassName = '',
   renderValue,
   isValueHighlighted = false,
+  showCheckmark = true,
+  menuWidth = 'match',
 }: CustomSelectProps) {
   const [open, setOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -149,7 +153,11 @@ export function CustomSelect({
           role="listbox"
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
-          className={`absolute left-0 right-0 top-full mt-space-1 z-40 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_8px_24px_rgba(15,23,42,0.08)] py-space-1 max-h-60 overflow-y-auto ${listboxClassName}`}
+          className={`absolute top-full mt-1 z-40 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5 max-h-64 overflow-y-auto ${
+            menuWidth === 'auto'
+              ? 'left-1/2 -translate-x-1/2 min-w-full w-max max-w-[calc(100vw-16px)]'
+              : 'left-0 right-0'
+          } ${listboxClassName}`}
         >
           {options.map((opt, idx) => {
             const isSelected = opt.value === value;
@@ -162,9 +170,9 @@ export function CustomSelect({
                 aria-selected={isSelected}
                 onClick={() => handleSelect(opt)}
                 onMouseEnter={() => setActiveIdx(idx)}
-                className={`min-h-space-11 md:min-h-[30px] px-space-3 py-1.5 text-body-md cursor-pointer flex items-center justify-between gap-space-2 ${
+                className={`min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm text-body-md cursor-pointer flex items-center justify-between gap-space-3 whitespace-nowrap transition-colors duration-state-change ${
                   isSelected
-                    ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                    ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary font-medium'
                     : isActive
                       ? 'bg-light-surface-tint/60 dark:bg-dark-surface-tint/60 text-light-on-surface dark:text-dark-on-surface'
                       : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
@@ -189,7 +197,7 @@ export function CustomSelect({
                       {opt.badgeCount}
                     </span>
                   )}
-                  {isSelected && (
+                  {showCheckmark && isSelected && (
                     <CheckIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
                   )}
                 </span>
