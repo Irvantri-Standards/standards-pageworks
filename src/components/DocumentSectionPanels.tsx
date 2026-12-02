@@ -305,6 +305,7 @@ export function DocumentSectionPanels({
   if (activeSection.type === 'revisions') {
     return (
       <RevisionHistoryPanel
+        cover={cover}
         revisionRows={revisionRows}
         onChangeRevisionRows={onChangeRevisionRows}
         revIncludePdf={revIncludePdf}

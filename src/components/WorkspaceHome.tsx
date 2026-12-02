@@ -42,11 +42,8 @@ import {
 } from '../utils/workspaceSelection';
 import { CustomSelect } from './CustomSelect';
 import {
-  ArrowRightIcon,
   CheckIcon,
   ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   DocumentIcon,
   DuplicateIcon,
   EllipsisVerticalIcon,
@@ -59,7 +56,9 @@ import {
   UploadIcon,
 } from './Icons';
 import { StatusBadge } from './StatusBadge';
+import { WorkspaceContextMenu, WorkspaceRowContextMenu } from './WorkspaceContextMenu';
 import { WorkspacePreviewRail } from './WorkspacePreviewRail';
+import { WorkspaceSidebarRail } from './WorkspaceSidebarRail';
 
 interface WorkspaceHomeProps {
   items: WorkspaceItem[];
@@ -75,12 +74,6 @@ interface MarqueeBox {
   top: number;
   width: number;
   height: number;
-}
-
-interface RowContextMenu {
-  left: number;
-  top: number;
-  targetIds: string[];
 }
 
 const STATUS_OPTIONS = [
@@ -126,12 +119,11 @@ export function WorkspaceHome({
   const [leftAutoHide, setLeftAutoHide] = useState<boolean>(
     () => loadWorkspacePanelPrefs().leftAutoHide
   );
-  const [leftHoverOpen, setLeftHoverOpen] = useState(false);
 
   // File-explorer selection state (empty on load -> right panel hidden until selected)
   const [selection, setSelection] = useState<ExplorerSelectionState>(() => clearSelection());
   const [marqueeBox, setMarqueeBox] = useState<MarqueeBox | null>(null);
-  const [contextMenu, setContextMenu] = useState<RowContextMenu | null>(null);
+  const [contextMenu, setContextMenu] = useState<WorkspaceRowContextMenu | null>(null);
 
   const [newMenuOpen, setNewMenuOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -722,200 +714,17 @@ export function WorkspaceHome({
 
       {/* Main Workspace with Auto-Hide Left Rail & Auto-Shown Right Inspector */}
       <div className="flex-1 flex min-h-0 overflow-hidden relative">
-        {/* Edge hover hotzone when left panel is auto-hidden */}
-        {leftAutoHide && (
-          <div
-            id="workspace-left-edge-trigger"
-            aria-hidden="true"
-            onMouseEnter={() => setLeftHoverOpen(true)}
-            className="hidden lg:block absolute inset-y-0 left-0 w-4 z-20"
-          />
-        )}
-
-        {/* Left Navigation & Filter Rail (Auto-hideable + Resizable + Persisted) */}
-        <aside
-          id="workspace-left-rail"
-          aria-label="Workspace navigation and filters"
-          onMouseLeave={() => {
-            if (leftAutoHide) setLeftHoverOpen(false);
-          }}
-          onFocus={() => {
-            if (leftAutoHide) setLeftHoverOpen(true);
-          }}
-          style={{ width: `${leftWidth}px` }}
-          className={`chrome-rail hidden lg:flex shrink-0 bg-light-surface dark:bg-dark-surface border-r border-border-subtle dark:border-dark-surface-muted flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
-            leftAutoHide
-              ? `absolute inset-y-0 left-0 z-30 shadow-[0_12px_32px_rgba(15,23,42,0.14)] ${
-                  leftHoverOpen ? 'translate-x-0' : '-translate-x-full'
-                }`
-              : ''
-          }`}
-        >
-          <div className="shrink-0 px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
-            <div className="flex items-center gap-space-2 px-space-2 min-w-0">
-              <span className="text-label-lg text-light-deep dark:text-dark-deep truncate">
-                Workspace
-              </span>
-              <span className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0">
-                {stats.total}
-              </span>
-            </div>
-            <button
-              id="btn-toggle-workspace-rail"
-              type="button"
-              onClick={() => {
-                setLeftHoverOpen(false);
-                setLeftAutoHide((prev) => !prev);
-              }}
-              aria-label="Auto-hide workspace panel"
-              aria-pressed={leftAutoHide}
-              title={leftAutoHide ? 'Pin workspace panel' : 'Auto-hide workspace panel'}
-              className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] rounded-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0 ${
-                leftAutoHide
-                  ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-                  : 'text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
-              }`}
-            >
-              {leftAutoHide ? (
-                <ChevronRightIcon className="w-4 h-4" />
-              ) : (
-                <ChevronLeftIcon className="w-4 h-4" />
-              )}
-            </button>
-          </div>
-
-          <div className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-4">
-            {/* Library Views */}
-            <nav aria-label="Library format views">
-              <p className="px-space-2 pb-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                Library
-              </p>
-              <ul className="flex flex-col gap-0.5" role="list">
-                {(
-                  [
-                    { value: 'all', label: 'All items', count: stats.total },
-                    {
-                      value: 'Formal Document',
-                      label: 'Formal Documents',
-                      count: stats.formalCount,
-                    },
-                    {
-                      value: '16:9 Presentation',
-                      label: '16:9 Presentations',
-                      count: stats.deckCount,
-                    },
-                  ] as const
-                ).map((tab) => {
-                  const active = filterMode === tab.value;
-                  return (
-                    <li key={tab.value}>
-                      <button
-                        type="button"
-                        aria-current={active ? 'page' : undefined}
-                        onClick={() => setFilterMode(tab.value)}
-                        className={`w-full min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] ${
-                          active
-                            ? 'bg-light-surface-tint/70 dark:bg-dark-surface-tint/70 text-light-primary dark:text-dark-primary font-semibold'
-                            : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
-                        }`}
-                      >
-                        <span className="text-body-md truncate">{tab.label}</span>
-                        <span className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0">
-                          {tab.count}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-
-            {/* Lifecycle Status Filters */}
-            <nav aria-label="Filter by lifecycle status">
-              <div className="px-space-2 pb-1 flex items-center justify-between gap-space-2">
-                <p className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                  Status
-                </p>
-                {filterStatus !== 'all' && (
-                  <button
-                    type="button"
-                    onClick={() => setFilterStatus('all')}
-                    className="text-label-sm text-light-primary dark:text-dark-primary hover:underline"
-                  >
-                    Clear
-                  </button>
-                )}
-              </div>
-              <ul className="flex flex-col gap-0.5" role="list">
-                {(
-                  [
-                    'Approved',
-                    'In Review',
-                    'Draft',
-                    ...(stats.statusCounts.Planned > 0 ? ['Planned'] : []),
-                    ...(stats.statusCounts['Sync Required'] > 0 ? ['Sync Required'] : []),
-                    ...(stats.statusCounts.Deprecated > 0 ? ['Deprecated'] : []),
-                  ] as string[]
-                ).map((statusName) => {
-                  const active = filterStatus === statusName;
-                  const count = stats.statusCounts[statusName] || 0;
-                  return (
-                    <li key={statusName}>
-                      <button
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() =>
-                          setFilterStatus((prev) => (prev === statusName ? 'all' : statusName))
-                        }
-                        className={`w-full min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] ${
-                          active
-                            ? 'bg-light-surface-tint/70 dark:bg-dark-surface-tint/70 text-light-primary dark:text-dark-primary font-semibold'
-                            : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
-                        }`}
-                      >
-                        <span className="text-body-md truncate">{statusName}</span>
-                        <span className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0">
-                          {count}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-
-            {/* Starter Samples */}
-            <section aria-label="Starter samples">
-              <p className="px-space-2 pb-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                Starter samples
-              </p>
-              <div className="flex flex-col gap-0.5">
-                <button
-                  type="button"
-                  onClick={() => handleLoadSample('Formal Document')}
-                  className="w-full min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm flex items-center justify-between gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change"
-                >
-                  <span className="truncate">Governance Guide</span>
-                  <span className="font-code text-code-md text-text-muted shrink-0">
-                    A4
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleLoadSample('16:9 Presentation')}
-                  className="w-full min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm flex items-center justify-between gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change"
-                >
-                  <span className="truncate">Governance Briefing</span>
-                  <span className="font-code text-code-md text-text-muted shrink-0">
-                    16:9
-                  </span>
-                </button>
-              </div>
-            </section>
-          </div>
-
-        </aside>
-
+        <WorkspaceSidebarRail
+          leftWidth={leftWidth}
+          leftAutoHide={leftAutoHide}
+          onToggleAutoHide={() => setLeftAutoHide((prev) => !prev)}
+          stats={stats}
+          filterMode={filterMode}
+          onChangeFilterMode={setFilterMode}
+          filterStatus={filterStatus}
+          onChangeFilterStatus={setFilterStatus}
+          onLoadSample={handleLoadSample}
+        />
         {/* Vertical Resizer when Left Panel is Docked */}
         {!leftAutoHide && (
           <div
@@ -1470,92 +1279,16 @@ export function WorkspaceHome({
       </div>
 
 
-      {/* File-Explorer Row Context Menu */}
-      {contextMenu && (() => {
-        const targetItems = contextMenu.targetIds
-          .map((id) => items.find((it) => it.id === id))
-          .filter((it): it is WorkspaceItem => Boolean(it));
-        if (targetItems.length === 0) return null;
-        const isMulti = targetItems.length > 1;
-
-        return (
-          <div
-            ref={contextMenuRef}
-            id="workspace-row-context-menu"
-            role="menu"
-            aria-label={
-              isMulti
-                ? `Actions for ${targetItems.length} selected documents`
-                : `Actions for ${targetItems[0].title || 'document'}`
-            }
-            style={{ left: `${contextMenu.left}px`, top: `${contextMenu.top}px` }}
-            className="fixed z-50 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_12px_32px_rgba(15,23,42,0.16)] p-space-1 flex flex-col"
-          >
-            {isMulti && (
-              <p className="px-2.5 py-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums">
-                {targetItems.length} selected
-              </p>
-            )}
-
-            {!isMulti && (
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  setContextMenu(null);
-                  onOpenItem(targetItems[0]);
-                }}
-                className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary whitespace-nowrap"
-              >
-                <ArrowRightIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-                <span>Open in Editor</span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setContextMenu(null);
-                handleDuplicateItems(targetItems);
-              }}
-              className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary whitespace-nowrap"
-            >
-              <DuplicateIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-              <span>{isMulti ? `Duplicate (${targetItems.length})` : 'Duplicate'}</span>
-            </button>
-
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setContextMenu(null);
-                handleExportItemsJson(targetItems);
-              }}
-              className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary whitespace-nowrap"
-            >
-              <DocumentIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-              <span>{isMulti ? `Export JSON (${targetItems.length})` : 'Export JSON'}</span>
-            </button>
-
-            <div className="my-1 border-t border-border-subtle dark:border-dark-surface-muted" />
-
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setContextMenu(null);
-                handleDeleteItems(targetItems);
-              }}
-              className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-danger dark:focus-visible:outline-dark-danger whitespace-nowrap"
-            >
-              <TrashIcon className="w-4 h-4" />
-              <span>{isMulti ? `Delete (${targetItems.length})` : 'Delete'}</span>
-            </button>
-          </div>
-        );
-      })()}
-
+      <WorkspaceContextMenu
+        contextMenu={contextMenu}
+        contextMenuRef={contextMenuRef}
+        items={items}
+        onClose={() => setContextMenu(null)}
+        onOpenItem={onOpenItem}
+        onDuplicateItems={handleDuplicateItems}
+        onExportItemsJson={handleExportItemsJson}
+        onDeleteItems={handleDeleteItems}
+      />
       {/* Window-wide Drag & Drop Import Overlay */}
       {isDragOver && (
         <div

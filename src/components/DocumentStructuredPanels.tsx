@@ -4,6 +4,7 @@ import {
   ConfirmDialogConfig,
   ContentsSettings,
   DistributionRow,
+  DocumentCover,
   RevisionRow,
 } from '../types/pageworks';
 import { CustomSelect } from './CustomSelect';
@@ -289,6 +290,7 @@ export function ContentsSettingsPanel({
 }
 
 interface RevisionHistoryPanelProps {
+  cover: DocumentCover;
   revisionRows: RevisionRow[];
   onChangeRevisionRows: (rows: RevisionRow[]) => void;
   revIncludePdf: boolean;
@@ -297,6 +299,7 @@ interface RevisionHistoryPanelProps {
 }
 
 export function RevisionHistoryPanel({
+  cover,
   revisionRows,
   onChangeRevisionRows,
   revIncludePdf,

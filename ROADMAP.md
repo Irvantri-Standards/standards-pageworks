@@ -21,7 +21,8 @@
 - [x] Code-split `DocumentEditor`, `PresentationEditor`, and `pdfFinish` (`pdf-lib`) via dynamic imports (`App.tsx`, `ExportDialog.tsx`, `PresentationEditor.tsx`) to shrink the initial JS bundle.
 - [x] Modularize `PresentationEditor.tsx` by extracting `SlideSheetBody.tsx` and `PresentationExportDialog.tsx` without changing visual output.
 - [x] Modularize `DocumentSectionPanels.tsx` by extracting `DocumentCoverPanel.tsx` and `DocumentStructuredPanels.tsx` without changing visual output.
-- [ ] Modularize remaining oversized UI components (`WorkspaceHome.tsx`, `DocumentEditor.tsx`, `A4PreviewPane.tsx`, `ExportDialog.tsx`) into focused sub-components without changing visual output.
+- [x] Modularize `WorkspaceHome.tsx` by extracting `WorkspaceSidebarRail.tsx` and `WorkspaceContextMenu.tsx` without changing visual output.
+- [ ] Modularize remaining oversized UI components (`DocumentEditor.tsx`, `A4PreviewPane.tsx`, `ExportDialog.tsx`) into focused sub-components without changing visual output.
 
 ---
 
