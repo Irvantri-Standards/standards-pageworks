@@ -15,6 +15,7 @@ import {
   triggerScopedPrint,
 } from '../utils/exportFiles';
 import { finishPdfBytes } from '../utils/pdfFinish';
+import { parseSlideComparisonTable } from '../utils/markdownInline';
 import { countWordsInText, runPresentationPreflight } from '../utils/preflight';
 import { formatTimestamp, savePresentationItem } from '../utils/storage';
 import { getThemeTooltip } from '../utils/theme';
@@ -154,27 +155,50 @@ function SlideSheetBody({
   }
 
   if (slide.layout === 'Comparison Table') {
-    const rows = lines.map((l) => l.split('|').map((c) => c.trim()));
+    const parsed = parseSlideComparisonTable(lines);
+    const isTwoCol = (parsed?.headers.length ?? 0) === 2;
     return (
       <div className="flex-1 flex flex-col gap-space-6">
         <h2 className="font-headline text-headline-lg text-light-deep">{slide.title}</h2>
-        <div className="border border-border-subtle rounded-md overflow-hidden">
-          {rows.map((cells, rIdx) => (
-            <div
-              key={rIdx}
-              className={`grid grid-cols-2 px-space-5 py-space-3 text-body-lg ${
-                rIdx === 0
-                  ? 'bg-light-surface-muted font-semibold text-light-deep'
-                  : 'border-t border-border-subtle text-light-on-surface'
-              }`}
-            >
-              <span>{cells[0] || '—'}</span>
-              <span className="font-code text-code-md text-right">
-                {cells.slice(1).join(' · ') || '—'}
-              </span>
-            </div>
-          ))}
-        </div>
+        {parsed && (
+          <div className="border border-border-subtle rounded-md overflow-hidden">
+            <table className="w-full border-collapse text-body-lg">
+              <thead>
+                <tr className="bg-light-surface-muted text-light-deep font-semibold">
+                  {parsed.headers.map((header, cIdx) => (
+                    <th
+                      key={cIdx}
+                      scope="col"
+                      className={`px-space-5 py-space-3 ${
+                        isTwoCol && cIdx === 1 ? 'text-right' : 'text-left'
+                      }`}
+                    >
+                      {header}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {parsed.rows.map((cells, rIdx) => (
+                  <tr key={rIdx} className="border-t border-border-subtle text-light-on-surface">
+                    {cells.map((cell, cIdx) => (
+                      <td
+                        key={cIdx}
+                        className={`px-space-5 py-space-3 align-top ${
+                          isTwoCol && cIdx === 1
+                            ? 'font-code text-code-md text-right tabular-nums'
+                            : 'text-left'
+                        }`}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     );
   }

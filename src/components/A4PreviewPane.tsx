@@ -6,6 +6,7 @@ import {
   DocumentSection,
   RevisionRow,
 } from '../types/pageworks';
+import { parseStandaloneImageLine, tokenizeInlineMarkdown } from '../utils/markdownInline';
 import { parseMarkdownTableLines, TableColumnAlign } from '../utils/markdownTable';
 import { CustomSelect } from './CustomSelect';
 import { ChevronLeftIcon, ChevronRightIcon } from './Icons';
@@ -46,32 +47,39 @@ const ZOOM_OPTIONS = [
 ];
 
 function renderInlineMarkdown(text: string): React.ReactNode[] {
-  const cleaned = text.replace(/\{#[A-Za-z0-9_-]+\}/g, '');
-  const parts: React.ReactNode[] = [];
-  const regex = /\*\*([^*]+)\*\*|\[([^\]]*)\]\(#([A-Za-z0-9_-]+)(?:\s+"[^"]*")?\)/g;
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
-  let keyIdx = 0;
-
-  while ((match = regex.exec(cleaned)) !== null) {
-    if (match.index > lastIndex) {
-      parts.push(cleaned.slice(lastIndex, match.index));
+  return tokenizeInlineMarkdown(text).map((tok, idx) => {
+    if (tok.kind === 'strong') {
+      return <strong key={`b-${idx}`}>{tok.text}</strong>;
     }
-    if (match[1] !== undefined) {
-      parts.push(<strong key={`b-${keyIdx++}`}>{match[1]}</strong>);
-    } else if (match[3] !== undefined) {
-      parts.push(
-        <span key={`xr-${keyIdx++}`} className="text-light-primary underline">
-          {match[2] ? match[2] : `[${match[3]}]`}
+    if (tok.kind === 'em') {
+      return <em key={`em-${idx}`}>{tok.text}</em>;
+    }
+    if (tok.kind === 'code') {
+      return (
+        <code
+          key={`cd-${idx}`}
+          className="px-1 py-0.5 rounded-sm bg-light-surface-muted font-code text-code-md text-light-deep"
+        >
+          {tok.text}
+        </code>
+      );
+    }
+    if (tok.kind === 'xref') {
+      return (
+        <span key={`xr-${idx}`} className="text-light-primary underline">
+          {tok.label}
         </span>
       );
     }
-    lastIndex = regex.lastIndex;
-  }
-  if (lastIndex < cleaned.length) {
-    parts.push(cleaned.slice(lastIndex));
-  }
-  return parts;
+    if (tok.kind === 'footnote') {
+      return (
+        <sup key={`fn-${idx}`} className="font-code text-label-sm text-light-primary">
+          [{tok.id}]
+        </sup>
+      );
+    }
+    return <React.Fragment key={`t-${idx}`}>{tok.text}</React.Fragment>;
+  });
 }
 
 export function renderMarkdownToA4Nodes(md: string): React.ReactNode[] {
@@ -249,6 +257,30 @@ export function renderMarkdownToA4Nodes(md: string): React.ReactNode[] {
       continue;
     }
 
+    const imgBlock = parseStandaloneImageLine(trimmed);
+    if (imgBlock) {
+      nodes.push(
+        <figure key={`blk-${blockKey++}`} className="flex flex-col gap-space-1 my-space-1">
+          {imgBlock.isAllowedLocal ? (
+            <img
+              src={imgBlock.src}
+              alt={imgBlock.alt || 'Embedded figure'}
+              className="max-h-64 max-w-full object-contain rounded-sm border border-border-subtle bg-light-surface-muted self-start"
+            />
+          ) : (
+            <div className="p-space-3 bg-light-warning-bg border border-status-warning/25 rounded-sm text-body-md text-light-on-warning-bg">
+              Remote figure blocked (E05 §5.6.2): {imgBlock.alt || imgBlock.src}
+            </div>
+          )}
+          {imgBlock.alt && (
+            <figcaption className="text-label-sm text-text-muted">{imgBlock.alt}</figcaption>
+          )}
+        </figure>
+      );
+      i += 1;
+      continue;
+    }
+
     const chkM = /^-\s+\[([ xX])\]\s+(.+)$/.exec(trimmed);
     if (chkM) {
       const checked = chkM[1].toLowerCase() === 'x';
@@ -262,6 +294,48 @@ export function renderMarkdownToA4Nodes(md: string): React.ReactNode[] {
         </p>
       );
       i += 1;
+      continue;
+    }
+
+    if (/^[-*]\s+\S/.test(trimmed)) {
+      const items: string[] = [];
+      while (
+        i < lines.length &&
+        /^[-*]\s+\S/.test(lines[i].trim()) &&
+        !/^-\s+\[([ xX])\]\s+/.test(lines[i].trim())
+      ) {
+        items.push(lines[i].trim().replace(/^[-*]\s+/, ''));
+        i += 1;
+      }
+      nodes.push(
+        <ul
+          key={`blk-${blockKey++}`}
+          className="list-disc pl-space-5 flex flex-col gap-space-1 text-body-lg text-light-on-surface"
+        >
+          {items.map((itemText, idx) => (
+            <li key={idx}>{renderInlineMarkdown(itemText)}</li>
+          ))}
+        </ul>
+      );
+      continue;
+    }
+
+    if (/^\d+[.)]\s+\S/.test(trimmed)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\d+[.)]\s+\S/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^\d+[.)]\s+/, ''));
+        i += 1;
+      }
+      nodes.push(
+        <ol
+          key={`blk-${blockKey++}`}
+          className="list-decimal pl-space-5 flex flex-col gap-space-1 text-body-lg text-light-on-surface"
+        >
+          {items.map((itemText, idx) => (
+            <li key={idx}>{renderInlineMarkdown(itemText)}</li>
+          ))}
+        </ol>
+      );
       continue;
     }
 
