@@ -13,8 +13,8 @@
 
 Resolve the five data-integrity, rendering, and validation bugs identified in the static audit:
 
-- [ ] **BUG-01**: Fix storage identity collision on duplicated documents/decks (`cloneWorkspaceItem` in `src/components/WorkspaceHome.tsx` + lookup-by-code fallback in `src/utils/storage.ts`).
-- [ ] **BUG-02**: Fix deleted Formal Document resurrection from `DRAFT_KEY` when reloading the library (`src/utils/storage.ts` + deletion handlers in `src/components/WorkspaceHome.tsx`).
+- [x] **BUG-01**: Fix storage identity collision on duplicated documents/decks (`cloneWorkspaceItem` in `src/components/WorkspaceHome.tsx` + lookup-by-code fallback in `src/utils/storage.ts`).
+- [x] **BUG-02**: Fix deleted Formal Document resurrection from `DRAFT_KEY` when reloading the library (`src/utils/storage.ts` + deletion handlers in `src/components/WorkspaceHome.tsx`).
 - [ ] **BUG-03**: Fix A4 Markdown table headers and multi-column rendering (`renderMarkdownToA4Nodes` in `src/components/A4PreviewPane.tsx`).
 - [ ] **BUG-04**: Validate revision history row calendar dates using `isValidCalendarIsoDate` instead of regex-only `ISO_DATE_RE` (`src/utils/preflight.ts`).
 - [ ] **BUG-05**: Validate imported JSON payloads strictly (reject malformed or unsupported files with clear user-facing errors instead of silent fallback defaults) and surface `localStorage` quota errors (`src/utils/storage.ts`).
@@ -35,10 +35,10 @@ Resolve the five data-integrity, rendering, and validation bugs identified in th
 
 Track each stabilization item individually across focused handoffs:
 
-- [ ] **BUG-01 — Duplicated item storage identity collision**
+- [x] **BUG-01 — Duplicated item storage identity collision**
   - **Files**: `src/components/WorkspaceHome.tsx` (`cloneWorkspaceItem`), `src/utils/storage.ts` (`loadWorkspaceLibrary`, `saveActiveFormalDraft`, `savePresentationItem`)
   - **Issue**: `saveActiveFormalDraft`, `savePresentationItem`, and `loadWorkspaceLibrary` match items by `it.id === docId` **or** `(it.mode === ... && it.code === code)`. Duplicated items sharing or inheriting a code (or matching an existing code) can overwrite another document/deck in storage.
-- [ ] **BUG-02 — Deleted Formal Document resurrection from `DRAFT_KEY`**
+- [x] **BUG-02 — Deleted Formal Document resurrection from `DRAFT_KEY`**
   - **Files**: `src/utils/storage.ts` (`DRAFT_KEY`, `loadWorkspaceLibrary`), `src/components/WorkspaceHome.tsx` (`handleDeleteItems`)
   - **Issue**: Deleting the last-opened Formal Document removes it from `LIBRARY_KEY`, but `DRAFT_KEY` (`pageworks-formal-doc-draft-v1`) is not cleared, causing `loadWorkspaceLibrary()` to re-insert the deleted document on reload or next editor save.
 - [ ] **BUG-03 — A4 Markdown table header & multi-column rendering**

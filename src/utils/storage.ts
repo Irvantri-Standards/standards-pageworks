@@ -12,6 +12,26 @@ export const LIBRARY_KEY = 'pageworks-workspace-library-v1';
 export const DRAFT_KEY = 'pageworks-formal-doc-draft-v1';
 export const PALETTE_MRU_KEY = 'pageworks-palette-mru-v1';
 
+export function generateUniqueCopyCode(
+  baseCode: string,
+  existingCodes: Iterable<string>
+): string {
+  const normalizedBase =
+    (baseCode || 'DOC').trim().replace(/-COPY(?:-\d+)?$/i, '') || 'DOC';
+  const used = new Set(
+    Array.from(existingCodes, (c) => String(c || '').trim().toLowerCase()).filter(Boolean)
+  );
+  const firstCandidate = `${normalizedBase}-COPY`;
+  if (!used.has(firstCandidate.toLowerCase())) {
+    return firstCandidate;
+  }
+  let n = 2;
+  while (used.has(`${normalizedBase}-COPY-${n}`.toLowerCase())) {
+    n += 1;
+  }
+  return `${normalizedBase}-COPY-${n}`;
+}
+
 export function formatTimestamp(iso?: string): string {
   if (!iso) return '—';
   try {
@@ -360,6 +380,7 @@ export function buildFormalDraftForItem(item: WorkspaceItem): FormalDocumentDraf
 export function loadWorkspaceLibrary(): WorkspaceItem[] {
   const nowIso = new Date().toISOString();
   const items: WorkspaceItem[] = [];
+  if (typeof localStorage === 'undefined') return items;
   try {
     const rawLib = localStorage.getItem(LIBRARY_KEY);
     if (rawLib) {
@@ -388,10 +409,7 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
       const status = (draft?.cover?.['cov-status'] || 'Draft').trim();
       const createdAt = draft?.createdAt || nowIso;
       const updatedAt = draft?.updatedAt || nowIso;
-      const existingIdx = items.findIndex(
-        (it) =>
-          (it.id && it.id === docId) || (it.mode === 'Formal Document' && it.code === code)
-      );
+      const existingIdx = items.findIndex((it) => Boolean(it.id && it.id === docId));
       if (existingIdx >= 0) {
         items[existingIdx] = {
           ...items[existingIdx],
@@ -426,7 +444,19 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
 
 export function saveWorkspaceLibrary(items: WorkspaceItem[]): void {
   try {
+    if (typeof localStorage === 'undefined') return;
     localStorage.setItem(LIBRARY_KEY, JSON.stringify(items));
+    const rawDraft = localStorage.getItem(DRAFT_KEY);
+    if (rawDraft) {
+      try {
+        const parsedDraft = JSON.parse(rawDraft) as Partial<FormalDocumentDraft>;
+        if (!parsedDraft?.docId || !items.some((it) => it.id === parsedDraft.docId)) {
+          localStorage.removeItem(DRAFT_KEY);
+        }
+      } catch {
+        localStorage.removeItem(DRAFT_KEY);
+      }
+    }
   } catch {
     // ignore
   }
@@ -438,7 +468,9 @@ export function saveActiveFormalDraft(draft: FormalDocumentDraft): WorkspaceItem
     updatedAt: new Date().toISOString(),
   };
   try {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+    }
   } catch {
     // ignore
   }
@@ -448,11 +480,7 @@ export function saveActiveFormalDraft(draft: FormalDocumentDraft): WorkspaceItem
   const title = (payload.cover['cov-title'] || 'Untitled Document').trim();
   const status = (payload.cover['cov-status'] || 'Draft').trim();
 
-  const idx = lib.findIndex(
-    (it) =>
-      (it.id && it.id === payload.docId) ||
-      (it.mode === 'Formal Document' && it.code === code)
-  );
+  const idx = lib.findIndex((it) => Boolean(it.id && it.id === payload.docId));
 
   if (idx >= 0) {
     lib[idx] = {
@@ -489,9 +517,7 @@ export function savePresentationItem(deck: PresentationDraft): WorkspaceItem[] {
     updatedAt: new Date().toISOString(),
   };
   const lib = loadWorkspaceLibrary();
-  const idx = lib.findIndex(
-    (it) => it.id === updated.docId || (it.mode === '16:9 Presentation' && it.code === updated.code)
-  );
+  const idx = lib.findIndex((it) => it.id === updated.docId);
   if (idx >= 0) {
     lib[idx] = {
       ...lib[idx],

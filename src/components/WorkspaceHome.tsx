@@ -15,6 +15,7 @@ import {
   createSampleFormalDocument,
   createSamplePresentation,
   formatTimestamp,
+  generateUniqueCopyCode,
   parseImportedFiles,
 } from '../utils/storage';
 import { downloadJsonFile, sanitizeFilenamePart } from '../utils/exportFiles';
@@ -544,13 +545,17 @@ export function WorkspaceHome({
   const cloneWorkspaceItem = (
     item: WorkspaceItem,
     nowIso: string,
-    uniqueSuffix: number
+    uniqueSuffix: number,
+    usedCodes: Set<string>
   ): WorkspaceItem => {
     const newId = `doc-${Date.now()}-${uniqueSuffix}`;
     const cloned: WorkspaceItem = JSON.parse(JSON.stringify(item));
     const baseTitle = String(item.title || 'Untitled').trim();
     const copyTitle = `${baseTitle} (Copy)`;
+    const copyCode = generateUniqueCopyCode(item.code || 'DOC', usedCodes);
+    usedCodes.add(copyCode);
     cloned.id = newId;
+    cloned.code = copyCode;
     cloned.title = copyTitle;
     cloned.status = 'Draft';
     cloned.createdAt = nowIso;
@@ -560,12 +565,14 @@ export function WorkspaceHome({
       cloned.draft.createdAt = nowIso;
       cloned.draft.updatedAt = nowIso;
       if (cloned.draft.cover) {
+        cloned.draft.cover['cov-id'] = copyCode;
         cloned.draft.cover['cov-title'] = copyTitle;
         cloned.draft.cover['cov-status'] = 'Draft';
       }
     }
     if (cloned.presentation) {
       cloned.presentation.docId = newId;
+      cloned.presentation.code = copyCode;
       cloned.presentation.title = copyTitle;
       cloned.presentation.status = 'Draft';
       cloned.presentation.createdAt = nowIso;
@@ -578,7 +585,8 @@ export function WorkspaceHome({
     const item = items[idx];
     if (!item) return;
     const nowIso = new Date().toISOString();
-    const cloned = cloneWorkspaceItem(item, nowIso, 1);
+    const usedCodes = new Set(items.map((it) => it.code));
+    const cloned = cloneWorkspaceItem(item, nowIso, 1, usedCodes);
     const next = [...items];
     next.splice(idx + 1, 0, cloned);
     setSelection({ selectedIds: new Set([cloned.id]), anchorId: cloned.id });
@@ -596,7 +604,8 @@ export function WorkspaceHome({
       }
     }
     const nowIso = new Date().toISOString();
-    const clones = targets.map((doc, i) => cloneWorkspaceItem(doc, nowIso, i + 1));
+    const usedCodes = new Set(items.map((it) => it.code));
+    const clones = targets.map((doc, i) => cloneWorkspaceItem(doc, nowIso, i + 1, usedCodes));
     const next = [...clones, ...items];
     setSelection({
       selectedIds: new Set(clones.map((c) => c.id)),
