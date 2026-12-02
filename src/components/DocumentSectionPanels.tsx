@@ -8,16 +8,20 @@ import {
   DocumentSection,
   RevisionRow,
 } from '../types/pageworks';
-import { CustomSelect } from './CustomSelect';
+import { DocumentCoverPanel } from './DocumentCoverPanel';
+import {
+  BackpageSettingsPanel,
+  ContentsSettingsPanel,
+  DistributionListPanel,
+  RevisionHistoryPanel,
+} from './DocumentStructuredPanels';
 import {
   InformationCircleIcon,
   LinkIcon,
-  ListBulletIcon,
   NumberedListIcon,
   PencilIcon,
   PlusIcon,
   TableCellsIcon,
-  TrashIcon,
 } from './Icons';
 
 interface DocumentSectionPanelsProps {
@@ -43,24 +47,6 @@ interface DocumentSectionPanelsProps {
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
   onRequestConfirm: (config: ConfirmDialogConfig) => void;
 }
-
-const STATUS_OPTIONS = [
-  { value: 'Planned', label: 'Planned' },
-  { value: 'Draft', label: 'Draft' },
-  { value: 'In Review', label: 'In Review' },
-  { value: 'Approved', label: 'Approved' },
-  { value: 'Sync Required', label: 'Sync Required' },
-  { value: 'Deprecated', label: 'Deprecated' },
-];
-
-const TOC_DEPTH_OPTIONS = [
-  {
-    value: 'Chapters & H2 sections (E05 default)',
-    label: 'Chapters & H2 sections (E05 default)',
-  },
-  { value: 'Chapters only (H1)', label: 'Chapters only (H1)' },
-  { value: 'Full depth (H1–H3)', label: 'Full depth (H1–H3)' },
-];
 
 const SLASH_SNIPPETS: Record<string, string> = {
   table:
@@ -287,722 +273,53 @@ export function DocumentSectionPanels({
 
   if (activeSection.type === 'form') {
     return (
-      <div
-        id="cover-form-panel"
-        className="mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-space-5"
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-4">
-          <div className="sm:col-span-2 flex flex-col gap-space-1">
-            <label
-              htmlFor="cov-title"
-              className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
-            >
-              Document title
-            </label>
-            <input
-              id="cov-title"
-              type="text"
-              value={cover['cov-title']}
-              onChange={(e) => onChangeCover({ ...cover, 'cov-title': e.target.value })}
-              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
-            />
-          </div>
-
-          <div className="sm:col-span-2 flex flex-col gap-space-1">
-            <label
-              htmlFor="cov-subtitle"
-              className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
-            >
-              Subtitle
-            </label>
-            <input
-              id="cov-subtitle"
-              type="text"
-              value={cover['cov-subtitle']}
-              onChange={(e) => onChangeCover({ ...cover, 'cov-subtitle': e.target.value })}
-              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
-            />
-          </div>
-
-          <div className="flex flex-col gap-space-1">
-            <label
-              htmlFor="cov-id"
-              className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
-            >
-              Code
-            </label>
-            <input
-              id="cov-id"
-              type="text"
-              value={cover['cov-id']}
-              onChange={(e) => onChangeCover({ ...cover, 'cov-id': e.target.value })}
-              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
-            />
-          </div>
-
-          <div className="flex flex-col gap-space-1">
-            <label
-              htmlFor="cov-version"
-              className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
-            >
-              Version
-            </label>
-            <input
-              id="cov-version"
-              type="text"
-              value={cover['cov-version']}
-              onChange={(e) => onChangeCover({ ...cover, 'cov-version': e.target.value })}
-              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
-            />
-          </div>
-
-          <div className="flex flex-col gap-space-1 relative">
-            <span
-              id="cov-status-label"
-              className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
-            >
-              Status
-            </span>
-            <CustomSelect
-              triggerId="cov-status-trigger"
-              ariaLabelledBy="cov-status-label"
-              value={cover['cov-status']}
-              options={STATUS_OPTIONS}
-              onChange={(val) => onChangeCover({ ...cover, 'cov-status': val })}
-              triggerClassName="bg-light-canvas dark:bg-dark-canvas"
-            />
-          </div>
-
-          <div className="flex flex-col gap-space-1">
-            <label
-              htmlFor="cov-category"
-              className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
-            >
-              Category
-            </label>
-            <input
-              id="cov-category"
-              type="text"
-              placeholder="Standard, Procedure, Policy…"
-              value={cover['cov-category']}
-              onChange={(e) => onChangeCover({ ...cover, 'cov-category': e.target.value })}
-              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
-            />
-          </div>
-
-          <div className="flex flex-col gap-space-1">
-            <label
-              htmlFor="cov-date"
-              className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
-            >
-              Effective date
-            </label>
-            <input
-              id="cov-date"
-              type="text"
-              placeholder="YYYY-MM-DD"
-              value={cover['cov-date']}
-              onChange={(e) => onChangeCover({ ...cover, 'cov-date': e.target.value })}
-              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
-            />
-          </div>
-
-          <div className="flex flex-col gap-space-1">
-            <label
-              htmlFor="cov-next-review"
-              className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
-            >
-              Next review
-            </label>
-            <input
-              id="cov-next-review"
-              type="text"
-              placeholder="YYYY-MM-DD"
-              value={cover['cov-next-review']}
-              onChange={(e) =>
-                onChangeCover({ ...cover, 'cov-next-review': e.target.value })
-              }
-              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
-            />
-          </div>
-
-          <div className="flex flex-col gap-space-1">
-            <label
-              htmlFor="cov-owner"
-              className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
-            >
-              Owner
-            </label>
-            <input
-              id="cov-owner"
-              type="text"
-              value={cover['cov-owner']}
-              onChange={(e) => onChangeCover({ ...cover, 'cov-owner': e.target.value })}
-              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
-            />
-          </div>
-
-          <div className="flex flex-col gap-space-1">
-            <label
-              htmlFor="cov-approver"
-              className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
-            >
-              Approver
-            </label>
-            <input
-              id="cov-approver"
-              type="text"
-              aria-invalid={missingApprover || undefined}
-              aria-describedby={missingApprover ? 'cov-approver-error' : undefined}
-              placeholder="Full name of the Approver"
-              value={cover['cov-approver']}
-              onChange={(e) => onChangeCover({ ...cover, 'cov-approver': e.target.value })}
-              className={`min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] ${
-                missingApprover
-                  ? 'border-status-danger dark:border-dark-danger'
-                  : 'border-border-default dark:border-dark-surface-muted'
-              }`}
-            />
-            {missingApprover && (
-              <span
-                id="cov-approver-error"
-                className="text-label-lg text-status-danger dark:text-dark-danger"
-              >
-                Approver is required before export.
-              </span>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-space-1">
-            <label
-              htmlFor="cov-classification"
-              className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
-            >
-              Classification
-            </label>
-            <input
-              id="cov-classification"
-              type="text"
-              placeholder="Internal, Confidential, Public…"
-              value={cover['cov-classification']}
-              onChange={(e) =>
-                onChangeCover({ ...cover, 'cov-classification': e.target.value })
-              }
-              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
-            />
-          </div>
-
-          <div className="flex items-end pb-space-2">
-            <label className="inline-flex items-center gap-space-2 min-h-space-11 cursor-pointer">
-              <input
-                id="cov-waiver"
-                type="checkbox"
-                checked={cover['cov-waiver']}
-                onChange={(e) => onChangeCover({ ...cover, 'cov-waiver': e.target.checked })}
-                className="rounded-sm border-border-default text-light-primary focus:ring-light-primary"
-              />
-              <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                A waiver applies to this document
-              </span>
-            </label>
-          </div>
-        </div>
-      </div>
+      <DocumentCoverPanel
+        cover={cover}
+        onChangeCover={onChangeCover}
+        missingApprover={missingApprover}
+      />
     );
   }
 
   if (activeSection.type === 'distribution') {
     return (
-      <div
-        id="distribution-panel"
-        className="mx-9 flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-space-4"
-      >
-        <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
-          <div>
-            <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-              Distribution list
-            </h2>
-            <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              Controlled recipients printed on the front-matter distribution table.
-            </p>
-          </div>
-          <label className="inline-flex items-center gap-space-2 min-h-space-11 cursor-pointer">
-            <input
-              id="dist-include-pdf"
-              type="checkbox"
-              checked={distIncludePdf}
-              onChange={(e) => onToggleDistIncludePdf(e.target.checked)}
-              className="rounded-sm border-border-default text-light-primary focus:ring-light-primary"
-            />
-            <span className="text-label-lg text-light-deep dark:text-dark-deep">
-              Include in PDF
-            </span>
-          </label>
-        </div>
-
-        <div className="flex-1 min-h-0 border border-border-subtle dark:border-dark-surface-muted rounded-sm overflow-auto">
-          <table className="w-full text-left border-collapse text-body-md">
-            <thead className="sticky top-0 z-10">
-              <tr className="bg-light-canvas dark:bg-dark-canvas border-b border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                <th className="px-space-3 py-space-2">Name</th>
-                <th className="px-space-3 py-space-2">Role</th>
-                <th className="px-space-3 py-space-2">Organization</th>
-                <th className="px-space-2 py-space-2 w-10 text-right">
-                  <span className="sr-only">Actions</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border-subtle dark:divide-dark-surface-muted">
-              {distributionRows.map((row, idx) => (
-                <tr key={idx}>
-                  <td className="px-space-2 py-space-2">
-                    <input
-                      type="text"
-                      value={row.name}
-                      placeholder="Full name"
-                      aria-label="Recipient name"
-                      onChange={(e) => {
-                        const next = [...distributionRows];
-                        next[idx] = { ...next[idx], name: e.target.value };
-                        onChangeDistributionRows(next);
-                      }}
-                      className="w-full min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
-                    />
-                  </td>
-                  <td className="px-space-2 py-space-2">
-                    <input
-                      type="text"
-                      value={row.role}
-                      placeholder="Role"
-                      aria-label="Recipient role"
-                      onChange={(e) => {
-                        const next = [...distributionRows];
-                        next[idx] = { ...next[idx], role: e.target.value };
-                        onChangeDistributionRows(next);
-                      }}
-                      className="w-full min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
-                    />
-                  </td>
-                  <td className="px-space-2 py-space-2">
-                    <input
-                      type="text"
-                      value={row.org}
-                      placeholder="Organization"
-                      aria-label="Recipient organization"
-                      onChange={(e) => {
-                        const next = [...distributionRows];
-                        next[idx] = { ...next[idx], org: e.target.value };
-                        onChangeDistributionRows(next);
-                      }}
-                      className="w-full min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
-                    />
-                  </td>
-                  <td className="px-space-2 py-space-2 text-right w-10">
-                    <button
-                      type="button"
-                      title="Remove recipient"
-                      aria-label="Remove recipient"
-                      onClick={() => {
-                        onRequestConfirm({
-                          title: 'Remove recipient',
-                          message: `Remove "${row.name || 'this recipient'}" from the distribution list?`,
-                          confirmLabel: 'Remove',
-                          onConfirm: () => {
-                            const next = [...distributionRows];
-                            next.splice(idx, 1);
-                            onChangeDistributionRows(next);
-                          },
-                        });
-                      }}
-                      className="min-h-9 min-w-9 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg transition-colors duration-state-change"
-                    >
-                      <TrashIcon className="w-4 h-4" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="shrink-0">
-          <button
-            id="btn-add-recipient"
-            type="button"
-            onClick={() =>
-              onChangeDistributionRows([...distributionRows, { name: '', role: '', org: '' }])
-            }
-            className="min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface rounded-sm border border-border-default dark:border-dark-surface-muted text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change inline-flex items-center gap-space-2"
-          >
-            <PlusIcon className="w-4 h-4" />
-            <span>Add recipient</span>
-          </button>
-        </div>
-      </div>
+      <DistributionListPanel
+        distributionRows={distributionRows}
+        onChangeDistributionRows={onChangeDistributionRows}
+        distIncludePdf={distIncludePdf}
+        onToggleDistIncludePdf={onToggleDistIncludePdf}
+        onRequestConfirm={onRequestConfirm}
+      />
     );
   }
 
   if (activeSection.type === 'auto') {
     return (
-      <div
-        id="contents-panel"
-        className="mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-space-5"
-      >
-        <div className="flex items-start gap-space-3">
-          <ListBulletIcon className="w-6 h-6 text-light-primary dark:text-dark-primary mt-0.5" />
-          <div className="flex flex-col gap-space-1">
-            <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-              Auto-generated lists &amp; contents
-            </h2>
-            <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              Compiled automatically during Paged.js pagination and PDF export. Each enabled list renders as its own front-matter section.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-col divide-y divide-border-subtle dark:divide-dark-surface-muted border-t border-border-subtle dark:border-dark-surface-muted">
-          <div className="py-space-4 flex flex-col gap-space-3">
-            <label className="flex items-start justify-between gap-space-4 cursor-pointer">
-              <span className="flex flex-col gap-space-1">
-                <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                  Table of contents
-                </span>
-                <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                  Generated from all numbered chapters and appendices.
-                </span>
-              </span>
-              <input
-                type="checkbox"
-                checked={contentsSettings.includeToc}
-                onChange={(e) =>
-                  onChangeContentsSettings({
-                    ...contentsSettings,
-                    includeToc: e.target.checked,
-                  })
-                }
-                className="mt-1 rounded-sm border-border-default text-light-primary focus:ring-light-primary shrink-0"
-              />
-            </label>
-            <div className="flex items-center justify-between gap-space-4 pl-space-1">
-              <span
-                id="toc-depth-label"
-                className="text-label-sm text-text-muted dark:text-dark-on-surface-muted"
-              >
-                Heading depth
-              </span>
-              <div className="w-72 max-w-full">
-                <CustomSelect
-                  triggerId="toc-depth-trigger"
-                  ariaLabelledBy="toc-depth-label"
-                  value={contentsSettings.tocDepth}
-                  options={TOC_DEPTH_OPTIONS}
-                  onChange={(val) =>
-                    onChangeContentsSettings({ ...contentsSettings, tocDepth: val })
-                  }
-                  triggerClassName="bg-light-canvas dark:bg-dark-canvas"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="py-space-4">
-            <label className="flex items-start justify-between gap-space-4 cursor-pointer">
-              <span className="flex flex-col gap-space-1">
-                <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                  Table of figures
-                </span>
-                <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                  Separate section compiled from captioned figures (
-                  <code className="font-code text-code-md">{'{#fig-*}'}</code>).
-                </span>
-              </span>
-              <input
-                type="checkbox"
-                checked={contentsSettings.includeTof}
-                onChange={(e) =>
-                  onChangeContentsSettings({
-                    ...contentsSettings,
-                    includeTof: e.target.checked,
-                  })
-                }
-                className="mt-1 rounded-sm border-border-default text-light-primary focus:ring-light-primary shrink-0"
-              />
-            </label>
-          </div>
-
-          <div className="pt-space-4">
-            <label className="flex items-start justify-between gap-space-4 cursor-pointer">
-              <span className="flex flex-col gap-space-1">
-                <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                  List of tables
-                </span>
-                <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                  Separate section compiled from captioned tables (
-                  <code className="font-code text-code-md">{'{#tbl-*}'}</code>).
-                </span>
-              </span>
-              <input
-                type="checkbox"
-                checked={contentsSettings.includeLot}
-                onChange={(e) =>
-                  onChangeContentsSettings({
-                    ...contentsSettings,
-                    includeLot: e.target.checked,
-                  })
-                }
-                className="mt-1 rounded-sm border-border-default text-light-primary focus:ring-light-primary shrink-0"
-              />
-            </label>
-          </div>
-        </div>
-      </div>
+      <ContentsSettingsPanel
+        contentsSettings={contentsSettings}
+        onChangeContentsSettings={onChangeContentsSettings}
+      />
     );
   }
 
   if (activeSection.type === 'revisions') {
     return (
-      <div
-        id="revisions-panel"
-        className="mx-9 flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-space-4"
-      >
-        <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
-          <div>
-            <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-              Revision history
-            </h2>
-            <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              Controlled change log printed in the back matter.
-            </p>
-          </div>
-          <label className="inline-flex items-center gap-space-2 min-h-space-11 cursor-pointer">
-            <input
-              id="rev-include-pdf"
-              type="checkbox"
-              checked={revIncludePdf}
-              onChange={(e) => onToggleRevIncludePdf(e.target.checked)}
-              className="rounded-sm border-border-default text-light-primary focus:ring-light-primary"
-            />
-            <span className="text-label-lg text-light-deep dark:text-dark-deep">
-              Include in PDF
-            </span>
-          </label>
-        </div>
-
-        <div className="flex-1 min-h-0 border border-border-subtle dark:border-dark-surface-muted rounded-sm overflow-auto">
-          <table className="w-full text-left border-collapse text-body-md">
-            <thead className="sticky top-0 z-10">
-              <tr className="bg-light-canvas dark:bg-dark-canvas border-b border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                <th className="px-space-3 py-space-2">Version</th>
-                <th className="px-space-3 py-space-2">Date</th>
-                <th className="px-space-3 py-space-2">Type</th>
-                <th className="px-space-3 py-space-2">Summary</th>
-                <th className="px-space-3 py-space-2">Approver</th>
-                <th className="px-space-2 py-space-2 w-10 text-right">
-                  <span className="sr-only">Actions</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border-subtle dark:divide-dark-surface-muted">
-              {revisionRows.map((row, idx) => (
-                <tr key={idx}>
-                  <td className="px-space-2 py-space-2 w-24">
-                    <input
-                      type="text"
-                      value={row.version}
-                      placeholder="v0.1.0"
-                      aria-label="Revision version"
-                      onChange={(e) => {
-                        const next = [...revisionRows];
-                        next[idx] = { ...next[idx], version: e.target.value };
-                        onChangeRevisionRows(next);
-                      }}
-                      className="w-full min-w-0 min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface"
-                    />
-                  </td>
-                  <td className="px-space-2 py-space-2 w-32">
-                    <input
-                      type="text"
-                      value={row.date}
-                      placeholder="YYYY-MM-DD"
-                      aria-label="Revision date"
-                      onChange={(e) => {
-                        const next = [...revisionRows];
-                        next[idx] = { ...next[idx], date: e.target.value };
-                        onChangeRevisionRows(next);
-                      }}
-                      className="w-full min-w-0 min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface"
-                    />
-                  </td>
-                  <td className="px-space-2 py-space-2 w-24">
-                    <input
-                      type="text"
-                      value={row.type}
-                      placeholder="Minor"
-                      aria-label="Revision type"
-                      onChange={(e) => {
-                        const next = [...revisionRows];
-                        next[idx] = { ...next[idx], type: e.target.value };
-                        onChangeRevisionRows(next);
-                      }}
-                      className="w-full min-w-0 min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
-                    />
-                  </td>
-                  <td className="px-space-2 py-space-2">
-                    <input
-                      type="text"
-                      value={row.summary}
-                      placeholder="Summary of changes"
-                      aria-label="Revision summary"
-                      onChange={(e) => {
-                        const next = [...revisionRows];
-                        next[idx] = { ...next[idx], summary: e.target.value };
-                        onChangeRevisionRows(next);
-                      }}
-                      className="w-full min-w-0 min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
-                    />
-                  </td>
-                  <td className="px-space-2 py-space-2 w-28">
-                    <input
-                      type="text"
-                      value={row.approver}
-                      placeholder="Approver"
-                      aria-label="Revision approver"
-                      onChange={(e) => {
-                        const next = [...revisionRows];
-                        next[idx] = { ...next[idx], approver: e.target.value };
-                        onChangeRevisionRows(next);
-                      }}
-                      className="w-full min-w-0 min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
-                    />
-                  </td>
-                  <td className="px-space-2 py-space-2 text-right w-10">
-                    <button
-                      type="button"
-                      title="Remove revision"
-                      aria-label="Remove revision"
-                      onClick={() => {
-                        onRequestConfirm({
-                          title: 'Remove revision entry',
-                          message: `Remove "${row.version || 'this revision entry'}" from the revision history?`,
-                          confirmLabel: 'Remove',
-                          onConfirm: () => {
-                            const next = [...revisionRows];
-                            next.splice(idx, 1);
-                            onChangeRevisionRows(next);
-                          },
-                        });
-                      }}
-                      className="min-h-9 min-w-9 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg transition-colors duration-state-change"
-                    >
-                      <TrashIcon className="w-4 h-4" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="shrink-0">
-          <button
-            id="btn-add-revision"
-            type="button"
-            onClick={() => {
-              const today = new Date().toISOString().slice(0, 10);
-              const ver = (cover['cov-version'] || 'v0.3.0').trim();
-              onChangeRevisionRows([
-                { version: ver, date: today, type: 'Minor', summary: '', approver: '' },
-                ...revisionRows,
-              ]);
-            }}
-            className="min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface rounded-sm border border-border-default dark:border-dark-surface-muted text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change inline-flex items-center gap-space-2"
-          >
-            <PlusIcon className="w-4 h-4" />
-            <span>Add revision</span>
-          </button>
-        </div>
-      </div>
+      <RevisionHistoryPanel
+        revisionRows={revisionRows}
+        onChangeRevisionRows={onChangeRevisionRows}
+        revIncludePdf={revIncludePdf}
+        onToggleRevIncludePdf={onToggleRevIncludePdf}
+        onRequestConfirm={onRequestConfirm}
+      />
     );
   }
 
   if (activeSection.type === 'backpage') {
     return (
-      <div
-        id="backpage-panel"
-        className="mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-space-4"
-      >
-        <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
-          <div>
-            <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-              Back page &amp; colophon
-            </h2>
-            <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              Closing page with controlled document notice and verification hash.
-            </p>
-          </div>
-          <label className="inline-flex items-center gap-space-2 min-h-space-11 cursor-pointer">
-            <input
-              id="back-include-pdf"
-              type="checkbox"
-              checked={backpageSettings.includeInPdf}
-              onChange={(e) =>
-                onChangeBackpageSettings({
-                  ...backpageSettings,
-                  includeInPdf: e.target.checked,
-                })
-              }
-              className="rounded-sm border-border-default text-light-primary focus:ring-light-primary"
-            />
-            <span className="text-label-lg text-light-deep dark:text-dark-deep">
-              Include in PDF
-            </span>
-          </label>
-        </div>
-
-        <div
-          className={`flex flex-col gap-space-4 transition-opacity duration-state-change ${
-            backpageSettings.includeInPdf ? '' : 'opacity-50 pointer-events-none'
-          }`}
-        >
-          <div className="flex flex-col gap-space-1">
-            <label
-              htmlFor="back-notice"
-              className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
-            >
-              Controlled document notice
-            </label>
-            <input
-              id="back-notice"
-              type="text"
-              disabled={!backpageSettings.includeInPdf}
-              value={backpageSettings.notice}
-              onChange={(e) =>
-                onChangeBackpageSettings({ ...backpageSettings, notice: e.target.value })
-              }
-              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
-            />
-          </div>
-
-          <label className="inline-flex items-center gap-space-2 min-h-space-11 cursor-pointer">
-            <input
-              id="back-include-colophon"
-              type="checkbox"
-              disabled={!backpageSettings.includeInPdf}
-              checked={backpageSettings.includeColophon}
-              onChange={(e) =>
-                onChangeBackpageSettings({
-                  ...backpageSettings,
-                  includeColophon: e.target.checked,
-                })
-              }
-              className="rounded-sm border-border-default text-light-primary focus:ring-light-primary"
-            />
-            <span className="text-body-md text-light-on-surface dark:text-dark-on-surface">
-              Include Irvantri Standards colophon and document hash on back cover
-            </span>
-          </label>
-        </div>
-      </div>
+      <BackpageSettingsPanel
+        backpageSettings={backpageSettings}
+        onChangeBackpageSettings={onChangeBackpageSettings}
+      />
     );
   }
 
