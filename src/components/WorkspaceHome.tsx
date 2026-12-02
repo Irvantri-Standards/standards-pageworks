@@ -892,7 +892,7 @@ export function WorkspaceHome({
                         onChange={(v) => setSortBy(v as WorkspaceSortKey)}
                         triggerClassName="min-h-[36px] py-1"
                         showCheckmark={false}
-                        menuWidth="match"
+                        menuWidth="auto"
                       />
                     </div>
                   </div>
