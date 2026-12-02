@@ -1,0 +1,69 @@
+# ARCHITECTURE.md — Standards Pageworks
+
+## 1. Tech Stack
+
+- **UI Runtime**: React `19.0.1` + React DOM `19.0.1`
+- **Language**: TypeScript (`tsc --noEmit` via `npm run lint`)
+- **Bundler / Dev Server**: Vite `8.3.0` (`@vitejs/plugin-react`), serving on port `3000` (`npm run dev`)
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`, `@import "tailwindcss";` in `src/index.css`)
+- **Client-Side PDF Finishing**: `pdf-lib` (`^1.17.1`) for ISO 32000-1 metadata, `/Lang`, and `/Outlines` bookmark injection
+- **Unit Testing**: Node built-in `node:test` + `node:assert/strict`, executed via `npx --yes tsx --test`
+- **Deployment Target**: Offline-first static client SPA (`npm run build` → `dist/`, with `copy-unbundled-src-assets` copying `src/assets` into `dist/src/assets`)
+
+---
+
+## 2. Folder & Module Ownership
+
+| Path | Ownership & Responsibilities |
+| --- | --- |
+| `src/main.tsx` | React DOM bootstrap mounting `<App />` into `#root`. |
+| `src/App.tsx` | Root view router (`home` \| `document` \| `presentation`), workspace library state (`items`), active `FormalDocumentDraft` / `PresentationDraft` handoff, system color-scheme listener (`prefers-color-scheme: dark`), theme cycling, and the shared `<ConfirmDialog />`. |
+| `src/index.css` | Tailwind CSS v4 `@theme` design tokens, custom typography utilities, fixed `.a4-sheet` / `.slide-sheet` print scales, `irvantri` theme overrides, and `@media print` geometry rules. |
+| `src/types/pageworks.ts` | Canonical TypeScript domain types (`ThemeMode`, `AuthoringMode`, `DocumentStatus`, `DocumentSection`, `DocumentCover`, `DistributionRow`, `RevisionRow`, `ContentsSettings`, `BackpageSettings`, `FormalDocumentDraft`, `SlideLayoutKind`, `SlideItem`, `PresentationDraft`, `WorkspaceItem`, `ConfirmDialogConfig`). |
+| `src/components/` | UI views, rails, dialogs, preview panes, and custom SVG icons: `WorkspaceHome.tsx`, `WorkspacePreviewRail.tsx`, `DocumentEditor.tsx`, `DocumentOutlineRail.tsx`, `DocumentSectionPanels.tsx`, `A4PreviewPane.tsx`, `PresentationEditor.tsx`, `ExportDialog.tsx`, `CommandPaletteDialog.tsx`, `ConfirmDialog.tsx`, `CustomSelect.tsx`, `StatusBadge.tsx`, and `Icons.tsx`. |
+| `src/utils/` | Pure domain logic, preflight validators, print/export builders, `pdf-lib` finishing, `localStorage` persistence, and `node:test` suites: `storage.ts`, `preflight.ts`, `exportFiles.ts`, `pdfFinish.ts`, `workspace.ts`, `workspaceSelection.ts`, `theme.ts`, plus `workspace.test.ts`, `workspaceSelection.test.ts`, and `exportFiles.test.ts`. |
+
+---
+
+## 3. Persistence & `localStorage` Keys
+
+All application state is persisted client-side in `localStorage`. No network backend or external database is used.
+
+| Constant | Key String | Owner Module | Purpose |
+| --- | --- | --- | --- |
+| `LIBRARY_KEY` | `pageworks-workspace-library-v1` | `src/utils/storage.ts` | Serialized `WorkspaceItem[]` array containing all Formal Documents and 16:9 Presentations in the workspace library. |
+| `DRAFT_KEY` | `pageworks-formal-doc-draft-v1` | `src/utils/storage.ts` | Most recently saved `FormalDocumentDraft` snapshot, merged back into `loadWorkspaceLibrary()`. *(See `ROADMAP.md` BUG-02 regarding deletion cleanup.)* |
+| `PALETTE_MRU_KEY` | `pageworks-palette-mru-v1` | `src/utils/storage.ts` | Up to 8 most recently used command IDs for `CommandPaletteDialog.tsx`. |
+| `THEME_KEY` | `pageworks-theme-v1` | `src/utils/theme.ts` | Selected `ThemeMode` (`light` \| `irvantri` \| `dark` \| `system`). |
+| `WORKSPACE_PANEL_PREFS_KEY` | `pageworks.workspace.panelPrefs.v1` | `src/utils/workspace.ts` | Left workspace rail `leftAutoHide` flag and clamped `leftWidth` (`200–360px`, default `228px`). |
+
+---
+
+## 4. Data & Export Flow
+
+1. **Startup**: `App.tsx` initializes `items` from `loadWorkspaceLibrary()` and `themeMode` from `getSavedTheme()`, applying theme classes via `applyThemeMode()`.
+2. **Opening an Item**:
+   - `Formal Document`: `buildFormalDraftForItem(item)` normalizes sections/settings, persists via `saveActiveFormalDraft()`, and renders `<DocumentEditor />`.
+   - `16:9 Presentation`: Loads or initializes via `buildNewPresentationDraft()`, persists via `savePresentationItem()`, and renders `<PresentationEditor />`.
+3. **Live Preflight**: `DocumentEditor` calls `runDocumentPreflight()` and `PresentationEditor` calls `runPresentationPreflight()` reactively on edits; results drive outline badges, inline fix buttons, and export gating.
+4. **Scoped Print & PDF Finishing**:
+   - Step 1 (`exportFiles.ts`): `getPrintableSections()` filters excluded sections (`distIncludePdf`, `revIncludePdf`, `backpageSettings.includeInPdf`), and `triggerScopedPrint(variant)` injects `#pw-dynamic-page-style` (`A4 portrait`, `216mm 303mm`, or `960px 540px`) + `html.pw-print-*` class before calling `window.print()`. Only `#print-export-root` inside `.pw-print-shell` prints.
+   - Step 2 (`pdfFinish.ts`): User selects the browser-saved PDF; `finishPdfBytes()` loads it in `pdf-lib`, injects ISO 32000-1 metadata, `/Lang`, and `/Outlines` bookmarks (`PageMode: UseOutlines`), and downloads the finished PDF via `downloadBlobFile()`.
+5. **Local Backup & Import**:
+   - Export uses `downloadJsonFile()` / `downloadTextFile()` with `sanitizeFilenamePart()` and deferred `URL.revokeObjectURL` cleanup.
+   - Import uses `parseImportedFiles()` supporting `.pageworks.json` / `.json` (library bundles, single wrapped `WorkspaceItem`, raw `FormalDocumentDraft`, raw `PresentationDraft`), `.md`, `.txt`, and `.html`.
+
+---
+
+## 5. Protected Working Areas
+
+The following files are verified, stable building blocks. **Do not modify them unless an active handoff explicitly puts them in scope:**
+
+- `vite.config.ts` — Contains required `copy-unbundled-src-assets` production plugin and `DISABLE_HMR` server guards.
+- `src/utils/pdfFinish.ts` — Verified ISO 32000-1 metadata, `/Lang`, and `/Outlines` bookmark writer (`pdf-lib`).
+- `src/utils/workspaceSelection.ts` — Unit-tested pure explorer selection state machine (click, Shift range, Ctrl/Cmd toggle, marquee geometry, reconciliation).
+- `src/utils/theme.ts` — Verified 4-mode theme persistence and DOM class/attribute application.
+- `src/components/ConfirmDialog.tsx` — Shared modal confirmation dialog replacing native browser dialogs.
+- `src/components/CustomSelect.tsx` — Accessible custom listbox dropdown used across Workspace, Editors, and Export dialogs.
+- `src/components/StatusBadge.tsx` — Controlled semantic status badge mapping all 6 `DocumentStatus` values.
+- `src/components/CommandPaletteDialog.tsx` — Keyboard-driven `Cmd/Ctrl+K` quick-jump and MRU command palette.
