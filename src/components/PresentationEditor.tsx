@@ -610,6 +610,18 @@ export function PresentationEditor({
               <PlusIcon className="w-4 h-4" />
               <span className="text-label-lg">Add slide</span>
             </button>
+            <div
+              title={`Saved in this browser · Modified: ${formatTimestamp(deck.updatedAt)}`}
+              className="mt-space-2 px-space-1 flex items-center justify-between gap-space-2 text-label-sm text-text-muted dark:text-dark-on-surface-muted"
+            >
+              <span className="inline-flex items-center gap-1.5 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-none bg-status-success" aria-hidden="true" />
+                <span>Saved</span>
+              </span>
+              <span className="font-code tabular-nums truncate">
+                {formatTimestamp(deck.updatedAt)}
+              </span>
+            </div>
           </div>
         </aside>
 
@@ -694,9 +706,14 @@ export function PresentationEditor({
           )}
 
           <div className="flex flex-col gap-space-1">
-            <span className="text-label-sm text-light-primary dark:text-dark-primary">
-              Slide {activeSlide.num} of {deck.slides.length}
-            </span>
+            <div className="flex items-center justify-between gap-space-2">
+              <span className="text-label-sm text-light-primary dark:text-dark-primary">
+                Slide {activeSlide.num} of {deck.slides.length}
+              </span>
+              <span className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap">
+                {totalWords} words
+              </span>
+            </div>
             <input
               type="text"
               aria-label="Slide headline"
@@ -920,40 +937,6 @@ export function PresentationEditor({
           </div>
         </aside>
       </div>
-
-      {/* Bottom Status Bar */}
-      <footer className="chrome-footer h-7 shrink-0 bg-light-surface dark:bg-dark-surface-tint border-t border-border-subtle dark:border-dark-informative-bg px-space-4 flex items-center justify-between gap-space-4 text-text-muted dark:text-dark-on-surface-tint">
-        <div className="flex items-center gap-space-2 min-w-0">
-          <span className="inline-flex items-center gap-1.5 text-[12px] leading-[16px] shrink-0">
-            <span className="w-1.5 h-1.5 rounded-none bg-status-success" aria-hidden="true" />
-            <span>Saved in this browser</span>
-          </span>
-          <span className="hidden sm:inline" aria-hidden="true">
-            ·
-          </span>
-          <span className="font-code text-code-md hidden sm:inline tabular-nums">
-            Slide {activeSlide.num} of {deck.slides.length}
-          </span>
-          <span className="hidden lg:inline" aria-hidden="true">
-            ·
-          </span>
-          <span className="hidden lg:inline font-code text-code-md tabular-nums">
-            Modified {formatTimestamp(deck.updatedAt)}
-          </span>
-        </div>
-        <div className="flex items-center gap-space-2 font-code text-code-md tabular-nums shrink-0">
-          <span>{totalWords} words</span>
-          <button
-            type="button"
-            onClick={() => setExportOpen(true)}
-            className="inline-flex items-center gap-space-1 px-2 py-0.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary text-label-sm whitespace-nowrap"
-          >
-            {allIssues.length > 0
-              ? `${allIssues.length} check${allIssues.length === 1 ? '' : 's'}`
-              : 'All checks pass'}
-          </button>
-        </div>
-      </footer>
 
       {/* Deck Export Dialog */}
       <dialog

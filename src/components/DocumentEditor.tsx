@@ -560,6 +560,9 @@ export function DocumentEditor({
           widthPx={outlineWidth}
           autoHide={outlineAutoHide}
           onToggleAutoHide={() => setOutlineAutoHide((p) => !p)}
+          activeIndex={activeIdx}
+          createdAtLabel={formatTimestamp(draft.createdAt)}
+          updatedAtLabel={formatTimestamp(draft.updatedAt)}
         />
 
         {!outlineAutoHide && (
@@ -612,7 +615,14 @@ export function DocumentEditor({
                   {sectionGroupText}
                 </span>
 
-                <div ref={editorOptsRef} className="relative">
+                <div className="flex items-center gap-space-3 shrink-0">
+                  <span
+                    id="status-word-count"
+                    className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap"
+                  >
+                    {totalRealisedWords} words
+                  </span>
+                  <div ref={editorOptsRef} className="relative">
                   <button
                     id="btn-editor-options"
                     type="button"
@@ -718,6 +728,7 @@ export function DocumentEditor({
                       </div>
                     </div>
                   )}
+                  </div>
                 </div>
               </div>
 
@@ -904,55 +915,6 @@ export function DocumentEditor({
           onToggleAutoHide={() => setPagesAutoHide((p) => !p)}
         />
       </div>
-
-      {/* Bottom Status Bar */}
-      <footer className="chrome-footer h-7 shrink-0 bg-light-surface dark:bg-dark-surface-tint border-t border-border-subtle dark:border-dark-informative-bg px-space-4 flex items-center justify-between gap-space-4 text-text-muted dark:text-dark-on-surface-tint">
-        <div className="flex items-center gap-space-2 min-w-0 overflow-hidden">
-          <span className="inline-flex items-center gap-1.5 text-[12px] leading-[16px] shrink-0">
-            <span className="w-1.5 h-1.5 rounded-none bg-status-success" aria-hidden="true" />
-            <span>Saved in this browser</span>
-          </span>
-          <span className="hidden sm:inline shrink-0" aria-hidden="true">
-            ·
-          </span>
-          <span
-            id="status-section-pos"
-            className="font-code text-code-md hidden sm:inline tabular-nums shrink-0"
-          >
-            Section {activeIdx + 1} of {sections.length}
-          </span>
-          <span className="hidden lg:inline shrink-0" aria-hidden="true">
-            ·
-          </span>
-          <span
-            id="status-timestamps"
-            title={`Created: ${formatTimestamp(draft.createdAt)} · Modified: ${formatTimestamp(draft.updatedAt)}`}
-            className="hidden lg:inline font-code text-code-md tabular-nums truncate"
-          >
-            Modified <span id="cov-updated-at">{formatTimestamp(draft.updatedAt)}</span>
-          </span>
-        </div>
-
-        <div className="flex items-center gap-space-2 font-code text-code-md tabular-nums shrink-0">
-          <span id="status-word-count" className="whitespace-nowrap">
-            {totalRealisedWords} words
-          </span>
-          <span aria-hidden="true">·</span>
-          <span id="status-page-pos" className="whitespace-nowrap">
-            Page {activeIdx + 1} of {sections.length}
-          </span>
-          <button
-            id="btn-status-checks"
-            type="button"
-            onClick={() => setExportOpen(true)}
-            className="inline-flex items-center gap-space-1 px-2 py-0.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary hover:bg-light-informative-bg dark:hover:bg-dark-informative-bg text-label-sm whitespace-nowrap shrink-0 transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
-          >
-            {totalChecks > 0
-              ? `${totalChecks} check${totalChecks === 1 ? '' : 's'}`
-              : 'All checks pass'}
-          </button>
-        </div>
-      </footer>
 
       <CommandPaletteDialog
         open={paletteOpen}

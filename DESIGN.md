@@ -110,8 +110,8 @@ Loaded from Google Fonts in `index.html`:
 ### Layout Shells
 - **Viewport Frame**: Full-viewport non-scrolling shell (`h-screen overflow-hidden flex flex-col` on `body` and `#root`) with internal scrollable panes.
 - **Workspace Home (`WorkspaceHome.tsx`)**: Left collapsible/resizable workspace rail (`200–360px`) + centered Studio Launchpad & explorer table + right contextual `WorkspacePreviewRail` + top-right Theme/Backup controls (no global header or footer bar).
-- **Document Editor (`DocumentEditor.tsx`)**: `.pw-print-shell` containing top `.chrome-bar`, left `DocumentOutlineRail`, center `.writing-column` (`writing-column--paper` max-width `794px`), right `A4PreviewPane`, and `#print-export-root`.
-- **Presentation Editor (`PresentationEditor.tsx`)**: `.pw-print-shell` containing top `.chrome-bar`, left slide list rail, center slide editor + speaker notes, right 16:9 `slide-sheet` preview, and `#print-export-root`.
+- **Document Editor (`DocumentEditor.tsx`)**: `.pw-print-shell` containing top `.chrome-bar`, left `DocumentOutlineRail` (with section counter and rail-bottom saved status), center `.writing-column` (`writing-column--paper` max-width `794px`, with header word count), right `A4PreviewPane`, and `#print-export-root` (no bottom status bar).
+- **Presentation Editor (`PresentationEditor.tsx`)**: `.pw-print-shell` containing top `.chrome-bar`, left slide list rail (with rail-bottom saved status), center slide editor + speaker notes (with header word count), right 16:9 `slide-sheet` preview, and `#print-export-root` (no bottom status bar).
 
 ### Required UI States
 - **Empty Library**: Clear creation prompts (`New Document`, sample loaders, or file import) when `items.length === 0`.

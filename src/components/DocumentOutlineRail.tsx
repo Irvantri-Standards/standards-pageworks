@@ -25,6 +25,9 @@ interface DocumentOutlineRailProps {
   widthPx: number;
   autoHide: boolean;
   onToggleAutoHide: () => void;
+  activeIndex: number;
+  createdAtLabel: string;
+  updatedAtLabel: string;
 }
 
 export function DocumentOutlineRail({
@@ -37,6 +40,9 @@ export function DocumentOutlineRail({
   widthPx,
   autoHide,
   onToggleAutoHide,
+  activeIndex,
+  createdAtLabel,
+  updatedAtLabel,
 }: DocumentOutlineRailProps) {
   const [hoverOpen, setHoverOpen] = useState(false);
   const [draggedId, setDraggedId] = useState<string | null>(null);
@@ -127,9 +133,18 @@ export function DocumentOutlineRail({
         }`}
       >
         <div className="shrink-0 px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
-          <span className="px-space-2 text-label-lg text-light-deep dark:text-dark-deep">
-            Outline
-          </span>
+          <div className="flex items-center gap-space-2 px-space-2 min-w-0">
+            <span className="text-label-lg text-light-deep dark:text-dark-deep">
+              Outline
+            </span>
+            <span
+              id="status-section-pos"
+              title={`Section ${activeIndex + 1} of ${sections.length}`}
+              className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+            >
+              {activeIndex + 1}/{sections.length}
+            </span>
+          </div>
           <button
             id="btn-toggle-outline"
             type="button"
@@ -375,6 +390,19 @@ export function DocumentOutlineRail({
             <PlusIcon className="w-4 h-4" />
             <span className="text-label-lg">Add section</span>
           </button>
+          <div
+            id="status-timestamps"
+            title={`Saved in this browser · Created: ${createdAtLabel} · Modified: ${updatedAtLabel}`}
+            className="mt-space-2 px-space-1 flex items-center justify-between gap-space-2 text-label-sm text-text-muted dark:text-dark-on-surface-muted"
+          >
+            <span className="inline-flex items-center gap-1.5 shrink-0">
+              <span className="w-1.5 h-1.5 rounded-none bg-status-success" aria-hidden="true" />
+              <span>Saved</span>
+            </span>
+            <span id="cov-updated-at" className="font-code tabular-nums truncate">
+              {updatedAtLabel}
+            </span>
+          </div>
         </div>
 
         {chapterMenu && (

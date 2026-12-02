@@ -252,7 +252,7 @@ dialog::backdrop {
   line-height: 20px;
 }
 
-/* Irvantri Mode: Soft tonal Brand Blue top & bottom bars (#DCE6FA) + Signal Red hairline */
+/* Irvantri Mode: Soft tonal Brand Blue top bar (#DCE6FA) + Signal Red hairline */
 .irvantri-accent-bar {
   display: none;
 }
@@ -265,17 +265,14 @@ html[data-theme="irvantri"] body {
   background-color: #F8FAFC;
 }
 
-html[data-theme="irvantri"] .chrome-bar,
-html[data-theme="irvantri"] .chrome-footer {
+html[data-theme="irvantri"] .chrome-bar {
   background-color: #DCE6FA;
   color: #092B55;
   border-color: #C2D0EC;
 }
 
 html[data-theme="irvantri"] .chrome-bar .text-light-deep,
-html[data-theme="irvantri"] .chrome-bar button:not([data-primary-action="true"]),
-html[data-theme="irvantri"] .chrome-footer,
-html[data-theme="irvantri"] .chrome-footer button {
+html[data-theme="irvantri"] .chrome-bar button:not([data-primary-action="true"]) {
   color: #092B55;
 }
 
