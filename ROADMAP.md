@@ -11,9 +11,10 @@
 
 ---
 
-## Planned Future Milestones
+## Active Milestone — Milestone 7: Studio Launchpad & Authoring Upgrades
 
-- [ ] **Milestone 7 — Next Authoring Capabilities**: Define next product features (e.g., drag-and-drop local image embedding for E05 §5.6.2 figures, reusable document templates, or additional export formats) before starting implementation.
+- [x] **M7-01 — Scroll-Driven Morphing Studio Launchpad**: Implement `WorkspaceLaunchpadHeader.tsx`, `WorkspaceLaunchpadArt.tsx`, and unit-tested `launchpadMorph.ts` with wide-screen decorative A4/16:9 artwork, FLIP scroll morphing into a 56px sticky bar, and Light/Irvantri/Dark theme support.
+- [ ] **M7-02 — Next Authoring Capabilities**: Define follow-up authoring upgrades (e.g., drag-and-drop local image embedding for E05 §5.6.2 figures, reusable templates, or additional exports).
 
 ---
 

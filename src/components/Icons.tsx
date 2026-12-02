@@ -1,10 +1,16 @@
 import React from 'react';
 import { ThemeMode } from '../types/pageworks';
 
-export function IrvantriLogo({ className = 'w-7 h-7' }: { className?: string }) {
+export function IrvantriLogo({
+  className = 'w-7 h-7',
+  variant = 'default',
+}: {
+  className?: string;
+  variant?: 'default' | 'inverse' | 'color';
+}) {
   return (
     <>
-      <span className="inline-flex items-center justify-center w-8 h-8 shrink-0 dark:hidden">
+      <span className={`inline-flex items-center justify-center w-8 h-8 shrink-0 ${variant === 'inverse' ? 'hidden' : variant === 'color' ? '' : 'dark:hidden'}`}>
         <svg
           role="img"
           aria-label="Irvantri Standards"
@@ -36,7 +42,7 @@ export function IrvantriLogo({ className = 'w-7 h-7' }: { className?: string }) 
           </g>
         </svg>
       </span>
-      <span className="hidden dark:inline-flex items-center justify-center w-8 h-8 shrink-0">
+      <span className={`${variant === 'inverse' ? 'inline-flex' : variant === 'color' ? 'hidden' : 'hidden dark:inline-flex'} items-center justify-center w-8 h-8 shrink-0`}>
         <svg
           role="img"
           aria-label="Irvantri Standards"

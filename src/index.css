@@ -336,6 +336,268 @@ html[data-theme="irvantri"] .chrome-rail #btn-add-section {
   color: #074C96;
 }
 
+
+/* Scroll-Driven Morphing Studio Launchpad (WorkspaceHome) */
+@keyframes pw-launchpad-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pw-launchpad-draw {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+.pw-launchpad-float {
+  animation: pw-launchpad-float 7s var(--ease-state-change) infinite;
+}
+
+.pw-launchpad-float--slow {
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+.pw-launchpad-draw {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: pw-launchpad-draw 0.9s var(--ease-surface-enter) both;
+}
+
+.pw-lp {
+  --p: 0;
+  --pc: clamp(0, calc((var(--p) - 0.8) / 0.2), 1);
+  --lp-bg-hero: var(--color-light-deep);
+  --lp-bg-bar: var(--color-light-surface);
+  --lp-ink-hero: var(--color-light-on-deep);
+  --lp-ink-bar: var(--color-light-deep);
+  --lp-quiet-hero: #ffffffd9;
+  --lp-quiet-bar: var(--color-light-on-surface-muted);
+  --lp-field-hero: var(--color-light-surface);
+  --lp-field-bar: var(--color-light-canvas);
+  --lp-edge-bar: var(--color-border-subtle);
+  --lp-new-bg-hero: var(--color-light-surface);
+  --lp-new-ink-hero: var(--color-light-deep);
+  --lp-new-bg-bar: var(--color-light-primary);
+  --lp-new-ink-bar: var(--color-light-on-primary);
+  --lp-outline-hero: #ffffff73;
+  --lp-focus-hero: #ffffff;
+  --lp-focus-bar: var(--color-light-primary);
+  --lp-ink: var(--lp-ink-bar);
+  --lp-quiet: var(--lp-quiet-bar);
+  --lp-focus: var(--lp-focus-bar);
+  color: var(--lp-ink);
+}
+
+@supports (color: color-mix(in oklab, red, red)) {
+  .pw-lp {
+    --lp-ink: color-mix(in oklab, var(--lp-ink-bar) calc(var(--pc) * 100%), var(--lp-ink-hero));
+    --lp-quiet: color-mix(in oklab, var(--lp-quiet-bar) calc(var(--pc) * 100%), var(--lp-quiet-hero));
+    --lp-focus: color-mix(in oklab, var(--lp-focus-bar) calc(var(--pc) * 100%), var(--lp-focus-hero));
+  }
+}
+
+.dark .pw-lp {
+  --lp-bg-hero: var(--color-dark-surface-tint);
+  --lp-bg-bar: var(--color-dark-surface);
+  --lp-ink-hero: var(--color-dark-on-surface-tint);
+  --lp-ink-bar: var(--color-dark-deep);
+  --lp-quiet-hero: #d6e3ffd9;
+  --lp-quiet-bar: var(--color-dark-on-surface-muted);
+  --lp-field-hero: var(--color-dark-surface);
+  --lp-field-bar: var(--color-dark-canvas);
+  --lp-edge-bar: var(--color-dark-surface-muted);
+  --lp-new-bg-hero: var(--color-dark-primary);
+  --lp-new-ink-hero: var(--color-dark-on-primary);
+  --lp-new-bg-bar: var(--color-dark-primary);
+  --lp-new-ink-bar: var(--color-dark-on-primary);
+  --lp-focus-hero: var(--color-dark-primary);
+  --lp-focus-bar: var(--color-dark-primary);
+}
+
+html[data-theme="irvantri"] .pw-lp {
+  --lp-bg-bar: #DCE6FA;
+  --lp-edge-bar: #C2D0EC;
+}
+
+.pw-lp-bg {
+  background-color: var(--lp-bg-bar);
+}
+
+@supports (color: color-mix(in oklab, red, red)) {
+  .pw-lp-bg {
+    background-color: color-mix(in oklab, var(--lp-bg-bar) calc(var(--pc) * 100%), var(--lp-bg-hero));
+  }
+}
+
+.pw-lp-fade {
+  opacity: clamp(0, calc(1 - var(--p) * 3.2), 1);
+}
+
+.pw-lp-fade-slow {
+  opacity: clamp(0, calc(1 - var(--p) * 1.4), 1);
+}
+
+.pw-lp-art {
+  opacity: clamp(0, calc(1 - var(--p) * 1.8), 1);
+  transform: translateY(calc(var(--p) * -24px));
+}
+
+.pw-lp-bar-edge {
+  background: var(--lp-edge-bar);
+  opacity: clamp(0, calc((var(--p) - 0.9) * 10), 1);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.pw-lp-quiet {
+  color: var(--lp-quiet);
+}
+
+.pw-lp-ink {
+  color: var(--lp-ink);
+}
+
+.pw-lp[data-measured="false"] .pw-lp-morphs {
+  visibility: hidden;
+}
+
+.pw-lp-morph {
+  z-index: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.pw-lp :focus-visible,
+.pw-lp-field:focus-within {
+  outline: 3px solid var(--lp-focus);
+  outline-offset: 3px;
+}
+
+.pw-lp-field input:focus-visible {
+  outline: none;
+}
+
+.pw-lp-logo {
+  cursor: pointer;
+  display: block;
+}
+
+.pw-lp-logo-inverse {
+  opacity: calc(1 - var(--pc));
+}
+
+.pw-lp-logo-color {
+  opacity: var(--pc);
+}
+
+.dark .pw-lp-logo-inverse {
+  opacity: 1;
+}
+
+.dark .pw-lp-logo-color {
+  display: none;
+}
+
+.pw-lp-field {
+  font-size: var(--lp-field-font, 15px);
+  background-color: var(--lp-field-bar);
+  border-radius: 8px;
+  border: 1px solid var(--lp-edge-bar);
+  box-shadow: 0 2px 6px rgb(0 0 0 / calc(0.22 * (1 - var(--pc))));
+}
+
+@supports (color: color-mix(in oklab, red, red)) {
+  .pw-lp-field {
+    background-color: color-mix(in oklab, var(--lp-field-bar) calc(var(--pc) * 100%), var(--lp-field-hero));
+    border-color: color-mix(in oklab, var(--lp-edge-bar) calc(var(--pc) * 100%), transparent);
+  }
+}
+
+.pw-lp-field input {
+  font-size: inherit;
+  outline: none;
+}
+
+.pw-lp-field-icon {
+  color: var(--color-text-muted);
+}
+
+.pw-lp-btn {
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.pw-lp-btn:not(.pw-lp-morph) {
+  position: relative;
+}
+
+.pw-lp-btn::after {
+  content: "";
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-duration-state-change, 150ms) ease;
+  background: currentColor;
+  position: absolute;
+  inset: 0;
+}
+
+.pw-lp-btn:hover::after {
+  opacity: 0.08;
+}
+
+.pw-lp-btn:active::after {
+  opacity: 0.14;
+}
+
+.pw-lp-label {
+  max-width: var(--lp-label-w, none);
+  opacity: var(--lp-label-o, 1);
+  margin-inline-start: var(--lp-label-gap, 8px);
+  display: inline-block;
+  overflow: hidden;
+}
+
+.pw-lp-new {
+  background-color: var(--lp-new-bg-bar);
+  color: var(--lp-new-ink-bar);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / calc(0.22 - 0.14 * var(--pc)));
+}
+
+@supports (color: color-mix(in oklab, red, red)) {
+  .pw-lp-new {
+    background-color: color-mix(in oklab, var(--lp-new-bg-bar) calc(var(--pc) * 100%), var(--lp-new-bg-hero));
+    color: color-mix(in oklab, var(--lp-new-ink-bar) calc(var(--pc) * 100%), var(--lp-new-ink-hero));
+  }
+}
+
+.pw-lp-outline {
+  color: var(--lp-quiet-bar);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px transparent;
+}
+
+@supports (color: color-mix(in oklab, red, red)) {
+  .pw-lp-outline {
+    color: color-mix(in oklab, var(--lp-quiet-bar) calc(var(--pc) * 100%), var(--lp-ink-hero));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, transparent calc(var(--pc) * 100%), var(--lp-outline-hero));
+  }
+}
+
+.pw-lp-quiet-btn {
+  color: var(--lp-quiet);
+  border-radius: 4px;
+}
+
 @media print {
   html,
   body,

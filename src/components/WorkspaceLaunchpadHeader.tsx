@@ -1,0 +1,560 @@
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ThemeMode } from '../types/pageworks';
+import {
+  clamp01,
+  computeScrollProgress,
+  easeInCubic,
+  easeOutCubic,
+  interpolateMorphRect,
+  isRectCollapsed,
+  lerp,
+  MorphRect,
+} from '../utils/launchpadMorph';
+import { getThemeTooltip } from '../utils/theme';
+import {
+  ChevronDownIcon,
+  DuplicateIcon,
+  IrvantriLogo,
+  PlusIcon,
+  SearchIcon,
+  ThemeIcon,
+  UploadIcon,
+} from './Icons';
+import {
+  LaunchpadA4SheetArt,
+  LaunchpadGridPattern,
+  LaunchpadSlideArt,
+} from './WorkspaceLaunchpadArt';
+
+const BAR_HEIGHT = 56;
+const BAR_EDGE_GAP = 6;
+const SNAP_DELAY_MS = 180;
+const SHORTCUT_LABEL =
+  typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+    ? '⌘K'
+    : 'Ctrl K';
+
+const MORPH_IDS = ['logo', 'title', 'search', 'new', 'import', 'backup', 'theme'] as const;
+type MorphId = (typeof MORPH_IDS)[number];
+const LABEL_MORPH_IDS: readonly MorphId[] = ['new', 'import', 'backup'];
+
+interface MorphMeasurement {
+  from: MorphRect;
+  to: MorphRect | null;
+  fromLabel: number;
+  toLabel: number;
+  fromFont: number;
+  toFont: number;
+}
+
+function measureRelative(el: Element, rootRect: DOMRect): MorphRect {
+  const rect = el.getBoundingClientRect();
+  return {
+    left: rect.left - rootRect.left,
+    top: rect.top - rootRect.top,
+    width: rect.width,
+    height: rect.height,
+  };
+}
+
+export interface WorkspaceLaunchpadHeaderProps {
+  scrollRootRef: React.RefObject<HTMLElement | null>;
+  hasItems: boolean;
+  searchQuery: string;
+  onSearchChange: (next: string) => void;
+  searchInputRef: React.RefObject<HTMLInputElement | null>;
+  newMenuOpen: boolean;
+  onToggleNewMenu: () => void;
+  newMenuRef: React.RefObject<HTMLDivElement | null>;
+  renderNewMenu: (align: 'left' | 'right') => React.ReactNode;
+  onImport: () => void;
+  onBackup: () => void;
+  onCycleTheme: () => void;
+  themeMode: ThemeMode;
+}
+
+export function WorkspaceLaunchpadHeader({
+  scrollRootRef,
+  hasItems,
+  searchQuery,
+  onSearchChange,
+  searchInputRef,
+  newMenuOpen,
+  onToggleNewMenu,
+  newMenuRef,
+  renderNewMenu,
+  onImport,
+  onBackup,
+  onCycleTheme,
+  themeMode,
+}: WorkspaceLaunchpadHeaderProps) {
+  const headerRef = useRef<HTMLElement | null>(null);
+  const heroFlowRef = useRef<HTMLDivElement | null>(null);
+  const barFlowRef = useRef<HTMLDivElement | null>(null);
+  const morphNodesRef = useRef<Partial<Record<MorphId, HTMLElement | null>>>({});
+  const measurementsRef = useRef<Partial<Record<MorphId, MorphMeasurement>>>({});
+  const progressRef = useRef(0);
+  const travelRef = useRef(0);
+  const rafRef = useRef(0);
+
+  const [heroHeight, setHeroHeight] = useState(0);
+  const [measured, setMeasured] = useState(false);
+  const [menuAlign, setMenuAlign] = useState<'left' | 'right'>('right');
+
+  const bindMorph = (id: MorphId) => (node: HTMLElement | null) => {
+    morphNodesRef.current[id] = node;
+  };
+
+  const applyProgress = useCallback((rawProgress: number) => {
+    const header = headerRef.current;
+    if (!header) return;
+    const p = clamp01(rawProgress);
+    progressRef.current = p;
+    header.style.setProperty('--p', p.toFixed(4));
+    header.dataset.collapsed = p >= 1 ? 'true' : 'false';
+
+    for (const id of MORPH_IDS) {
+      const node = morphNodesRef.current[id];
+      const m = measurementsRef.current[id];
+      if (!node || !m) continue;
+
+      const hasTarget = !isRectCollapsed(m.to);
+      const searchFrom = measurementsRef.current.search?.from;
+      const useCurvedArc =
+        id === 'logo' ||
+        ((id === 'new' || id === 'import') &&
+          Boolean(searchFrom) &&
+          Math.abs(m.from.top - (searchFrom?.top ?? 0)) > 12);
+
+      const tx = useCurvedArc ? easeOutCubic(p) : p;
+      const ty = useCurvedArc ? easeInCubic(p) : p;
+
+      let rect = m.from;
+      if (hasTarget && m.to) {
+        const travel = travelRef.current;
+        const shiftedTo: MorphRect = { ...m.to, top: m.to.top - travel };
+        const interp = interpolateMorphRect(m.from, shiftedTo, tx, ty);
+        const visibleBottom = travel + BAR_HEIGHT - p * travel;
+        const clampedTop = Math.min(interp.top, visibleBottom - interp.height - BAR_EDGE_GAP);
+        rect = {
+          ...interp,
+          top: Math.max(clampedTop, lerp(m.from.top, shiftedTo.top, p)) + p * travel,
+        };
+      }
+
+      node.style.left = `${rect.left}px`;
+      node.style.top = `${rect.top}px`;
+
+      if (id === 'title') {
+        node.style.fontSize = `${lerp(m.fromFont, hasTarget ? m.toFont : m.fromFont, easeOutCubic(p))}px`;
+      } else {
+        node.style.width = `${rect.width}px`;
+        node.style.height = `${rect.height}px`;
+      }
+
+      if (id === 'search') {
+        node.style.setProperty('--lp-field-font', `${lerp(m.fromFont, m.toFont, p)}px`);
+      }
+
+      if (LABEL_MORPH_IDS.includes(id)) {
+        node.style.setProperty('--lp-label-w', `${lerp(m.fromLabel, m.toLabel, tx)}px`);
+        node.style.setProperty('--lp-label-o', `${m.toLabel > 0 ? 1 : clamp01(1 - p * 2)}`);
+        node.style.setProperty(
+          '--lp-label-gap',
+          `${lerp(m.fromLabel > 0 ? 8 : 0, m.toLabel > 0 ? 8 : 0, tx)}px`
+        );
+      }
+
+      node.style.opacity = hasTarget ? '' : `${clamp01(1 - p * 2.5)}`;
+      node.style.visibility = !hasTarget && p > 0.4 ? 'hidden' : '';
+    }
+  }, []);
+
+  const remeasure = useCallback(() => {
+    const header = headerRef.current;
+    const heroFlow = heroFlowRef.current;
+    const barFlow = barFlowRef.current;
+    if (!header || !heroFlow || !barFlow) return;
+
+    const rootRect = header.getBoundingClientRect();
+    const nextMap: Partial<Record<MorphId, MorphMeasurement>> = {};
+
+    for (const id of MORPH_IDS) {
+      const fromEl = heroFlow.querySelector(`[data-lp-from="${id}"]`);
+      if (!fromEl) continue;
+      const toEl = barFlow.querySelector(`[data-lp-to="${id}"]`);
+      const fromLbl = fromEl.querySelector('[data-lp-label]');
+      const toLbl = toEl?.querySelector('[data-lp-label]');
+
+      nextMap[id] = {
+        from: measureRelative(fromEl, rootRect),
+        to: toEl ? measureRelative(toEl, rootRect) : null,
+        fromLabel: fromLbl ? fromLbl.getBoundingClientRect().width : 0,
+        toLabel: toLbl ? toLbl.getBoundingClientRect().width : 0,
+        fromFont: parseFloat(getComputedStyle(fromEl).fontSize) || 16,
+        toFont: (toEl && parseFloat(getComputedStyle(toEl).fontSize)) || 16,
+      };
+    }
+
+    measurementsRef.current = nextMap;
+    travelRef.current = Math.max(0, heroFlow.offsetHeight - BAR_HEIGHT);
+    setHeroHeight(heroFlow.offsetHeight);
+    setMeasured(true);
+    applyProgress(progressRef.current);
+  }, [applyProgress]);
+
+  useLayoutEffect(() => {
+    remeasure();
+    const header = headerRef.current;
+    if (!header || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => remeasure());
+    ro.observe(header);
+    if (heroFlowRef.current) ro.observe(heroFlowRef.current);
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) remeasure();
+    });
+    return () => {
+      cancelled = true;
+      ro.disconnect();
+    };
+  }, [remeasure, hasItems]);
+
+  useEffect(() => {
+    const scrollEl = scrollRootRef.current;
+    if (!scrollEl || heroHeight <= 0) return;
+
+    const syncScroll = () => {
+      rafRef.current = 0;
+      applyProgress(computeScrollProgress(scrollEl.scrollTop, heroHeight, BAR_HEIGHT));
+    };
+
+    let snapTimer = 0;
+    const snapToRest = () => {
+      const p = progressRef.current;
+      if (p <= 0 || p >= 1) return;
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      scrollEl.scrollTo({
+        top: p < 0.5 ? 0 : Math.max(0, heroHeight - BAR_HEIGHT),
+        behavior: reduced ? 'auto' : 'smooth',
+      });
+    };
+
+    const onScroll = () => {
+      if (!rafRef.current) {
+        rafRef.current = requestAnimationFrame(syncScroll);
+      }
+      window.clearTimeout(snapTimer);
+      snapTimer = window.setTimeout(snapToRest, SNAP_DELAY_MS);
+    };
+
+    syncScroll();
+    scrollEl.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(snapTimer);
+      scrollEl.removeEventListener('scroll', onScroll);
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = 0;
+      }
+    };
+  }, [scrollRootRef, heroHeight, applyProgress]);
+
+  const handleScrollToTop = () => {
+    const scrollEl = scrollRootRef.current;
+    if (!scrollEl) return;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    scrollEl.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  };
+
+  return (
+    <header
+      ref={headerRef}
+      id="workspace-launchpad"
+      aria-label="Standards Pageworks Studio Launchpad"
+      data-measured={measured ? 'true' : 'false'}
+      className="pw-lp @container sticky z-30 shrink-0"
+      style={{ top: `${-(Math.max(heroHeight, BAR_HEIGHT) - BAR_HEIGHT)}px` }}
+    >
+      {/* Hero Backdrop, Grid, Accent Hairline & Wide-Screen Decorative Illustrations */}
+      <div
+        aria-hidden="true"
+        className="pw-lp-bg absolute inset-0 overflow-hidden pointer-events-none"
+      >
+        <div className="pw-lp-fade-slow absolute inset-0">
+          <LaunchpadGridPattern className="text-white opacity-[0.07]" />
+        </div>
+        <div className="pw-lp-fade-slow absolute top-0 inset-x-0 flex h-1">
+          <span className="w-[24%] bg-brand-accent" />
+          <span className="flex-1 bg-light-primary-hover dark:bg-dark-surface-muted" />
+        </div>
+        <div className="pw-lp-art absolute inset-0">
+          <LaunchpadA4SheetArt className="hidden @[1180px]:block absolute -left-8 -bottom-12 w-[270px]" />
+          <LaunchpadSlideArt className="hidden @[1180px]:block absolute -right-6 -bottom-8 w-[270px]" />
+        </div>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pw-lp-bar-edge absolute inset-x-0 bottom-0 h-px pointer-events-none"
+      />
+
+      {/* Expanded Hero Layout Measurement Skeleton (invisible mirrors for FLIP from-rects) */}
+      <div ref={heroFlowRef} className="relative">
+        <div className="flex items-center justify-end gap-space-1 px-space-4 sm:px-space-5 pt-space-2">
+          <span
+            data-lp-from="backup"
+            aria-hidden="true"
+            className="invisible inline-flex items-center gap-1.5 min-h-[30px] px-2.5 text-label-sm whitespace-nowrap"
+          >
+            <span className="w-4 h-4 shrink-0" />
+            <span data-lp-label="" className="hidden sm:inline">
+              Backup JSON
+            </span>
+          </span>
+          <span
+            data-lp-from="theme"
+            aria-hidden="true"
+            className="invisible inline-flex items-center justify-center min-h-[30px] min-w-[30px]"
+          />
+        </div>
+
+        <div className="px-space-4 sm:px-space-6 pt-space-2 pb-space-6 flex flex-col items-center text-center">
+          <div className="flex items-center justify-center gap-space-3">
+            <span data-lp-from="logo" aria-hidden="true" className="invisible w-9 h-9 shrink-0" />
+            <span
+              data-lp-from="title"
+              aria-hidden="true"
+              className="invisible font-headline font-extrabold text-[28px] sm:text-[34px] leading-[1.12] tracking-[-0.03em] whitespace-nowrap"
+            >
+              Standards Pageworks
+            </span>
+          </div>
+
+          <p className="pw-lp-fade mt-space-2 text-body-md pw-lp-quiet max-w-[60ch] text-balance">
+            Controlled A4 standards documents and 16:9 executive decks, authored offline in your browser.
+          </p>
+
+          <div
+            className={`mt-space-5 w-full ${
+              hasItems ? 'max-w-2xl' : 'max-w-md'
+            } flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-space-2`}
+          >
+            {hasItems && (
+              <div
+                data-lp-from="search"
+                aria-hidden="true"
+                className="invisible flex-1 min-w-0 h-11 text-[15px]"
+              />
+            )}
+            <div className="flex items-center justify-center gap-space-2 shrink-0">
+              <span
+                data-lp-from="new"
+                aria-hidden="true"
+                className="invisible inline-flex items-center justify-center h-11 px-space-4 text-label-lg whitespace-nowrap"
+              >
+                <span className="w-4 h-4 shrink-0" />
+                <span data-lp-label="" className="ml-2">
+                  New Document
+                </span>
+                <span className="w-4 h-4 ml-1 shrink-0" />
+              </span>
+              <span
+                data-lp-from="import"
+                aria-hidden="true"
+                className="invisible inline-flex items-center justify-center h-11 px-space-4 text-label-lg whitespace-nowrap"
+              >
+                <span className="w-4 h-4 shrink-0" />
+                <span data-lp-label="" className="ml-2">
+                  Import file…
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Collapsed 56px Bar Measurement Skeleton (invisible mirrors for FLIP to-rects) */}
+      <div
+        ref={barFlowRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[56px] px-space-4 sm:px-space-5 flex items-center gap-space-3"
+      >
+        <div className="flex items-center gap-space-2 shrink-0">
+          <span data-lp-to="logo" className="invisible w-7 h-7 shrink-0" />
+          <span
+            data-lp-to="title"
+            className="invisible hidden md:inline font-headline font-extrabold text-[15px] leading-[1.12] tracking-[-0.02em] whitespace-nowrap"
+          >
+            Standards Pageworks
+          </span>
+        </div>
+
+        <div className="flex-1 min-w-0 flex items-center justify-center">
+          {hasItems && (
+            <div
+              data-lp-to="search"
+              className="invisible w-full max-w-md h-9 text-[13px]"
+            />
+          )}
+        </div>
+
+        <div className="flex items-center gap-space-1.5 shrink-0">
+          <span
+            data-lp-to="new"
+            className="invisible inline-flex items-center justify-center h-9 px-space-3 text-label-lg whitespace-nowrap"
+          >
+            <span className="w-4 h-4 shrink-0" />
+            <span data-lp-label="" className="hidden sm:inline ml-1.5">
+              New
+            </span>
+          </span>
+          <span
+            data-lp-to="import"
+            className="invisible inline-flex items-center justify-center h-9 w-9 sm:w-auto sm:px-2.5 text-label-sm whitespace-nowrap"
+          >
+            <span className="w-4 h-4 shrink-0" />
+          </span>
+          <span
+            data-lp-to="backup"
+            className="invisible hidden sm:inline-flex items-center justify-center h-9 w-9"
+          >
+            <span className="w-4 h-4 shrink-0" />
+          </span>
+          <span
+            data-lp-to="theme"
+            className="invisible inline-flex items-center justify-center h-9 w-9"
+          />
+        </div>
+      </div>
+
+      {/* Interactive Morphing Controls Layer */}
+      <div className="pw-lp-morphs pointer-events-none absolute inset-0">
+        <button
+          ref={bindMorph('logo')}
+          type="button"
+          onClick={handleScrollToTop}
+          aria-label="Scroll to top of Standards Pageworks"
+          title="Standards Pageworks"
+          className="pw-lp-morph pw-lp-logo pointer-events-auto relative rounded-sm"
+        >
+          <span className="pw-lp-logo-inverse absolute inset-0 flex items-center justify-center">
+            <IrvantriLogo variant="inverse" className="w-full h-full" />
+          </span>
+          <span className="pw-lp-logo-color absolute inset-0 flex items-center justify-center">
+            <IrvantriLogo variant="color" className="w-full h-full" />
+          </span>
+        </button>
+
+        <h1
+          ref={bindMorph('title')}
+          className="pw-lp-morph pw-lp-ink pointer-events-auto font-headline font-extrabold leading-[1.12] tracking-[-0.03em] whitespace-nowrap m-0"
+        >
+          Standards Pageworks
+        </h1>
+
+        {hasItems && (
+          <div
+            ref={bindMorph('search')}
+            className="pw-lp-morph pw-lp-field pointer-events-auto flex items-center"
+          >
+            <SearchIcon className="pw-lp-field-icon w-4 h-4 absolute left-3 pointer-events-none" />
+            <input
+              ref={searchInputRef}
+              id="library-search"
+              type="search"
+              aria-label="Search documents"
+              aria-keyshortcuts="Control+K Meta+K"
+              placeholder="Search by code, title, or content…"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              className="w-full h-full pl-9 pr-space-3 sm:pr-16 bg-transparent border-0 rounded-[inherit] text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted"
+            />
+            <kbd
+              aria-hidden="true"
+              className="hidden sm:inline-flex absolute right-2.5 px-1.5 py-0.5 border border-border-subtle dark:border-dark-surface-muted rounded-sm font-code text-code-md text-text-muted dark:text-dark-on-surface-muted pointer-events-none"
+            >
+              {SHORTCUT_LABEL}
+            </kbd>
+          </div>
+        )}
+
+        <div
+          ref={(el) => {
+            morphNodesRef.current.new = el;
+            (newMenuRef as React.MutableRefObject<HTMLDivElement | null>).current = el;
+          }}
+          className="pw-lp-morph pointer-events-auto"
+        >
+          <button
+            id="btn-new-document-top"
+            type="button"
+            data-primary-action="true"
+            aria-haspopup="menu"
+            aria-expanded={newMenuOpen}
+            aria-controls="new-document-popover"
+            aria-label="New Document"
+            title="New Document"
+            onClick={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              setMenuAlign(rect.left + 260 > window.innerWidth - 8 ? 'right' : 'left');
+              onToggleNewMenu();
+            }}
+            className="pw-lp-btn pw-lp-new w-full h-full px-space-3"
+          >
+            <PlusIcon className="w-4 h-4" />
+            <span className="pw-lp-label text-label-lg">
+              <span className="inline-flex items-center gap-1">
+                <span>New Document</span>
+                <ChevronDownIcon
+                  className={`w-3.5 h-3.5 transition-transform duration-state-change ${
+                    newMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </span>
+            </span>
+          </button>
+          {newMenuOpen && renderNewMenu(menuAlign)}
+        </div>
+
+        <button
+          ref={bindMorph('import')}
+          id="btn-import-file"
+          type="button"
+          onClick={onImport}
+          aria-label="Import file"
+          title="Import .pageworks.json, .md, .txt, or .html"
+          className="pw-lp-morph pw-lp-btn pw-lp-outline pointer-events-auto px-space-3"
+        >
+          <UploadIcon className="w-4 h-4" />
+          <span className="pw-lp-label text-label-lg">Import file…</span>
+        </button>
+
+        <button
+          ref={bindMorph('backup')}
+          id="btn-backup-json"
+          type="button"
+          onClick={onBackup}
+          aria-label="Backup workspace JSON"
+          title="Download full workspace backup (.json)"
+          className="pw-lp-morph pw-lp-btn pw-lp-quiet-btn pointer-events-auto px-2"
+        >
+          <DuplicateIcon className="w-4 h-4" />
+          <span className="pw-lp-label text-label-sm">Backup JSON</span>
+        </button>
+
+        <button
+          ref={bindMorph('theme')}
+          id="btn-theme-toggle"
+          type="button"
+          onClick={onCycleTheme}
+          aria-label="Switch interface theme"
+          title={getThemeTooltip(themeMode)}
+          className="pw-lp-morph pw-lp-btn pw-lp-quiet-btn pointer-events-auto"
+        >
+          <ThemeIcon mode={themeMode} />
+        </button>
+      </div>
+    </header>
+  );
+}

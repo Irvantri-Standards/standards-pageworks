@@ -52,7 +52,7 @@ npm run build         # runs: vite build
 
 ### Unit Tests (`node:test`)
 
-Seven unit test suites exist in `src/utils/`:
+Eight unit test suites exist in `src/utils/`:
 - `src/utils/workspace.test.ts`
 - `src/utils/workspaceSelection.test.ts`
 - `src/utils/exportFiles.test.ts`
@@ -60,6 +60,7 @@ Seven unit test suites exist in `src/utils/`:
 - `src/utils/markdownTable.test.ts`
 - `src/utils/markdownInline.test.ts`
 - `src/utils/preflight.test.ts`
+- `src/utils/launchpadMorph.test.ts`
 
 Run all unit tests via `package.json`:
 

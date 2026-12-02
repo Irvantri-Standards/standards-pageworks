@@ -19,7 +19,6 @@ import {
   parseImportedFilesDetailed,
 } from '../utils/storage';
 import { downloadJsonFile, sanitizeFilenamePart } from '../utils/exportFiles';
-import { getThemeTooltip } from '../utils/theme';
 import {
   clampLeftRailWidth,
   computeLibraryStats,
@@ -43,20 +42,17 @@ import {
 import { CustomSelect } from './CustomSelect';
 import {
   CheckIcon,
-  ChevronDownIcon,
   DocumentIcon,
   DuplicateIcon,
   EllipsisVerticalIcon,
-  IrvantriLogo,
   PlusIcon,
   PresentationIcon,
-  SearchIcon,
-  ThemeIcon,
   TrashIcon,
   UploadIcon,
 } from './Icons';
 import { StatusBadge } from './StatusBadge';
 import { WorkspaceContextMenu, WorkspaceRowContextMenu } from './WorkspaceContextMenu';
+import { WorkspaceLaunchpadHeader } from './WorkspaceLaunchpadHeader';
 import { WorkspacePreviewRail } from './WorkspacePreviewRail';
 import { WorkspaceSidebarRail } from './WorkspaceSidebarRail';
 
@@ -133,6 +129,7 @@ export function WorkspaceHome({
   const searchInputRef = useRef<HTMLInputElement>(null);
   const newMenuRef = useRef<HTMLDivElement>(null);
   const contextMenuRef = useRef<HTMLDivElement>(null);
+  const mainScrollRef = useRef<HTMLElement>(null);
   const librarySurfaceRef = useRef<HTMLDivElement>(null);
   const rowElementsRef = useRef<Map<string, HTMLTableRowElement>>(new Map());
   const marqueeJustFinishedRef = useRef(false);
@@ -758,176 +755,90 @@ export function WorkspaceHome({
 
         {/* Center Main Library Surface */}
         <main
+          ref={mainScrollRef}
           id="main-workspace"
-          className="flex-1 min-w-0 min-h-0 flex flex-col bg-light-canvas dark:bg-dark-canvas overflow-hidden"
+          className="flex-1 min-w-0 min-h-0 flex flex-col bg-light-canvas dark:bg-dark-canvas overflow-y-auto overflow-x-hidden"
         >
-          {/* Quiet Top-Right Utility Controls (with non-shifting transient status notice on the left) */}
-          <div className="shrink-0 px-space-4 sm:px-space-5 pt-2.5 pb-1 flex items-center justify-between gap-space-3">
-            <div className="min-w-0 flex-1">
-              {notice && (
-                <p
-                  role="status"
-                  aria-live="polite"
-                  className="text-label-sm text-light-primary dark:text-dark-primary truncate"
-                  title={notice}
-                >
-                  {notice}
+          <WorkspaceLaunchpadHeader
+            scrollRootRef={mainScrollRef}
+            hasItems={items.length > 0}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            searchInputRef={searchInputRef}
+            newMenuOpen={newMenuOpen}
+            onToggleNewMenu={() => setNewMenuOpen((prev) => !prev)}
+            newMenuRef={newMenuRef}
+            onImport={() => fileInputRef.current?.click()}
+            onBackup={handleBackupJson}
+            onCycleTheme={onCycleTheme}
+            themeMode={themeMode}
+            renderNewMenu={(align) => (
+              <div
+                id="new-document-popover"
+                role="menu"
+                aria-label="Create new"
+                className={`absolute ${
+                  align === 'right' ? 'right-0' : 'left-0'
+                } top-full mt-space-2 w-64 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_12px_32px_rgba(15,23,42,0.14)] p-space-2 z-40 flex flex-col gap-space-1 text-left`}
+              >
+                <p className="px-space-2 pt-space-1 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+                  Create new
                 </p>
-              )}
-            </div>
-
-            <div className="flex items-center justify-end gap-space-1 shrink-0">
-              <button
-                id="btn-backup-json"
-                type="button"
-                onClick={handleBackupJson}
-                aria-label="Backup workspace JSON"
-                title="Download full workspace backup (.json)"
-                className="inline-flex items-center justify-center gap-1.5 min-h-space-11 md:min-h-[30px] min-w-space-11 md:min-w-0 md:px-2.5 rounded-sm text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change whitespace-nowrap shrink-0"
-              >
-                <DuplicateIcon className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Backup JSON</span>
-              </button>
-
-              <button
-                id="btn-theme-toggle"
-                type="button"
-                onClick={onCycleTheme}
-                aria-label="Switch interface theme"
-                title={getThemeTooltip(themeMode)}
-                className="inline-flex items-center justify-center min-h-space-11 md:min-h-[30px] min-w-space-11 md:min-w-[30px] rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0"
-              >
-                <ThemeIcon mode={themeMode} />
-              </button>
-            </div>
-          </div>
-
-          {/* Centered Studio Launchpad: Brand Lockup, Tagline, and Unified Command Bar */}
-          <section
-            aria-label="Standards Pageworks Studio Launchpad"
-            className="shrink-0 px-space-4 sm:px-space-6 pt-1 pb-space-4 border-b border-border-subtle dark:border-dark-surface-muted flex flex-col items-center text-center"
-          >
-            <div className="flex items-center justify-center gap-2.5">
-              <IrvantriLogo className="w-7 h-7 shrink-0" />
-              <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-deep dark:text-dark-deep text-balance">
-                Standards Pageworks
-              </h1>
-            </div>
-
-            <p className="mt-1 text-body-md text-text-muted dark:text-dark-on-surface-muted max-w-[68ch] text-balance">
-              Controlled A4 standards documents and 16:9 executive decks, authored offline in your browser.
-            </p>
-
-            {/* Unified Studio Command Bar: Search (when populated) + New Document + Import */}
-            <div
-              className={`mt-space-4 w-full ${
-                items.length > 0 ? 'max-w-2xl' : 'max-w-md'
-              } flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-space-2`}
-            >
-              {items.length > 0 && (
-                <div className="flex-1 min-w-0 relative flex items-center">
-                  <SearchIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted absolute left-2.5 pointer-events-none" />
-                  <input
-                    ref={searchInputRef}
-                    id="library-search"
-                    type="search"
-                    aria-label="Search documents"
-                    placeholder="Search by code, title, or section content…"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full min-h-space-11 pl-8 pr-space-3 bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted focus:border-light-primary dark:focus:border-dark-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
-                  />
-                </div>
-              )}
-
-              <div className="flex items-center justify-center gap-space-2 shrink-0">
-                {/* Single Primary CTA on Screen (Creation Popover Trigger) */}
-                <div ref={newMenuRef} className="relative flex-1 sm:flex-initial shrink-0">
-                  <button
-                    id="btn-new-document-top"
-                    type="button"
-                    data-primary-action="true"
-                    aria-haspopup="menu"
-                    aria-expanded={newMenuOpen}
-                    aria-controls="new-document-popover"
-                    onClick={() => setNewMenuOpen((prev) => !prev)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-space-2 min-h-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
-                  >
-                    <PlusIcon className="w-4 h-4" />
-                    <span className="text-label-lg">New Document</span>
-                    <ChevronDownIcon
-                      className={`w-4 h-4 transition-transform duration-state-change ${
-                        newMenuOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-
-                  {newMenuOpen && (
-                    <div
-                      id="new-document-popover"
-                      role="menu"
-                      aria-label="Create new"
-                      className="absolute left-0 sm:left-1/2 sm:-translate-x-1/2 top-full mt-space-2 w-64 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_12px_32px_rgba(15,23,42,0.14)] p-space-2 z-40 flex flex-col gap-space-1 text-left"
-                    >
-                      <p className="px-space-2 pt-space-1 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                        Create new
-                      </p>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setNewMenuOpen(false);
-                          handleCreateNew('Formal Document');
-                        }}
-                        className="w-full min-h-space-11 px-space-2 py-space-2 rounded-sm flex items-center gap-space-3 text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[2px] transition-colors duration-state-change"
-                      >
-                        <DocumentIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                        <span className="flex flex-col min-w-0">
-                          <span className="text-label-lg leading-tight truncate">
-                            Formal Document
-                          </span>
-                          <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted truncate">
-                            A4 · E01 / E05
-                          </span>
-                        </span>
-                      </button>
-
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setNewMenuOpen(false);
-                          handleCreateNew('16:9 Presentation');
-                        }}
-                        className="w-full min-h-space-11 px-space-2 py-space-2 rounded-sm flex items-center gap-space-3 text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[2px] transition-colors duration-state-change"
-                      >
-                        <PresentationIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                        <span className="flex flex-col min-w-0">
-                          <span className="text-label-lg leading-tight truncate">
-                            16:9 Presentation
-                          </span>
-                          <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted truncate">
-                            Widescreen · E04 §5.2
-                          </span>
-                        </span>
-                      </button>
-                    </div>
-                  )}
-                </div>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setNewMenuOpen(false);
+                    handleCreateNew('Formal Document');
+                  }}
+                  className="w-full min-h-space-11 px-space-2 py-space-2 rounded-sm flex items-center gap-space-3 text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[2px] transition-colors duration-state-change"
+                >
+                  <DocumentIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
+                  <span className="flex flex-col min-w-0">
+                    <span className="text-label-lg leading-tight truncate">
+                      Formal Document
+                    </span>
+                    <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted truncate">
+                      A4 · E01 / E05
+                    </span>
+                  </span>
+                </button>
 
                 <button
-                  id="btn-import-file"
                   type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-space-2 min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change whitespace-nowrap shrink-0"
+                  role="menuitem"
+                  onClick={() => {
+                    setNewMenuOpen(false);
+                    handleCreateNew('16:9 Presentation');
+                  }}
+                  className="w-full min-h-space-11 px-space-2 py-space-2 rounded-sm flex items-center gap-space-3 text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[2px] transition-colors duration-state-change"
                 >
-                  <UploadIcon className="w-4 h-4" />
-                  <span className="text-label-lg">Import file…</span>
+                  <PresentationIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
+                  <span className="flex flex-col min-w-0">
+                    <span className="text-label-lg leading-tight truncate">
+                      16:9 Presentation
+                    </span>
+                    <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted truncate">
+                      Widescreen · E04 §5.2
+                    </span>
+                  </span>
                 </button>
               </div>
-            </div>
-          </section>
+            )}
+          />
 
+          {notice && (
+            <div className="shrink-0 px-space-4 sm:px-space-5 pt-space-2">
+              <p
+                role="status"
+                aria-live="polite"
+                className="text-label-sm text-light-primary dark:text-dark-primary truncate"
+                title={notice}
+              >
+                {notice}
+              </p>
+            </div>
+          )}
           {/* Streamlined Single-Row Workspace Library Header */}
           <div className="shrink-0 px-space-4 sm:px-space-5 pt-space-3 pb-space-2 flex flex-col sm:flex-row sm:items-center justify-between gap-space-2">
             <div className="flex flex-wrap items-baseline gap-x-space-3 gap-y-0.5 min-w-0">
@@ -1089,10 +1000,10 @@ export function WorkspaceHome({
                   ref={librarySurfaceRef}
                   id="workspace-library-surface"
                   onMouseDown={handleLibraryMouseDown}
-                  className="flex-1 min-h-0 overflow-auto relative select-none"
+                  className="flex-1 relative select-none"
                 >
                   <table className="w-full table-fixed text-left border-collapse">
-                    <thead className="sticky top-0 z-10 bg-light-canvas dark:bg-dark-canvas">
+                    <thead className="sticky top-[56px] z-10 bg-light-canvas dark:bg-dark-canvas">
                       <tr className="border-b border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                         <th scope="col" className="hidden sm:table-cell w-36 pl-space-4 pr-space-3 py-2">
                           Code
