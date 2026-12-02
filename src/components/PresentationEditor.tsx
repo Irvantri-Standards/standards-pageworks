@@ -8,13 +8,6 @@ import {
   SlideLayoutKind,
   ThemeMode,
 } from '../types/pageworks';
-import {
-  downloadBlobFile,
-  downloadJsonFile,
-  sanitizeFilenamePart,
-  triggerScopedPrint,
-} from '../utils/exportFiles';
-import { parseSlideComparisonTable } from '../utils/markdownInline';
 import { countWordsInText, runPresentationPreflight } from '../utils/preflight';
 import { formatTimestamp, savePresentationItem } from '../utils/storage';
 import { getThemeTooltip } from '../utils/theme';
@@ -25,7 +18,6 @@ import {
   CheckIcon,
   ChevronDownIcon,
   ChevronRightIcon,
-  CloseIcon,
   DuplicateIcon,
   IrvantriLogo,
   PlusIcon,
@@ -33,6 +25,8 @@ import {
   TrashIcon,
   WarningIcon,
 } from './Icons';
+import { PresentationExportDialog } from './PresentationExportDialog';
+import { SlideSheetBody } from './SlideSheetBody';
 import { StatusBadge } from './StatusBadge';
 
 interface PresentationEditorProps {
@@ -63,212 +57,6 @@ const DECK_STATUS_OPTIONS: { value: DocumentStatus; label: string }[] = [
   { value: 'Deprecated', label: 'Deprecated' },
 ];
 
-function SlideSheetBody({
-  slide,
-  deck,
-}: {
-  slide: SlideItem;
-  deck: PresentationDraft;
-}) {
-  const lines = slide.body
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean);
-
-  if (slide.layout === 'Title Cover') {
-    return (
-      <div className="flex-1 flex flex-col justify-center gap-space-4">
-        <span className="font-code text-code-md text-light-primary uppercase tracking-wider">
-          {deck.code} · {deck.version}
-        </span>
-        <h2 className="font-headline text-[42px] leading-[48px] font-extrabold tracking-tight text-light-deep text-balance">
-          {slide.title || 'Untitled Slide'}
-        </h2>
-        {lines.length > 0 && (
-          <p className="text-[20px] leading-[30px] text-text-muted max-w-[740px]">
-            {lines.join(' ')}
-          </p>
-        )}
-        <div className="pt-space-4 flex items-center gap-space-6 text-body-md text-text-muted font-code">
-          <span>Owner: {deck.owner || 'Unassigned'}</span>
-          <span>Date: {deck.date}</span>
-          <span>Status: {deck.status}</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (slide.layout === 'Metric Grid') {
-    const metrics = lines.slice(0, 6).map((l) => {
-      const parts = l.split('|').map((p) => p.trim());
-      return {
-        value: parts[0] || '—',
-        label: parts.slice(1).join(' · ') || 'Metric',
-      };
-    });
-    return (
-      <div className="flex-1 flex flex-col gap-space-6">
-        <h2 className="font-headline text-headline-lg text-light-deep">{slide.title}</h2>
-        <div className="grid grid-cols-2 gap-space-4 flex-1 content-start">
-          {metrics.map((m, idx) => (
-            <div
-              key={idx}
-              className="p-space-5 bg-light-surface-muted border border-border-subtle rounded-md border-t-[3px] border-t-light-primary flex flex-col gap-space-1"
-            >
-              <span className="font-headline text-headline-kpi text-light-primary tabular-nums">
-                {m.value}
-              </span>
-              <span className="text-body-lg text-light-on-surface">{m.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (slide.layout === 'Two-Column Split') {
-    const mid = Math.ceil(lines.length / 2);
-    const left = lines.slice(0, mid);
-    const right = lines.slice(mid);
-    return (
-      <div className="flex-1 flex flex-col gap-space-6">
-        <h2 className="font-headline text-headline-lg text-light-deep">{slide.title}</h2>
-        <div className="grid grid-cols-2 gap-space-6 flex-1">
-          <div className="p-space-5 bg-light-surface-muted border border-border-subtle rounded-md flex flex-col gap-space-2">
-            {left.map((l, i) => (
-              <p key={i} className="text-body-lg text-light-on-surface">
-                {l.replace(/^[-*]\s+/, '• ')}
-              </p>
-            ))}
-          </div>
-          <div className="p-space-5 bg-light-informative-bg border border-light-primary/20 rounded-md flex flex-col gap-space-2">
-            {right.map((l, i) => (
-              <p key={i} className="text-body-lg text-light-on-surface">
-                {l.replace(/^[-*]\s+/, '• ')}
-              </p>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (slide.layout === 'Comparison Table') {
-    const parsed = parseSlideComparisonTable(lines);
-    const isTwoCol = (parsed?.headers.length ?? 0) === 2;
-    return (
-      <div className="flex-1 flex flex-col gap-space-6">
-        <h2 className="font-headline text-headline-lg text-light-deep">{slide.title}</h2>
-        {parsed && (
-          <div className="border border-border-subtle rounded-md overflow-hidden">
-            <table className="w-full border-collapse text-body-lg">
-              <thead>
-                <tr className="bg-light-surface-muted text-light-deep font-semibold">
-                  {parsed.headers.map((header, cIdx) => (
-                    <th
-                      key={cIdx}
-                      scope="col"
-                      className={`px-space-5 py-space-3 ${
-                        isTwoCol && cIdx === 1 ? 'text-right' : 'text-left'
-                      }`}
-                    >
-                      {header}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {parsed.rows.map((cells, rIdx) => (
-                  <tr key={rIdx} className="border-t border-border-subtle text-light-on-surface">
-                    {cells.map((cell, cIdx) => (
-                      <td
-                        key={cIdx}
-                        className={`px-space-5 py-space-3 align-top ${
-                          isTwoCol && cIdx === 1
-                            ? 'font-code text-code-md text-right tabular-nums'
-                            : 'text-left'
-                        }`}
-                      >
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  if (slide.layout === 'Process Timeline') {
-    return (
-      <div className="flex-1 flex flex-col gap-space-6">
-        <h2 className="font-headline text-headline-lg text-light-deep">{slide.title}</h2>
-        <div className="flex flex-col gap-space-3">
-          {lines.map((l, idx) => (
-            <div
-              key={idx}
-              className="flex items-start gap-space-4 p-space-4 bg-light-surface-muted border border-border-subtle rounded-md"
-            >
-              <span className="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary font-code text-code-md inline-flex items-center justify-center shrink-0 tabular-nums">
-                {idx + 1}
-              </span>
-              <p className="text-body-lg text-light-on-surface pt-0.5">
-                {l.replace(/^\d+[.)]\s*/, '')}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (slide.layout === 'Closing Sign-off') {
-    return (
-      <div className="flex-1 flex flex-col justify-between gap-space-6">
-        <div className="flex flex-col gap-space-4">
-          <h2 className="font-headline text-headline-lg text-light-deep">{slide.title}</h2>
-          {lines.map((l, idx) => (
-            <p key={idx} className="text-body-lg text-light-on-surface">
-              {l}
-            </p>
-          ))}
-        </div>
-        <div className="p-space-5 bg-light-surface-muted border border-border-subtle rounded-md grid grid-cols-3 gap-space-4 text-body-md">
-          <div>
-            <span className="text-label-sm text-text-muted block uppercase">Code</span>
-            <span className="font-code text-code-md text-light-deep">{deck.code}</span>
-          </div>
-          <div>
-            <span className="text-label-sm text-text-muted block uppercase">Owner</span>
-            <span>{deck.owner || '—'}</span>
-          </div>
-          <div>
-            <span className="text-label-sm text-text-muted block uppercase">Status</span>
-            <span>{deck.status}</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // Executive Summary (default)
-  return (
-    <div className="flex-1 flex flex-col gap-space-5">
-      <h2 className="font-headline text-headline-lg text-light-deep">{slide.title}</h2>
-      <div className="p-space-5 bg-light-informative-bg border border-light-primary/25 rounded-md flex flex-col gap-space-3">
-        {lines.map((l, idx) => (
-          <p key={idx} className="text-body-lg text-light-on-surface">
-            {l.replace(/^[-*]\s+/, '• ')}
-          </p>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function PresentationEditor({
   initialDeck,
   onUpdateLibraryItems,
@@ -281,16 +69,9 @@ export function PresentationEditor({
   const [deckSettingsOpen, setDeckSettingsOpen] = useState(false);
   const [checksExpanded, setChecksExpanded] = useState(true);
   const [exportOpen, setExportOpen] = useState(false);
-  const [exportConfirmed, setExportConfirmed] = useState(false);
-  const [finishNotice, setFinishNotice] = useState<{ kind: 'ok' | 'err'; text: string } | null>(
-    null
-  );
-  const [isFinishing, setIsFinishing] = useState(false);
   const [previewWidth, setPreviewWidth] = useState(420);
 
   const previewViewportRef = useRef<HTMLDivElement>(null);
-  const exportDialogRef = useRef<HTMLDialogElement>(null);
-  const finishDeckInputRef = useRef<HTMLInputElement>(null);
 
   const skipNextSyncRef = useRef(true);
 
@@ -317,18 +98,6 @@ export function PresentationEditor({
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-
-  useEffect(() => {
-    const dlg = exportDialogRef.current;
-    if (!dlg) return;
-    if (exportOpen && !dlg.open) {
-      setExportConfirmed(false);
-      setFinishNotice(null);
-      dlg.showModal();
-    } else if (!exportOpen && dlg.open) {
-      dlg.close();
-    }
-  }, [exportOpen]);
 
   const updateDeck = (updater: (prev: PresentationDraft) => PresentationDraft) => {
     setDeck((prev) => ({
@@ -427,54 +196,6 @@ export function PresentationEditor({
         });
       },
     });
-  };
-
-  const handleDownloadDeckJson = () => {
-    const stem = sanitizeFilenamePart(deck.code || deck.title, 'deck');
-    const filename = `${stem}.pageworks.json`;
-    downloadJsonFile(deck, filename);
-    setFinishNotice({ kind: 'ok', text: `Saved "${filename}".` });
-  };
-
-  const handlePrintDeckPdf = () => {
-    if (allIssues.length > 0) return;
-    setExportConfirmed(true);
-    triggerScopedPrint('deck');
-  };
-
-  const handleFinishSavedDeckPdf = async (file: File) => {
-    setIsFinishing(true);
-    setFinishNotice(null);
-    try {
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      const bookmarks = deck.slides.map((slide, idx) => ({
-        title: `Slide ${slide.num}: ${slide.title || slide.layout}`,
-        pageNumber: idx + 1,
-      }));
-      const { finishPdfBytes } = await import('../utils/pdfFinish');
-      const finishedBytes = await finishPdfBytes(bytes, {
-        title: `${deck.code} · ${deck.title}`,
-        author: deck.owner || 'Irvantri Standards',
-        subject: `16:9 Presentation · ${deck.status} · ${deck.version}`,
-        keywords: ['Irvantri Standards', '16:9 Presentation', deck.code, deck.version],
-        language: 'en-US',
-        bookmarks,
-      });
-      const stem = sanitizeFilenamePart(deck.code || deck.title, 'deck');
-      const outName = `${stem}-${sanitizeFilenamePart(deck.version, 'v1')}-finished.pdf`;
-      downloadBlobFile(new Blob([new Uint8Array(finishedBytes)], { type: 'application/pdf' }), outName);
-      setFinishNotice({
-        kind: 'ok',
-        text: `Downloaded "${outName}" with ISO 32000-1 metadata and ${bookmarks.length} slide bookmarks.`,
-      });
-    } catch {
-      setFinishNotice({
-        kind: 'err',
-        text: 'Could not read that PDF file. Please choose a PDF saved from the Print dialog.',
-      });
-    } finally {
-      setIsFinishing(false);
-    }
   };
 
   return (
@@ -962,214 +683,12 @@ export function PresentationEditor({
         </aside>
       </div>
 
-      {/* Deck Export Dialog */}
-      <dialog
-        ref={exportDialogRef}
-        id="deck-export-dialog"
-        aria-labelledby="deck-export-title"
-        onClick={(e) => {
-          if (e.target === exportDialogRef.current) setExportOpen(false);
-        }}
-        onCancel={(e) => {
-          e.preventDefault();
-          setExportOpen(false);
-        }}
-        className="m-auto w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted shadow-[0_16px_40px_rgba(15,23,42,0.14)] p-space-6"
-      >
-        <div className="flex items-start justify-between gap-space-4 mb-space-4">
-          <div>
-            <h2
-              id="deck-export-title"
-              className="font-headline text-headline-md text-light-deep dark:text-dark-deep"
-            >
-              Export 16:9 Presentation
-            </h2>
-            <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted mt-space-1">
-              Verify E04 §5.2 slide checks, print 16:9 widescreen PDF, finish bookmarks, or save JSON.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setExportOpen(false)}
-            aria-label="Close export dialog"
-            className="min-h-space-11 min-w-space-11 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted"
-          >
-            <CloseIcon className="w-5 h-5" />
-          </button>
-        </div>
-
-        <input
-          ref={finishDeckInputRef}
-          id="input-finish-deck-pdf"
-          type="file"
-          accept="application/pdf,.pdf"
-          className="hidden"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) {
-              void handleFinishSavedDeckPdf(file);
-            }
-            e.target.value = '';
-          }}
-        />
-
-        <div className="flex flex-col gap-space-4">
-          {exportConfirmed ? (
-            <div
-              role="status"
-              className="p-space-4 bg-light-success-bg dark:bg-dark-success-bg rounded-md border border-status-success/25 flex items-center justify-between gap-space-3"
-            >
-              <div className="flex items-center gap-space-2 min-w-0">
-                <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0" />
-                <p className="text-body-md text-light-on-success-bg dark:text-dark-on-success-bg">
-                  16:9 print dialog opened for {deck.code} {deck.version}. Choose Save as PDF, Margins: None, Background graphics: On.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handlePrintDeckPdf}
-                className="min-h-space-11 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-status-success/30 text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg whitespace-nowrap shrink-0"
-              >
-                Print again
-              </button>
-            </div>
-          ) : allIssues.length === 0 ? (
-            <div
-              role="status"
-              className="p-space-4 bg-light-success-bg dark:bg-dark-success-bg rounded-md border border-status-success/25 flex items-center gap-space-2"
-            >
-              <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0" />
-              <p className="text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg">
-                All E04 §5.2 checks pass — ready for 16:9 PDF export
-              </p>
-            </div>
-          ) : (
-            <div
-              role="alert"
-              className="p-space-4 bg-light-warning-bg dark:bg-dark-warning-bg rounded-md border border-status-warning/20 flex flex-col gap-space-2"
-            >
-              <div className="flex items-center gap-space-2">
-                <WarningIcon className="w-4 h-4 text-status-warning shrink-0" />
-                <p className="text-label-lg text-light-on-warning-bg dark:text-dark-on-warning-bg">
-                  {allIssues.length} check{allIssues.length === 1 ? '' : 's'} remaining
-                </p>
-              </div>
-              {allIssues.map(({ slide, issue }, idx) => (
-                <p key={idx} className="text-body-md">
-                  Slide {slide.num}: {issue.msg}
-                </p>
-              ))}
-            </div>
-          )}
-
-          {/* Step 1: Print 16:9 PDF */}
-          <div
-            className={`p-space-4 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex items-center justify-between gap-space-4 ${
-              allIssues.length > 0 ? 'opacity-75' : ''
-            }`}
-          >
-            <div>
-              <p className="text-label-lg text-light-deep dark:text-dark-deep">
-                Step 1 · Print 16:9 PDF
-              </p>
-              <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                Choose Save as PDF, Margins: None, and Background graphics: On.
-              </p>
-            </div>
-            <button
-              id="btn-print-deck-pdf"
-              type="button"
-              disabled={allIssues.length > 0}
-              onClick={handlePrintDeckPdf}
-              className={
-                allIssues.length > 0
-                  ? 'min-h-space-11 px-space-4 bg-light-surface-muted dark:bg-dark-surface-muted text-text-muted rounded-sm text-label-lg cursor-not-allowed whitespace-nowrap shrink-0'
-                  : 'min-h-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm text-label-lg hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover whitespace-nowrap shrink-0'
-              }
-            >
-              {allIssues.length > 0 ? 'Blocked' : 'Print to PDF'}
-            </button>
-          </div>
-
-          {/* Step 2: Finish Saved PDF */}
-          <div className="p-space-4 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex items-center justify-between gap-space-4">
-            <div>
-              <p className="text-label-lg text-light-deep dark:text-dark-deep">
-                Step 2 · Finish saved PDF
-              </p>
-              <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                Adds ISO 32000-1 title, author, language, and slide bookmarks to the saved PDF.
-              </p>
-            </div>
-            <button
-              id="btn-finish-deck-pdf"
-              type="button"
-              disabled={isFinishing}
-              onClick={() => finishDeckInputRef.current?.click()}
-              className="min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap shrink-0"
-            >
-              {isFinishing ? 'Finishing…' : 'Choose saved PDF…'}
-            </button>
-          </div>
-
-          <div className="pt-space-2 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-2">
-            <div className="flex items-center justify-between gap-space-3">
-              <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                Save local copy
-              </span>
-              <button
-                id="btn-export-deck-json"
-                type="button"
-                onClick={handleDownloadDeckJson}
-                className="min-h-space-11 px-space-4 rounded-sm border border-border-default dark:border-dark-surface-muted text-label-lg hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted whitespace-nowrap"
-              >
-                Download JSON (.pageworks.json)
-              </button>
-            </div>
-            {finishNotice && (
-              <p
-                role={finishNotice.kind === 'err' ? 'alert' : 'status'}
-                className={`text-body-md ${
-                  finishNotice.kind === 'err'
-                    ? 'text-status-danger dark:text-dark-danger'
-                    : 'text-status-success dark:text-dark-on-success-bg'
-                }`}
-              >
-                {finishNotice.text}
-              </p>
-            )}
-          </div>
-        </div>
-      </dialog>
-
-      {/* Print target (Preserves Normative .slide-sheet Scale & 16:9 Page Breaks) */}
-      <div id="print-export-root" className="hidden print:block bg-light-surface text-light-on-surface">
-        {deck.slides.map((slide) => (
-          <article
-            key={slide.id}
-            className="slide-sheet pw-print-page pw-print-slide mx-auto bg-light-surface text-light-on-surface p-space-12 flex flex-col gap-space-6"
-          >
-            <div className="flex items-center justify-between pb-space-3 border-b border-border-subtle">
-              <div className="flex items-center gap-space-2">
-                <span className="w-2.5 h-2.5 rounded-none bg-brand-accent" />
-                <span className="text-label-lg text-light-deep">Irvantri Standards</span>
-              </div>
-              <span className="font-code text-code-md text-text-muted tabular-nums">
-                {deck.code} · {slide.layout}
-              </span>
-            </div>
-            <SlideSheetBody slide={slide} deck={deck} />
-            <div className="pt-space-3 border-t border-border-subtle flex items-center justify-between text-text-muted">
-              <span className="text-label-sm">
-                {slide.footerNote || deck.owner || 'Irvantri Standards'}
-              </span>
-              <span className="font-code text-code-md tabular-nums">
-                Slide {slide.num} of {deck.slides.length}
-              </span>
-            </div>
-          </article>
-        ))}
-      </div>
+      <PresentationExportDialog
+        open={exportOpen}
+        onClose={() => setExportOpen(false)}
+        deck={deck}
+        allIssues={allIssues}
+      />
     </div>
   );
 }
