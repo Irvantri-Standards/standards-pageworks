@@ -213,7 +213,7 @@ export function PresentationEditor({
             onClick={onBackHome}
             aria-label="Back to Standards Pageworks workspace"
             title="Back to Standards Pageworks workspace"
-            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0"
+            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0"
           >
             <ArrowLeftIcon className="w-4 h-4" />
           </button>
@@ -233,7 +233,7 @@ export function PresentationEditor({
             type="button"
             onClick={() => setDeckSettingsOpen((p) => !p)}
             title="Edit deck metadata"
-            className="inline-flex items-center gap-space-2 min-h-space-11 px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] min-w-0 transition-colors duration-state-change"
+            className="inline-flex items-center gap-space-2 min-h-space-11 px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-w-0 transition-colors duration-state-change"
           >
             <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep truncate">
               {deck.title}
@@ -257,7 +257,7 @@ export function PresentationEditor({
             onClick={onCycleTheme}
             aria-label="Switch interface theme"
             title={getThemeTooltip(themeMode)}
-            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change"
+            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
           >
             <ThemeIcon mode={themeMode} />
           </button>
@@ -266,7 +266,7 @@ export function PresentationEditor({
             type="button"
             data-primary-action="true"
             onClick={() => setExportOpen(true)}
-            className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
           >
             <span className="text-label-lg">Export Deck</span>
             {allIssues.length > 0 && (

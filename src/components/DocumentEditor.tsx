@@ -472,7 +472,7 @@ export function DocumentEditor({
             onClick={onBackHome}
             aria-label="Back to Standards Pageworks workspace"
             title="Back to Standards Pageworks workspace"
-            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0"
+            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0"
           >
             <ArrowLeftIcon className="w-4 h-4" />
           </button>
@@ -493,7 +493,7 @@ export function DocumentEditor({
             type="button"
             onClick={() => selectSection('cover')}
             title={`Open Cover and metadata (${docCode})`}
-            className="inline-flex items-center gap-space-2 min-h-space-11 px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] min-w-0 transition-colors duration-state-change"
+            className="inline-flex items-center gap-space-2 min-h-space-11 px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-w-0 transition-colors duration-state-change"
           >
             <span
               id="topbar-doc-title"
@@ -513,7 +513,7 @@ export function DocumentEditor({
             onClick={() => setPaletteOpen(true)}
             aria-label="Search or run command (Ctrl+K)"
             title="Search or run… (Ctrl+K)"
-            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change"
+            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
           >
             <SearchIcon className="w-4 h-4" />
           </button>
@@ -524,7 +524,7 @@ export function DocumentEditor({
             onClick={onCycleTheme}
             aria-label="Switch interface theme"
             title={getThemeTooltip(themeMode)}
-            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change"
+            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
           >
             <ThemeIcon mode={themeMode} />
           </button>
@@ -534,7 +534,7 @@ export function DocumentEditor({
             type="button"
             data-primary-action="true"
             onClick={() => setExportOpen(true)}
-            className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
           >
             <span className="text-label-lg">Export</span>
             {totalChecks > 0 && (
@@ -587,7 +587,7 @@ export function DocumentEditor({
                 setOutlineWidth((w) => Math.min(380, w + 16));
               }
             }}
-            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
+            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 flex items-center justify-center group transition-colors duration-state-change"
           >
             <span
               className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
@@ -630,7 +630,7 @@ export function DocumentEditor({
                     aria-expanded={editorOptsOpen}
                     aria-controls="editor-options-popover"
                     onClick={() => setEditorOptsOpen((p) => !p)}
-                    className="inline-flex items-center gap-1.5 min-h-space-11 px-space-2 py-1 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change"
+                    className="inline-flex items-center gap-1.5 min-h-space-11 px-space-2 py-1 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
                   >
                     <AdjustmentsHorizontalIcon className="w-4 h-4" />
                     <span>Editor</span>
@@ -657,7 +657,7 @@ export function DocumentEditor({
                           disabled={activeSec.type !== 'prose'}
                           aria-pressed={showLineNumbers}
                           onClick={() => setShowLineNumbers((p) => !p)}
-                          className={`w-full flex items-center justify-between gap-space-2 min-h-space-11 px-space-2 py-space-2 rounded-sm border text-label-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed ${
+                          className={`w-full flex items-center justify-between gap-space-2 min-h-space-11 px-space-2 py-space-2 rounded-sm border text-label-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed ${
                             showLineNumbers && activeSec.type === 'prose'
                               ? 'border-light-primary/25 dark:border-dark-primary/25 bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                               : 'border-transparent text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -679,7 +679,7 @@ export function DocumentEditor({
                           aria-pressed={paperWidth}
                           title="Constrain editor to A4 paper width (210mm)"
                           onClick={() => setPaperWidth((p) => !p)}
-                          className={`w-full flex items-center justify-between gap-space-2 min-h-space-11 px-space-2 py-space-2 rounded-sm border text-label-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change ${
+                          className={`w-full flex items-center justify-between gap-space-2 min-h-space-11 px-space-2 py-space-2 rounded-sm border text-label-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
                             paperWidth
                               ? 'border-light-primary/25 dark:border-dark-primary/25 bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                               : 'border-transparent text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -697,7 +697,7 @@ export function DocumentEditor({
                           aria-pressed={autoWrap}
                           title="Wrap long lines automatically"
                           onClick={() => setAutoWrap((p) => !p)}
-                          className={`w-full flex items-center justify-between gap-space-2 min-h-space-11 px-space-2 py-space-2 rounded-sm border text-label-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed ${
+                          className={`w-full flex items-center justify-between gap-space-2 min-h-space-11 px-space-2 py-space-2 rounded-sm border text-label-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed ${
                             autoWrap && activeSec.type === 'prose'
                               ? 'border-light-primary/25 dark:border-dark-primary/25 bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                               : 'border-transparent text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -794,7 +794,7 @@ export function DocumentEditor({
                   type="button"
                   aria-expanded={checksExpanded}
                   onClick={() => setChecksExpanded((p) => !p)}
-                  className="w-full min-h-space-11 px-space-4 py-space-3 flex items-center justify-between gap-space-3 hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change"
+                  className="w-full min-h-space-11 px-space-4 py-space-3 flex items-center justify-between gap-space-3 hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
                 >
                   <span className="inline-flex items-center gap-space-2">
                     <span
@@ -874,7 +874,7 @@ export function DocumentEditor({
                 setPagesWidth((w) => Math.max(260, w - 16));
               }
             }}
-            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
+            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 flex items-center justify-center group transition-colors duration-state-change"
           >
             <span
               className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"

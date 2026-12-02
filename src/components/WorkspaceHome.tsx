@@ -709,7 +709,7 @@ export function WorkspaceHome({
                     setNewMenuOpen(false);
                     handleCreateNew('Formal Document');
                   }}
-                  className="w-full min-h-space-11 px-space-2 py-space-2 rounded-sm flex items-center gap-space-3 text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[2px] transition-colors duration-state-change"
+                  className="w-full min-h-space-11 px-space-2 py-space-2 rounded-sm flex items-center gap-space-3 text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
                 >
                   <DocumentIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                   <span className="flex flex-col min-w-0">
@@ -729,7 +729,7 @@ export function WorkspaceHome({
                     setNewMenuOpen(false);
                     handleCreateNew('16:9 Presentation');
                   }}
-                  className="w-full min-h-space-11 px-space-2 py-space-2 rounded-sm flex items-center gap-space-3 text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[2px] transition-colors duration-state-change"
+                  className="w-full min-h-space-11 px-space-2 py-space-2 rounded-sm flex items-center gap-space-3 text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
                 >
                   <PresentationIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                   <span className="flex flex-col min-w-0">
@@ -754,7 +754,7 @@ export function WorkspaceHome({
                       setNewMenuOpen(false);
                       handleLoadSample('Formal Document');
                     }}
-                    className="min-h-[34px] px-space-2 py-1 rounded-sm text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change text-center whitespace-nowrap"
+                    className="min-h-[34px] px-space-2 py-1 rounded-sm text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change text-center whitespace-nowrap"
                   >
                     A4 Guide
                   </button>
@@ -765,7 +765,7 @@ export function WorkspaceHome({
                       setNewMenuOpen(false);
                       handleLoadSample('16:9 Presentation');
                     }}
-                    className="min-h-[34px] px-space-2 py-1 rounded-sm text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change text-center whitespace-nowrap"
+                    className="min-h-[34px] px-space-2 py-1 rounded-sm text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change text-center whitespace-nowrap"
                   >
                     16:9 Deck
                   </button>
@@ -816,7 +816,7 @@ export function WorkspaceHome({
                             type="button"
                             aria-pressed={active}
                             onClick={() => setFilterMode(tab.value)}
-                            className={`inline-flex items-center gap-1.5 min-h-[30px] px-space-3 py-1 rounded-sm text-label-sm whitespace-nowrap transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[2px] ${
+                            className={`inline-flex items-center gap-1.5 min-h-[30px] px-space-3 py-1 rounded-sm text-label-sm whitespace-nowrap transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] ${
                               active
                                 ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-[0_1px_2px_rgba(15,23,42,0.08)]'
                                 : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -959,7 +959,7 @@ export function WorkspaceHome({
                       <button
                         type="button"
                         onClick={() => handleLoadSample('Formal Document')}
-                        className="min-h-space-11 px-space-2 text-label-lg text-light-primary dark:text-dark-primary hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] rounded-sm whitespace-nowrap"
+                        className="min-h-space-11 px-space-2 text-label-lg text-light-primary dark:text-dark-primary hover:underline focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] rounded-sm whitespace-nowrap"
                       >
                         Load Governance Guide (A4)
                       </button>
@@ -969,7 +969,7 @@ export function WorkspaceHome({
                       <button
                         type="button"
                         onClick={() => handleLoadSample('16:9 Presentation')}
-                        className="min-h-space-11 px-space-2 text-label-lg text-light-primary dark:text-dark-primary hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] rounded-sm whitespace-nowrap"
+                        className="min-h-space-11 px-space-2 text-label-lg text-light-primary dark:text-dark-primary hover:underline focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] rounded-sm whitespace-nowrap"
                       >
                         Load Governance Briefing (16:9)
                       </button>
@@ -1117,7 +1117,7 @@ export function WorkspaceHome({
                                   const rect = e.currentTarget.getBoundingClientRect();
                                   openRowContextMenuAt(rect.right - 208, rect.bottom + 4, item);
                                 }}
-                                className={`min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[2px] transition-opacity duration-state-change ${
+                                className={`min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-opacity duration-state-change ${
                                   isSelected
                                     ? 'opacity-100'
                                     : 'opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100'
@@ -1161,7 +1161,7 @@ export function WorkspaceHome({
             onClick={() => setPreviewOpen(true)}
             aria-label="Open preview panel"
             title="Open preview panel"
-            className="hidden lg:inline-flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-20 w-7 h-12 rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-[0_2px_8px_rgba(15,23,42,0.08)] transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[2px]"
+            className="hidden lg:inline-flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-20 w-7 h-12 rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-[0_2px_8px_rgba(15,23,42,0.08)] transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
           >
             <ChevronLeftIcon className="w-4 h-4" />
           </button>

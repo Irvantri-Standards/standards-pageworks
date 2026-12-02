@@ -154,7 +154,7 @@ export function DistributionListPanel({
             onClick={() =>
               onChangeDistributionRows([...distributionRows, { name: '', role: '', org: '' }])
             }
-            className="min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface rounded-sm border border-border-default dark:border-dark-surface-muted text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change inline-flex items-center gap-space-2"
+            className="min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface rounded-sm border border-border-default dark:border-dark-surface-muted text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change inline-flex items-center gap-space-2"
           >
             <PlusIcon className="w-4 h-4" />
             <span>Add recipient</span>
@@ -461,7 +461,7 @@ export function RevisionHistoryPanel({
                 ...revisionRows,
               ]);
             }}
-            className="min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface rounded-sm border border-border-default dark:border-dark-surface-muted text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change inline-flex items-center gap-space-2"
+            className="min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface rounded-sm border border-border-default dark:border-dark-surface-muted text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change inline-flex items-center gap-space-2"
           >
             <PlusIcon className="w-4 h-4" />
             <span>Add revision</span>
@@ -533,7 +533,7 @@ export function BackpageSettingsPanel({
               onChange={(e) =>
                 onChangeBackpageSettings({ ...backpageSettings, notice: e.target.value })
               }
-              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
+              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
             />
           </div>
 

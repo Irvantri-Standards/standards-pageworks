@@ -95,7 +95,7 @@ export function WorkspacePreviewRail({
             onClick={onClosePanel}
             aria-label="Close preview panel"
             title="Close preview panel"
-            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] -mr-1 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0"
+            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] -mr-1 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
@@ -132,7 +132,7 @@ export function WorkspacePreviewRail({
             onClick={onClosePanel}
             aria-label="Close preview panel"
             title="Close preview panel"
-            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] -mr-1 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0"
+            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] -mr-1 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
@@ -198,7 +198,7 @@ export function WorkspacePreviewRail({
                   <button
                     type="button"
                     onClick={() => onSelectOnly(doc.id)}
-                    className="flex-1 min-w-0 text-left flex flex-col focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded-sm"
+                    className="flex-1 min-w-0 text-left flex flex-col focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] rounded-sm"
                   >
                     <span className="font-code text-code-md text-light-primary dark:text-dark-primary tabular-nums truncate">
                       {doc.code || '—'}
@@ -246,7 +246,7 @@ export function WorkspacePreviewRail({
             id="btn-bulk-delete-selected"
             type="button"
             onClick={onDeleteSelected}
-            className="w-full min-h-space-11 px-space-4 bg-light-danger text-light-on-danger dark:bg-dark-danger dark:text-dark-on-danger rounded-sm text-label-lg inline-flex items-center justify-center gap-space-2 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-danger dark:focus-visible:outline-dark-danger focus-visible:outline-offset-[3px] transition-opacity duration-state-change whitespace-nowrap"
+            className="w-full min-h-space-11 px-space-4 bg-light-danger text-light-on-danger dark:bg-dark-danger dark:text-dark-on-danger rounded-sm text-label-lg inline-flex items-center justify-center gap-space-2 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-danger/50 dark:focus-visible:outline-dark-danger/55 focus-visible:outline-offset-[1px] transition-opacity duration-state-change whitespace-nowrap"
           >
             <TrashIcon className="w-4 h-4" />
             <span>Delete selected ({selectedItems.length})</span>
@@ -303,7 +303,7 @@ export function WorkspacePreviewRail({
           onClick={onClosePanel}
           aria-label="Close preview panel"
           title="Close preview panel"
-          className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] -mr-1 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0"
+          className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] -mr-1 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0"
         >
           <CloseIcon className="w-4 h-4" />
         </button>
@@ -473,7 +473,7 @@ export function WorkspacePreviewRail({
           type="button"
           data-primary-action="true"
           onClick={() => onOpenItem(singleItem)}
-          className="w-full min-h-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change inline-flex items-center justify-center gap-space-2 text-label-lg whitespace-nowrap"
+          className="w-full min-h-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change inline-flex items-center justify-center gap-space-2 text-label-lg whitespace-nowrap"
         >
           <span>Open in Editor</span>
           <ArrowRightIcon className="w-4 h-4" />

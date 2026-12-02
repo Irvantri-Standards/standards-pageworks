@@ -120,6 +120,8 @@ Loaded from Google Fonts in `index.html`:
 - **Preflight Warning & Ready Banners**: Amber warning containers (`bg-light-warning-bg` / `dark:bg-dark-warning-bg`) listing standard codes (`E01`, `E02`, `E04`, `E05`, `C02`, `C04`) with `Fix` buttons; green confirmation banners (`bg-light-success-bg` / `dark:bg-dark-success-bg`) when 0 checks remain.
 - **Export Blocked / Locked States**: Disabled muted buttons with clear labels (`Blocked`, `Invalid range`, `Locked` for non-`Approved` Press PDF).
 - **Error Notices**: Accessible `role="alert"` inline feedback in danger color tokens (`text-status-danger` / `dark:text-dark-danger`) for invalid page ranges, unreadable PDFs in Step 2 finishing, or import/storage errors.
+- **Scrollbars**: Subtle `8px` (`space-2`) track with a `4px` (`space-1`) square-edged thumb (`rounded-sm` / `4px` radius), transparent track/corner, and `scrollbar-gutter: stable` on scrollable panes. Light/Irvantri uses `border-default` at `16%` idle / `36%` hover and `light-primary` at `75%` active; Dark uses `dark-on-surface-muted` at `14%` idle / `32%` hover and `dark-primary` at `75%` active.
+- **Focus Rings**: Subtle, tight `2px` outline at `50%`–`55%` primary/danger opacity with `1px` offset (`focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]`)—never `3px` full-opacity glow rings.
 - **Fixed-Table Overflow Guardrail**: In `table-fixed` tables (such as the Workspace Library explorer table), narrow columns like `Code` (`w-36`) must pair `truncate` with a `title` tooltip—never bare `whitespace-nowrap`—so long identifiers (e.g., `IS-STD-001-COPY`) never overlap adjacent columns.
 
 ---

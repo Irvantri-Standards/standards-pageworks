@@ -755,7 +755,7 @@ export function A4PreviewPane({
               aria-label="Auto-hide page preview panel"
               aria-pressed={autoHide}
               title="Auto-hide page preview panel"
-              className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0 ${
+              className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0 ${
                 autoHide
                   ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                   : 'text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'

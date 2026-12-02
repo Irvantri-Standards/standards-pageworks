@@ -367,7 +367,7 @@ export function DocumentSectionPanels({
                 setSlashMenuPos({ top: slashBtnTop + 32, left: 0 });
                 setSlashOpen((prev) => !prev);
               }}
-              className={`absolute left-0 z-20 w-7 h-7 rounded-sm bg-transparent border border-transparent text-text-muted/70 dark:text-dark-on-surface-muted/70 hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:border-border-subtle dark:hover:border-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] items-center justify-center transition-colors duration-state-change ${
+              className={`absolute left-0 z-20 w-7 h-7 rounded-sm bg-transparent border border-transparent text-text-muted/70 dark:text-dark-on-surface-muted/70 hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:border-border-subtle dark:hover:border-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] items-center justify-center transition-colors duration-state-change ${
                 showSlashBtn || slashOpen ? 'inline-flex' : 'hidden'
               }`}
             >

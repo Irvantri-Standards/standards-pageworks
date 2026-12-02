@@ -341,7 +341,7 @@ export function ExportDialog({
             type="button"
             onClick={onClose}
             aria-label="Close export dialog"
-            className="min-h-space-11 min-w-space-11 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
+            className="min-h-space-11 min-w-space-11 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
           >
             <CloseIcon className="w-5 h-5" />
           </button>
@@ -398,8 +398,8 @@ export function ExportDialog({
                     onClick={() => setScopeMode(opt.id)}
                     className={
                       active
-                        ? 'min-h-space-11 px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary text-label-lg shadow-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]'
-                        : 'min-h-space-11 px-space-2 rounded-sm text-text-muted dark:text-dark-on-surface-muted text-label-lg hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]'
+                        ? 'min-h-space-11 px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary text-label-lg shadow-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 focus-visible:outline-offset-[1px]'
+                        : 'min-h-space-11 px-space-2 rounded-sm text-text-muted dark:text-dark-on-surface-muted text-label-lg hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 focus-visible:outline-offset-[1px]'
                     }
                   >
                     {opt.label}
@@ -461,7 +461,7 @@ export function ExportDialog({
                   autoComplete="off"
                   spellCheck={false}
                   onChange={(e) => setPageRangeInput(e.target.value)}
-                  className={`min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface border rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px] ${
+                  className={`min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface border rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 focus-visible:outline-offset-[1px] ${
                     invalidRange
                       ? 'border-status-danger dark:border-dark-danger'
                       : 'border-border-default dark:border-dark-surface-muted'
