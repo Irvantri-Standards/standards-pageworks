@@ -288,9 +288,9 @@ export function WorkspaceLaunchpadHeader({
           <span className="w-[24%] bg-brand-accent" />
           <span className="flex-1 bg-light-primary-hover dark:bg-dark-surface-muted" />
         </div>
-        <div className="pw-lp-art absolute inset-0">
-          <LaunchpadA4SheetArt className="hidden @[1180px]:block absolute -left-8 -bottom-12 w-[270px]" />
-          <LaunchpadSlideArt className="hidden @[1180px]:block absolute -right-6 -bottom-8 w-[270px]" />
+        <div className="pw-lp-art absolute inset-0 opacity-90">
+          <LaunchpadA4SheetArt className="hidden @[1180px]:block absolute -left-4 -bottom-12 w-[196px]" />
+          <LaunchpadSlideArt className="hidden @[1180px]:block absolute -right-2 -bottom-8 w-[196px]" />
         </div>
       </div>
 
@@ -429,14 +429,14 @@ export function WorkspaceLaunchpadHeader({
       </div>
 
       {/* Interactive Morphing Controls Layer */}
-      <div className="pw-lp-morphs pointer-events-none absolute inset-0">
+      <div className="pw-lp-morphs pointer-events-none absolute inset-0 z-10">
         <button
           ref={bindMorph('logo')}
           type="button"
           onClick={handleScrollToTop}
           aria-label="Scroll to top of Standards Pageworks"
           title="Standards Pageworks"
-          className="pw-lp-morph pw-lp-logo pointer-events-auto relative rounded-sm"
+          className="pw-lp-morph pw-lp-logo pointer-events-auto rounded-sm"
         >
           <span className="pw-lp-logo-inverse absolute inset-0 flex items-center justify-center">
             <IrvantriLogo variant="inverse" className="w-full h-full" />

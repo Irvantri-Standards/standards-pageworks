@@ -900,10 +900,10 @@ export function WorkspaceHome({
           </div>
 
           {/* Primary File-Explorer Library Surface */}
-          <div className="flex-1 min-h-0 px-space-4 sm:px-space-5 pb-space-4 flex flex-col">
+          <div className="flex-1 shrink-0 px-space-4 sm:px-space-5 pb-space-6 flex flex-col">
             <section
               aria-label="Local Workspace Library"
-              className="flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-hidden flex flex-col"
+              className="flex-1 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col"
             >
               {/* Compact Selection Action Strip on Mobile/Tablet (< lg where desktop right rail is hidden) */}
               {hasSelection && (
@@ -947,7 +947,7 @@ export function WorkspaceHome({
               )}
 
               {filtered.length === 0 ? (
-                <div className="flex-1 min-h-0 overflow-y-auto px-space-6 py-space-10 flex flex-col items-center justify-center text-center gap-space-3">
+                <div className="flex-1 min-h-[280px] px-space-6 py-space-10 flex flex-col items-center justify-center text-center gap-space-3">
                   <div className="flex flex-col items-center gap-space-2 max-w-[48ch]">
                     <h3 className="font-headline text-headline-md text-light-deep dark:text-dark-deep text-balance">
                       {items.length === 0
@@ -1003,7 +1003,7 @@ export function WorkspaceHome({
                   className="flex-1 relative select-none"
                 >
                   <table className="w-full table-fixed text-left border-collapse">
-                    <thead className="sticky top-[56px] z-10 bg-light-canvas dark:bg-dark-canvas">
+                    <thead className="sticky top-[56px] z-10 bg-light-canvas dark:bg-dark-canvas rounded-t-md">
                       <tr className="border-b border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                         <th scope="col" className="hidden sm:table-cell w-36 pl-space-4 pr-space-3 py-2">
                           Code

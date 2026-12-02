@@ -8,9 +8,21 @@ export function IrvantriLogo({
   className?: string;
   variant?: 'default' | 'inverse' | 'color';
 }) {
+  const showColor = variant !== 'inverse';
+  const showInverse = variant !== 'color';
+  const colorSpanClass =
+    variant === 'color'
+      ? 'inline-flex items-center justify-center w-full h-full shrink-0'
+      : 'inline-flex dark:hidden items-center justify-center w-8 h-8 shrink-0';
+  const inverseSpanClass =
+    variant === 'inverse'
+      ? 'inline-flex items-center justify-center w-full h-full shrink-0'
+      : 'hidden dark:inline-flex items-center justify-center w-8 h-8 shrink-0';
+
   return (
     <>
-      <span className={`inline-flex items-center justify-center w-8 h-8 shrink-0 ${variant === 'inverse' ? 'hidden' : variant === 'color' ? '' : 'dark:hidden'}`}>
+      {showColor && (
+      <span className={colorSpanClass}>
         <svg
           role="img"
           aria-label="Irvantri Standards"
@@ -42,7 +54,9 @@ export function IrvantriLogo({
           </g>
         </svg>
       </span>
-      <span className={`${variant === 'inverse' ? 'inline-flex' : variant === 'color' ? 'hidden' : 'hidden dark:inline-flex'} items-center justify-center w-8 h-8 shrink-0`}>
+      )}
+      {showInverse && (
+      <span className={inverseSpanClass}>
         <svg
           role="img"
           aria-label="Irvantri Standards"
@@ -74,6 +88,7 @@ export function IrvantriLogo({
           </g>
         </svg>
       </span>
+      )}
     </>
   );
 }
