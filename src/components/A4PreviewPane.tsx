@@ -6,6 +6,7 @@ import {
   DocumentSection,
   RevisionRow,
 } from '../types/pageworks';
+import { parseMarkdownTableLines, TableColumnAlign } from '../utils/markdownTable';
 import { CustomSelect } from './CustomSelect';
 import { ChevronLeftIcon, ChevronRightIcon } from './Icons';
 
@@ -166,16 +167,9 @@ export function renderMarkdownToA4Nodes(md: string): React.ReactNode[] {
         i += 1;
         while (i < lines.length && !lines[i].trim()) i += 1;
       }
-      const rows: string[][] = [];
+      const rawTableLines: string[] = [];
       while (i < lines.length && /^\|.+\|/.test(lines[i].trim())) {
-        const t = lines[i].trim();
-        const cells = t
-          .slice(1, t.endsWith('|') ? -1 : undefined)
-          .split('|')
-          .map((c) => c.trim());
-        if (!cells.every((c) => /^:?-{2,}:?$/.test(c))) {
-          rows.push(cells);
-        }
+        rawTableLines.push(lines[i]);
         i += 1;
       }
       let sourceLine = '';
@@ -185,27 +179,54 @@ export function renderMarkdownToA4Nodes(md: string): React.ReactNode[] {
         sourceLine = lines[look].trim();
         i = look + 1;
       }
-      if (rows.length > 0) {
-        const dataRows = rows.slice(1);
+      const parsedTable = parseMarkdownTableLines(rawTableLines);
+      if (parsedTable) {
+        const alignClass = (align: TableColumnAlign) =>
+          align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : 'text-left';
         nodes.push(
           <div key={`blk-${blockKey++}`} className="flex flex-col gap-space-1 mt-space-1">
             <div className="border border-border-subtle rounded-sm overflow-hidden">
               {caption && (
-                <div className="px-space-4 py-space-2 bg-light-surface-muted text-label-lg text-light-deep">
+                <div className="px-space-4 py-space-2 bg-light-surface-muted text-label-lg text-light-deep border-b border-border-subtle">
                   {caption}
                 </div>
               )}
-              {dataRows.map((r, rIdx) => (
-                <div
-                  key={rIdx}
-                  className="grid grid-cols-2 text-body-md px-space-4 py-space-2 border-t border-border-subtle"
-                >
-                  <span>{renderInlineMarkdown(r[0] || '')}</span>
-                  <span className="font-code text-code-md text-right tabular-nums">
-                    {renderInlineMarkdown(r.slice(1).join(' · '))}
-                  </span>
-                </div>
-              ))}
+              <table className="w-full border-collapse text-body-md">
+                <thead>
+                  <tr className="bg-light-surface-muted/60">
+                    {parsedTable.headers.map((header, cIdx) => (
+                      <th
+                        key={cIdx}
+                        scope="col"
+                        className={`px-space-4 py-space-2 text-label-lg text-light-deep font-semibold ${alignClass(
+                          parsedTable.alignments[cIdx]
+                        )}`}
+                      >
+                        {renderInlineMarkdown(header)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {parsedTable.rows.map((row, rIdx) => (
+                    <tr key={rIdx} className="border-t border-border-subtle">
+                      {row.map((cell, cIdx) => {
+                        const align = parsedTable.alignments[cIdx];
+                        return (
+                          <td
+                            key={cIdx}
+                            className={`px-space-4 py-space-2 text-light-on-surface align-top ${alignClass(
+                              align
+                            )} ${align === 'right' ? 'font-code text-code-md tabular-nums' : ''}`}
+                          >
+                            {renderInlineMarkdown(cell)}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
             {sourceLine && <p className="text-label-sm text-text-muted">{sourceLine}</p>}
           </div>

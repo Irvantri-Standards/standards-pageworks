@@ -15,7 +15,7 @@ Resolve the five data-integrity, rendering, and validation bugs identified in th
 
 - [x] **BUG-01**: Fix storage identity collision on duplicated documents/decks (`cloneWorkspaceItem` in `src/components/WorkspaceHome.tsx` + lookup-by-code fallback in `src/utils/storage.ts`).
 - [x] **BUG-02**: Fix deleted Formal Document resurrection from `DRAFT_KEY` when reloading the library (`src/utils/storage.ts` + deletion handlers in `src/components/WorkspaceHome.tsx`).
-- [ ] **BUG-03**: Fix A4 Markdown table headers and multi-column rendering (`renderMarkdownToA4Nodes` in `src/components/A4PreviewPane.tsx`).
+- [x] **BUG-03**: Fix A4 Markdown table headers and multi-column rendering (`renderMarkdownToA4Nodes` in `src/components/A4PreviewPane.tsx`).
 - [ ] **BUG-04**: Validate revision history row calendar dates using `isValidCalendarIsoDate` instead of regex-only `ISO_DATE_RE` (`src/utils/preflight.ts`).
 - [ ] **BUG-05**: Validate imported JSON payloads strictly (reject malformed or unsupported files with clear user-facing errors instead of silent fallback defaults) and surface `localStorage` quota errors (`src/utils/storage.ts`).
 
@@ -41,7 +41,7 @@ Track each stabilization item individually across focused handoffs:
 - [x] **BUG-02 — Deleted Formal Document resurrection from `DRAFT_KEY`**
   - **Files**: `src/utils/storage.ts` (`DRAFT_KEY`, `loadWorkspaceLibrary`), `src/components/WorkspaceHome.tsx` (`handleDeleteItems`)
   - **Issue**: Deleting the last-opened Formal Document removes it from `LIBRARY_KEY`, but `DRAFT_KEY` (`pageworks-formal-doc-draft-v1`) is not cleared, causing `loadWorkspaceLibrary()` to re-insert the deleted document on reload or next editor save.
-- [ ] **BUG-03 — A4 Markdown table header & multi-column rendering**
+- [x] **BUG-03 — A4 Markdown table header & multi-column rendering**
   - **Files**: `src/components/A4PreviewPane.tsx` (`renderMarkdownToA4Nodes`)
   - **Issue**: Markdown pipe tables in A4 preview need proper `<thead>` header distinction (splitting on the delimiter row) and full multi-column rendering rather than dropping/misaligning columns or treating headers as body rows.
 - [ ] **BUG-04 — Revision history calendar date validation**
