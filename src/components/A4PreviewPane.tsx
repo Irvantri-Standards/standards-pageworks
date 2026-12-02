@@ -1,0 +1,760 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  BackpageSettings,
+  DistributionRow,
+  DocumentCover,
+  DocumentSection,
+  RevisionRow,
+} from '../types/pageworks';
+import { CustomSelect } from './CustomSelect';
+import { ChevronLeftIcon, ChevronRightIcon } from './Icons';
+
+export type PreviewMode = 'single' | 'scroll' | 'spread';
+
+interface A4PreviewPaneProps {
+  sections: DocumentSection[];
+  activeId: string;
+  onSelectSection: (id: string) => void;
+  cover: DocumentCover;
+  distributionRows: DistributionRow[];
+  revisionRows: RevisionRow[];
+  distIncludePdf: boolean;
+  revIncludePdf: boolean;
+  backpageSettings: BackpageSettings;
+  previewMode: PreviewMode;
+  onChangePreviewMode: (mode: PreviewMode) => void;
+  previewZoom: number;
+  onChangePreviewZoom: (zoom: number) => void;
+  widthPx: number;
+  autoHide: boolean;
+  onToggleAutoHide: () => void;
+}
+
+const PREVIEW_MODE_OPTIONS = [
+  { value: 'single', label: 'Single page', sublabel: 'Active section only' },
+  { value: 'scroll', label: 'Scroll all', sublabel: 'Continuous document' },
+  { value: 'spread', label: '2-up Spread', sublabel: 'Facing A4 pages' },
+];
+
+const ZOOM_OPTIONS = [
+  { value: '0.5', label: '50%' },
+  { value: '0.75', label: '75%' },
+  { value: '1', label: 'Fit' },
+  { value: '1.25', label: '125%' },
+  { value: '1.5', label: '150%' },
+];
+
+function renderInlineMarkdown(text: string): React.ReactNode[] {
+  const cleaned = text.replace(/\{#[A-Za-z0-9_-]+\}/g, '');
+  const parts: React.ReactNode[] = [];
+  const regex = /\*\*([^*]+)\*\*|\[([^\]]*)\]\(#([A-Za-z0-9_-]+)(?:\s+"[^"]*")?\)/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let keyIdx = 0;
+
+  while ((match = regex.exec(cleaned)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(cleaned.slice(lastIndex, match.index));
+    }
+    if (match[1] !== undefined) {
+      parts.push(<strong key={`b-${keyIdx++}`}>{match[1]}</strong>);
+    } else if (match[3] !== undefined) {
+      parts.push(
+        <span key={`xr-${keyIdx++}`} className="text-light-primary underline">
+          {match[2] ? match[2] : `[${match[3]}]`}
+        </span>
+      );
+    }
+    lastIndex = regex.lastIndex;
+  }
+  if (lastIndex < cleaned.length) {
+    parts.push(cleaned.slice(lastIndex));
+  }
+  return parts;
+}
+
+export function renderMarkdownToA4Nodes(md: string): React.ReactNode[] {
+  const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+  const nodes: React.ReactNode[] = [];
+  let i = 0;
+  let blockKey = 0;
+
+  while (i < lines.length) {
+    const trimmed = lines[i].trim();
+    if (!trimmed) {
+      i += 1;
+      continue;
+    }
+
+    if (/^```signoff/i.test(trimmed)) {
+      i += 1;
+      const fields: string[] = [];
+      while (i < lines.length && !/^```/.test(lines[i].trim())) {
+        if (lines[i].trim()) fields.push(lines[i].trim());
+        i += 1;
+      }
+      i += 1;
+      nodes.push(
+        <div
+          key={`blk-${blockKey++}`}
+          className="p-space-4 bg-light-surface-muted border border-border-subtle rounded-sm flex flex-col gap-space-1"
+        >
+          <p className="text-label-lg text-light-deep">Approval sign-off</p>
+          {fields.map((f, fIdx) => (
+            <p key={fIdx} className="text-body-md text-text-muted">
+              {f}
+            </p>
+          ))}
+        </div>
+      );
+      continue;
+    }
+
+    if (/^```/.test(trimmed)) {
+      i += 1;
+      const codeLines: string[] = [];
+      while (i < lines.length && !/^```/.test(lines[i].trim())) {
+        codeLines.push(lines[i]);
+        i += 1;
+      }
+      i += 1;
+      nodes.push(
+        <pre
+          key={`blk-${blockKey++}`}
+          className="p-space-3 bg-light-surface-muted rounded-sm font-code text-code-md overflow-hidden whitespace-pre-wrap"
+        >
+          {codeLines.join('\n')}
+        </pre>
+      );
+      continue;
+    }
+
+    if (/^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|SUMMARY)\]/i.test(trimmed)) {
+      const kindMatch = trimmed.match(/\[!([A-Z]+)\]/i);
+      const kind = kindMatch ? kindMatch[1] : 'NOTE';
+      const label =
+        kind.toUpperCase() === 'SUMMARY'
+          ? 'Executive Summary'
+          : kind.charAt(0).toUpperCase() + kind.slice(1).toLowerCase();
+      i += 1;
+      const bodyParts: string[] = [];
+      while (i < lines.length && /^>/.test(lines[i].trim())) {
+        bodyParts.push(lines[i].trim().replace(/^>\s?/, ''));
+        i += 1;
+      }
+      nodes.push(
+        <div
+          key={`blk-${blockKey++}`}
+          className="p-space-4 bg-light-informative-bg border border-light-primary/25 rounded-sm"
+        >
+          <p className="text-label-lg text-light-on-informative-bg">{label}</p>
+          <p className="text-body-md text-light-on-surface mt-space-1">
+            {renderInlineMarkdown(bodyParts.join(' '))}
+          </p>
+        </div>
+      );
+      continue;
+    }
+
+    if (/^Table:\s*/i.test(trimmed) || /^\|.+\|/.test(trimmed)) {
+      let caption = '';
+      if (/^Table:\s*/i.test(trimmed)) {
+        caption = trimmed
+          .replace(/^Table:\s*/i, '')
+          .replace(/\{#[A-Za-z0-9_-]+\}/g, '')
+          .trim();
+        i += 1;
+        while (i < lines.length && !lines[i].trim()) i += 1;
+      }
+      const rows: string[][] = [];
+      while (i < lines.length && /^\|.+\|/.test(lines[i].trim())) {
+        const t = lines[i].trim();
+        const cells = t
+          .slice(1, t.endsWith('|') ? -1 : undefined)
+          .split('|')
+          .map((c) => c.trim());
+        if (!cells.every((c) => /^:?-{2,}:?$/.test(c))) {
+          rows.push(cells);
+        }
+        i += 1;
+      }
+      let sourceLine = '';
+      let look = i;
+      while (look < lines.length && !lines[look].trim()) look += 1;
+      if (look < lines.length && /^Source\s*:/i.test(lines[look].trim())) {
+        sourceLine = lines[look].trim();
+        i = look + 1;
+      }
+      if (rows.length > 0) {
+        const dataRows = rows.slice(1);
+        nodes.push(
+          <div key={`blk-${blockKey++}`} className="flex flex-col gap-space-1 mt-space-1">
+            <div className="border border-border-subtle rounded-sm overflow-hidden">
+              {caption && (
+                <div className="px-space-4 py-space-2 bg-light-surface-muted text-label-lg text-light-deep">
+                  {caption}
+                </div>
+              )}
+              {dataRows.map((r, rIdx) => (
+                <div
+                  key={rIdx}
+                  className="grid grid-cols-2 text-body-md px-space-4 py-space-2 border-t border-border-subtle"
+                >
+                  <span>{renderInlineMarkdown(r[0] || '')}</span>
+                  <span className="font-code text-code-md text-right tabular-nums">
+                    {renderInlineMarkdown(r.slice(1).join(' · '))}
+                  </span>
+                </div>
+              ))}
+            </div>
+            {sourceLine && <p className="text-label-sm text-text-muted">{sourceLine}</p>}
+          </div>
+        );
+      }
+      continue;
+    }
+
+    const hM = /^(#{1,4})\s+(.+)$/.exec(trimmed);
+    if (hM) {
+      nodes.push(
+        <h3
+          key={`blk-${blockKey++}`}
+          className="font-headline text-headline-sm text-light-deep mt-space-2"
+        >
+          {renderInlineMarkdown(hM[2])}
+        </h3>
+      );
+      i += 1;
+      continue;
+    }
+
+    const chkM = /^-\s+\[([ xX])\]\s+(.+)$/.exec(trimmed);
+    if (chkM) {
+      const checked = chkM[1].toLowerCase() === 'x';
+      nodes.push(
+        <p
+          key={`blk-${blockKey++}`}
+          className="text-body-md text-light-on-surface flex items-center gap-space-2"
+        >
+          <span>{checked ? '☑' : '☐'}</span>
+          <span>{renderInlineMarkdown(chkM[2])}</span>
+        </p>
+      );
+      i += 1;
+      continue;
+    }
+
+    nodes.push(
+      <p key={`blk-${blockKey++}`} className="text-body-lg text-light-on-surface text-balance">
+        {renderInlineMarkdown(trimmed)}
+      </p>
+    );
+    i += 1;
+  }
+
+  return nodes;
+}
+
+export function A4SheetContent({
+  sec,
+  sections,
+  cover,
+  distributionRows,
+  revisionRows,
+  backpageSettings,
+}: {
+  sec: DocumentSection;
+  sections: DocumentSection[];
+  cover: DocumentCover;
+  distributionRows: DistributionRow[];
+  revisionRows: RevisionRow[];
+  backpageSettings: BackpageSettings;
+}) {
+  const covTitle = (cover['cov-title'] || 'Untitled Document').trim();
+  const covSubtitle = (cover['cov-subtitle'] || '').trim();
+  const covId = (cover['cov-id'] || 'DOC-000').trim();
+  const covVer = (cover['cov-version'] || 'v0.1.0').trim();
+  const covStatus = (cover['cov-status'] || 'Draft').trim();
+  const covCategory = (cover['cov-category'] || 'Procedure').trim();
+  const covDate = (cover['cov-date'] || '—').trim();
+  const covNextReview = (cover['cov-next-review'] || '—').trim();
+  const covOwner = (cover['cov-owner'] || '—').trim();
+  const covApprover = (cover['cov-approver'] || 'Pending Approver').trim();
+  const covClass = (cover['cov-classification'] || 'Internal').trim();
+  const covWaiver = Boolean(cover['cov-waiver']);
+
+  if (sec.type === 'form') {
+    const statusTone =
+      covStatus === 'Approved'
+        ? 'bg-light-informative-bg text-light-on-informative-bg'
+        : covStatus === 'Deprecated'
+          ? 'bg-light-danger-bg text-light-on-danger-bg'
+          : 'bg-light-surface-tint text-light-primary';
+
+    return (
+      <div className="flex-1 flex flex-col justify-between gap-space-4">
+        <div className="flex flex-col gap-space-4">
+          <div className="flex items-center justify-between gap-space-2">
+            <span
+              className={`inline-flex items-center px-space-3 py-space-1 rounded-sm ${statusTone} text-label-sm`}
+            >
+              {covStatus}
+            </span>
+            {covWaiver && (
+              <span className="inline-flex items-center px-space-3 py-space-1 rounded-sm bg-light-surface-muted text-light-deep text-label-sm">
+                Waiver Applied
+              </span>
+            )}
+          </div>
+          <div className="border-t-2 border-brand-accent pt-space-4 flex flex-col gap-space-2">
+            <span className="font-code text-code-md text-light-primary uppercase tracking-wider">
+              {covCategory}
+            </span>
+            <h2 className="font-headline text-headline-lg text-light-deep text-balance">
+              {covTitle}
+            </h2>
+            {covSubtitle && <p className="text-body-md text-text-muted">{covSubtitle}</p>}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-space-3">
+          <div className="p-space-4 bg-light-surface-muted border border-border-subtle rounded-sm grid grid-cols-2 gap-x-space-4 gap-y-space-3 text-body-md">
+            <div>
+              <span className="text-label-sm text-text-muted block uppercase">Identifier</span>
+              <span className="font-code text-code-md text-light-deep">{covId}</span>
+            </div>
+            <div>
+              <span className="text-label-sm text-text-muted block uppercase">Version</span>
+              <span className="font-code text-code-md text-light-deep">{covVer}</span>
+            </div>
+            <div>
+              <span className="text-label-sm text-text-muted block uppercase">Status</span>
+              <span>{covStatus}</span>
+            </div>
+            <div>
+              <span className="text-label-sm text-text-muted block uppercase">
+                Effective Date
+              </span>
+              <span className="font-code text-code-md">{covDate}</span>
+            </div>
+            <div>
+              <span className="text-label-sm text-text-muted block uppercase">Owner</span>
+              <span>{covOwner}</span>
+            </div>
+            <div>
+              <span className="text-label-sm text-text-muted block uppercase">Approver</span>
+              <span>{covApprover}</span>
+            </div>
+            <div>
+              <span className="text-label-sm text-text-muted block uppercase">
+                Classification
+              </span>
+              <span>{covClass}</span>
+            </div>
+            <div>
+              <span className="text-label-sm text-text-muted block uppercase">
+                Next Review
+              </span>
+              <span className="font-code text-code-md">{covNextReview}</span>
+            </div>
+          </div>
+          <p className="text-label-sm text-text-muted">
+            © 2026 Irvantri Standards Pte. Ltd. All rights reserved.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (sec.type === 'prose') {
+    const heading = sec.num ? `${sec.num}. ${sec.label}` : sec.label;
+    return (
+      <>
+        <h2 className="font-headline text-headline-lg text-light-deep text-balance">
+          {heading}
+        </h2>
+        {renderMarkdownToA4Nodes(sec.body)}
+      </>
+    );
+  }
+
+  if (sec.type === 'auto') {
+    const tocItems = sections.filter((s) => s.group === 'chapters' || s.id === 'appA');
+    return (
+      <>
+        <h2 className="font-headline text-headline-lg text-light-deep">{sec.label}</h2>
+        <div className="flex flex-col gap-space-2 text-body-md text-light-on-surface">
+          {tocItems.map((s) => (
+            <div
+              key={s.id}
+              className="flex items-center justify-between border-b border-border-subtle pb-1"
+            >
+              <span>{s.num ? `${s.num}. ${s.label}` : s.label}</span>
+              <span className="font-code text-code-md text-text-muted tabular-nums">
+                p. {sections.indexOf(s) + 1}
+              </span>
+            </div>
+          ))}
+        </div>
+      </>
+    );
+  }
+
+  if (sec.type === 'distribution') {
+    return (
+      <>
+        <h2 className="font-headline text-headline-lg text-light-deep">{sec.label}</h2>
+        <div className="border border-border-subtle rounded-sm overflow-hidden">
+          <div className="grid grid-cols-3 text-label-sm text-light-deep bg-light-surface-muted px-space-3 py-space-2">
+            <span>Recipient</span>
+            <span>Role</span>
+            <span>Department</span>
+          </div>
+          {distributionRows.length > 0 ? (
+            distributionRows.map((r, rIdx) => (
+              <div
+                key={rIdx}
+                className="grid grid-cols-3 text-body-md px-space-3 py-space-2 border-t border-border-subtle"
+              >
+                <span>{r.name || '—'}</span>
+                <span>{r.role || '—'}</span>
+                <span>{r.org || '—'}</span>
+              </div>
+            ))
+          ) : (
+            <p className="text-body-md text-text-muted px-space-3 py-space-2 border-t border-border-subtle">
+              No recipients added.
+            </p>
+          )}
+        </div>
+      </>
+    );
+  }
+
+  if (sec.type === 'revisions') {
+    return (
+      <>
+        <h2 className="font-headline text-headline-lg text-light-deep">{sec.label}</h2>
+        <div className="border border-border-subtle rounded-sm overflow-hidden">
+          <div className="grid grid-cols-4 text-label-sm text-light-deep bg-light-surface-muted px-space-3 py-space-2">
+            <span>Version</span>
+            <span>Date</span>
+            <span>Summary</span>
+            <span>Approver</span>
+          </div>
+          {revisionRows.length > 0 ? (
+            revisionRows.map((r, rIdx) => (
+              <div
+                key={rIdx}
+                className="grid grid-cols-4 text-body-md px-space-3 py-space-2 border-t border-border-subtle gap-space-2"
+              >
+                <span className="font-code text-code-md">{r.version || '—'}</span>
+                <span className="font-code text-code-md">{r.date || '—'}</span>
+                <span>{r.summary || '—'}</span>
+                <span>{r.approver || '—'}</span>
+              </div>
+            ))
+          ) : (
+            <p className="text-body-md text-text-muted px-space-3 py-space-2 border-t border-border-subtle">
+              No revisions recorded.
+            </p>
+          )}
+        </div>
+      </>
+    );
+  }
+
+  if (sec.type === 'backpage') {
+    return (
+      <div className="flex-1 flex flex-col justify-end gap-space-4 pb-space-6">
+        <div className="border-t border-border-subtle pt-space-4 flex flex-col gap-space-1">
+          <span className="text-label-lg text-light-deep">Irvantri Standards</span>
+          <span className="font-code text-code-md text-text-muted">
+            {covId} · {covVer} · {covClass}
+          </span>
+          {backpageSettings.notice && (
+            <p className="text-body-md text-text-muted mt-space-1">{backpageSettings.notice}</p>
+          )}
+          <p className="text-body-md text-text-muted mt-space-2">
+            © 2026 Irvantri Standards Pte. Ltd. All rights reserved.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <h2 className="font-headline text-headline-lg text-light-deep">{sec.label}</h2>
+      <p className="text-body-md text-text-muted">
+        Controlled {sec.label.toLowerCase()} block compiled from document metadata.
+      </p>
+    </>
+  );
+}
+
+export function A4PreviewPane({
+  sections,
+  activeId,
+  onSelectSection,
+  cover,
+  distributionRows,
+  revisionRows,
+  distIncludePdf,
+  revIncludePdf,
+  backpageSettings,
+  previewMode,
+  onChangePreviewMode,
+  previewZoom,
+  onChangePreviewZoom,
+  widthPx,
+  autoHide,
+  onToggleAutoHide,
+}: A4PreviewPaneProps) {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [viewportWidth, setViewportWidth] = useState(320);
+  const [hoverOpen, setHoverOpen] = useState(false);
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const update = () => setViewportWidth(el.clientWidth || 320);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [widthPx, autoHide]);
+
+  const isSectionIncluded = (sec: DocumentSection) => {
+    if (sec.type === 'distribution') return distIncludePdf;
+    if (sec.type === 'revisions') return revIncludePdf;
+    if (sec.type === 'backpage') return backpageSettings.includeInPdf;
+    return true;
+  };
+
+  const printableSections = useMemo(
+    () => sections.filter(isSectionIncluded),
+    [sections, distIncludePdf, revIncludePdf, backpageSettings.includeInPdf]
+  );
+
+  const activeSecIndex = Math.max(
+    0,
+    sections.findIndex((s) => s.id === activeId)
+  );
+  const activeSec = sections[activeSecIndex];
+
+  const availableW = Math.max(180, viewportWidth - 32);
+  const cols = previewMode === 'spread' ? 2 : 1;
+  const gap = previewMode === 'spread' ? 12 : 0;
+  const targetPageW = (availableW - gap) / cols;
+  const effectiveZoom = previewMode === 'spread' ? 1 : previewZoom;
+  const scale = (targetPageW / 595) * effectiveZoom;
+  const scaledW = Math.round(595 * scale);
+  const scaledH = Math.round(842 * scale);
+
+  const covId = (cover['cov-id'] || 'PRC-014').trim();
+  const covVer = (cover['cov-version'] || 'v0.3.0').trim();
+  const covStatus = (cover['cov-status'] || 'Draft').trim();
+  const metaText = `${covId} · ${covVer}`;
+  const footerStatusText =
+    covStatus === 'Draft' ? 'Draft — Not for distribution' : `${covStatus} — Controlled Document`;
+
+  const renderStage = (
+    sec: DocumentSection,
+    pageIdx: number,
+    totalCount: number,
+    interactive: boolean
+  ) => {
+    const isActive = sec.id === activeId;
+    return (
+      <div
+        key={sec.id}
+        data-preview-sec={sec.id}
+        role={interactive ? 'button' : undefined}
+        tabIndex={interactive ? 0 : undefined}
+        onClick={interactive ? () => onSelectSection(sec.id) : undefined}
+        onKeyDown={
+          interactive
+            ? (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectSection(sec.id);
+                }
+              }
+            : undefined
+        }
+        style={{ width: `${scaledW}px`, height: `${scaledH}px` }}
+        className={`a4-stage relative shrink-0 overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.10)] rounded-sm ${
+          interactive ? 'cursor-pointer' : ''
+        } ${interactive && isActive ? 'ring-2 ring-light-primary dark:ring-dark-primary' : ''}`}
+      >
+        <article
+          aria-label={`A4 page ${pageIdx + 1} preview`}
+          style={{ transform: `scale(${scale})` }}
+          className="a4-sheet bg-light-surface text-light-on-surface border border-border-default p-space-12 flex flex-col gap-space-6"
+        >
+          <div className="flex items-center justify-between pb-space-3 border-b border-border-subtle">
+            <div className="flex items-center gap-space-2">
+              <span className="w-2.5 h-2.5 rounded-none bg-brand-accent" aria-hidden="true" />
+              <span className="text-label-lg text-light-deep">Irvantri Standards</span>
+            </div>
+            <span className="font-code text-code-md text-text-muted tabular-nums">
+              {metaText}
+            </span>
+          </div>
+          <div className="flex-1 flex flex-col gap-space-4 overflow-hidden">
+            <A4SheetContent
+              sec={sec}
+              sections={sections}
+              cover={cover}
+              distributionRows={distributionRows}
+              revisionRows={revisionRows}
+              backpageSettings={backpageSettings}
+            />
+          </div>
+          <div className="pt-space-3 border-t border-border-subtle flex items-center justify-between text-text-muted">
+            <span className="text-label-sm">{footerStatusText}</span>
+            <span className="font-code text-code-md tabular-nums">
+              Page {pageIdx + 1} of {totalCount}
+            </span>
+          </div>
+        </article>
+      </div>
+    );
+  };
+
+  return (
+    <>
+      {autoHide && (
+        <div
+          aria-hidden="true"
+          onMouseEnter={() => setHoverOpen(true)}
+          className="absolute inset-y-0 right-0 w-4 z-20"
+        />
+      )}
+
+      <aside
+        id="pages-rail"
+        aria-label="Live A4 page preview"
+        onMouseLeave={() => {
+          if (autoHide) setHoverOpen(false);
+        }}
+        style={{ width: `${widthPx}px` }}
+        className={`chrome-rail shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
+          autoHide
+            ? `absolute inset-y-0 right-0 z-30 shadow-[-12px_0_32px_rgba(15,23,42,0.14)] ${
+                hoverOpen ? 'translate-x-0' : 'translate-x-full'
+              }`
+            : ''
+        }`}
+      >
+        <div className="shrink-0 px-space-3 py-space-2 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+          <div className="flex items-center gap-space-2">
+            <button
+              id="btn-toggle-pages"
+              type="button"
+              onClick={() => {
+                setHoverOpen(false);
+                onToggleAutoHide();
+              }}
+              aria-label="Auto-hide page preview panel"
+              aria-pressed={autoHide}
+              title="Auto-hide page preview panel"
+              className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0 ${
+                autoHide
+                  ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                  : 'text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+              }`}
+            >
+              {autoHide ? (
+                <ChevronLeftIcon className="w-5 h-5" />
+              ) : (
+                <ChevronRightIcon className="w-5 h-5" />
+              )}
+            </button>
+            <span className="text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
+              Page preview
+            </span>
+          </div>
+          <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted pr-space-2 whitespace-nowrap">
+            A4 · Always light
+          </span>
+        </div>
+
+        <div className="shrink-0 chrome-subbar px-space-3 py-space-2 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center gap-space-2">
+          <div className="flex-1 min-w-0">
+            <CustomSelect
+              triggerId="preview-mode-trigger"
+              ariaLabel="Preview view mode"
+              value={previewMode}
+              options={PREVIEW_MODE_OPTIONS}
+              onChange={(v) => onChangePreviewMode(v as PreviewMode)}
+              triggerClassName="bg-light-canvas dark:bg-dark-canvas"
+            />
+          </div>
+
+          <div className="flex-1 min-w-0">
+            <CustomSelect
+              triggerId="preview-zoom-trigger"
+              ariaLabel="Preview zoom"
+              value={String(effectiveZoom)}
+              options={ZOOM_OPTIONS}
+              disabled={previewMode === 'spread'}
+              disabledTitle="Zoom is locked to Fit in 2-up Spread"
+              onChange={(v) => onChangePreviewZoom(Number(v) || 1)}
+              isValueHighlighted={effectiveZoom !== 1}
+              triggerClassName="bg-light-canvas dark:bg-dark-canvas font-code tabular-nums"
+              listboxClassName="font-code tabular-nums"
+            />
+          </div>
+        </div>
+
+        <div
+          id="preview-viewport"
+          ref={viewportRef}
+          className="flex-1 min-h-0 overflow-auto p-space-4 flex flex-col items-center gap-space-4"
+        >
+          <div
+            className={
+              previewMode === 'spread'
+                ? 'grid grid-cols-2 items-start gap-space-3'
+                : 'flex flex-col items-center gap-space-4'
+            }
+          >
+            {previewMode === 'scroll' || previewMode === 'spread' ? (
+              printableSections.map((sec, idx) =>
+                renderStage(sec, idx, printableSections.length, true)
+              )
+            ) : activeSec && !isSectionIncluded(activeSec) ? (
+              <div className="w-full max-w-[320px] p-space-6 bg-light-surface border border-border-subtle rounded-md text-center flex flex-col items-center gap-space-2 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                <svg
+                  className="w-6 h-6 text-text-muted shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth="1.5"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"
+                  />
+                </svg>
+                <p className="text-label-lg text-light-deep">
+                  {activeSec.label} excluded from PDF
+                </p>
+                <p className="text-body-md text-text-muted">
+                  Enable “Include in PDF” in the editor panel to print this section.
+                </p>
+              </div>
+            ) : activeSec ? (
+              renderStage(activeSec, activeSecIndex, sections.length, false)
+            ) : null}
+          </div>
+        </div>
+      </aside>
+    </>
+  );
+}

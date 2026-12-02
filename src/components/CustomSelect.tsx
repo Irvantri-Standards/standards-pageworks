@@ -1,0 +1,187 @@
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { CheckIcon, ChevronDownIcon } from './Icons';
+
+export interface SelectOption {
+  value: string;
+  label: string;
+  sublabel?: string;
+}
+
+interface CustomSelectProps {
+  value: string;
+  options: SelectOption[];
+  onChange: (value: string) => void;
+  ariaLabel?: string;
+  ariaLabelledBy?: string;
+  triggerId?: string;
+  disabled?: boolean;
+  disabledTitle?: string;
+  triggerClassName?: string;
+  listboxClassName?: string;
+  renderValue?: (option: SelectOption | undefined) => string;
+  isValueHighlighted?: boolean;
+}
+
+export function CustomSelect({
+  value,
+  options,
+  onChange,
+  ariaLabel,
+  ariaLabelledBy,
+  triggerId,
+  disabled = false,
+  disabledTitle,
+  triggerClassName = '',
+  listboxClassName = '',
+  renderValue,
+  isValueHighlighted = false,
+}: CustomSelectProps) {
+  const [open, setOpen] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const generatedId = useId();
+  const listboxId = `${triggerId || generatedId}-listbox`;
+
+  const selectedOption = options.find((o) => o.value === value) || options[0];
+  const displayLabel = renderValue ? renderValue(selectedOption) : selectedOption?.label || '';
+
+  useEffect(() => {
+    const idx = options.findIndex((o) => o.value === value);
+    if (idx >= 0) setActiveIdx(idx);
+  }, [value, options]);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [open]);
+
+  const handleSelect = (opt: SelectOption) => {
+    onChange(opt.value);
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (disabled) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (!open) {
+        const idx = options.findIndex((o) => o.value === value);
+        setActiveIdx(idx >= 0 ? idx : 0);
+        setOpen(true);
+      } else {
+        setActiveIdx((prev) => (prev + 1) % options.length);
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!open) {
+        const idx = options.findIndex((o) => o.value === value);
+        setActiveIdx(idx >= 0 ? idx : 0);
+        setOpen(true);
+      } else {
+        setActiveIdx((prev) => (prev - 1 + options.length) % options.length);
+      }
+    } else if (e.key === 'Home' && open) {
+      e.preventDefault();
+      setActiveIdx(0);
+    } else if (e.key === 'End' && open) {
+      e.preventDefault();
+      setActiveIdx(Math.max(0, options.length - 1));
+    } else if ((e.key === 'Enter' || e.key === ' ') && open) {
+      e.preventDefault();
+      if (options[activeIdx]) handleSelect(options[activeIdx]);
+    }
+  };
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        ref={triggerRef}
+        id={triggerId}
+        type="button"
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+        aria-controls={listboxId}
+        aria-activedescendant={open && options[activeIdx] ? `${listboxId}-opt-${activeIdx}` : undefined}
+        disabled={disabled}
+        aria-disabled={disabled || undefined}
+        title={disabled ? disabledTitle : undefined}
+        onClick={() => {
+          if (disabled) return;
+          setOpen((prev) => !prev);
+        }}
+        onKeyDown={handleKeyDown}
+        className={`w-full min-h-space-11 px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface text-body-md border border-border-default dark:border-dark-surface-muted rounded-sm flex items-center justify-between gap-space-2 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed ${
+          isValueHighlighted
+            ? 'text-light-primary dark:text-dark-primary'
+            : 'text-light-on-surface dark:text-dark-on-surface'
+        } ${triggerClassName}`}
+      >
+        <span className="truncate">{displayLabel}</span>
+        <ChevronDownIcon className="w-4 h-4 text-text-muted" />
+      </button>
+
+      {open && (
+        <ul
+          id={listboxId}
+          role="listbox"
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+          className={`absolute left-0 right-0 top-full mt-space-1 z-40 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_8px_24px_rgba(15,23,42,0.08)] py-space-1 max-h-60 overflow-y-auto ${listboxClassName}`}
+        >
+          {options.map((opt, idx) => {
+            const isSelected = opt.value === value;
+            const isActive = idx === activeIdx;
+            return (
+              <li
+                key={opt.value}
+                id={`${listboxId}-opt-${idx}`}
+                role="option"
+                aria-selected={isSelected}
+                onClick={() => handleSelect(opt)}
+                onMouseEnter={() => setActiveIdx(idx)}
+                className={`min-h-space-11 md:min-h-[30px] px-space-3 py-1.5 text-body-md cursor-pointer flex items-center justify-between gap-space-2 ${
+                  isSelected
+                    ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                    : isActive
+                      ? 'bg-light-surface-tint/60 dark:bg-dark-surface-tint/60 text-light-on-surface dark:text-dark-on-surface'
+                      : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
+                }`}
+              >
+                <span className="flex flex-col min-w-0">
+                  <span className="truncate">{opt.label}</span>
+                  {opt.sublabel && (
+                    <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted truncate">
+                      {opt.sublabel}
+                    </span>
+                  )}
+                </span>
+                {isSelected && <CheckIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}

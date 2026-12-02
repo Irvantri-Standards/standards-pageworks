@@ -1,0 +1,136 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { PDFDocument, PDFName } from 'pdf-lib';
+import {
+  buildFormalDocumentMarkdown,
+  getDynamicPageCss,
+  getPrintableSections,
+  sanitizeFilenamePart,
+} from './exportFiles';
+import { finishPdfBytes } from './pdfFinish';
+import {
+  createSampleFormalDocument,
+  createSamplePresentation,
+  parseImportedFiles,
+} from './storage';
+
+function makeMockFile(name: string, content: string): File {
+  return {
+    name,
+    text: async () => content,
+  } as unknown as File;
+}
+
+test('sanitizeFilenamePart produces safe cross-platform filename stems', () => {
+  assert.equal(sanitizeFilenamePart('IS-STD-001', 'doc'), 'is-std-001');
+  assert.equal(sanitizeFilenamePart('IS/STD 001 (Final)', 'doc'), 'is-std-001-final');
+  assert.equal(sanitizeFilenamePart('   ', 'fallback'), 'fallback');
+});
+
+test('getPrintableSections filters out sections disabled via draft/backpage flags', () => {
+  const sample = createSampleFormalDocument('2026-12-01T00:00:00.000Z');
+  const sections = sample.draft!.sections;
+  const printable = getPrintableSections(sections, {
+    distIncludePdf: false,
+    backpageIncludePdf: false,
+  });
+  assert.equal(printable.length, sections.length - 2);
+  assert.equal(printable.some((s) => s.id === 'dist'), false);
+  assert.equal(printable.some((s) => s.id === 'backpage'), false);
+});
+
+test('buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections', () => {
+  const sample = createSampleFormalDocument('2026-12-01T00:00:00.000Z');
+  const draft = sample.draft!;
+  const md = buildFormalDocumentMarkdown({
+    cover: draft.cover,
+    sections: draft.sections,
+    distributionRows: draft.distributionRows,
+    revisionRows: draft.revisionRows,
+    backpageSettings: draft.backpageSettings,
+    distIncludePdf: false,
+  });
+
+  assert.match(md, /^# Authoring Governance Guide/m);
+  assert.match(md, /\| Identifier \| IS-STD-001 \|/);
+  assert.match(md, /## 1\. Scope and Purpose/);
+  assert.doesNotMatch(md, /## Distribution list/);
+});
+
+test('getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck', () => {
+  assert.equal(getDynamicPageCss('doc'), '@page { size: A4 portrait; margin: 0; }');
+  assert.equal(getDynamicPageCss('doc-press'), '@page { size: 216mm 303mm; margin: 0; }');
+  assert.equal(getDynamicPageCss('deck'), '@page { size: 960px 540px; margin: 0; }');
+});
+
+test('parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact', async () => {
+  const sampleDeck = createSamplePresentation('2026-12-01T00:00:00.000Z');
+  const exportedJson = JSON.stringify(sampleDeck.presentation, null, 2);
+  const imported = await parseImportedFiles(
+    [makeMockFile('dck-004.pageworks.json', exportedJson)],
+    0
+  );
+
+  assert.equal(imported.length, 1);
+  assert.equal(imported[0].mode, '16:9 Presentation');
+  assert.equal(imported[0].code, 'DCK-004');
+  assert.equal(imported[0].title, sampleDeck.title);
+  assert.equal(imported[0].status, sampleDeck.status);
+  assert.ok(imported[0].presentation);
+  assert.equal(imported[0].presentation!.slides.length, sampleDeck.presentation!.slides.length);
+  assert.equal(imported[0].draft, undefined);
+});
+
+test('parseImportedFiles restores exported single Formal Document JSON and workspace bundles', async () => {
+  const sampleDoc = createSampleFormalDocument('2026-12-01T00:00:00.000Z');
+  const sampleDeck = createSamplePresentation('2026-12-01T00:00:00.000Z');
+
+  const singleDocImport = await parseImportedFiles(
+    [makeMockFile('is-std-001.pageworks.json', JSON.stringify(sampleDoc.draft))],
+    0
+  );
+  assert.equal(singleDocImport.length, 1);
+  assert.equal(singleDocImport[0].mode, 'Formal Document');
+  assert.equal(singleDocImport[0].code, 'IS-STD-001');
+  assert.equal(singleDocImport[0].draft?.sections.length, sampleDoc.draft?.sections.length);
+
+  const bundleImport = await parseImportedFiles(
+    [
+      makeMockFile(
+        'pageworks-workspace-2026-12-01.json',
+        JSON.stringify({ exportedAt: '2026-12-01T00:00:00.000Z', items: [sampleDoc, sampleDeck] })
+      ),
+    ],
+    0
+  );
+  assert.equal(bundleImport.length, 2);
+  assert.equal(bundleImport[0].mode, 'Formal Document');
+  assert.equal(bundleImport[1].mode, '16:9 Presentation');
+  assert.equal(bundleImport[1].presentation?.slides.length, sampleDeck.presentation?.slides.length);
+});
+
+test('finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks', async () => {
+  const rawPdf = await PDFDocument.create();
+  rawPdf.addPage([595, 842]);
+  rawPdf.addPage([595, 842]);
+  const rawBytes = await rawPdf.save();
+
+  const finishedBytes = await finishPdfBytes(rawBytes, {
+    title: 'IS-STD-001 · Authoring Governance Guide',
+    author: 'Hary Irfantri',
+    subject: 'Controlled Standard v1.0.0',
+    language: 'en-US',
+    bookmarks: [
+      { title: 'Cover', pageNumber: 1 },
+      { title: '1. Purpose & Scope', pageNumber: 2 },
+    ],
+  });
+
+  const reloaded = await PDFDocument.load(finishedBytes);
+  assert.equal(reloaded.getTitle(), 'IS-STD-001 · Authoring Governance Guide');
+  assert.equal(reloaded.getAuthor(), 'Hary Irfantri');
+  assert.equal(reloaded.getSubject(), 'Controlled Standard v1.0.0');
+  assert.equal(reloaded.getCreator(), 'Standards Pageworks');
+  assert.ok(reloaded.catalog.get(PDFName.of('Lang')));
+  assert.ok(reloaded.catalog.get(PDFName.of('Outlines')));
+});

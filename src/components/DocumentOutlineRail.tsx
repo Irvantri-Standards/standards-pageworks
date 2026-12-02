@@ -1,0 +1,480 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { DocumentSection } from '../types/pageworks';
+import {
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  DocumentIcon,
+  DuplicateIcon,
+  EllipsisVerticalIcon,
+  GripDotsIcon,
+  PlusIcon,
+  TrashIcon,
+} from './Icons';
+
+interface DocumentOutlineRailProps {
+  sections: DocumentSection[];
+  activeId: string;
+  onSelectSection: (id: string) => void;
+  onReorderChapter: (draggedId: string, targetId: string) => void;
+  onChapterAction: (
+    action: 'move-top' | 'move-bottom' | 'duplicate' | 'delete',
+    chapterId: string
+  ) => void;
+  onAddSection: (kind: 'chapter' | 'appendix') => void;
+  widthPx: number;
+  autoHide: boolean;
+  onToggleAutoHide: () => void;
+}
+
+export function DocumentOutlineRail({
+  sections,
+  activeId,
+  onSelectSection,
+  onReorderChapter,
+  onChapterAction,
+  onAddSection,
+  widthPx,
+  autoHide,
+  onToggleAutoHide,
+}: DocumentOutlineRailProps) {
+  const [hoverOpen, setHoverOpen] = useState(false);
+  const [draggedId, setDraggedId] = useState<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
+  const [addMenuOpen, setAddMenuOpen] = useState(false);
+  const [chapterMenu, setChapterMenu] = useState<{
+    id: string;
+    left: number;
+    top: number;
+  } | null>(null);
+
+  const addMenuRef = useRef<HTMLDivElement>(null);
+  const chapterMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      if (addMenuRef.current && !addMenuRef.current.contains(e.target as Node)) {
+        setAddMenuOpen(false);
+      }
+      if (chapterMenuRef.current && !chapterMenuRef.current.contains(e.target as Node)) {
+        setChapterMenu(null);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setAddMenuOpen(false);
+        setChapterMenu(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClick);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleClick);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, []);
+
+  const frontSections = sections.filter((s) => s.group === 'front');
+  const chapterSections = sections.filter((s) => s.group === 'chapters');
+  const backSections = sections.filter((s) => s.group === 'back');
+
+  const renderStatus = (sec: DocumentSection) => {
+    const count = sec.checks?.length || 0;
+    if (count > 0) {
+      return (
+        <span className="px-space-2 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg text-label-sm tabular-nums shrink-0">
+          {count}
+        </span>
+      );
+    }
+    return <CheckIcon className="w-4 h-4 text-status-success dark:text-dark-on-success-bg" />;
+  };
+
+  const activeChapter = chapterMenu
+    ? chapterSections.find((c) => c.id === chapterMenu.id)
+    : null;
+  const activeChapterIdx = activeChapter
+    ? chapterSections.findIndex((c) => c.id === activeChapter.id)
+    : -1;
+  const isFirstChapter = activeChapterIdx <= 0;
+  const isLastChapter =
+    activeChapterIdx === -1 || activeChapterIdx >= chapterSections.length - 1;
+  const canDeleteChapter = chapterSections.length > 1;
+
+  return (
+    <>
+      {autoHide && (
+        <div
+          aria-hidden="true"
+          onMouseEnter={() => setHoverOpen(true)}
+          className="absolute inset-y-0 left-0 w-4 z-20"
+        />
+      )}
+
+      <aside
+        id="outline-rail"
+        aria-label="Document outline"
+        onMouseLeave={() => {
+          if (autoHide) setHoverOpen(false);
+        }}
+        style={{ width: `${widthPx}px` }}
+        className={`chrome-rail shrink-0 bg-light-surface dark:bg-dark-surface border-r border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
+          autoHide
+            ? `absolute inset-y-0 left-0 z-30 shadow-[0_12px_32px_rgba(15,23,42,0.14)] ${
+                hoverOpen ? 'translate-x-0' : '-translate-x-full'
+              }`
+            : ''
+        }`}
+      >
+        <div className="shrink-0 px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+          <span className="px-space-2 text-label-lg text-light-deep dark:text-dark-deep">
+            Outline
+          </span>
+          <button
+            id="btn-toggle-outline"
+            type="button"
+            onClick={() => {
+              setHoverOpen(false);
+              onToggleAutoHide();
+            }}
+            aria-label="Auto-hide outline panel"
+            aria-pressed={autoHide}
+            title="Auto-hide outline panel"
+            className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] rounded-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change shrink-0 ${
+              autoHide
+                ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                : 'text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+            }`}
+          >
+            {autoHide ? (
+              <ChevronRightIcon className="w-4 h-4" />
+            ) : (
+              <ChevronLeftIcon className="w-4 h-4" />
+            )}
+          </button>
+        </div>
+
+        <div className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-4">
+          <section aria-label="Front matter">
+            <p className="px-space-2 pb-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+              Front matter
+            </p>
+            <ul className="flex flex-col gap-0.5" role="list">
+              {frontSections.map((sec) => {
+                const isActive = sec.id === activeId;
+                return (
+                  <li key={sec.id}>
+                    <button
+                      type="button"
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={() => onSelectSection(sec.id)}
+                      className={`w-full min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] ${
+                        isActive
+                          ? 'text-light-primary dark:text-dark-primary font-semibold hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                          : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                      }`}
+                    >
+                      <span className="flex items-center gap-space-2 min-w-0">
+                        <span className="text-body-md truncate">{sec.label}</span>
+                      </span>
+                      {renderStatus(sec)}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <section aria-label="Chapters">
+            <div className="flex items-center justify-between px-space-2 pb-space-1">
+              <p className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+                Chapters
+              </p>
+            </div>
+            <ul className="flex flex-col gap-0.5" role="list">
+              {chapterSections.map((sec) => {
+                const isActive = sec.id === activeId;
+                const isDragging = draggedId === sec.id;
+                const isDragTarget = dragOverId === sec.id && draggedId !== sec.id;
+                return (
+                  <li
+                    key={sec.id}
+                    draggable
+                    onDragStart={(e) => {
+                      setDraggedId(sec.id);
+                      if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+                    }}
+                    onDragOver={(e) => {
+                      if (!draggedId || draggedId === sec.id) return;
+                      e.preventDefault();
+                      setDragOverId(sec.id);
+                    }}
+                    onDragLeave={() => setDragOverId(null)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setDragOverId(null);
+                      if (draggedId && draggedId !== sec.id) {
+                        onReorderChapter(draggedId, sec.id);
+                      }
+                      setDraggedId(null);
+                    }}
+                    onDragEnd={() => {
+                      setDraggedId(null);
+                      setDragOverId(null);
+                    }}
+                    className={`flex items-center gap-0.5 ${
+                      isDragging ? 'opacity-50' : ''
+                    } ${
+                      isDragTarget
+                        ? 'border-t-2 border-light-primary dark:border-dark-primary'
+                        : ''
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={() => onSelectSection(sec.id)}
+                      className={`flex-1 min-w-0 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] ${
+                        isActive
+                          ? 'text-light-primary dark:text-dark-primary font-semibold hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                          : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                      }`}
+                    >
+                      <span className="flex items-center gap-space-2 min-w-0">
+                        <GripDotsIcon className="w-3.5 h-3.5 text-text-muted cursor-grab" />
+                        <span className="text-body-md truncate">
+                          {sec.num ? `${sec.num}. ` : ''}
+                          {sec.label}
+                        </span>
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={chapterMenu?.id === sec.id}
+                      aria-label={`Chapter ${sec.num ? `${sec.num} ` : ''}actions`}
+                      title="Chapter actions"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (chapterMenu?.id === sec.id) {
+                          setChapterMenu(null);
+                          return;
+                        }
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const left = Math.min(window.innerWidth - 220, Math.max(12, rect.left));
+                        const openAbove = rect.bottom + 180 > window.innerHeight;
+                        const top = openAbove
+                          ? Math.max(12, rect.top - 180)
+                          : rect.bottom + 4;
+                        setChapterMenu({ id: sec.id, left, top });
+                      }}
+                      className="min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
+                    >
+                      <EllipsisVerticalIcon className="w-4 h-4" />
+                    </button>
+
+                    <span className="w-6 flex items-center justify-center shrink-0 pr-space-2">
+                      {renderStatus(sec)}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <section aria-label="Appendices and references">
+            <p className="px-space-2 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+              Appendices &amp; back
+            </p>
+            <ul className="flex flex-col gap-0.5" role="list">
+              {backSections.map((sec) => {
+                const isActive = sec.id === activeId;
+                return (
+                  <li key={sec.id}>
+                    <button
+                      type="button"
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={() => onSelectSection(sec.id)}
+                      className={`w-full min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] ${
+                        isActive
+                          ? 'text-light-primary dark:text-dark-primary font-semibold hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                          : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                      }`}
+                    >
+                      <span className="flex items-center gap-space-2 min-w-0">
+                        <span className="text-body-md truncate">{sec.label}</span>
+                      </span>
+                      {renderStatus(sec)}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </div>
+
+        <div
+          ref={addMenuRef}
+          className="shrink-0 relative p-space-3 border-t border-border-subtle dark:border-dark-surface-muted"
+        >
+          {addMenuOpen && (
+            <div
+              role="menu"
+              aria-label="Add document section"
+              className="absolute left-space-3 right-space-3 bottom-full mb-space-1 z-30 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_8px_24px_rgba(15,23,42,0.08)] p-space-2 flex flex-col gap-space-1"
+            >
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setAddMenuOpen(false);
+                  onAddSection('chapter');
+                }}
+                className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
+              >
+                <DocumentIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+                <span>New chapter</span>
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setAddMenuOpen(false);
+                  onAddSection('appendix');
+                }}
+                className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px]"
+              >
+                <svg
+                  className="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth="1.5"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+                  />
+                </svg>
+                <span>New appendix</span>
+              </button>
+            </div>
+          )}
+
+          <button
+            id="btn-add-section"
+            type="button"
+            aria-expanded={addMenuOpen}
+            onClick={() => setAddMenuOpen((prev) => !prev)}
+            className="w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[3px] transition-colors duration-state-change"
+          >
+            <PlusIcon className="w-4 h-4" />
+            <span className="text-label-lg">Add section</span>
+          </button>
+        </div>
+
+        {chapterMenu && (
+          <div
+            ref={chapterMenuRef}
+            role="menu"
+            aria-label="Chapter actions"
+            style={{ left: `${chapterMenu.left}px`, top: `${chapterMenu.top}px` }}
+            className="fixed z-40 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_8px_24px_rgba(15,23,42,0.08)] p-space-2 flex flex-col gap-space-1"
+          >
+            <button
+              type="button"
+              role="menuitem"
+              disabled={isFirstChapter}
+              onClick={() => {
+                const target = chapterMenu.id;
+                setChapterMenu(null);
+                onChapterAction('move-top', target);
+              }}
+              className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <svg
+                className="w-4 h-4 text-text-muted shrink-0"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.5"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"
+                />
+              </svg>
+              <span>Move to top</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              disabled={isLastChapter}
+              onClick={() => {
+                const target = chapterMenu.id;
+                setChapterMenu(null);
+                onChapterAction('move-bottom', target);
+              }}
+              className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <svg
+                className="w-4 h-4 text-text-muted shrink-0"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.5"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"
+                />
+              </svg>
+              <span>Move to bottom</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                const target = chapterMenu.id;
+                setChapterMenu(null);
+                onChapterAction('duplicate', target);
+              }}
+              className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+            >
+              <DuplicateIcon className="w-4 h-4 text-text-muted" />
+              <span>Duplicate chapter</span>
+            </button>
+            <div
+              className="border-t border-border-subtle dark:border-dark-surface-muted my-space-1"
+              role="separator"
+            />
+            <button
+              type="button"
+              role="menuitem"
+              disabled={!canDeleteChapter}
+              onClick={() => {
+                const target = chapterMenu.id;
+                setChapterMenu(null);
+                onChapterAction('delete', target);
+              }}
+              className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <TrashIcon className="w-4 h-4" />
+              <span>Delete chapter</span>
+            </button>
+          </div>
+        )}
+      </aside>
+    </>
+  );
+}

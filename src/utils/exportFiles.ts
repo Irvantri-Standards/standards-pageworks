@@ -1,0 +1,228 @@
+import {
+  BackpageSettings,
+  DistributionRow,
+  DocumentCover,
+  DocumentSection,
+  FormalDocumentDraft,
+  RevisionRow,
+} from '../types/pageworks';
+
+export type PrintDocumentVariant = 'doc' | 'doc-press' | 'deck';
+
+/**
+ * Sanitizes an identifier or document title into a safe cross-platform filename stem.
+ */
+export function sanitizeFilenamePart(raw: string | undefined, fallback: string): string {
+  const cleaned = String(raw || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^[-.]+|[-.]+$/g, '');
+  return cleaned || fallback;
+}
+
+/**
+ * Triggers a cross-browser safe file download (attaches anchor to DOM and defers URL revocation
+ * so Safari, Firefox, and sandboxed iframes finish reading the Blob before cleanup).
+ */
+export function downloadBlobFile(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.rel = 'noopener';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function downloadJsonFile(payload: unknown, filename: string): void {
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {
+    type: 'application/json;charset=utf-8',
+  });
+  downloadBlobFile(blob, filename);
+}
+
+export function downloadTextFile(text: string, filename: string, mime = 'text/markdown;charset=utf-8'): void {
+  const blob = new Blob([text], { type: mime });
+  downloadBlobFile(blob, filename);
+}
+
+export interface PrintableSectionFlags {
+  distIncludePdf?: boolean;
+  revIncludePdf?: boolean;
+  backpageIncludePdf?: boolean;
+}
+
+/**
+ * Returns only sections enabled for PDF output, matching A4PreviewPane's exact rules.
+ */
+export function getPrintableSections(
+  sections: DocumentSection[],
+  flags: PrintableSectionFlags = {}
+): DocumentSection[] {
+  return sections.filter((sec) => {
+    if (sec.type === 'distribution' && flags.distIncludePdf === false) return false;
+    if (sec.type === 'revisions' && flags.revIncludePdf === false) return false;
+    if (sec.type === 'backpage' && flags.backpageIncludePdf === false) return false;
+    return true;
+  });
+}
+
+/**
+ * Builds a clean, portable Markdown export of a Formal Document including front-matter metadata,
+ * distribution table, chapters, revision history, and back-page notice.
+ */
+export function buildFormalDocumentMarkdown(params: {
+  cover: DocumentCover;
+  sections: DocumentSection[];
+  distributionRows: DistributionRow[];
+  revisionRows: RevisionRow[];
+  backpageSettings?: BackpageSettings;
+  distIncludePdf?: boolean;
+  revIncludePdf?: boolean;
+}): string {
+  const {
+    cover,
+    sections,
+    distributionRows,
+    revisionRows,
+    backpageSettings,
+    distIncludePdf,
+    revIncludePdf,
+  } = params;
+  const title = (cover['cov-title'] || 'Untitled Document').trim();
+  const subtitle = (cover['cov-subtitle'] || '').trim();
+  const code = (cover['cov-id'] || 'DOC').trim();
+  const version = (cover['cov-version'] || 'v0.1.0').trim();
+  const status = (cover['cov-status'] || 'Draft').trim();
+  const owner = (cover['cov-owner'] || '').trim();
+  const approver = (cover['cov-approver'] || '').trim();
+  const effective = (cover['cov-date'] || '').trim();
+  const review = (cover['cov-next-review'] || '').trim();
+  const classification = (cover['cov-classification'] || 'Internal').trim();
+
+  const lines: string[] = [
+    `# ${title}`,
+    ...(subtitle ? ['', `> ${subtitle}`] : []),
+    '',
+    '| Field | Value |',
+    '| --- | --- |',
+    `| Identifier | ${code} |`,
+    `| Version | ${version} |`,
+    `| Status | ${status} |`,
+    `| Classification | ${classification} |`,
+    ...(owner ? [`| Owner | ${owner} |`] : []),
+    ...(approver ? [`| Approver | ${approver} |`] : []),
+    ...(effective ? [`| Effective Date | ${effective} |`] : []),
+    ...(review ? [`| Next Review | ${review} |`] : []),
+    '',
+  ];
+
+  const printable = getPrintableSections(sections, {
+    distIncludePdf,
+    revIncludePdf,
+    backpageIncludePdf: backpageSettings?.includeInPdf,
+  });
+
+  for (const sec of printable) {
+    if (sec.type === 'prose') {
+      const heading = sec.num ? `${sec.num}. ${sec.label}` : sec.label;
+      lines.push(`## ${heading}`, '', (sec.body || '').trim(), '');
+    } else if (sec.type === 'distribution' && distributionRows.length > 0) {
+      lines.push(
+        `## ${sec.label}`,
+        '',
+        '| Name | Role | Organization |',
+        '| --- | --- | --- |',
+        ...distributionRows.map(
+          (r) => `| ${r.name || '—'} | ${r.role || '—'} | ${r.org || '—'} |`
+        ),
+        ''
+      );
+    } else if (sec.type === 'revisions' && revisionRows.length > 0) {
+      lines.push(
+        `## ${sec.label}`,
+        '',
+        '| Version | Date | Type | Summary | Approver |',
+        '| --- | --- | --- | --- | --- |',
+        ...revisionRows.map(
+          (r) =>
+            `| ${r.version || '—'} | ${r.date || '—'} | ${r.type || '—'} | ${r.summary || '—'} | ${r.approver || '—'} |`
+        ),
+        ''
+      );
+    } else if (sec.type === 'backpage' && backpageSettings?.notice) {
+      lines.push(`---`, '', backpageSettings.notice.trim(), '');
+    }
+  }
+
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+
+export function buildDraftExportPayload(
+  draft: FormalDocumentDraft,
+  backpageSettings?: BackpageSettings
+): FormalDocumentDraft {
+  return {
+    ...draft,
+    backpageSettings: backpageSettings ?? draft.backpageSettings,
+  };
+}
+
+const DYNAMIC_PAGE_STYLE_ID = 'pw-dynamic-page-style';
+const PRINT_MODE_CLASSES = ['pw-print-doc', 'pw-print-doc-press', 'pw-print-deck'] as const;
+
+/**
+ * Returns the exact `@page` CSS rule for the requested print variant.
+ */
+export function getDynamicPageCss(variant: PrintDocumentVariant): string {
+  if (variant === 'deck') {
+    return '@page { size: 960px 540px; margin: 0; }';
+  }
+  if (variant === 'doc-press') {
+    return '@page { size: 216mm 303mm; margin: 0; }';
+  }
+  return '@page { size: A4 portrait; margin: 0; }';
+}
+
+/**
+ * Configures dynamic `@page` dimensions and print-mode classes on `<html>`,
+ * invokes `window.print()`, and cleans up once printing completes.
+ */
+export function triggerScopedPrint(variant: PrintDocumentVariant, onBeforePrint?: () => void): void {
+  const html = document.documentElement;
+  html.classList.remove(...PRINT_MODE_CLASSES);
+  html.classList.add(`pw-print-${variant}`);
+
+  let styleEl = document.getElementById(DYNAMIC_PAGE_STYLE_ID) as HTMLStyleElement | null;
+  if (!styleEl) {
+    styleEl = document.createElement('style');
+    styleEl.id = DYNAMIC_PAGE_STYLE_ID;
+    document.head.appendChild(styleEl);
+  }
+  styleEl.textContent = getDynamicPageCss(variant);
+
+  const cleanup = () => {
+    html.classList.remove(...PRINT_MODE_CLASSES);
+    const existing = document.getElementById(DYNAMIC_PAGE_STYLE_ID);
+    if (existing) existing.remove();
+    window.removeEventListener('afterprint', cleanup);
+  };
+
+  window.addEventListener('afterprint', cleanup, { once: true });
+
+  onBeforePrint?.();
+
+  // Wait two frames so any open <dialog> closes and print layout settles before invoking print
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      window.print();
+      // Fallback cleanup in case afterprint does not fire (e.g. headless/sandboxed environments)
+      window.setTimeout(cleanup, 1500);
+    });
+  });
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Standards Pageworks",
+  "description": "Offline-first authoring workspace for controlled A4 formal documents and 16:9 presentations with live normative preflight verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

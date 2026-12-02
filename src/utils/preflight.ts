@@ -1,0 +1,556 @@
+import {
+  DistributionRow,
+  DocumentCover,
+  DocumentSection,
+  PreflightIssue,
+  PresentationDraft,
+  RevisionRow,
+} from '../types/pageworks';
+
+export interface SectionCheckResult {
+  section: DocumentSection;
+  items: PreflightIssue[];
+}
+
+export interface GlobalPreflightIssue {
+  sec: DocumentSection;
+  item: PreflightIssue;
+}
+
+const SEMVER_RE = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const VALID_STATUSES = new Set([
+  'Planned',
+  'Draft',
+  'In Review',
+  'Approved',
+  'Sync Required',
+  'Deprecated',
+]);
+
+export function isValidCalendarIsoDate(val: string): boolean {
+  if (!ISO_DATE_RE.test(val)) return false;
+  const [y, m, d] = val.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return (
+    dt.getUTCFullYear() === y &&
+    dt.getUTCMonth() === m - 1 &&
+    dt.getUTCDate() === d
+  );
+}
+
+export function runDocumentPreflight(params: {
+  cover: DocumentCover;
+  sections: DocumentSection[];
+  distributionRows: DistributionRow[];
+  revisionRows: RevisionRow[];
+  distIncludePdf: boolean;
+  revIncludePdf: boolean;
+}): {
+  sectionsWithChecks: DocumentSection[];
+  allIssues: GlobalPreflightIssue[];
+  missingApprover: boolean;
+} {
+  const { cover, sections, distributionRows, revisionRows, distIncludePdf, revIncludePdf } =
+    params;
+
+  const covTitle = (cover['cov-title'] || '').trim();
+  const covId = (cover['cov-id'] || '').trim();
+  const covVer = (cover['cov-version'] || '').trim();
+  const covStatus = (cover['cov-status'] || '').trim();
+  const covCategory = (cover['cov-category'] || '').trim();
+  const covDate = (cover['cov-date'] || '').trim();
+  const covNextReview = (cover['cov-next-review'] || '').trim();
+  const covClassification = (cover['cov-classification'] || '').trim();
+  const covOwner = (cover['cov-owner'] || '').trim();
+  const covApprover = (cover['cov-approver'] || '').trim();
+  const missingApprover = !covApprover;
+
+  const definedIds = new Map<string, string>();
+  const duplicateIds = new Set<string>();
+  definedIds.set('rev', 'history');
+  definedIds.set('tbl-history', 'history');
+
+  sections.forEach((sec) => {
+    if (sec.type !== 'prose') return;
+    for (const m of sec.body.matchAll(/\{#([A-Za-z0-9_-]+)\}/g)) {
+      const id = m[1];
+      if (definedIds.has(id)) duplicateIds.add(id);
+      else definedIds.set(id, sec.id);
+    }
+  });
+
+  const fnDefs = new Map<string, string>();
+  sections.forEach((sec) => {
+    if (sec.type !== 'prose') return;
+    const lines = sec.body.split('\n');
+    for (const line of lines) {
+      const defM = /^\[\^([^\]\s]+)\]:/.exec(line);
+      if (defM && !fnDefs.has(defM[1])) {
+        fnDefs.set(defM[1], sec.id);
+      }
+    }
+  });
+
+  const hasAnyProseBody = sections.some(
+    (s) => s.type === 'prose' && s.body.trim().length > 0
+  );
+  let globalTableCounter = 0;
+
+  const sectionsWithChecks = sections.map((sec) => {
+    const items: PreflightIssue[] = [];
+
+    if (sec.id === 'cover') {
+      if (!covTitle)
+        items.push({
+          msg: 'Document Title is required before export.',
+          standard: 'E01 §5.1.3',
+          fieldId: 'cov-title',
+        });
+      if (!covId)
+        items.push({
+          msg: 'Document Code is required before export.',
+          standard: 'E01 §5.1.3',
+          fieldId: 'cov-id',
+        });
+      if (!covVer || !SEMVER_RE.test(covVer) || covVer === 'v0.0.0') {
+        items.push({
+          msg: `Version "${covVer || '(empty)'}" must follow vMAJOR.MINOR.ERRATA (excluding v0.0.0).`,
+          standard: 'E02 §5.1',
+          fieldId: 'cov-version',
+        });
+      }
+      if (!VALID_STATUSES.has(covStatus)) {
+        items.push({
+          msg: `Status "${covStatus || '(empty)'}" must be one of: Planned, Draft, In Review, Approved, Sync Required, Deprecated.`,
+          standard: 'C02 §5.4.1',
+          fieldId: 'cov-status-trigger',
+        });
+      } else if (
+        covStatus === 'Approved' &&
+        SEMVER_RE.test(covVer) &&
+        covVer.startsWith('v0.')
+      ) {
+        items.push({
+          msg: `Approved status requires a v1.0.0+ release version (current: ${covVer}).`,
+          standard: 'C02 §5.4.1',
+          fieldId: 'cov-version',
+        });
+      }
+      if (!covCategory)
+        items.push({
+          msg: 'Category is required before export.',
+          standard: 'E01 §5.1.3',
+          fieldId: 'cov-category',
+        });
+      if (!covDate || !isValidCalendarIsoDate(covDate)) {
+        items.push({
+          msg: `Effective date "${covDate || '(empty)'}" must be a valid ISO 8601 date (YYYY-MM-DD).`,
+          standard: 'C04 §5.2',
+          fieldId: 'cov-date',
+        });
+      }
+      if (covNextReview) {
+        if (!isValidCalendarIsoDate(covNextReview)) {
+          items.push({
+            msg: `Next review date "${covNextReview}" must be a valid ISO 8601 date (YYYY-MM-DD).`,
+            standard: 'C04 §5.2',
+            fieldId: 'cov-next-review',
+          });
+        } else if (isValidCalendarIsoDate(covDate) && covNextReview < covDate) {
+          items.push({
+            msg: `Next review date (${covNextReview}) cannot be earlier than Effective date (${covDate}).`,
+            standard: 'C04 §5.2',
+            fieldId: 'cov-next-review',
+          });
+        }
+      }
+      if (!covClassification)
+        items.push({
+          msg: 'Classification is required before export.',
+          standard: 'E01 §5.1.3',
+          fieldId: 'cov-classification',
+        });
+      if (!covOwner)
+        items.push({
+          msg: 'Owner is required before export.',
+          standard: 'E01 §5.1.3',
+          fieldId: 'cov-owner',
+        });
+      if (!covApprover)
+        items.push({
+          msg: 'Approver name is required before export.',
+          standard: 'E01 §5.1.3',
+          fieldId: 'cov-approver',
+        });
+      if (!hasAnyProseBody)
+        items.push({
+          msg: 'Write the text of at least one chapter before export.',
+          standard: 'E01 §5.1.3',
+        });
+    }
+
+    if (sec.type === 'distribution' && distIncludePdf) {
+      distributionRows.forEach((row, rIdx) => {
+        if (!row.name.trim() || !row.role.trim() || !row.org.trim()) {
+          items.push({
+            msg: `Distribution row ${rIdx + 1} needs a name, role, and organization.`,
+            standard: 'E01 §5.1.4',
+          });
+        }
+      });
+    }
+
+    if (sec.type === 'revisions' && revIncludePdf) {
+      if (revisionRows.length === 0) {
+        items.push({
+          msg: 'Add at least one revision history row.',
+          standard: 'E01 §5.1.4 / E05 §5.8',
+        });
+      } else {
+        const validTypes = new Set(['major', 'minor', 'errata', 'pre-release']);
+        revisionRows.forEach((row, rIdx) => {
+          if (
+            !row.version.trim() ||
+            !row.date.trim() ||
+            !row.type.trim() ||
+            !row.summary.trim() ||
+            !row.approver.trim()
+          ) {
+            items.push({
+              msg: `Revision history row ${rIdx + 1} needs a version, date, type, summary, and approver.`,
+              standard: 'E01 §5.1.4',
+            });
+          } else {
+            if (!SEMVER_RE.test(row.version.trim()) || row.version.trim() === 'v0.0.0') {
+              items.push({
+                msg: `Revision history row ${rIdx + 1} has invalid version "${row.version}".`,
+                standard: 'E01 §5.1.4',
+              });
+            }
+            if (rIdx === 0 && covVer && row.version.trim() !== covVer) {
+              items.push({
+                msg: `Top revision version ("${row.version}") must match document version ("${covVer}").`,
+                standard: 'E01 §5.1.4',
+              });
+            }
+            if (!ISO_DATE_RE.test(row.date.trim())) {
+              items.push({
+                msg: `Revision history row ${rIdx + 1} has invalid ISO 8601 date "${row.date}".`,
+                standard: 'C04 §5.2',
+              });
+            }
+            if (!validTypes.has(row.type.trim().toLowerCase())) {
+              items.push({
+                msg: `Revision history row ${rIdx + 1} type "${row.type}" must be Major, Minor, Errata, or Pre-Release.`,
+                standard: 'E01 §5.1.4',
+              });
+            }
+          }
+        });
+      }
+    }
+
+    if (sec.type === 'prose') {
+      const lines = sec.body.split('\n');
+      let inFence = false;
+      let inTable = false;
+      let tableStartLine = -1;
+      let tableEndLine = -1;
+      let currentTableNum = 0;
+      let hasTableCaption = false;
+      let sawHeaderSep = false;
+
+      const finalizeTableCheck = (endIdx: number) => {
+        if (!inTable) return;
+        let foundSource = false;
+        for (let k = endIdx + 1; k < lines.length; k++) {
+          const t = lines[k].trim();
+          if (!t) continue;
+          if (/^Source\s*:/i.test(t)) foundSource = true;
+          break;
+        }
+        if (hasTableCaption && !foundSource) {
+          items.push({
+            msg: `Table ${currentTableNum} is missing a Source: line underneath.`,
+            standard: 'E05 §5.5',
+            fixType: 'insert-table-source',
+            lineIdx: tableEndLine,
+          });
+        }
+        inTable = false;
+        hasTableCaption = false;
+        sawHeaderSep = false;
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        if (/^```/.test(trimmed)) {
+          inFence = !inFence;
+          continue;
+        }
+        if (inFence) continue;
+
+        if ((sec.group === 'chapters' || sec.id === 'appA') && /^#\s+\S/.test(trimmed)) {
+          items.push({
+            msg: 'This line starts a new chapter (# Heading). Demote to ## or split into a new section.',
+            standard: 'E05 §5.2.2',
+            fixType: 'demote-h1',
+            lineIdx: i,
+          });
+        }
+
+        if (sec.id !== 'opening' && /\[!SUMMARY\]/i.test(line)) {
+          items.push({
+            msg: 'Executive Summary ([!SUMMARY]) must appear in Opening before the first chapter.',
+            standard: 'E05 §5.8',
+            lineIdx: i,
+          });
+        }
+
+        if (/^Table:\s*\S+/i.test(trimmed)) {
+          hasTableCaption = true;
+          continue;
+        }
+
+        if (/^\|.+\|/.test(trimmed)) {
+          if (!inTable) {
+            inTable = true;
+            globalTableCounter += 1;
+            currentTableNum = globalTableCounter;
+            tableStartLine = i;
+          }
+          tableEndLine = i;
+          const cells = trimmed
+            .slice(1, trimmed.endsWith('|') ? -1 : undefined)
+            .split('|')
+            .map((c) => c.trim());
+          if (!sawHeaderSep && cells.every((c) => /^:?-{2,}:?$/.test(c))) {
+            sawHeaderSep = true;
+          } else if (!sawHeaderSep && i === tableStartLine) {
+            cells.forEach((c, colIdx) => {
+              if (!c)
+                items.push({
+                  msg: `Table ${currentTableNum} column ${colIdx + 1} has an empty header cell.`,
+                  standard: 'E05 §5.5',
+                  lineIdx: i,
+                });
+            });
+          } else if (sawHeaderSep) {
+            cells.forEach((c, colIdx) => {
+              if (!c)
+                items.push({
+                  msg: `Table ${currentTableNum} row ${i - tableStartLine - 1}, column ${colIdx + 1} is blank (use "—" if not applicable).`,
+                  standard: 'E05 §5.5',
+                  lineIdx: i,
+                });
+            });
+          }
+        } else if (inTable) {
+          finalizeTableCheck(tableEndLine);
+        }
+
+        for (const imgM of line.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)) {
+          const alt = imgM[1].trim();
+          const src = imgM[2].trim().split(/\s+/)[0];
+          if (!alt) {
+            items.push({
+              msg: `Figure "${src}" is missing alternative text (alt).`,
+              standard: 'E05 §5.6.3',
+              lineIdx: i,
+            });
+          }
+          if (/^https?:\/\//i.test(src)) {
+            items.push({
+              msg: `Remote image URL "${src}" is forbidden; embed PNG, JPEG, or SVG locally.`,
+              standard: 'E05 §5.6.2',
+              lineIdx: i,
+            });
+          }
+        }
+
+        for (const fnM of line.matchAll(/\[\^([^\]\s]+)\](?!:)/g)) {
+          const fnId = fnM[1];
+          if (!fnDefs.has(fnId)) {
+            items.push({
+              msg: `Missing footnote definition for [^${fnId}].`,
+              standard: 'E05 §5.7.1',
+              lineIdx: i,
+            });
+          }
+        }
+
+        for (const xrM of line.matchAll(
+          /\[[^\]]*\]\(#([A-Za-z0-9_-]+)(?:\s+"[^"]*")?\)/g
+        )) {
+          const targetId = xrM[1];
+          if (!definedIds.has(targetId)) {
+            items.push({
+              msg: `Broken internal reference "#${targetId}" — target ID does not exist.`,
+              standard: 'E05 §5.7.2',
+              lineIdx: i,
+            });
+          }
+        }
+      }
+
+      if (inTable) finalizeTableCheck(tableEndLine);
+
+      for (const m of sec.body.matchAll(/\{#([A-Za-z0-9_-]+)\}/g)) {
+        if (duplicateIds.has(m[1])) {
+          items.push({
+            msg: `Duplicate element ID "#${m[1]}". Assign a unique {#id}.`,
+            standard: 'E05 §5.7.2',
+          });
+        }
+      }
+
+      for (const sM of sec.body.matchAll(/```signoff\n([\s\S]*?)```/gi)) {
+        const block = sM[1];
+        const hasName = /^\s*Name\s*:\s*\S+/im.test(block);
+        const hasRole = /^\s*Role\s*:\s*\S+/im.test(block);
+        if (!hasName || !hasRole) {
+          items.push({
+            msg: 'Sign-off block entry must specify both Name and Role.',
+            standard: 'E05 §5.8',
+          });
+        }
+      }
+    }
+
+    return {
+      ...sec,
+      checkItems: items,
+      checks: items.map((it) => it.msg),
+    };
+  });
+
+  const allIssues: GlobalPreflightIssue[] = [];
+  sectionsWithChecks.forEach((sec) => {
+    (sec.checkItems || []).forEach((item) => {
+      allIssues.push({ sec, item });
+    });
+  });
+
+  return { sectionsWithChecks, allIssues, missingApprover };
+}
+
+export function runPresentationPreflight(deck: PresentationDraft): Map<string, PreflightIssue[]> {
+  const map = new Map<string, PreflightIssue[]>();
+  deck.slides.forEach((slide) => {
+    const issues: PreflightIssue[] = [];
+    if (!slide.title.trim()) {
+      issues.push({
+        msg: `Slide ${slide.num} is missing a headline.`,
+        standard: 'E04 §5.2.1',
+      });
+    }
+    const lineCount = slide.body.split('\n').filter((l) => l.trim().length > 0).length;
+    if (lineCount > 12) {
+      issues.push({
+        msg: `Slide ${slide.num} exceeds 12 content lines (${lineCount} lines) — risk of 16:9 overflow.`,
+        standard: 'E04 §5.2.3',
+      });
+    }
+    if (!slide.footerNote?.trim() && !deck.owner.trim()) {
+      issues.push({
+        msg: `Slide ${slide.num} is missing a footer owner attribution.`,
+        standard: 'E04 §5.2.4',
+      });
+    }
+    map.set(slide.id, issues);
+  });
+  return map;
+}
+
+export function countWordsInText(str: string): number {
+  const cleaned = String(str || '').trim();
+  return cleaned ? cleaned.split(/\s+/).length : 0;
+}
+
+export function stripMarkdownSyntaxForWords(md: string): string {
+  return String(md || '')
+    .replace(/\{#[A-Za-z0-9_-]+\}/g, '')
+    .replace(/\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION|SUMMARY)\]/gi, '')
+    .replace(/^```[\w-]*$/gm, '')
+    .replace(/^\[\^[^\]]+\]:/gm, '')
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(/\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(/^\|?[\s:|-]+\|?$/gm, '')
+    .replace(/\|/g, ' ')
+    .replace(/^[#>*+-]+\s+/gm, '')
+    .replace(/[*_`~]/g, '');
+}
+
+export function countRealisedDocumentWords(params: {
+  cover: DocumentCover;
+  sections: DocumentSection[];
+  distributionRows: DistributionRow[];
+  revisionRows: RevisionRow[];
+}): number {
+  const { cover, sections, distributionRows, revisionRows } = params;
+  let total = countWordsInText(
+    [
+      cover['cov-title'],
+      cover['cov-subtitle'],
+      cover['cov-id'],
+      cover['cov-version'],
+      cover['cov-owner'],
+      cover['cov-approver'],
+    ].join(' ')
+  );
+
+  sections.forEach((sec) => {
+    if (sec.type === 'prose') {
+      total += countWordsInText((sec.num ? `${sec.num}. ` : '') + sec.label);
+      total += countWordsInText(stripMarkdownSyntaxForWords(sec.body));
+    } else if (sec.type === 'distribution') {
+      const distText = distributionRows.map((r) => `${r.name} ${r.role} ${r.org}`).join(' ');
+      total += countWordsInText(`${sec.label} ${distText}`);
+    } else if (sec.type === 'auto') {
+      total += countWordsInText(`${sec.label} ${sections.map((s) => s.label).join(' ')}`);
+    } else if (sec.type === 'revisions') {
+      const revText = revisionRows
+        .map((r) => `${r.version} ${r.date} ${r.type} ${r.summary} ${r.approver}`)
+        .join(' ');
+      total += countWordsInText(`${sec.label} ${revText}`);
+    } else if (sec.type === 'backpage') {
+      total += countWordsInText('Irvantri Standards Controlled Document End of Document');
+    }
+  });
+
+  return total;
+}
+
+export function parseExportPageRange(
+  raw: string,
+  maxPage: number
+): { valid: boolean; pages: number[]; label: string } {
+  const cleaned = String(raw || '')
+    .trim()
+    .replace(/[–—]/g, '-');
+  if (!cleaned) return { valid: false, pages: [], label: '' };
+  const singleM = /^(\d+)$/.exec(cleaned);
+  if (singleM) {
+    const p = Number(singleM[1]);
+    if (p >= 1 && p <= maxPage) return { valid: true, pages: [p], label: `${p}` };
+    return { valid: false, pages: [], label: '' };
+  }
+  const rangeM = /^(\d+)\s*-\s*(\d+)$/.exec(cleaned);
+  if (rangeM) {
+    const start = Number(rangeM[1]);
+    const end = Number(rangeM[2]);
+    if (start >= 1 && end >= start && end <= maxPage) {
+      const pages: number[] = [];
+      for (let p = start; p <= end; p++) pages.push(p);
+      return {
+        valid: true,
+        pages,
+        label: start === end ? `${start}` : `${start}–${end}`,
+      };
+    }
+  }
+  return { valid: false, pages: [], label: '' };
+}
