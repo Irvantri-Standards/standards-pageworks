@@ -638,55 +638,9 @@ export function DocumentEditor({
                     <div
                       id="editor-options-popover"
                       role="region"
-                      aria-label="Editor options and section stats"
-                      className="absolute right-0 top-full mt-1 z-30 w-60 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5"
+                      aria-label="Editor options and word count"
+                      className="absolute right-0 top-full mt-1 z-30 w-56 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5"
                     >
-                      <div className="px-2.5 py-1.5 mb-0.5 border-b border-border-subtle dark:border-dark-surface-muted flex flex-col gap-0.5 font-code text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
-                        <div className="flex items-center justify-between gap-space-2">
-                          <span className="font-body text-[12px]">Document</span>
-                          <span id="status-word-count" className="text-light-on-surface dark:text-dark-on-surface">
-                            {totalRealisedWords} words
-                          </span>
-                        </div>
-                        {activeSec.type === 'prose' && (
-                          <div className="flex items-center justify-between gap-space-2">
-                            <span className="font-body text-[12px]">Section</span>
-                            <span>
-                              <span id="section-word-count">{sectionWordCount} words</span>
-                              <span aria-hidden="true"> · </span>
-                              <span id="section-line-count">{sectionLineCount} lines</span>
-                            </span>
-                          </div>
-                        )}
-                      </div>
-
-                      <button
-                        id="toggle-line-numbers"
-                        type="button"
-                        disabled={activeSec.type !== 'prose'}
-                        aria-pressed={showLineNumbers}
-                        onClick={() => setShowLineNumbers((p) => !p)}
-                        className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-45 disabled:cursor-not-allowed"
-                      >
-                        <span>Line numbers</span>
-                        {activeSec.type !== 'prose' ? (
-                          <span className="text-[11px] leading-[14px] text-text-muted dark:text-dark-on-surface-muted whitespace-nowrap">
-                            Markdown only
-                          </span>
-                        ) : (
-                          <span
-                            aria-hidden="true"
-                            className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
-                              showLineNumbers
-                                ? 'bg-light-primary dark:bg-dark-primary justify-end'
-                                : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
-                            }`}
-                          >
-                            <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
-                          </span>
-                        )}
-                      </button>
-
                       <button
                         id="toggle-paper-width"
                         type="button"
@@ -708,33 +662,69 @@ export function DocumentEditor({
                         </span>
                       </button>
 
-                      <button
-                        id="toggle-auto-wrap"
-                        type="button"
-                        disabled={activeSec.type !== 'prose'}
-                        aria-pressed={autoWrap}
-                        title="Wrap long lines automatically"
-                        onClick={() => setAutoWrap((p) => !p)}
-                        className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-45 disabled:cursor-not-allowed"
+                      {activeSec.type === 'prose' && (
+                        <>
+                          <button
+                            id="toggle-line-numbers"
+                            type="button"
+                            aria-pressed={showLineNumbers}
+                            onClick={() => setShowLineNumbers((p) => !p)}
+                            className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+                          >
+                            <span>Line numbers</span>
+                            <span
+                              aria-hidden="true"
+                              className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
+                                showLineNumbers
+                                  ? 'bg-light-primary dark:bg-dark-primary justify-end'
+                                  : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
+                              }`}
+                            >
+                              <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+                            </span>
+                          </button>
+
+                          <button
+                            id="toggle-auto-wrap"
+                            type="button"
+                            aria-pressed={autoWrap}
+                            title="Wrap long lines automatically"
+                            onClick={() => setAutoWrap((p) => !p)}
+                            className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+                          >
+                            <span>Auto-wrap</span>
+                            <span
+                              aria-hidden="true"
+                              className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
+                                autoWrap
+                                  ? 'bg-light-primary dark:bg-dark-primary justify-end'
+                                  : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
+                              }`}
+                            >
+                              <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+                            </span>
+                          </button>
+                        </>
+                      )}
+
+                      <div
+                        title={
+                          activeSec.type === 'prose'
+                            ? `${sectionWordCount} section words · ${sectionLineCount} lines · ${totalRealisedWords} total document words`
+                            : `${totalRealisedWords} total document words`
+                        }
+                        className="mt-1 pt-1.5 px-2.5 pb-0.5 border-t border-border-subtle dark:border-dark-surface-muted font-code text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted tabular-nums"
                       >
-                        <span>Auto-wrap</span>
-                        {activeSec.type !== 'prose' ? (
-                          <span className="text-[11px] leading-[14px] text-text-muted dark:text-dark-on-surface-muted whitespace-nowrap">
-                            Markdown only
+                        {activeSec.type === 'prose' ? (
+                          <span>
+                            <span id="section-word-count">{sectionWordCount}</span>
+                            <span aria-hidden="true"> / </span>
+                            <span id="status-word-count">{totalRealisedWords} words</span>
                           </span>
                         ) : (
-                          <span
-                            aria-hidden="true"
-                            className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
-                              autoWrap
-                                ? 'bg-light-primary dark:bg-dark-primary justify-end'
-                                : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
-                            }`}
-                          >
-                            <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
-                          </span>
+                          <span id="status-word-count">{totalRealisedWords} words total</span>
                         )}
-                      </button>
+                      </div>
                     </div>
                   )}
                   </div>
