@@ -5,7 +5,7 @@ import {
   DocumentSection,
   RevisionRow,
 } from '../types/pageworks';
-import { getCopyrightLine, getCoverMetaFields } from '../utils/documentFrame';
+import { getContentsRows, getCopyrightLine, getCoverMetaFields } from '../utils/documentFrame';
 import { CrossReferenceIndex, getAppendixLetter } from '../utils/crossReferences';
 import { ExpandedA4Page } from '../utils/markdownTable';
 import {
@@ -99,7 +99,6 @@ export function A4SheetContent({
     if (pageSlice?.kind === 'landscape-table') {
       return <LandscapeTableStage landscape={pageSlice.landscape} inlineCtx={inlineCtx} />;
     }
-    const heading = sec.num ? `${sec.num}. ${sec.label}` : sec.label;
     const bodyMd = pageSlice?.kind === 'prose' ? pageSlice.markdown : sec.body;
     const showHeading = pageSlice?.kind === 'prose' ? pageSlice.showSectionHeading : true;
     const tableStart = pageSlice?.kind === 'prose' ? pageSlice.tableStartIndex : 0;
@@ -108,11 +107,15 @@ export function A4SheetContent({
     const chapterPrefix = appendixLetter || (sec.num ? sec.num.trim() : null);
     return (
       <>
-        {showHeading && (
-          <h2 className="font-headline text-headline-lg text-light-deep text-balance">
-            {heading}
-          </h2>
-        )}
+        {showHeading &&
+          (sec.group === 'front' ? (
+            <h2 className="pw-doc-front-h">{sec.label}</h2>
+          ) : (
+            <h2 className="pw-doc-h1">
+              {sec.num && <span className="pw-doc-hn">{sec.num.trim()}</span>}
+              {sec.label}
+            </h2>
+          ))}
         {renderMarkdownToA4Nodes(bodyMd, tableStart, {
           xrefIndex,
           isPrintMode,
@@ -126,28 +129,27 @@ export function A4SheetContent({
   }
 
   if (sec.type === 'auto') {
-    const tocItems = sections.filter((s) => s.group === 'chapters' || s.id === 'appA');
+    // E05 §5.8.2 Contents: chapters and their H2 sections, appendices and back matter.
     const resolvePageNum = (targetId: string, fallback: number) => {
       if (!expandedPages) return fallback;
       const found = expandedPages.find((p) => p.sec.id === targetId);
       return found ? found.pageNum : fallback;
     };
+    const rows = getContentsRows(sections);
     return (
       <>
-        <h2 className="font-headline text-headline-lg text-light-deep">{sec.label}</h2>
-        <div className="flex flex-col gap-space-2 text-body-md text-light-on-surface">
-          {tocItems.map((s) => (
-            <div
-              key={s.id}
-              className="flex items-center justify-between border-b border-border-subtle pb-1"
-            >
-              <span>{s.num ? `${s.num}. ${s.label}` : s.label}</span>
-              <span className="font-code text-code-md text-text-muted tabular-nums">
-                p. {resolvePageNum(s.id, sections.indexOf(s) + 1)}
+        <h2 className="pw-doc-front-h">{sec.label}</h2>
+        <ol className="pw-doc-toc">
+          {rows.map((row) => (
+            <li key={row.key} className={row.level === 2 ? 'l2' : undefined}>
+              <span className="n">{row.number}</span>
+              <span className="t">{row.title}</span>
+              <span className="pg">
+                {resolvePageNum(row.sectionId, sections.findIndex((x) => x.id === row.sectionId) + 1)}
               </span>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </>
     );
   }
@@ -155,29 +157,33 @@ export function A4SheetContent({
   if (sec.type === 'distribution') {
     return (
       <>
-        <h2 className="font-headline text-headline-lg text-light-deep">{sec.label}</h2>
-        <div className="border border-border-subtle rounded-sm overflow-hidden">
-          <div className="grid grid-cols-3 text-label-sm text-light-deep bg-light-surface-muted px-space-3 py-space-2">
-            <span>Recipient</span>
-            <span>Role</span>
-            <span>Department</span>
-          </div>
-          {distributionRows.length > 0 ? (
-            distributionRows.map((r, rIdx) => (
-              <div
-                key={rIdx}
-                className="grid grid-cols-3 text-body-md px-space-3 py-space-2 border-t border-border-subtle"
-              >
-                <span>{r.name || '—'}</span>
-                <span>{r.role || '—'}</span>
-                <span>{r.org || '—'}</span>
-              </div>
-            ))
-          ) : (
-            <p className="text-body-md text-text-muted px-space-3 py-space-2 border-t border-border-subtle">
-              No recipients added.
-            </p>
-          )}
+        <h2 className="pw-doc-front-h">{sec.label}</h2>
+        <div className="pw-doc-tblock">
+          <p className="pw-doc-caption">Distribution list</p>
+          <table className="pw-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Role</th>
+                <th scope="col">Organization</th>
+              </tr>
+            </thead>
+            <tbody>
+              {distributionRows.length > 0 ? (
+                distributionRows.map((r, rIdx) => (
+                  <tr key={rIdx}>
+                    <td>{r.name || '—'}</td>
+                    <td>{r.role || '—'}</td>
+                    <td>{r.org || '—'}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={3}>No recipients added.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       </>
     );
@@ -186,41 +192,43 @@ export function A4SheetContent({
   if (sec.type === 'revisions') {
     return (
       <>
-        <h2
-          id={isPrintMode ? 'rev' : undefined}
-          data-anchor-id="rev"
-          className="font-headline text-headline-lg text-light-deep"
-        >
+        <h2 id={isPrintMode ? 'rev' : undefined} data-anchor-id="rev" className="pw-doc-h1">
           {sec.label}
         </h2>
         <div
           id={isPrintMode ? 'tbl-history' : undefined}
           data-anchor-id="tbl-history"
-          className="border border-border-subtle rounded-sm overflow-hidden"
+          className="pw-doc-tblock"
         >
-          <div className="grid grid-cols-4 text-label-sm text-light-deep bg-light-surface-muted px-space-3 py-space-2">
-            <span>Version</span>
-            <span>Date</span>
-            <span>Summary</span>
-            <span>Approver</span>
-          </div>
-          {revisionRows.length > 0 ? (
-            revisionRows.map((r, rIdx) => (
-              <div
-                key={rIdx}
-                className="grid grid-cols-4 text-body-md px-space-3 py-space-2 border-t border-border-subtle gap-space-2"
-              >
-                <span className="font-code text-code-md">{r.version || '—'}</span>
-                <span className="font-code text-code-md">{r.date || '—'}</span>
-                <span>{r.summary || '—'}</span>
-                <span>{r.approver || '—'}</span>
-              </div>
-            ))
-          ) : (
-            <p className="text-body-md text-text-muted px-space-3 py-space-2 border-t border-border-subtle">
-              No revisions recorded.
-            </p>
-          )}
+          <p className="pw-doc-caption">Revision history, newest first</p>
+          <table className="pw-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">Date</th>
+                <th scope="col">Type</th>
+                <th scope="col">Summary of changes</th>
+                <th scope="col">Approver</th>
+              </tr>
+            </thead>
+            <tbody>
+              {revisionRows.length > 0 ? (
+                revisionRows.map((r, rIdx) => (
+                  <tr key={rIdx}>
+                    <td className="mono">{r.version || '—'}</td>
+                    <td>{r.date || '—'}</td>
+                    <td>{r.type || '—'}</td>
+                    <td>{r.summary || '—'}</td>
+                    <td>{r.approver || '—'}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={5}>No revisions recorded.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       </>
     );
@@ -246,8 +254,8 @@ export function A4SheetContent({
 
   return (
     <>
-      <h2 className="font-headline text-headline-lg text-light-deep">{sec.label}</h2>
-      <p className="text-body-md text-text-muted">
+      <h2 className="pw-doc-front-h">{sec.label}</h2>
+      <p className="pw-doc-p">
         Controlled {sec.label.toLowerCase()} block compiled from document metadata.
       </p>
     </>

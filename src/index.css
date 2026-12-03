@@ -304,6 +304,110 @@ dialog::backdrop {
 .pw-doc-panel dd.pw-doc-mono { font-family: var(--is-font-family-mono); font-weight: 400; }
 .pw-doc-cfoot { font: 400 8pt/1.3 var(--is-font-family-text); color: var(--is-color-text-muted); margin: 0; }
 
+/* ===== Formal document body elements (TPL-E01-06 master parity; E05 §5.2–§5.8) ===== */
+.pw-doc-page--main .pw-doc-body { display: block; gap: 0; font: 400 12pt/1.5 var(--is-font-family-text); color: var(--is-color-text-primary); }
+.pw-doc-page--main .pw-doc-body > .pw-landscape-table-stage { height: 100%; }
+.pw-doc-body > :last-child { margin-bottom: 0; }
+
+/* Headings (E05 §5.2.2, §5.2.3): numbers in Brand Primary with a 2 mm gap */
+.pw-doc-h1, .pw-doc-h2, .pw-doc-h3, .pw-doc-h4, .pw-doc-front-h { font-family: var(--is-font-family-display); line-height: 1.2; break-after: avoid; }
+.pw-doc-h1 { font-size: 22pt; font-weight: 800; letter-spacing: -0.02em; color: var(--is-color-brand-deep); margin: 0 0 6mm; }
+.pw-doc-h2, .pw-doc-front-h { font-size: 15pt; font-weight: 700; letter-spacing: -0.01em; color: var(--is-color-brand-deep); margin: 8mm 0 3mm; }
+.pw-doc-front-h { margin: 0 0 4mm; }
+.pw-doc-h3 { font-size: 12.5pt; font-weight: 700; color: var(--is-color-text-primary); margin: 6mm 0 2mm; }
+.pw-doc-h4 { font-family: var(--is-font-family-text); font-size: 12pt; font-weight: 700; color: var(--is-color-text-primary); margin: 4mm 0 1mm; }
+.pw-doc-body > .pw-doc-h2:first-child, .pw-doc-body > .pw-doc-h3:first-child, .pw-doc-body > .pw-doc-h4:first-child { margin-top: 0; }
+.pw-doc-hn { color: var(--is-color-brand-primary); margin-right: 2mm; font-variant-numeric: tabular-nums; }
+
+/* Text (E05 §5.2.1, §5.2.4) */
+.pw-doc-p { margin: 0 0 4mm; orphans: 2; widows: 2; }
+.pw-doc-body strong { font-weight: 700; }
+.pw-doc-body a, .pw-doc-xref { color: var(--is-color-brand-primary); text-decoration: underline; text-underline-offset: 2px; }
+.pw-doc-code { font-family: var(--is-font-family-mono); font-size: 0.875em; background: var(--is-color-bg-muted); border-radius: var(--is-radius-sm); padding: 0.1em 0.35em; }
+.pw-doc-fnref { font-size: 75%; line-height: 0; vertical-align: super; color: var(--is-color-brand-primary); }
+
+.pw-doc-fn { font: 400 9pt/1.4 var(--is-font-family-text); color: var(--is-color-text-muted); margin: 0 0 1mm; }
+.pw-doc-fn.first { margin-top: 6mm; }
+.pw-doc-fn.first::before { content: ""; display: block; width: 30mm; border-top: 1px solid var(--is-color-border-default); margin-bottom: 2mm; }
+.pw-doc-fn .m { color: var(--is-color-brand-primary); }
+
+/* Lists (E05 §5.3): square bullets, bold Brand Primary ordered markers, checkboxes */
+.pw-doc-ul, .pw-doc-ol { margin: 0 0 4mm; padding-left: 7mm; }
+.pw-doc-ul > li, .pw-doc-ol > li { margin: 0 0 1.5mm; }
+.pw-doc-ul { list-style: none; }
+.pw-doc-ul > li { position: relative; }
+.pw-doc-ul > li::before { content: ""; position: absolute; left: -5mm; top: 0.6em; width: 1.6mm; height: 1.6mm; background: var(--is-color-brand-deep); }
+.pw-doc-ol { list-style-type: decimal; }
+.pw-doc-ol > li::marker { color: var(--is-color-brand-primary); font-weight: 700; }
+.pw-doc-task { margin: 0 0 1.5mm; padding-left: 7mm; }
+.pw-doc-task + :not(.pw-doc-task) { margin-top: 4mm; }
+.pw-doc-box { display: inline-block; width: 3mm; height: 3mm; box-sizing: border-box; border: 1px solid var(--is-color-text-muted); vertical-align: -0.3mm; margin: 0 2mm 0 -5.4mm; position: relative; }
+.pw-doc-box.on { background: var(--is-color-brand-primary); border-color: var(--is-color-brand-primary); }
+.pw-doc-box.on::after { content: ""; position: absolute; left: 0.9mm; top: 0.25mm; width: 0.8mm; height: 1.6mm; border: solid var(--is-color-text-inverse); border-width: 0 0.35mm 0.35mm 0; transform: rotate(45deg); }
+
+/* Tables (E05 §5.4): caption above, uppercase header on Canvas, subtle row rules, source below */
+.pw-doc-tblock { margin: 0 0 6mm; }
+.pw-doc-tblock.has-source { margin-bottom: 0; }
+.pw-doc-caption { font: 400 10pt/1.4 var(--is-font-family-text); color: var(--is-color-text-muted); margin: 0; padding-bottom: 2mm; text-align: left; }
+.pw-doc-caption b { color: var(--is-color-text-primary); font-weight: 700; }
+.pw-doc-table { width: 100%; border-collapse: collapse; font-size: 10.5pt; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.pw-doc-table th { text-align: left; font: 700 8pt/1.3 var(--is-font-family-text); letter-spacing: .08em; text-transform: uppercase; color: var(--is-color-text-muted); background: var(--is-color-bg-canvas); border-bottom: 1px solid var(--is-color-border-default); padding: 2.4mm 3mm; vertical-align: bottom; }
+.pw-doc-table td { border-bottom: 1px solid var(--is-color-border-subtle); padding: 2.4mm 3mm; vertical-align: top; }
+.pw-doc-table tr { break-inside: avoid; }
+.pw-doc-table .num { text-align: right; }
+.pw-doc-table .ctr { text-align: center; }
+.pw-doc-table td.mono { font-family: var(--is-font-family-mono); font-size: 9.5pt; }
+.pw-doc-table tr.total td { font-weight: 700; border-top: 1px solid var(--is-color-text-muted); }
+.pw-doc-tsource { font: 400 9pt/1.4 var(--is-font-family-text); color: var(--is-color-text-muted); margin: 1.5mm 0 6mm; }
+.pw-landscape-table-frame .pw-doc-tblock { margin: 0; }
+
+/* Code (E05 §5.5.1) */
+.pw-doc-pre { font-family: var(--is-font-family-mono); font-size: 10.5pt; line-height: 1.5; color: var(--is-color-text-primary); background: var(--is-color-bg-canvas); border: 1px solid var(--is-color-border-subtle); border-radius: var(--is-radius-sm); padding: 4mm; margin: 0 0 4mm; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pw-doc-pre .lang { display: block; font: 700 7.5pt var(--is-font-family-text); letter-spacing: .12em; text-transform: uppercase; color: var(--is-color-text-muted); margin-bottom: 2mm; user-select: none; }
+.pw-doc-pre.ln .l { display: block; padding-left: 10mm; position: relative; }
+.pw-doc-pre.ln .n { position: absolute; left: 0; width: 7mm; text-align: right; color: var(--is-color-text-muted); user-select: none; }
+
+/* Quotation, callouts, summary, clauses, sign-off (E05 §5.5.2–§5.5.8) */
+.pw-doc-quote { margin: 0 0 4mm; padding: 1mm 0 1mm 6mm; border-left: 2px solid var(--is-color-brand-deep); font-style: italic; }
+.pw-doc-quote p { margin: 0 0 2mm; }
+.pw-doc-quote p:last-child { margin-bottom: 0; }
+.pw-doc-quote .attrib { font-style: normal; font-size: 10.5pt; color: var(--is-color-text-muted); }
+.pw-doc-callout { break-inside: avoid; margin: 0 0 4mm; padding: 4mm; border-radius: var(--is-radius-sm); border: 1px solid var(--c-border); border-left: 4px solid var(--c-fg); background: var(--c-bg); }
+.pw-doc-callout .ct, .pw-doc-summary .ct { display: block; font: 700 8pt/1.3 var(--is-font-family-text); letter-spacing: .12em; text-transform: uppercase; color: var(--c-fg); margin-bottom: 1.5mm; }
+.pw-doc-callout p, .pw-doc-summary p { margin: 0; }
+.pw-doc-callout.note { --c-fg: var(--is-color-status-informative); --c-bg: var(--is-color-status-informative-bg); --c-border: var(--is-color-status-informative-border); }
+.pw-doc-callout.tip { --c-fg: var(--is-color-status-success); --c-bg: var(--is-color-status-success-bg); --c-border: var(--is-color-status-success-border); }
+.pw-doc-callout.important { --c-fg: var(--is-color-status-neutral); --c-bg: var(--is-color-status-neutral-bg); --c-border: var(--is-color-status-neutral-border); }
+.pw-doc-callout.warning { --c-fg: var(--is-color-status-warning); --c-bg: var(--is-color-status-warning-bg); --c-border: var(--is-color-status-warning-border); }
+.pw-doc-callout.caution { --c-fg: var(--is-color-status-danger); --c-bg: var(--is-color-status-danger-bg); --c-border: var(--is-color-status-danger-border); }
+.pw-doc-summary { break-inside: avoid; margin: 0 0 6mm; padding: 4mm; background: var(--is-color-bg-tint); border-top: 2px solid var(--is-color-brand-deep); --c-fg: var(--is-color-brand-deep); }
+.pw-doc-clause { margin: 0 0 4mm; padding-left: 16mm; text-indent: -16mm; }
+.pw-doc-clause .cn { display: inline-block; min-width: 16mm; padding-right: 2mm; box-sizing: border-box; text-indent: 0; font-weight: 700; color: var(--is-color-brand-primary); font-variant-numeric: tabular-nums; }
+.pw-doc-signoff { break-inside: avoid; display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin: 0 0 6mm; }
+.pw-doc-sig { border: 1px solid var(--is-color-border-subtle); border-radius: var(--is-radius-sm); padding: 4mm; font-size: 10.5pt; }
+.pw-doc-sig dl { margin: 0; display: grid; grid-template-columns: 16mm 1fr; gap: 1mm 3mm; }
+.pw-doc-sig dt { font: 700 7.5pt/1.9 var(--is-font-family-text); letter-spacing: .12em; text-transform: uppercase; color: var(--is-color-text-muted); }
+.pw-doc-sig dd { margin: 0; }
+.pw-doc-sig .line { margin-top: 12mm; width: 60mm; max-width: 100%; border-top: 1px solid var(--is-color-text-muted); padding-top: 1mm; font-size: 8pt; color: var(--is-color-text-muted); }
+
+/* Figures (E05 §5.6): centred, caption below and left-aligned */
+.pw-doc-figure { margin: 0 0 6mm; break-inside: avoid; text-align: center; }
+.pw-doc-figure .imgs { display: flex; gap: 8mm; justify-content: center; align-items: flex-start; }
+.pw-doc-figure .imgs > div { flex: 1 1 0; min-width: 0; }
+.pw-doc-figure img { display: block; max-width: 100%; max-height: 150mm; height: auto; margin: 0 auto; object-fit: contain; }
+.pw-doc-figure .sub { font: 400 9pt var(--is-font-family-text); color: var(--is-color-text-muted); margin-top: 1.5mm; }
+.pw-doc-figure figcaption { text-align: left; padding: 2mm 0 0; font: 400 10pt/1.4 var(--is-font-family-text); color: var(--is-color-text-muted); }
+.pw-doc-figure figcaption b { color: var(--is-color-text-primary); font-weight: 700; }
+.pw-doc-blocked { padding: 3mm; background: var(--is-color-status-warning-bg); border: 1px solid var(--is-color-status-warning-border); border-radius: var(--is-radius-sm); color: var(--is-color-status-warning); font-size: 10.5pt; text-align: left; }
+
+/* Contents (E05 §5.8.2): numbered rows, indented level 2, page numbers right */
+.pw-doc-toc { list-style: none; padding: 0; margin: 0 0 8mm; }
+.pw-doc-toc li { display: flex; gap: 3mm; padding: 1.6mm 0; border-bottom: 1px solid var(--is-color-border-subtle); font-size: 11pt; line-height: 1.4; }
+.pw-doc-toc li.l2 { padding-left: 10mm; font-size: 10.5pt; color: var(--is-color-text-muted); }
+.pw-doc-toc .n { font-variant-numeric: tabular-nums; min-width: 12mm; color: var(--is-color-brand-primary); }
+.pw-doc-toc .t { flex: 1; min-width: 0; }
+.pw-doc-toc .pg { padding-left: 4mm; font-variant-numeric: tabular-nums; }
+
 /* Back page (E05 §5.8.6): lockup and copyright at the foot */
 .pw-doc-back { position: absolute; left: 20mm; right: 20mm; bottom: 15.8mm; }
 .pw-doc-back-lockup { width: 72mm; height: auto; display: block; margin-bottom: 6mm; }

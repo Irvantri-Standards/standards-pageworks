@@ -3,6 +3,7 @@
 // E02 §5.2.2 and §5.3.2. Kept free of React so it stays testable with node:test.
 
 import type { DocumentCover, DocumentSection } from '../types/pageworks';
+import { extractHeadingAnchor, getAppendixLetter } from './crossReferences';
 
 /** CSS pixels per millimetre (96 px per inch). */
 export const PX_PER_MM = 96 / 25.4;
@@ -88,4 +89,59 @@ export function getCoverMetaFields(cover: DocumentCover): CoverMetaField[] {
     { label: 'Owner', value: v('cov-owner'), mono: false },
     { label: 'Approver', value: v('cov-approver'), mono: false },
   ];
+}
+
+export interface ContentsRow {
+  key: string;
+  level: 1 | 2;
+  number: string;
+  title: string;
+  sectionId: string;
+}
+
+/**
+ * E05 §5.8.2 Contents rows (default depth: chapters and H2 sections): every
+ * chapter with its numbered `##` sections, then appendices and other back-matter
+ * prose (appendix sections numbered `A.1`), then the revision history.
+ * Headings inside fenced code blocks are ignored.
+ */
+export function getContentsRows(sections: DocumentSection[]): ContentsRow[] {
+  const rows: ContentsRow[] = [];
+  for (const sec of sections) {
+    if (sec.type === 'revisions') {
+      rows.push({ key: sec.id, level: 1, number: '', title: sec.label, sectionId: sec.id });
+      continue;
+    }
+    if (sec.type !== 'prose' || sec.group === 'front') continue;
+    const prefix = getAppendixLetter(sec) || (sec.group === 'chapters' ? (sec.num || '').trim() : '');
+    rows.push({
+      key: sec.id,
+      level: 1,
+      number: sec.group === 'chapters' ? (sec.num || '').trim() : '',
+      title: sec.label,
+      sectionId: sec.id,
+    });
+    if (!prefix) continue;
+    let inFence = false;
+    let h2 = 0;
+    for (const raw of String(sec.body || '').split(/\r?\n/)) {
+      const line = raw.trim();
+      if (/^```/.test(line)) {
+        inFence = !inFence;
+        continue;
+      }
+      if (inFence) continue;
+      const m = /^##\s+(.+)$/.exec(line);
+      if (!m) continue;
+      h2 += 1;
+      rows.push({
+        key: `${sec.id}-h2-${h2}`,
+        level: 2,
+        number: `${prefix}.${h2}`,
+        title: extractHeadingAnchor(m[1]).title,
+        sectionId: sec.id,
+      });
+    }
+  }
+  return rows;
 }

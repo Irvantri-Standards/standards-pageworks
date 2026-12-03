@@ -7,6 +7,7 @@ import {
   A4_WIDTH_PX,
   MAIN_BODY_HEIGHT_MM,
   MAIN_BODY_WIDTH_MM,
+  getContentsRows,
   getCopyrightLine,
   getCoverMetaFields,
   getPageRole,
@@ -117,4 +118,27 @@ test('document paper colours stay equal to the AST-D01-02 light tier', () => {
   const paper = colours(block(indexCss, '.pw-doc-page'));
   assert.ok(Object.keys(paper).length >= 30);
   assert.deepEqual(paper, light);
+});
+
+test('Contents lists chapters with numbered H2 sections, appendices and history (E05 §5.8.2)', () => {
+  const rows = getContentsRows([
+    sec({ id: 'cover', group: 'front', type: 'form', label: 'Cover' }),
+    sec({ id: 'opening', group: 'front', label: 'Opening', body: '## Not listed' }),
+    sec({ id: 'ch1', num: '1', label: 'Purpose', body: '## Scope {#sec-scope}\n```md\n## In code\n```\n### Deeper\n## Terms' }),
+    sec({ id: 'appA', group: 'back', label: 'Appendix A — Syntax', body: '## Callouts' }),
+    sec({ id: 'gloss', group: 'back', label: 'Glossary', body: '## Unnumbered' }),
+    sec({ id: 'history', group: 'back', type: 'revisions', label: 'Revision history' }),
+  ]);
+  assert.deepEqual(
+    rows.map((r) => [r.level, r.number, r.title]),
+    [
+      [1, '1', 'Purpose'],
+      [2, '1.1', 'Scope'],
+      [2, '1.2', 'Terms'],
+      [1, '', 'Appendix A — Syntax'],
+      [2, 'A.1', 'Callouts'],
+      [1, '', 'Glossary'],
+      [1, '', 'Revision history'],
+    ]
+  );
 });

@@ -37,10 +37,7 @@ function renderInlineMarkdown(text: string, ctx?: InlineRenderContext): React.Re
     }
     if (tok.kind === 'code') {
       return (
-        <code
-          key={`cd-${idx}`}
-          className="px-1 py-0.5 rounded-sm bg-light-surface-muted font-code text-code-md text-light-deep"
-        >
+        <code key={`cd-${idx}`} className="pw-doc-code">
           {tok.text}
         </code>
       );
@@ -63,7 +60,7 @@ function renderInlineMarkdown(text: string, ctx?: InlineRenderContext): React.Re
           <a
             key={`xr-${idx}`}
             href={`#${tok.targetId}`}
-            className="text-light-primary underline"
+            className="pw-doc-xref"
           >
             {resolved.text}
           </a>
@@ -87,16 +84,16 @@ function renderInlineMarkdown(text: string, ctx?: InlineRenderContext): React.Re
         );
       }
       return (
-        <span key={`xr-${idx}`} className="text-light-primary underline">
+        <span key={`xr-${idx}`} className="pw-doc-xref">
           {resolved.text}
         </span>
       );
     }
     if (tok.kind === 'footnote') {
       return (
-        <sup key={`fn-${idx}`} className="font-code text-label-sm text-light-primary">
-          [{tok.id}]
-        </sup>
+        <span key={`fn-${idx}`} className="pw-doc-fnref">
+          {tok.id}
+        </span>
       );
     }
     return <React.Fragment key={`t-${idx}`}>{tok.text}</React.Fragment>;
@@ -127,74 +124,47 @@ function renderParsedTableBlock(opts: {
   } = opts;
   const resolvedTableLabel = tableLabel || `Table ${tableNum}`;
   const alignClass = (align: TableColumnAlign) =>
-    align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : 'text-left';
-  const cellPad = compact ? 'px-space-2 py-1' : 'px-space-4 py-space-2';
-  const headText = compact
-    ? 'text-[10px] leading-[14px] uppercase tracking-[0.06em] text-text-muted font-bold'
-    : 'text-label-lg text-light-deep font-semibold';
-  const bodyText = compact ? 'text-[11px] leading-[15px]' : 'text-body-md';
+    align === 'right' ? 'num' : align === 'center' ? 'ctr' : undefined;
 
   return (
     <div
       key={key}
       id={inlineCtx?.isPrintMode && anchorId ? anchorId : undefined}
       data-anchor-id={anchorId || undefined}
-      className="flex flex-col gap-space-1 mt-space-1 w-full"
+      className={`pw-doc-tblock${sourceLine ? ' has-source' : ''}${compact ? ' compact' : ''}`}
     >
       {caption && (
-        <p className="text-label-sm text-text-muted">
-          <strong className="font-bold text-light-on-surface">{resolvedTableLabel}.</strong>{' '}
-          {caption}
+        <p className="pw-doc-caption">
+          <b>{resolvedTableLabel}.</b> {caption}
         </p>
       )}
-      <div className="border border-border-subtle rounded-sm overflow-hidden">
-        <table className={`w-full border-collapse ${bodyText}`}>
-          <thead>
-            <tr className="bg-light-surface-muted border-b border-border-default">
-              {table.headers.map((header, cIdx) => (
-                <th
-                  key={cIdx}
-                  scope="col"
-                  className={`${cellPad} ${headText} ${alignClass(table.alignments[cIdx])}`}
-                >
-                  {renderInlineMarkdown(header, inlineCtx)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((row, rIdx) => {
-              const isTotalsRow =
-                rIdx === table.rows.length - 1 && /^total\b/i.test((row[0] || '').trim());
-              return (
-                <tr
-                  key={rIdx}
-                  className={
-                    isTotalsRow
-                      ? 'border-t border-border-default font-bold'
-                      : 'border-t border-border-subtle'
-                  }
-                >
-                  {row.map((cell, cIdx) => {
-                    const align = table.alignments[cIdx];
-                    return (
-                      <td
-                        key={cIdx}
-                        className={`${cellPad} text-light-on-surface align-top ${alignClass(
-                          align
-                        )} ${align === 'right' ? 'font-code tabular-nums' : ''}`}
-                      >
-                        {renderInlineMarkdown(cell, inlineCtx)}
-                      </td>
-                    );
-                  })}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-      {sourceLine && <p className="text-label-sm text-text-muted">{sourceLine}</p>}
+      <table className="pw-doc-table">
+        <thead>
+          <tr>
+            {table.headers.map((header, cIdx) => (
+              <th key={cIdx} scope="col" className={alignClass(table.alignments[cIdx])}>
+                {renderInlineMarkdown(header, inlineCtx)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, rIdx) => {
+            const isTotalsRow =
+              rIdx === table.rows.length - 1 && /^total\b/i.test((row[0] || '').trim());
+            return (
+              <tr key={rIdx} className={isTotalsRow ? 'total' : undefined}>
+                {row.map((cell, cIdx) => (
+                  <td key={cIdx} className={alignClass(table.alignments[cIdx])}>
+                    {renderInlineMarkdown(cell, inlineCtx)}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {sourceLine && <p className="pw-doc-tsource">{sourceLine}</p>}
     </div>
   );
 }
@@ -227,6 +197,24 @@ export function LandscapeTableStage({
         })}
       </div>
     </div>
+  );
+}
+
+/** True when a trimmed line opens a non-paragraph block, which ends a running paragraph. */
+function startsBlock(t: string): boolean {
+  return (
+    /^```/.test(t) ||
+    /^>/.test(t) ||
+    /^\|.+\|/.test(t) ||
+    parseTableCaptionLine(t) !== null ||
+    /^#{1,6}\s+/.test(t) ||
+    parseFigureLine(t) !== null ||
+    /^[-*]\s+\S/.test(t) ||
+    /^\d+[.)]\s+\S/.test(t) ||
+    /^\*\*\d+(?:\.\d+)+\*\*\s+/.test(t) ||
+    /^(?:Source|Note)\s*:/i.test(t) ||
+    /^\[\^[^\]]+\]:/.test(t) ||
+    /^\\pagebreak$/.test(t)
   );
 }
 
@@ -266,23 +254,34 @@ export function renderMarkdownToA4Nodes(
     }
 
     if (/^```signoff/i.test(trimmed)) {
+      // E05 §5.5.8 sign-off: one card per blank-line-separated group of "Key: Value" lines.
       i += 1;
-      const fields: string[] = [];
+      const groups: string[][] = [[]];
       while (i < lines.length && !/^```/.test(lines[i].trim())) {
-        if (lines[i].trim()) fields.push(lines[i].trim());
+        const ln = lines[i].trim();
+        if (ln) groups[groups.length - 1].push(ln);
+        else if (groups[groups.length - 1].length) groups.push([]);
         i += 1;
       }
       i += 1;
+      const cards = groups.filter((g) => g.length);
       nodes.push(
-        <div
-          key={`blk-${blockKey++}`}
-          className="p-space-4 bg-light-surface-muted border border-border-subtle rounded-sm flex flex-col gap-space-1"
-        >
-          <p className="text-label-lg text-light-deep">Approval sign-off</p>
-          {fields.map((f, fIdx) => (
-            <p key={fIdx} className="text-body-md text-text-muted">
-              {f}
-            </p>
+        <div key={`blk-${blockKey++}`} className="pw-doc-signoff">
+          {cards.map((fields, cIdx) => (
+            <div key={cIdx} className="pw-doc-sig">
+              <dl>
+                {fields.map((f, fIdx) => {
+                  const m = /^([^:]{1,24}):\s*(.*)$/.exec(f);
+                  return (
+                    <React.Fragment key={fIdx}>
+                      <dt>{m ? m[1] : ''}</dt>
+                      <dd>{m ? m[2] : f}</dd>
+                    </React.Fragment>
+                  );
+                })}
+              </dl>
+              <div className="line">Signature</div>
+            </div>
           ))}
         </div>
       );
@@ -290,6 +289,10 @@ export function renderMarkdownToA4Nodes(
     }
 
     if (/^```/.test(trimmed)) {
+      // E05 §5.5.1 code block: optional language label and {lines} numbering.
+      const info = trimmed.slice(3).trim();
+      const numbered = /\{lines\}/i.test(info);
+      const lang = info.replace(/\{lines\}/i, '').trim();
       i += 1;
       const codeLines: string[] = [];
       while (i < lines.length && !/^```/.test(lines[i].trim())) {
@@ -298,11 +301,16 @@ export function renderMarkdownToA4Nodes(
       }
       i += 1;
       nodes.push(
-        <pre
-          key={`blk-${blockKey++}`}
-          className="p-space-3 bg-light-surface-muted rounded-sm font-code text-code-md overflow-hidden whitespace-pre-wrap"
-        >
-          {codeLines.join('\n')}
+        <pre key={`blk-${blockKey++}`} className={`pw-doc-pre${numbered ? ' ln' : ''}`}>
+          {lang && <span className="lang">{lang}</span>}
+          {numbered
+            ? codeLines.map((ln, lIdx) => (
+                <span key={lIdx} className="l">
+                  <span className="n">{lIdx + 1}</span>
+                  {ln || ' '}
+                </span>
+              ))
+            : codeLines.join('\n')}
         </pre>
       );
       continue;
@@ -310,13 +318,11 @@ export function renderMarkdownToA4Nodes(
 
     if (/^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|SUMMARY)\]/i.test(trimmed)) {
       const kindMatch = trimmed.match(/\[!([A-Z]+)\]/i);
-      const kind = kindMatch ? kindMatch[1] : 'NOTE';
-      const label =
-        kind.toUpperCase() === 'SUMMARY'
-          ? 'Executive Summary'
-          : kind.charAt(0).toUpperCase() + kind.slice(1).toLowerCase();
+      const kind = (kindMatch ? kindMatch[1] : 'NOTE').toLowerCase();
+      const label = kind === 'summary' ? 'Summary' : kind;
+      const firstLineRest = trimmed.replace(/^>\s*\[![A-Z]+\]\s*/i, '');
       i += 1;
-      const bodyParts: string[] = [];
+      const bodyParts: string[] = firstLineRest ? [firstLineRest] : [];
       while (i < lines.length && /^>/.test(lines[i].trim())) {
         bodyParts.push(lines[i].trim().replace(/^>\s?/, ''));
         i += 1;
@@ -324,14 +330,53 @@ export function renderMarkdownToA4Nodes(
       nodes.push(
         <div
           key={`blk-${blockKey++}`}
-          className="p-space-4 bg-light-informative-bg border border-light-primary/25 rounded-sm"
+          className={kind === 'summary' ? 'pw-doc-summary' : `pw-doc-callout ${kind}`}
         >
-          <p className="text-label-lg text-light-on-informative-bg">{label}</p>
-          <p className="text-body-md text-light-on-surface mt-space-1">
-            {renderInlineMarkdown(bodyParts.join(' '), inlineCtx)}
-          </p>
+          <span className="ct">{label}</span>
+          <p>{renderInlineMarkdown(bodyParts.join(' '), inlineCtx)}</p>
         </div>
       );
+      continue;
+    }
+
+    if (/^>/.test(trimmed)) {
+      // E05 §5.5.2 quotation; a closing "— Source" line becomes the attribution.
+      const quoteLines: string[] = [];
+      while (i < lines.length && /^>/.test(lines[i].trim())) {
+        quoteLines.push(lines[i].trim().replace(/^>\s?/, ''));
+        i += 1;
+      }
+      const paras = quoteLines
+        .join('\n')
+        .split(/\n\s*\n/)
+        .map((para) => para.replace(/\n/g, ' ').trim())
+        .filter(Boolean);
+      nodes.push(
+        <blockquote key={`blk-${blockKey++}`} className="pw-doc-quote">
+          {paras.map((para, pIdx) =>
+            /^(—|--)\s*/.test(para) ? (
+              <p key={pIdx} className="attrib">
+                — {para.replace(/^(—|--)\s*/, '')}
+              </p>
+            ) : (
+              <p key={pIdx}>{renderInlineMarkdown(para, inlineCtx)}</p>
+            )
+          )}
+        </blockquote>
+      );
+      continue;
+    }
+
+    const fnDefM = /^\[\^([^\]\s]+)\]:\s*(.*)$/.exec(trimmed);
+    if (fnDefM) {
+      // E05 §5.7.1 footnote text: small muted note under a short rule.
+      const prevIsFn = i > 0 && /^\[\^[^\]\s]+\]:/.test((lines[i - 1] || '').trim());
+      nodes.push(
+        <p key={`blk-${blockKey++}`} className={`pw-doc-fn${prevIsFn ? '' : ' first'}`}>
+          <span className="m">{fnDefM[1]}.</span> {renderInlineMarkdown(fnDefM[2], inlineCtx)}
+        </p>
+      );
+      i += 1;
       continue;
     }
 
@@ -390,23 +435,18 @@ export function renderMarkdownToA4Nodes(
         numberPrefix = `${chapterPrefix}.${h2Counter}.${h3Counter}`;
       }
       const headingClass =
-        level === 2
-          ? 'font-headline text-headline-sm text-light-deep mt-space-2'
-          : level === 3
-            ? 'font-headline text-label-lg font-bold text-light-on-surface mt-space-2'
-            : 'text-body-lg font-bold text-light-on-surface mt-space-1';
+        level <= 2 ? 'pw-doc-h2' : level === 3 ? 'pw-doc-h3' : 'pw-doc-h4';
+      const HeadingTag = level <= 2 ? 'h3' : level === 3 ? 'h4' : 'h5';
       nodes.push(
-        <h3
+        <HeadingTag
           key={`blk-${blockKey++}`}
           id={inlineCtx.isPrintMode && headingAnchorId ? headingAnchorId : undefined}
           data-anchor-id={headingAnchorId || undefined}
           className={headingClass}
         >
-          {numberPrefix && (
-            <span className="text-light-primary mr-space-2 tabular-nums">{numberPrefix}</span>
-          )}
+          {numberPrefix && <span className="pw-doc-hn">{numberPrefix}</span>}
           {renderInlineMarkdown(title, inlineCtx)}
-        </h3>
+        </HeadingTag>
       );
       i += 1;
       continue;
@@ -436,52 +476,43 @@ export function renderMarkdownToA4Nodes(
           key={`blk-${blockKey++}`}
           id={inlineCtx.isPrintMode && figAnchorId ? figAnchorId : undefined}
           data-anchor-id={figAnchorId || undefined}
-          className="flex flex-col items-center gap-space-2 my-space-2 w-full break-inside-avoid"
+          className="pw-doc-figure"
         >
           {figBlock.tooManyImages ? (
-            <div className="w-full p-space-3 bg-light-warning-bg border border-status-warning/25 rounded-sm text-body-md text-light-on-warning-bg">
+            <div className="pw-doc-blocked">
               Figure blocked (E05 §5.6.3): at most 2 images allowed per figure.
             </div>
           ) : figBlock.items.length === 2 ? (
-            <div className="grid grid-cols-2 gap-space-4 w-full items-start">
+            <div className="imgs">
               {figBlock.items.map((item, idx) => {
                 const renderSrc = item.isAllowed ? getRenderableFigureSrc(item.src) : null;
                 return (
-                <div key={idx} className="flex flex-col items-center gap-space-1 min-w-0">
-                  {renderSrc ? (
-                    <img
-                      src={renderSrc}
-                      alt={item.alt || `Embedded figure (${idx === 0 ? 'a' : 'b'})`}
-                      className="max-h-56 max-w-full object-contain rounded-sm border border-border-subtle bg-light-surface-muted"
-                    />
-                  ) : (
-                    <div className="w-full p-space-2 bg-light-warning-bg border border-status-warning/25 rounded-sm text-body-md text-light-on-warning-bg">
-                      Figure blocked ({item.isAllowed ? 'E05 §5.6.4' : 'E05 §5.6.2'}): {item.alt || item.src}
+                  <div key={idx}>
+                    {renderSrc ? (
+                      <img src={renderSrc} alt={item.alt || `Embedded figure (${idx === 0 ? 'a' : 'b'})`} />
+                    ) : (
+                      <div className="pw-doc-blocked">
+                        Figure blocked ({item.isAllowed ? 'E05 §5.6.4' : 'E05 §5.6.2'}): {item.alt || item.src}
+                      </div>
+                    )}
+                    <div className="sub">
+                      ({idx === 0 ? 'a' : 'b'}) {item.alt || 'Untitled'}
                     </div>
-                  )}
-                  <span className="text-label-sm text-text-muted text-center">
-                    ({idx === 0 ? 'a' : 'b'}) {item.alt || 'Untitled'}
-                  </span>
-                </div>
+                  </div>
                 );
               })}
             </div>
           ) : singleFigureSrc ? (
-            <img
-              src={singleFigureSrc}
-              alt={figBlock.items[0].alt || 'Embedded figure'}
-              className="max-h-64 max-w-full object-contain rounded-sm border border-border-subtle bg-light-surface-muted"
-            />
+            <img src={singleFigureSrc} alt={figBlock.items[0].alt || 'Embedded figure'} />
           ) : (
-            <div className="w-full p-space-3 bg-light-warning-bg border border-status-warning/25 rounded-sm text-body-md text-light-on-warning-bg">
+            <div className="pw-doc-blocked">
               Figure blocked ({figBlock.items[0]?.isAllowed ? 'E05 §5.6.4' : 'E05 §5.6.2'}):{' '}
               {figBlock.items[0]?.alt || figBlock.items[0]?.src}
             </div>
           )}
           {captionText && (
-            <figcaption className="text-label-sm text-text-muted text-center">
-              <strong className="font-bold text-light-on-surface">{figLabel}.</strong>{' '}
-              {captionText}
+            <figcaption>
+              <b>{figLabel}.</b> {captionText}
             </figcaption>
           )}
         </figure>
@@ -494,12 +525,13 @@ export function renderMarkdownToA4Nodes(
     if (chkM) {
       const checked = chkM[1].toLowerCase() === 'x';
       nodes.push(
-        <p
-          key={`blk-${blockKey++}`}
-          className="text-body-md text-light-on-surface flex items-center gap-space-2"
-        >
-          <span>{checked ? '☑' : '☐'}</span>
-          <span>{renderInlineMarkdown(chkM[2], inlineCtx)}</span>
+        <p key={`blk-${blockKey++}`} className="pw-doc-task">
+          <span
+            className={`pw-doc-box${checked ? ' on' : ''}`}
+            role="img"
+            aria-label={checked ? 'Done' : 'Not done'}
+          />
+          {renderInlineMarkdown(chkM[2], inlineCtx)}
         </p>
       );
       i += 1;
@@ -517,10 +549,7 @@ export function renderMarkdownToA4Nodes(
         i += 1;
       }
       nodes.push(
-        <ul
-          key={`blk-${blockKey++}`}
-          className="list-disc pl-space-5 flex flex-col gap-space-1 text-body-lg text-light-on-surface"
-        >
+        <ul key={`blk-${blockKey++}`} className="pw-doc-ul">
           {items.map((itemText, idx) => (
             <li key={idx}>{renderInlineMarkdown(itemText, inlineCtx)}</li>
           ))}
@@ -536,10 +565,7 @@ export function renderMarkdownToA4Nodes(
         i += 1;
       }
       nodes.push(
-        <ol
-          key={`blk-${blockKey++}`}
-          className="list-decimal pl-space-5 flex flex-col gap-space-1 text-body-lg text-light-on-surface"
-        >
+        <ol key={`blk-${blockKey++}`} className="pw-doc-ol">
           {items.map((itemText, idx) => (
             <li key={idx}>{renderInlineMarkdown(itemText, inlineCtx)}</li>
           ))}
@@ -548,18 +574,42 @@ export function renderMarkdownToA4Nodes(
       continue;
     }
 
-    const trailingAnchorId = extractTrailingAnchorId(trimmed);
+    // A paragraph runs until a blank line or the start of another block (CommonMark).
+    const paraLines = [trimmed];
+    i += 1;
+    while (i < lines.length && lines[i].trim() && !startsBlock(lines[i].trim())) {
+      paraLines.push(lines[i].trim());
+      i += 1;
+    }
+    const paraText = paraLines.join(' ');
+    const trailingAnchorId = extractTrailingAnchorId(paraText);
+    // E05 §5.5.6 requirement clause: "**5.1.1** Text" keeps a hanging number.
+    const clauseM = /^\*\*(\d+(?:\.\d+)+)\*\*\s+(.+)$/.exec(paraText);
+    if (clauseM) {
+      nodes.push(
+        <p
+          key={`blk-${blockKey++}`}
+          id={inlineCtx.isPrintMode && trailingAnchorId ? trailingAnchorId : undefined}
+          data-anchor-id={trailingAnchorId || undefined}
+          className="pw-doc-clause"
+        >
+          <span className="cn">{clauseM[1]}</span>
+          {renderInlineMarkdown(clauseM[2], inlineCtx)}
+        </p>
+      );
+      continue;
+    }
+
     nodes.push(
       <p
         key={`blk-${blockKey++}`}
         id={inlineCtx.isPrintMode && trailingAnchorId ? trailingAnchorId : undefined}
         data-anchor-id={trailingAnchorId || undefined}
-        className="text-body-lg text-light-on-surface text-balance"
+        className="pw-doc-p"
       >
-        {renderInlineMarkdown(trimmed, inlineCtx)}
+        {renderInlineMarkdown(paraText, inlineCtx)}
       </p>
     );
-    i += 1;
   }
 
   return nodes;
