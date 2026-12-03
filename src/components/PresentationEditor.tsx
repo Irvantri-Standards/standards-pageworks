@@ -11,6 +11,7 @@ import {
 import { countWordsInText, runPresentationPreflight } from '../utils/preflight';
 import { formatTimestamp, savePresentationItem } from '../utils/storage';
 import { getThemeTooltip } from '../utils/theme';
+import { useCompactViewport } from '../hooks/useCompactViewport';
 import { CustomSelect } from './CustomSelect';
 import {
   ArrowLeftIcon,
@@ -76,6 +77,8 @@ export function PresentationEditor({
   const [rightWidth, setRightWidth] = useState(400);
   const [rightAutoHide, setRightAutoHide] = useState(false);
   const [rightHoverOpen, setRightHoverOpen] = useState(false);
+  const isCompact = useCompactViewport();
+  const [compactDrawer, setCompactDrawer] = useState<'none' | 'outline' | 'preview'>('none');
   const [previewWidth, setPreviewWidth] = useState(400);
 
   const previewViewportRef = useRef<HTMLDivElement>(null);
@@ -86,6 +89,10 @@ export function PresentationEditor({
     skipNextSyncRef.current = true;
     setDeck(initialDeck);
   }, [initialDeck.docId]);
+
+  useEffect(() => {
+    if (!isCompact) setCompactDrawer('none');
+  }, [isCompact]);
 
   useEffect(() => {
     if (skipNextSyncRef.current) {
@@ -104,7 +111,7 @@ export function PresentationEditor({
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [rightWidth, rightAutoHide]);
+  }, [rightWidth, rightAutoHide, isCompact, compactDrawer]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -112,13 +119,14 @@ export function PresentationEditor({
         e.preventDefault();
         setPaletteQuery('');
         setPaletteOpen((prev) => !prev);
-      } else if (e.key === 'Escape' && paletteOpen) {
-        setPaletteOpen(false);
+      } else if (e.key === 'Escape') {
+        if (paletteOpen) setPaletteOpen(false);
+        else if (compactDrawer !== 'none') setCompactDrawer('none');
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [paletteOpen]);
+  }, [paletteOpen, compactDrawer]);
 
   const updateDeck = (updater: (prev: PresentationDraft) => PresentationDraft) => {
     setDeck((prev) => ({
@@ -287,8 +295,8 @@ export function PresentationEditor({
       />
 
       {/* Top Bar */}
-      <header className="chrome-bar h-12 shrink-0 bg-light-surface dark:bg-dark-surface-tint border-b border-border-subtle dark:border-dark-informative-bg px-space-4 sm:px-space-5 flex items-center justify-between gap-space-4">
-        <div className="flex items-center gap-space-2 min-w-0 overflow-hidden">
+      <header className="chrome-bar h-12 shrink-0 bg-light-surface dark:bg-dark-surface-tint border-b border-border-subtle dark:border-dark-informative-bg px-space-2 sm:px-space-5 flex items-center justify-between gap-space-2 sm:gap-space-4">
+        <div className="flex items-center gap-space-1.5 sm:gap-space-2 min-w-0 overflow-hidden">
           <button
             type="button"
             onClick={onBackHome}
@@ -299,7 +307,7 @@ export function PresentationEditor({
             <ArrowLeftIcon className="w-4 h-4" />
           </button>
 
-          <IrvantriLogo className="w-6 h-6" />
+          <IrvantriLogo className="hidden sm:block w-6 h-6 shrink-0" />
 
           <div className="hidden sm:flex items-center gap-space-2 shrink-0">
             <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
@@ -310,25 +318,27 @@ export function PresentationEditor({
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setDeckSettingsOpen((p) => !p)}
-            title="Edit deck metadata"
-            className="inline-flex items-center gap-space-2 min-h-space-11 px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-w-0 transition-colors duration-state-change"
-          >
-            <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep truncate">
-              {deck.title}
-            </span>
-          </button>
+          <h1 className="m-0 min-w-0 flex items-center">
+            <button
+              type="button"
+              onClick={() => setDeckSettingsOpen((p) => !p)}
+              title="Edit deck metadata"
+              className="inline-flex items-center gap-space-2 min-h-space-11 px-space-1.5 sm:px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-w-0 transition-colors duration-state-change"
+            >
+              <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep truncate">
+                {deck.title}
+              </span>
+            </button>
+          </h1>
 
           <StatusBadge id="topbar-status-badge" status={deck.status} />
         </div>
 
-        <div className="flex items-center gap-space-2 shrink-0">
+        <div className="flex items-center gap-space-1 sm:gap-space-2 shrink-0">
           <button
             type="button"
             onClick={() => setDeckSettingsOpen((p) => !p)}
-            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 rounded-sm text-label-lg text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 whitespace-nowrap"
+            className="hidden md:inline-flex items-center focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 rounded-sm text-label-lg text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 whitespace-nowrap"
           >
             Deck Settings
           </button>
@@ -375,40 +385,68 @@ export function PresentationEditor({
 
       {/* Main 3-Pane Deck Workspace */}
       <div className="flex-1 flex min-h-0 overflow-hidden relative">
+        {isCompact && compactDrawer !== 'none' && (
+          <div
+            aria-hidden="true"
+            onClick={() => setCompactDrawer('none')}
+            className="absolute inset-0 z-20 bg-light-deep/25 dark:bg-black/50"
+          />
+        )}
+
         <PresentationOutlineRail
           slides={deck.slides}
           activeSlideId={activeSlide.id}
           slideChecksMap={slideChecksMap}
-          onSelectSlide={(id) => updateDeck((prev) => ({ ...prev, activeSlideId: id }))}
+          onSelectSlide={(id) => {
+            updateDeck((prev) => ({ ...prev, activeSlideId: id }));
+            if (isCompact) setCompactDrawer('none');
+          }}
           onReorderSlide={handleReorderSlide}
           onSlideAction={handleSlideAction}
           onAddSlide={handleAddSlide}
           widthPx={leftWidth}
           autoHide={leftAutoHide}
           onToggleAutoHide={() => setLeftAutoHide((p) => !p)}
+          compact={isCompact}
+          overlayOpen={compactDrawer === 'outline'}
+          onToggleOverlay={() =>
+            setCompactDrawer((cur) => (cur === 'outline' ? 'none' : 'outline'))
+          }
+          resizer={
+            <div
+              id="deck-left-resizer"
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="Resize slides panel"
+              aria-valuemin={200}
+              aria-valuemax={360}
+              aria-valuenow={leftWidth}
+              tabIndex={0}
+              onMouseDown={(e) => startResizerDrag('left', e)}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  setLeftWidth((w) => Math.max(200, w - 16));
+                } else if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  setLeftWidth((w) => Math.min(360, w + 16));
+                }
+              }}
+              className="absolute inset-y-0 -right-1.5 z-10 w-1.5 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
+            >
+              <span
+                className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
+                aria-hidden="true"
+              />
+            </div>
+          }
           updatedAtLabel={formatTimestamp(deck.updatedAt)}
         />
-
-        {!leftAutoHide && (
-          <div
-            id="deck-left-resizer"
-            role="separator"
-            aria-orientation="vertical"
-            aria-label="Resize slides panel"
-            onMouseDown={(e) => startResizerDrag('left', e)}
-            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary flex items-center justify-center group transition-colors duration-state-change"
-          >
-            <span
-              className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 transition-opacity duration-state-change"
-              aria-hidden="true"
-            />
-          </div>
-        )}
 
         {/* Center Slide Authoring Surface */}
         <main
           id="writing-surface"
-          className="flex-1 min-w-0 min-h-0 overflow-y-auto px-space-6 md:px-space-8 py-space-6 flex flex-col gap-space-5 bg-light-canvas dark:bg-dark-canvas"
+          className="flex-1 min-w-0 min-h-0 overflow-y-auto px-space-3 sm:px-space-6 md:px-space-8 py-space-4 sm:py-space-6 flex flex-col gap-space-5 bg-light-canvas dark:bg-dark-canvas"
         >
           {deckSettingsOpen && (
             <section
@@ -645,82 +683,101 @@ export function PresentationEditor({
           )}
         </main>
 
-        {!rightAutoHide && (
-          <div
-            id="deck-right-resizer"
-            role="separator"
-            aria-orientation="vertical"
-            aria-label="Resize slide preview panel"
-            onMouseDown={(e) => startResizerDrag('right', e)}
-            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary flex items-center justify-center group transition-colors duration-state-change"
-          >
-            <span
-              className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 transition-opacity duration-state-change"
-              aria-hidden="true"
-            />
-          </div>
-        )}
-
-        {rightAutoHide && (
-          <>
-            <div
-              aria-hidden="true"
-              onMouseEnter={() => setRightHoverOpen(true)}
-              className="absolute inset-y-0 right-0 w-4 z-20"
-            />
-            {!rightHoverOpen && (
-              <button
-                type="button"
-                onClick={() => {
-                  setRightHoverOpen(false);
-                  setRightAutoHide(false);
-                }}
-                aria-label="Show slide preview panel"
-                title="Pin slide preview panel"
-                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] absolute right-0 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change"
-              >
-                <ChevronLeftIcon className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </>
-        )}
-
         {/* Right Live 16:9 Slide Preview Rail */}
         <aside
           id="slide-preview-rail"
           aria-label="Live 16:9 slide preview"
           onMouseLeave={() => {
-            if (rightAutoHide) setRightHoverOpen(false);
+            if (!isCompact && rightAutoHide) setRightHoverOpen(false);
           }}
           style={{ width: `${rightWidth}px` }}
-          className={`chrome-rail shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
-            rightAutoHide
+          className={`chrome-rail shrink-0 max-w-[88vw] bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
+            isCompact || rightAutoHide
               ? `absolute inset-y-0 right-0 z-30 shadow-[-12px_0_32px_rgba(15,23,42,0.14)] ${
-                  rightHoverOpen ? 'translate-x-0' : 'translate-x-full'
+                  (isCompact ? compactDrawer === 'preview' : !rightAutoHide || rightHoverOpen)
+                    ? 'translate-x-0'
+                    : 'translate-x-full'
                 }`
               : 'relative'
           }`}
         >
+          {!isCompact && rightAutoHide && (
+            <div
+              aria-hidden="true"
+              onMouseEnter={() => setRightHoverOpen(true)}
+              className="absolute inset-y-0 right-full w-4 z-20"
+            />
+          )}
+
+          {!isCompact && !rightAutoHide && (
+            <div
+              id="deck-right-resizer"
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="Resize slide preview panel"
+              aria-valuemin={280}
+              aria-valuemax={620}
+              aria-valuenow={rightWidth}
+              tabIndex={0}
+              onMouseDown={(e) => startResizerDrag('right', e)}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  setRightWidth((w) => Math.min(620, w + 16));
+                } else if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  setRightWidth((w) => Math.max(280, w - 16));
+                }
+              }}
+              className="absolute inset-y-0 -left-1.5 z-10 w-1.5 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
+            >
+              <span
+                className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
+                aria-hidden="true"
+              />
+            </div>
+          )}
+
           <button
             id="btn-toggle-slide-preview"
             type="button"
             onClick={() => {
               setRightHoverOpen(false);
-              setRightAutoHide((p) => !p);
+              if (isCompact) {
+                setCompactDrawer((cur) => (cur === 'preview' ? 'none' : 'preview'));
+              } else {
+                setRightAutoHide((p) => !p);
+              }
             }}
-            aria-label="Auto-hide slide preview panel"
-            aria-pressed={rightAutoHide}
-            title={rightAutoHide ? 'Pin slide preview panel' : 'Auto-hide slide preview panel'}
+            aria-label={
+              isCompact
+                ? compactDrawer === 'preview'
+                  ? 'Hide slide preview panel'
+                  : 'Show slide preview panel'
+                : rightAutoHide
+                  ? 'Pin slide preview panel'
+                  : 'Auto-hide slide preview panel'
+            }
+            aria-pressed={isCompact ? compactDrawer === 'preview' : rightAutoHide}
+            title={
+              isCompact
+                ? compactDrawer === 'preview'
+                  ? 'Hide slide preview panel'
+                  : 'Show slide preview panel'
+                : rightAutoHide
+                  ? 'Pin slide preview panel'
+                  : 'Auto-hide slide preview panel'
+            }
             className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] absolute right-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md border border-r-0 border-border-subtle dark:border-dark-surface-muted shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change ${
-              rightAutoHide
+              (isCompact ? compactDrawer !== 'preview' : rightAutoHide && !rightHoverOpen)
                 ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                 : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
             }`}
           >
-            {rightAutoHide ? (
-              <ChevronLeftIcon className="w-3.5 h-3.5" />
-            ) : (
+            {(isCompact ? compactDrawer === 'preview' : !rightAutoHide || rightHoverOpen) ? (
               <ChevronRightIcon className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronLeftIcon className="w-3.5 h-3.5" />
             )}
           </button>
           <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
@@ -738,7 +795,10 @@ export function PresentationEditor({
 
           <div
             ref={previewViewportRef}
-            className="flex-1 min-h-0 overflow-y-auto p-space-4 flex flex-col items-center gap-space-4"
+            tabIndex={0}
+            role="region"
+            aria-label="Live slide preview"
+            className="flex-1 min-h-0 overflow-y-auto p-space-4 flex flex-col items-center gap-space-4 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[-2px]"
           >
             {deck.slides.map((slide) => {
               const isSelected = slide.id === activeSlide.id;

@@ -34,6 +34,7 @@ import {
 import { formatTimestamp, saveActiveFormalDraft } from '../utils/storage';
 import { getPrintableSections } from '../utils/exportFiles';
 import { DocumentFlow, expandSectionsToA4Pages } from '../utils/markdownTable';
+import { useCompactViewport } from '../hooks/useCompactViewport';
 import { A4FlowMeasurer } from './A4FlowMeasurer';
 import { A4PreviewPane, PreviewMode } from './A4PreviewPane';
 import { CommandPaletteDialog } from './CommandPaletteDialog';
@@ -83,6 +84,8 @@ export function DocumentEditor({
   const [pagesWidth, setPagesWidth] = useState(352);
   const [outlineAutoHide, setOutlineAutoHide] = useState(false);
   const [pagesAutoHide, setPagesAutoHide] = useState(false);
+  const isCompact = useCompactViewport();
+  const [compactDrawer, setCompactDrawer] = useState<'none' | 'outline' | 'pages'>('none');
   const [previewMode, setPreviewMode] = useState<PreviewMode>('single');
   const [previewZoom, setPreviewZoom] = useState<number>(1);
   const [showLineNumbers, setShowLineNumbers] = useState(false);
@@ -102,6 +105,10 @@ export function DocumentEditor({
   }, [initialDraft.docId]);
 
   useEffect(() => {
+    if (!isCompact) setCompactDrawer('none');
+  }, [isCompact]);
+
+  useEffect(() => {
     if (skipNextSyncRef.current) {
       skipNextSyncRef.current = false;
       return;
@@ -118,17 +125,19 @@ export function DocumentEditor({
     }));
   };
 
-  // Global keyboard shortcut: Cmd/Ctrl + K
+  // Global keyboard shortcut: Cmd/Ctrl + K & Escape to close compact drawer
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPaletteOpen((prev) => !prev);
+      } else if (e.key === 'Escape' && compactDrawer !== 'none') {
+        setCompactDrawer('none');
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [compactDrawer]);
 
   const distIncludePdf = draft.distIncludePdf ?? true;
   const revIncludePdf = draft.revIncludePdf ?? true;
@@ -404,63 +413,78 @@ export function DocumentEditor({
 
       {/* Main 3-Pane Workspace */}
       <div className="flex-1 flex min-h-0 overflow-hidden relative">
+        {isCompact && compactDrawer !== 'none' && (
+          <div
+            aria-hidden="true"
+            onClick={() => setCompactDrawer('none')}
+            className="absolute inset-0 z-20 bg-light-deep/25 dark:bg-black/50"
+          />
+        )}
+
         <DocumentOutlineRail
           sections={sections}
           activeId={activeSec.id}
-          onSelectSection={selectSection}
+          onSelectSection={(id) => {
+            selectSection(id);
+            if (isCompact) setCompactDrawer('none');
+          }}
           onReorderChapter={handleReorderChapter}
           onChapterAction={handleChapterAction}
           onAddSection={handleAddSection}
           widthPx={outlineWidth}
           autoHide={outlineAutoHide}
           onToggleAutoHide={() => setOutlineAutoHide((p) => !p)}
+          compact={isCompact}
+          overlayOpen={compactDrawer === 'outline'}
+          onToggleOverlay={() =>
+            setCompactDrawer((cur) => (cur === 'outline' ? 'none' : 'outline'))
+          }
+          resizer={
+            <div
+              id="outline-resizer"
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="Resize outline panel"
+              aria-valuemin={200}
+              aria-valuemax={380}
+              aria-valuenow={outlineWidth}
+              tabIndex={0}
+              title="Drag to resize outline panel"
+              onMouseDown={(e) => startResizerDrag(e, 'outline')}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  setOutlineWidth((w) => Math.max(200, w - 16));
+                } else if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  setOutlineWidth((w) => Math.min(380, w + 16));
+                }
+              }}
+              className="absolute inset-y-0 -right-1.5 z-10 w-1.5 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
+            >
+              <span
+                className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
+                aria-hidden="true"
+              />
+            </div>
+          }
           activeIndex={activeIdx}
           createdAtLabel={formatTimestamp(draft.createdAt)}
           updatedAtLabel={formatTimestamp(draft.updatedAt)}
         />
 
-        {!outlineAutoHide && (
-          <div
-            id="outline-resizer"
-            role="separator"
-            aria-orientation="vertical"
-            aria-label="Resize outline panel"
-            aria-valuemin={200}
-            aria-valuemax={380}
-            aria-valuenow={outlineWidth}
-            tabIndex={0}
-            title="Drag to resize outline panel"
-            onMouseDown={(e) => startResizerDrag(e, 'outline')}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                setOutlineWidth((w) => Math.max(200, w - 16));
-              } else if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                setOutlineWidth((w) => Math.min(380, w + 16));
-              }
-            }}
-            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
-          >
-            <span
-              className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
-              aria-hidden="true"
-            />
-          </div>
-        )}
-
         {/* Center Writing Surface */}
         <main
           id="writing-surface"
-          className="flex-1 min-w-0 min-h-0 overflow-hidden px-space-6 md:px-space-8 py-space-6 flex flex-col bg-light-canvas dark:bg-dark-canvas"
+          className="flex-1 min-w-0 min-h-0 overflow-hidden px-space-3 sm:px-space-6 md:px-space-8 py-space-4 sm:py-space-6 flex flex-col bg-light-canvas dark:bg-dark-canvas"
         >
           <div
-            className={`w-full flex-1 min-h-0 writing-column flex flex-col gap-space-6 ${
+            className={`w-full flex-1 min-h-0 writing-column flex flex-col gap-space-4 sm:gap-space-6 ${
               paperWidth ? 'writing-column--paper' : ''
             }`}
           >
             {/* Section Header + Editor Options Popover */}
-            <div className="shrink-0 flex flex-col gap-0.5 px-9">
+            <div className="shrink-0 flex flex-col gap-0.5 px-1 sm:px-9">
               <div className="flex items-end justify-between gap-space-3">
                 <span
                   id="section-group-label"
@@ -559,40 +583,13 @@ export function DocumentEditor({
           </div>
         </main>
 
-        {!pagesAutoHide && (
-          <div
-            id="pages-resizer"
-            role="separator"
-            aria-orientation="vertical"
-            aria-label="Resize page preview panel"
-            aria-valuemin={260}
-            aria-valuemax={520}
-            aria-valuenow={pagesWidth}
-            tabIndex={0}
-            title="Drag to resize page preview panel"
-            onMouseDown={(e) => startResizerDrag(e, 'pages')}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                setPagesWidth((w) => Math.min(520, w + 16));
-              } else if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                setPagesWidth((w) => Math.max(260, w - 16));
-              }
-            }}
-            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
-          >
-            <span
-              className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
-              aria-hidden="true"
-            />
-          </div>
-        )}
-
         <A4PreviewPane
           sections={sections}
           activeId={activeSec.id}
-          onSelectSection={selectSection}
+          onSelectSection={(id) => {
+            selectSection(id);
+            if (isCompact) setCompactDrawer('none');
+          }}
           cover={draft.cover}
           distributionRows={draft.distributionRows}
           revisionRows={draft.revisionRows}
@@ -606,6 +603,40 @@ export function DocumentEditor({
           widthPx={pagesWidth}
           autoHide={pagesAutoHide}
           onToggleAutoHide={() => setPagesAutoHide((p) => !p)}
+          compact={isCompact}
+          overlayOpen={compactDrawer === 'pages'}
+          onToggleOverlay={() =>
+            setCompactDrawer((cur) => (cur === 'pages' ? 'none' : 'pages'))
+          }
+          resizer={
+            <div
+              id="pages-resizer"
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="Resize page preview panel"
+              aria-valuemin={260}
+              aria-valuemax={520}
+              aria-valuenow={pagesWidth}
+              tabIndex={0}
+              title="Drag to resize page preview panel"
+              onMouseDown={(e) => startResizerDrag(e, 'pages')}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  setPagesWidth((w) => Math.min(520, w + 16));
+                } else if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  setPagesWidth((w) => Math.max(260, w - 16));
+                }
+              }}
+              className="absolute inset-y-0 -left-1.5 z-10 w-1.5 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
+            >
+              <span
+                className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
+                aria-hidden="true"
+              />
+            </div>
+          }
           flow={flow}
         />
       </div>

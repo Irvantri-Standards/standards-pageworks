@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { AuthoringMode, WorkspaceItem } from '../types/pageworks';
 import { formatTimestamp } from '../utils/storage';
 import { getWorkspaceItemSummary } from '../utils/workspace';
+import { SelectionModifiers } from '../utils/workspaceSelection';
 import { CheckIcon, EllipsisVerticalIcon } from './Icons';
 import { StatusBadge } from './StatusBadge';
 
@@ -22,6 +23,7 @@ interface WorkspaceLibraryTableProps {
   rowElementsRef: React.MutableRefObject<Map<string, HTMLTableRowElement>>;
   onLibraryMouseDown: (e: React.MouseEvent<HTMLDivElement>) => void;
   onRowClick: (e: React.MouseEvent<HTMLTableRowElement>, id: string) => void;
+  onRowKeySelect: (id: string, mods: SelectionModifiers) => void;
   onRowDoubleClick: (e: React.MouseEvent<HTMLTableRowElement>, item: WorkspaceItem) => void;
   onRowContextMenu: (e: React.MouseEvent<HTMLTableRowElement>, item: WorkspaceItem) => void;
   onOpenRowMenuAt: (clientX: number, clientY: number, item: WorkspaceItem) => void;
@@ -46,6 +48,7 @@ export function WorkspaceLibraryTable({
   rowElementsRef,
   onLibraryMouseDown,
   onRowClick,
+  onRowKeySelect,
   onRowDoubleClick,
   onRowContextMenu,
   onOpenRowMenuAt,
@@ -57,6 +60,27 @@ export function WorkspaceLibraryTable({
   onResetFilters,
 }: WorkspaceLibraryTableProps) {
   const hasSelection = selectedItems.length > 0;
+  const [focusedRowId, setFocusedRowId] = useState<string | null>(null);
+
+  const visibleIds = filtered.map(({ item }) => item.id);
+  const activeTabStopId =
+    (focusedRowId && visibleIds.includes(focusedRowId) && focusedRowId) ||
+    visibleIds.find((id) => selectedIds.has(id)) ||
+    visibleIds[0] ||
+    null;
+
+  const focusRowAtIndex = (targetIdx: number, extendSelection: boolean, mods: SelectionModifiers) => {
+    const clamped = Math.max(0, Math.min(filtered.length - 1, targetIdx));
+    const targetItem = filtered[clamped]?.item;
+    if (!targetItem) return;
+    setFocusedRowId(targetItem.id);
+    const el = rowElementsRef.current.get(targetItem.id);
+    el?.focus();
+    el?.scrollIntoView({ block: 'nearest' });
+    if (extendSelection) {
+      onRowKeySelect(targetItem.id, mods);
+    }
+  };
 
   return (
     <>
@@ -125,7 +149,10 @@ export function WorkspaceLibraryTable({
               >
                 Load Governance Guide (A4)
               </button>
-              <span className="text-border-default dark:text-dark-surface-muted" aria-hidden="true">
+              <span
+                className="hidden sm:inline text-border-default dark:text-dark-surface-muted"
+                aria-hidden="true"
+              >
                 ·
               </span>
               <button
@@ -183,7 +210,7 @@ export function WorkspaceLibraryTable({
             </thead>
 
             <tbody className="divide-y divide-border-subtle dark:divide-dark-surface-muted text-body-md">
-              {filtered.map(({ item }) => {
+              {filtered.map(({ item }, rowIdx) => {
                 const isSelected = selectedIds.has(item.id);
                 const itemSummary = getWorkspaceItemSummary(item);
 
@@ -195,11 +222,64 @@ export function WorkspaceLibraryTable({
                       else rowElementsRef.current.delete(item.id);
                     }}
                     data-row-id={item.id}
+                    tabIndex={item.id === activeTabStopId ? 0 : -1}
                     aria-selected={isSelected}
-                    onClick={(e) => onRowClick(e, item.id)}
+                    onFocus={() => setFocusedRowId(item.id)}
+                    onClick={(e) => {
+                      setFocusedRowId(item.id);
+                      onRowClick(e, item.id);
+                    }}
                     onDoubleClick={(e) => onRowDoubleClick(e, item)}
                     onContextMenu={(e) => onRowContextMenu(e, item)}
-                    className={`group cursor-default transition-colors duration-state-change ${
+                    onKeyDown={(e) => {
+                      if (e.target !== e.currentTarget) return;
+                      if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        focusRowAtIndex(rowIdx + 1, e.shiftKey, {
+                          ctrlKey: e.ctrlKey,
+                          metaKey: e.metaKey,
+                          shiftKey: e.shiftKey,
+                        });
+                      } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        focusRowAtIndex(rowIdx - 1, e.shiftKey, {
+                          ctrlKey: e.ctrlKey,
+                          metaKey: e.metaKey,
+                          shiftKey: e.shiftKey,
+                        });
+                      } else if (e.key === 'Home') {
+                        e.preventDefault();
+                        focusRowAtIndex(0, e.shiftKey, {
+                          ctrlKey: e.ctrlKey,
+                          metaKey: e.metaKey,
+                          shiftKey: e.shiftKey,
+                        });
+                      } else if (e.key === 'End') {
+                        e.preventDefault();
+                        focusRowAtIndex(filtered.length - 1, e.shiftKey, {
+                          ctrlKey: e.ctrlKey,
+                          metaKey: e.metaKey,
+                          shiftKey: e.shiftKey,
+                        });
+                      } else if (e.key === ' ') {
+                        e.preventDefault();
+                        const toggleSoleSelected =
+                          isSelected && selectedIds.size === 1 && !e.shiftKey;
+                        onRowKeySelect(item.id, {
+                          ctrlKey: e.ctrlKey || toggleSoleSelected,
+                          metaKey: e.metaKey,
+                          shiftKey: e.shiftKey,
+                        });
+                      } else if (e.key === 'Enter') {
+                        e.preventDefault();
+                        onOpenItem(item);
+                      } else if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
+                        e.preventDefault();
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        onOpenRowMenuAt(rect.right - 220, rect.bottom + 4, item);
+                      }
+                    }}
+                    className={`group cursor-default transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[-2px] ${
                       isSelected
                         ? 'bg-light-surface-tint dark:bg-dark-surface-tint/80'
                         : 'hover:bg-light-surface-tint/40 dark:hover:bg-dark-surface-tint/30'

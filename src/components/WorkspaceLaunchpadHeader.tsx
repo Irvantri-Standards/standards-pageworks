@@ -160,8 +160,12 @@ export function WorkspaceLaunchpadHeader({
       }
 
       if (LABEL_MORPH_IDS.includes(id)) {
-        node.style.setProperty('--lp-label-w', `${lerp(m.fromLabel, m.toLabel, tx)}px`);
-        node.style.setProperty('--lp-label-o', `${m.toLabel > 0 ? 1 : clamp01(1 - p * 2)}`);
+        const labelW = lerp(m.fromLabel, m.toLabel, tx);
+        node.style.setProperty('--lp-label-w', `${labelW}px`);
+        node.style.setProperty(
+          '--lp-label-o',
+          `${labelW <= 0 ? 0 : m.toLabel > 0 ? 1 : clamp01(1 - p * 2)}`
+        );
         node.style.setProperty(
           '--lp-label-gap',
           `${lerp(m.fromLabel > 0 ? 8 : 0, m.toLabel > 0 ? 8 : 0, tx)}px`
@@ -188,12 +192,14 @@ export function WorkspaceLaunchpadHeader({
       const toEl = barFlow.querySelector(`[data-lp-to="${id}"]`);
       const fromLbl = fromEl.querySelector('[data-lp-label]');
       const toLbl = toEl?.querySelector('[data-lp-label]');
+      const fromLblW = fromLbl ? Math.ceil(fromLbl.getBoundingClientRect().width) : 0;
+      const toLblW = toLbl ? Math.ceil(toLbl.getBoundingClientRect().width) : 0;
 
       nextMap[id] = {
         from: measureRelative(fromEl, rootRect),
         to: toEl ? measureRelative(toEl, rootRect) : null,
-        fromLabel: fromLbl ? Math.ceil(fromLbl.getBoundingClientRect().width) + 4 : 0,
-        toLabel: toLbl ? Math.ceil(toLbl.getBoundingClientRect().width) + 4 : 0,
+        fromLabel: fromLblW > 0 ? fromLblW + 4 : 0,
+        toLabel: toLblW > 0 ? toLblW + 4 : 0,
         fromFont: parseFloat(getComputedStyle(fromEl).fontSize) || 16,
         toFont: (toEl && parseFloat(getComputedStyle(toEl).fontSize)) || 16,
       };
@@ -324,7 +330,11 @@ export function WorkspaceLaunchpadHeader({
 
         <div className="mx-auto max-w-3xl px-space-4 sm:px-space-6 pt-space-2 pb-space-12 flex flex-col items-center text-center">
           <div className="flex items-center justify-center gap-space-2">
-            <span data-lp-from="logo" aria-hidden="true" className="invisible inline-block w-7 h-7" />
+            <span
+              data-lp-from="logo"
+              aria-hidden="true"
+              className="invisible inline-block w-11 h-11 -m-2 md:w-7 md:h-7 md:m-0"
+            />
             <span className="pw-lp-fade pw-lp-quiet text-label-sm uppercase">
               Irvantri Standards
             </span>
@@ -400,7 +410,7 @@ export function WorkspaceLaunchpadHeader({
         style={{ height: `${BAR_HEIGHT}px` }}
       >
         <span className="justify-self-start flex items-center gap-space-2">
-          <span data-lp-to="logo" className="inline-block w-6 h-6" />
+          <span data-lp-to="logo" className="inline-block w-11 h-11 -ml-2 md:w-6 md:h-6 md:ml-0" />
           <span
             data-lp-to="title"
             className="hidden md:inline font-headline font-extrabold text-[17px] leading-[1.12] tracking-[-0.03em] whitespace-nowrap"
@@ -434,10 +444,10 @@ export function WorkspaceLaunchpadHeader({
           className="pw-lp-morph pw-lp-logo pointer-events-auto rounded-sm"
         >
           <span className="pw-lp-logo-inverse absolute inset-0 flex items-center justify-center">
-            <IrvantriLogo variant="inverse" className="w-full h-full" />
+            <IrvantriLogo variant="inverse" className="w-7 h-7 md:w-full md:h-full" />
           </span>
           <span className="pw-lp-logo-color absolute inset-0 flex items-center justify-center">
-            <IrvantriLogo variant="color" className="w-full h-full" />
+            <IrvantriLogo variant="color" className="w-6 h-6 md:w-full md:h-full" />
           </span>
         </button>
 
@@ -538,7 +548,7 @@ export function WorkspaceLaunchpadHeader({
           id="btn-backup-json"
           type="button"
           onClick={onBackup}
-          aria-label="Backup workspace JSON"
+          aria-label="Backup JSON"
           title="Download full workspace backup (.json)"
           className="pw-lp-morph pw-lp-btn pw-lp-quiet-btn pointer-events-auto text-label-sm"
         >
