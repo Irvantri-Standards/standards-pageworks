@@ -23,11 +23,8 @@ export function applyThemeMode(mode: ThemeMode): void {
   const resolvedDark = mode === 'dark' || (mode === 'system' && sysDark);
 
   document.documentElement.classList.toggle('dark', resolvedDark);
-  if (mode === 'irvantri') {
-    document.documentElement.setAttribute('data-theme', 'irvantri');
-  } else {
-    document.documentElement.removeAttribute('data-theme');
-  }
+  const resolvedTheme = mode === 'irvantri' ? 'irvantri' : resolvedDark ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', resolvedTheme);
   if (document.documentElement.style) {
     document.documentElement.style.colorScheme = resolvedDark ? 'dark' : 'light';
   }

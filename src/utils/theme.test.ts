@@ -117,7 +117,7 @@ test('applyThemeMode toggles dark class, irvantri data-theme attribute, colorSch
   try {
     applyThemeMode('light');
     assert.equal(dom.classes.has('dark'), false);
-    assert.equal(dom.attrs.has('data-theme'), false);
+    assert.equal(dom.attrs.get('data-theme'), 'light');
     assert.equal(dom.style.colorScheme, 'light');
     assert.equal(dom.store.get(THEME_KEY), 'light');
 
@@ -129,13 +129,13 @@ test('applyThemeMode toggles dark class, irvantri data-theme attribute, colorSch
 
     applyThemeMode('dark');
     assert.equal(dom.classes.has('dark'), true);
-    assert.equal(dom.attrs.has('data-theme'), false);
+    assert.equal(dom.attrs.get('data-theme'), 'dark');
     assert.equal(dom.style.colorScheme, 'dark');
     assert.equal(dom.store.get(THEME_KEY), 'dark');
 
     applyThemeMode('system');
     assert.equal(dom.classes.has('dark'), true, 'system mode resolves dark when prefers-color-scheme: dark matches');
-    assert.equal(dom.attrs.has('data-theme'), false);
+    assert.equal(dom.attrs.get('data-theme'), 'dark');
     assert.equal(dom.style.colorScheme, 'dark');
     assert.equal(dom.store.get(THEME_KEY), 'system');
   } finally {
@@ -146,6 +146,7 @@ test('applyThemeMode toggles dark class, irvantri data-theme attribute, colorSch
   try {
     applyThemeMode('system');
     assert.equal(domLightSys.classes.has('dark'), false);
+    assert.equal(domLightSys.attrs.get('data-theme'), 'light');
     assert.equal(domLightSys.style.colorScheme, 'light');
   } finally {
     domLightSys.restore();

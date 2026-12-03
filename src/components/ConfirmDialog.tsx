@@ -34,7 +34,7 @@ export function ConfirmDialog({ config, onClose }: ConfirmDialogProps) {
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
-      className="m-auto w-full max-w-md rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted shadow-[0_16px_40px_rgba(15,23,42,0.18)] p-space-6 backdrop:bg-slate-900/45"
+      className="m-auto w-full max-w-md rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted shadow-dialog p-space-6 backdrop:bg-slate-900/45"
     >
       <header className="flex items-start justify-between gap-space-4 mb-space-4">
         <div className="flex items-start gap-space-3">

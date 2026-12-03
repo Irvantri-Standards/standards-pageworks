@@ -376,7 +376,7 @@ export function ExportDialog({
           e.preventDefault();
           onClose();
         }}
-        className="m-auto w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted shadow-[0_16px_40px_rgba(15,23,42,0.14)] p-space-6"
+        className="m-auto w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted shadow-dialog p-space-6"
       >
         <div className="flex items-start justify-between gap-space-4 mb-space-4">
           <div>

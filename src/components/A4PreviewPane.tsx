@@ -268,7 +268,7 @@ export function A4PreviewPane({
               ? 'Pin page preview panel'
               : 'Auto-hide page preview panel'
         }
-        className={`absolute right-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md border border-r-0 border-border-subtle dark:border-dark-surface-muted shadow-[0_2px_6px_rgba(15,23,42,0.08)] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
+        className={`absolute right-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md border border-r-0 border-border-subtle dark:border-dark-surface-muted shadow-action focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
           isOverlayMode && !isShown
             ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
             : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
@@ -348,7 +348,7 @@ export function A4PreviewPane({
               renderStage(page, totalPrintablePages, true)
             )
           ) : activeSec && !isSectionIncluded(activeSec) ? (
-            <div className="w-full max-w-[320px] p-space-6 bg-light-surface border border-border-subtle rounded-md text-center flex flex-col items-center gap-space-2 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+            <div className="w-full max-w-[320px] p-space-6 bg-light-surface border border-border-subtle rounded-md text-center flex flex-col items-center gap-space-2 shadow-card">
               <EyeSlashIcon className="w-6 h-6 text-text-muted" />
               <p className="text-label-lg text-light-deep">
                 {activeSec.label} excluded from PDF

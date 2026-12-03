@@ -157,7 +157,7 @@ export function PresentationOutlineRail({
               ? 'Pin slides panel'
               : 'Auto-hide slides panel'
         }
-        className={`${FOCUS_RING} absolute left-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-r-md border border-l-0 border-border-subtle dark:border-dark-surface-muted shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change ${
+        className={`${FOCUS_RING} absolute left-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-r-md border border-l-0 border-border-subtle dark:border-dark-surface-muted shadow-action transition-colors duration-state-change ${
           isOverlayMode && !isShown
             ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
             : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
@@ -303,7 +303,7 @@ export function PresentationOutlineRail({
             role="menu"
             aria-label="Slide actions"
             style={{ left: `${slideMenu.left}px`, top: `${slideMenu.top}px` }}
-            className="fixed z-40 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5"
+            className="fixed z-40 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
           >
             <button
               type="button"

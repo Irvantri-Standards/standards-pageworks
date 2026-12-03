@@ -272,7 +272,7 @@ export function CommandPaletteDialog({
         e.preventDefault();
         onClose();
       }}
-      className="m-auto w-full max-w-xl rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted shadow-[0_16px_40px_rgba(15,23,42,0.14)] p-0"
+      className="m-auto w-full max-w-xl rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted shadow-dialog p-0"
     >
       <div className="flex items-center gap-space-3 px-space-4 py-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
         <SearchIcon className="w-5 h-5 text-text-muted" />

@@ -717,7 +717,7 @@ export function DocumentSectionPanels({
               role="menu"
               aria-label="Insert document block"
               style={{ top: `${slashMenuPos.top}px`, left: `${slashMenuPos.left}px` }}
-              className="absolute z-30 w-80 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5"
+              className="absolute z-30 w-80 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
             >
               <p className="px-space-2 py-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                 Blocks

@@ -40,14 +40,14 @@ npm run sync:tokens -- --check
 
 `npm run check` verifies:
 - Strict TypeScript (`tsc --noEmit`)
-- All 12 `src/utils/*.test.ts` suites (`node:test`)
-- Production `vite build` + `dist/build-info.json`
+- All 19 `src/utils/*.test.ts` suites (`node:test`)
+- Production `vite build` + `dist/build-info.json` + `dist/sw.js`
 - `scripts/check-static.mjs --check-dist`:
   - Zero duplicate JSX `className`
-  - 100% `focus-visible:outline` button coverage (`D04 §5.2.4`)
+  - 100% solid `focus-visible:outline` button coverage (`D04 §5.2.4`)
   - Heroicons v2.0-only icons via `src/components/Icons.tsx` (no stray inline `<svg>`)
   - Zero `window.alert` / `window.confirm` / `window.open`
-  - Lazy-load boundaries (`DocumentEditor`, `PresentationEditor`, `pdfFinish.ts`) & JS chunks `< 500 kB`
+  - Lazy-load boundaries (`DocumentEditor`, `PresentationEditor`, `pdfFinish.ts`, `workspaceImport.ts`) & JS chunks `< 500 kB`
   - `metadata.json` & `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` parity
 
 ## 4. Open PR & Confirm CI + E2E

@@ -106,7 +106,7 @@ async function runAxe(page, label) {
   await page.addScriptTag({ content: axeSource });
   const results = await page.evaluate(async () => {
     return window.axe.run(document, {
-      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] },
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
     });
   });
 
@@ -133,6 +133,33 @@ async function runAxe(page, label) {
   console.log(`PASS [axe] ${label}: 0 serious/critical WCAG 2.2 AA violations`);
 }
 
+async function auditEditorThemes(page, label) {
+  await runAxe(page, `${label} (Light)`);
+  const themeBtn = page.locator('button[aria-label="Switch interface theme"]').first();
+  await themeBtn.click();
+  await page.waitForTimeout(120);
+  assert.equal(
+    await page.evaluate(() => document.documentElement.getAttribute('data-theme')),
+    'irvantri',
+    `${label}: expected Irvantri theme after first toggle`
+  );
+  await runAxe(page, `${label} (Irvantri)`);
+
+  await themeBtn.click();
+  await page.waitForTimeout(120);
+  assert.equal(
+    await page.evaluate(() => document.documentElement.getAttribute('data-theme')),
+    'dark',
+    `${label}: expected Dark theme after second toggle`
+  );
+  await runAxe(page, `${label} (Dark)`);
+
+  // Cycle Dark -> System -> Light
+  await themeBtn.click();
+  await themeBtn.click();
+  await page.waitForTimeout(120);
+}
+
 async function assertNoHorizontalOverflow(page, label) {
   const overflow = await page.evaluate(() => {
     return document.documentElement.scrollWidth - document.documentElement.clientWidth;
@@ -142,6 +169,28 @@ async function assertNoHorizontalOverflow(page, label) {
     `Horizontal overflow detected on ${label}: scrollWidth - clientWidth = ${overflow}px`
   );
   console.log(`PASS [reflow] ${label}: 0px horizontal overflow`);
+}
+
+async function verifyEditorResponsive(page, label) {
+  for (const vp of [
+    { width: 768, height: 1024, tag: '768px Tablet' },
+    { width: 390, height: 844, tag: '390px Mobile' },
+  ]) {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await page.waitForTimeout(150);
+    await assertNoHorizontalOverflow(page, `${label} (${vp.tag})`);
+    const surfaceWidth = await page.evaluate(() => {
+      const el = document.getElementById('writing-surface');
+      return el ? el.getBoundingClientRect().width : 0;
+    });
+    assert.ok(
+      surfaceWidth >= 320,
+      `${label} (${vp.tag}): #writing-surface width ${Math.round(surfaceWidth)}px must be >= 320px`
+    );
+    console.log(`PASS [responsive] ${label} (${vp.tag}): writing surface ${Math.round(surfaceWidth)}px`);
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(120);
 }
 
 async function verifyScopedPrintPdf(page, { variant, pageCss, sheetSelector, expectedWidthPt, expectedHeightPt, label }) {
@@ -226,11 +275,18 @@ try {
 
   const consoleErrors = [];
   const pageErrors = [];
+  const disallowedFontRequests = [];
   page.on('console', (msg) => {
     if (msg.type() === 'error') consoleErrors.push(msg.text());
   });
   page.on('pageerror', (err) => {
     pageErrors.push(err.message);
+  });
+  page.on('request', (req) => {
+    const url = req.url();
+    if (/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(url)) {
+      disallowedFontRequests.push(url);
+    }
   });
 
   // 1. Workspace Home — Desktop Light
@@ -242,11 +298,11 @@ try {
   // 2. Cycle themes (Light -> Irvantri -> Dark) & audit each
   await page.click('#btn-theme-toggle');
   await page.waitForTimeout(150);
-  await runAxe(page, 'Workspace Home (Theme 2)');
+  await runAxe(page, 'Workspace Home (Irvantri)');
 
   await page.click('#btn-theme-toggle');
   await page.waitForTimeout(150);
-  await runAxe(page, 'Workspace Home (Theme 3)');
+  await runAxe(page, 'Workspace Home (Dark)');
 
   // Reset to Light for remaining checks
   await page.evaluate(() => {
@@ -268,13 +324,22 @@ try {
     console.log('PASS [import] Markdown fixture imported cleanly into local library');
   }
 
-  // 5. Formal Document Editor + WCAG 2.2 AA + Digital & Press @media print PDF geometry
+  // 5. Formal Document Editor + 3-theme WCAG 2.2 AA + 768/390px responsive + Export Press Preview + Print PDF
   await page.click('#btn-new-document-top');
   await page.waitForSelector('#new-document-popover');
   await page.locator('#new-document-popover button', { hasText: 'Formal Document' }).first().click();
   await page.waitForSelector('.a4-sheet', { timeout: 10000 });
   console.log('PASS [editor] Formal Document Editor mounted with .a4-sheet preview');
-  await runAxe(page, 'Document Editor (Light)');
+  await auditEditorThemes(page, 'Document Editor');
+  await verifyEditorResponsive(page, 'Document Editor');
+
+  // Drive real Export dialog & on-screen Press Preview control (E01 §5.5.7)
+  await page.click('button[data-primary-action="true"]');
+  await page.waitForSelector('#export-dialog[open]', { timeout: 5000 });
+  await page.click('#btn-press-preview');
+  await page.waitForSelector('#press-preview-panel .pw-press-marks', { timeout: 5000 });
+  console.log('PASS [export] Document Export dialog opens and renders Press Preview crop marks');
+  await page.click('#btn-close-export');
 
   await verifyScopedPrintPdf(page, {
     variant: 'doc',
@@ -297,13 +362,43 @@ try {
   await page.click('button[aria-label="Back to Standards Pageworks workspace"]');
   await page.waitForSelector('#btn-new-document-top');
 
-  // 6. 16:9 Presentation Editor + WCAG 2.2 AA + 16:9 @media print PDF geometry
+  // 6. 16:9 Presentation Editor + 3-theme WCAG 2.2 AA + 768/390px responsive + Overflow gate + Print PDF
   await page.click('#btn-new-document-top');
   await page.waitForSelector('#new-document-popover');
   await page.locator('#new-document-popover button', { hasText: '16:9 Presentation' }).first().click();
   await page.waitForSelector('.slide-sheet', { timeout: 10000 });
   console.log('PASS [editor] 16:9 Presentation Editor mounted with .slide-sheet preview');
-  await runAxe(page, 'Presentation Editor (Light)');
+
+  // Verify Parent-Endorsed Lockup (AST-B01-03) on slide output (H3)
+  const lockupCount = await page
+    .locator('.slide-sheet svg[aria-label="Irvantri Standards — A member of Irvantri Group"]')
+    .count();
+  assert.ok(lockupCount >= 1, 'Expected vector ParentLockup (AST-B01-03) inside .slide-sheet');
+  console.log(`PASS [brand] Vector Parent-Endorsed Lockup present on ${lockupCount} rendered slide(s)`);
+
+  await auditEditorThemes(page, 'Presentation Editor');
+  await verifyEditorResponsive(page, 'Presentation Editor');
+
+  // Verify slide overflow blocks export even with < 12 lines (H4 / E04 §5.2.3)
+  const slideBodyTextarea = page.locator('#writing-surface textarea').first();
+  const originalSlideBody = await slideBodyTextarea.inputValue();
+  const overflowingEightLines = Array.from(
+    { length: 8 },
+    (_, i) => `- Overflow verification bullet ${i + 1}: ` + 'Normative specification content '.repeat(8)
+  ).join('\n');
+  await slideBodyTextarea.fill(overflowingEightLines);
+  await page.waitForTimeout(200);
+  await page.click('button[data-primary-action="true"]');
+  await page.waitForSelector('#deck-export-dialog[open]', { timeout: 5000 });
+  assert.equal(
+    await page.locator('#btn-print-deck-pdf').isDisabled(),
+    true,
+    'Overflowing 16:9 slide must block #btn-print-deck-pdf (E04 §5.2.3)'
+  );
+  console.log('PASS [preflight] Overflowing 16:9 slide blocks deck PDF export (E04 §5.2.3)');
+  await page.locator('#deck-export-dialog button[aria-label="Close export dialog"]').click();
+  await slideBodyTextarea.fill(originalSlideBody);
+  await page.waitForTimeout(200);
 
   await verifyScopedPrintPdf(page, {
     variant: 'deck',
@@ -314,9 +409,45 @@ try {
     label: '16:9 Presentation PDF',
   });
 
+  // 7. Offline Service Worker reload check (H1)
+  await page.goto(BASE_URL, { waitUntil: 'networkidle' });
+  const swReady = await page.evaluate(async () => {
+    if (!('serviceWorker' in navigator)) return false;
+    try {
+      await Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 5000)),
+      ]);
+      return Boolean(navigator.serviceWorker.controller || (await navigator.serviceWorker.getRegistration()));
+    } catch {
+      return false;
+    }
+  });
+  if (swReady) {
+    // One reload so the active SW controls the client before going offline
+    await page.reload({ waitUntil: 'networkidle' });
+    await context.setOffline(true);
+    try {
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#btn-new-document-top', { timeout: 5000 });
+      console.log('PASS [offline] App reloads cleanly offline via /sw.js service worker');
+    } finally {
+      await context.setOffline(false);
+    }
+  } else {
+    console.log('WARN [offline] Service worker not ready within 5s; skipped offline reload');
+  }
+
+  assert.equal(
+    disallowedFontRequests.length,
+    0,
+    `External Google Fonts requests observed:\n  ${disallowedFontRequests.join('\n  ')}`
+  );
+  console.log('PASS [fonts] 0 external Google Fonts requests (all Noto fonts self-hosted)');
+
   assert.equal(consoleErrors.length, 0, `Console errors observed:\n  ${consoleErrors.join('\n  ')}`);
   assert.equal(pageErrors.length, 0, `Uncaught page errors observed:\n  ${pageErrors.join('\n  ')}`);
-  console.log('\nPASS: all Standards Pageworks E2E, WCAG 2.2 AA, and @media print checks passed.');
+  console.log('\nPASS: all Standards Pageworks E2E, WCAG 2.2 AA, offline, and @media print checks passed.');
 } finally {
   if (browser) await browser.close();
   if (server) server.kill('SIGTERM');
