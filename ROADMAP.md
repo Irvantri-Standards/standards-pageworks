@@ -33,7 +33,7 @@
 
 - [ ] **Modularize oversized modules (dedicated handoffs per `AGENTS.md §2`)**: Split `src/components/A4PreviewPane.tsx`, `src/components/WorkspaceHome.tsx`, `src/components/DocumentEditor.tsx`, and `src/utils/storage.ts` into focused sub-modules when next touched in a dedicated refactor handoff.
   - [x] `src/utils/storage.ts` → `storage.ts` (persistence) + `workspaceDefaults.ts` (item factories) + `workspaceImport.ts` (import parsing), re-exported for unchanged call sites.
-  - [ ] `src/components/A4PreviewPane.tsx`
+  - [x] `src/components/A4PreviewPane.tsx` → `A4PreviewPane.tsx` (pane chrome) + `A4SheetContent.tsx` (per-sheet content) + `A4MarkdownRenderer.tsx` (Markdown → A4 nodes); main chunk −8.5 kB.
   - [ ] `src/components/DocumentEditor.tsx`
   - [ ] `src/components/WorkspaceHome.tsx`
 

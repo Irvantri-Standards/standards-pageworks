@@ -12,7 +12,7 @@
 | **Control Heights & Elevation** | `B04 (v1.3.0) §5.1.4` & `§5.2.3`, `D03 (v2.2.0) §5.1.2` (`30/36/44 px` desktop tiers, `44 px` mobile floor; 3-tier `--is-shadow-card`/`popover`/`dialog`) | `src/index.css`, `src/components/` |
 | **Focus Rings & Accessibility** | `D04 (v2.0.0) §5.2.4` (mandatory `2 px` solid outline, `1–2 px` offset, `100%` button coverage) | `src/index.css`, all `src/components/*.tsx` |
 | **Subtle Custom Scrollbars** | `D03 (v2.2.0) §5.7.1`, `AST-D03-01` (`8 px` track, `4 px` `rounded-sm` thumb, `scrollbar-gutter: stable`) | `src/index.css` |
-| **Document & Slide Outputs** | `E01`–`E05`, `D05`, `PUB-03` | `A4PreviewPane.tsx`, `SlideSheetBody.tsx`, `src/utils/preflight.ts`, `src/utils/exportFiles.ts` |
+| **Document & Slide Outputs** | `E01`–`E05`, `D05`, `PUB-03` | `A4PreviewPane.tsx` / `A4SheetContent.tsx` / `A4MarkdownRenderer.tsx`, `SlideSheetBody.tsx`, `src/utils/preflight.ts`, `src/utils/exportFiles.ts` |
 
 Do **not** edit `src/styles/irvantri-tokens.css` manually. Update `irvantri-standards` first, rebuild `AST-D01-02_Design-Tokens.css`, and re-vendor.
 

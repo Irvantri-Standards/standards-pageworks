@@ -33,7 +33,7 @@ Keep parsing, sanitization, validation, and auto-fix transformations completely 
    - Clear severity (`error` blocks Digital/Press export; `warning` informs)
    - Exact governing clause citation
    - Optional deterministic inline quick-fix handler where safe
-2. Ensure **live preview** (`A4PreviewPane.tsx` or `SlideSheetBody.tsx`) and **scoped print output** (`ExportDialog.tsx` / `PresentationExportDialog.tsx` inside `#print-export-root`) render identically.
+2. Ensure **live preview** (`A4MarkdownRenderer.tsx` / `A4SheetContent.tsx` or `SlideSheetBody.tsx`) and **scoped print output** (`ExportDialog.tsx` / `PresentationExportDialog.tsx` inside `#print-export-root`) render identically.
 3. Preserve all UI chrome rules: Heroicons v2.0 via `src/components/Icons.tsx`, `focus-visible:outline` on every `<button>`, and no `window.alert`/`confirm`/`open`.
 
 ## 4. Update Fixtures, Docs & Verify
