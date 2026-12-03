@@ -8,7 +8,7 @@
  *   3. No inline `<svg>` outside `src/components/Icons.tsx` and `src/components/WorkspaceLaunchpadArt.tsx`
  *   4. No forbidden icon-pack imports (e.g. `lucide-react`, `@heroicons/react`, `react-icons`)
  *   5. No `window.alert`, `window.confirm`, or `window.open` calls in `src/`
- *   6. Lazy-loading invariants: no static imports of `pdfFinish`, `DocumentEditor`, or `PresentationEditor`
+ *   6. Lazy-loading invariants: no static imports/re-exports of `pdfFinish`, `workspaceImport`, `DocumentEditor`, or `PresentationEditor`
  *   7. `vite.config.ts` preserves `copy-unbundled-src-assets` and `DISABLE_HMR`
  *   8. (Optional `--check-dist`) No JS chunk in `dist/assets/` exceeds 500 kB
  */
@@ -207,7 +207,7 @@ for (const file of tsxFiles) {
 
 const FORBIDDEN_ICON_PACKAGES = /\bfrom\s+['"](?:lucide-react|@heroicons\/react|react-icons|@radix-ui\/react-icons|phosphor-react|@tabler\/icons-react)['"]/;
 const FORBIDDEN_WINDOW_DIALOGS = /\bwindow\.(alert|confirm|open)\s*\(/g;
-const STATIC_LAZY_IMPORTS = /^\s*import\s+(?!type\b)[\s\S]*?\bfrom\s+['"](?:[^'"]*\/)?(?:pdfFinish|DocumentEditor|PresentationEditor)(?:\.[jt]sx?)?['"]/gm;
+const STATIC_LAZY_IMPORTS = /^\s*(?:import|export)\s+(?!type\b)[\w*{},\s]*?\bfrom\s+['"](?:[^'"]*\/)?(?:pdfFinish|workspaceImport|DocumentEditor|PresentationEditor)(?:\.[jt]sx?)?['"]/gm;
 
 for (const file of allSrcFiles) {
   const source = fs.readFileSync(file, 'utf8');

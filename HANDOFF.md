@@ -16,7 +16,8 @@
 ## Open Questions / Gotchas
 - Cover now shows the master's six fields; Classification and Next Review moved to the back page. Editor label still says "Effective date" while the cover says "Issue date".
 - Review watermark (`E02 §5.3.3`) and an optional "section name in header" toggle are not yet options; the section name is always shown on chapter, appendix and history pages.
-- Main chunk is ~423 kB (+17 kB for the inline lockup); headroom ~77 kB.
+- Main chunk grows ~17 kB for the inline lockup (402 kB on `main` after PR #19).
+- Carried from `main`: Cloudflare branch-preview failure is skipped by Owner choice (harmless); `E05 §5.6.4` connectors stay Deep Navy unless changed upstream first.
 - Fonts still come from Google Fonts at runtime (no italic, not offline): separate follow-up against `E01 §5.5.12`.
 - UI `StatusBadge` maps Draft to neutral, while document output follows `E02 §5.2.2` (Draft = warning).
 - Reference renders and PDFs: project files `master-gap/`; gap analysis artifact "Formal Document Master Gap".
