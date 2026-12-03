@@ -9,7 +9,8 @@ All AI Studio Build mode handoffs and contributors must follow these rules.
 ## 1. Read-First Protocol
 
 Before modifying any code:
-1. Read `AGENTS.md`, `ARCHITECTURE.md`, and the relevant governing docs (`PRD.md`, `ROADMAP.md`, `DESIGN.md`).
+1. Read `AGENTS.md`, `HANDOFF.md`, `DECISIONS.md`, `ARCHITECTURE.md`, and the relevant governing docs (`PRD.md`, `ROADMAP.md`, `DESIGN.md`).
+   - **Cross-Platform Continuity:** `HANDOFF.md` holds the active session baton (branch, WIP, next steps) and `DECISIONS.md` holds durable architectural "why" choices across Antigravity, Claude, Gemini, and Google AI Studio.
    - **Standards-First Single Source of Truth (`REC-A04-031`):** `haryirfantri/irvantri-standards` (**Standards Design**) is the single authoritative source of truth for brand marks (`A03`, `B01`), colors & themes (`B02`), typography (`B03`), grids/heights/elevation (`B04`), design tokens (`D01`, `AST-D01-01`/`02`), interface chrome (`D03`, `D04`), and document/presentation output rules (`E01`–`E05`). Any future design-system or output-standard change MUST be authored in `irvantri-standards` first (via PR + `make check`), then vendored into `src/styles/irvantri-tokens.css`.
 2. Inspect the exact target files in scope—never assume symbols, `localStorage` keys, or CSS tokens without reading them.
 3. Verify whether any target file is listed under **Protected Working Areas** (`ARCHITECTURE.md` §5) or **Finalized UI Areas** (`DESIGN.md` §6). Do not alter protected/finalized areas unless the handoff explicitly authorizes it.
@@ -99,6 +100,7 @@ Before concluding any task:
 - [ ] `npm run build` (`vite build`) succeeds cleanly.
 - [ ] `npm run check:static -- --check-dist` passes: zero duplicate JSX `className` attributes, `100%` `focus-visible:outline` button coverage (`D04 §5.2.4` `2px` outline), Heroicons v2.0-only icons, no `window.alert`/`confirm`/`open`, lazy-load boundaries intact, and all JS chunks `< 500 kB`.
 - [ ] If `package.json` dependencies changed, `bun.lock` was regenerated (`npx --yes bun install`) and committed.
+- [ ] Refresh `HANDOFF.md` with current branch/task state and next steps (and append to `DECISIONS.md` only if a durable architectural or workflow trade-off was made).
 - [ ] For code/UI handoffs, a targeted live website check passed on `https://standards-pageworks.haryirfantri.workers.dev/` after deploy.
 - [ ] Report a clear diff summary of modified/created files.
 
@@ -131,10 +133,20 @@ Before concluding any task:
 | **Gemini** *(CLI / Code Assist)* | `GEMINI.md` → `@AGENTS.md` | Local `npm run check` and feature-branch PRs |
 | **Google AI Studio** *(Build mode)* | Paste system instruction below; uses `metadata.json` | Interactive UI prototyping; **always sync to a feature branch → PR** (never directly to `main`) so GitHub Actions verifies `bun.lock`, strict `tsc`, unit tests, static checks, and Playwright E2E before Cloudflare deploys |
 
+### Cross-Platform Context Switching (`HANDOFF.md` + `DECISIONS.md`)
+
+Chat history does not transfer across platforms; Git is the shared memory:
+- **Before leaving a platform mid-task:** Commit WIP to the feature branch and ask the agent to overwrite `HANDOFF.md` (current status, exact next steps, open questions) and append to `DECISIONS.md` if a durable trade-off was decided.
+- **When starting on a new platform:** Pull the branch and read `AGENTS.md`, `HANDOFF.md`, and `DECISIONS.md` before making changes.
+- **Proactive Agent Reminder Rule:** Gently offer a brief 1-line reminder to refresh `HANDOFF.md` (and append to `DECISIONS.md` if relevant) at natural breakpoints—never on every trivial reply:
+  1. Right after a feature, bug fix, or PR is **completed or merged**
+  2. Whenever a **non-obvious architectural, security, or workflow trade-off** is settled in chat *(suggest an ADR in `DECISIONS.md`)*
+  3. After **~4–6 substantive implementation turns** without updating `HANDOFF.md`, or whenever the developer signals pausing, wrapping up, or switching platforms
+
 ### Google AI Studio System Instruction (Copy-Paste Once)
 
 ```text
-Read AGENTS.md, ARCHITECTURE.md, and DESIGN.md before editing any file.
+Read AGENTS.md, HANDOFF.md, DECISIONS.md, ARCHITECTURE.md, and DESIGN.md before editing any file.
 - Keep diffs tightly scoped; do not restyle unrelated UI or edit Protected Working Areas (ARCHITECTURE.md §5) unless explicitly requested.
 - Never modify vite.config.ts guards (copy-unbundled-src-assets, DISABLE_HMR) or add unsolicited packages to package.json (Cloudflare builds use bun install --frozen-lockfile).
 - Never edit src/styles/irvantri-tokens.css manually; tokens are vendored from haryirfantri/irvantri-standards.
@@ -142,6 +154,9 @@ Read AGENTS.md, ARCHITECTURE.md, and DESIGN.md before editing any file.
 - Every <button> must include focus-visible:outline (or FOCUS_RING); never use window.alert/confirm/open (use ConfirmDialog).
 - Keep DocumentEditor, PresentationEditor, and src/utils/pdfFinish.ts dynamically imported and #print-export-root a direct child of .pw-print-shell.
 - Keep metadata.json requestFramePermissions empty.
+- Proactively remind the developer (1 line) to refresh HANDOFF.md / DECISIONS.md after completing a task, settling a major trade-off, or every ~4-6 substantive edit turns.
 ```
+
+
 
 

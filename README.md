@@ -43,8 +43,10 @@ npm run sync:tokens  # Sync src/styles/irvantri-tokens.css from irvantri-standar
 
 ## Project Governance Docs
 
-- [`AGENTS.md`](./AGENTS.md) — AI operating rules, diff discipline, and verification commands
+- [`AGENTS.md`](./AGENTS.md) — AI operating rules, multi-platform protocol, diff discipline, and verification commands
+- [`HANDOFF.md`](./HANDOFF.md) — Rolling active session baton for switching cleanly across Antigravity, Claude, Gemini, and Google AI Studio
+- [`DECISIONS.md`](./DECISIONS.md) — Append-only Architecture & Workflow Decision Log (durable "why" records)
 - [`PRD.md`](./PRD.md) — Product scope, core user flows, normative preflight rules, and Out of Scope items
 - [`ARCHITECTURE.md`](./ARCHITECTURE.md) — Tech stack, folder ownership, `localStorage` keys, and Protected Working Areas
 - [`DESIGN.md`](./DESIGN.md) — Color/typography tokens, Heroicons v2.0 convention, and Finalized UI Areas
-- [`ROADMAP.md`](./ROADMAP.md) — Completed milestones and planned work
+- [`ROADMAP.md`](./ROADMAP.md) — Completed milestones, upcoming features, and maintenance backlog
