@@ -13,6 +13,7 @@ import {
   runDocumentPreflight,
   stripMarkdownSyntaxForWords,
 } from '../utils/preflight';
+import { sanitizeSvgFiguresInLine } from '../utils/diagramSvg';
 import { formatTimestamp, saveActiveFormalDraft } from '../utils/storage';
 import { getThemeTooltip } from '../utils/theme';
 import { A4PreviewPane, PreviewMode } from './A4PreviewPane';
@@ -383,6 +384,21 @@ export function DocumentEditor({
           const lines = s.body.split('\n');
           if (lines[item.lineIdx!] !== undefined) {
             lines[item.lineIdx!] = lines[item.lineIdx!].replace(/^#\s+/, '## ');
+          }
+          return { ...s, body: lines.join('\n') };
+        });
+        return { ...prev, sections: nextSections };
+      });
+      return;
+    }
+
+    if (item.fixType === 'sanitize-svg' && typeof item.lineIdx === 'number') {
+      updateDraft((prev) => {
+        const nextSections = prev.sections.map((s) => {
+          if (s.id !== sec.id) return s;
+          const lines = s.body.split('\n');
+          if (lines[item.lineIdx!] !== undefined) {
+            lines[item.lineIdx!] = sanitizeSvgFiguresInLine(lines[item.lineIdx!]);
           }
           return { ...s, body: lines.join('\n') };
         });

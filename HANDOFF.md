@@ -5,24 +5,25 @@
 > Macro milestones live in [`ROADMAP.md`](./ROADMAP.md); durable architectural trade-offs live in [`DECISIONS.md`](./DECISIONS.md).
 
 - **Last Updated:** 2026-12-03
-- **Active Branch / PR:** `main` (clean; latest merged PR #11 `1d08817`; upstream `irvantri-standards` `main` at `32bced7` / `Library-Index.md v2.1.1`)
-- **Current Status:** Idle — all cross-repo tooling, CI/E2E/live-smoke gates, multi-platform shims, 4 repo-local skills, and upstream `irvantri-standards` references + Google Drive mirror are synced and verified.
+- **Active Branch / PR:** `claude/project-thread-5e6q7s` → PR for **M7-05D** (based on `main` `e15c6b7`; upstream `irvantri-standards` `main` at `ee15c19` / `Library-Index.md v2.1.1`)
+- **Current Status:** M7-05D implemented and verified locally; awaiting PR review, CI + Browser E2E, merge, and the post-deploy live smoke check.
 
 ## Recently Completed
-- **`standards-pageworks` PR #3–#11 (`8324031`..`1d08817`):** CI (`bun --frozen-lockfile`, strict `tsc`, 58/58 unit tests across 12 suites, `check-static`), Playwright + `axe-core` + `@media print` E2E, `dist/build-info.json` + `live-smoke.yml` Cloudflare deploy-ready wait gate, `token-drift.yml`, `CLAUDE.md`/`GEMINI.md` shims + AI Studio protocol, 4 repo-local skills (`.agents/skills/` + `.claude/skills` symlink), `HANDOFF.md`/`DECISIONS.md` + proactive reminder rule, and `.archify/` in `.gitignore`.
-- **`irvantri-standards` PR #42, #43, #45, #46, #47 (`f35aef6`..`32bced7`):** Added `GEMINI.md`, unified `.agents/skills/` + `.claude/skills` symlink + `test_agent_shims.py`, updated all active Standards Pageworks links (`E01 v2.7.1`, `E04 v2.4.1`, `PUB-01`–`PUB-04`, `REC-A03-001`, `README.md`, `browser-e2e.yml`, `REC-A04-033`, `Library-Index.md v2.1.1`), merged Dependabot PRs, and published to Google Drive (`0` drift).
+- **M7-05D — Normative Diagram SVG Preset & Validation (`E05 §5.6.4`, `B05 §5.2.1`):**
+  - New pure `src/utils/diagramSvg.ts` + `diagramSvg.test.ts` (17 tests): allowlist parser/re-serializer, B02 palette check (drift-guarded against `irvantri-tokens.css`), `data:` URI encode/decode, cached audit, `sanitizeSvgFiguresInLine` quick-fix, and the optional styling preset.
+  - `preflight.ts`: blocking `E05 §5.6.4` issue (`fixType: 'sanitize-svg'`) for unsafe/off-palette embedded SVGs; unusable SVGs block without a fix.
+  - `A4PreviewPane.tsx`: preview and `#print-export-root` render only the stripped SVG (shared renderer → parity).
+  - `DocumentEditor.tsx`: `sanitize-svg` fix rewrites the figure line. `DocumentSectionPanels.tsx`: new `Diagram (SVG, normative preset)` slash item + warning notice listing removed content.
+  - ADR-006 added to `DECISIONS.md`.
 
 ## Next Recommended Task
-- **M7-05D — Normative Diagram SVG Preset & Validation (`E05 §5.6.4`, `B05 §5.2.1`):**
-  1. Follow `.agents/skills/add-normative-rule/SKILL.md`.
-  2. Start from `tests/fixtures/sample-diagram.svg` (already committed).
-  3. Implement pure SVG validation/sanitization & styling preset logic in `src/utils/` with `node:test` unit tests first (`1.5 px` `#5F6C7E` stroke, `4 px` radius on `#FFFFFF`, optional `#092B55` emphasized node, plus strict XSS/script/event-handler sanitization).
-  4. Wire into Document Editor figure insertion, `preflight.ts`, and verify preview + `#print-export-root` parity via `npm run check`.
+- Merge the M7-05D PR after CI + Browser E2E pass, then run the live smoke check (`npm run smoke:live -- --wait-for-sha <merge sha>`).
+- Milestone 7 items are all complete after this merge; pick the next item from the **Maintenance & Modularization Backlog** in `ROADMAP.md` or define Milestone 8.
 
 ## Verification Baseline
-- `npm run check`: passing (`tsc --strict` 0 errors, 58/58 unit tests across 12 suites, 4 JS chunks `< 500 kB`, 116 buttons with 100% `focus-visible:outline`, 4 repo skills).
-- Upstream token parity: `npm run sync:tokens -- --check` green (`AST-D01-02`, `D01 v1.3`).
-- Live production (`https://standards-pageworks.haryirfantri.workers.dev/`): verified via `live-smoke.yml` (`build-info.json` SHA gate + Playwright + `axe-core` WCAG 2.2 AA + `@media print` A4/Press/16:9 PDF geometry).
+- `npm run check`: passing (`tsc --strict` 0 errors, 76/76 unit tests across 13 suites, 4 JS chunks `< 500 kB` with main `index` at ~415 kB, 118 buttons with 100% `focus-visible:outline`, 4 repo skills).
+- Headless Chromium check of the built app: dirty SVG → stripped preview + `E05 §5.6.4` issue → `Fix` clears it; slash-menu preset upload renders nodes/arrow/labels per `B05 §5.2.1`; no page errors or dialogs.
 
 ## Open Questions / Gotchas
-- None currently open. Always sync Google AI Studio changes via a feature branch → PR so CI verifies `bun.lock`, icons, and static checks before Cloudflare deploys.
+- `E05 §5.6.4` says connectors are **Deep Navy** while the roadmap line only listed the `#5F6C7E` node outline; the preset follows the standard (nodes Text Muted, connectors Deep Navy). Raise upstream in `irvantri-standards` first if that should change (`REC-A04-031`).
+- Main chunk headroom is now ~85 kB; consider lazy-loading preflight/preview helpers in a dedicated handoff if it keeps growing.

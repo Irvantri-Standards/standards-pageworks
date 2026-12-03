@@ -16,12 +16,18 @@ import {
   validateFigureFile,
 } from '../utils/figures';
 import {
+  applyDiagramPreset,
+  encodeSvgDataUri,
+  summarizeDiagramSvgIssues,
+} from '../utils/diagramSvg';
+import {
   BackpageSettingsPanel,
   ContentsSettingsPanel,
   DistributionListPanel,
   RevisionHistoryPanel,
 } from './DocumentStructuredPanels';
 import {
+  AdjustmentsHorizontalIcon,
   InformationCircleIcon,
   LinkIcon,
   NumberedListIcon,
@@ -99,6 +105,8 @@ export function DocumentSectionPanels({
   const [isDraggingFigure, setIsDraggingFigure] = useState(false);
   const [figureError, setFigureError] = useState<string | null>(null);
   const figureInputRef = useRef<HTMLInputElement>(null);
+  const diagramInputRef = useRef<HTMLInputElement>(null);
+  const [diagramNotice, setDiagramNotice] = useState<string | null>(null);
 
   const bodyWrapRef = useRef<HTMLDivElement>(null);
   const lineNumbersRef = useRef<HTMLDivElement>(null);
@@ -357,6 +365,43 @@ export function DocumentSectionPanels({
     }
   };
 
+  // E05 §5.6.4 / B05 §5.2.1: optional normative diagram preset for an uploaded SVG.
+  const handleEmbedDiagramPreset = async (file: File) => {
+    setFigureError(null);
+    setDiagramNotice(null);
+    const lowerName = (file.name || '').toLowerCase();
+    if (!lowerName.endsWith('.svg') && file.type !== 'image/svg+xml') {
+      setFigureError(`"${file.name}" is not an SVG. The diagram preset applies to vector SVG files only (E05 §5.6.4).`);
+      return;
+    }
+    const check = validateFigureFile(file);
+    if (!check.ok) {
+      setFigureError(check.error || 'Unsupported diagram file.');
+      return;
+    }
+    try {
+      const text = await file.text();
+      const preset = applyDiagramPreset(text);
+      if (!preset.svg) {
+        setFigureError(
+          `"${file.name}" is not a usable SVG (${summarizeDiagramSvgIssues(preset.issues) || 'no SVG root element'}).`
+        );
+        return;
+      }
+      const md = buildFigureMarkdown([
+        { alt: deriveAltFromFilename(file.name), dataUri: encodeSvgDataUri(preset.svg) },
+      ]);
+      insertRawMarkdownBlock(md);
+      if (preset.issues.length > 0) {
+        setDiagramNotice(
+          `Diagram preset applied to "${file.name}". Removed ${summarizeDiagramSvgIssues(preset.issues)} (E05 §5.6.4); review the figure in the preview.`
+        );
+      }
+    } catch {
+      setFigureError(`Could not read "${file.name}". Please try again.`);
+    }
+  };
+
   if (activeSection.type === 'form') {
     return (
       <DocumentCoverPanel
@@ -428,6 +473,33 @@ export function DocumentSectionPanels({
           </button>
         </div>
       )}
+      {diagramNotice && (
+        <div
+          role="status"
+          className="px-space-3 py-space-2 bg-light-warning-bg dark:bg-dark-warning-bg border border-status-warning/25 rounded-sm flex items-center justify-between gap-space-2 text-body-md text-light-on-warning-bg dark:text-dark-on-warning-bg"
+        >
+          <span>{diagramNotice}</span>
+          <button
+            type="button"
+            onClick={() => setDiagramNotice(null)}
+            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] px-space-2 py-0.5 rounded-sm text-label-sm hover:underline shrink-0"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+      <input
+        ref={diagramInputRef}
+        id="diagram-file-input"
+        type="file"
+        accept=".svg,image/svg+xml"
+        className="hidden"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) void handleEmbedDiagramPreset(file);
+          e.target.value = '';
+        }}
+      />
       <input
         ref={figureInputRef}
         id="figure-file-input"
@@ -630,6 +702,26 @@ export function DocumentSectionPanels({
                   </span>
                   <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
                     Embed 1 or 2 side-by-side images
+                  </span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setSlashOpen(false);
+                  diagramInputRef.current?.click();
+                }}
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+              >
+                <AdjustmentsHorizontalIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
+                <span className="flex flex-col">
+                  <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                    Diagram (SVG, normative preset)
+                  </span>
+                  <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
+                    Sanitize and restyle nodes, connectors, and labels
                   </span>
                 </span>
               </button>
