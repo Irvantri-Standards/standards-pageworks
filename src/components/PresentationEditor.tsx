@@ -15,17 +15,17 @@ import { CustomSelect } from './CustomSelect';
 import {
   ArrowLeftIcon,
   CheckCircleIcon,
-  CheckIcon,
   ChevronDownIcon,
+  ChevronLeftIcon,
   ChevronRightIcon,
-  DuplicateIcon,
+  CloseIcon,
   IrvantriLogo,
-  PlusIcon,
+  SearchIcon,
   ThemeIcon,
-  TrashIcon,
   WarningIcon,
 } from './Icons';
 import { PresentationExportDialog } from './PresentationExportDialog';
+import { PresentationOutlineRail, SlideMenuAction } from './PresentationOutlineRail';
 import { SlideSheetBody } from './SlideSheetBody';
 import { StatusBadge } from './StatusBadge';
 
@@ -69,7 +69,14 @@ export function PresentationEditor({
   const [deckSettingsOpen, setDeckSettingsOpen] = useState(false);
   const [checksExpanded, setChecksExpanded] = useState(true);
   const [exportOpen, setExportOpen] = useState(false);
-  const [previewWidth, setPreviewWidth] = useState(420);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteQuery, setPaletteQuery] = useState('');
+  const [leftWidth, setLeftWidth] = useState(248);
+  const [leftAutoHide, setLeftAutoHide] = useState(false);
+  const [rightWidth, setRightWidth] = useState(400);
+  const [rightAutoHide, setRightAutoHide] = useState(false);
+  const [rightHoverOpen, setRightHoverOpen] = useState(false);
+  const [previewWidth, setPreviewWidth] = useState(400);
 
   const previewViewportRef = useRef<HTMLDivElement>(null);
 
@@ -97,7 +104,21 @@ export function PresentationEditor({
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [rightWidth, rightAutoHide]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteQuery('');
+        setPaletteOpen((prev) => !prev);
+      } else if (e.key === 'Escape' && paletteOpen) {
+        setPaletteOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [paletteOpen]);
 
   const updateDeck = (updater: (prev: PresentationDraft) => PresentationDraft) => {
     setDeck((prev) => ({
@@ -198,6 +219,66 @@ export function PresentationEditor({
     });
   };
 
+  const handleReorderSlide = (fromId: string, toId: string) => {
+    if (fromId === toId) return;
+    updateDeck((prev) => {
+      const fromIdx = prev.slides.findIndex((s) => s.id === fromId);
+      const toIdx = prev.slides.findIndex((s) => s.id === toId);
+      if (fromIdx === -1 || toIdx === -1) return prev;
+      const next = [...prev.slides];
+      const [moved] = next.splice(fromIdx, 1);
+      next.splice(toIdx, 0, moved);
+      return { ...prev, slides: renumberSlides(next) };
+    });
+  };
+
+  const handleSlideAction = (action: SlideMenuAction, id: string) => {
+    const target = deck.slides.find((s) => s.id === id);
+    if (!target) return;
+    if (action === 'duplicate') {
+      handleDuplicateSlide(target);
+      return;
+    }
+    if (action === 'delete') {
+      handleDeleteSlide(target);
+      return;
+    }
+    updateDeck((prev) => {
+      const idx = prev.slides.findIndex((s) => s.id === id);
+      if (idx === -1) return prev;
+      const next = [...prev.slides];
+      const [moved] = next.splice(idx, 1);
+      if (action === 'move-top') next.unshift(moved);
+      else if (action === 'move-up') next.splice(Math.max(0, idx - 1), 0, moved);
+      else if (action === 'move-down') next.splice(Math.min(next.length, idx + 1), 0, moved);
+      return { ...prev, slides: renumberSlides(next) };
+    });
+  };
+
+  const startResizerDrag = (side: 'left' | 'right', e: React.MouseEvent) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startW = side === 'left' ? leftWidth : rightWidth;
+    document.body.style.userSelect = 'none';
+    document.body.style.cursor = 'col-resize';
+    const onMove = (ev: MouseEvent) => {
+      const dx = ev.clientX - startX;
+      if (side === 'left') {
+        setLeftWidth(Math.max(200, Math.min(360, startW + dx)));
+      } else {
+        setRightWidth(Math.max(280, Math.min(620, startW - dx)));
+      }
+    };
+    const onUp = () => {
+      document.body.style.userSelect = '';
+      document.body.style.cursor = '';
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  };
+
   return (
     <div className="pw-print-shell h-screen overflow-hidden flex flex-col bg-light-canvas text-light-on-canvas dark:bg-dark-canvas dark:text-dark-on-canvas font-body transition-colors duration-state-change ease-state-change">
       <div
@@ -253,6 +334,20 @@ export function PresentationEditor({
           </button>
 
           <button
+            id="btn-open-deck-palette"
+            type="button"
+            onClick={() => {
+              setPaletteQuery('');
+              setPaletteOpen(true);
+            }}
+            aria-label="Open slide command palette (Ctrl+K)"
+            title="Jump to slide or action (Ctrl+K)"
+            className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0"
+          >
+            <SearchIcon className="w-4 h-4" />
+          </button>
+
+          <button
             type="button"
             onClick={onCycleTheme}
             aria-label="Switch interface theme"
@@ -279,96 +374,36 @@ export function PresentationEditor({
       </header>
 
       {/* Main 3-Pane Deck Workspace */}
-      <div className="flex-1 flex min-h-0 overflow-hidden">
-        {/* Left Slide Outline Rail */}
-        <aside
-          aria-label="Slide outline"
-          className="chrome-rail w-56 shrink-0 bg-light-surface dark:bg-dark-surface border-r border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0"
-        >
-          <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
-            <span className="text-label-lg text-light-deep dark:text-dark-deep">Slides</span>
-            <span className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums">
-              16:9 · E04
-            </span>
-          </div>
+      <div className="flex-1 flex min-h-0 overflow-hidden relative">
+        <PresentationOutlineRail
+          slides={deck.slides}
+          activeSlideId={activeSlide.id}
+          slideChecksMap={slideChecksMap}
+          onSelectSlide={(id) => updateDeck((prev) => ({ ...prev, activeSlideId: id }))}
+          onReorderSlide={handleReorderSlide}
+          onSlideAction={handleSlideAction}
+          onAddSlide={handleAddSlide}
+          widthPx={leftWidth}
+          autoHide={leftAutoHide}
+          onToggleAutoHide={() => setLeftAutoHide((p) => !p)}
+          updatedAtLabel={formatTimestamp(deck.updatedAt)}
+        />
 
-          <div className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-0.5">
-            {deck.slides.map((slide) => {
-              const isActive = slide.id === activeSlide.id;
-              const issues = slideChecksMap.get(slide.id) || [];
-              return (
-                <div key={slide.id} className="flex items-center gap-0.5">
-                  <button
-                    type="button"
-                    aria-current={isActive ? 'page' : undefined}
-                    onClick={() =>
-                      updateDeck((prev) => ({ ...prev, activeSlideId: slide.id }))
-                    }
-                    className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] flex-1 min-w-0 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change ${
-                      isActive
-                        ? 'text-light-primary dark:text-dark-primary font-semibold bg-light-surface-tint/60 dark:bg-dark-surface-tint/60'
-                        : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
-                    }`}
-                  >
-                    <span className="text-body-md truncate">
-                      {slide.num}. {slide.title || 'Untitled'}
-                    </span>
-                    {issues.length > 0 ? (
-                      <span className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg text-label-sm tabular-nums shrink-0">
-                        {issues.length}
-                      </span>
-                    ) : (
-                      <CheckIcon className="w-3.5 h-3.5 text-status-success dark:text-dark-on-success-bg" />
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Duplicate slide"
-                    title="Duplicate slide"
-                    onClick={() => handleDuplicateSlide(slide)}
-                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[28px] min-w-7 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted"
-                  >
-                    <DuplicateIcon className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    disabled={deck.slides.length <= 1}
-                    aria-label="Delete slide"
-                    title="Delete slide"
-                    onClick={() => handleDeleteSlide(slide)}
-                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[28px] min-w-7 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg disabled:opacity-40 disabled:cursor-not-allowed"
-                  >
-                    <TrashIcon className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              );
-            })}
+        {!leftAutoHide && (
+          <div
+            id="deck-left-resizer"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize slides panel"
+            onMouseDown={(e) => startResizerDrag('left', e)}
+            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary flex items-center justify-center group transition-colors duration-state-change"
+          >
+            <span
+              className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 transition-opacity duration-state-change"
+              aria-hidden="true"
+            />
           </div>
-
-          <div className="shrink-0 p-space-3 border-t border-border-subtle dark:border-dark-surface-muted">
-            <button
-              id="btn-add-section"
-              type="button"
-              onClick={handleAddSlide}
-              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint transition-colors duration-state-change"
-            >
-              <PlusIcon className="w-4 h-4" />
-              <span className="text-label-lg">Add slide</span>
-            </button>
-            <div
-              title={`Saved in this browser · Modified: ${formatTimestamp(deck.updatedAt)}`}
-              className="mt-space-2 px-space-1 flex items-center justify-between gap-space-2 text-label-sm text-text-muted dark:text-dark-on-surface-muted"
-            >
-              <span className="inline-flex items-center gap-1.5 shrink-0">
-                <span className="w-1.5 h-1.5 rounded-none bg-status-success" aria-hidden="true" />
-                <span>Saved</span>
-              </span>
-              <span className="font-code tabular-nums truncate">
-                {formatTimestamp(deck.updatedAt)}
-              </span>
-            </div>
-          </div>
-        </aside>
+        )}
 
         {/* Center Slide Authoring Surface */}
         <main
@@ -610,11 +645,84 @@ export function PresentationEditor({
           )}
         </main>
 
+        {!rightAutoHide && (
+          <div
+            id="deck-right-resizer"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize slide preview panel"
+            onMouseDown={(e) => startResizerDrag('right', e)}
+            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary flex items-center justify-center group transition-colors duration-state-change"
+          >
+            <span
+              className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 transition-opacity duration-state-change"
+              aria-hidden="true"
+            />
+          </div>
+        )}
+
+        {rightAutoHide && (
+          <>
+            <div
+              aria-hidden="true"
+              onMouseEnter={() => setRightHoverOpen(true)}
+              className="absolute inset-y-0 right-0 w-4 z-20"
+            />
+            {!rightHoverOpen && (
+              <button
+                type="button"
+                onClick={() => {
+                  setRightHoverOpen(false);
+                  setRightAutoHide(false);
+                }}
+                aria-label="Show slide preview panel"
+                title="Pin slide preview panel"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] absolute right-0 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change"
+              >
+                <ChevronLeftIcon className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </>
+        )}
+
         {/* Right Live 16:9 Slide Preview Rail */}
         <aside
+          id="slide-preview-rail"
           aria-label="Live 16:9 slide preview"
-          className="chrome-rail w-80 xl:w-[440px] shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0"
+          onMouseLeave={() => {
+            if (rightAutoHide) setRightHoverOpen(false);
+          }}
+          style={{ width: `${rightWidth}px` }}
+          className={`chrome-rail shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
+            rightAutoHide
+              ? `absolute inset-y-0 right-0 z-30 shadow-[-12px_0_32px_rgba(15,23,42,0.14)] ${
+                  rightHoverOpen ? 'translate-x-0' : 'translate-x-full'
+                }`
+              : 'relative'
+          }`}
         >
+          <button
+            id="btn-toggle-slide-preview"
+            type="button"
+            onClick={() => {
+              setRightHoverOpen(false);
+              setRightAutoHide((p) => !p);
+            }}
+            aria-label="Auto-hide slide preview panel"
+            aria-pressed={rightAutoHide}
+            title={rightAutoHide ? 'Pin slide preview panel' : 'Auto-hide slide preview panel'}
+            className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] absolute right-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md border border-r-0 border-border-subtle dark:border-dark-surface-muted shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change ${
+              rightAutoHide
+                ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
+            }`}
+          >
+            {rightAutoHide ? (
+              <ChevronLeftIcon className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronRightIcon className="w-3.5 h-3.5" />
+            )}
+          </button>
           <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
             <span
               id="status-slide-pos"
@@ -657,14 +765,14 @@ export function PresentationEditor({
                     style={{ transform: `scale(${slideScale})` }}
                     className="slide-sheet bg-light-surface text-light-on-surface border border-border-default p-space-12 flex flex-col gap-space-6"
                   >
-                    <div className="flex items-center justify-between pb-space-3 border-b border-border-subtle">
-                      <div className="flex items-center gap-space-2">
-                        <span className="w-2.5 h-2.5 rounded-none bg-brand-accent" />
-                        <span className="text-label-lg text-light-deep">
+                    <div className="flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle">
+                      <div className="flex items-center gap-space-2 shrink-0">
+                        <span className="w-2.5 h-2.5 rounded-none bg-brand-accent shrink-0" />
+                        <span className="text-label-lg text-light-deep whitespace-nowrap">
                           Irvantri Standards
                         </span>
                       </div>
-                      <span className="font-code text-code-md text-text-muted tabular-nums">
+                      <span className="font-code text-code-md text-text-muted tabular-nums min-w-0 truncate text-right">
                         {deck.code} · {slide.layout}
                       </span>
                     </div>
@@ -686,6 +794,79 @@ export function PresentationEditor({
           </div>
         </aside>
       </div>
+
+      {paletteOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-light-deep/35 dark:bg-black/60 flex items-start justify-center pt-[12vh] px-space-4"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setPaletteOpen(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Slide command palette"
+            className="w-full max-w-xl rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-subtle dark:border-dark-surface-muted shadow-[0_16px_40px_rgba(15,23,42,0.16)] overflow-hidden"
+          >
+            <div className="flex items-center gap-space-3 px-space-4 py-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
+              <SearchIcon className="w-5 h-5 text-text-muted" />
+              <input
+                autoFocus
+                type="search"
+                aria-label="Jump to slide or action"
+                placeholder="Jump to slide, layout, or action…"
+                value={paletteQuery}
+                onChange={(e) => setPaletteQuery(e.target.value)}
+                className="flex-1 bg-transparent border-0 outline-none text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted"
+              />
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(false)}
+                aria-label="Close palette"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] rounded-sm text-text-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted"
+              >
+                <CloseIcon className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="max-h-[340px] overflow-y-auto p-space-2 pb-space-3 flex flex-col gap-0.5">
+              {deck.slides
+                .filter((s) => {
+                  const q = paletteQuery.trim().toLowerCase();
+                  if (!q) return true;
+                  return (
+                    `${s.num}. ${s.title}`.toLowerCase().includes(q) ||
+                    s.layout.toLowerCase().includes(q) ||
+                    s.body.toLowerCase().includes(q)
+                  );
+                })
+                .map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => {
+                      updateDeck((prev) => ({ ...prev, activeSlideId: s.id }));
+                      setPaletteOpen(false);
+                    }}
+                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 md:min-h-[30px] px-space-3 py-1.5 rounded-sm flex items-center justify-between gap-space-3 text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                  >
+                    <span className="text-body-md truncate">
+                      {s.num}. {s.title || 'Untitled'}
+                    </span>
+                    <span className="font-code text-[12px] text-text-muted dark:text-dark-on-surface-muted shrink-0">
+                      {s.layout}
+                    </span>
+                  </button>
+                ))}
+            </div>
+            <div className="px-space-4 py-2 border-t border-border-subtle dark:border-dark-surface-muted bg-light-canvas/60 dark:bg-dark-canvas/60 flex items-center justify-between text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted">
+              <span>Click or press Enter to jump to slide</span>
+              <span>
+                <kbd className="font-code">Esc</kbd> Close
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
 
       <PresentationExportDialog
         open={exportOpen}
