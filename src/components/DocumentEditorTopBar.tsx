@@ -1,0 +1,121 @@
+import { ThemeMode } from '../types/pageworks';
+import { getThemeTooltip } from '../utils/theme';
+import { ArrowLeftIcon, IrvantriLogo, SearchIcon, ThemeIcon } from './Icons';
+import { StatusBadge } from './StatusBadge';
+
+// Formal Document editor `.chrome-bar` (DESIGN.md §5 finalized top chrome):
+// back, lockup, document title → Cover, status badge, command palette,
+// theme toggle, and the `Export` primary action with its check-count badge.
+
+interface DocumentEditorTopBarProps {
+  docTitle: string;
+  docCode: string;
+  docStatus: string;
+  totalChecks: number;
+  themeMode: ThemeMode;
+  onBackHome: () => void;
+  onOpenCover: () => void;
+  onOpenPalette: () => void;
+  onCycleTheme: () => void;
+  onOpenExport: () => void;
+}
+
+export function DocumentEditorTopBar({
+  docTitle,
+  docCode,
+  docStatus,
+  totalChecks,
+  themeMode,
+  onBackHome,
+  onOpenCover,
+  onOpenPalette,
+  onCycleTheme,
+  onOpenExport,
+}: DocumentEditorTopBarProps) {
+  return (
+    <header className="chrome-bar h-12 shrink-0 bg-light-surface dark:bg-dark-surface-tint border-b border-border-subtle dark:border-dark-informative-bg px-space-4 sm:px-space-5 flex items-center justify-between gap-space-4">
+      <div className="flex items-center gap-space-2 min-w-0 overflow-hidden">
+        <button
+          id="btn-back-workspace"
+          type="button"
+          onClick={onBackHome}
+          aria-label="Back to Standards Pageworks workspace"
+          title="Back to Standards Pageworks workspace"
+          className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0"
+        >
+          <ArrowLeftIcon className="w-4 h-4" />
+        </button>
+
+        <IrvantriLogo className="w-6 h-6" />
+
+        <div className="hidden sm:flex items-center gap-space-2 shrink-0">
+          <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
+            Pageworks
+          </span>
+          <span className="text-border-default" aria-hidden="true">
+            /
+          </span>
+        </div>
+
+        <button
+          id="btn-open-cover"
+          type="button"
+          onClick={onOpenCover}
+          title={`Open Cover and metadata (${docCode})`}
+          className="inline-flex items-center gap-space-2 min-h-space-11 px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-w-0 transition-colors duration-state-change"
+        >
+          <span
+            id="topbar-doc-title"
+            className="font-headline text-label-lg text-light-deep dark:text-dark-deep truncate"
+          >
+            {docTitle}
+          </span>
+        </button>
+
+        <StatusBadge id="topbar-status-badge" status={docStatus} />
+      </div>
+
+      <div className="flex items-center gap-space-2 shrink-0">
+        <button
+          id="btn-command-palette"
+          type="button"
+          onClick={onOpenPalette}
+          aria-label="Search or run command (Ctrl+K)"
+          title="Search or run… (Ctrl+K)"
+          className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+        >
+          <SearchIcon className="w-4 h-4" />
+        </button>
+
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          onClick={onCycleTheme}
+          aria-label="Switch interface theme"
+          title={getThemeTooltip(themeMode)}
+          className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+        >
+          <ThemeIcon mode={themeMode} />
+        </button>
+
+        <button
+          id="btn-open-export"
+          type="button"
+          data-primary-action="true"
+          onClick={onOpenExport}
+          className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
+        >
+          <span className="text-label-lg">Export</span>
+          {totalChecks > 0 && (
+            <span
+              id="topbar-check-count"
+              className="inline-flex items-center justify-center px-space-2 py-0.5 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/85 dark:text-dark-primary font-semibold text-label-sm tabular-nums"
+            >
+              {totalChecks}
+            </span>
+          )}
+        </button>
+      </div>
+    </header>
+  );
+}
