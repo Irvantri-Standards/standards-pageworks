@@ -316,9 +316,16 @@ export function WorkspaceHome({
   };
 
   const handleImportFiles = async (files: FileList | File[]) => {
+    // Snapshot live FileList synchronously before awaiting dynamic import, because
+    // clearing `input.value = ''` (or finishing a `drop` event) empties the live list.
+    const fileSnapshot = Array.from(files);
+    if (fileSnapshot.length === 0) return;
     try {
       const { parseImportedFilesDetailed } = await import('../utils/workspaceImport');
-      const { items: imported, errors } = await parseImportedFilesDetailed(files, items.length);
+      const { items: imported, errors } = await parseImportedFilesDetailed(
+        fileSnapshot,
+        items.length
+      );
       if (imported.length > 0) {
         onUpdateItems([...imported, ...items]);
         setSelection({
