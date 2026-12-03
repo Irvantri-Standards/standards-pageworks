@@ -1,3 +1,4 @@
+import { EMPTY_MARK } from './coverFields';
 import {
   BackpageSettings,
   DistributionRow,
@@ -94,16 +95,16 @@ export function buildFormalDocumentMarkdown(params: {
     distIncludePdf,
     revIncludePdf,
   } = params;
-  const title = (cover['cov-title'] || 'Untitled Document').trim();
+  const title = (cover['cov-title'] || '').trim() || EMPTY_MARK;
   const subtitle = (cover['cov-subtitle'] || '').trim();
-  const code = (cover['cov-id'] || 'DOC').trim();
-  const version = (cover['cov-version'] || 'v0.1.0').trim();
+  const code = (cover['cov-id'] || '').trim() || EMPTY_MARK;
+  const version = (cover['cov-version'] || '').trim() || EMPTY_MARK;
   const status = (cover['cov-status'] || 'Draft').trim();
   const owner = (cover['cov-owner'] || '').trim();
   const approver = (cover['cov-approver'] || '').trim();
   const effective = (cover['cov-date'] || '').trim();
   const review = (cover['cov-next-review'] || '').trim();
-  const classification = (cover['cov-classification'] || 'Internal').trim();
+  const classification = (cover['cov-classification'] || '').trim() || EMPTY_MARK;
 
   const lines: string[] = [
     `# ${title}`,

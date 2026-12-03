@@ -34,7 +34,7 @@ interface WorkspaceLibraryTableProps {
 }
 
 const FOCUS_RING =
-  'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]';
+  'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
 
 export function WorkspaceLibraryTable({
   totalItemsCount,

@@ -10,6 +10,12 @@ import {
 } from '../types/pageworks';
 import { DocumentCoverPanel } from './DocumentCoverPanel';
 import {
+  buildClauseSnippet,
+  buildSignoffSnippet,
+  buildXrefSnippet,
+  XrefTargetOption,
+} from '../utils/snippets';
+import {
   buildFigureMarkdown,
   deriveAltFromFilename,
   MAX_FIGURE_IMAGES,
@@ -59,6 +65,8 @@ interface DocumentSectionPanelsProps {
   autoWrap: boolean;
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
   onRequestConfirm: (config: ConfirmDialogConfig) => void;
+  /** Anchors a cross-reference can point at (E05 §5.7.2). */
+  xrefTargets: XrefTargetOption[];
 }
 
 const SLASH_SNIPPETS: Record<string, string> = {
@@ -67,9 +75,6 @@ const SLASH_SNIPPETS: Record<string, string> = {
   landscapeTable:
     'Table: Wide control matrix {#tbl-matrix} {landscape}\n\n| ID | Control | Domain | Owner | Cadence | Target | Status |\n| :--- | :--- | :--- | :--- | :--- | ---: | :--- |\n| C-01 | Access review | Security | InfoSec | Quarterly | 5 d | Active |\n| C-02 | Backup restore | Ops | Platform | Monthly | 4 h | Active |\n\nSource: Internal control register.',
   callout: '> [!NOTE]\n> Add important guidance here.',
-  clause: '**2.1.2** New requirement clause.',
-  signoff: '```signoff\nName: Full name\nRole: Approver\nDate: 2026-11-29\n```',
-  xref: 'See [](#tbl-sla) on page [](#tbl-sla "page").',
 };
 
 export function DocumentSectionPanels({
@@ -94,10 +99,15 @@ export function DocumentSectionPanels({
   autoWrap,
   textareaRef,
   onRequestConfirm,
+  xrefTargets,
 }: DocumentSectionPanelsProps) {
+  const [xrefPicking, setXrefPicking] = useState(false);
   const [slashOpen, setSlashOpen] = useState(false);
   const [slashMode, setSlashMode] = useState<'gutter' | 'slash'>('gutter');
   const [slashCharIndex, setSlashCharIndex] = useState(-1);
+  useEffect(() => {
+    if (!slashOpen) setXrefPicking(false);
+  }, [slashOpen]);
   const [slashBtnTop, setSlashBtnTop] = useState(0);
   const [slashMenuPos, setSlashMenuPos] = useState({ top: 32, left: 0 });
   const [showSlashBtn, setShowSlashBtn] = useState(false);
@@ -250,10 +260,19 @@ export function DocumentSectionPanels({
     setShowSlashBtn(true);
   };
 
-  const insertSlashSnippet = (key: string) => {
+  const resolveSnippet = (key: string, xrefTarget?: string): string => {
+    if (key === 'clause') return buildClauseSnippet(activeSection);
+    if (key === 'signoff') return buildSignoffSnippet(new Date().toISOString().slice(0, 10));
+    if (key === 'xref') return xrefTarget ? buildXrefSnippet(xrefTarget) : '';
+    return SLASH_SNIPPETS[key] || '';
+  };
+
+  const insertSlashSnippet = (key: string, xrefTarget?: string) => {
     const ta = textareaRef.current;
     if (!ta) return;
-    const snippet = SLASH_SNIPPETS[key] || '';
+    const snippet = resolveSnippet(key, xrefTarget);
+    if (!snippet) return;
+    setXrefPicking(false);
     let nextValue = ta.value;
     let nextCursorPos = ta.value.length;
 
@@ -408,6 +427,7 @@ export function DocumentSectionPanels({
         cover={cover}
         onChangeCover={onChangeCover}
         missingApprover={missingApprover}
+        issues={activeSection.checkItems}
       />
     );
   }
@@ -467,7 +487,7 @@ export function DocumentSectionPanels({
           <button
             type="button"
             onClick={() => setFigureError(null)}
-            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] px-space-2 py-0.5 rounded-sm text-label-sm hover:underline shrink-0"
+            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] px-space-2 py-0.5 rounded-sm text-label-sm hover:underline shrink-0"
           >
             Dismiss
           </button>
@@ -482,7 +502,7 @@ export function DocumentSectionPanels({
           <button
             type="button"
             onClick={() => setDiagramNotice(null)}
-            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] px-space-2 py-0.5 rounded-sm text-label-sm hover:underline shrink-0"
+            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] px-space-2 py-0.5 rounded-sm text-label-sm hover:underline shrink-0"
           >
             Dismiss
           </button>
@@ -576,7 +596,7 @@ export function DocumentSectionPanels({
                 setSlashMenuPos({ top: slashBtnTop + 32, left: 0 });
                 setSlashOpen((prev) => !prev);
               }}
-              className={`absolute left-0.5 z-20 w-6 h-6 rounded-sm bg-transparent focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] items-center justify-center transition-colors duration-state-change ${
+              className={`absolute left-0.5 z-20 w-6 h-6 rounded-sm bg-transparent focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] items-center justify-center transition-colors duration-state-change ${
                 slashOpen
                   ? 'inline-flex text-light-primary dark:text-dark-primary bg-light-surface-tint/70 dark:bg-dark-surface-tint/70'
                   : showSlashBtn
@@ -693,7 +713,7 @@ export function DocumentSectionPanels({
                   setSlashOpen(false);
                   figureInputRef.current?.click();
                 }}
-                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
                 <PhotoIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
@@ -713,7 +733,7 @@ export function DocumentSectionPanels({
                   setSlashOpen(false);
                   diagramInputRef.current?.click();
                 }}
-                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
                 <AdjustmentsHorizontalIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
@@ -730,7 +750,7 @@ export function DocumentSectionPanels({
                 type="button"
                 role="menuitem"
                 onClick={() => insertSlashSnippet('table')}
-                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
                 <TableCellsIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
@@ -747,7 +767,7 @@ export function DocumentSectionPanels({
                 type="button"
                 role="menuitem"
                 onClick={() => insertSlashSnippet('landscapeTable')}
-                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
                 <TableCellsIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
@@ -764,7 +784,7 @@ export function DocumentSectionPanels({
                 type="button"
                 role="menuitem"
                 onClick={() => insertSlashSnippet('callout')}
-                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
                 <InformationCircleIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
@@ -781,7 +801,7 @@ export function DocumentSectionPanels({
                 type="button"
                 role="menuitem"
                 onClick={() => insertSlashSnippet('clause')}
-                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
                 <NumberedListIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
@@ -798,7 +818,7 @@ export function DocumentSectionPanels({
                 type="button"
                 role="menuitem"
                 onClick={() => insertSlashSnippet('signoff')}
-                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
                 <PencilIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
@@ -814,22 +834,55 @@ export function DocumentSectionPanels({
               <p className="px-space-2 pt-space-2 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted border-t border-border-subtle dark:border-dark-surface-muted">
                 References
               </p>
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => insertSlashSnippet('xref')}
-                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
-              >
-                <LinkIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                <span className="flex flex-col">
-                  <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                    Cross-reference
+              {!xrefPicking ? (
+                <button
+                  type="button"
+                  role="menuitem"
+                  aria-haspopup="true"
+                  disabled={xrefTargets.length === 0}
+                  onClick={() => setXrefPicking(true)}
+                  className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                >
+                  <LinkIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
+                  <span className="flex flex-col">
+                    <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                      Cross-reference
+                    </span>
+                    <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
+                      {xrefTargets.length === 0
+                        ? 'Add a captioned table, figure or {#id} heading first'
+                        : 'Choose a table, figure, or section to link'}
+                    </span>
                   </span>
-                  <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                    Link to a table, figure, or section
-                  </span>
-                </span>
-              </button>
+                </button>
+              ) : (
+                <div className="flex flex-col max-h-64 overflow-y-auto" role="group" aria-label="Cross-reference target">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => setXrefPicking(false)}
+                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 rounded-sm text-left text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                  >
+                    Back
+                  </button>
+                  {xrefTargets.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      role="menuitem"
+                      onClick={() => insertSlashSnippet('xref', t.id)}
+                      className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex flex-col justify-center rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                    >
+                      <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                        {t.label}
+                      </span>
+                      <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted truncate">
+                        {t.title && t.title !== t.label ? `${t.title} · #${t.id}` : `#${t.id}`}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>

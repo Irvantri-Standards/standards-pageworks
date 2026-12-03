@@ -1,3 +1,4 @@
+import { EMPTY_MARK } from './coverFields';
 import { WorkspaceItem } from '../types/pageworks';
 import { runDocumentPreflight, runPresentationPreflight } from './preflight';
 
@@ -21,7 +22,7 @@ export function getWorkspaceItemSummary(item: WorkspaceItem): WorkspaceItemSumma
       issueCount: issues.length,
       topIssues: issues.slice(0, 3),
       unitCountLabel: `${slideCount} slide${slideCount === 1 ? '' : 's'}`,
-      version: item.presentation.version || 'v0.1.0',
+      version: item.presentation.version || EMPTY_MARK,
       owner: item.presentation.owner || 'Unassigned',
     };
   }
@@ -40,7 +41,7 @@ export function getWorkspaceItemSummary(item: WorkspaceItem): WorkspaceItemSumma
       issueCount: result.allIssues.length,
       topIssues: result.allIssues.slice(0, 3).map((e) => e.item.msg),
       unitCountLabel: `${secCount} section${secCount === 1 ? '' : 's'}`,
-      version: item.draft.cover['cov-version'] || 'v0.1.0',
+      version: item.draft.cover['cov-version'] || EMPTY_MARK,
       owner: item.draft.cover['cov-owner'] || 'Unassigned',
     };
   }
@@ -49,7 +50,7 @@ export function getWorkspaceItemSummary(item: WorkspaceItem): WorkspaceItemSumma
     issueCount: 0,
     topIssues: [],
     unitCountLabel: item.mode === '16:9 Presentation' ? '1 slide' : '10 sections',
-    version: 'v0.1.0',
+    version: EMPTY_MARK,
     owner: 'Unassigned',
   };
 }

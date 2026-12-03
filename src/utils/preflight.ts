@@ -1,4 +1,6 @@
+import { getCoverLengthIssues, getWaiverIssues } from './coverFields';
 import { buildCrossReferenceIndex } from './crossReferences';
+import { isValidCalendarIsoDate } from './dateRules';
 import { auditSvgFigureSrc, summarizeDiagramSvgIssues } from './diagramSvg';
 import { classifyFigureSrc, parseFigureLine } from './figures';
 import {
@@ -27,7 +29,6 @@ export interface GlobalPreflightIssue {
 }
 
 const SEMVER_RE = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
-const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const VALID_STATUSES = new Set([
   'Planned',
   'Draft',
@@ -37,15 +38,71 @@ const VALID_STATUSES = new Set([
   'Deprecated',
 ]);
 
-export function isValidCalendarIsoDate(val: string): boolean {
-  if (!ISO_DATE_RE.test(val)) return false;
-  const [y, m, d] = val.split('-').map(Number);
-  const dt = new Date(Date.UTC(y, m - 1, d));
-  return (
-    dt.getUTCFullYear() === y &&
-    dt.getUTCMonth() === m - 1 &&
-    dt.getUTCDate() === d
-  );
+export { isValidCalendarIsoDate };
+
+/**
+ * Drops repeats of the same check in one section (same message, rule, field and
+ * line), so one broken reference written twice on a line is listed once.
+ */
+export function dedupeIssues(items: readonly PreflightIssue[]): PreflightIssue[] {
+  const seen = new Set<string>();
+  return items.filter((it) => {
+    const key = [it.msg, it.standard, it.fieldId ?? '', it.lineIdx ?? ''].join('\u0000');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function withExtraIssues<
+  T extends { sectionsWithChecks: DocumentSection[]; allIssues: GlobalPreflightIssue[] },
+>(result: T, bySection: Map<string, PreflightIssue[]>): T {
+  if (bySection.size === 0) return result;
+  const sectionsWithChecks = result.sectionsWithChecks.map((sec) => {
+    const extra = bySection.get(sec.id);
+    if (!extra) return sec;
+    const checkItems = dedupeIssues([...(sec.checkItems || []), ...extra]);
+    return { ...sec, checkItems, checks: checkItems.map((it) => it.msg) };
+  });
+  const allIssues: GlobalPreflightIssue[] = [];
+  sectionsWithChecks.forEach((sec) => (sec.checkItems || []).forEach((item) => allIssues.push({ sec, item })));
+  return { ...result, sectionsWithChecks, allIssues };
+}
+
+/** What the cover measurer found on the rendered A4 cover (E01 §5.5.5). */
+export interface CoverFit {
+  /** Title and subtitle are taller than their 92 mm box. */
+  titlesOverflow: boolean;
+  /** The metadata panel has grown up into the title block. */
+  panelOverlap: boolean;
+}
+
+/**
+ * E01 §5.5.5: a cover field that overflows its layout box is named with its
+ * fix and blocks both exports.
+ */
+export function addCoverOverflowIssues<
+  T extends { sectionsWithChecks: DocumentSection[]; allIssues: GlobalPreflightIssue[] },
+>(result: T, fit: CoverFit | null | undefined): T {
+  if (!fit) return result;
+  const items: PreflightIssue[] = [];
+  if (fit.titlesOverflow) {
+    items.push({
+      msg: 'Document title and subtitle are taller than the cover title box and would be clipped. Shorten the title or the subtitle.',
+      standard: 'E01 §5.5.5',
+      fieldId: 'cov-title',
+    });
+  }
+  if (fit.panelOverlap) {
+    items.push({
+      msg: 'Cover metadata panel overlaps the title. Shorten the Owner, Approver or Code value, or the title.',
+      standard: 'E01 §5.5.5',
+      fieldId: 'cov-owner',
+    });
+  }
+  const coverSec = result.sectionsWithChecks.find((sec) => sec.type === 'form');
+  if (!coverSec || items.length === 0) return result;
+  return withExtraIssues(result, new Map([[coverSec.id, items]]));
 }
 
 /**
@@ -66,17 +123,7 @@ export function addPageOverflowIssues<
     });
     bySection.set(page.sec.id, items);
   }
-  if (bySection.size === 0) return result;
-
-  const sectionsWithChecks = result.sectionsWithChecks.map((sec) => {
-    const extra = bySection.get(sec.id);
-    if (!extra) return sec;
-    const checkItems = [...(sec.checkItems || []), ...extra];
-    return { ...sec, checkItems, checks: checkItems.map((it) => it.msg) };
-  });
-  const allIssues: GlobalPreflightIssue[] = [];
-  sectionsWithChecks.forEach((sec) => (sec.checkItems || []).forEach((item) => allIssues.push({ sec, item })));
-  return { ...result, sectionsWithChecks, allIssues };
+  return withExtraIssues(result, bySection);
 }
 
 export function runDocumentPreflight(params: {
@@ -173,7 +220,7 @@ export function runDocumentPreflight(params: {
         });
       if (!covDate || !isValidCalendarIsoDate(covDate)) {
         items.push({
-          msg: `Effective date "${covDate || '(empty)'}" must be a valid ISO 8601 date (YYYY-MM-DD).`,
+          msg: `Issue date "${covDate || '(empty)'}" must be a valid ISO 8601 date (YYYY-MM-DD).`,
           standard: 'C04 §5.2',
           fieldId: 'cov-date',
         });
@@ -187,7 +234,7 @@ export function runDocumentPreflight(params: {
           });
         } else if (isValidCalendarIsoDate(covDate) && covNextReview < covDate) {
           items.push({
-            msg: `Next review date (${covNextReview}) cannot be earlier than Effective date (${covDate}).`,
+            msg: `Next review date (${covNextReview}) cannot be earlier than the issue date (${covDate}).`,
             standard: 'C04 §5.2',
             fieldId: 'cov-next-review',
           });
@@ -211,6 +258,7 @@ export function runDocumentPreflight(params: {
           standard: 'E01 §5.1.3',
           fieldId: 'cov-approver',
         });
+      items.push(...getWaiverIssues(cover), ...getCoverLengthIssues(cover));
       if (!hasAnyProseBody)
         items.push({
           msg: 'Write the text of at least one chapter before export.',
@@ -525,10 +573,11 @@ export function runDocumentPreflight(params: {
       }
     }
 
+    const unique = dedupeIssues(items);
     return {
       ...sec,
-      checkItems: items,
-      checks: items.map((it) => it.msg),
+      checkItems: unique,
+      checks: unique.map((it) => it.msg),
     };
   });
 
@@ -634,29 +683,37 @@ export function parseExportPageRange(
   raw: string,
   maxPage: number
 ): { valid: boolean; pages: number[]; label: string } {
+  const invalid = { valid: false, pages: [] as number[], label: '' };
   const cleaned = String(raw || '')
     .trim()
     .replace(/[–—]/g, '-');
-  if (!cleaned) return { valid: false, pages: [], label: '' };
-  const singleM = /^(\d+)$/.exec(cleaned);
-  if (singleM) {
-    const p = Number(singleM[1]);
-    if (p >= 1 && p <= maxPage) return { valid: true, pages: [p], label: `${p}` };
-    return { valid: false, pages: [], label: '' };
-  }
-  const rangeM = /^(\d+)\s*-\s*(\d+)$/.exec(cleaned);
-  if (rangeM) {
-    const start = Number(rangeM[1]);
-    const end = Number(rangeM[2]);
-    if (start >= 1 && end >= start && end <= maxPage) {
-      const pages: number[] = [];
-      for (let p = start; p <= end; p++) pages.push(p);
-      return {
-        valid: true,
-        pages,
-        label: start === end ? `${start}` : `${start}–${end}`,
-      };
+  if (!cleaned) return invalid;
+  // Comma lists of pages and ranges, e.g. "1, 3, 5-7" (defect audit L10)
+  const picked = new Set<number>();
+  for (const part of cleaned.split(',')) {
+    const t = part.trim();
+    const single = /^(\d+)$/.exec(t);
+    const range = /^(\d+)\s*-\s*(\d+)$/.exec(t);
+    if (single) {
+      const p = Number(single[1]);
+      if (p < 1 || p > maxPage) return invalid;
+      picked.add(p);
+    } else if (range) {
+      const start = Number(range[1]);
+      const end = Number(range[2]);
+      if (start < 1 || end < start || end > maxPage) return invalid;
+      for (let p = start; p <= end; p++) picked.add(p);
+    } else {
+      return invalid;
     }
   }
-  return { valid: false, pages: [], label: '' };
+  const pages = [...picked].sort((a, b) => a - b);
+  const runs: string[] = [];
+  for (let i = 0; i < pages.length; ) {
+    let j = i;
+    while (j + 1 < pages.length && pages[j + 1] === pages[j] + 1) j++;
+    runs.push(i === j ? `${pages[i]}` : `${pages[i]}–${pages[j]}`);
+    i = j + 1;
+  }
+  return { valid: true, pages, label: runs.join(', ') };
 }

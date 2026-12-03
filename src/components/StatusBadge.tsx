@@ -1,30 +1,28 @@
 import React from 'react';
+import { getStatusTone, StatusTone } from '../utils/statusTones';
 
+const TONE_CLASSES: Record<StatusTone, { cls: string; dot: string }> = {
+  success: {
+    cls: 'bg-light-success-bg dark:bg-dark-success-bg text-light-on-success-bg dark:text-dark-on-success-bg border-status-success/20',
+    dot: 'bg-status-success',
+  },
+  informative: {
+    cls: 'bg-light-informative-bg dark:bg-dark-informative-bg text-light-on-informative-bg dark:text-dark-on-informative-bg border-status-informative/20',
+    dot: 'bg-status-informative dark:bg-dark-primary',
+  },
+  warning: {
+    cls: 'bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg border-status-warning/20',
+    dot: 'bg-status-warning',
+  },
+  danger: {
+    cls: 'bg-light-danger-bg dark:bg-dark-danger-bg text-light-on-danger-bg dark:text-dark-on-danger-bg border-status-danger/20',
+    dot: 'bg-status-danger dark:bg-dark-danger',
+  },
+};
+
+/** UI badge colours from the same E02 §5.2.2 status map as document output (defect audit M2). */
 export function getStatusToneClasses(status?: string): { cls: string; dot: string } {
-  const s = String(status || 'Draft').trim();
-  let cls =
-    'bg-light-neutral-bg dark:bg-dark-neutral-bg text-light-on-neutral-bg dark:text-dark-on-neutral-bg border-border-subtle dark:border-dark-surface-muted';
-  let dot = 'bg-status-neutral';
-
-  if (s === 'Approved') {
-    cls =
-      'bg-light-success-bg dark:bg-dark-success-bg text-light-on-success-bg dark:text-dark-on-success-bg border-status-success/20';
-    dot = 'bg-status-success';
-  } else if (s === 'In Review') {
-    cls =
-      'bg-light-informative-bg dark:bg-dark-informative-bg text-light-on-informative-bg dark:text-dark-on-informative-bg border-status-informative/20';
-    dot = 'bg-status-informative dark:bg-dark-primary';
-  } else if (s === 'Sync Required') {
-    cls =
-      'bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg border-status-warning/20';
-    dot = 'bg-status-warning';
-  } else if (s === 'Deprecated') {
-    cls =
-      'bg-light-danger-bg dark:bg-dark-danger-bg text-light-on-danger-bg dark:text-dark-on-danger-bg border-status-danger/20';
-    dot = 'bg-status-danger dark:bg-dark-danger';
-  }
-
-  return { cls, dot };
+  return TONE_CLASSES[getStatusTone(String(status || 'Draft'))];
 }
 
 export function StatusBadge({ id, status }: { id?: string; status?: string }) {

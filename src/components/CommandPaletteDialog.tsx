@@ -322,7 +322,7 @@ export function CommandPaletteDialog({
           type="button"
           onClick={onClose}
           aria-label="Close command palette"
-          className="min-h-space-11 min-w-space-11 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
+          className="min-h-space-11 min-w-space-11 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
         >
           <CloseIcon className="w-4 h-4" />
         </button>
@@ -370,7 +370,7 @@ export function CommandPaletteDialog({
                       aria-selected={isSelected}
                       onMouseEnter={() => setActiveIdx(globalIdx)}
                       onClick={() => executeItem(it)}
-                      className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center justify-between gap-space-3 text-left transition-colors ${
+                      className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center justify-between gap-space-3 text-left transition-colors ${
                         isSelected
                           ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                           : 'hover:bg-light-surface-tint/60 dark:hover:bg-dark-surface-tint/60'

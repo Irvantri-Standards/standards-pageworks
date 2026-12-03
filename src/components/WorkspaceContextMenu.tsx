@@ -66,7 +66,7 @@ export function WorkspaceContextMenu({
                   onClose();
                   onOpenItem(targetItems[0]);
                 }}
-                className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] whitespace-nowrap"
+                className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] whitespace-nowrap"
               >
                 <ArrowRightIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
                 <span>Open in Editor</span>
@@ -80,7 +80,7 @@ export function WorkspaceContextMenu({
                 onClose();
                 onDuplicateItems(targetItems);
               }}
-              className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] whitespace-nowrap"
+              className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] whitespace-nowrap"
             >
               <DuplicateIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
               <span>{isMulti ? `Duplicate (${targetItems.length})` : 'Duplicate'}</span>
@@ -93,7 +93,7 @@ export function WorkspaceContextMenu({
                 onClose();
                 onExportItemsJson(targetItems);
               }}
-              className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] whitespace-nowrap"
+              className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] whitespace-nowrap"
             >
               <DocumentIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
               <span>{isMulti ? `Export JSON (${targetItems.length})` : 'Export JSON'}</span>
@@ -108,7 +108,7 @@ export function WorkspaceContextMenu({
                 onClose();
                 onDeleteItems(targetItems);
               }}
-              className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-danger/50 dark:focus-visible:outline-dark-danger/55 focus-visible:outline-offset-[1px] whitespace-nowrap"
+              className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-danger dark:focus-visible:outline-dark-danger focus-visible:outline-offset-[1px] whitespace-nowrap"
             >
               <TrashIcon className="w-4 h-4" />
               <span>{isMulti ? `Delete (${targetItems.length})` : 'Delete'}</span>

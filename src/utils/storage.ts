@@ -104,8 +104,8 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
     if (rawDraft) {
       const draft = JSON.parse(rawDraft) as FormalDocumentDraft;
       const docId = draft?.docId || `doc-${Date.now()}`;
-      const code = (draft?.cover?.['cov-id'] || 'PRC-014').trim();
-      const title = (draft?.cover?.['cov-title'] || 'Supplier Onboarding Procedure').trim();
+      const code = (draft?.cover?.['cov-id'] || '').trim();
+      const title = (draft?.cover?.['cov-title'] || '').trim();
       const status = (draft?.cover?.['cov-status'] || 'Draft').trim();
       const createdAt = draft?.createdAt || nowIso;
       const updatedAt = draft?.updatedAt || nowIso;
@@ -177,8 +177,8 @@ export function saveActiveFormalDraft(draft: FormalDocumentDraft): WorkspaceItem
   }
 
   const lib = loadWorkspaceLibrary();
-  const code = (payload.cover['cov-id'] || 'PRC-014').trim();
-  const title = (payload.cover['cov-title'] || 'Untitled Document').trim();
+  const code = (payload.cover['cov-id'] || '').trim();
+  const title = (payload.cover['cov-title'] || '').trim();
   const status = (payload.cover['cov-status'] || 'Draft').trim();
 
   const idx = lib.findIndex((it) => Boolean(it.id && it.id === payload.docId));

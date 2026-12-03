@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addPageOverflowIssues, isValidCalendarIsoDate, runDocumentPreflight } from './preflight';
+import {
+  addCoverOverflowIssues,
+  addPageOverflowIssues,
+  dedupeIssues,
+  isValidCalendarIsoDate,
+  parseExportPageRange,
+  runDocumentPreflight,
+} from './preflight';
 import { expandSectionsToA4Pages, getFlowKey } from './markdownTable';
 import { encodeSvgDataUri } from './diagramSvg';
 import { createSampleFormalDocument } from './storage';
@@ -264,4 +271,68 @@ test('a flowed page that still overflows becomes a blocking E01 §5.2 check on i
   assert.match(added[0].item.msg, new RegExp(`^Page ${page.pageNum} is taller`));
   assert.equal(result.allIssues.length, base.allIssues.length + 1);
   assert.equal(addPageOverflowIssues(base, expandSectionsToA4Pages(sample.sections)), base);
+});
+
+test('identical checks in one section are listed once (defect audit L10)', () => {
+  const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z').draft!;
+  const sections = sample.sections.map((s) =>
+    s.type === 'prose' && s.group === 'chapters' && s.num === '1'
+      ? { ...s, body: `${s.body}\n\nSee [](#tbl-missing) on page [](#tbl-missing "page").` }
+      : s
+  );
+  const result = runDocumentPreflight({
+    cover: sample.cover,
+    sections,
+    distributionRows: sample.distributionRows,
+    revisionRows: sample.revisionRows,
+    distIncludePdf: true,
+    revIncludePdf: true,
+  });
+  const broken = result.allIssues.filter((e) => e.item.msg.includes('#tbl-missing'));
+  assert.equal(broken.length, 1);
+  assert.deepEqual(dedupeIssues([{ msg: 'a', standard: 's' }, { msg: 'a', standard: 's' }, { msg: 'a', standard: 's', lineIdx: 2 }]).length, 2);
+});
+
+test('cover overflow measured on the rendered cover blocks export and names the field (E01 §5.5.5)', () => {
+  const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z').draft!;
+  const base = runDocumentPreflight({
+    cover: sample.cover,
+    sections: sample.sections,
+    distributionRows: sample.distributionRows,
+    revisionRows: sample.revisionRows,
+    distIncludePdf: true,
+    revIncludePdf: true,
+  });
+  assert.equal(addCoverOverflowIssues(base, null), base);
+  assert.equal(addCoverOverflowIssues(base, { titlesOverflow: false, panelOverlap: false }), base);
+  const result = addCoverOverflowIssues(base, { titlesOverflow: true, panelOverlap: true });
+  const added = result.allIssues.filter((e) => e.item.standard === 'E01 §5.5.5');
+  assert.deepEqual(added.map((e) => e.item.fieldId), ['cov-title', 'cov-owner']);
+  assert.ok(added.every((e) => e.sec.type === 'form'));
+});
+
+test('cover checks include the waiver disclosure and field limits', () => {
+  const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z').draft!;
+  const result = runDocumentPreflight({
+    cover: { ...sample.cover, 'cov-waiver': true, 'cov-title': 'T'.repeat(130) },
+    sections: sample.sections,
+    distributionRows: sample.distributionRows,
+    revisionRows: sample.revisionRows,
+    distIncludePdf: true,
+    revIncludePdf: true,
+  });
+  const fields = result.allIssues.map((e) => e.item.fieldId);
+  assert.ok(fields.includes('cov-waiver-id'));
+  assert.ok(fields.includes('cov-waiver-expiry'));
+  assert.ok(fields.includes('cov-title'));
+});
+
+test('export page ranges accept single pages, ranges and comma lists (defect audit L10)', () => {
+  assert.deepEqual(parseExportPageRange('2-3', 7), { valid: true, pages: [2, 3], label: '2–3' });
+  assert.deepEqual(parseExportPageRange(' 2 – 4 ', 7), { valid: true, pages: [2, 3, 4], label: '2–4' });
+  assert.deepEqual(parseExportPageRange('1,3', 7), { valid: true, pages: [1, 3], label: '1, 3' });
+  assert.deepEqual(parseExportPageRange('5-6, 1, 2', 7), { valid: true, pages: [1, 2, 5, 6], label: '1–2, 5–6' });
+  for (const bad of ['', '0', '99', '3-2', 'abc', '1,,3', '1,8']) {
+    assert.equal(parseExportPageRange(bad, 7).valid, false, bad);
+  }
 });
