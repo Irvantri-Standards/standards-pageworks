@@ -138,6 +138,10 @@ Before concluding any task:
 Chat history does not transfer across platforms; Git is the shared memory:
 - **Before leaving a platform mid-task:** Commit WIP to the feature branch and ask the agent to overwrite `HANDOFF.md` (current status, exact next steps, open questions) and append to `DECISIONS.md` if a durable trade-off was decided.
 - **When starting on a new platform:** Pull the branch and read `AGENTS.md`, `HANDOFF.md`, and `DECISIONS.md` before making changes.
+- **Proactive Agent Reminder Rule:** Gently offer a brief 1-line reminder to refresh `HANDOFF.md` (and append to `DECISIONS.md` if relevant) at natural breakpoints—never on every trivial reply:
+  1. Right after a feature, bug fix, or PR is **completed or merged**
+  2. Whenever a **non-obvious architectural, security, or workflow trade-off** is settled in chat *(suggest an ADR in `DECISIONS.md`)*
+  3. After **~4–6 substantive implementation turns** without updating `HANDOFF.md`, or whenever the developer signals pausing, wrapping up, or switching platforms
 
 ### Google AI Studio System Instruction (Copy-Paste Once)
 
@@ -150,8 +154,9 @@ Read AGENTS.md, HANDOFF.md, DECISIONS.md, ARCHITECTURE.md, and DESIGN.md before 
 - Every <button> must include focus-visible:outline (or FOCUS_RING); never use window.alert/confirm/open (use ConfirmDialog).
 - Keep DocumentEditor, PresentationEditor, and src/utils/pdfFinish.ts dynamically imported and #print-export-root a direct child of .pw-print-shell.
 - Keep metadata.json requestFramePermissions empty.
-- Update HANDOFF.md before finishing a session so the next platform has exact context.
+- Proactively remind the developer (1 line) to refresh HANDOFF.md / DECISIONS.md after completing a task, settling a major trade-off, or every ~4-6 substantive edit turns.
 ```
+
 
 
 
