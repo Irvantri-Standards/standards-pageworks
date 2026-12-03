@@ -54,20 +54,25 @@ npm run build         # runs: vite build
 
 ### Unit Tests (`node:test`)
 
-Eight unit test suites exist in `src/utils/`:
+Eleven unit test suites exist in `src/utils/`:
 - `src/utils/workspace.test.ts`
 - `src/utils/workspaceSelection.test.ts`
 - `src/utils/exportFiles.test.ts`
 - `src/utils/storage.test.ts`
 - `src/utils/markdownTable.test.ts`
 - `src/utils/markdownInline.test.ts`
+- `src/utils/crossReferences.test.ts`
+- `src/utils/figures.test.ts`
 - `src/utils/preflight.test.ts`
+- `src/utils/pdfFinish.test.ts`
 - `src/utils/launchpadMorph.test.ts`
 
-Run all unit tests via `package.json`:
+Run all unit tests, static gates, and token drift checks via `package.json`:
 
 ```bash
-npm test              # runs: tsx --test src/utils/*.test.ts
+npm test                            # runs: tsx --test src/utils/*.test.ts
+npm run check:static -- --check-dist  # static checks + < 500 kB chunk budget
+npm run sync:tokens -- --check      # verify irvantri-tokens.css matches irvantri-standards
 ```
 
 ---
@@ -86,7 +91,19 @@ Before concluding any task:
 - [ ] All relevant `src/utils/*.test.ts` tests pass (add/update tests for any changed pure logic).
 - [ ] `npm run lint` (`tsc --noEmit`) passes with 0 errors.
 - [ ] `npm run build` (`vite build`) succeeds cleanly.
-- [ ] Pre-commit static checks pass: zero duplicate JSX `className` attributes, `100%` `focus-visible:outline` button coverage (`D04 §5.2.4` `2px` outline), Heroicons v2.0-only imports in `src/components/Icons.tsx`, and zero orphaned utility exports.
-- [ ] If `package.json` changed, `bun.lock` was regenerated (`npx --yes bun install`) and committed.
+- [ ] `npm run check:static -- --check-dist` passes: zero duplicate JSX `className` attributes, `100%` `focus-visible:outline` button coverage (`D04 §5.2.4` `2px` outline), Heroicons v2.0-only icons, no `window.alert`/`confirm`/`open`, lazy-load boundaries intact, and all JS chunks `< 500 kB`.
+- [ ] If `package.json` dependencies changed, `bun.lock` was regenerated (`npx --yes bun install`) and committed.
 - [ ] For code/UI handoffs, a targeted live website check passed on `https://standards-pageworks.haryirfantri.workers.dev/` after deploy.
 - [ ] Report a clear diff summary of modified/created files.
+
+---
+
+## 6. Agent Skills & Guardrails
+
+- [archify explainer: on-demand]
+- [archify pr: on-demand]
+- **`archify` / `archify-pr`:** Use for internal engineering diagrams, PR walkthroughs, and local Code Analysis only. Never substitute Archify styling for `irvantri-standards` tokens (`AST-D01-02`, `D03`, `D04`). Keep `ARCHIFY_UPDATE_CHECK_DISABLED=1` and `ARCHIFY_UPDATE_NOTICE_DISABLED=1` set.
+- **`modern-web-guidance`:** Use for React 19, modern web platform APIs, WCAG 2.2 AA accessibility, HTML/SVG sanitization (e.g., imported Markdown/HTML and diagram SVGs), and Chromium `@media print` parity on top of `src/styles/irvantri-tokens.css`.
+- **`security-audit`:** Use Guidance mode for focused PR reviews (especially file import parsing, SVG handling, and `localStorage` boundaries) and Full Audit mode only for explicit codebase audits. Keep audit outputs outside this repository (`~/security-audit-skill/...`).
+- **Engineering & verification skills (`domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents`, `verification-before-completion`):** Follow these for pure `src/utils/` module design, behavior-first tests, root-cause debugging, and fresh verification evidence before any completion claim; keep `haryirfantri/irvantri-standards` (`Standards Design/`) authoritative for design tokens and normative output rules (`REC-A04-031`).
+

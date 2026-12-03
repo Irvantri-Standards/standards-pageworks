@@ -1,0 +1,66 @@
+name: Browser E2E verification
+
+# Runs reproducible Playwright Chromium + axe-core WCAG 2.2 AA verification
+# against the built Standards Pageworks SPA (`vite preview`), covering:
+#   - Workspace Home (1280px & 375px reflow, Light / Irvantri / Dark themes)
+#   - Formal Document Editor (A4 preview & accessibility)
+#   - 16:9 Presentation Editor (slide preview & accessibility)
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "index.html"
+      - "package.json"
+      - "vite.config.ts"
+      - "scripts/e2e/**"
+      - ".github/workflows/e2e.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "index.html"
+      - "scripts/e2e/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies & build
+        run: |
+          bun install --frozen-lockfile
+          npm run build
+
+      - name: Install Playwright, axe-core & Chromium
+        run: |
+          npm install --no-save playwright axe-core
+          npx playwright install --with-deps chromium
+
+      - name: Verify Standards Pageworks E2E & WCAG 2.2 AA
+        run: |
+          set -o pipefail
+          node scripts/e2e/verify-pageworks.mjs 2>&1 | tee /tmp/e2e-pageworks.log
+
+      - name: Publish E2E summary
+        if: always()
+        run: |
+          if [ -f /tmp/e2e-pageworks.log ]; then
+            echo "### Standards Pageworks Browser E2E" >> "$GITHUB_STEP_SUMMARY"
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat /tmp/e2e-pageworks.log >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
