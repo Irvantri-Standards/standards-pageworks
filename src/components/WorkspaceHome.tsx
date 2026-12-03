@@ -10,7 +10,6 @@ import {
   cloneWorkspaceItem,
   createSampleFormalDocument,
   createSamplePresentation,
-  parseImportedFilesDetailed,
 } from '../utils/storage';
 import { downloadJsonFile, sanitizeFilenamePart } from '../utils/exportFiles';
 import {
@@ -19,22 +18,19 @@ import {
   WorkspaceSortKey,
 } from '../utils/workspace';
 import {
-  applyMarqueeSelection,
   applyRowSelection,
   clearSelection,
   ExplorerSelectionState,
-  getMarqueeMode,
-  normalizeRect,
   reconcileSelection,
-  rectsIntersect,
   selectAllVisible,
 } from '../utils/workspaceSelection';
+import { useWorkspaceMarquee } from '../hooks/useWorkspaceMarquee';
 import { SelectOption } from './CustomSelect';
 import { ChevronLeftIcon, UploadIcon } from './Icons';
 import { getStatusToneClasses } from './StatusBadge';
 import { WorkspaceContextMenu, WorkspaceRowContextMenu } from './WorkspaceContextMenu';
 import { WorkspaceLaunchpadHeader } from './WorkspaceLaunchpadHeader';
-import { WorkspaceLibraryTable, WorkspaceMarqueeBox } from './WorkspaceLibraryTable';
+import { WorkspaceLibraryTable } from './WorkspaceLibraryTable';
 import { WorkspaceLibraryToolbar } from './WorkspaceLibraryToolbar';
 import { WorkspaceNewMenu } from './WorkspaceNewMenu';
 import { WorkspacePreviewRail } from './WorkspacePreviewRail';
@@ -57,8 +53,6 @@ const STATUS_OPTIONS = [
   { value: 'Sync Required', label: 'Sync Required' },
   { value: 'Deprecated', label: 'Deprecated' },
 ];
-
-const MARQUEE_THRESHOLD_PX = 4;
 
 function isEditableElement(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -83,7 +77,6 @@ export function WorkspaceHome({
   // File-explorer selection & preview rail visibility (decoupled from row three-dot actions)
   const [selection, setSelection] = useState<ExplorerSelectionState>(() => clearSelection());
   const [previewOpen, setPreviewOpen] = useState(false);
-  const [marqueeBox, setMarqueeBox] = useState<WorkspaceMarqueeBox | null>(null);
   const [contextMenu, setContextMenu] = useState<WorkspaceRowContextMenu | null>(null);
 
   const [newMenuOpen, setNewMenuOpen] = useState(false);
@@ -95,9 +88,6 @@ export function WorkspaceHome({
   const newMenuRef = useRef<HTMLDivElement>(null);
   const contextMenuRef = useRef<HTMLDivElement>(null);
   const mainScrollRef = useRef<HTMLElement>(null);
-  const librarySurfaceRef = useRef<HTMLDivElement>(null);
-  const rowElementsRef = useRef<Map<string, HTMLTableRowElement>>(new Map());
-  const marqueeJustFinishedRef = useRef(false);
   const noticeTimerRef = useRef<number | null>(null);
   const dragDepthRef = useRef(0);
 
@@ -241,103 +231,18 @@ export function WorkspaceHome({
   }, [contextMenu]);
 
   // File-explorer marquee drag selection + empty-space click clear
-  const handleLibraryMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
-    const target = e.target as HTMLElement;
-    // Ignore interactions with buttons, links, inputs, or column headers
-    if (target.closest('button, a, input, select, textarea, thead')) return;
-
-    const surfaceEl = librarySurfaceRef.current;
-    if (!surfaceEl) return;
-
-    const originX = e.clientX;
-    const originY = e.clientY;
-    const startedOnRow = Boolean(target.closest('tbody tr'));
-    const baseIds = new Set(effectiveSelection.selectedIds);
-    const mode = getMarqueeMode({
-      ctrlKey: e.ctrlKey,
-      metaKey: e.metaKey,
-      shiftKey: e.shiftKey,
-    });
-
-    let isDraggingMarquee = false;
-
-    const updateMarquee = (clientX: number, clientY: number) => {
-      const surfaceRect = surfaceEl.getBoundingClientRect();
-      const dragRect = normalizeRect(originX, originY, clientX, clientY);
-
-      // Clamp visual box to the visible scroll container viewport
-      const clampedLeft = Math.max(dragRect.left, surfaceRect.left);
-      const clampedTop = Math.max(dragRect.top, surfaceRect.top);
-      const clampedRight = Math.min(dragRect.right, surfaceRect.right);
-      const clampedBottom = Math.min(dragRect.bottom, surfaceRect.bottom);
-
-      setMarqueeBox({
-        left: clampedLeft - surfaceRect.left + surfaceEl.scrollLeft,
-        top: clampedTop - surfaceRect.top + surfaceEl.scrollTop,
-        width: Math.max(0, clampedRight - clampedLeft),
-        height: Math.max(0, clampedBottom - clampedTop),
-      });
-
-      const hitIds: string[] = [];
-      for (const id of visibleIds) {
-        const rowEl = rowElementsRef.current.get(id);
-        if (!rowEl) continue;
-        const rowRect = rowEl.getBoundingClientRect();
-        if (
-          rectsIntersect(dragRect, {
-            left: rowRect.left,
-            top: rowRect.top,
-            right: rowRect.right,
-            bottom: rowRect.bottom,
-          })
-        ) {
-          hitIds.push(id);
-        }
-      }
-
-      const nextIds = applyMarqueeSelection(baseIds, hitIds, mode);
-      setSelection({
-        selectedIds: nextIds,
-        anchorId: hitIds[0] ?? effectiveSelection.anchorId,
-      });
-      if (nextIds.size > 0) setPreviewOpen(true);
-    };
-
-    const onMove = (ev: MouseEvent) => {
-      const dist = Math.hypot(ev.clientX - originX, ev.clientY - originY);
-      if (!isDraggingMarquee && dist >= MARQUEE_THRESHOLD_PX) {
-        isDraggingMarquee = true;
-        document.body.style.userSelect = 'none';
-        window.getSelection()?.removeAllRanges();
-      }
-      if (isDraggingMarquee) {
-        ev.preventDefault();
-        updateMarquee(ev.clientX, ev.clientY);
-      }
-    };
-
-    const onUp = () => {
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseup', onUp);
-      document.body.style.userSelect = '';
-
-      if (isDraggingMarquee) {
-        setMarqueeBox(null);
-        marqueeJustFinishedRef.current = true;
-        window.setTimeout(() => {
-          marqueeJustFinishedRef.current = false;
-        }, 0);
-      } else if (!startedOnRow) {
-        // Plain click on empty library space clears selection and hides right panel
-        setSelection(clearSelection());
-        setPreviewOpen(false);
-      }
-    };
-
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onUp);
-  };
+  const {
+    marqueeBox,
+    librarySurfaceRef,
+    rowElementsRef,
+    marqueeJustFinishedRef,
+    handleLibraryMouseDown,
+  } = useWorkspaceMarquee({
+    visibleIds,
+    effectiveSelection,
+    onSelectionChange: setSelection,
+    onPreviewOpenChange: setPreviewOpen,
+  });
 
   const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement>, id: string) => {
     if (marqueeJustFinishedRef.current) return;
@@ -411,20 +316,26 @@ export function WorkspaceHome({
   };
 
   const handleImportFiles = async (files: FileList | File[]) => {
-    const { items: imported, errors } = await parseImportedFilesDetailed(files, items.length);
-    if (imported.length > 0) {
-      onUpdateItems([...imported, ...items]);
-      setSelection({
-        selectedIds: new Set(imported.map((d) => d.id)),
-        anchorId: imported[0].id,
-      });
-      const baseMsg =
-        imported.length === 1
-          ? `Imported "${imported[0].title}" into local browser library.`
-          : `Imported ${imported.length} items into local browser library.`;
-      showNotice(errors.length > 0 ? `${baseMsg} ${errors[0]}` : baseMsg);
-    } else if (errors.length > 0) {
-      showNotice(`Import failed: ${errors.join(' ')}`);
+    try {
+      const { parseImportedFilesDetailed } = await import('../utils/workspaceImport');
+      const { items: imported, errors } = await parseImportedFilesDetailed(files, items.length);
+      if (imported.length > 0) {
+        onUpdateItems([...imported, ...items]);
+        setSelection({
+          selectedIds: new Set(imported.map((d) => d.id)),
+          anchorId: imported[0].id,
+        });
+        const baseMsg =
+          imported.length === 1
+            ? `Imported "${imported[0].title}" into local browser library.`
+            : `Imported ${imported.length} items into local browser library.`;
+        showNotice(errors.length > 0 ? `${baseMsg} ${errors[0]}` : baseMsg);
+      } else if (errors.length > 0) {
+        showNotice(`Import failed: ${errors.join(' ')}`);
+      }
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : 'Unable to load file importer.';
+      showNotice(`Import failed: ${detail}`);
     }
   };
 

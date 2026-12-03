@@ -12,8 +12,8 @@ import { finishPdfBytes } from './pdfFinish';
 import {
   createSampleFormalDocument,
   createSamplePresentation,
-  parseImportedFiles,
 } from './storage';
+import { parseImportedFiles } from './workspaceImport';
 
 function makeMockFile(name: string, content: string): File {
   return {
