@@ -1,5 +1,10 @@
 import { classifyFigureSrc, parseFigureLine } from './figures';
 import {
+  evaluateTableFit,
+  parseMarkdownTableLines,
+  parseTableCaptionLine,
+} from './markdownTable';
+import {
   DistributionRow,
   DocumentCover,
   DocumentSection,
@@ -260,6 +265,8 @@ export function runDocumentPreflight(params: {
       let tableEndLine = -1;
       let currentTableNum = 0;
       let hasTableCaption = false;
+      let isLandscapeTable = false;
+      let currentTableLines: string[] = [];
       let sawHeaderSep = false;
 
       const finalizeTableCheck = (endIdx: number) => {
@@ -268,7 +275,7 @@ export function runDocumentPreflight(params: {
         for (let k = endIdx + 1; k < lines.length; k++) {
           const t = lines[k].trim();
           if (!t) continue;
-          if (/^Source\s*:/i.test(t)) foundSource = true;
+          if (/^(?:Source|Note)\s*:/i.test(t)) foundSource = true;
           break;
         }
         if (hasTableCaption && !foundSource) {
@@ -279,8 +286,36 @@ export function runDocumentPreflight(params: {
             lineIdx: tableEndLine,
           });
         }
+        const parsedTable = parseMarkdownTableLines(currentTableLines);
+        if (parsedTable) {
+          const fit = evaluateTableFit(parsedTable, {
+            isLandscape: isLandscapeTable,
+            hasSourceLine: foundSource,
+          });
+          if (!fit.fits) {
+            if (fit.reason === 'portrait-width') {
+              items.push({
+                msg: `Table ${currentTableNum} exceeds the 170 mm portrait text block (~${Math.round(
+                  fit.estimatedWidthMm
+                )} mm); add {landscape} to the Table: caption or reduce columns.`,
+                standard: 'E05 §5.4.8',
+                lineIdx: tableStartLine,
+              });
+            } else {
+              items.push({
+                msg: `Landscape Table ${currentTableNum} exceeds the 222 mm × 170 mm rotated region (~${Math.round(
+                  fit.estimatedWidthMm
+                )} × ${Math.round(fit.estimatedHeightMm)} mm); split it into smaller tables.`,
+                standard: 'E05 §5.4.8',
+                lineIdx: tableStartLine,
+              });
+            }
+          }
+        }
         inTable = false;
         hasTableCaption = false;
+        isLandscapeTable = false;
+        currentTableLines = [];
         sawHeaderSep = false;
       };
 
@@ -311,8 +346,10 @@ export function runDocumentPreflight(params: {
           });
         }
 
-        if (/^Table:\s*\S+/i.test(trimmed)) {
+        const parsedCaption = parseTableCaptionLine(trimmed);
+        if (parsedCaption) {
           hasTableCaption = true;
+          isLandscapeTable = parsedCaption.isLandscape;
           continue;
         }
 
@@ -322,8 +359,10 @@ export function runDocumentPreflight(params: {
             globalTableCounter += 1;
             currentTableNum = globalTableCounter;
             tableStartLine = i;
+            currentTableLines = [];
           }
           tableEndLine = i;
+          currentTableLines.push(line);
           const cells = trimmed
             .slice(1, trimmed.endsWith('|') ? -1 : undefined)
             .split('|')
@@ -495,6 +534,7 @@ export function countWordsInText(str: string): number {
 export function stripMarkdownSyntaxForWords(md: string): string {
   return String(md || '')
     .replace(/\{#[A-Za-z0-9_-]+\}/g, '')
+    .replace(/\{landscape\}/gi, '')
     .replace(/\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION|SUMMARY)\]/gi, '')
     .replace(/^```[\w-]*$/gm, '')
     .replace(/^\[\^[^\]]+\]:/gm, '')

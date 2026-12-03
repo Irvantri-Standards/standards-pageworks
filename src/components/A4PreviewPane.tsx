@@ -8,7 +8,15 @@ import {
 } from '../types/pageworks';
 import { tokenizeInlineMarkdown } from '../utils/markdownInline';
 import { parseFigureLine } from '../utils/figures';
-import { parseMarkdownTableLines, TableColumnAlign } from '../utils/markdownTable';
+import {
+  ExpandedA4Page,
+  expandSectionsToA4Pages,
+  LandscapeTableBlock,
+  ParsedMarkdownTable,
+  parseMarkdownTableLines,
+  parseTableCaptionLine,
+  TableColumnAlign,
+} from '../utils/markdownTable';
 import { CustomSelect } from './CustomSelect';
 import { ChevronLeftIcon, ChevronRightIcon, EyeSlashIcon } from './Icons';
 
@@ -83,11 +91,109 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
   });
 }
 
-export function renderMarkdownToA4Nodes(md: string): React.ReactNode[] {
+function renderParsedTableBlock(opts: {
+  key?: string;
+  table: ParsedMarkdownTable;
+  caption: string;
+  tableNum: number;
+  sourceLine: string;
+  compact?: boolean;
+}) {
+  const { key, table, caption, tableNum, sourceLine, compact = false } = opts;
+  const alignClass = (align: TableColumnAlign) =>
+    align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : 'text-left';
+  const cellPad = compact ? 'px-space-2 py-1' : 'px-space-4 py-space-2';
+  const headText = compact
+    ? 'text-[10px] leading-[14px] uppercase tracking-[0.06em] text-text-muted font-bold'
+    : 'text-label-lg text-light-deep font-semibold';
+  const bodyText = compact ? 'text-[11px] leading-[15px]' : 'text-body-md';
+
+  return (
+    <div key={key} className="flex flex-col gap-space-1 mt-space-1 w-full">
+      {caption && (
+        <p className="text-label-sm text-text-muted">
+          <strong className="font-bold text-light-on-surface">Table {tableNum}.</strong>{' '}
+          {caption}
+        </p>
+      )}
+      <div className="border border-border-subtle rounded-sm overflow-hidden">
+        <table className={`w-full border-collapse ${bodyText}`}>
+          <thead>
+            <tr className="bg-light-surface-muted border-b border-border-default">
+              {table.headers.map((header, cIdx) => (
+                <th
+                  key={cIdx}
+                  scope="col"
+                  className={`${cellPad} ${headText} ${alignClass(table.alignments[cIdx])}`}
+                >
+                  {renderInlineMarkdown(header)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, rIdx) => {
+              const isTotalsRow =
+                rIdx === table.rows.length - 1 && /^total\b/i.test((row[0] || '').trim());
+              return (
+                <tr
+                  key={rIdx}
+                  className={
+                    isTotalsRow
+                      ? 'border-t border-border-default font-bold'
+                      : 'border-t border-border-subtle'
+                  }
+                >
+                  {row.map((cell, cIdx) => {
+                    const align = table.alignments[cIdx];
+                    return (
+                      <td
+                        key={cIdx}
+                        className={`${cellPad} text-light-on-surface align-top ${alignClass(
+                          align
+                        )} ${align === 'right' ? 'font-code tabular-nums' : ''}`}
+                      >
+                        {renderInlineMarkdown(cell)}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {sourceLine && <p className="text-label-sm text-text-muted">{sourceLine}</p>}
+    </div>
+  );
+}
+
+function LandscapeTableStage({ landscape }: { landscape: LandscapeTableBlock }) {
+  return (
+    <div className="pw-landscape-table-stage" data-landscape-table-stage="true">
+      <div
+        className="pw-landscape-table-frame"
+        data-landscape-table="true"
+        aria-label={`Landscape Table ${landscape.tableNum}: ${landscape.caption}`}
+      >
+        {renderParsedTableBlock({
+          table: landscape.table,
+          caption: landscape.caption,
+          tableNum: landscape.tableNum,
+          sourceLine: landscape.sourceLine,
+          compact: true,
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function renderMarkdownToA4Nodes(md: string, tableStartIndex = 0): React.ReactNode[] {
   const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
   const nodes: React.ReactNode[] = [];
   let i = 0;
   let blockKey = 0;
+  let tableCounter = tableStartIndex;
   let figureCounter = 0;
 
   while (i < lines.length) {
@@ -167,13 +273,10 @@ export function renderMarkdownToA4Nodes(md: string): React.ReactNode[] {
       continue;
     }
 
-    if (/^Table:\s*/i.test(trimmed) || /^\|.+\|/.test(trimmed)) {
-      let caption = '';
-      if (/^Table:\s*/i.test(trimmed)) {
-        caption = trimmed
-          .replace(/^Table:\s*/i, '')
-          .replace(/\{#[A-Za-z0-9_-]+\}/g, '')
-          .trim();
+    const parsedCap = parseTableCaptionLine(trimmed);
+    if (parsedCap || /^\|.+\|/.test(trimmed)) {
+      const caption = parsedCap ? parsedCap.caption : '';
+      if (parsedCap) {
         i += 1;
         while (i < lines.length && !lines[i].trim()) i += 1;
       }
@@ -185,61 +288,21 @@ export function renderMarkdownToA4Nodes(md: string): React.ReactNode[] {
       let sourceLine = '';
       let look = i;
       while (look < lines.length && !lines[look].trim()) look += 1;
-      if (look < lines.length && /^Source\s*:/i.test(lines[look].trim())) {
+      if (look < lines.length && /^(?:Source|Note)\s*:/i.test(lines[look].trim())) {
         sourceLine = lines[look].trim();
         i = look + 1;
       }
       const parsedTable = parseMarkdownTableLines(rawTableLines);
       if (parsedTable) {
-        const alignClass = (align: TableColumnAlign) =>
-          align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : 'text-left';
+        tableCounter += 1;
         nodes.push(
-          <div key={`blk-${blockKey++}`} className="flex flex-col gap-space-1 mt-space-1">
-            <div className="border border-border-subtle rounded-sm overflow-hidden">
-              {caption && (
-                <div className="px-space-4 py-space-2 bg-light-surface-muted text-label-lg text-light-deep border-b border-border-subtle">
-                  {caption}
-                </div>
-              )}
-              <table className="w-full border-collapse text-body-md">
-                <thead>
-                  <tr className="bg-light-surface-muted/60">
-                    {parsedTable.headers.map((header, cIdx) => (
-                      <th
-                        key={cIdx}
-                        scope="col"
-                        className={`px-space-4 py-space-2 text-label-lg text-light-deep font-semibold ${alignClass(
-                          parsedTable.alignments[cIdx]
-                        )}`}
-                      >
-                        {renderInlineMarkdown(header)}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {parsedTable.rows.map((row, rIdx) => (
-                    <tr key={rIdx} className="border-t border-border-subtle">
-                      {row.map((cell, cIdx) => {
-                        const align = parsedTable.alignments[cIdx];
-                        return (
-                          <td
-                            key={cIdx}
-                            className={`px-space-4 py-space-2 text-light-on-surface align-top ${alignClass(
-                              align
-                            )} ${align === 'right' ? 'font-code text-code-md tabular-nums' : ''}`}
-                          >
-                            {renderInlineMarkdown(cell)}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {sourceLine && <p className="text-label-sm text-text-muted">{sourceLine}</p>}
-          </div>
+          renderParsedTableBlock({
+            key: `blk-${blockKey++}`,
+            table: parsedTable,
+            caption,
+            tableNum: tableCounter,
+            sourceLine,
+          })
         );
       }
       continue;
@@ -401,6 +464,8 @@ export function A4SheetContent({
   distributionRows,
   revisionRows,
   backpageSettings,
+  pageSlice,
+  expandedPages,
 }: {
   sec: DocumentSection;
   sections: DocumentSection[];
@@ -408,6 +473,8 @@ export function A4SheetContent({
   distributionRows: DistributionRow[];
   revisionRows: RevisionRow[];
   backpageSettings: BackpageSettings;
+  pageSlice?: ExpandedA4Page['slice'];
+  expandedPages?: ExpandedA4Page[];
 }) {
   const covTitle = (cover['cov-title'] || 'Untitled Document').trim();
   const covSubtitle = (cover['cov-subtitle'] || '').trim();
@@ -506,19 +573,32 @@ export function A4SheetContent({
   }
 
   if (sec.type === 'prose') {
+    if (pageSlice?.kind === 'landscape-table') {
+      return <LandscapeTableStage landscape={pageSlice.landscape} />;
+    }
     const heading = sec.num ? `${sec.num}. ${sec.label}` : sec.label;
+    const bodyMd = pageSlice?.kind === 'prose' ? pageSlice.markdown : sec.body;
+    const showHeading = pageSlice?.kind === 'prose' ? pageSlice.showSectionHeading : true;
+    const tableStart = pageSlice?.kind === 'prose' ? pageSlice.tableStartIndex : 0;
     return (
       <>
-        <h2 className="font-headline text-headline-lg text-light-deep text-balance">
-          {heading}
-        </h2>
-        {renderMarkdownToA4Nodes(sec.body)}
+        {showHeading && (
+          <h2 className="font-headline text-headline-lg text-light-deep text-balance">
+            {heading}
+          </h2>
+        )}
+        {renderMarkdownToA4Nodes(bodyMd, tableStart)}
       </>
     );
   }
 
   if (sec.type === 'auto') {
     const tocItems = sections.filter((s) => s.group === 'chapters' || s.id === 'appA');
+    const resolvePageNum = (targetId: string, fallback: number) => {
+      if (!expandedPages) return fallback;
+      const found = expandedPages.find((p) => p.sec.id === targetId);
+      return found ? found.pageNum : fallback;
+    };
     return (
       <>
         <h2 className="font-headline text-headline-lg text-light-deep">{sec.label}</h2>
@@ -530,7 +610,7 @@ export function A4SheetContent({
             >
               <span>{s.num ? `${s.num}. ${s.label}` : s.label}</span>
               <span className="font-code text-code-md text-text-muted tabular-nums">
-                p. {sections.indexOf(s) + 1}
+                p. {resolvePageNum(s.id, sections.indexOf(s) + 1)}
               </span>
             </div>
           ))}
@@ -676,16 +756,27 @@ export function A4PreviewPane({
     [sections, distIncludePdf, revIncludePdf, backpageSettings.includeInPdf]
   );
 
+  const expandedPages = useMemo(
+    () => expandSectionsToA4Pages(printableSections),
+    [printableSections]
+  );
+
   const activeSecIndex = Math.max(
     0,
     sections.findIndex((s) => s.id === activeId)
   );
   const activeSec = sections[activeSecIndex];
-  const printableActiveIdx = printableSections.findIndex((s) => s.id === activeId);
+  const activeExpandedPages = useMemo(
+    () => expandedPages.filter((p) => p.sec.id === activeId),
+    [expandedPages, activeId]
+  );
+  const totalPrintablePages = expandedPages.length;
   const pagePosLabel =
-    printableActiveIdx >= 0
-      ? `${printableActiveIdx + 1}/${printableSections.length}`
-      : `—/${printableSections.length}`;
+    activeExpandedPages.length > 1
+      ? `${activeExpandedPages[0].pageNum}–${activeExpandedPages[activeExpandedPages.length - 1].pageNum}/${totalPrintablePages}`
+      : activeExpandedPages.length === 1
+        ? `${activeExpandedPages[0].pageNum}/${totalPrintablePages}`
+        : `—/${totalPrintablePages}`;
 
   const availableW = Math.max(180, viewportWidth - 32);
   const cols = previewMode === 'spread' ? 2 : 1;
@@ -704,16 +795,17 @@ export function A4PreviewPane({
     covStatus === 'Draft' ? 'Draft — Not for distribution' : `${covStatus} — Controlled Document`;
 
   const renderStage = (
-    sec: DocumentSection,
-    pageIdx: number,
+    page: ExpandedA4Page,
     totalCount: number,
     interactive: boolean
   ) => {
+    const { sec, pageNum, pageKey, slice } = page;
     const isActive = sec.id === activeId;
     return (
       <div
-        key={sec.id}
+        key={pageKey}
         data-preview-sec={sec.id}
+        data-preview-page={pageNum}
         role={interactive ? 'button' : undefined}
         tabIndex={interactive ? 0 : undefined}
         onClick={interactive ? () => onSelectSection(sec.id) : undefined}
@@ -733,7 +825,7 @@ export function A4PreviewPane({
         } ${interactive && isActive ? 'ring-2 ring-light-primary dark:ring-dark-primary' : ''}`}
       >
         <article
-          aria-label={`A4 page ${pageIdx + 1} preview`}
+          aria-label={`A4 page ${pageNum} preview`}
           style={{ transform: `scale(${scale})` }}
           className="a4-sheet bg-light-surface text-light-on-surface border border-border-default p-space-12 flex flex-col gap-space-6"
         >
@@ -749,7 +841,7 @@ export function A4PreviewPane({
               {metaText}
             </span>
           </div>
-          <div className="flex-1 flex flex-col gap-space-4 overflow-hidden">
+          <div className="flex-1 flex flex-col gap-space-4 overflow-hidden min-h-0">
             <A4SheetContent
               sec={sec}
               sections={sections}
@@ -757,12 +849,14 @@ export function A4PreviewPane({
               distributionRows={distributionRows}
               revisionRows={revisionRows}
               backpageSettings={backpageSettings}
+              pageSlice={slice}
+              expandedPages={expandedPages}
             />
           </div>
           <div className="pt-space-3 border-t border-border-subtle flex items-center justify-between text-text-muted">
             <span className="text-label-sm">{footerStatusText}</span>
             <span className="font-code text-code-md tabular-nums">
-              Page {pageIdx + 1} of {totalCount}
+              Page {pageNum} of {totalCount}
             </span>
           </div>
         </article>
@@ -838,9 +932,9 @@ export function A4PreviewPane({
           <span
             id="status-page-pos"
             title={
-              printableActiveIdx >= 0
-                ? `Page ${printableActiveIdx + 1} of ${printableSections.length}`
-                : `Excluded from PDF (${printableSections.length} printable pages)`
+              activeExpandedPages.length > 0
+                ? `Page ${pagePosLabel.split('/')[0]} of ${totalPrintablePages}`
+                : `Excluded from PDF (${totalPrintablePages} printable pages)`
             }
             className="pl-space-2 font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
           >
@@ -892,8 +986,8 @@ export function A4PreviewPane({
             }
           >
             {previewMode === 'scroll' || previewMode === 'spread' ? (
-              printableSections.map((sec, idx) =>
-                renderStage(sec, idx, printableSections.length, true)
+              expandedPages.map((page) =>
+                renderStage(page, totalPrintablePages, true)
               )
             ) : activeSec && !isSectionIncluded(activeSec) ? (
               <div className="w-full max-w-[320px] p-space-6 bg-light-surface border border-border-subtle rounded-md text-center flex flex-col items-center gap-space-2 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
@@ -905,8 +999,10 @@ export function A4PreviewPane({
                   Enable “Include in PDF” in the editor panel to print this section.
                 </p>
               </div>
-            ) : activeSec ? (
-              renderStage(activeSec, activeSecIndex, sections.length, false)
+            ) : activeExpandedPages.length > 0 ? (
+              activeExpandedPages.map((page) =>
+                renderStage(page, totalPrintablePages, false)
+              )
             ) : null}
           </div>
         </div>
