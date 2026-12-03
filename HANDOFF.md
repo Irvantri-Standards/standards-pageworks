@@ -5,25 +5,24 @@
 > Macro milestones live in [`ROADMAP.md`](./ROADMAP.md); durable architectural trade-offs live in [`DECISIONS.md`](./DECISIONS.md).
 
 - **Last Updated:** 2026-12-03
-- **Active Branch / PR:** `main` (clean; latest merged PR #8 `b7b6f10`)
-- **Current Status:** Idle — engineering automation, CI/E2E gates, Cloudflare deploy-ready smoke check, multi-platform shims, and 4 repo-local skills are all live on `main`.
+- **Active Branch / PR:** `main` (clean; latest merged PR #10 `dcf3e33`; upstream `irvantri-standards` `main` at `17d13b9` / `Library-Index.md v2.1.1`)
+- **Current Status:** Idle — all cross-repo tooling, CI/E2E/live-smoke gates, multi-platform shims, 4 repo-local skills, and upstream `irvantri-standards` references + Google Drive mirror are synced and verified.
 
 ## Recently Completed
-- PR #3 (`8324031`): Added `CI`, `Browser E2E verification`, `scripts/check-static.mjs`, `scripts/sync-tokens.mjs`, `src/utils/pdfFinish.test.ts`, `CLAUDE.md`, `CODEOWNERS`, `dependabot.yml`, PR template.
-- PR #6 (`663e933`): Enabled TypeScript `strict: true`, added `dist/build-info.json` + `.github/workflows/live-smoke.yml` Cloudflare deploy-ready wait gate, Chromium `@media print` A4/Press/16:9 PDF geometry E2E checks, `.github/workflows/token-drift.yml`, `src/utils/theme.test.ts`, `npm run check`, and `tests/fixtures/`.
-- PR #7 (`e1dde72`): Added `GEMINI.md`, `AGENTS.md §7` (4-platform protocol + Google AI Studio System Instruction), `metadata.json` guard, and `bun.lock` CI remediation hint.
-- PR #8 (`b7b6f10`): Added 4 repo-local skills in `.agents/skills/` (symlinked to `.claude/skills/`): `ai-studio-pr-handoff`, `add-normative-rule`, `sync-standards-tokens`, `verify-print-and-deploy`.
+- **`standards-pageworks` PR #3–#10 (`8324031`..`dcf3e33`):** CI (`bun --frozen-lockfile`, strict `tsc`, 58/58 unit tests across 12 suites, `check-static`), Playwright + `axe-core` + `@media print` E2E, `dist/build-info.json` + `live-smoke.yml` Cloudflare deploy-ready wait gate, `token-drift.yml`, `CLAUDE.md`/`GEMINI.md` shims + AI Studio protocol, 4 repo-local skills (`.agents/skills/` + `.claude/skills` symlink), `HANDOFF.md`/`DECISIONS.md` + proactive reminder rule, and `.archify/` in `.gitignore`.
+- **`irvantri-standards` PR #42, #43, #45, #46 (`f35aef6`..`17d13b9`):** Added `GEMINI.md`, unified `.agents/skills/` + `.claude/skills` symlink + `test_agent_shims.py`, updated all active Standards Pageworks links (`E01 v2.7.1`, `E04 v2.4.1`, `PUB-01`–`PUB-04`, `REC-A03-001`, `README.md`, `browser-e2e.yml`, `REC-A04-033`, `Library-Index.md v2.1.1`), merged Dependabot PRs, and published to Google Drive (`0` drift).
 
 ## Next Recommended Task
 - **M7-05D — Normative Diagram SVG Preset & Validation (`E05 §5.6.4`, `B05 §5.2.1`):**
-  1. Use the `add-normative-rule` repo skill (`.agents/skills/add-normative-rule/SKILL.md`).
+  1. Follow `.agents/skills/add-normative-rule/SKILL.md`.
   2. Start from `tests/fixtures/sample-diagram.svg` (already committed).
-  3. Build pure SVG validation/sanitization & styling preset logic in `src/utils/` with `node:test` unit tests first (enforce `1.5 px` `#5F6C7E` stroke, `4 px` radius on `#FFFFFF`, optional `#092B55` emphasized node, plus strict XSS/script/event-handler sanitization).
+  3. Implement pure SVG validation/sanitization & styling preset logic in `src/utils/` with `node:test` unit tests first (`1.5 px` `#5F6C7E` stroke, `4 px` radius on `#FFFFFF`, optional `#092B55` emphasized node, plus strict XSS/script/event-handler sanitization).
   4. Wire into Document Editor figure insertion, `preflight.ts`, and verify preview + `#print-export-root` parity via `npm run check`.
 
 ## Verification Baseline
-- `npm run check`: passing (`tsc --strict` 0 errors, 58/58 unit tests across 12 suites, 4 JS chunks `< 500 kB`, 116 buttons with 100% `focus-visible:outline`).
-- Live production (`https://standards-pageworks.haryirfantri.workers.dev/`): verified via `live-smoke.yml` (`build-info.json` SHA gate + Playwright + `axe-core` WCAG 2.2 AA + `@media print` PDF geometry).
+- `npm run check`: passing (`tsc --strict` 0 errors, 58/58 unit tests across 12 suites, 4 JS chunks `< 500 kB`, 116 buttons with 100% `focus-visible:outline`, 4 repo skills).
+- Upstream token parity: `npm run sync:tokens -- --check` green (`AST-D01-02`, `D01 v1.3`).
+- Live production (`https://standards-pageworks.haryirfantri.workers.dev/`): verified via `live-smoke.yml` (`build-info.json` SHA gate + Playwright + `axe-core` WCAG 2.2 AA + `@media print` A4/Press/16:9 PDF geometry).
 
 ## Open Questions / Gotchas
-- None currently open. Remember to always sync Google AI Studio changes via a feature branch → PR so CI validates `bun.lock` before Cloudflare deploys.
+- None currently open. Always sync Google AI Studio changes via a feature branch → PR so CI verifies `bun.lock`, icons, and static checks before Cloudflare deploys.
