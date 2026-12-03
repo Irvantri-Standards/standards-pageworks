@@ -107,6 +107,7 @@ test('findRasterFiguresInSections detects PNG/JPEG but ignores vector SVG (E05 Â
       label: 'Architecture',
       num: '1',
       type: 'prose',
+      group: 'chapters',
       body: '![Vector](data:image/svg+xml;base64,PHN2Zz4=)\nFigure: Vector diagram\n\n![Photo](data:image/png;base64,AAAA)\nFigure: Site photo',
     },
   ];
