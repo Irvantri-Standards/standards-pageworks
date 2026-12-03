@@ -103,60 +103,6 @@ export function filterAndSortWorkspaceItems(
   });
 }
 
-export interface WorkspacePanelPrefs {
-  leftAutoHide: boolean;
-  leftWidth: number;
-}
-
-export const WORKSPACE_PANEL_PREFS_KEY = 'pageworks.workspace.panelPrefs.v1';
-export const DEFAULT_LEFT_RAIL_WIDTH = 228;
-export const MIN_LEFT_RAIL_WIDTH = 200;
-export const MAX_LEFT_RAIL_WIDTH = 360;
-
-export function clampLeftRailWidth(width: number): number {
-  if (!Number.isFinite(width)) return DEFAULT_LEFT_RAIL_WIDTH;
-  return Math.max(MIN_LEFT_RAIL_WIDTH, Math.min(MAX_LEFT_RAIL_WIDTH, Math.round(width)));
-}
-
-export function parseWorkspacePanelPrefs(raw: string | null): WorkspacePanelPrefs {
-  if (!raw) {
-    return { leftAutoHide: false, leftWidth: DEFAULT_LEFT_RAIL_WIDTH };
-  }
-  try {
-    const parsed = JSON.parse(raw);
-    return {
-      leftAutoHide: Boolean(parsed?.leftAutoHide),
-      leftWidth: clampLeftRailWidth(Number(parsed?.leftWidth)),
-    };
-  } catch {
-    return { leftAutoHide: false, leftWidth: DEFAULT_LEFT_RAIL_WIDTH };
-  }
-}
-
-export function loadWorkspacePanelPrefs(): WorkspacePanelPrefs {
-  try {
-    if (typeof localStorage === 'undefined') {
-      return { leftAutoHide: false, leftWidth: DEFAULT_LEFT_RAIL_WIDTH };
-    }
-    return parseWorkspacePanelPrefs(localStorage.getItem(WORKSPACE_PANEL_PREFS_KEY));
-  } catch {
-    return { leftAutoHide: false, leftWidth: DEFAULT_LEFT_RAIL_WIDTH };
-  }
-}
-
-export function saveWorkspacePanelPrefs(prefs: WorkspacePanelPrefs): void {
-  try {
-    if (typeof localStorage === 'undefined') return;
-    const normalized: WorkspacePanelPrefs = {
-      leftAutoHide: Boolean(prefs.leftAutoHide),
-      leftWidth: clampLeftRailWidth(prefs.leftWidth),
-    };
-    localStorage.setItem(WORKSPACE_PANEL_PREFS_KEY, JSON.stringify(normalized));
-  } catch {
-    // Ignore storage quota or private-mode errors
-  }
-}
-
 export function computeLibraryStats(items: WorkspaceItem[]) {
   let formalCount = 0;
   let deckCount = 0;

@@ -5,12 +5,9 @@ import {
   createSamplePresentation,
 } from './storage';
 import {
-  clampLeftRailWidth,
   computeLibraryStats,
-  DEFAULT_LEFT_RAIL_WIDTH,
   filterAndSortWorkspaceItems,
   getWorkspaceItemSummary,
-  parseWorkspacePanelPrefs,
 } from './workspace';
 
 test('filterAndSortWorkspaceItems filters by mode, status, query, and sorts reliably', () => {
@@ -84,19 +81,3 @@ test('getWorkspaceItemSummary and computeLibraryStats compute real preflight and
   assert.equal(stats.statusCounts.Draft, 0);
 });
 
-test('parseWorkspacePanelPrefs clamps widths and handles malformed storage safely', () => {
-  assert.deepEqual(parseWorkspacePanelPrefs(null), {
-    leftAutoHide: false,
-    leftWidth: DEFAULT_LEFT_RAIL_WIDTH,
-  });
-  assert.deepEqual(parseWorkspacePanelPrefs('not-json'), {
-    leftAutoHide: false,
-    leftWidth: DEFAULT_LEFT_RAIL_WIDTH,
-  });
-  assert.deepEqual(
-    parseWorkspacePanelPrefs(JSON.stringify({ leftAutoHide: true, leftWidth: 500 })),
-    { leftAutoHide: true, leftWidth: 360 }
-  );
-  assert.equal(clampLeftRailWidth(120), 200);
-  assert.equal(clampLeftRailWidth(Number.NaN), DEFAULT_LEFT_RAIL_WIDTH);
-});
