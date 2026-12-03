@@ -119,3 +119,25 @@ test('finishPdfBytes rejects non-PDF byte payloads', async () => {
     /Failed to parse PDF|No PDF header found/i
   );
 });
+
+test('finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs (H5)', async () => {
+  const mm = 72 / 25.4;
+  const pressDoc = await PDFDocument.create();
+  pressDoc.addPage([230 * mm, 317 * mm]);
+  const finished = await finishPdfBytes(await pressDoc.save(), { title: 'Press Sheet' });
+
+  const reloaded = await PDFDocument.load(finished, { updateMetadata: false });
+  const page = reloaded.getPages()[0];
+  const trim = page.getTrimBox();
+  const bleed = page.getBleedBox();
+
+  assert.ok(Math.abs(trim.x - 10 * mm) < 0.1, `TrimBox x=${trim.x}`);
+  assert.ok(Math.abs(trim.y - 10 * mm) < 0.1, `TrimBox y=${trim.y}`);
+  assert.ok(Math.abs(trim.width - 210 * mm) < 0.1, `TrimBox width=${trim.width}`);
+  assert.ok(Math.abs(trim.height - 297 * mm) < 0.1, `TrimBox height=${trim.height}`);
+
+  assert.ok(Math.abs(bleed.x - 7 * mm) < 0.1, `BleedBox x=${bleed.x}`);
+  assert.ok(Math.abs(bleed.y - 7 * mm) < 0.1, `BleedBox y=${bleed.y}`);
+  assert.ok(Math.abs(bleed.width - 216 * mm) < 0.1, `BleedBox width=${bleed.width}`);
+  assert.ok(Math.abs(bleed.height - 303 * mm) < 0.1, `BleedBox height=${bleed.height}`);
+});

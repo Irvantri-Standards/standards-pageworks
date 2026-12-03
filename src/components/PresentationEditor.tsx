@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ConfirmDialogConfig,
   DocumentStatus,
@@ -8,7 +8,11 @@ import {
   SlideLayoutKind,
   ThemeMode,
 } from '../types/pageworks';
-import { countWordsInText, runPresentationPreflight } from '../utils/preflight';
+import {
+  addSlideOverflowIssues,
+  countWordsInText,
+  runPresentationPreflight,
+} from '../utils/preflight';
 import { formatTimestamp, savePresentationItem } from '../utils/storage';
 import { getThemeTooltip } from '../utils/theme';
 import { useCompactViewport } from '../hooks/useCompactViewport';
@@ -27,7 +31,7 @@ import {
 } from './Icons';
 import { PresentationExportDialog } from './PresentationExportDialog';
 import { PresentationOutlineRail, SlideMenuAction } from './PresentationOutlineRail';
-import { SlideSheetBody } from './SlideSheetBody';
+import { SlideSheetFrame } from './SlideSheetFrame';
 import { StatusBadge } from './StatusBadge';
 
 interface PresentationEditorProps {
@@ -82,6 +86,8 @@ export function PresentationEditor({
   const [previewWidth, setPreviewWidth] = useState(400);
 
   const previewViewportRef = useRef<HTMLDivElement>(null);
+  const slideMeasurerRef = useRef<HTMLDivElement>(null);
+  const [overflowSlideIds, setOverflowSlideIds] = useState<string[]>([]);
 
   const skipNextSyncRef = useRef(true);
 
@@ -128,6 +134,37 @@ export function PresentationEditor({
     return () => window.removeEventListener('keydown', onKey);
   }, [paletteOpen, compactDrawer]);
 
+  // Measure every slide at true 960 × 540 px so wrapped text that overflows the
+  // 16:9 frame raises a blocking E04 §5.2.3 preflight check (defect audit H4).
+  useLayoutEffect(() => {
+    let cancelled = false;
+    const measureSlides = () => {
+      const root = slideMeasurerRef.current;
+      if (!root || cancelled) return;
+      const overflowing: string[] = [];
+      root.querySelectorAll<HTMLElement>('[data-slide-measure-id]').forEach((sheet) => {
+        const id = sheet.getAttribute('data-slide-measure-id');
+        if (!id) return;
+        const body = sheet.querySelector<HTMLElement>('[data-slide-body]');
+        const bodyOverflows = body ? body.scrollHeight > body.clientHeight + 2 : false;
+        const sheetOverflows = sheet.scrollHeight > sheet.clientHeight + 2;
+        if (bodyOverflows || sheetOverflows) {
+          overflowing.push(id);
+        }
+      });
+      setOverflowSlideIds((prev) =>
+        prev.length === overflowing.length && prev.every((id, idx) => id === overflowing[idx])
+          ? prev
+          : overflowing
+      );
+    };
+    measureSlides();
+    document.fonts?.ready?.then(measureSlides);
+    return () => {
+      cancelled = true;
+    };
+  }, [deck]);
+
   const updateDeck = (updater: (prev: PresentationDraft) => PresentationDraft) => {
     setDeck((prev) => ({
       ...updater(prev),
@@ -138,7 +175,11 @@ export function PresentationEditor({
   const renumberSlides = (slides: SlideItem[]): SlideItem[] =>
     slides.map((s, idx) => ({ ...s, num: idx + 1 }));
 
-  const slideChecksMap = useMemo(() => runPresentationPreflight(deck), [deck]);
+  const baseSlideChecksMap = useMemo(() => runPresentationPreflight(deck), [deck]);
+  const slideChecksMap = useMemo(
+    () => addSlideOverflowIssues(baseSlideChecksMap, deck.slides, new Set(overflowSlideIds)),
+    [baseSlideChecksMap, deck.slides, overflowSlideIds]
+  );
 
   const allIssues = useMemo(() => {
     const out: { slide: SlideItem; issue: PreflightIssue }[] = [];
@@ -827,38 +868,35 @@ export function PresentationEditor({
                     isSelected ? 'ring-2 ring-light-primary dark:ring-dark-primary' : ''
                   }`}
                 >
-                  <article
+                  <SlideSheetFrame
+                    slide={slide}
+                    deck={deck}
+                    totalSlides={deck.slides.length}
                     style={{ transform: `scale(${slideScale})` }}
-                    className="slide-sheet bg-light-surface text-light-on-surface border border-border-default p-space-12 flex flex-col gap-space-6"
-                  >
-                    <div className="flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle">
-                      <div className="flex items-center gap-space-2 shrink-0">
-                        <span className="w-2.5 h-2.5 rounded-none bg-brand-accent shrink-0" />
-                        <span className="text-label-lg text-light-deep whitespace-nowrap">
-                          Irvantri Standards
-                        </span>
-                      </div>
-                      <span className="font-code text-code-md text-text-muted tabular-nums min-w-0 truncate text-right">
-                        {deck.code} · {slide.layout}
-                      </span>
-                    </div>
-
-                    <SlideSheetBody slide={slide} deck={deck} />
-
-                    <div className="pt-space-3 border-t border-border-subtle flex items-center justify-between text-text-muted">
-                      <span className="text-label-sm">
-                        {slide.footerNote || deck.owner || 'Irvantri Standards'}
-                      </span>
-                      <span className="font-code text-code-md tabular-nums">
-                        Slide {slide.num} of {deck.slides.length}
-                      </span>
-                    </div>
-                  </article>
+                    className="border border-border-default"
+                  />
                 </div>
               );
             })}
           </div>
         </aside>
+      </div>
+
+      {/* Off-screen true-size 16:9 slide measurer for E04 §5.2.3 overflow checks */}
+      <div
+        ref={slideMeasurerRef}
+        aria-hidden="true"
+        className="pw-flow-measurer pw-flow-measurer--slide"
+      >
+        {deck.slides.map((slide) => (
+          <SlideSheetFrame
+            key={slide.id}
+            slide={slide}
+            deck={deck}
+            totalSlides={deck.slides.length}
+            measureId={slide.id}
+          />
+        ))}
       </div>
 
       {paletteOpen && (

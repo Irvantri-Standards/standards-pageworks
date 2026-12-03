@@ -327,6 +327,8 @@ dialog::backdrop {
 .pw-flow-measurer .pw-doc-page--main .pw-doc-body { position: relative; inset: auto; top: 0; left: 0; width: 170mm; height: auto; overflow: visible; }
 /* The cover is measured at true A4 size so its title box and panel keep their real geometry (E01 §5.5.5) */
 .pw-flow-measurer .pw-doc-page.pw-doc-page--cover { width: 210mm; height: 297mm; }
+/* Slides are measured at true 960 × 540 px 16:9 geometry (E04 §5.2.3) */
+.pw-flow-measurer--slide { width: 960px; }
 
 /* Headings (E05 §5.2.2, §5.2.3): numbers in Brand Primary with a 2 mm gap */
 .pw-doc-h1, .pw-doc-h2, .pw-doc-h3, .pw-doc-h4, .pw-doc-front-h { font-family: var(--is-font-family-display); line-height: 1.2; break-after: avoid; }
@@ -938,6 +940,75 @@ html[data-theme="irvantri"] .pw-lp {
   background-color: rgba(102, 178, 255, 0.75);
 }
 
+/* Press crop marks (3 mm offset outside 210 × 297 mm trim on a 230 × 317 mm sheet, E03 §5.1.4) */
+.pw-press-marks {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.pw-cm {
+  position: absolute;
+  background: #000000;
+}
+
+.pw-cm-tl-h { left: 2mm; top: 10mm; width: 5mm; height: 0.2mm; }
+.pw-cm-tl-v { left: 10mm; top: 2mm; width: 0.2mm; height: 5mm; }
+.pw-cm-tr-h { right: 2mm; top: 10mm; width: 5mm; height: 0.2mm; }
+.pw-cm-tr-v { right: 10mm; top: 2mm; width: 0.2mm; height: 5mm; }
+.pw-cm-bl-h { left: 2mm; bottom: 10mm; width: 5mm; height: 0.2mm; }
+.pw-cm-bl-v { left: 10mm; bottom: 2mm; width: 0.2mm; height: 5mm; }
+.pw-cm-br-h { right: 2mm; bottom: 10mm; width: 5mm; height: 0.2mm; }
+.pw-cm-br-v { right: 10mm; bottom: 2mm; width: 0.2mm; height: 5mm; }
+
+/* On-screen Press Preview (E01 §5.5.7) uses identical 230 × 317 mm geometry */
+.pw-press-preview .pw-doc-page {
+  width: 230mm;
+  height: 317mm;
+  background: #FFFFFF;
+}
+
+.pw-press-preview .pw-press-marks {
+  display: block;
+}
+
+.pw-press-preview .pw-doc-trim {
+  inset: 10mm;
+  overflow: visible;
+}
+
+.pw-press-preview .pw-doc-spine {
+  left: -3mm;
+  top: -3mm;
+  bottom: -3mm;
+  width: 7mm;
+}
+
+.pw-press-preview .pw-doc-spine > .pw-deep {
+  height: 228.72mm;
+}
+
+.pw-press-preview .pw-doc-spine > .pw-accent {
+  top: 228.72mm;
+}
+
+.pw-press-preview .pw-doc-edge {
+  top: -3mm;
+  left: -3mm;
+  right: -3mm;
+  height: 5mm;
+}
+
+.pw-press-preview .pw-doc-edge > .pw-accent {
+  width: 53.4mm;
+}
+
+.pw-press-preview .pw-doc-edge > .pw-deep {
+  left: 53.4mm;
+}
+
 @media print {
   html,
   body,
@@ -990,17 +1061,20 @@ html[data-theme="irvantri"] .pw-lp {
     box-sizing: border-box !important;
   }
 
-  /* Press: 3 mm Bleed on every side; the trim sits 3 mm in and the spine and edge strip bleed off */
+  /* Press (E01 §5.3.4 / E03 §5.1.4): 230 × 317 mm sheet (A4 trim inset 10 mm, 3 mm bleed, 3 mm-offset crop marks, no trim outline) */
   html.pw-print-doc-press #print-export-root .pw-print-a4 {
-    width: 216mm !important;
-    height: 303mm !important;
+    width: 230mm !important;
+    height: 317mm !important;
     padding: 0 !important;
-    outline: 0.25mm dashed #94A3B8;
-    outline-offset: -3mm;
+    background: #FFFFFF !important;
+  }
+
+  html.pw-print-doc-press #print-export-root .pw-press-marks {
+    display: block !important;
   }
 
   html.pw-print-doc-press #print-export-root .pw-doc-trim {
-    inset: 3mm;
+    inset: 10mm;
     overflow: visible;
   }
 
@@ -1038,6 +1112,7 @@ html[data-theme="irvantri"] .pw-lp {
     width: 960px !important;
     height: 540px !important;
     box-sizing: border-box !important;
+    overflow: hidden !important;
   }
 
   #print-export-root .pw-landscape-table-frame {

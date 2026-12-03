@@ -60,7 +60,7 @@ test('buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded
 
 test('getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck', () => {
   assert.equal(getDynamicPageCss('doc'), '@page { size: A4 portrait; margin: 0; }');
-  assert.equal(getDynamicPageCss('doc-press'), '@page { size: 216mm 303mm; margin: 0; }');
+  assert.equal(getDynamicPageCss('doc-press'), '@page { size: 230mm 317mm; margin: 0; }');
   assert.equal(getDynamicPageCss('deck'), '@page { size: 960px 540px; margin: 0; }');
 });
 
@@ -221,7 +221,7 @@ test('triggerScopedPrint retains print class and style until afterprint fires, t
     assert.equal(classes.has('pw-print-doc-press'), true);
     const styleEl = mockDocument.getElementById('pw-dynamic-page-style');
     assert.ok(styleEl);
-    assert.equal(styleEl.textContent, '@page { size: 216mm 303mm; margin: 0; }');
+    assert.equal(styleEl.textContent, '@page { size: 230mm 317mm; margin: 0; }');
     assert.equal(printCalls, 0);
 
     // Flush both animation frames

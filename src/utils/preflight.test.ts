@@ -3,14 +3,16 @@ import assert from 'node:assert/strict';
 import {
   addCoverOverflowIssues,
   addPageOverflowIssues,
+  addSlideOverflowIssues,
   dedupeIssues,
   isValidCalendarIsoDate,
   parseExportPageRange,
   runDocumentPreflight,
+  runPresentationPreflight,
 } from './preflight';
 import { expandSectionsToA4Pages, getFlowKey } from './markdownTable';
 import { encodeSvgDataUri } from './diagramSvg';
-import { createSampleFormalDocument } from './storage';
+import { createSampleFormalDocument, createSamplePresentation } from './storage';
 
 test('isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days', () => {
   assert.equal(isValidCalendarIsoDate('2026-11-30'), true);
@@ -336,3 +338,18 @@ test('export page ranges accept single pages, ranges and comma lists (defect aud
     assert.equal(parseExportPageRange(bad, 7).valid, false, bad);
   }
 });
+
+test('measured 16:9 slide overflow adds a blocking E04 §5.2.3 issue even under 12 lines (defect audit H4)', () => {
+  const sample = createSamplePresentation('2026-12-01T10:00:00.000Z').presentation!;
+  const base = runPresentationPreflight(sample);
+  assert.equal(addSlideOverflowIssues(base, sample.slides, new Set()), base);
+  const target = sample.slides[sample.slides.length - 1];
+  const merged = addSlideOverflowIssues(base, sample.slides, new Set([target.id]));
+  const issues = merged.get(target.id) || [];
+  assert.ok(
+    issues.some((it) => it.standard === 'E04 §5.2.3' && it.msg.includes(`Slide ${target.num}`)),
+    'expected blocking E04 §5.2.3 slide overflow issue'
+  );
+  assert.equal((merged.get(sample.slides[0].id) || []).length, (base.get(sample.slides[0].id) || []).length);
+});
+
