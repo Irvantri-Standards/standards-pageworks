@@ -1,10 +1,7 @@
 name: Browser E2E verification
 
-# Runs reproducible Playwright Chromium + axe-core WCAG 2.2 AA verification
-# against the built Standards Pageworks SPA (`vite preview`), covering:
-#   - Workspace Home (1280px & 375px reflow, Light / Irvantri / Dark themes)
-#   - Formal Document Editor (A4 preview & accessibility)
-#   - 16:9 Presentation Editor (slide preview & accessibility)
+# Runs reproducible Playwright Chromium + axe-core WCAG 2.2 AA + @media print verification
+# against the built Standards Pageworks SPA (`vite preview`).
 
 on:
   pull_request:
@@ -13,13 +10,16 @@ on:
       - "index.html"
       - "package.json"
       - "vite.config.ts"
+      - "tests/fixtures/**"
       - "scripts/e2e/**"
+      - "scripts/write-build-info.mjs"
       - ".github/workflows/e2e.yml"
   push:
     branches: [main]
     paths:
       - "src/**"
       - "index.html"
+      - "tests/fixtures/**"
       - "scripts/e2e/**"
   workflow_dispatch:
 
@@ -31,9 +31,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
 
@@ -50,7 +50,7 @@ jobs:
           npm install --no-save playwright axe-core
           npx playwright install --with-deps chromium
 
-      - name: Verify Standards Pageworks E2E & WCAG 2.2 AA
+      - name: Verify Standards Pageworks E2E, WCAG 2.2 AA & @media print
         run: |
           set -o pipefail
           node scripts/e2e/verify-pageworks.mjs 2>&1 | tee /tmp/e2e-pageworks.log
