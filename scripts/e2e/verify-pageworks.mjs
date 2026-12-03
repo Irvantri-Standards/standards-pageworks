@@ -87,10 +87,11 @@ async function assertNoHorizontalOverflow(page, label) {
   console.log(`PASS [reflow] ${label}: 0px horizontal overflow`);
 }
 
+const viteBin = path.join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js');
 const server = spawn(
-  process.platform === 'win32' ? 'npx.cmd' : 'npx',
-  ['vite', 'preview', '--port', String(PORT), '--host', '127.0.0.1', '--strictPort'],
-  { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] }
+  process.execPath,
+  [viteBin, 'preview', '--port', String(PORT), '--host', '127.0.0.1', '--strictPort'],
+  { cwd: ROOT, stdio: 'ignore' }
 );
 
 let browser;
