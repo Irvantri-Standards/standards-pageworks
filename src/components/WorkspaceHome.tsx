@@ -720,7 +720,11 @@ export function WorkspaceHome({
                 role="menu"
                 aria-label="Create new"
                 className={`absolute ${
-                  align === 'right' ? 'right-0' : 'left-0'
+                  align === 'right'
+                    ? 'right-0'
+                    : align === 'left'
+                      ? 'left-0'
+                      : 'left-1/2 -translate-x-1/2'
                 } top-full mt-1 w-64 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 z-40 flex flex-col gap-0.5 text-left`}
               >
                 <p className="px-space-2 pt-space-1 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">

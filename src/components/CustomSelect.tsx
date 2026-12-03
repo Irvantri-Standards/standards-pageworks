@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { CheckIcon, ChevronDownIcon } from './Icons';
 
 export interface SelectOption {
@@ -44,8 +44,10 @@ export function CustomSelect({
 }: CustomSelectProps) {
   const [open, setOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [shiftX, setShiftX] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const listboxRef = useRef<HTMLUListElement>(null);
   const generatedId = useId();
   const listboxId = `${triggerId || generatedId}-listbox`;
 
@@ -56,6 +58,28 @@ export function CustomSelect({
     const idx = options.findIndex((o) => o.value === value);
     if (idx >= 0) setActiveIdx(idx);
   }, [value, options]);
+
+  useLayoutEffect(() => {
+    if (!open) {
+      setShiftX(0);
+      return;
+    }
+    const ul = listboxRef.current;
+    const btn = triggerRef.current;
+    if (!ul || !btn) return;
+    const btnRect = btn.getBoundingClientRect();
+    const listW = ul.offsetWidth;
+    const centeredLeft = btnRect.left + btnRect.width / 2 - listW / 2;
+    const centeredRight = centeredLeft + listW;
+    const pad = 8;
+    let delta = 0;
+    if (centeredRight > window.innerWidth - pad) {
+      delta = window.innerWidth - pad - centeredRight;
+    } else if (centeredLeft < pad) {
+      delta = pad - centeredLeft;
+    }
+    setShiftX(Math.round(delta));
+  }, [open, options.length]);
 
   useEffect(() => {
     if (!open) return;
@@ -149,14 +173,16 @@ export function CustomSelect({
 
       {open && (
         <ul
+          ref={listboxRef}
           id={listboxId}
           role="listbox"
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
-          className={`absolute top-full mt-1 z-40 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5 max-h-64 overflow-y-auto ${
+          style={{ transform: `translateX(calc(-50% + ${shiftX}px))` }}
+          className={`absolute left-1/2 top-full mt-1 z-40 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5 max-h-64 overflow-y-auto ${
             menuWidth === 'auto'
-              ? 'left-1/2 -translate-x-1/2 min-w-full w-max max-w-[calc(100vw-16px)]'
-              : 'left-0 right-0'
+              ? 'min-w-full w-max max-w-[calc(100vw-16px)]'
+              : 'w-full'
           } ${listboxClassName}`}
         >
           {options.map((opt, idx) => {

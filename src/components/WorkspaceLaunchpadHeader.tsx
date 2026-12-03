@@ -69,7 +69,7 @@ export interface WorkspaceLaunchpadHeaderProps {
   newMenuOpen: boolean;
   onToggleNewMenu: () => void;
   newMenuRef: React.RefObject<HTMLDivElement | null>;
-  renderNewMenu: (align: 'left' | 'right') => React.ReactNode;
+  renderNewMenu: (align: 'center' | 'left' | 'right') => React.ReactNode;
   onImport: () => void;
   onBackup: () => void;
   onCycleTheme: () => void;
@@ -102,7 +102,7 @@ export function WorkspaceLaunchpadHeader({
 
   const [heroHeight, setHeroHeight] = useState(0);
   const [measured, setMeasured] = useState(false);
-  const [menuAlign, setMenuAlign] = useState<'left' | 'right'>('right');
+  const [menuAlign, setMenuAlign] = useState<'center' | 'left' | 'right'>('center');
 
   const bindMorph = (id: MorphId) => (node: HTMLElement | null) => {
     morphNodesRef.current[id] = node;
@@ -492,7 +492,15 @@ export function WorkspaceLaunchpadHeader({
             title="New Document"
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
-              setMenuAlign(rect.left + 296 > window.innerWidth - 8 ? 'right' : 'left');
+              const halfMenu = 128;
+              const center = rect.left + rect.width / 2;
+              if (center + halfMenu > window.innerWidth - 8) {
+                setMenuAlign('right');
+              } else if (center - halfMenu < 8) {
+                setMenuAlign('left');
+              } else {
+                setMenuAlign('center');
+              }
               onToggleNewMenu();
             }}
             className="pw-lp-btn pw-lp-new w-full h-full"
