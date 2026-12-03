@@ -18,9 +18,20 @@ test('tokenizeInlineMarkdown parses bold, italic, inline code, xrefs, and footno
     { kind: 'text', text: ' ' },
     { kind: 'em', text: 'normative' },
     { kind: 'text', text: ' checks in ' },
-    { kind: 'xref', label: 'Table 1', targetId: 'tbl-sla' },
+    { kind: 'xref', label: 'Table 1', rawLabel: 'Table 1', targetId: 'tbl-sla', isPageRef: false },
     { kind: 'footnote', id: '1' },
     { kind: 'text', text: ' .' },
+  ]);
+});
+
+test('tokenizeInlineMarkdown distinguishes [](#id) and [](#id "page") cross-references', () => {
+  const tokens = tokenizeInlineMarkdown('See [](#tbl-sla) on page [](#tbl-sla "page").');
+  assert.deepEqual(tokens, [
+    { kind: 'text', text: 'See ' },
+    { kind: 'xref', label: '[tbl-sla]', rawLabel: '', targetId: 'tbl-sla', isPageRef: false },
+    { kind: 'text', text: ' on page ' },
+    { kind: 'xref', label: '[tbl-sla]', rawLabel: '', targetId: 'tbl-sla', isPageRef: true },
+    { kind: 'text', text: '.' },
   ]);
 });
 

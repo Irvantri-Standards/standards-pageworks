@@ -18,6 +18,7 @@ import {
   sanitizeFilenamePart,
   triggerScopedPrint,
 } from '../utils/exportFiles';
+import { buildCrossReferenceIndex } from '../utils/crossReferences';
 import { findRasterFiguresInSections } from '../utils/figures';
 import { ExpandedA4Page, expandSectionsToA4Pages } from '../utils/markdownTable';
 import { GlobalPreflightIssue, parseExportPageRange } from '../utils/preflight';
@@ -100,6 +101,15 @@ export function ExportDialog({
   const expandedPrintablePages = useMemo(
     () => expandSectionsToA4Pages(printableSections),
     [printableSections]
+  );
+
+  const xrefIndex = useMemo(
+    () =>
+      buildCrossReferenceIndex({
+        sections: printableSections,
+        expandedPages: expandedPrintablePages,
+      }),
+    [printableSections, expandedPrintablePages]
   );
 
   const totalPages = expandedPrintablePages.length;
@@ -741,7 +751,10 @@ export function ExportDialog({
                 revisionRows={revisionRows}
                 backpageSettings={backpageSettings}
                 pageSlice={page.slice}
+                pageKey={page.pageKey}
                 expandedPages={expandedPrintablePages}
+                xrefIndex={xrefIndex}
+                isPrintMode={true}
               />
             </div>
             <div className="pt-space-3 border-t border-border-subtle flex items-center justify-between text-text-muted">

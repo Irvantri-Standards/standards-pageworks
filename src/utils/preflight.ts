@@ -1,3 +1,4 @@
+import { buildCrossReferenceIndex } from './crossReferences';
 import { classifyFigureSrc, parseFigureLine } from './figures';
 import {
   evaluateTableFit,
@@ -72,19 +73,7 @@ export function runDocumentPreflight(params: {
   const covApprover = (cover['cov-approver'] || '').trim();
   const missingApprover = !covApprover;
 
-  const definedIds = new Map<string, string>();
-  const duplicateIds = new Set<string>();
-  definedIds.set('rev', 'history');
-  definedIds.set('tbl-history', 'history');
-
-  sections.forEach((sec) => {
-    if (sec.type !== 'prose') return;
-    for (const m of sec.body.matchAll(/\{#([A-Za-z0-9_-]+)\}/g)) {
-      const id = m[1];
-      if (definedIds.has(id)) duplicateIds.add(id);
-      else definedIds.set(id, sec.id);
-    }
-  });
+  const xrefIndex = buildCrossReferenceIndex({ sections });
 
   const fnDefs = new Map<string, string>();
   sections.forEach((sec) => {
@@ -443,27 +432,36 @@ export function runDocumentPreflight(params: {
           }
         }
 
-        for (const xrM of line.matchAll(
-          /\[[^\]]*\]\(#([A-Za-z0-9_-]+)(?:\s+"[^"]*")?\)/g
-        )) {
-          const targetId = xrM[1];
-          if (!definedIds.has(targetId)) {
-            items.push({
-              msg: `Broken internal reference "#${targetId}" — target ID does not exist.`,
-              standard: 'E05 §5.7.2',
-              lineIdx: i,
-            });
-          }
-        }
       }
 
       if (inTable) finalizeTableCheck(tableEndLine);
 
-      for (const m of sec.body.matchAll(/\{#([A-Za-z0-9_-]+)\}/g)) {
-        if (duplicateIds.has(m[1])) {
+      for (const miss of xrefIndex.missingRefs) {
+        if (miss.sectionId === sec.id) {
           items.push({
-            msg: `Duplicate element ID "#${m[1]}". Assign a unique {#id}.`,
+            msg: `Broken internal reference "#${miss.targetId}" — target ID does not exist.`,
             standard: 'E05 §5.7.2',
+            lineIdx: miss.lineIdx,
+          });
+        }
+      }
+
+      for (const dup of xrefIndex.duplicates) {
+        if (dup.sectionId === sec.id) {
+          items.push({
+            msg: `Duplicate element ID "#${dup.id}". Assign a unique {#id}.`,
+            standard: 'E05 §5.7.2',
+            lineIdx: dup.lineIdx,
+          });
+        }
+      }
+
+      for (const res of xrefIndex.reserved) {
+        if (res.sectionId === sec.id) {
+          items.push({
+            msg: `Element ID "#${res.id}" collides with a reserved interface DOM identifier (D04 §5.3.1). Choose a different {#id}.`,
+            standard: 'E05 §5.7.2',
+            lineIdx: res.lineIdx,
           });
         }
       }

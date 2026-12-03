@@ -155,3 +155,47 @@ test('runDocumentPreflight enforces E05 §5.4.8 for wide portrait tables and {la
   );
 });
 
+test('runDocumentPreflight enforces E05 §5.7.2 for missing targets, duplicate IDs, and reserved DOM IDs', () => {
+  const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const draft = sample.draft!;
+  const chapter = draft.sections.find((s) => s.type === 'prose')!;
+
+  chapter.body = [
+    '## First Section {#sec-a}',
+    '## Duplicate Section {#sec-a}',
+    '## Reserved Section {#print-export-root}',
+    'See [](#sec-a) and [](#missing-ref) and [](#rev).',
+    '```markdown',
+    'Ignore [](#ghost-in-code) and {#root}.',
+    '```',
+  ].join('\n');
+
+  const res = runDocumentPreflight({
+    cover: draft.cover,
+    sections: draft.sections,
+    distributionRows: draft.distributionRows,
+    revisionRows: draft.revisionRows,
+    distIncludePdf: true,
+    revIncludePdf: true,
+  });
+
+  const xrefIssues = res.allIssues.filter(({ item }) => item.standard === 'E05 §5.7.2');
+  assert.equal(
+    xrefIssues.some(({ item }) => item.msg.includes('"#missing-ref"')),
+    true
+  );
+  assert.equal(
+    xrefIssues.some(({ item }) => item.msg.includes('Duplicate element ID "#sec-a"')),
+    true
+  );
+  assert.equal(
+    xrefIssues.some(({ item }) => item.msg.includes('"#print-export-root"') && item.msg.includes('reserved')),
+    true
+  );
+  assert.equal(
+    xrefIssues.some(({ item }) => item.msg.includes('ghost-in-code') || item.msg.includes('"#root"')),
+    false
+  );
+});
+
+
