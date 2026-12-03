@@ -3,6 +3,7 @@ import { auditSvgFigureSrc, summarizeDiagramSvgIssues } from './diagramSvg';
 import { classifyFigureSrc, parseFigureLine } from './figures';
 import {
   evaluateTableFit,
+  ExpandedA4Page,
   parseMarkdownTableLines,
   parseTableCaptionLine,
 } from './markdownTable';
@@ -45,6 +46,37 @@ export function isValidCalendarIsoDate(val: string): boolean {
     dt.getUTCMonth() === m - 1 &&
     dt.getUTCDate() === d
   );
+}
+
+/**
+ * Adds a blocking check for every flowed page whose content is still taller than
+ * the 170 × 225 mm body box (E01 §5.2), so nothing is clipped silently in export.
+ */
+export function addPageOverflowIssues<
+  T extends { sectionsWithChecks: DocumentSection[]; allIssues: GlobalPreflightIssue[] },
+>(result: T, pages: readonly ExpandedA4Page[]): T {
+  const bySection = new Map<string, PreflightIssue[]>();
+  for (const page of pages) {
+    if (!page.overflow) continue;
+    const items = bySection.get(page.sec.id) ?? [];
+    items.push({
+      msg: `Page ${page.pageNum} is taller than the 170 × 225 mm body box and would be clipped. Split or shorten the block that starts the overflow.`,
+      standard: 'E01 §5.2',
+      ...(page.slice.kind === 'prose' ? { lineIdx: page.slice.startLine } : {}),
+    });
+    bySection.set(page.sec.id, items);
+  }
+  if (bySection.size === 0) return result;
+
+  const sectionsWithChecks = result.sectionsWithChecks.map((sec) => {
+    const extra = bySection.get(sec.id);
+    if (!extra) return sec;
+    const checkItems = [...(sec.checkItems || []), ...extra];
+    return { ...sec, checkItems, checks: checkItems.map((it) => it.msg) };
+  });
+  const allIssues: GlobalPreflightIssue[] = [];
+  sectionsWithChecks.forEach((sec) => (sec.checkItems || []).forEach((item) => allIssues.push({ sec, item })));
+  return { ...result, sectionsWithChecks, allIssues };
 }
 
 export function runDocumentPreflight(params: {

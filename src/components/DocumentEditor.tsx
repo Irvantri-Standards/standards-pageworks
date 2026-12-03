@@ -8,6 +8,7 @@ import {
   WorkspaceItem,
 } from '../types/pageworks';
 import {
+  addPageOverflowIssues,
   countRealisedDocumentWords,
   countWordsInText,
   runDocumentPreflight,
@@ -27,6 +28,9 @@ import {
   reorderSections,
 } from '../utils/documentSections';
 import { formatTimestamp, saveActiveFormalDraft } from '../utils/storage';
+import { getPrintableSections } from '../utils/exportFiles';
+import { DocumentFlow, expandSectionsToA4Pages } from '../utils/markdownTable';
+import { A4FlowMeasurer } from './A4FlowMeasurer';
 import { A4PreviewPane, PreviewMode } from './A4PreviewPane';
 import { CommandPaletteDialog } from './CommandPaletteDialog';
 import { DocumentOutlineRail } from './DocumentOutlineRail';
@@ -127,7 +131,23 @@ export function DocumentEditor({
   const contentsSettings = draft.contentsSettings ?? DEFAULT_CONTENTS;
   const backpageSettings = draft.backpageSettings ?? DEFAULT_BACKPAGE;
 
-  const preflight = useMemo(
+  // Measured page breaks (A4FlowMeasurer) shared by the preview, the export and the checks.
+  const [flow, setFlow] = useState<DocumentFlow>(() => new Map());
+  const printableDraftSections = useMemo(
+    () =>
+      getPrintableSections(draft.sections, {
+        distIncludePdf,
+        revIncludePdf,
+        backpageIncludePdf: backpageSettings.includeInPdf,
+      }),
+    [draft.sections, distIncludePdf, revIncludePdf, backpageSettings.includeInPdf]
+  );
+  const flowedPages = useMemo(
+    () => expandSectionsToA4Pages(printableDraftSections, flow),
+    [printableDraftSections, flow]
+  );
+
+  const basePreflight = useMemo(
     () =>
       runDocumentPreflight({
         cover: draft.cover,
@@ -145,6 +165,10 @@ export function DocumentEditor({
       distIncludePdf,
       revIncludePdf,
     ]
+  );
+  const preflight = useMemo(
+    () => addPageOverflowIssues(basePreflight, flowedPages),
+    [basePreflight, flowedPages]
   );
 
   const sections = preflight.sectionsWithChecks;
@@ -575,8 +599,18 @@ export function DocumentEditor({
           widthPx={pagesWidth}
           autoHide={pagesAutoHide}
           onToggleAutoHide={() => setPagesAutoHide((p) => !p)}
+          flow={flow}
         />
       </div>
+
+      <A4FlowMeasurer
+        sections={printableDraftSections}
+        cover={draft.cover}
+        distributionRows={draft.distributionRows}
+        revisionRows={draft.revisionRows}
+        backpageSettings={backpageSettings}
+        onFlow={setFlow}
+      />
 
       <CommandPaletteDialog
         open={paletteOpen}
@@ -610,6 +644,7 @@ export function DocumentEditor({
         backpageSettings={backpageSettings}
         allIssues={allIssues}
         onFixIssue={applyCheckFix}
+        flow={flow}
       />
     </div>
   );

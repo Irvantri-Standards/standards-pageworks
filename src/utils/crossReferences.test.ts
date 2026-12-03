@@ -8,7 +8,7 @@ import {
   parseFigureCaptionLine,
   resolveCrossReference,
 } from './crossReferences';
-import { expandSectionsToA4Pages } from './markdownTable';
+import { expandSectionsToA4Pages, getFlowKey } from './markdownTable';
 
 test('isReservedDomId blocks Standards Pageworks interface DOM IDs and reserved prefixes (D04 §5.3.1)', () => {
   assert.equal(isReservedDomId('root'), true);
@@ -233,4 +233,52 @@ test('buildCrossReferenceIndex flags duplicates, reserved DOM IDs, and missing t
   assert.deepEqual(index.missingRefs, [
     { targetId: 'missing-target', sectionId: 'ch1', lineIdx: 3 },
   ]);
+});
+
+test('flowed pages get their own counters and anchors resolve to the continued page', () => {
+  const sections: DocumentSection[] = [
+    {
+      id: 'ch1',
+      group: 'chapters',
+      num: '1',
+      label: 'Scope',
+      type: 'prose',
+      body: [
+        '## Alpha {#sec-alpha}',
+        '',
+        'Table: First {#tbl-first}',
+        '',
+        '| K | V |',
+        '| --- | --- |',
+        '| a | 1 |',
+        '| b | 2 |',
+        '',
+        '## Beta {#sec-beta}',
+        '',
+        'Table: Second {#tbl-second}',
+        '',
+        '| K | V |',
+        '| --- | --- |',
+        '| c | 3 |',
+      ].join('\n'),
+    },
+  ];
+  const flow = new Map([
+    [getFlowKey('ch1', 0), { breaks: [{ line: 7, table: { headerLine: 4, delimiterLine: 5 } }, { line: 9 }], overflowPages: [] }],
+  ]);
+  const expandedPages = expandSectionsToA4Pages(sections, flow);
+  const index = buildCrossReferenceIndex({ sections, expandedPages });
+  assert.deepEqual(
+    expandedPages.map((p) => [p.pageKey, index.sliceCounters.get(p.pageKey)?.tableStartIndex, index.sliceCounters.get(p.pageKey)?.h2Start]),
+    [
+      ['ch1__p1', 0, 0],
+      // Starts mid-table: Table 1 is already counted, so its continuation is not renumbered.
+      ['ch1__p2', 1, 1],
+      ['ch1__p3', 1, 1],
+    ]
+  );
+  assert.equal(index.anchors.get('tbl-first')?.pageNum, 1);
+  assert.equal(index.anchors.get('sec-beta')?.pageNum, 3);
+  assert.equal(index.anchors.get('tbl-second')?.label, 'Table 2');
+  assert.equal(index.anchors.get('tbl-second')?.pageNum, 3);
 });

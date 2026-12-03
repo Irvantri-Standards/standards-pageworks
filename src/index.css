@@ -308,6 +308,14 @@ dialog::backdrop {
 .pw-doc-page--main .pw-doc-body { display: block; gap: 0; font: 400 12pt/1.5 var(--is-font-family-text); color: var(--is-color-text-primary); }
 .pw-doc-page--main .pw-doc-body > .pw-landscape-table-stage { height: 100%; }
 .pw-doc-body > :last-child { margin-bottom: 0; }
+/* Flowed pages: margins at an unforced page break are truncated (CSS Fragmentation §5.2) */
+.pw-doc-page--main .pw-doc-body > :first-child { margin-top: 0; }
+.pw-doc-pagebreak { display: none; }
+
+/* Flow measurer (A4FlowMeasurer): an unclipped 170 mm column, laid out but never shown */
+.pw-flow-measurer { position: fixed; top: 0; left: -10000px; width: 170mm; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; contain: layout style; }
+.pw-flow-measurer .pw-doc-page { width: 170mm; }
+.pw-flow-measurer .pw-doc-page--main .pw-doc-body { position: relative; inset: auto; top: 0; left: 0; width: 170mm; height: auto; overflow: visible; }
 
 /* Headings (E05 §5.2.2, §5.2.3): numbers in Brand Primary with a 2 mm gap */
 .pw-doc-h1, .pw-doc-h2, .pw-doc-h3, .pw-doc-h4, .pw-doc-front-h { font-family: var(--is-font-family-display); line-height: 1.2; break-after: avoid; }
@@ -943,6 +951,7 @@ html[data-theme="irvantri"] .pw-lp {
   }
 
   .pw-print-shell > :not(#print-export-root),
+  .pw-flow-measurer,
   dialog,
   dialog::backdrop {
     display: none !important;

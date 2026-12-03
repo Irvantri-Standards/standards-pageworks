@@ -97,6 +97,8 @@ export interface ContentsRow {
   number: string;
   title: string;
   sectionId: string;
+  /** Line of an H2 row in the section's Markdown body, so flowed pages resolve its page. */
+  line?: number;
 }
 
 /**
@@ -124,8 +126,9 @@ export function getContentsRows(sections: DocumentSection[]): ContentsRow[] {
     if (!prefix) continue;
     let inFence = false;
     let h2 = 0;
-    for (const raw of String(sec.body || '').split(/\r?\n/)) {
-      const line = raw.trim();
+    const bodyLines = String(sec.body || '').split(/\r?\n/);
+    for (let lineIdx = 0; lineIdx < bodyLines.length; lineIdx += 1) {
+      const line = bodyLines[lineIdx].trim();
       if (/^```/.test(line)) {
         inFence = !inFence;
         continue;
@@ -140,6 +143,7 @@ export function getContentsRows(sections: DocumentSection[]): ContentsRow[] {
         number: `${prefix}.${h2}`,
         title: extractHeadingAnchor(m[1]).title,
         sectionId: sec.id,
+        line: lineIdx,
       });
     }
   }

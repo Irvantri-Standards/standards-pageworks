@@ -4,6 +4,8 @@ import type { DocumentSection } from '../types/pageworks';
 import {
   evaluateTableFit,
   expandSectionsToA4Pages,
+  findPageNumForLine,
+  getFlowKey,
   parseMarkdownTableLines,
   parseTableCaptionLine,
   splitProseForLandscapeTables,
@@ -187,3 +189,61 @@ test('expandSectionsToA4Pages numbers continuous portrait pages across landscape
   );
 });
 
+
+test('prose slices record where they start in the section body', () => {
+  const md = ['', 'Intro.', '', 'Table: Wide {#tbl-w} {landscape}', '', '| A | B |', '| --- | --- |', '| 1 | 2 |', '', '', 'After.'].join('\n');
+  const { slices } = splitProseForLandscapeTables(md);
+  assert.deepEqual(
+    slices.map((s) => (s.kind === 'prose' ? s.startLine : 'landscape')),
+    [1, 'landscape', 10]
+  );
+});
+
+const flowSec = (body: string): DocumentSection => ({ id: 'ch', group: 'chapters', num: '1', label: 'Long', type: 'prose', body });
+
+test('measured breaks split a prose section into continued pages with continuous numbering', () => {
+  const body = ['First.', '', '## Second {#sec-two}', '', 'Third.', '', 'Fourth.'].join('\n');
+  const sections: DocumentSection[] = [
+    { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
+    flowSec(body),
+    { id: 'history', group: 'back', label: 'Revision history', type: 'revisions', body: '' },
+  ];
+  const flow = new Map([[getFlowKey('ch', 0), { breaks: [{ line: 2 }, { line: 6 }], overflowPages: [] }]]);
+  const pages = expandSectionsToA4Pages(sections, flow);
+  assert.deepEqual(
+    pages.map((p) => [p.pageKey, p.pageNum, p.slice.kind === 'prose' ? p.slice.startLine : null]),
+    [
+      ['cover', 1, null],
+      ['ch__p1', 2, 0],
+      ['ch__p2', 3, 2],
+      ['ch__p3', 4, 6],
+      ['history', 5, null],
+    ]
+  );
+  const prose = pages.filter((p) => p.slice.kind === 'prose').map((p) => (p.slice.kind === 'prose' ? p.slice : null)!);
+  assert.deepEqual(prose.map((s) => s.showSectionHeading), [true, false, false]);
+  assert.equal(prose[1].markdown, '## Second {#sec-two}\n\nThird.\n');
+  assert.equal(findPageNumForLine(pages, 'ch', 4), 3);
+  assert.equal(findPageNumForLine(pages, 'ch', 0), 2);
+});
+
+test('a break inside a table repeats the header rows on the next page', () => {
+  const body = ['Table: Big {#tbl-big}', '', '| K | V |', '| --- | ---: |', '| a | 1 |', '| b | 2 |', '| c | 3 |'].join('\n');
+  const flow = new Map([
+    [getFlowKey('ch', 0), { breaks: [{ line: 5, table: { headerLine: 2, delimiterLine: 3 } }], overflowPages: [1] }],
+  ]);
+  const pages = expandSectionsToA4Pages([flowSec(body)], flow);
+  assert.equal(pages.length, 2);
+  const second = pages[1].slice;
+  assert.ok(second.kind === 'prose');
+  assert.equal(second.continuesTable, true);
+  assert.equal(second.markdown, '| K | V |\n| --- | ---: |\n| b | 2 |\n| c | 3 |');
+  assert.equal(second.startLine, 5);
+  assert.deepEqual(pages.map((p) => !!p.overflow), [false, true]);
+});
+
+test('stale breaks past the end of the Markdown are ignored', () => {
+  const flow = new Map([[getFlowKey('ch', 0), { breaks: [{ line: 40 }], overflowPages: [] }]]);
+  const pages = expandSectionsToA4Pages([flowSec('Short.')], flow);
+  assert.deepEqual(pages.map((p) => p.pageKey), ['ch']);
+});

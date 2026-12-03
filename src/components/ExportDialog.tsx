@@ -20,7 +20,7 @@ import {
 } from '../utils/exportFiles';
 import { buildCrossReferenceIndex } from '../utils/crossReferences';
 import { findRasterFiguresInSections } from '../utils/figures';
-import { ExpandedA4Page, expandSectionsToA4Pages } from '../utils/markdownTable';
+import { DocumentFlow, ExpandedA4Page, expandSectionsToA4Pages } from '../utils/markdownTable';
 import { GlobalPreflightIssue, parseExportPageRange } from '../utils/preflight';
 import { getPageRole, getRunningSectionName } from '../utils/documentFrame';
 import { A4PageFrame } from './A4PageFrame';
@@ -41,6 +41,8 @@ interface ExportDialogProps {
   backpageSettings: BackpageSettings;
   allIssues: GlobalPreflightIssue[];
   onFixIssue: (sec: DocumentSection, item: PreflightIssue) => void;
+  /** Measured page breaks from A4FlowMeasurer (the same ones the preview uses). */
+  flow?: DocumentFlow;
 }
 
 export function ExportDialog({
@@ -54,6 +56,7 @@ export function ExportDialog({
   backpageSettings,
   allIssues,
   onFixIssue,
+  flow,
 }: ExportDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const finishInputRef = useRef<HTMLInputElement>(null);
@@ -101,8 +104,8 @@ export function ExportDialog({
   }, [scopeMode, selectedSectionId, pageRangeInput, allIssues]);
 
   const expandedPrintablePages = useMemo(
-    () => expandSectionsToA4Pages(printableSections),
-    [printableSections]
+    () => expandSectionsToA4Pages(printableSections, flow),
+    [printableSections, flow]
   );
 
   const xrefIndex = useMemo(

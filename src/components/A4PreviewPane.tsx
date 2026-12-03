@@ -7,7 +7,7 @@ import {
   RevisionRow,
 } from '../types/pageworks';
 import { buildCrossReferenceIndex } from '../utils/crossReferences';
-import { ExpandedA4Page, expandSectionsToA4Pages } from '../utils/markdownTable';
+import { DocumentFlow, ExpandedA4Page, expandSectionsToA4Pages } from '../utils/markdownTable';
 import { CustomSelect } from './CustomSelect';
 import { ChevronLeftIcon, ChevronRightIcon, EyeSlashIcon } from './Icons';
 import { A4PageFrame } from './A4PageFrame';
@@ -38,6 +38,8 @@ interface A4PreviewPaneProps {
   widthPx: number;
   autoHide: boolean;
   onToggleAutoHide: () => void;
+  /** Measured page breaks from A4FlowMeasurer. */
+  flow?: DocumentFlow;
 }
 
 const PREVIEW_MODE_OPTIONS = [
@@ -71,6 +73,7 @@ export function A4PreviewPane({
   widthPx,
   autoHide,
   onToggleAutoHide,
+  flow,
 }: A4PreviewPaneProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [viewportWidth, setViewportWidth] = useState(320);
@@ -99,8 +102,8 @@ export function A4PreviewPane({
   );
 
   const expandedPages = useMemo(
-    () => expandSectionsToA4Pages(printableSections),
-    [printableSections]
+    () => expandSectionsToA4Pages(printableSections, flow),
+    [printableSections, flow]
   );
 
   const xrefIndex = useMemo(

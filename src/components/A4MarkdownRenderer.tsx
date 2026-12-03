@@ -12,6 +12,7 @@ import { getRenderableFigureSrc } from '../utils/diagramSvg';
 import { parseFigureLine } from '../utils/figures';
 import {
   LandscapeTableBlock,
+  mapTableSourceLines,
   ParsedMarkdownTable,
   parseMarkdownTableLines,
   parseTableCaptionLine,
@@ -110,6 +111,10 @@ function renderParsedTableBlock(opts: {
   sourceLine: string;
   compact?: boolean;
   inlineCtx?: InlineRenderContext;
+  /** Continues a table from the previous page: header only, no caption. */
+  continued?: boolean;
+  /** Source lines for the flow measurer (`trackLines`). */
+  lines?: { block: number; header: number; delimiter: number; rows: number[]; source: number | null };
 }) {
   const {
     key,
@@ -121,6 +126,8 @@ function renderParsedTableBlock(opts: {
     sourceLine,
     compact = false,
     inlineCtx,
+    continued = false,
+    lines,
   } = opts;
   const resolvedTableLabel = tableLabel || `Table ${tableNum}`;
   const alignClass = (align: TableColumnAlign) =>
@@ -131,9 +138,12 @@ function renderParsedTableBlock(opts: {
       key={key}
       id={inlineCtx?.isPrintMode && anchorId ? anchorId : undefined}
       data-anchor-id={anchorId || undefined}
-      className={`pw-doc-tblock${sourceLine ? ' has-source' : ''}${compact ? ' compact' : ''}`}
+      data-pw-line={lines?.block}
+      data-pw-unit={lines ? 'table' : undefined}
+      data-pw-head={lines ? `${lines.header},${lines.delimiter}` : undefined}
+      className={`pw-doc-tblock${sourceLine ? ' has-source' : ''}${compact ? ' compact' : ''}${continued ? ' cont' : ''}`}
     >
-      {caption && (
+      {caption && !continued && (
         <p className="pw-doc-caption">
           <b>{resolvedTableLabel}.</b> {caption}
         </p>
@@ -153,7 +163,7 @@ function renderParsedTableBlock(opts: {
             const isTotalsRow =
               rIdx === table.rows.length - 1 && /^total\b/i.test((row[0] || '').trim());
             return (
-              <tr key={rIdx} className={isTotalsRow ? 'total' : undefined}>
+              <tr key={rIdx} className={isTotalsRow ? 'total' : undefined} data-pw-line={lines?.rows[rIdx]}>
                 {row.map((cell, cIdx) => (
                   <td key={cIdx} className={alignClass(table.alignments[cIdx])}>
                     {renderInlineMarkdown(cell, inlineCtx)}
@@ -164,7 +174,11 @@ function renderParsedTableBlock(opts: {
           })}
         </tbody>
       </table>
-      {sourceLine && <p className="pw-doc-tsource">{sourceLine}</p>}
+      {sourceLine && (
+        <p className="pw-doc-tsource" data-pw-line={lines?.source ?? undefined}>
+          {sourceLine}
+        </p>
+      )}
     </div>
   );
 }
@@ -228,6 +242,10 @@ export function renderMarkdownToA4Nodes(
     chapterPrefix?: string | null;
     appendixLetter?: string | null;
     sliceCounters?: SliceRenderCounters;
+    /** Tag blocks, list items and table rows with `data-pw-line` for the flow measurer. */
+    trackLines?: boolean;
+    /** The first table continues one from the previous page (no caption, no new number). */
+    continuesTable?: boolean;
   }
 ): React.ReactNode[] {
   const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
@@ -245,10 +263,25 @@ export function renderMarkdownToA4Nodes(
   let figureCounter = options?.sliceCounters?.figureStartIndex ?? 0;
   let h2Counter = options?.sliceCounters?.h2Start ?? 0;
   let h3Counter = options?.sliceCounters?.h3Start ?? 0;
+  let continuePending = Boolean(options?.continuesTable);
+  const trackLines = Boolean(options?.trackLines);
+  let blockStart = 0;
+  // Flow measurer hooks: the block's first source line and how it may break.
+  const track = (unit?: 'keep' | 'list' | 'break') =>
+    trackLines ? { 'data-pw-line': blockStart, 'data-pw-unit': unit } : {};
+  const itemLine = (line: number) => (trackLines ? { 'data-pw-line': line } : {});
 
   while (i < lines.length) {
     const trimmed = lines[i].trim();
     if (!trimmed) {
+      i += 1;
+      continue;
+    }
+    blockStart = i;
+
+    if (/^\\pagebreak$/.test(trimmed)) {
+      // Forced page break: the flow measurer starts a new page after it; renders nothing.
+      nodes.push(<div key={`blk-${blockKey++}`} className="pw-doc-pagebreak" aria-hidden="true" {...track('break')} />);
       i += 1;
       continue;
     }
@@ -266,7 +299,7 @@ export function renderMarkdownToA4Nodes(
       i += 1;
       const cards = groups.filter((g) => g.length);
       nodes.push(
-        <div key={`blk-${blockKey++}`} className="pw-doc-signoff">
+        <div key={`blk-${blockKey++}`} className="pw-doc-signoff" {...track()}>
           {cards.map((fields, cIdx) => (
             <div key={cIdx} className="pw-doc-sig">
               <dl>
@@ -301,7 +334,7 @@ export function renderMarkdownToA4Nodes(
       }
       i += 1;
       nodes.push(
-        <pre key={`blk-${blockKey++}`} className={`pw-doc-pre${numbered ? ' ln' : ''}`}>
+        <pre key={`blk-${blockKey++}`} className={`pw-doc-pre${numbered ? ' ln' : ''}`} {...track()}>
           {lang && <span className="lang">{lang}</span>}
           {numbered
             ? codeLines.map((ln, lIdx) => (
@@ -331,6 +364,7 @@ export function renderMarkdownToA4Nodes(
         <div
           key={`blk-${blockKey++}`}
           className={kind === 'summary' ? 'pw-doc-summary' : `pw-doc-callout ${kind}`}
+          {...track()}
         >
           <span className="ct">{label}</span>
           <p>{renderInlineMarkdown(bodyParts.join(' '), inlineCtx)}</p>
@@ -352,7 +386,7 @@ export function renderMarkdownToA4Nodes(
         .map((para) => para.replace(/\n/g, ' ').trim())
         .filter(Boolean);
       nodes.push(
-        <blockquote key={`blk-${blockKey++}`} className="pw-doc-quote">
+        <blockquote key={`blk-${blockKey++}`} className="pw-doc-quote" {...track()}>
           {paras.map((para, pIdx) =>
             /^(—|--)\s*/.test(para) ? (
               <p key={pIdx} className="attrib">
@@ -372,7 +406,7 @@ export function renderMarkdownToA4Nodes(
       // E05 §5.7.1 footnote text: small muted note under a short rule.
       const prevIsFn = i > 0 && /^\[\^[^\]\s]+\]:/.test((lines[i - 1] || '').trim());
       nodes.push(
-        <p key={`blk-${blockKey++}`} className={`pw-doc-fn${prevIsFn ? '' : ' first'}`}>
+        <p key={`blk-${blockKey++}`} className={`pw-doc-fn${prevIsFn ? '' : ' first'}`} {...track()}>
           <span className="m">{fnDefM[1]}.</span> {renderInlineMarkdown(fnDefM[2], inlineCtx)}
         </p>
       );
@@ -389,21 +423,27 @@ export function renderMarkdownToA4Nodes(
         while (i < lines.length && !lines[i].trim()) i += 1;
       }
       const rawTableLines: string[] = [];
+      const tableStart = i;
       while (i < lines.length && /^\|.+\|/.test(lines[i].trim())) {
         rawTableLines.push(lines[i]);
         i += 1;
       }
       let sourceLine = '';
+      let sourceAt: number | null = null;
       let look = i;
       while (look < lines.length && !lines[look].trim()) look += 1;
       if (look < lines.length && /^(?:Source|Note)\s*:/i.test(lines[look].trim())) {
         sourceLine = lines[look].trim();
+        sourceAt = look;
         i = look + 1;
       }
       const parsedTable = parseMarkdownTableLines(rawTableLines);
       if (parsedTable) {
-        tableCounter += 1;
+        const continued = continuePending && !parsedCap;
+        continuePending = false;
+        if (!continued) tableCounter += 1;
         const tableLabel = appendixLetter ? `Table ${appendixLetter}${tableCounter}` : `Table ${tableCounter}`;
+        const lineMap = trackLines ? mapTableSourceLines(rawTableLines) : null;
         nodes.push(
           renderParsedTableBlock({
             key: `blk-${blockKey++}`,
@@ -411,11 +451,26 @@ export function renderMarkdownToA4Nodes(
             caption,
             tableNum: tableCounter,
             tableLabel,
-            anchorId: tableAnchorId,
+            anchorId: continued ? null : tableAnchorId,
             sourceLine,
             inlineCtx,
+            continued,
+            lines: lineMap
+              ? {
+                  block: blockStart,
+                  header: tableStart + lineMap.header,
+                  delimiter: tableStart + lineMap.delimiter,
+                  rows: lineMap.rows.map((r) => tableStart + r),
+                  source: sourceAt,
+                }
+              : undefined,
           })
         );
+        if (trackLines && !lineMap) {
+          // Unsplittable table: measure it as one block.
+          const last = nodes.pop() as React.ReactElement;
+          nodes.push(React.cloneElement(last, { 'data-pw-line': blockStart } as React.HTMLAttributes<HTMLElement>));
+        }
       }
       continue;
     }
@@ -443,6 +498,7 @@ export function renderMarkdownToA4Nodes(
           id={inlineCtx.isPrintMode && headingAnchorId ? headingAnchorId : undefined}
           data-anchor-id={headingAnchorId || undefined}
           className={headingClass}
+          {...track('keep')}
         >
           {numberPrefix && <span className="pw-doc-hn">{numberPrefix}</span>}
           {renderInlineMarkdown(title, inlineCtx)}
@@ -477,6 +533,7 @@ export function renderMarkdownToA4Nodes(
           id={inlineCtx.isPrintMode && figAnchorId ? figAnchorId : undefined}
           data-anchor-id={figAnchorId || undefined}
           className="pw-doc-figure"
+          {...track()}
         >
           {figBlock.tooManyImages ? (
             <div className="pw-doc-blocked">
@@ -525,7 +582,7 @@ export function renderMarkdownToA4Nodes(
     if (chkM) {
       const checked = chkM[1].toLowerCase() === 'x';
       nodes.push(
-        <p key={`blk-${blockKey++}`} className="pw-doc-task">
+        <p key={`blk-${blockKey++}`} className="pw-doc-task" {...track()}>
           <span
             className={`pw-doc-box${checked ? ' on' : ''}`}
             role="img"
@@ -539,19 +596,21 @@ export function renderMarkdownToA4Nodes(
     }
 
     if (/^[-*]\s+\S/.test(trimmed)) {
-      const items: string[] = [];
+      const items: Array<{ text: string; line: number }> = [];
       while (
         i < lines.length &&
         /^[-*]\s+\S/.test(lines[i].trim()) &&
         !/^-\s+\[([ xX])\]\s+/.test(lines[i].trim())
       ) {
-        items.push(lines[i].trim().replace(/^[-*]\s+/, ''));
+        items.push({ text: lines[i].trim().replace(/^[-*]\s+/, ''), line: i });
         i += 1;
       }
       nodes.push(
-        <ul key={`blk-${blockKey++}`} className="pw-doc-ul">
-          {items.map((itemText, idx) => (
-            <li key={idx}>{renderInlineMarkdown(itemText, inlineCtx)}</li>
+        <ul key={`blk-${blockKey++}`} className="pw-doc-ul" {...track('list')}>
+          {items.map((item, idx) => (
+            <li key={idx} {...itemLine(item.line)}>
+              {renderInlineMarkdown(item.text, inlineCtx)}
+            </li>
           ))}
         </ul>
       );
@@ -559,15 +618,24 @@ export function renderMarkdownToA4Nodes(
     }
 
     if (/^\d+[.)]\s+\S/.test(trimmed)) {
-      const items: string[] = [];
+      // CommonMark: the first item's number sets the start, so a list continued on a new page keeps counting.
+      const startNum = parseInt(trimmed, 10);
+      const items: Array<{ text: string; line: number }> = [];
       while (i < lines.length && /^\d+[.)]\s+\S/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^\d+[.)]\s+/, ''));
+        items.push({ text: lines[i].trim().replace(/^\d+[.)]\s+/, ''), line: i });
         i += 1;
       }
       nodes.push(
-        <ol key={`blk-${blockKey++}`} className="pw-doc-ol">
-          {items.map((itemText, idx) => (
-            <li key={idx}>{renderInlineMarkdown(itemText, inlineCtx)}</li>
+        <ol
+          key={`blk-${blockKey++}`}
+          className="pw-doc-ol"
+          start={startNum !== 1 ? startNum : undefined}
+          {...track('list')}
+        >
+          {items.map((item, idx) => (
+            <li key={idx} {...itemLine(item.line)}>
+              {renderInlineMarkdown(item.text, inlineCtx)}
+            </li>
           ))}
         </ol>
       );
@@ -592,6 +660,7 @@ export function renderMarkdownToA4Nodes(
           id={inlineCtx.isPrintMode && trailingAnchorId ? trailingAnchorId : undefined}
           data-anchor-id={trailingAnchorId || undefined}
           className="pw-doc-clause"
+          {...track()}
         >
           <span className="cn">{clauseM[1]}</span>
           {renderInlineMarkdown(clauseM[2], inlineCtx)}
@@ -606,6 +675,7 @@ export function renderMarkdownToA4Nodes(
         id={inlineCtx.isPrintMode && trailingAnchorId ? trailingAnchorId : undefined}
         data-anchor-id={trailingAnchorId || undefined}
         className="pw-doc-p"
+        {...track()}
       >
         {renderInlineMarkdown(paraText, inlineCtx)}
       </p>

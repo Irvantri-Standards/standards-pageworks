@@ -5,9 +5,9 @@ import {
   DocumentSection,
   RevisionRow,
 } from '../types/pageworks';
-import { getContentsRows, getCopyrightLine, getCoverMetaFields } from '../utils/documentFrame';
+import { ContentsRow, getContentsRows, getCopyrightLine, getCoverMetaFields } from '../utils/documentFrame';
 import { CrossReferenceIndex, getAppendixLetter } from '../utils/crossReferences';
-import { ExpandedA4Page } from '../utils/markdownTable';
+import { ExpandedA4Page, findPageNumForLine } from '../utils/markdownTable';
 import {
   InlineRenderContext,
   LandscapeTableStage,
@@ -32,6 +32,7 @@ export function A4SheetContent({
   xrefIndex,
   isPrintMode = false,
   onSelectSection,
+  trackLines = false,
 }: {
   sec: DocumentSection;
   sections: DocumentSection[];
@@ -45,6 +46,8 @@ export function A4SheetContent({
   xrefIndex?: CrossReferenceIndex;
   isPrintMode?: boolean;
   onSelectSection?: (sectionId: string) => void;
+  /** Flow measurer only: tag Markdown blocks with their source lines. */
+  trackLines?: boolean;
 }) {
   const covTitle = (cover['cov-title'] || 'Untitled Document').trim();
   const covSubtitle = (cover['cov-subtitle'] || '').trim();
@@ -123,6 +126,8 @@ export function A4SheetContent({
           chapterPrefix,
           appendixLetter,
           sliceCounters,
+          trackLines,
+          continuesTable: pageSlice?.kind === 'prose' && pageSlice.continuesTable,
         })}
       </>
     );
@@ -130,10 +135,10 @@ export function A4SheetContent({
 
   if (sec.type === 'auto') {
     // E05 §5.8.2 Contents: chapters and their H2 sections, appendices and back matter.
-    const resolvePageNum = (targetId: string, fallback: number) => {
+    const resolvePageNum = (row: ContentsRow) => {
+      const fallback = sections.findIndex((x) => x.id === row.sectionId) + 1;
       if (!expandedPages) return fallback;
-      const found = expandedPages.find((p) => p.sec.id === targetId);
-      return found ? found.pageNum : fallback;
+      return findPageNumForLine(expandedPages, row.sectionId, row.line ?? 0) ?? fallback;
     };
     const rows = getContentsRows(sections);
     return (
@@ -144,9 +149,7 @@ export function A4SheetContent({
             <li key={row.key} className={row.level === 2 ? 'l2' : undefined}>
               <span className="n">{row.number}</span>
               <span className="t">{row.title}</span>
-              <span className="pg">
-                {resolvePageNum(row.sectionId, sections.findIndex((x) => x.id === row.sectionId) + 1)}
-              </span>
+              <span className="pg">{resolvePageNum(row)}</span>
             </li>
           ))}
         </ol>

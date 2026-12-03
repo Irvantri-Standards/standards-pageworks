@@ -141,4 +141,8 @@ test('Contents lists chapters with numbered H2 sections, appendices and history 
       [1, '', 'Revision history'],
     ]
   );
+  assert.deepEqual(
+    rows.filter((r) => r.sectionId === 'ch1' && r.level === 2).map((r) => r.line),
+    [0, 5]
+  );
 });
