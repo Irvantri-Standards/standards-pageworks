@@ -111,6 +111,11 @@ Before concluding any task:
 - **`archify` / `archify-pr`:** Use for internal engineering diagrams, PR walkthroughs, and local Code Analysis only. Never substitute Archify styling for `irvantri-standards` tokens (`AST-D01-02`, `D03`, `D04`). Keep `ARCHIFY_UPDATE_CHECK_DISABLED=1` and `ARCHIFY_UPDATE_NOTICE_DISABLED=1` set.
 - **`modern-web-guidance`:** Use for React 19, modern web platform APIs, WCAG 2.2 AA accessibility, HTML/SVG sanitization (e.g., imported Markdown/HTML and diagram SVGs), and Chromium `@media print` parity on top of `src/styles/irvantri-tokens.css`.
 - **`security-audit`:** Use Guidance mode for focused PR reviews (especially file import parsing, SVG handling, and `localStorage` boundaries) and Full Audit mode only for explicit codebase audits. Keep audit outputs outside this repository (`~/security-audit-skill/...`).
+- **Repo-local Pageworks skills (`.agents/skills/`, symlinked to `.claude/skills/`):**
+  - `ai-studio-pr-handoff` — audit & verify branches synced from Google AI Studio (`bun.lock`, icons, `metadata.json`, protected files)
+  - `add-normative-rule` — TDD workflow for new E01–E05 / C02 / C04 authoring and preflight rules
+  - `sync-standards-tokens` — `REC-A04-031` upstream-first token sync from `haryirfantri/irvantri-standards`
+  - `verify-print-and-deploy` — `@media print` A4/Press/16:9 PDF geometry & Cloudflare `build-info.json` deploy-ready smoke checks
 - **Engineering & verification skills (`domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents`, `verification-before-completion`):** Follow these for pure `src/utils/` module design, behavior-first tests, root-cause debugging, and fresh verification evidence before any completion claim; keep `haryirfantri/irvantri-standards` (`Standards Design/`) authoritative for design tokens and normative output rules (`REC-A04-031`).
 
 ---

@@ -265,7 +265,7 @@ try {
   failures.push(`[metadata-json] invalid metadata.json: ${err instanceof Error ? err.message : String(err)}`);
 }
 
-// 9. Multi-platform agent instruction shims (Antigravity, Claude, Gemini)
+// 9. Multi-platform agent instruction shims & repo-local skills
 for (const requiredFile of ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md']) {
   const full = path.join(ROOT, requiredFile);
   if (!fs.existsSync(full)) {
@@ -274,6 +274,25 @@ for (const requiredFile of ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md']) {
     const content = fs.readFileSync(full, 'utf8');
     if (!content.includes('@AGENTS.md')) {
       failures.push(`[agent-shims] ${requiredFile} must reference @AGENTS.md as single source of truth`);
+    }
+  }
+}
+
+let repoSkillCount = 0;
+const skillsRoot = path.join(ROOT, '.agents', 'skills');
+if (fs.existsSync(skillsRoot)) {
+  for (const entry of fs.readdirSync(skillsRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const skillMd = path.join(skillsRoot, entry.name, 'SKILL.md');
+    if (!fs.existsSync(skillMd)) {
+      failures.push(`[repo-skills] .agents/skills/${entry.name} is missing SKILL.md`);
+      continue;
+    }
+    repoSkillCount++;
+    const raw = fs.readFileSync(skillMd, 'utf8');
+    const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!fm || !/^name:\s*\S+/m.test(fm[1]) || !/^description:\s*\S+/m.test(fm[1])) {
+      failures.push(`[repo-skills] .agents/skills/${entry.name}/SKILL.md missing valid name/description frontmatter`);
     }
   }
 }
@@ -307,7 +326,7 @@ console.log(`Disallowed inline <svg>  : ${forbiddenSvgCount}`);
 console.log(`Disallowed icon imports  : ${forbiddenIconImportCount}`);
 console.log(`Disallowed window dialogs: ${forbiddenDialogCount}`);
 console.log(`Static lazy-module errors: ${forbiddenStaticImportCount}`);
-console.log('Metadata & agent shims   : checked (metadata.json, AGENTS/CLAUDE/GEMINI.md)');
+console.log(`Metadata, shims & skills : checked (${repoSkillCount} repo skill(s))`);
 if (CHECK_DIST) {
   console.log(`Dist JS chunks (< 500 kB): ${checkedChunks} checked`);
 }
