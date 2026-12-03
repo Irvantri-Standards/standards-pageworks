@@ -58,6 +58,8 @@ interface DocumentSectionPanelsProps {
 const SLASH_SNIPPETS: Record<string, string> = {
   table:
     'Table: Table caption {#tbl-ref}\n\n| Column A | Column B |\n| :--- | ---: |\n| Item | Value |\n\nSource: Internal register.',
+  landscapeTable:
+    'Table: Wide control matrix {#tbl-matrix} {landscape}\n\n| ID | Control | Domain | Owner | Cadence | Target | Status |\n| :--- | :--- | :--- | :--- | :--- | ---: | :--- |\n| C-01 | Access review | Security | InfoSec | Quarterly | 5 d | Active |\n| C-02 | Backup restore | Ops | Platform | Monthly | 4 h | Active |\n\nSource: Internal control register.',
   callout: '> [!NOTE]\n> Add important guidance here.',
   clause: '**2.1.2** New requirement clause.',
   signoff: '```signoff\nName: Full name\nRole: Approver\nDate: 2026-11-29\n```',
@@ -645,6 +647,23 @@ export function DocumentSectionPanels({
                   </span>
                   <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
                     Numbered table and caption ID
+                  </span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => insertSlashSnippet('landscapeTable')}
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+              >
+                <TableCellsIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
+                <span className="flex flex-col">
+                  <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                    Landscape table (&#123;landscape&#125;)
+                  </span>
+                  <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
+                    Rotated 90° on portrait A4 (222 × 170 mm)
                   </span>
                 </span>
               </button>

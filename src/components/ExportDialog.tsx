@@ -19,6 +19,7 @@ import {
   triggerScopedPrint,
 } from '../utils/exportFiles';
 import { findRasterFiguresInSections } from '../utils/figures';
+import { ExpandedA4Page, expandSectionsToA4Pages } from '../utils/markdownTable';
 import { GlobalPreflightIssue, parseExportPageRange } from '../utils/preflight';
 import { A4SheetContent } from './A4PreviewPane';
 import { CustomSelect } from './CustomSelect';
@@ -96,18 +97,28 @@ export function ExportDialog({
     setConfirmedMsg(null);
   }, [scopeMode, selectedSectionId, pageRangeInput, allIssues]);
 
-  const totalPages = printableSections.length;
+  const expandedPrintablePages = useMemo(
+    () => expandSectionsToA4Pages(printableSections),
+    [printableSections]
+  );
+
+  const totalPages = expandedPrintablePages.length;
 
   const sectionOptions = useMemo(
     () =>
-      printableSections.map((s, idx) => {
+      printableSections.map((s) => {
         const title = s.num ? `${s.num}. ${s.label}` : s.label;
+        const secPages = expandedPrintablePages.filter((p) => p.sec.id === s.id);
+        const pageLabel =
+          secPages.length > 1
+            ? `p. ${secPages[0].pageNum}–${secPages[secPages.length - 1].pageNum}`
+            : `p. ${secPages[0]?.pageNum ?? 1}`;
         return {
           value: s.id,
-          label: `${title} (p. ${idx + 1})`,
+          label: `${title} (${pageLabel})`,
         };
       }),
-    [printableSections]
+    [printableSections, expandedPrintablePages]
   );
 
   const printableIdSet = useMemo(
@@ -117,11 +128,16 @@ export function ExportDialog({
 
   const scopeComputation = useMemo(() => {
     if (scopeMode === 'section') {
-      const secIdx = Math.max(
-        0,
-        printableSections.findIndex((s) => s.id === selectedSectionId)
-      );
-      const sec = printableSections[secIdx];
+      const sec =
+        printableSections.find((s) => s.id === selectedSectionId) || printableSections[0];
+      const secPages = sec
+        ? expandedPrintablePages.filter((p) => p.sec.id === sec.id)
+        : ([] as ExpandedA4Page[]);
+      const firstPageNum = secPages[0]?.pageNum ?? 1;
+      const pageRangeText =
+        secPages.length > 1
+          ? `${firstPageNum}–${secPages[secPages.length - 1].pageNum}`
+          : `${firstPageNum}`;
       const secTitle = sec ? (sec.num ? `${sec.num}. ${sec.label}` : sec.label) : 'Section';
       const scopedIssues = sec
         ? allIssues.filter((entry) => entry.sec.id === sec.id)
@@ -129,14 +145,14 @@ export function ExportDialog({
       return {
         invalidRange: false,
         scopedIssues,
-        scopeLabel: `Excerpt · p. ${secIdx + 1}`,
-        readyMsg: `No open checks in ${secTitle} (p. ${secIdx + 1}) — ready for excerpt export (real page numbers preserved)`,
+        scopeLabel: `Excerpt · p. ${pageRangeText}`,
+        readyMsg: `No open checks in ${secTitle} (p. ${pageRangeText}) — ready for excerpt export (real page numbers preserved)`,
         digitalDesc: `Prints ${secTitle} only with original page numbers.`,
-        printSections: sec ? [{ sec, pageNum: secIdx + 1 }] : [],
-        parsedPagesLabel: `${secIdx + 1}`,
-        parsedPagesCount: 1,
+        printPages: secPages,
+        parsedPagesLabel: pageRangeText,
+        parsedPagesCount: secPages.length,
         sectionTitle: secTitle,
-        sectionPage: secIdx + 1,
+        sectionPage: firstPageNum,
       };
     }
 
@@ -149,16 +165,17 @@ export function ExportDialog({
           scopeLabel: 'Invalid range',
           readyMsg: '',
           digitalDesc: 'Prints selected page(s) as an excerpt with original page numbers.',
-          printSections: [] as { sec: DocumentSection; pageNum: number }[],
+          printPages: [] as ExpandedA4Page[],
           parsedPagesLabel: '',
           parsedPagesCount: 0,
           sectionTitle: '',
           sectionPage: 1,
         };
       }
-      const targetSecIds = new Set(
-        parsed.pages.map((p) => printableSections[p - 1]?.id).filter(Boolean)
-      );
+      const selectedPages = parsed.pages
+        .map((p) => expandedPrintablePages[p - 1])
+        .filter((x): x is ExpandedA4Page => Boolean(x));
+      const targetSecIds = new Set(selectedPages.map((p) => p.sec.id));
       const scopedIssues = allIssues.filter((entry) =>
         targetSecIds.has(entry.sec.id)
       );
@@ -168,9 +185,7 @@ export function ExportDialog({
         scopeLabel: `Excerpt · p. ${parsed.label}`,
         readyMsg: `No open checks on page${parsed.pages.length > 1 ? 's' : ''} ${parsed.label} — ready for excerpt export (real page numbers preserved)`,
         digitalDesc: 'Prints selected page(s) as an excerpt with original page numbers.',
-        printSections: parsed.pages
-          .map((p) => ({ sec: printableSections[p - 1], pageNum: p }))
-          .filter((x) => Boolean(x.sec)),
+        printPages: selectedPages,
         parsedPagesLabel: parsed.label,
         parsedPagesCount: parsed.pages.length,
         sectionTitle: '',
@@ -184,11 +199,11 @@ export function ExportDialog({
       scopedIssues: fullIssues,
       scopeLabel:
         excludedCount > 0
-          ? `Full document (${totalPages} of ${sections.length} pages)`
-          : 'Full document',
+          ? `Full document (${totalPages} pages · ${excludedCount} excluded)`
+          : `Full document (${totalPages} pages)`,
       readyMsg: 'All normative preflight checks pass — ready for Digital PDF export',
       digitalDesc: 'In the print dialog choose Save as PDF, A4, Margins: None, Background graphics: On.',
-      printSections: printableSections.map((sec, idx) => ({ sec, pageNum: idx + 1 })),
+      printPages: expandedPrintablePages,
       parsedPagesLabel: `1–${totalPages}`,
       parsedPagesCount: totalPages,
       sectionTitle: '',
@@ -199,8 +214,8 @@ export function ExportDialog({
     selectedSectionId,
     pageRangeInput,
     printableSections,
+    expandedPrintablePages,
     printableIdSet,
-    sections.length,
     excludedCount,
     allIssues,
     totalPages,
@@ -209,12 +224,19 @@ export function ExportDialog({
   const { invalidRange, scopedIssues, scopeLabel, readyMsg, digitalDesc } =
     scopeComputation;
   const scopedTotal = scopedIssues.length;
-  const digitalBlocked = invalidRange || scopedTotal > 0 || scopeComputation.printSections.length === 0;
+  const digitalBlocked = invalidRange || scopedTotal > 0 || scopeComputation.printPages.length === 0;
   const isApproved = (cover['cov-status'] || '').trim() === 'Approved';
-  const rasterFigures = useMemo(
-    () => findRasterFiguresInSections(scopeComputation.printSections.map((entry) => entry.sec)),
-    [scopeComputation.printSections]
-  );
+  const rasterFigures = useMemo(() => {
+    const seen = new Set<string>();
+    const uniqueSections: DocumentSection[] = [];
+    for (const page of scopeComputation.printPages) {
+      if (!seen.has(page.sec.id)) {
+        seen.add(page.sec.id);
+        uniqueSections.push(page.sec);
+      }
+    }
+    return findRasterFiguresInSections(uniqueSections);
+  }, [scopeComputation.printPages]);
   const hasRasterFigures = rasterFigures.length > 0;
   const pressBlocked = digitalBlocked || !isApproved || hasRasterFigures;
 
@@ -235,7 +257,7 @@ export function ExportDialog({
     const prefix = kind === 'press' ? 'Press A4 PDF (3 mm bleed)' : 'Digital A4 PDF';
     let msg = `${prefix} print dialog opened for ${code} ${ver}. Choose Save as PDF, Margins: None, Background graphics: On.`;
     if (scopeMode === 'section') {
-      msg = `${prefix} excerpt (${scopeComputation.sectionTitle}, p. ${scopeComputation.sectionPage} of ${totalPages}) sent to print dialog.`;
+      msg = `${prefix} excerpt (${scopeComputation.sectionTitle}, p. ${scopeComputation.parsedPagesLabel} of ${totalPages}) sent to print dialog.`;
     } else if (scopeMode === 'pages') {
       msg = `${prefix} excerpt (page${scopeComputation.parsedPagesCount > 1 ? 's' : ''} ${scopeComputation.parsedPagesLabel} of ${totalPages}) sent to print dialog.`;
     }
@@ -248,10 +270,16 @@ export function ExportDialog({
     setFinishNotice(null);
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const bookmarks = scopeComputation.printSections.map(({ sec }, idx) => ({
-        title: sec.num ? `${sec.num}. ${sec.label}` : sec.label,
-        pageNumber: idx + 1,
-      }));
+      const seenBookmarkSecIds = new Set<string>();
+      const bookmarks: { title: string; pageNumber: number }[] = [];
+      scopeComputation.printPages.forEach((page, idx) => {
+        if (seenBookmarkSecIds.has(page.sec.id)) return;
+        seenBookmarkSecIds.add(page.sec.id);
+        bookmarks.push({
+          title: page.sec.num ? `${page.sec.num}. ${page.sec.label}` : page.sec.label,
+          pageNumber: idx + 1,
+        });
+      });
       const { finishPdfBytes } = await import('../utils/pdfFinish');
       const finishedBytes = await finishPdfBytes(bytes, {
         title: `${code} · ${title}`,
@@ -690,9 +718,9 @@ export function ExportDialog({
 
       {/* Hidden-on-screen Print Target for Real Browser PDF Saving (Preserves Normative .a4-sheet Scale) */}
       <div id="print-export-root" className="hidden print:block bg-light-surface text-light-on-surface">
-        {scopeComputation.printSections.map(({ sec, pageNum }) => (
+        {scopeComputation.printPages.map((page) => (
           <article
-            key={sec.id}
+            key={page.pageKey}
             className="a4-sheet pw-print-page pw-print-a4 mx-auto bg-light-surface text-light-on-surface flex flex-col gap-space-6"
           >
             <div className="flex items-center justify-between pb-space-3 border-b border-border-subtle">
@@ -704,14 +732,16 @@ export function ExportDialog({
                 {code} · {ver}
               </span>
             </div>
-            <div className="flex-1 flex flex-col gap-space-4">
+            <div className="flex-1 flex flex-col gap-space-4 min-h-0">
               <A4SheetContent
-                sec={sec}
+                sec={page.sec}
                 sections={sections}
                 cover={cover}
                 distributionRows={distributionRows}
                 revisionRows={revisionRows}
                 backpageSettings={backpageSettings}
+                pageSlice={page.slice}
+                expandedPages={expandedPrintablePages}
               />
             </div>
             <div className="pt-space-3 border-t border-border-subtle flex items-center justify-between text-text-muted">
@@ -721,7 +751,7 @@ export function ExportDialog({
                   : `${status} — Controlled Document`}
               </span>
               <span className="font-code text-code-md tabular-nums">
-                Page {pageNum} of {totalPages}
+                Page {page.pageNum} of {totalPages}
               </span>
             </div>
           </article>

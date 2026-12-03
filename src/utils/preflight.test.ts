@@ -74,3 +74,84 @@ test('runDocumentPreflight flags # Heading inside additional app* appendices und
     true
   );
 });
+
+test('runDocumentPreflight enforces E05 §5.4.8 for wide portrait tables and {landscape} overflow', () => {
+  const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const draft = sample.draft!;
+  const chapter = draft.sections.find((s) => s.type === 'prose')!;
+
+  // 1) Wide 8-column table WITHOUT {landscape} triggers E05 §5.4.8 Export Block
+  chapter.body = [
+    'Table: Wide Governance Matrix {#tbl-wide}',
+    '',
+    '| Control ID | Domain | Standard | Owner | Cadence | Evidence | Target SLA | Status |',
+    '| :--- | :--- | :--- | :--- | :--- | :--- | ---: | :--- |',
+    '| CTL-001 | Security | ISO-27001 | InfoSec | Quarterly | Audit Log | 5 days | Active |',
+    '',
+    'Source: Internal Audit.',
+  ].join('\n');
+
+  const portraitRes = runDocumentPreflight({
+    cover: draft.cover,
+    sections: draft.sections,
+    distributionRows: draft.distributionRows,
+    revisionRows: draft.revisionRows,
+    distIncludePdf: true,
+    revIncludePdf: true,
+  });
+
+  assert.equal(
+    portraitRes.allIssues.some(
+      ({ item }) => item.standard === 'E05 §5.4.8' && item.msg.includes('{landscape}')
+    ),
+    true
+  );
+
+  // 2) Marking the same 8-column table {landscape} clears the E05 §5.4.8 block
+  chapter.body = chapter.body.replace(
+    'Table: Wide Governance Matrix {#tbl-wide}',
+    'Table: Wide Governance Matrix {#tbl-wide} {landscape}'
+  );
+
+  const landscapeOkRes = runDocumentPreflight({
+    cover: draft.cover,
+    sections: draft.sections,
+    distributionRows: draft.distributionRows,
+    revisionRows: draft.revisionRows,
+    distIncludePdf: true,
+    revIncludePdf: true,
+  });
+
+  assert.equal(
+    landscapeOkRes.allIssues.some(({ item }) => item.standard === 'E05 §5.4.8'),
+    false
+  );
+
+  // 3) Oversized {landscape} table exceeding 222 × 170 mm triggers split block
+  chapter.body = [
+    'Table: Oversized Matrix {#tbl-huge} {landscape}',
+    '',
+    '| C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | C11 | C12 |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+    '| AlphaData | BetaData | GammaData | DeltaData | EpsilonData | ZetaData | EtaData | ThetaData | IotaData | KappaData | LambdaData | MuData |',
+    '',
+    'Note: Too wide for single landscape page.',
+  ].join('\n');
+
+  const landscapeOverflowRes = runDocumentPreflight({
+    cover: draft.cover,
+    sections: draft.sections,
+    distributionRows: draft.distributionRows,
+    revisionRows: draft.revisionRows,
+    distIncludePdf: true,
+    revIncludePdf: true,
+  });
+
+  assert.equal(
+    landscapeOverflowRes.allIssues.some(
+      ({ item }) => item.standard === 'E05 §5.4.8' && item.msg.includes('split')
+    ),
+    true
+  );
+});
+

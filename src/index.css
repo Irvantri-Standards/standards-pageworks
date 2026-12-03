@@ -253,6 +253,29 @@ dialog::backdrop {
   line-height: 20px;
 }
 
+/* E05 §5.4.8 — Rotated {landscape} table inside portrait A4 body region (222 mm × 170 mm) */
+.pw-landscape-table-stage {
+  flex: 1 1 0%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.pw-landscape-table-frame {
+  position: absolute;
+  width: 629px;
+  max-height: 482px;
+  transform: rotate(-90deg);
+  transform-origin: center center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+
 /* Irvantri Mode: Soft tonal Brand Blue top bar (#DCE6FA) + Signal Red hairline */
 .irvantri-accent-bar {
   display: none;
@@ -748,5 +771,10 @@ html[data-theme="irvantri"] .pw-lp {
     width: 960px !important;
     height: 540px !important;
     box-sizing: border-box !important;
+  }
+
+  #print-export-root .pw-landscape-table-frame {
+    width: 222mm !important;
+    max-height: 170mm !important;
   }
 }
