@@ -28,6 +28,9 @@ export function applyThemeMode(mode: ThemeMode): void {
   } else {
     document.documentElement.removeAttribute('data-theme');
   }
+  if (document.documentElement.style) {
+    document.documentElement.style.colorScheme = resolvedDark ? 'dark' : 'light';
+  }
 
   try {
     localStorage.setItem(THEME_KEY, mode);
