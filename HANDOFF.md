@@ -14,6 +14,7 @@
 3. **Flowing pagination (ADR-008):** `A4FlowMeasurer` measures each body page in a hidden 170 mm column; `layoutFlow` (`src/utils/flowLayout.ts`) breaks at 225 mm with keep-with-next headings and captions, unsplit table rows with repeated headers, `\pagebreak`, continued `ol` numbering. Overflowing blocks raise an `E01 §5.2` check that blocks export (defect audit H4).
 
 ## Next Steps
+- Baseline before this PR: `main` at `a80ce4b` (PR #19 live, smoke passed at `2007648`; upstream `irvantri-standards` `0414806`).
 - After merge: live smoke test (`npm run smoke:live -- --wait-for-sha <sha>`).
 - Follow-ups: split long paragraphs by line (`orphans`/`widows`), page-foot footnotes, review watermark (`E02 §5.3.3`), optional section-name toggle, offline fonts (`E01 §5.5.12`).
 
