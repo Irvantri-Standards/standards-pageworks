@@ -1,0 +1,293 @@
+#!/usr/bin/env node
+/**
+ * Deterministic static quality gate for Standards Pageworks (AGENTS.md §2, §3, §5).
+ *
+ * Checks:
+ *   1. Zero duplicate JSX `className` attributes in `src/**\/*.tsx`
+ *   2. 100% `focus-visible:outline` coverage on `<button>` elements in `src/**\/*.tsx`
+ *   3. No inline `<svg>` outside `src/components/Icons.tsx` and `src/components/WorkspaceLaunchpadArt.tsx`
+ *   4. No forbidden icon-pack imports (e.g. `lucide-react`, `@heroicons/react`, `react-icons`)
+ *   5. No `window.alert`, `window.confirm`, or `window.open` calls in `src/`
+ *   6. Lazy-loading invariants: no static imports of `pdfFinish`, `DocumentEditor`, or `PresentationEditor`
+ *   7. `vite.config.ts` preserves `copy-unbundled-src-assets` and `DISABLE_HMR`
+ *   8. (Optional `--check-dist`) No JS chunk in `dist/assets/` exceeds 500 kB
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const SRC_DIR = path.join(ROOT, 'src');
+const CHECK_DIST = process.argv.includes('--check-dist');
+const CHUNK_LIMIT_BYTES = 500 * 1024;
+
+const ALLOWED_INLINE_SVG_FILES = new Set([
+  'src/components/Icons.tsx',
+  'src/components/WorkspaceLaunchpadArt.tsx',
+]);
+
+function walkFiles(dir, exts) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...walkFiles(full, exts));
+    } else if (exts.some((ext) => entry.name.endsWith(ext))) {
+      out.push(full);
+    }
+  }
+  return out.sort();
+}
+
+function rel(filePath) {
+  return path.relative(ROOT, filePath).split(path.sep).join('/');
+}
+
+function lineNumberAt(text, index) {
+  let line = 1;
+  for (let i = 0; i < index; i++) {
+    if (text.charCodeAt(i) === 10) line++;
+  }
+  return line;
+}
+
+/**
+ * Extract balanced opening JSX tags (e.g. `<button ...>` or any `<Tag ...>`)
+ * while respecting strings (`'...'`, `"..."`, `` `...` ``) and nested `{...}` expressions.
+ */
+function findJsxOpeningTags(source, tagPattern) {
+  const results = [];
+  const regex = new RegExp(`<(${tagPattern})(?=[\\s>/])`, 'g');
+  let match;
+  while ((match = regex.exec(source)) !== null) {
+    const start = match.index;
+    const tagName = match[1];
+    let i = start + match[0].length;
+    let braceDepth = 0;
+    let quote = null;
+    while (i < source.length) {
+      const ch = source[i];
+      if (quote) {
+        if (ch === '\\') {
+          i += 2;
+          continue;
+        }
+        if (ch === quote) quote = null;
+      } else {
+        if (ch === '"' || ch === "'" || ch === '`') {
+          quote = ch;
+        } else if (ch === '{') {
+          braceDepth++;
+        } else if (ch === '}') {
+          braceDepth = Math.max(0, braceDepth - 1);
+        } else if (ch === '>' && braceDepth === 0) {
+          results.push({
+            tagName,
+            start,
+            line: lineNumberAt(source, start),
+            text: source.slice(start, i + 1),
+          });
+          break;
+        }
+      }
+      i++;
+    }
+  }
+  return results;
+}
+
+/**
+ * Count top-level `className=` attributes on a single JSX opening tag
+ * (ignoring nested JSX inside `{...}` expressions).
+ */
+function countTopLevelClassNameAttrs(tagText) {
+  let braceDepth = 0;
+  let quote = null;
+  let count = 0;
+  for (let i = 0; i < tagText.length; i++) {
+    const ch = tagText[i];
+    if (quote) {
+      if (ch === '\\') {
+        i++;
+        continue;
+      }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') {
+      quote = ch;
+      continue;
+    }
+    if (ch === '{') {
+      braceDepth++;
+      continue;
+    }
+    if (ch === '}') {
+      braceDepth = Math.max(0, braceDepth - 1);
+      continue;
+    }
+    if (
+      braceDepth === 0 &&
+      tagText.startsWith('className=', i) &&
+      (i === 0 || /\s/.test(tagText[i - 1]))
+    ) {
+      count++;
+      i += 'className='.length - 1;
+    }
+  }
+  return count;
+}
+
+const failures = [];
+const tsxFiles = walkFiles(SRC_DIR, ['.tsx']);
+const allSrcFiles = walkFiles(SRC_DIR, ['.ts', '.tsx']);
+
+let buttonCount = 0;
+let duplicateClassNameCount = 0;
+let missingFocusOutlineCount = 0;
+let forbiddenSvgCount = 0;
+let forbiddenIconImportCount = 0;
+let forbiddenDialogCount = 0;
+let forbiddenStaticImportCount = 0;
+
+for (const file of tsxFiles) {
+  const source = fs.readFileSync(file, 'utf8');
+  const r = rel(file);
+
+  // 1. Duplicate JSX className on any opening tag
+  for (const tag of findJsxOpeningTags(source, '[A-Za-z][A-Za-z0-9._-]*')) {
+    const attrCount = countTopLevelClassNameAttrs(tag.text);
+    if (attrCount > 1) {
+      duplicateClassNameCount++;
+      failures.push(`[duplicate-className] ${r}:${tag.line} (<${tag.tagName}> has ${attrCount} className attributes)`);
+    }
+  }
+
+  // Collect local string constants that already include `focus-visible:outline` (e.g. FOCUS_RING)
+  const focusRingConsts = new Set();
+  const constRegex = /\bconst\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*=\s*(['"`])([\s\S]*?)\2/g;
+  let cm;
+  while ((cm = constRegex.exec(source)) !== null) {
+    if (cm[3].includes('focus-visible:outline')) {
+      focusRingConsts.add(cm[1]);
+    }
+  }
+
+  const indexCss = fs.readFileSync(path.join(SRC_DIR, 'index.css'), 'utf8');
+  const hasLaunchpadFocusRule = indexCss.includes('.pw-lp :focus-visible');
+
+  // 2. 100% focus-visible:outline coverage on <button>
+  for (const btn of findJsxOpeningTags(source, 'button')) {
+    buttonCount++;
+    const hasInlineOutline = btn.text.includes('focus-visible:outline');
+    const hasConstOutline = [...focusRingConsts].some((name) =>
+      new RegExp(`\\b${name}\\b`).test(btn.text)
+    );
+    const hasLaunchpadOutline =
+      hasLaunchpadFocusRule &&
+      r === 'src/components/WorkspaceLaunchpadHeader.tsx' &&
+      /\bpw-lp-(?:btn|logo)\b/.test(btn.text);
+    if (!hasInlineOutline && !hasConstOutline && !hasLaunchpadOutline) {
+      missingFocusOutlineCount++;
+      failures.push(`[focus-visible] ${r}:${btn.line} (<button> missing focus-visible:outline)`);
+    }
+  }
+
+  // 3. Inline <svg> only allowed in Icons.tsx and WorkspaceLaunchpadArt.tsx
+  if (!ALLOWED_INLINE_SVG_FILES.has(r)) {
+    const svgRegex = /<svg(?:\s|>)/g;
+    let m;
+    while ((m = svgRegex.exec(source)) !== null) {
+      forbiddenSvgCount++;
+      failures.push(`[inline-svg] ${r}:${lineNumberAt(source, m.index)} (use Heroicons v2.0 from src/components/Icons.tsx)`);
+    }
+  }
+}
+
+const FORBIDDEN_ICON_PACKAGES = /\bfrom\s+['"](?:lucide-react|@heroicons\/react|react-icons|@radix-ui\/react-icons|phosphor-react|@tabler\/icons-react)['"]/;
+const FORBIDDEN_WINDOW_DIALOGS = /\bwindow\.(alert|confirm|open)\s*\(/g;
+const STATIC_LAZY_IMPORTS = /^\s*import\s+(?!type\b)[\s\S]*?\bfrom\s+['"](?:[^'"]*\/)?(?:pdfFinish|DocumentEditor|PresentationEditor)(?:\.[jt]sx?)?['"]/gm;
+
+for (const file of allSrcFiles) {
+  const source = fs.readFileSync(file, 'utf8');
+  const r = rel(file);
+  const isTest = r.endsWith('.test.ts') || r.endsWith('.test.tsx');
+
+  // 4. Forbidden icon packs
+  if (FORBIDDEN_ICON_PACKAGES.test(source)) {
+    forbiddenIconImportCount++;
+    failures.push(`[icon-library] ${r} imports a non-Heroicons icon package`);
+  }
+
+  // 5. Forbidden window.alert / confirm / open
+  if (!isTest) {
+    let m;
+    FORBIDDEN_WINDOW_DIALOGS.lastIndex = 0;
+    while ((m = FORBIDDEN_WINDOW_DIALOGS.exec(source)) !== null) {
+      forbiddenDialogCount++;
+      failures.push(`[window-dialog] ${r}:${lineNumberAt(source, m.index)} uses window.${m[1]}()`);
+    }
+  }
+
+  // 6. Lazy-loaded modules must not be statically imported (except in unit tests)
+  if (!isTest) {
+    let m;
+    STATIC_LAZY_IMPORTS.lastIndex = 0;
+    while ((m = STATIC_LAZY_IMPORTS.exec(source)) !== null) {
+      forbiddenStaticImportCount++;
+      failures.push(`[lazy-boundary] ${r}:${lineNumberAt(source, m.index)} statically imports a lazy-loaded module`);
+    }
+  }
+}
+
+// 7. vite.config.ts guards
+const viteConfigPath = path.join(ROOT, 'vite.config.ts');
+const viteConfig = fs.readFileSync(viteConfigPath, 'utf8');
+if (!viteConfig.includes('copy-unbundled-src-assets')) {
+  failures.push('[vite-guard] vite.config.ts missing copy-unbundled-src-assets plugin');
+}
+if (!viteConfig.includes('DISABLE_HMR')) {
+  failures.push('[vite-guard] vite.config.ts missing DISABLE_HMR configuration');
+}
+
+// 8. Optional dist chunk budget (< 500 kB)
+let checkedChunks = 0;
+if (CHECK_DIST) {
+  const assetsDir = path.join(ROOT, 'dist', 'assets');
+  if (!fs.existsSync(assetsDir)) {
+    failures.push('[dist-chunks] dist/assets not found — run `npm run build` before `--check-dist`');
+  } else {
+    for (const entry of fs.readdirSync(assetsDir)) {
+      if (!entry.endsWith('.js')) continue;
+      checkedChunks++;
+      const size = fs.statSync(path.join(assetsDir, entry)).size;
+      if (size > CHUNK_LIMIT_BYTES) {
+        failures.push(
+          `[dist-chunks] dist/assets/${entry} is ${(size / 1024).toFixed(1)} kB (limit: 500.0 kB)`
+        );
+      }
+    }
+  }
+}
+
+console.log('Standards Pageworks Static Checks');
+console.log('---------------------------------');
+console.log(`TSX files scanned        : ${tsxFiles.length}`);
+console.log(`Buttons checked          : ${buttonCount} (missing focus-visible:outline: ${missingFocusOutlineCount})`);
+console.log(`Duplicate JSX className  : ${duplicateClassNameCount}`);
+console.log(`Disallowed inline <svg>  : ${forbiddenSvgCount}`);
+console.log(`Disallowed icon imports  : ${forbiddenIconImportCount}`);
+console.log(`Disallowed window dialogs: ${forbiddenDialogCount}`);
+console.log(`Static lazy-module errors: ${forbiddenStaticImportCount}`);
+if (CHECK_DIST) {
+  console.log(`Dist JS chunks (< 500 kB): ${checkedChunks} checked`);
+}
+
+if (failures.length > 0) {
+  console.error('\nFAILURES:');
+  for (const f of failures) console.error(`  - ${f}`);
+  process.exit(1);
+}
+
+console.log('\nPASS: all static checks passed.');
