@@ -3,7 +3,7 @@ export type InlineMarkdownToken =
   | { kind: 'strong'; text: string }
   | { kind: 'em'; text: string }
   | { kind: 'code'; text: string }
-  | { kind: 'xref'; label: string; targetId: string }
+  | { kind: 'xref'; label: string; rawLabel: string; targetId: string; isPageRef: boolean }
   | { kind: 'footnote'; id: string };
 
 export interface ParsedImageLine {
@@ -18,7 +18,7 @@ export interface ParsedSlideComparisonTable {
 }
 
 const INLINE_TOKEN_RE =
-  /`([^`\n]+)`|\*\*([^*]+)\*\*|\*([^*\n]+)\*|\[([^\]]*)\]\(#([A-Za-z0-9_-]+)(?:\s+"[^"]*")?\)|\[\^([^\]\s]+)\]/g;
+  /`([^`\n]+)`|\*\*([^*]+)\*\*|\*([^*\n]+)\*|\[([^\]]*)\]\(#([A-Za-z0-9_-]+)(?:\s+"([^"]*)")?\)|\[\^([^\]\s]+)\]/g;
 
 /**
  * Tokenizes inline Markdown syntax (code, bold, italic, internal cross-references, footnotes)
@@ -42,13 +42,17 @@ export function tokenizeInlineMarkdown(text: string): InlineMarkdownToken[] {
     } else if (match[3] !== undefined) {
       tokens.push({ kind: 'em', text: match[3] });
     } else if (match[5] !== undefined) {
+      const rawLabel = match[4] || '';
+      const refHint = (match[6] || '').trim().toLowerCase();
       tokens.push({
         kind: 'xref',
-        label: match[4] ? match[4] : `[${match[5]}]`,
+        label: rawLabel ? rawLabel : `[${match[5]}]`,
+        rawLabel,
         targetId: match[5],
+        isPageRef: refHint === 'page',
       });
-    } else if (match[6] !== undefined) {
-      tokens.push({ kind: 'footnote', id: match[6] });
+    } else if (match[7] !== undefined) {
+      tokens.push({ kind: 'footnote', id: match[7] });
     }
     lastIndex = INLINE_TOKEN_RE.lastIndex;
   }

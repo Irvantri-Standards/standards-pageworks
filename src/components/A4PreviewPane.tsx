@@ -6,6 +6,16 @@ import {
   DocumentSection,
   RevisionRow,
 } from '../types/pageworks';
+import {
+  buildCrossReferenceIndex,
+  CrossReferenceIndex,
+  extractHeadingAnchor,
+  extractTrailingAnchorId,
+  getAppendixLetter,
+  parseFigureCaptionLine,
+  resolveCrossReference,
+  SliceRenderCounters,
+} from '../utils/crossReferences';
 import { tokenizeInlineMarkdown } from '../utils/markdownInline';
 import { parseFigureLine } from '../utils/figures';
 import {
@@ -21,6 +31,12 @@ import { CustomSelect } from './CustomSelect';
 import { ChevronLeftIcon, ChevronRightIcon, EyeSlashIcon } from './Icons';
 
 export type PreviewMode = 'single' | 'scroll' | 'spread';
+
+interface InlineRenderContext {
+  xrefIndex?: CrossReferenceIndex;
+  isPrintMode?: boolean;
+  onSelectSection?: (sectionId: string) => void;
+}
 
 interface A4PreviewPaneProps {
   sections: DocumentSection[];
@@ -55,7 +71,7 @@ const ZOOM_OPTIONS = [
   { value: '1.5', label: '150%' },
 ];
 
-function renderInlineMarkdown(text: string): React.ReactNode[] {
+function renderInlineMarkdown(text: string, ctx?: InlineRenderContext): React.ReactNode[] {
   return tokenizeInlineMarkdown(text).map((tok, idx) => {
     if (tok.kind === 'strong') {
       return <strong key={`b-${idx}`}>{tok.text}</strong>;
@@ -74,9 +90,49 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
       );
     }
     if (tok.kind === 'xref') {
+      const resolved = resolveCrossReference(tok, ctx?.xrefIndex);
+      if (!resolved.resolved) {
+        return (
+          <span
+            key={`xr-${idx}`}
+            title={`Broken internal reference "#${tok.targetId}" (E05 §5.7.2)`}
+            className="text-status-danger underline decoration-wavy font-code text-code-md"
+          >
+            {resolved.text}
+          </span>
+        );
+      }
+      if (ctx?.isPrintMode) {
+        return (
+          <a
+            key={`xr-${idx}`}
+            href={`#${tok.targetId}`}
+            className="text-light-primary underline"
+          >
+            {resolved.text}
+          </a>
+        );
+      }
+      if (ctx?.onSelectSection && resolved.target) {
+        const target = resolved.target;
+        return (
+          <button
+            key={`xr-${idx}`}
+            type="button"
+            title={`${target.label} (p. ${target.pageNum})`}
+            onClick={(e) => {
+              e.stopPropagation();
+              ctx.onSelectSection?.(target.sectionId);
+            }}
+            className="inline p-0 m-0 border-0 bg-transparent text-light-primary underline cursor-pointer rounded-xs focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 focus-visible:outline-offset-[1px]"
+          >
+            {resolved.text}
+          </button>
+        );
+      }
       return (
         <span key={`xr-${idx}`} className="text-light-primary underline">
-          {tok.label}
+          {resolved.text}
         </span>
       );
     }
@@ -96,10 +152,24 @@ function renderParsedTableBlock(opts: {
   table: ParsedMarkdownTable;
   caption: string;
   tableNum: number;
+  tableLabel?: string;
+  anchorId?: string | null;
   sourceLine: string;
   compact?: boolean;
+  inlineCtx?: InlineRenderContext;
 }) {
-  const { key, table, caption, tableNum, sourceLine, compact = false } = opts;
+  const {
+    key,
+    table,
+    caption,
+    tableNum,
+    tableLabel,
+    anchorId,
+    sourceLine,
+    compact = false,
+    inlineCtx,
+  } = opts;
+  const resolvedTableLabel = tableLabel || `Table ${tableNum}`;
   const alignClass = (align: TableColumnAlign) =>
     align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : 'text-left';
   const cellPad = compact ? 'px-space-2 py-1' : 'px-space-4 py-space-2';
@@ -109,10 +179,15 @@ function renderParsedTableBlock(opts: {
   const bodyText = compact ? 'text-[11px] leading-[15px]' : 'text-body-md';
 
   return (
-    <div key={key} className="flex flex-col gap-space-1 mt-space-1 w-full">
+    <div
+      key={key}
+      id={inlineCtx?.isPrintMode && anchorId ? anchorId : undefined}
+      data-anchor-id={anchorId || undefined}
+      className="flex flex-col gap-space-1 mt-space-1 w-full"
+    >
       {caption && (
         <p className="text-label-sm text-text-muted">
-          <strong className="font-bold text-light-on-surface">Table {tableNum}.</strong>{' '}
+          <strong className="font-bold text-light-on-surface">{resolvedTableLabel}.</strong>{' '}
           {caption}
         </p>
       )}
@@ -126,7 +201,7 @@ function renderParsedTableBlock(opts: {
                   scope="col"
                   className={`${cellPad} ${headText} ${alignClass(table.alignments[cIdx])}`}
                 >
-                  {renderInlineMarkdown(header)}
+                  {renderInlineMarkdown(header, inlineCtx)}
                 </th>
               ))}
             </tr>
@@ -153,7 +228,7 @@ function renderParsedTableBlock(opts: {
                           align
                         )} ${align === 'right' ? 'font-code tabular-nums' : ''}`}
                       >
-                        {renderInlineMarkdown(cell)}
+                        {renderInlineMarkdown(cell, inlineCtx)}
                       </td>
                     );
                   })}
@@ -168,33 +243,64 @@ function renderParsedTableBlock(opts: {
   );
 }
 
-function LandscapeTableStage({ landscape }: { landscape: LandscapeTableBlock }) {
+function LandscapeTableStage({
+  landscape,
+  inlineCtx,
+}: {
+  landscape: LandscapeTableBlock;
+  inlineCtx?: InlineRenderContext;
+}) {
+  const indexedTarget = landscape.id ? inlineCtx?.xrefIndex?.anchors.get(landscape.id) : undefined;
+  const tableLabel = indexedTarget?.label || `Table ${landscape.tableNum}`;
   return (
     <div className="pw-landscape-table-stage" data-landscape-table-stage="true">
       <div
         className="pw-landscape-table-frame"
         data-landscape-table="true"
-        aria-label={`Landscape Table ${landscape.tableNum}: ${landscape.caption}`}
+        aria-label={`Landscape ${tableLabel}: ${landscape.caption}`}
       >
         {renderParsedTableBlock({
           table: landscape.table,
           caption: landscape.caption,
           tableNum: landscape.tableNum,
+          tableLabel,
+          anchorId: landscape.id,
           sourceLine: landscape.sourceLine,
           compact: true,
+          inlineCtx,
         })}
       </div>
     </div>
   );
 }
 
-export function renderMarkdownToA4Nodes(md: string, tableStartIndex = 0): React.ReactNode[] {
+export function renderMarkdownToA4Nodes(
+  md: string,
+  tableStartIndex = 0,
+  options?: {
+    xrefIndex?: CrossReferenceIndex;
+    isPrintMode?: boolean;
+    onSelectSection?: (sectionId: string) => void;
+    chapterPrefix?: string | null;
+    appendixLetter?: string | null;
+    sliceCounters?: SliceRenderCounters;
+  }
+): React.ReactNode[] {
   const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
   const nodes: React.ReactNode[] = [];
+  const inlineCtx: InlineRenderContext = {
+    xrefIndex: options?.xrefIndex,
+    isPrintMode: options?.isPrintMode,
+    onSelectSection: options?.onSelectSection,
+  };
+  const appendixLetter = options?.sliceCounters?.appendixLetter ?? options?.appendixLetter ?? null;
+  const chapterPrefix = options?.chapterPrefix ?? appendixLetter ?? null;
   let i = 0;
   let blockKey = 0;
-  let tableCounter = tableStartIndex;
-  let figureCounter = 0;
+  let tableCounter = options?.sliceCounters?.tableStartIndex ?? tableStartIndex;
+  let figureCounter = options?.sliceCounters?.figureStartIndex ?? 0;
+  let h2Counter = options?.sliceCounters?.h2Start ?? 0;
+  let h3Counter = options?.sliceCounters?.h3Start ?? 0;
 
   while (i < lines.length) {
     const trimmed = lines[i].trim();
@@ -266,7 +372,7 @@ export function renderMarkdownToA4Nodes(md: string, tableStartIndex = 0): React.
         >
           <p className="text-label-lg text-light-on-informative-bg">{label}</p>
           <p className="text-body-md text-light-on-surface mt-space-1">
-            {renderInlineMarkdown(bodyParts.join(' '))}
+            {renderInlineMarkdown(bodyParts.join(' '), inlineCtx)}
           </p>
         </div>
       );
@@ -276,6 +382,7 @@ export function renderMarkdownToA4Nodes(md: string, tableStartIndex = 0): React.
     const parsedCap = parseTableCaptionLine(trimmed);
     if (parsedCap || /^\|.+\|/.test(trimmed)) {
       const caption = parsedCap ? parsedCap.caption : '';
+      const tableAnchorId = parsedCap ? parsedCap.id : null;
       if (parsedCap) {
         i += 1;
         while (i < lines.length && !lines[i].trim()) i += 1;
@@ -295,13 +402,17 @@ export function renderMarkdownToA4Nodes(md: string, tableStartIndex = 0): React.
       const parsedTable = parseMarkdownTableLines(rawTableLines);
       if (parsedTable) {
         tableCounter += 1;
+        const tableLabel = appendixLetter ? `Table ${appendixLetter}${tableCounter}` : `Table ${tableCounter}`;
         nodes.push(
           renderParsedTableBlock({
             key: `blk-${blockKey++}`,
             table: parsedTable,
             caption,
             tableNum: tableCounter,
+            tableLabel,
+            anchorId: tableAnchorId,
             sourceLine,
+            inlineCtx,
           })
         );
       }
@@ -310,12 +421,35 @@ export function renderMarkdownToA4Nodes(md: string, tableStartIndex = 0): React.
 
     const hM = /^(#{1,4})\s+(.+)$/.exec(trimmed);
     if (hM) {
+      const level = hM[1].length;
+      const { title, id: headingAnchorId } = extractHeadingAnchor(hM[2]);
+      let numberPrefix = '';
+      if (level === 2 && chapterPrefix) {
+        h2Counter += 1;
+        h3Counter = 0;
+        numberPrefix = `${chapterPrefix}.${h2Counter}`;
+      } else if (level === 3 && chapterPrefix) {
+        if (h2Counter === 0) h2Counter = 1;
+        h3Counter += 1;
+        numberPrefix = `${chapterPrefix}.${h2Counter}.${h3Counter}`;
+      }
+      const headingClass =
+        level === 2
+          ? 'font-headline text-headline-sm text-light-deep mt-space-2'
+          : level === 3
+            ? 'font-headline text-label-lg font-bold text-light-on-surface mt-space-2'
+            : 'text-body-lg font-bold text-light-on-surface mt-space-1';
       nodes.push(
         <h3
           key={`blk-${blockKey++}`}
-          className="font-headline text-headline-sm text-light-deep mt-space-2"
+          id={inlineCtx.isPrintMode && headingAnchorId ? headingAnchorId : undefined}
+          data-anchor-id={headingAnchorId || undefined}
+          className={headingClass}
         >
-          {renderInlineMarkdown(hM[2])}
+          {numberPrefix && (
+            <span className="text-light-primary mr-space-2 tabular-nums">{numberPrefix}</span>
+          )}
+          {renderInlineMarkdown(title, inlineCtx)}
         </h3>
       );
       i += 1;
@@ -325,10 +459,11 @@ export function renderMarkdownToA4Nodes(md: string, tableStartIndex = 0): React.
     const figBlock = parseFigureLine(trimmed);
     if (figBlock) {
       figureCounter += 1;
-      const figNum = figureCounter;
+      const figLabel = appendixLetter ? `Figure ${appendixLetter}${figureCounter}` : `Figure ${figureCounter}`;
       const nextTrimmed = (lines[i + 1] || '').trim();
-      const capMatch = /^Figure:\s*(.+)$/i.exec(nextTrimmed);
-      const explicitCaption = capMatch ? capMatch[1].trim() : figBlock.items[0]?.title;
+      const figCap = parseFigureCaptionLine(nextTrimmed);
+      const figAnchorId = figCap?.id || extractTrailingAnchorId(trimmed);
+      const explicitCaption = figCap ? figCap.caption : figBlock.items[0]?.title;
       const captionText =
         explicitCaption ||
         (figBlock.items.length === 2
@@ -338,6 +473,8 @@ export function renderMarkdownToA4Nodes(md: string, tableStartIndex = 0): React.
       nodes.push(
         <figure
           key={`blk-${blockKey++}`}
+          id={inlineCtx.isPrintMode && figAnchorId ? figAnchorId : undefined}
+          data-anchor-id={figAnchorId || undefined}
           className="flex flex-col items-center gap-space-2 my-space-2 w-full break-inside-avoid"
         >
           {figBlock.tooManyImages ? (
@@ -378,13 +515,13 @@ export function renderMarkdownToA4Nodes(md: string, tableStartIndex = 0): React.
           )}
           {captionText && (
             <figcaption className="text-label-sm text-text-muted text-center">
-              <strong className="font-bold text-light-on-surface">Figure {figNum}.</strong>{' '}
+              <strong className="font-bold text-light-on-surface">{figLabel}.</strong>{' '}
               {captionText}
             </figcaption>
           )}
         </figure>
       );
-      i += capMatch ? 2 : 1;
+      i += figCap ? 2 : 1;
       continue;
     }
 
@@ -397,7 +534,7 @@ export function renderMarkdownToA4Nodes(md: string, tableStartIndex = 0): React.
           className="text-body-md text-light-on-surface flex items-center gap-space-2"
         >
           <span>{checked ? '☑' : '☐'}</span>
-          <span>{renderInlineMarkdown(chkM[2])}</span>
+          <span>{renderInlineMarkdown(chkM[2], inlineCtx)}</span>
         </p>
       );
       i += 1;
@@ -420,7 +557,7 @@ export function renderMarkdownToA4Nodes(md: string, tableStartIndex = 0): React.
           className="list-disc pl-space-5 flex flex-col gap-space-1 text-body-lg text-light-on-surface"
         >
           {items.map((itemText, idx) => (
-            <li key={idx}>{renderInlineMarkdown(itemText)}</li>
+            <li key={idx}>{renderInlineMarkdown(itemText, inlineCtx)}</li>
           ))}
         </ul>
       );
@@ -439,16 +576,22 @@ export function renderMarkdownToA4Nodes(md: string, tableStartIndex = 0): React.
           className="list-decimal pl-space-5 flex flex-col gap-space-1 text-body-lg text-light-on-surface"
         >
           {items.map((itemText, idx) => (
-            <li key={idx}>{renderInlineMarkdown(itemText)}</li>
+            <li key={idx}>{renderInlineMarkdown(itemText, inlineCtx)}</li>
           ))}
         </ol>
       );
       continue;
     }
 
+    const trailingAnchorId = extractTrailingAnchorId(trimmed);
     nodes.push(
-      <p key={`blk-${blockKey++}`} className="text-body-lg text-light-on-surface text-balance">
-        {renderInlineMarkdown(trimmed)}
+      <p
+        key={`blk-${blockKey++}`}
+        id={inlineCtx.isPrintMode && trailingAnchorId ? trailingAnchorId : undefined}
+        data-anchor-id={trailingAnchorId || undefined}
+        className="text-body-lg text-light-on-surface text-balance"
+      >
+        {renderInlineMarkdown(trimmed, inlineCtx)}
       </p>
     );
     i += 1;
@@ -465,7 +608,11 @@ export function A4SheetContent({
   revisionRows,
   backpageSettings,
   pageSlice,
+  pageKey,
   expandedPages,
+  xrefIndex,
+  isPrintMode = false,
+  onSelectSection,
 }: {
   sec: DocumentSection;
   sections: DocumentSection[];
@@ -474,7 +621,11 @@ export function A4SheetContent({
   revisionRows: RevisionRow[];
   backpageSettings: BackpageSettings;
   pageSlice?: ExpandedA4Page['slice'];
+  pageKey?: string;
   expandedPages?: ExpandedA4Page[];
+  xrefIndex?: CrossReferenceIndex;
+  isPrintMode?: boolean;
+  onSelectSection?: (sectionId: string) => void;
 }) {
   const covTitle = (cover['cov-title'] || 'Untitled Document').trim();
   const covSubtitle = (cover['cov-subtitle'] || '').trim();
@@ -573,13 +724,21 @@ export function A4SheetContent({
   }
 
   if (sec.type === 'prose') {
+    const inlineCtx: InlineRenderContext = {
+      xrefIndex,
+      isPrintMode,
+      onSelectSection,
+    };
     if (pageSlice?.kind === 'landscape-table') {
-      return <LandscapeTableStage landscape={pageSlice.landscape} />;
+      return <LandscapeTableStage landscape={pageSlice.landscape} inlineCtx={inlineCtx} />;
     }
     const heading = sec.num ? `${sec.num}. ${sec.label}` : sec.label;
     const bodyMd = pageSlice?.kind === 'prose' ? pageSlice.markdown : sec.body;
     const showHeading = pageSlice?.kind === 'prose' ? pageSlice.showSectionHeading : true;
     const tableStart = pageSlice?.kind === 'prose' ? pageSlice.tableStartIndex : 0;
+    const sliceCounters = pageKey ? xrefIndex?.sliceCounters.get(pageKey) : undefined;
+    const appendixLetter = sliceCounters?.appendixLetter ?? getAppendixLetter(sec);
+    const chapterPrefix = appendixLetter || (sec.num ? sec.num.trim() : null);
     return (
       <>
         {showHeading && (
@@ -587,7 +746,14 @@ export function A4SheetContent({
             {heading}
           </h2>
         )}
-        {renderMarkdownToA4Nodes(bodyMd, tableStart)}
+        {renderMarkdownToA4Nodes(bodyMd, tableStart, {
+          xrefIndex,
+          isPrintMode,
+          onSelectSection,
+          chapterPrefix,
+          appendixLetter,
+          sliceCounters,
+        })}
       </>
     );
   }
@@ -653,8 +819,18 @@ export function A4SheetContent({
   if (sec.type === 'revisions') {
     return (
       <>
-        <h2 className="font-headline text-headline-lg text-light-deep">{sec.label}</h2>
-        <div className="border border-border-subtle rounded-sm overflow-hidden">
+        <h2
+          id={isPrintMode ? 'rev' : undefined}
+          data-anchor-id="rev"
+          className="font-headline text-headline-lg text-light-deep"
+        >
+          {sec.label}
+        </h2>
+        <div
+          id={isPrintMode ? 'tbl-history' : undefined}
+          data-anchor-id="tbl-history"
+          className="border border-border-subtle rounded-sm overflow-hidden"
+        >
           <div className="grid grid-cols-4 text-label-sm text-light-deep bg-light-surface-muted px-space-3 py-space-2">
             <span>Version</span>
             <span>Date</span>
@@ -761,6 +937,11 @@ export function A4PreviewPane({
     [printableSections]
   );
 
+  const xrefIndex = useMemo(
+    () => buildCrossReferenceIndex({ sections: printableSections, expandedPages }),
+    [printableSections, expandedPages]
+  );
+
   const activeSecIndex = Math.max(
     0,
     sections.findIndex((s) => s.id === activeId)
@@ -850,7 +1031,11 @@ export function A4PreviewPane({
               revisionRows={revisionRows}
               backpageSettings={backpageSettings}
               pageSlice={slice}
+              pageKey={pageKey}
               expandedPages={expandedPages}
+              xrefIndex={xrefIndex}
+              isPrintMode={false}
+              onSelectSection={onSelectSection}
             />
           </div>
           <div className="pt-space-3 border-t border-border-subtle flex items-center justify-between text-text-muted">
