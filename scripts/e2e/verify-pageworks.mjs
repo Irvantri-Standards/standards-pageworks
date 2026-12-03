@@ -286,11 +286,11 @@ try {
   });
   await verifyScopedPrintPdf(page, {
     variant: 'doc-press',
-    pageCss: '@page { size: 216mm 303mm; margin: 0; }',
+    pageCss: '@page { size: 230mm 317mm; margin: 0; }',
     sheetSelector: '.a4-sheet',
-    expectedWidthPt: 612.28,
-    expectedHeightPt: 858.9,
-    label: 'Document Commercial Press A4 PDF (3mm bleed)',
+    expectedWidthPt: 651.97,
+    expectedHeightPt: 898.58,
+    label: 'Document Commercial Press A4 PDF (3mm bleed + offset crop marks)',
   });
 
   // Return to Workspace Home

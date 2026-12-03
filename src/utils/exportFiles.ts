@@ -185,7 +185,7 @@ export function getDynamicPageCss(variant: PrintDocumentVariant): string {
     return '@page { size: 960px 540px; margin: 0; }';
   }
   if (variant === 'doc-press') {
-    return '@page { size: 216mm 303mm; margin: 0; }';
+    return '@page { size: 230mm 317mm; margin: 0; }';
   }
   return '@page { size: A4 portrait; margin: 0; }';
 }

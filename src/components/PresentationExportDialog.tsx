@@ -7,7 +7,7 @@ import {
   triggerScopedPrint,
 } from '../utils/exportFiles';
 import { CheckCircleIcon, CloseIcon, WarningIcon } from './Icons';
-import { SlideSheetBody } from './SlideSheetBody';
+import { SlideSheetFrame } from './SlideSheetFrame';
 
 interface PresentationExportDialogProps {
   open: boolean;
@@ -276,29 +276,13 @@ export function PresentationExportDialog({
       {/* Print target (Preserves Normative .slide-sheet Scale & 16:9 Page Breaks) */}
       <div id="print-export-root" className="hidden print:block bg-light-surface text-light-on-surface">
         {deck.slides.map((slide) => (
-          <article
+          <SlideSheetFrame
             key={slide.id}
-            className="slide-sheet pw-print-page pw-print-slide mx-auto bg-light-surface text-light-on-surface p-space-12 flex flex-col gap-space-6"
-          >
-            <div className="flex items-center justify-between pb-space-3 border-b border-border-subtle">
-              <div className="flex items-center gap-space-2">
-                <span className="w-2.5 h-2.5 rounded-none bg-brand-accent" />
-                <span className="text-label-lg text-light-deep">Irvantri Standards</span>
-              </div>
-              <span className="font-code text-code-md text-text-muted tabular-nums">
-                {deck.code} · {slide.layout}
-              </span>
-            </div>
-            <SlideSheetBody slide={slide} deck={deck} />
-            <div className="pt-space-3 border-t border-border-subtle flex items-center justify-between text-text-muted">
-              <span className="text-label-sm">
-                {slide.footerNote || deck.owner || 'Irvantri Standards'}
-              </span>
-              <span className="font-code text-code-md tabular-nums">
-                Slide {slide.num} of {deck.slides.length}
-              </span>
-            </div>
-          </article>
+            slide={slide}
+            deck={deck}
+            totalSlides={deck.slides.length}
+            className="pw-print-page pw-print-slide mx-auto"
+          />
         ))}
       </div>
     </>

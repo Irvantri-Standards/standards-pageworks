@@ -619,6 +619,38 @@ export function runPresentationPreflight(deck: PresentationDraft): Map<string, P
   return map;
 }
 
+/**
+ * E04 §5.2.3: any slide whose rendered 16:9 body overflows its 960 × 540 frame
+ * raises a blocking check so overflowing slides cannot be exported or split onto
+ * an extra PDF page.
+ */
+export function addSlideOverflowIssues(
+  baseMap: Map<string, PreflightIssue[]>,
+  slides: readonly PresentationDraft['slides'][number][],
+  overflowSlideIds: ReadonlySet<string>
+): Map<string, PreflightIssue[]> {
+  if (overflowSlideIds.size === 0) return baseMap;
+  const next = new Map<string, PreflightIssue[]>();
+  slides.forEach((slide) => {
+    const existing = baseMap.get(slide.id) || [];
+    if (!overflowSlideIds.has(slide.id)) {
+      next.set(slide.id, existing);
+      return;
+    }
+    next.set(
+      slide.id,
+      dedupeIssues([
+        ...existing,
+        {
+          msg: `Slide ${slide.num} content overflows the 16:9 frame and would be clipped. Shorten the headline or body text.`,
+          standard: 'E04 §5.2.3',
+        },
+      ])
+    );
+  });
+  return next;
+}
+
 export function countWordsInText(str: string): number {
   const cleaned = String(str || '').trim();
   return cleaned ? cleaned.split(/\s+/).length : 0;

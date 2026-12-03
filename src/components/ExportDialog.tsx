@@ -72,6 +72,8 @@ export function ExportDialog({
     null
   );
   const [isFinishing, setIsFinishing] = useState(false);
+  const [pressPreviewOpen, setPressPreviewOpen] = useState(false);
+  const [pressPreviewIdx, setPressPreviewIdx] = useState(0);
 
   // Only include sections enabled via "Include in PDF" (matches A4PreviewPane)
   const printableSections = useMemo(
@@ -91,17 +93,21 @@ export function ExportDialog({
     if (open && !dlg.open) {
       setConfirmedMsg(null);
       setFinishNotice(null);
+      setPressPreviewOpen(false);
+      setPressPreviewIdx(0);
       if (!printableSections.some((s) => s.id === selectedSectionId)) {
         setSelectedSectionId(printableSections[0]?.id || sections[0]?.id || 'cover');
       }
       dlg.showModal();
     } else if (!open && dlg.open) {
+      setPressPreviewOpen(false);
       dlg.close();
     }
   }, [open, printableSections, sections, selectedSectionId]);
 
   useEffect(() => {
     setConfirmedMsg(null);
+    setPressPreviewIdx(0);
   }, [scopeMode, selectedSectionId, pageRangeInput, allIssues]);
 
   const expandedPrintablePages = useMemo(
@@ -644,7 +650,7 @@ export function ExportDialog({
                 Step 2 · Finish saved PDF
               </p>
               <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                Adds ISO 32000-1 title, author, language, and section bookmarks to the PDF you saved.
+                Adds ISO 32000-1 title, author, language, section bookmarks, and PDF TrimBox/BleedBox on 230 × 317 mm press sheets.
               </p>
             </div>
             <button
@@ -659,34 +665,124 @@ export function ExportDialog({
           </div>
 
           {/* Commercial Press PDF */}
-          <div
-            className={`p-space-4 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex items-center justify-between gap-space-4`}
-          >
-            <div>
-              <p className="text-label-lg text-light-deep dark:text-dark-deep">
-                Press PDF (3 mm bleed)
-              </p>
-              <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                {!isApproved
-                  ? 'Available only when document status is Approved.'
-                  : hasRasterFigures
-                    ? `Blocked for Press PDF (E05 §5.6.2): replace raster PNG/JPEG figure${rasterFigures.length === 1 ? '' : 's'} (${rasterFigures.map((r) => r.alt).slice(0, 2).join(', ')}) with vector SVG.`
-                    : '216 × 303 mm trim-marked A4 layout for Approved controlled release.'}
-              </p>
+          <div className="p-space-4 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-3">
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-space-4">
+              <div>
+                <p className="text-label-lg text-light-deep dark:text-dark-deep">
+                  Press PDF (3 mm bleed)
+                </p>
+                <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
+                  {!isApproved
+                    ? 'Available only when document status is Approved.'
+                    : hasRasterFigures
+                      ? `Blocked for Press PDF (E05 §5.6.2): replace raster PNG/JPEG figure${rasterFigures.length === 1 ? '' : 's'} (${rasterFigures.map((r) => r.alt).slice(0, 2).join(', ')}) with vector SVG.`
+                      : '230 × 317 mm sRGB press proof (A4 trim, 3 mm bleed, 3 mm-offset crop marks). Finish in Step 2 for PDF TrimBox/BleedBox, or use tools/press_export.py for CMYK PDF/X-4.'}
+                </p>
+              </div>
+              <div className="flex items-center gap-space-2 shrink-0">
+                <button
+                  id="btn-press-preview"
+                  type="button"
+                  disabled={scopeComputation.printPages.length === 0}
+                  aria-expanded={pressPreviewOpen}
+                  onClick={() => setPressPreviewOpen((prev) => !prev)}
+                  className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {pressPreviewOpen ? 'Hide Press Preview' : 'Press Preview'}
+                </button>
+                <button
+                  id="btn-print-press-pdf"
+                  type="button"
+                  disabled={pressBlocked}
+                  onClick={() => handlePrintPdf('press')}
+                  className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
+                    pressBlocked
+                      ? 'min-h-space-11 px-space-4 bg-light-surface-muted dark:bg-dark-surface-muted text-text-muted rounded-sm text-label-lg shrink-0 cursor-not-allowed whitespace-nowrap'
+                      : 'min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg shrink-0 hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap'
+                  }`}
+                >
+                  {!isApproved ? 'Locked' : digitalBlocked || hasRasterFigures ? 'Blocked' : 'Print Press PDF'}
+                </button>
+              </div>
             </div>
-            <button
-              id="btn-print-press-pdf"
-              type="button"
-              disabled={pressBlocked}
-              onClick={() => handlePrintPdf('press')}
-              className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
-                pressBlocked
-                  ? 'min-h-space-11 px-space-4 bg-light-surface-muted dark:bg-dark-surface-muted text-text-muted rounded-sm text-label-lg shrink-0 cursor-not-allowed whitespace-nowrap'
-                  : 'min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg shrink-0 hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap'
-              }`}
-            >
-              {!isApproved ? 'Locked' : digitalBlocked || hasRasterFigures ? 'Blocked' : 'Print Press PDF'}
-            </button>
+
+            {pressPreviewOpen && scopeComputation.printPages.length > 0 && (() => {
+              const clampedIdx = Math.min(pressPreviewIdx, scopeComputation.printPages.length - 1);
+              const previewPage = scopeComputation.printPages[clampedIdx];
+              const pressScale = 0.38;
+              const sheetW = Math.round(230 * (96 / 25.4) * pressScale);
+              const sheetH = Math.round(317 * (96 / 25.4) * pressScale);
+              return (
+                <div
+                  id="press-preview-panel"
+                  className="pt-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col items-center gap-space-2"
+                >
+                  <div className="w-full flex items-center justify-between gap-space-2">
+                    <span className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted">
+                      230 × 317 mm · Trim 210 × 297 mm · Bleed 3 mm
+                    </span>
+                    {scopeComputation.printPages.length > 1 && (
+                      <div className="flex items-center gap-space-1">
+                        <button
+                          type="button"
+                          disabled={clampedIdx <= 0}
+                          onClick={() => setPressPreviewIdx((i) => Math.max(0, i - 1))}
+                          className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 px-space-2 rounded-sm border border-border-default dark:border-dark-surface-muted text-label-sm disabled:opacity-40"
+                        >
+                          Prev
+                        </button>
+                        <span className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums px-space-1">
+                          {clampedIdx + 1}/{scopeComputation.printPages.length}
+                        </span>
+                        <button
+                          type="button"
+                          disabled={clampedIdx >= scopeComputation.printPages.length - 1}
+                          onClick={() =>
+                            setPressPreviewIdx((i) =>
+                              Math.min(scopeComputation.printPages.length - 1, i + 1)
+                            )
+                          }
+                          className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 px-space-2 rounded-sm border border-border-default dark:border-dark-surface-muted text-label-sm disabled:opacity-40"
+                        >
+                          Next
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                  <div className="w-full py-space-3 bg-light-surface-muted dark:bg-dark-surface-muted rounded-sm flex justify-center overflow-x-auto">
+                    <div
+                      className="pw-press-preview relative shrink-0 overflow-hidden shadow-md border border-border-default bg-light-surface"
+                      style={{ width: `${sheetW}px`, height: `${sheetH}px` }}
+                    >
+                      <A4PageFrame
+                        role={getPageRole(previewPage.sec)}
+                        status={status}
+                        version={ver}
+                        title={title}
+                        sectionName={getRunningSectionName(previewPage.sec)}
+                        pageNum={previewPage.pageNum}
+                        totalPages={totalPages}
+                        style={{ transform: `scale(${pressScale})`, transformOrigin: 'top left' }}
+                      >
+                        <A4SheetContent
+                          sec={previewPage.sec}
+                          sections={sections}
+                          cover={cover}
+                          distributionRows={distributionRows}
+                          revisionRows={revisionRows}
+                          backpageSettings={backpageSettings}
+                          pageSlice={previewPage.slice}
+                          pageKey={previewPage.pageKey}
+                          expandedPages={expandedPrintablePages}
+                          xrefIndex={xrefIndex}
+                          isPrintMode={false}
+                        />
+                      </A4PageFrame>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
 
           {/* Local Copies */}

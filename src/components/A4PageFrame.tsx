@@ -76,6 +76,16 @@ export function A4PageFrame({
       style={style}
       className={`a4-sheet pw-doc-page pw-doc-page--${role} ${className}`}
     >
+      <div className="pw-press-marks" aria-hidden="true">
+        <span className="pw-cm pw-cm-tl-h" />
+        <span className="pw-cm pw-cm-tl-v" />
+        <span className="pw-cm pw-cm-tr-h" />
+        <span className="pw-cm pw-cm-tr-v" />
+        <span className="pw-cm pw-cm-bl-h" />
+        <span className="pw-cm pw-cm-bl-v" />
+        <span className="pw-cm pw-cm-br-h" />
+        <span className="pw-cm pw-cm-br-v" />
+      </div>
       <div className="pw-doc-trim">
         {role === 'cover' && (
           <div className="pw-doc-spine" aria-hidden="true">
