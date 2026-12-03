@@ -141,3 +141,15 @@ The following UI surfaces and print geometries are finalized—**do not alter th
   - `.pw-print-shell > :not(#print-export-root), dialog, dialog::backdrop { display: none !important; }`.
   - `#print-export-root .pw-print-page` page breaking with `:last-child { break-after: auto; }` (prevents trailing blank pages).
   - `.pw-print-a4` (`210mm × 297mm`, `16mm` padding), `html.pw-print-doc-press .pw-print-a4` (`216mm × 303mm`, `19mm` padding, `-3mm` dashed crop outline), and `.pw-print-slide` (`960px × 540px`).
+
+### Alignment, Width & Height Standard
+- **Dropdown & Popover Alignment:** Every dropdown list (`CustomSelect`) and trigger-anchored popover (`#new-document-popover`) centers horizontally against its trigger (`left-1/2`, `translateX(-50%)`) with automatic `8px` viewport-edge clamping; fallback to flush-left or flush-right only when centering would clip off-screen.
+- **Dropdown Width:** Match trigger width (`w-full`) by default; expand wider (`min-w-full w-max max-w-[calc(100vw-16px)]`, centrally aligned) only when narrow triggers would truncate option labels or count badges.
+- **Height Scale (3 Desktop Tiers + 44px Touch Floor):** Keep `min-h-space-11` (`44px`) on mobile (`< md`). On desktop (`md+`), use only 3 tiers:
+  - **Compact (`30px` / `md:min-h-[30px]`):** Icon-only buttons, outline/slide rows, row `⋮` buttons, and dropdown/context menu rows.
+  - **Toolbar (`36px` / `min-h-[36px]`):** Toolbar filter/sort/preview `<CustomSelect>` triggers and secondary inline controls.
+  - **Standard / Header (`44px` / `min-h-[44px]`):** All rail headers (`Outline`, `Page Preview`, `Slides`, `Slide Preview`, `WorkspacePreviewRail`), form inputs, and primary CTA buttons (`48px` reserved for `.chrome-bar` top bars and expanded Launchpad hero CTAs).
+- **Central-Edge Auto-Hide Tabs:** Standardized everywhere to `w-5 h-10` (`20×40px`) with `w-3.5 h-3.5` chevrons.
+- **Elevation Tokens (`src/index.css`):** Standardize on 3 tiers: `--shadow-card`, `--shadow-popover`, and `--shadow-dialog`.
+- **Naming & Casing:** Use `Backup JSON` for full-workspace backup and `Export JSON` (or `Export JSON (.pageworks.json)`) for single/selected-item exports; use Sentence case for filter selects (`All formats`, `All statuses`, `Recently updated`) and Title Case for panel/dialog headers (`Page Preview`, `Slide Preview`, `Export Document`, `Export 16:9 Presentation`).
+- **Irvantri Theme Differentiation:** Cool glacial blue-tinted studio canvas (`#EEF4FC`), blue-tinted side rails (`#E6EFFB` / `#C8D8F0`), tinted table headers (`#EBF2FC`), cobalt blueprint hero (`#073A7A`), `#DE0029` crimson hairline, and `#DCE6FA` top chrome bars.

@@ -18,7 +18,10 @@
 - [x] **M7-03A — Homepage Explorer Header, Filter Dropdowns & Preview Edge Toggle**: Integrate inline stats on the left and Format, Status, and Sort dropdowns on the right inside the rounded library card header (with item counts and color-coded status count badges in dropdown options), decouple row `⋮` context menus from preview rail visibility, and add a dedicated right-edge symbol-only preview toggle button.
 - [x] **M7-03B — Global Design System Polish (Scrollbars & Focus Rings)**: Apply the Standards Design subtle 8px/4px `scrollbar-gutter: stable` scrollbars across Light/Irvantri/Dark modes and tighten focus rings site-wide.
 - [x] **M7-03C — Dropdown Standardization & Editor Panel Header Parity**: Standardize dropdown width, symmetrical alignment, spacing, and `Add section` popover anchoring, and align Document Editor left/right panel headers and icon sizes.
-- [ ] **M7-04 — Next Authoring Capabilities**: Define follow-up authoring upgrades (e.g., drag-and-drop local image embedding for E05 §5.6.2 figures, reusable templates, or additional exports).
+- [x] **M7-04A — Critical Visual Fixes & 100% Focus-Ring Coverage**: Fixed A4 running header collision, hero `Import file…` truncation, Dark-mode `Export` badge contrast, full check-message wrapping in `WorkspacePreviewRail` and `CommandPaletteDialog`, centered dropdown alignment with edge clamping, and achieved 0 buttons missing `focus-visible:outline`.
+- [x] **M7-04B — Codified Alignment/Width/Height Standard, Token Unification & Differentiated Irvantri Theme**: Codified the 3-tier desktop height scale, centered dropdown rule, `w-5 h-10` edge tabs, 3 elevation tokens, unified `Export JSON` & casing across all views/dialogs, mirrored `Slide Preview` header (`1/N` | `Slide Preview`), and differentiated Irvantri Mode (`#EEF4FC` canvas, `#E6EFFB` rails, `#073A7A` cobalt hero).
+- [ ] **M7-04C — Presentation Editor Parity & Dead-Code Cleanup**: Add auto-hide/resizable rails, drag-to-reorder + `⋮` menu, and `Ctrl+K` Command Palette to `PresentationEditor.tsx`, prune orphaned left-rail exports in `src/utils/workspace.ts`, and modularize `WorkspaceHome.tsx`.
+- [ ] **M7-05 — Next Authoring Capabilities**: Define follow-up authoring upgrades (e.g., drag-and-drop local image embedding for E05 §5.6.2 figures, reusable templates, or additional exports).
 
 ---
 

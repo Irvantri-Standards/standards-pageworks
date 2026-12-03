@@ -85,7 +85,7 @@ export function WorkspacePreviewRail({
         aria-label="Preview panel"
         className="chrome-rail hidden lg:flex w-72 xl:w-[336px] shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex-col min-h-0"
       >
-        <div className="shrink-0 px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+        <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
           <span className="text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
             Preview
           </span>
@@ -120,7 +120,7 @@ export function WorkspacePreviewRail({
         aria-label="Multiple documents selected"
         className="chrome-rail hidden lg:flex w-72 xl:w-[336px] shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex-col min-h-0"
       >
-        <div className="shrink-0 px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+        <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
           <div className="flex items-center gap-space-2 min-w-0">
             <span className="text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap tabular-nums">
               {selectedItems.length} documents selected
@@ -288,7 +288,7 @@ export function WorkspacePreviewRail({
       aria-label="Selected item preview"
       className="chrome-rail hidden lg:flex w-72 xl:w-[336px] shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex-col min-h-0"
     >
-      <div className="shrink-0 px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+      <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
         <div className="flex items-center gap-space-2 min-w-0">
           <span className="text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
             {isDeck ? 'Slide preview' : 'Cover preview'}
@@ -427,7 +427,7 @@ export function WorkspacePreviewRail({
             </div>
             <div className="py-1.5 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">Structure</dt>
-              <dd className="font-code text-code-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <dd className="text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {singleSummary.unitCountLabel}
               </dd>
             </div>
@@ -493,7 +493,7 @@ export function WorkspacePreviewRail({
             onClick={() => onExportItemJson(singleItem)}
             className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface-muted text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint inline-flex items-center justify-center gap-space-2 transition-colors duration-state-change whitespace-nowrap"
           >
-            <span>Save JSON</span>
+            <span>Export JSON</span>
           </button>
         </div>
       </div>

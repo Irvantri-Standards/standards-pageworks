@@ -648,7 +648,7 @@ export function DocumentEditor({
                         aria-pressed={paperWidth}
                         title="Constrain editor to A4 paper width (210mm)"
                         onClick={() => setPaperWidth((p) => !p)}
-                        className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+                        className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
                       >
                         <span>Paper width</span>
                         <span
@@ -670,7 +670,7 @@ export function DocumentEditor({
                             type="button"
                             aria-pressed={showLineNumbers}
                             onClick={() => setShowLineNumbers((p) => !p)}
-                            className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+                            className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
                           >
                             <span>Line numbers</span>
                             <span
@@ -691,7 +691,7 @@ export function DocumentEditor({
                             aria-pressed={autoWrap}
                             title="Wrap long lines automatically"
                             onClick={() => setAutoWrap((p) => !p)}
-                            className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+                            className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
                           >
                             <span>Auto-wrap</span>
                             <span

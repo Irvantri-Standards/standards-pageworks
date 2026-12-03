@@ -268,9 +268,9 @@ export function PresentationEditor({
             onClick={() => setExportOpen(true)}
             className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
           >
-            <span className="text-label-lg">Export Deck</span>
+            <span className="text-label-lg">Export</span>
             {allIssues.length > 0 && (
-              <span className="inline-flex items-center justify-center px-space-2 py-0.5 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/15 text-label-sm tabular-nums">
+              <span className="inline-flex items-center justify-center px-space-2 py-0.5 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/85 dark:text-dark-primary font-semibold text-label-sm tabular-nums">
                 {allIssues.length}
               </span>
             )}
@@ -616,11 +616,15 @@ export function PresentationEditor({
           className="chrome-rail w-80 xl:w-[440px] shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0"
         >
           <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
-            <span className="text-label-lg text-light-deep dark:text-dark-deep">
-              Slide preview
+            <span
+              id="status-slide-pos"
+              title={`Slide ${activeSlide.num} of ${deck.slides.length}`}
+              className="pl-space-2 font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+            >
+              {activeSlide.num}/{deck.slides.length}
             </span>
-            <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-              16:9 · Always light
+            <span className="pr-space-2 text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
+              Slide Preview
             </span>
           </div>
 

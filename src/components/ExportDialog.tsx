@@ -327,7 +327,7 @@ export function ExportDialog({
               id="export-dialog-title"
               className="font-headline text-headline-md text-light-deep dark:text-dark-deep"
             >
-              Export document
+              Export Document
             </h2>
             <p
               id="export-dialog-desc"
@@ -651,7 +651,7 @@ export function ExportDialog({
                   onClick={handleDownloadJson}
                   className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap"
                 >
-                  Save copy (.pageworks.json)
+                  Export JSON (.pageworks.json)
                 </button>
                 <button
                   id="btn-export-doc-md"

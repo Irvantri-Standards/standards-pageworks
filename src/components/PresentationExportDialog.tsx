@@ -256,7 +256,7 @@ export function PresentationExportDialog({
                 onClick={handleDownloadDeckJson}
                 className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-4 rounded-sm border border-border-default dark:border-dark-surface-muted text-label-lg hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted whitespace-nowrap"
               >
-                Download JSON (.pageworks.json)
+                Export JSON (.pageworks.json)
               </button>
             </div>
             {finishNotice && (

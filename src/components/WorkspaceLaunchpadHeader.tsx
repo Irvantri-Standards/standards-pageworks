@@ -377,15 +377,15 @@ export function WorkspaceLaunchpadHeader({
 
           <ul className="pw-lp-fade pw-lp-quiet mt-space-5 flex flex-wrap items-center justify-center gap-x-space-6 gap-y-space-2 text-body-md">
             <li className="inline-flex items-center gap-1.5">
-              <BoltIcon className="w-4 h-4 text-[#66B2FF]" />
+              <BoltIcon className="w-4 h-4 text-dark-primary" />
               Works offline
             </li>
             <li className="inline-flex items-center gap-1.5">
-              <CheckCircleIcon className="w-4 h-4 text-[#66B2FF]" />
+              <CheckCircleIcon className="w-4 h-4 text-dark-primary" />
               Live normative checks
             </li>
             <li className="inline-flex items-center gap-1.5">
-              <LockClosedIcon className="w-4 h-4 text-[#66B2FF]" />
+              <LockClosedIcon className="w-4 h-4 text-dark-primary" />
               Stored only in this browser
             </li>
           </ul>
