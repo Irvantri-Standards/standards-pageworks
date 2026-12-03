@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/write-build-info.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test": "tsx --test src/utils/*.test.ts",
     "check:static": "node scripts/check-static.mjs",
-    "sync:tokens": "node scripts/sync-tokens.mjs"
+    "sync:tokens": "node scripts/sync-tokens.mjs",
+    "check": "npm run lint && npm test && npm run build && npm run check:static -- --check-dist",
+    "smoke:live": "node scripts/e2e/verify-pageworks.mjs --url https://standards-pageworks.haryirfantri.workers.dev/"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

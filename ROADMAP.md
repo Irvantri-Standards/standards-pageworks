@@ -29,6 +29,12 @@
 
 ---
 
+## Maintenance & Modularization Backlog
+
+- [ ] **Modularize oversized modules (dedicated handoffs per `AGENTS.md §2`)**: Split `src/components/A4PreviewPane.tsx`, `src/components/WorkspaceHome.tsx`, `src/components/DocumentEditor.tsx`, and `src/utils/storage.ts` into focused sub-modules when next touched in a dedicated refactor handoff.
+
+---
+
 ## Known Bug Backlog
 
 All Milestone 5 and live smoke-test bugs are resolved and verified. No open bugs are currently logged.

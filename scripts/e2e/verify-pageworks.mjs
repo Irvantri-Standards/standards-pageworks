@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 /**
- * Playwright Chromium + axe-core E2E verification for Standards Pageworks.
- * Adapted from `irvantri-standards/tools/e2e/verify_component_gallery.mjs`.
+ * Playwright Chromium + axe-core E2E & @media print verification for Standards Pageworks.
  *
- * Verifies:
- *   1. Workspace Home loads with zero console/page errors
- *   2. Desktop (1280x800) & Mobile (375x812) reflow with zero horizontal overflow
- *   3. Light, Irvantri, and Dark theme switching + axe-core WCAG 2.2 AA audit
- *   4. Formal Document Editor loads A4 preview (`.a4-sheet`) with zero console/page errors & axe-core check
- *   5. 16:9 Presentation Editor loads slide preview (`.slide-sheet`) with zero console/page errors & axe-core check
+ * Modes:
+ *   1. Local preview (default): spawns `vite preview` against `dist/`
+ *   2. Live smoke test (`--url <URL>`): targets an already-deployed URL
+ *   3. Cloudflare deploy-ready wait (`--wait-for-sha <SHA>`): polls `<URL>/build-info.json`
+ *      until the live edge serves the expected commit SHA before running any checks.
+ *
+ * Usage:
+ *   node scripts/e2e/verify-pageworks.mjs
+ *   node scripts/e2e/verify-pageworks.mjs --url https://standards-pageworks.haryirfantri.workers.dev/
+ *   node scripts/e2e/verify-pageworks.mjs --url https://standards-pageworks.haryirfantri.workers.dev/ --wait-for-sha <sha> --wait-timeout 300
  *
  * Requires `playwright` and `axe-core` installed (e.g. `npm install --no-save playwright axe-core`).
  */
@@ -18,17 +21,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { PDFDocument } from 'pdf-lib';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
+const FIXTURE_MD = path.join(ROOT, 'tests', 'fixtures', 'sample-formal-doc.md');
 const require = createRequire(import.meta.url);
 
 const { chromium } = require('playwright');
 const axePath = require.resolve('axe-core/axe.min.js');
 const axeSource = fs.readFileSync(axePath, 'utf8');
 
+function parseArgValue(flag) {
+  const idx = process.argv.indexOf(flag);
+  return idx !== -1 && idx + 1 < process.argv.length ? process.argv[idx + 1] : null;
+}
+
+const TARGET_URL_ARG = parseArgValue('--url');
+const WAIT_FOR_SHA = parseArgValue('--wait-for-sha');
+const WAIT_TIMEOUT_SEC = Number(parseArgValue('--wait-timeout') || 300);
 const PORT = Number(process.env.PW_E2E_PORT || 4173);
-const BASE_URL = `http://127.0.0.1:${PORT}/`;
+const BASE_URL = (TARGET_URL_ARG || `http://127.0.0.1:${PORT}/`).replace(/\/?$/, '/');
 
 async function waitForServer(url, timeoutMs = 15000) {
   const deadline = Date.now() + timeoutMs;
@@ -44,6 +57,51 @@ async function waitForServer(url, timeoutMs = 15000) {
   throw new Error(`Timed out waiting for preview server at ${url}`);
 }
 
+async function waitForDeployedSha(baseUrl, expectedSha, timeoutSec) {
+  const normalizedExpected = expectedSha.trim().toLowerCase();
+  const start = Date.now();
+  const deadline = start + timeoutSec * 1000;
+  let lastSeen = 'unreachable';
+
+  console.log(
+    `Waiting up to ${timeoutSec}s for ${baseUrl}build-info.json to serve commit ${normalizedExpected.slice(0, 7)}…`
+  );
+
+  while (Date.now() < deadline) {
+    try {
+      const res = await fetch(`${baseUrl}build-info.json?t=${Date.now()}`, {
+        headers: { 'Cache-Control': 'no-cache' },
+      });
+      if (res.ok) {
+        const info = await res.json();
+        const liveSha = String(info?.sha || '').trim().toLowerCase();
+        lastSeen = liveSha ? `${liveSha.slice(0, 7)} (built ${info.builtAt || 'unknown'})` : 'empty sha';
+        if (
+          liveSha &&
+          (liveSha === normalizedExpected ||
+            liveSha.startsWith(normalizedExpected) ||
+            normalizedExpected.startsWith(liveSha))
+        ) {
+          const elapsed = ((Date.now() - start) / 1000).toFixed(1);
+          console.log(`PASS [deploy] Live edge is serving commit ${liveSha.slice(0, 7)} after ${elapsed}s`);
+          return;
+        }
+      } else {
+        lastSeen = `HTTP ${res.status}`;
+      }
+    } catch (err) {
+      lastSeen = err instanceof Error ? err.message : String(err);
+    }
+    const elapsed = Math.round((Date.now() - start) / 1000);
+    console.log(`  [${elapsed}s] still waiting (live=${lastSeen})…`);
+    await new Promise((r) => setTimeout(r, 5000));
+  }
+
+  throw new Error(
+    `Timed out after ${timeoutSec}s waiting for ${baseUrl}build-info.json to match ${normalizedExpected.slice(0, 7)} (last seen: ${lastSeen})`
+  );
+}
+
 async function runAxe(page, label) {
   await page.addScriptTag({ content: axeSource });
   const results = await page.evaluate(async () => {
@@ -52,7 +110,6 @@ async function runAxe(page, label) {
     });
   });
 
-  // Report serious/critical violations as hard failures; log minor/moderate as warnings
   const serious = results.violations.filter(
     (v) => v.impact === 'critical' || v.impact === 'serious'
   );
@@ -87,17 +144,81 @@ async function assertNoHorizontalOverflow(page, label) {
   console.log(`PASS [reflow] ${label}: 0px horizontal overflow`);
 }
 
-const viteBin = path.join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js');
-const server = spawn(
-  process.execPath,
-  [viteBin, 'preview', '--port', String(PORT), '--host', '127.0.0.1', '--strictPort'],
-  { cwd: ROOT, stdio: 'ignore' }
-);
+async function verifyScopedPrintPdf(page, { variant, pageCss, sheetSelector, expectedWidthPt, expectedHeightPt, label }) {
+  // Enforce print DOM hierarchy invariant (ARCHITECTURE.md §4)
+  const isDirectChild = await page.evaluate(() => {
+    return Boolean(document.querySelector('.pw-print-shell > #print-export-root'));
+  });
+  assert.ok(isDirectChild, `${label}: #print-export-root must be a direct child of .pw-print-shell`);
+
+  const expectedSheets = await page.locator(`#print-export-root ${sheetSelector}`).count();
+  assert.ok(expectedSheets >= 1, `${label}: expected at least 1 ${sheetSelector} inside #print-export-root`);
+
+  await page.evaluate(
+    ({ v, css }) => {
+      const html = document.documentElement;
+      html.classList.remove('pw-print-doc', 'pw-print-doc-press', 'pw-print-deck');
+      html.classList.add(`pw-print-${v}`);
+      let styleEl = document.getElementById('pw-dynamic-page-style');
+      if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'pw-dynamic-page-style';
+        document.head.appendChild(styleEl);
+      }
+      styleEl.textContent = css;
+    },
+    { v: variant, css: pageCss }
+  );
+
+  try {
+    const pdfBuffer = await page.pdf({
+      preferCSSPageSize: true,
+      printBackground: true,
+    });
+    const pdfDoc = await PDFDocument.load(pdfBuffer);
+    const pages = pdfDoc.getPages();
+    assert.equal(
+      pages.length,
+      expectedSheets,
+      `${label}: PDF page count (${pages.length}) must match printable sheets (${expectedSheets})`
+    );
+    const { width, height } = pages[0].getSize();
+    assert.ok(
+      Math.abs(width - expectedWidthPt) <= 2.5 && Math.abs(height - expectedHeightPt) <= 2.5,
+      `${label}: expected ~${expectedWidthPt}x${expectedHeightPt}pt, got ${width.toFixed(1)}x${height.toFixed(1)}pt`
+    );
+    console.log(
+      `PASS [print] ${label}: ${pages.length} page(s), ${width.toFixed(1)}×${height.toFixed(1)} pt`
+    );
+  } finally {
+    await page.evaluate(() => {
+      document.documentElement.classList.remove('pw-print-doc', 'pw-print-doc-press', 'pw-print-deck');
+      document.getElementById('pw-dynamic-page-style')?.remove();
+    });
+  }
+}
+
+let server = null;
+if (!TARGET_URL_ARG) {
+  const viteBin = path.join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js');
+  server = spawn(
+    process.execPath,
+    [viteBin, 'preview', '--port', String(PORT), '--host', '127.0.0.1', '--strictPort'],
+    { cwd: ROOT, stdio: 'ignore' }
+  );
+}
 
 let browser;
 try {
-  await waitForServer(BASE_URL);
-  console.log(`Preview server ready at ${BASE_URL}`);
+  if (WAIT_FOR_SHA) {
+    await waitForDeployedSha(BASE_URL, WAIT_FOR_SHA, WAIT_TIMEOUT_SEC);
+  } else if (server) {
+    await waitForServer(BASE_URL);
+    console.log(`Preview server ready at ${BASE_URL}`);
+  } else {
+    await waitForServer(BASE_URL, 30000);
+    console.log(`Live target reachable at ${BASE_URL}`);
+  }
 
   browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -127,7 +248,7 @@ try {
   await page.waitForTimeout(150);
   await runAxe(page, 'Workspace Home (Theme 3)');
 
-  // Reset to Light for editor checks
+  // Reset to Light for remaining checks
   await page.evaluate(() => {
     localStorage.setItem('pageworks-theme-v1', 'light');
   });
@@ -139,7 +260,15 @@ try {
   await assertNoHorizontalOverflow(page, 'Workspace Home (375px Mobile)');
   await page.setViewportSize({ width: 1280, height: 800 });
 
-  // 4. Open Formal Document Editor via + New Document -> Formal Document
+  // 4. Markdown import round-trip (sample-formal-doc.md)
+  if (fs.existsSync(FIXTURE_MD)) {
+    const fileInput = page.locator('input[type="file"][accept=".json,.md,.html,.txt"]');
+    await fileInput.setInputFiles(FIXTURE_MD);
+    await page.getByText('Standards Pageworks E2E Fixture Document').first().waitFor({ timeout: 5000 });
+    console.log('PASS [import] Markdown fixture imported cleanly into local library');
+  }
+
+  // 5. Formal Document Editor + WCAG 2.2 AA + Digital & Press @media print PDF geometry
   await page.click('#btn-new-document-top');
   await page.waitForSelector('#new-document-popover');
   await page.locator('#new-document-popover button', { hasText: 'Formal Document' }).first().click();
@@ -147,11 +276,28 @@ try {
   console.log('PASS [editor] Formal Document Editor mounted with .a4-sheet preview');
   await runAxe(page, 'Document Editor (Light)');
 
+  await verifyScopedPrintPdf(page, {
+    variant: 'doc',
+    pageCss: '@page { size: A4 portrait; margin: 0; }',
+    sheetSelector: '.a4-sheet',
+    expectedWidthPt: 595.28,
+    expectedHeightPt: 841.89,
+    label: 'Document Digital A4 PDF',
+  });
+  await verifyScopedPrintPdf(page, {
+    variant: 'doc-press',
+    pageCss: '@page { size: 216mm 303mm; margin: 0; }',
+    sheetSelector: '.a4-sheet',
+    expectedWidthPt: 612.28,
+    expectedHeightPt: 858.9,
+    label: 'Document Commercial Press A4 PDF (3mm bleed)',
+  });
+
   // Return to Workspace Home
   await page.click('button[aria-label="Back to Standards Pageworks workspace"]');
   await page.waitForSelector('#btn-new-document-top');
 
-  // 5. Open 16:9 Presentation Editor via + New Document -> 16:9 Presentation
+  // 6. 16:9 Presentation Editor + WCAG 2.2 AA + 16:9 @media print PDF geometry
   await page.click('#btn-new-document-top');
   await page.waitForSelector('#new-document-popover');
   await page.locator('#new-document-popover button', { hasText: '16:9 Presentation' }).first().click();
@@ -159,10 +305,19 @@ try {
   console.log('PASS [editor] 16:9 Presentation Editor mounted with .slide-sheet preview');
   await runAxe(page, 'Presentation Editor (Light)');
 
+  await verifyScopedPrintPdf(page, {
+    variant: 'deck',
+    pageCss: '@page { size: 960px 540px; margin: 0; }',
+    sheetSelector: '.slide-sheet',
+    expectedWidthPt: 720,
+    expectedHeightPt: 405,
+    label: '16:9 Presentation PDF',
+  });
+
   assert.equal(consoleErrors.length, 0, `Console errors observed:\n  ${consoleErrors.join('\n  ')}`);
   assert.equal(pageErrors.length, 0, `Uncaught page errors observed:\n  ${pageErrors.join('\n  ')}`);
-  console.log('\nPASS: all Standards Pageworks E2E & WCAG 2.2 AA checks passed.');
+  console.log('\nPASS: all Standards Pageworks E2E, WCAG 2.2 AA, and @media print checks passed.');
 } finally {
   if (browser) await browser.close();
-  server.kill('SIGTERM');
+  if (server) server.kill('SIGTERM');
 }

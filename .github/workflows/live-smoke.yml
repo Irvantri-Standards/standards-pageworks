@@ -1,0 +1,74 @@
+name: Live deployment smoke test
+
+# After a push to main, waits until Cloudflare Workers serves the exact commit SHA
+# via `https://standards-pageworks.haryirfantri.workers.dev/build-info.json`
+# (avoiding premature checks during the 1–2 minute Workers Builds rollout), then
+# executes the full Playwright + axe-core + @media print smoke test against live edge.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "index.html"
+      - "package.json"
+      - "vite.config.ts"
+      - "scripts/write-build-info.mjs"
+      - "scripts/e2e/**"
+      - ".github/workflows/live-smoke.yml"
+  workflow_dispatch:
+    inputs:
+      skip_sha_wait:
+        description: "Skip waiting for commit SHA match (test whatever is currently live)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-smoke-main
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LIVE_URL: https://standards-pageworks.haryirfantri.workers.dev/
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies (pdf-lib)
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright, axe-core & Chromium
+        run: |
+          npm install --no-save playwright axe-core
+          npx playwright install --with-deps chromium
+
+      - name: Wait for Cloudflare deploy & run live smoke test
+        run: |
+          set -o pipefail
+          args=(--url "$LIVE_URL")
+          if [ "${{ inputs.skip_sha_wait }}" != "true" ]; then
+            args+=(--wait-for-sha "${{ github.sha }}" --wait-timeout 300)
+          fi
+          node scripts/e2e/verify-pageworks.mjs "${args[@]}" 2>&1 | tee /tmp/live-smoke.log
+
+      - name: Publish live smoke summary
+        if: always()
+        run: |
+          if [ -f /tmp/live-smoke.log ]; then
+            echo "### Live Deployment Smoke Test ($LIVE_URL)" >> "$GITHUB_STEP_SUMMARY"
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat /tmp/live-smoke.log >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi

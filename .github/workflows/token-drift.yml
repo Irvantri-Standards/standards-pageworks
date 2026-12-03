@@ -1,0 +1,39 @@
+name: Upstream design-token drift check
+
+# Verifies that vendored `src/styles/irvantri-tokens.css` matches authoritative
+# `Standards Design/02_Assets/AST-D01-02_Design-Tokens.css` in public
+# `haryirfantri/irvantri-standards` (REC-A04-031 single source of truth).
+
+on:
+  pull_request:
+    paths:
+      - "src/styles/irvantri-tokens.css"
+      - "scripts/sync-tokens.mjs"
+      - ".github/workflows/token-drift.yml"
+  schedule:
+    # Weekly Monday 01:00 UTC check for new upstream Standards Design releases
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  token-drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Fetch upstream AST-D01-02_Design-Tokens.css from irvantri-standards
+        run: |
+          curl -fsSL \
+            "https://raw.githubusercontent.com/haryirfantri/irvantri-standards/main/Standards%20Design/02_Assets/AST-D01-02_Design-Tokens.css" \
+            -o /tmp/AST-D01-02_Design-Tokens.css
+
+      - name: Check vendored token parity
+        run: node scripts/sync-tokens.mjs --check --source /tmp/AST-D01-02_Design-Tokens.css

@@ -54,7 +54,7 @@ npm run build         # runs: vite build
 
 ### Unit Tests (`node:test`)
 
-Eleven unit test suites exist in `src/utils/`:
+Twelve unit test suites exist in `src/utils/`:
 - `src/utils/workspace.test.ts`
 - `src/utils/workspaceSelection.test.ts`
 - `src/utils/exportFiles.test.ts`
@@ -65,22 +65,28 @@ Eleven unit test suites exist in `src/utils/`:
 - `src/utils/figures.test.ts`
 - `src/utils/preflight.test.ts`
 - `src/utils/pdfFinish.test.ts`
+- `src/utils/theme.test.ts`
 - `src/utils/launchpadMorph.test.ts`
 
 Run all unit tests, static gates, and token drift checks via `package.json`:
 
 ```bash
-npm test                            # runs: tsx --test src/utils/*.test.ts
+npm run check                         # umbrella: lint + test + build + check:static -- --check-dist
+npm test                              # runs: tsx --test src/utils/*.test.ts
 npm run check:static -- --check-dist  # static checks + < 500 kB chunk budget
-npm run sync:tokens -- --check      # verify irvantri-tokens.css matches irvantri-standards
+npm run sync:tokens -- --check        # verify irvantri-tokens.css matches irvantri-standards
 ```
 
 ---
 
-### Live Website Smoke-Test
+### Live Website Smoke-Test (Cloudflare Deploy-Ready Gate)
 
 - **Live Deployment URL**: `https://standards-pageworks.haryirfantri.workers.dev/`
-- After pushing any code or UI handoff (allow ~30–60 seconds for Cloudflare auto-deploy), run a targeted remote-browser smoke test against the live URL covering the affected user flows to catch visual or runtime regressions that static checks miss. *(Docs-only commits may skip the live browser pass.)*
+- **Deploy Manifest**: `npm run build` / `bun run build` writes `dist/build-info.json` (`sha`, `shortSha`, `branch`, `builtAt`).
+- **Wait before testing**: Cloudflare Workers Builds typically takes **1–2 minutes** after merging to `main`. Never run a live smoke test before verifying `build-info.json` serves the merged commit SHA:
+  - **Automated (GitHub Actions)**: `.github/workflows/live-smoke.yml` automatically polls `https://standards-pageworks.haryirfantri.workers.dev/build-info.json` until it matches `${{ github.sha }}` (up to 5 minutes) and then runs the Playwright + `axe-core` + `@media print` suite.
+  - **Local CLI**: `npm run smoke:live -- --wait-for-sha $(git rev-parse HEAD)`
+  - **Agent sessions with Cloudflare MCP**: If a deploy stalls or fails, inspect Workers Builds history/logs via Cloudflare MCP (`GET /accounts/{accountId}/builds/workers/{external_script_id}/builds`). *(Docs-only commits may skip the live browser pass.)*
 
 ---
 

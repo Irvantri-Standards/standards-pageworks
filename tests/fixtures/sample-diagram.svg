@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="420" height="120" role="img" aria-label="Standards Pageworks Export Pipeline Diagram">
+  <rect x="0" y="0" width="420" height="120" fill="#FFFFFF" />
+  <rect x="16" y="34" width="112" height="52" rx="4" fill="#FFFFFF" stroke="#5F6C7E" stroke-width="1.5" />
+  <text x="72" y="64" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="12" fill="#0F172A">1. Authoring</text>
+  <line x1="128" y1="60" x2="154" y2="60" stroke="#5F6C7E" stroke-width="1.5" />
+  <rect x="154" y="34" width="112" height="52" rx="4" fill="#092B55" stroke="#092B55" stroke-width="1.5" />
+  <text x="210" y="64" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="12" fill="#FFFFFF">2. Preflight</text>
+  <line x1="266" y1="60" x2="292" y2="60" stroke="#5F6C7E" stroke-width="1.5" />
+  <rect x="292" y="34" width="112" height="52" rx="4" fill="#FFFFFF" stroke="#5F6C7E" stroke-width="1.5" />
+  <text x="348" y="64" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="12" fill="#0F172A">3. Scoped PDF</text>
+</svg>

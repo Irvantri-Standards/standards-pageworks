@@ -21,17 +21,25 @@ Offline-first browser authoring workspace for controlled **A4 Formal Documents**
 
 ```bash
 npm install
-npm run dev        # Vite dev server on http://localhost:3000
-npm run lint       # tsc --noEmit
-npm run build      # Production build -> dist/
-npm test           # Run all unit tests in src/utils/*.test.ts
+npm run dev          # Vite dev server on http://localhost:3000
+npm run check        # Full local gate: lint + unit tests + build + static checks
+npm run lint         # tsc --noEmit (strict mode)
+npm test             # Run all 12 unit test suites in src/utils/*.test.ts
+npm run build        # Production build -> dist/ (+ dist/build-info.json)
+npm run check:static # Static checks (focus rings, Heroicons, lazy boundaries)
+npm run sync:tokens  # Sync src/styles/irvantri-tokens.css from irvantri-standards
 ```
 
-## Deployment (Cloudflare Pages / Workers Static Assets)
+## Deployment & Automated Verification (Cloudflare Workers Static Assets)
 
-- **Build command:** `bun run build` *(or `npm run build`)*
+- **Build command:** `bun run build` *(emits `dist/` + `dist/build-info.json` with the deployed commit SHA)*
 - **Build output directory:** `dist`
 - **Environment variables:** None required (client-only offline-first SPA)
+- **GitHub Actions gates:**
+  - `CI` (`.github/workflows/ci.yml`) — `bun install --frozen-lockfile`, strict `tsc`, `node:test`, `vite build`, and static/chunk-budget checks
+  - `Browser E2E verification` (`.github/workflows/e2e.yml`) — Playwright Chromium + `axe-core` WCAG 2.2 AA + `@media print` A4/Press/16:9 PDF geometry
+  - `Live deployment smoke test` (`.github/workflows/live-smoke.yml`) — after merges to `main`, waits for `build-info.json` on `https://standards-pageworks.haryirfantri.workers.dev/` to serve the exact merged commit SHA before running the live Playwright suite
+  - `Upstream design-token drift check` (`.github/workflows/token-drift.yml`) — verifies `irvantri-tokens.css` stays in sync with `haryirfantri/irvantri-standards`
 
 ## Project Governance Docs
 
