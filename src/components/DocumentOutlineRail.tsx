@@ -28,6 +28,10 @@ interface DocumentOutlineRailProps {
   widthPx: number;
   autoHide: boolean;
   onToggleAutoHide: () => void;
+  compact?: boolean;
+  overlayOpen?: boolean;
+  onToggleOverlay?: () => void;
+  resizer?: React.ReactNode;
   activeIndex: number;
   createdAtLabel: string;
   updatedAtLabel: string;
@@ -43,6 +47,10 @@ export function DocumentOutlineRail({
   widthPx,
   autoHide,
   onToggleAutoHide,
+  compact = false,
+  overlayOpen = false,
+  onToggleOverlay,
+  resizer,
   activeIndex,
   createdAtLabel,
   updatedAtLabel,
@@ -110,69 +118,78 @@ export function DocumentOutlineRail({
     activeChapterIdx === -1 || activeChapterIdx >= chapterSections.length - 1;
   const canDeleteChapter = chapterSections.length > 1;
 
+  const isOverlayMode = compact || autoHide;
+  const isShown = compact ? overlayOpen : !autoHide || hoverOpen;
+  const handleToggleButton = () => {
+    setHoverOpen(false);
+    if (compact) {
+      onToggleOverlay?.();
+    } else {
+      onToggleAutoHide();
+    }
+  };
+
   return (
-    <>
-      {autoHide && (
-        <>
-          <div
-            aria-hidden="true"
-            onMouseEnter={() => setHoverOpen(true)}
-            className="absolute inset-y-0 left-0 w-4 z-20"
-          />
-          {!hoverOpen && (
-            <button
-              type="button"
-              onClick={() => {
-                setHoverOpen(false);
-                onToggleAutoHide();
-              }}
-              aria-label="Show outline panel"
-              title="Pin outline panel"
-              className="absolute left-0 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-r-md bg-light-surface dark:bg-dark-surface border border-l-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
-            >
-              <ChevronRightIcon className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </>
+    <nav
+      id="outline-rail"
+      aria-label="Document outline"
+      onMouseLeave={() => {
+        if (!compact && autoHide) setHoverOpen(false);
+      }}
+      style={{ width: `${widthPx}px` }}
+      className={`chrome-rail shrink-0 max-w-[88vw] bg-light-surface dark:bg-dark-surface border-r border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
+        isOverlayMode
+          ? `absolute inset-y-0 left-0 z-30 shadow-[0_12px_32px_rgba(15,23,42,0.14)] ${
+              isShown ? 'translate-x-0' : '-translate-x-full'
+            }`
+          : 'relative'
+      }`}
+    >
+      {!compact && autoHide && (
+        <div
+          aria-hidden="true"
+          onMouseEnter={() => setHoverOpen(true)}
+          className="absolute inset-y-0 left-full w-4 z-20"
+        />
       )}
 
-      <aside
-        id="outline-rail"
-        aria-label="Document outline"
-        onMouseLeave={() => {
-          if (autoHide) setHoverOpen(false);
-        }}
-        style={{ width: `${widthPx}px` }}
-        className={`chrome-rail shrink-0 bg-light-surface dark:bg-dark-surface border-r border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
-          autoHide
-            ? `absolute inset-y-0 left-0 z-30 shadow-[0_12px_32px_rgba(15,23,42,0.14)] ${
-                hoverOpen ? 'translate-x-0' : '-translate-x-full'
-              }`
-            : 'relative'
+      <button
+        id="btn-toggle-outline"
+        type="button"
+        onClick={handleToggleButton}
+        aria-label={
+          compact
+            ? overlayOpen
+              ? 'Hide outline panel'
+              : 'Show outline panel'
+            : autoHide
+              ? 'Pin outline panel'
+              : 'Auto-hide outline panel'
+        }
+        aria-pressed={compact ? overlayOpen : autoHide}
+        title={
+          compact
+            ? overlayOpen
+              ? 'Hide outline panel'
+              : 'Show outline panel'
+            : autoHide
+              ? 'Pin outline panel'
+              : 'Auto-hide outline panel'
+        }
+        className={`absolute left-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-r-md border border-l-0 border-border-subtle dark:border-dark-surface-muted shadow-[0_2px_6px_rgba(15,23,42,0.08)] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
+          isOverlayMode && !isShown
+            ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+            : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
         }`}
       >
-        <button
-          id="btn-toggle-outline"
-          type="button"
-          onClick={() => {
-            setHoverOpen(false);
-            onToggleAutoHide();
-          }}
-          aria-label="Auto-hide outline panel"
-          aria-pressed={autoHide}
-          title={autoHide ? 'Pin outline panel' : 'Auto-hide outline panel'}
-          className={`absolute left-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-r-md border border-l-0 border-border-subtle dark:border-dark-surface-muted shadow-[0_2px_6px_rgba(15,23,42,0.08)] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
-            autoHide
-              ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-              : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
-          }`}
-        >
-          {autoHide ? (
-            <ChevronRightIcon className="w-3.5 h-3.5" />
-          ) : (
-            <ChevronLeftIcon className="w-3.5 h-3.5" />
-          )}
-        </button>
+        {isShown ? (
+          <ChevronLeftIcon className="w-3.5 h-3.5" />
+        ) : (
+          <ChevronRightIcon className="w-3.5 h-3.5" />
+        )}
+      </button>
+
+      {!isOverlayMode && resizer}
 
         <div className="shrink-0 min-h-[44px] pl-space-3 pr-[20px] py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
           <span className="px-space-2 text-label-lg text-light-deep dark:text-dark-deep truncate">
@@ -480,7 +497,6 @@ export function DocumentOutlineRail({
             </button>
           </div>
         )}
-      </aside>
-    </>
+    </nav>
   );
 }

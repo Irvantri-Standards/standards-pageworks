@@ -1,5 +1,5 @@
 import { coverDisplay } from '../utils/coverFields';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BackpageSettings,
   DistributionRow,
@@ -39,6 +39,10 @@ interface A4PreviewPaneProps {
   widthPx: number;
   autoHide: boolean;
   onToggleAutoHide: () => void;
+  compact?: boolean;
+  overlayOpen?: boolean;
+  onToggleOverlay?: () => void;
+  resizer?: React.ReactNode;
   /** Measured page breaks from A4FlowMeasurer. */
   flow?: DocumentFlow;
 }
@@ -74,6 +78,10 @@ export function A4PreviewPane({
   widthPx,
   autoHide,
   onToggleAutoHide,
+  compact = false,
+  overlayOpen = false,
+  onToggleOverlay,
+  resizer,
   flow,
 }: A4PreviewPaneProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -88,7 +96,7 @@ export function A4PreviewPane({
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [widthPx, autoHide]);
+  }, [widthPx, autoHide, compact, overlayOpen]);
 
   const isSectionIncluded = (sec: DocumentSection) => {
     if (sec.type === 'distribution') return distIncludePdf;
@@ -202,150 +210,161 @@ export function A4PreviewPane({
     );
   };
 
+  const isOverlayMode = compact || autoHide;
+  const isShown = compact ? overlayOpen : !autoHide || hoverOpen;
+  const handleToggleButton = () => {
+    setHoverOpen(false);
+    if (compact) {
+      onToggleOverlay?.();
+    } else {
+      onToggleAutoHide();
+    }
+  };
+
   return (
-    <>
-      {autoHide && (
-        <>
-          <div
-            aria-hidden="true"
-            onMouseEnter={() => setHoverOpen(true)}
-            className="absolute inset-y-0 right-0 w-4 z-20"
-          />
-          {!hoverOpen && (
-            <button
-              type="button"
-              onClick={() => {
-                setHoverOpen(false);
-                onToggleAutoHide();
-              }}
-              aria-label="Show page preview panel"
-              title="Pin page preview panel"
-              className="absolute right-0 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
-            >
-              <ChevronLeftIcon className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </>
+    <aside
+      id="pages-rail"
+      aria-label="Live A4 page preview"
+      onMouseLeave={() => {
+        if (!compact && autoHide) setHoverOpen(false);
+      }}
+      style={{ width: `${widthPx}px` }}
+      className={`chrome-rail shrink-0 max-w-[88vw] bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
+        isOverlayMode
+          ? `absolute inset-y-0 right-0 z-30 shadow-[-12px_0_32px_rgba(15,23,42,0.14)] ${
+              isShown ? 'translate-x-0' : 'translate-x-full'
+            }`
+          : 'relative'
+      }`}
+    >
+      {!compact && autoHide && (
+        <div
+          aria-hidden="true"
+          onMouseEnter={() => setHoverOpen(true)}
+          className="absolute inset-y-0 right-full w-4 z-20"
+        />
       )}
 
-      <aside
-        id="pages-rail"
-        aria-label="Live A4 page preview"
-        onMouseLeave={() => {
-          if (autoHide) setHoverOpen(false);
-        }}
-        style={{ width: `${widthPx}px` }}
-        className={`chrome-rail shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
-          autoHide
-            ? `absolute inset-y-0 right-0 z-30 shadow-[-12px_0_32px_rgba(15,23,42,0.14)] ${
-                hoverOpen ? 'translate-x-0' : 'translate-x-full'
-              }`
-            : 'relative'
+      <button
+        id="btn-toggle-pages"
+        type="button"
+        onClick={handleToggleButton}
+        aria-label={
+          compact
+            ? overlayOpen
+              ? 'Hide page preview panel'
+              : 'Show page preview panel'
+            : autoHide
+              ? 'Pin page preview panel'
+              : 'Auto-hide page preview panel'
+        }
+        aria-pressed={compact ? overlayOpen : autoHide}
+        title={
+          compact
+            ? overlayOpen
+              ? 'Hide page preview panel'
+              : 'Show page preview panel'
+            : autoHide
+              ? 'Pin page preview panel'
+              : 'Auto-hide page preview panel'
+        }
+        className={`absolute right-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md border border-r-0 border-border-subtle dark:border-dark-surface-muted shadow-[0_2px_6px_rgba(15,23,42,0.08)] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
+          isOverlayMode && !isShown
+            ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+            : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
         }`}
       >
-        <button
-          id="btn-toggle-pages"
-          type="button"
-          onClick={() => {
-            setHoverOpen(false);
-            onToggleAutoHide();
-          }}
-          aria-label="Auto-hide page preview panel"
-          aria-pressed={autoHide}
-          title={autoHide ? 'Pin page preview panel' : 'Auto-hide page preview panel'}
-          className={`absolute right-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md border border-r-0 border-border-subtle dark:border-dark-surface-muted shadow-[0_2px_6px_rgba(15,23,42,0.08)] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
-            autoHide
-              ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-              : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
-          }`}
+        {isShown ? (
+          <ChevronRightIcon className="w-3.5 h-3.5" />
+        ) : (
+          <ChevronLeftIcon className="w-3.5 h-3.5" />
+        )}
+      </button>
+
+      {!isOverlayMode && resizer}
+
+      <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+        <span
+          id="status-page-pos"
+          title={
+            activeExpandedPages.length > 0
+              ? `Page ${pagePosLabel.split('/')[0]} of ${totalPrintablePages}`
+              : `Excluded from PDF (${totalPrintablePages} printable pages)`
+          }
+          className="pl-space-2 font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
         >
-          {autoHide ? (
-            <ChevronLeftIcon className="w-3.5 h-3.5" />
-          ) : (
-            <ChevronRightIcon className="w-3.5 h-3.5" />
-          )}
-        </button>
+          {pagePosLabel}
+        </span>
+        <span className="pr-space-2 text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
+          Page Preview
+        </span>
+      </div>
 
-        <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
-          <span
-            id="status-page-pos"
-            title={
-              activeExpandedPages.length > 0
-                ? `Page ${pagePosLabel.split('/')[0]} of ${totalPrintablePages}`
-                : `Excluded from PDF (${totalPrintablePages} printable pages)`
-            }
-            className="pl-space-2 font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
-          >
-            {pagePosLabel}
-          </span>
-          <span className="pr-space-2 text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
-            Page Preview
-          </span>
+      <div className="shrink-0 chrome-subbar px-space-3 py-space-2 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center gap-space-2">
+        <div className="flex-1 min-w-0">
+          <CustomSelect
+            triggerId="preview-mode-trigger"
+            ariaLabel="Preview view mode"
+            value={previewMode}
+            options={PREVIEW_MODE_OPTIONS}
+            onChange={(v) => onChangePreviewMode(v as PreviewMode)}
+            triggerClassName="bg-light-canvas dark:bg-dark-canvas"
+          />
         </div>
 
-        <div className="shrink-0 chrome-subbar px-space-3 py-space-2 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center gap-space-2">
-          <div className="flex-1 min-w-0">
-            <CustomSelect
-              triggerId="preview-mode-trigger"
-              ariaLabel="Preview view mode"
-              value={previewMode}
-              options={PREVIEW_MODE_OPTIONS}
-              onChange={(v) => onChangePreviewMode(v as PreviewMode)}
-              triggerClassName="bg-light-canvas dark:bg-dark-canvas"
-            />
-          </div>
-
-          <div className="flex-1 min-w-0">
-            <CustomSelect
-              triggerId="preview-zoom-trigger"
-              ariaLabel="Preview zoom"
-              value={String(effectiveZoom)}
-              options={ZOOM_OPTIONS}
-              disabled={previewMode === 'spread'}
-              disabledTitle="Zoom is locked to Fit in 2-up Spread"
-              onChange={(v) => onChangePreviewZoom(Number(v) || 1)}
-              isValueHighlighted={effectiveZoom !== 1}
-              triggerClassName="bg-light-canvas dark:bg-dark-canvas font-code tabular-nums"
-              listboxClassName="font-code tabular-nums"
-            />
-          </div>
+        <div className="flex-1 min-w-0">
+          <CustomSelect
+            triggerId="preview-zoom-trigger"
+            ariaLabel="Preview zoom"
+            value={String(effectiveZoom)}
+            options={ZOOM_OPTIONS}
+            disabled={previewMode === 'spread'}
+            disabledTitle="Zoom is locked to Fit in 2-up Spread"
+            onChange={(v) => onChangePreviewZoom(Number(v) || 1)}
+            isValueHighlighted={effectiveZoom !== 1}
+            triggerClassName="bg-light-canvas dark:bg-dark-canvas font-code tabular-nums"
+            listboxClassName="font-code tabular-nums"
+          />
         </div>
+      </div>
 
+      <div
+        id="preview-viewport"
+        ref={viewportRef}
+        tabIndex={0}
+        role="region"
+        aria-label="Live A4 page preview"
+        className="flex-1 min-h-0 overflow-auto p-space-4 flex flex-col items-center gap-space-4 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[-2px]"
+      >
         <div
-          id="preview-viewport"
-          ref={viewportRef}
-          className="flex-1 min-h-0 overflow-auto p-space-4 flex flex-col items-center gap-space-4"
+          className={
+            previewMode === 'spread'
+              ? 'grid grid-cols-2 items-start gap-space-3'
+              : 'flex flex-col items-center gap-space-4'
+          }
         >
-          <div
-            className={
-              previewMode === 'spread'
-                ? 'grid grid-cols-2 items-start gap-space-3'
-                : 'flex flex-col items-center gap-space-4'
-            }
-          >
-            {previewMode === 'scroll' || previewMode === 'spread' ? (
-              expandedPages.map((page) =>
-                renderStage(page, totalPrintablePages, true)
-              )
-            ) : activeSec && !isSectionIncluded(activeSec) ? (
-              <div className="w-full max-w-[320px] p-space-6 bg-light-surface border border-border-subtle rounded-md text-center flex flex-col items-center gap-space-2 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-                <EyeSlashIcon className="w-6 h-6 text-text-muted" />
-                <p className="text-label-lg text-light-deep">
-                  {activeSec.label} excluded from PDF
-                </p>
-                <p className="text-body-md text-text-muted">
-                  Enable “Include in PDF” in the editor panel to print this section.
-                </p>
-              </div>
-            ) : activeExpandedPages.length > 0 ? (
-              activeExpandedPages.map((page) =>
-                renderStage(page, totalPrintablePages, false)
-              )
-            ) : null}
-          </div>
+          {previewMode === 'scroll' || previewMode === 'spread' ? (
+            expandedPages.map((page) =>
+              renderStage(page, totalPrintablePages, true)
+            )
+          ) : activeSec && !isSectionIncluded(activeSec) ? (
+            <div className="w-full max-w-[320px] p-space-6 bg-light-surface border border-border-subtle rounded-md text-center flex flex-col items-center gap-space-2 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+              <EyeSlashIcon className="w-6 h-6 text-text-muted" />
+              <p className="text-label-lg text-light-deep">
+                {activeSec.label} excluded from PDF
+              </p>
+              <p className="text-body-md text-text-muted">
+                Enable “Include in PDF” in the editor panel to print this section.
+              </p>
+            </div>
+          ) : activeExpandedPages.length > 0 ? (
+            activeExpandedPages.map((page) =>
+              renderStage(page, totalPrintablePages, false)
+            )
+          ) : null}
         </div>
-      </aside>
-    </>
+      </div>
+    </aside>
   );
 }
 

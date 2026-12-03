@@ -23,6 +23,7 @@ import {
   ExplorerSelectionState,
   reconcileSelection,
   selectAllVisible,
+  SelectionModifiers,
 } from '../utils/workspaceSelection';
 import { useWorkspaceMarquee } from '../hooks/useWorkspaceMarquee';
 import { SelectOption } from './CustomSelect';
@@ -244,17 +245,21 @@ export function WorkspaceHome({
     onPreviewOpenChange: setPreviewOpen,
   });
 
+  const handleRowKeySelect = (id: string, mods: SelectionModifiers) => {
+    setContextMenu(null);
+    const nextSel = applyRowSelection(effectiveSelection, id, visibleIds, mods);
+    setSelection(nextSel);
+    setPreviewOpen(nextSel.selectedIds.size > 0);
+  };
+
   const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement>, id: string) => {
     if (marqueeJustFinishedRef.current) return;
     e.stopPropagation();
-    setContextMenu(null);
-    const nextSel = applyRowSelection(effectiveSelection, id, visibleIds, {
+    handleRowKeySelect(id, {
       ctrlKey: e.ctrlKey,
       metaKey: e.metaKey,
       shiftKey: e.shiftKey,
     });
-    setSelection(nextSel);
-    setPreviewOpen(nextSel.selectedIds.size > 0);
   };
 
   const handleRowDoubleClick = (
@@ -569,6 +574,7 @@ export function WorkspaceHome({
                 rowElementsRef={rowElementsRef}
                 onLibraryMouseDown={handleLibraryMouseDown}
                 onRowClick={handleRowClick}
+                onRowKeySelect={handleRowKeySelect}
                 onRowDoubleClick={handleRowDoubleClick}
                 onRowContextMenu={handleRowContextMenu}
                 onOpenRowMenuAt={openRowContextMenuAt}
@@ -589,21 +595,21 @@ export function WorkspaceHome({
             </section>
           </div>
           </div>
-        </main>
 
-        {/* Dedicated Symbol-Only Edge Button to Open Preview Panel */}
-        {!previewOpen && (
-          <button
-            id="btn-toggle-workspace-preview"
-            type="button"
-            onClick={() => setPreviewOpen(true)}
-            aria-label="Open preview panel"
-            title="Open preview panel"
-            className="hidden lg:inline-flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-20 w-5 h-10 rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
-          >
-            <ChevronLeftIcon className="w-3.5 h-3.5" />
-          </button>
-        )}
+          {/* Dedicated Symbol-Only Edge Button to Open Preview Panel */}
+          {!previewOpen && (
+            <button
+              id="btn-toggle-workspace-preview"
+              type="button"
+              onClick={() => setPreviewOpen(true)}
+              aria-label="Open preview panel"
+              title="Open preview panel"
+              className="hidden lg:inline-flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-20 w-5 h-10 rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+            >
+              <ChevronLeftIcon className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </main>
 
         {/* Right Live Preview & Multi-Selection Inspector */}
         <WorkspacePreviewRail

@@ -33,8 +33,8 @@ export function DocumentEditorTopBar({
   onOpenExport,
 }: DocumentEditorTopBarProps) {
   return (
-    <header className="chrome-bar h-12 shrink-0 bg-light-surface dark:bg-dark-surface-tint border-b border-border-subtle dark:border-dark-informative-bg px-space-4 sm:px-space-5 flex items-center justify-between gap-space-4">
-      <div className="flex items-center gap-space-2 min-w-0 overflow-hidden">
+    <header className="chrome-bar h-12 shrink-0 bg-light-surface dark:bg-dark-surface-tint border-b border-border-subtle dark:border-dark-informative-bg px-space-2 sm:px-space-5 flex items-center justify-between gap-space-2 sm:gap-space-4">
+      <div className="flex items-center gap-space-1.5 sm:gap-space-2 min-w-0 overflow-hidden">
         <button
           id="btn-back-workspace"
           type="button"
@@ -46,7 +46,7 @@ export function DocumentEditorTopBar({
           <ArrowLeftIcon className="w-4 h-4" />
         </button>
 
-        <IrvantriLogo className="w-6 h-6" />
+        <IrvantriLogo className="hidden sm:block w-6 h-6 shrink-0" />
 
         <div className="hidden sm:flex items-center gap-space-2 shrink-0">
           <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
@@ -57,25 +57,27 @@ export function DocumentEditorTopBar({
           </span>
         </div>
 
-        <button
-          id="btn-open-cover"
-          type="button"
-          onClick={onOpenCover}
-          title={`Open Cover and metadata (${docCode || 'no code yet'})`}
-          className="inline-flex items-center gap-space-2 min-h-space-11 px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-w-0 transition-colors duration-state-change"
-        >
-          <span
-            id="topbar-doc-title"
-            className="font-headline text-label-lg text-light-deep dark:text-dark-deep truncate"
+        <h1 className="m-0 min-w-0 flex items-center">
+          <button
+            id="btn-open-cover"
+            type="button"
+            onClick={onOpenCover}
+            title={`Open Cover and metadata (${docCode || 'no code yet'})`}
+            className="inline-flex items-center gap-space-2 min-h-space-11 px-space-1.5 sm:px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-w-0 transition-colors duration-state-change"
           >
-            {docTitle}
-          </span>
-        </button>
+            <span
+              id="topbar-doc-title"
+              className="font-headline text-label-lg text-light-deep dark:text-dark-deep truncate"
+            >
+              {docTitle}
+            </span>
+          </button>
+        </h1>
 
         <StatusBadge id="topbar-status-badge" status={docStatus} />
       </div>
 
-      <div className="flex items-center gap-space-2 shrink-0">
+      <div className="flex items-center gap-space-1 sm:gap-space-2 shrink-0">
         <button
           id="btn-command-palette"
           type="button"
