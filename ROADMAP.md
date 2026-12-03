@@ -22,7 +22,10 @@
 - [x] **M7-04B — Codified Alignment/Width/Height Standard, Token Unification & Differentiated Irvantri Theme**: Codified the 3-tier desktop height scale, centered dropdown rule, `w-5 h-10` edge tabs, 3 elevation tokens, unified `Export JSON` & casing across all views/dialogs, mirrored `Slide Preview` header (`1/N` | `Slide Preview`), and differentiated Irvantri Mode (`#EEF4FC` canvas, `#E6EFFB` rails, `#073A7A` cobalt hero).
 - [x] **M7-04C — Presentation Editor Parity**: Extracted `PresentationOutlineRail.tsx` with drag-to-reorder slides, `⋮` slide action menu, central-edge auto-hide tabs & drag resizers on both rails, and `Ctrl+K` slide command palette.
 - [x] **M7-04D — Dead-Code Pruning & Modularization**: Prune orphaned left-rail exports in `src/utils/workspace.ts` and extract `WorkspaceLibraryTable.tsx` from `WorkspaceHome.tsx`.
-- [ ] **M7-05 — Next Authoring Capabilities**: Define follow-up authoring upgrades (e.g., drag-and-drop local image embedding for E05 §5.6.2 figures, reusable templates, or additional exports).
+- [ ] **M7-05A — Local Image Upload & Drag-and-Drop Figure Embedding (`E05 §5.6.2`)**: Add drag-and-drop and file-picker figure insertion in the Document Editor enforcing the `PNG`/`JPEG`/`SVG` allowlist, `170 mm` width cap, side-by-side layout, and `300 ppi` / digital-only press export blocking without altering existing editor chrome.
+- [ ] **M7-05B — Rotated `{landscape}` Wide Tables on Portrait A4 (`E05 §5.4.8`)**: Support `{landscape}` table captions that render wide tables rotated `90°` counter-clockwise inside a `222 mm × 170 mm` printable region on a portrait A4 page for consistent duplex/press output.
+- [ ] **M7-05C — Auto-Numbered `{#id}` Cross-References (`E05 §5.7.2`)**: Support `{#id}` anchors on headings, tables, and figures with live-numbered cross-references (`Section N`, `Table N`, `Figure N`) and missing-target / duplicate-ID preflight blocks.
+- [ ] **M7-05D — Normative Diagram SVG Preset & Validation (`E05 §5.6.4`, `B05 §5.2.1`)**: Add optional validation and styling presets for pasted or uploaded diagram SVGs (`1.5 px` `#5F6C7E` stroke, `4 px` radius on `#FFFFFF`, optional `#092B55` emphasized node).
 
 ---
 
