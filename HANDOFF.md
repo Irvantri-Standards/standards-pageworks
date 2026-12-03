@@ -5,25 +5,24 @@
 > Macro milestones live in [`ROADMAP.md`](./ROADMAP.md); durable architectural trade-offs live in [`DECISIONS.md`](./DECISIONS.md).
 
 - **Last Updated:** 2026-12-03
-- **Active Branch / PR:** `claude/project-thread-5e6q7s` → PR for **M7-05D** (based on `main` `e15c6b7`; upstream `irvantri-standards` `main` at `ee15c19` / `Library-Index.md v2.1.1`)
-- **Current Status:** M7-05D implemented and verified locally; awaiting PR review, CI + Browser E2E, merge, and the post-deploy live smoke check.
+- **Active Branch / PR:** `claude/project-thread-hjchk7` → PR for **Maintenance: split `storage.ts`** (based on `main` `607bbbe`, M7-05D merged)
+- **Current Status:** Milestone 7 complete and live. Working through the **Maintenance & Modularization Backlog** in `ROADMAP.md`, one file per PR. `storage.ts` split implemented and verified locally; awaiting PR review, CI + Browser E2E, and merge.
 
 ## Recently Completed
-- **M7-05D — Normative Diagram SVG Preset & Validation (`E05 §5.6.4`, `B05 §5.2.1`):**
-  - New pure `src/utils/diagramSvg.ts` + `diagramSvg.test.ts` (17 tests): allowlist parser/re-serializer, B02 palette check (drift-guarded against `irvantri-tokens.css`), `data:` URI encode/decode, cached audit, `sanitizeSvgFiguresInLine` quick-fix, and the optional styling preset.
-  - `preflight.ts`: blocking `E05 §5.6.4` issue (`fixType: 'sanitize-svg'`) for unsafe/off-palette embedded SVGs; unusable SVGs block without a fix.
-  - `A4PreviewPane.tsx`: preview and `#print-export-root` render only the stripped SVG (shared renderer → parity).
-  - `DocumentEditor.tsx`: `sanitize-svg` fix rewrites the figure line. `DocumentSectionPanels.tsx`: new `Diagram (SVG, normative preset)` slash item + warning notice listing removed content.
-  - ADR-006 added to `DECISIONS.md`.
+- **Maintenance — `src/utils/storage.ts` modularization (behavior-preserving, code moved verbatim):**
+  - `storage.ts` (~265 lines): `localStorage` keys, write-error reporting, library/draft/presentation persistence, palette MRU. Re-exports the two modules below so every existing `../utils/storage` import (App, editors, WorkspaceHome, tests) is unchanged.
+  - New `workspaceDefaults.ts`: default sections/cover/rows, sample seeds, `buildNewPresentationDraft`, `buildFormalDraftForItem`, `generateUniqueCopyCode`, `formatTimestamp`.
+  - New `workspaceImport.ts`: strict `.json` / `.pageworks.json` / `.md` / `.txt` / `.html` import validation (`parseImportedFilesDetailed`, `parseImportedFiles`).
+  - `ARCHITECTURE.md` §2/§5 and `ROADMAP.md` backlog sub-checklist updated.
 
 ## Next Recommended Task
-- Merge the M7-05D PR after CI + Browser E2E pass, then run the live smoke check (`npm run smoke:live -- --wait-for-sha <merge sha>`).
-- Milestone 7 items are all complete after this merge; pick the next item from the **Maintenance & Modularization Backlog** in `ROADMAP.md` or define Milestone 8.
+- Merge this PR after CI + Browser E2E pass (no UI change; live smoke optional but recommended).
+- Next backlog items, one PR each: `A4PreviewPane.tsx` (1,207 lines), `DocumentEditor.tsx` (970), `WorkspaceHome.tsx` (1,004). Keep `#print-export-root` / print DOM invariants (ADR-005) intact when splitting the preview pane.
+- Optional infra item: Cloudflare branch previews fail because Workers Builds has no `previews` block; the repo has no Wrangler config file, so fixing it means either adding one or changing the dashboard setting (Owner decision).
 
 ## Verification Baseline
-- `npm run check`: passing (`tsc --strict` 0 errors, 76/76 unit tests across 13 suites, 4 JS chunks `< 500 kB` with main `index` at ~415 kB, 118 buttons with 100% `focus-visible:outline`, 4 repo skills).
-- Headless Chromium check of the built app: dirty SVG → stripped preview + `E05 §5.6.4` issue → `Fix` clears it; slash-menu preset upload renders nodes/arrow/labels per `B05 §5.2.1`; no page errors or dialogs.
+- `npm run check` components: `tsc --noEmit` 0 errors, 76/76 unit tests across 13 suites, 4 JS chunks `< 500 kB` (main `index` ~415 kB), 118 buttons with 100% `focus-visible:outline`, 4 repo skills.
 
 ## Open Questions / Gotchas
-- `E05 §5.6.4` says connectors are **Deep Navy** while the roadmap line only listed the `#5F6C7E` node outline; the preset follows the standard (nodes Text Muted, connectors Deep Navy). Raise upstream in `irvantri-standards` first if that should change (`REC-A04-031`).
-- Main chunk headroom is now ~85 kB; consider lazy-loading preflight/preview helpers in a dedicated handoff if it keeps growing.
+- `E05 §5.6.4` connectors are **Deep Navy** (preset follows the standard); raise upstream first if that should change (`REC-A04-031`).
+- Main chunk headroom is ~85 kB; `workspaceImport.ts` is now isolated and could be lazy-loaded (it is only used on file import) in a later handoff if the main chunk grows.
