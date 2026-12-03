@@ -110,7 +110,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => clearLastStorageError()}
-            className="text-label-lg underline shrink-0 hover:opacity-80"
+            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] text-label-lg underline shrink-0 hover:opacity-80"
           >
             Dismiss
           </button>

@@ -540,7 +540,7 @@ export function DocumentEditor({
             {totalChecks > 0 && (
               <span
                 id="topbar-check-count"
-                className="inline-flex items-center justify-center px-space-2 py-0.5 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/15 text-label-sm tabular-nums"
+                className="inline-flex items-center justify-center px-space-2 py-0.5 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/85 dark:text-dark-primary font-semibold text-label-sm tabular-nums"
               >
                 {totalChecks}
               </span>
@@ -853,7 +853,7 @@ export function DocumentEditor({
                         <button
                           type="button"
                           onClick={() => applyCheckFix(activeSec, it)}
-                          className="min-h-space-11 px-space-3 text-label-lg text-light-primary dark:text-dark-primary hover:underline shrink-0"
+                          className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 text-label-lg text-light-primary dark:text-dark-primary hover:underline shrink-0"
                         >
                           Fix
                         </button>

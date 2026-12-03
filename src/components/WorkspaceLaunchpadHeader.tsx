@@ -192,8 +192,8 @@ export function WorkspaceLaunchpadHeader({
       nextMap[id] = {
         from: measureRelative(fromEl, rootRect),
         to: toEl ? measureRelative(toEl, rootRect) : null,
-        fromLabel: fromLbl ? fromLbl.getBoundingClientRect().width : 0,
-        toLabel: toLbl ? toLbl.getBoundingClientRect().width : 0,
+        fromLabel: fromLbl ? Math.ceil(fromLbl.getBoundingClientRect().width) + 4 : 0,
+        toLabel: toLbl ? Math.ceil(toLbl.getBoundingClientRect().width) + 4 : 0,
         fromFont: parseFloat(getComputedStyle(fromEl).fontSize) || 16,
         toFont: (toEl && parseFloat(getComputedStyle(toEl).fontSize)) || 16,
       };
@@ -365,7 +365,7 @@ export function WorkspaceLaunchpadHeader({
               <span
                 data-lp-from="import"
                 aria-hidden="true"
-                className="invisible flex-1 sm:flex-initial inline-flex items-center justify-center gap-space-2 h-12 px-space-4 whitespace-nowrap"
+                className="invisible flex-1 sm:flex-initial inline-flex items-center justify-center gap-space-2 h-12 px-space-4 border border-transparent whitespace-nowrap"
               >
                 <span className="w-4 h-4 shrink-0" />
                 <span data-lp-label="" className="text-label-lg">

@@ -125,7 +125,7 @@ export function PresentationExportDialog({
             type="button"
             onClick={() => onClose()}
             aria-label="Close export dialog"
-            className="min-h-space-11 min-w-space-11 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted"
+            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 min-w-space-11 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted"
           >
             <CloseIcon className="w-5 h-5" />
           </button>
@@ -161,7 +161,7 @@ export function PresentationExportDialog({
               <button
                 type="button"
                 onClick={handlePrintDeckPdf}
-                className="min-h-space-11 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-status-success/30 text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg whitespace-nowrap shrink-0"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-status-success/30 text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg whitespace-nowrap shrink-0"
               >
                 Print again
               </button>
@@ -214,11 +214,11 @@ export function PresentationExportDialog({
               type="button"
               disabled={allIssues.length > 0}
               onClick={handlePrintDeckPdf}
-              className={
+              className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] ${
                 allIssues.length > 0
                   ? 'min-h-space-11 px-space-4 bg-light-surface-muted dark:bg-dark-surface-muted text-text-muted rounded-sm text-label-lg cursor-not-allowed whitespace-nowrap shrink-0'
                   : 'min-h-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm text-label-lg hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover whitespace-nowrap shrink-0'
-              }
+              }`}
             >
               {allIssues.length > 0 ? 'Blocked' : 'Print to PDF'}
             </button>
@@ -239,7 +239,7 @@ export function PresentationExportDialog({
               type="button"
               disabled={isFinishing}
               onClick={() => finishDeckInputRef.current?.click()}
-              className="min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap shrink-0"
+              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap shrink-0"
             >
               {isFinishing ? 'Finishing…' : 'Choose saved PDF…'}
             </button>
@@ -254,7 +254,7 @@ export function PresentationExportDialog({
                 id="btn-export-deck-json"
                 type="button"
                 onClick={handleDownloadDeckJson}
-                className="min-h-space-11 px-space-4 rounded-sm border border-border-default dark:border-dark-surface-muted text-label-lg hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted whitespace-nowrap"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-4 rounded-sm border border-border-default dark:border-dark-surface-muted text-label-lg hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted whitespace-nowrap"
               >
                 Download JSON (.pageworks.json)
               </button>

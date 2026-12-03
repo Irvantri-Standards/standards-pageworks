@@ -136,7 +136,7 @@ export function DistributionListPanel({
                           },
                         });
                       }}
-                      className="min-h-9 min-w-9 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg transition-colors duration-state-change"
+                      className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-9 min-w-9 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg transition-colors duration-state-change"
                     >
                       <TrashIcon className="w-4 h-4" />
                     </button>
@@ -438,7 +438,7 @@ export function RevisionHistoryPanel({
                           },
                         });
                       }}
-                      className="min-h-9 min-w-9 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg transition-colors duration-state-change"
+                      className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-9 min-w-9 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg transition-colors duration-state-change"
                     >
                       <TrashIcon className="w-4 h-4" />
                     </button>

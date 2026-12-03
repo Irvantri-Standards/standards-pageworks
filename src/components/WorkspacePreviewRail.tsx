@@ -212,7 +212,7 @@ export function WorkspacePreviewRail({
                     onClick={() => onDeselectItem(doc.id)}
                     aria-label={`Remove ${doc.title || 'document'} from selection`}
                     title="Remove from selection"
-                    className="min-h-space-11 min-w-space-11 -my-space-2 -mr-space-2 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change shrink-0"
+                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 min-w-space-11 -my-space-2 -mr-space-2 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change shrink-0"
                   >
                     <CloseIcon className="w-4 h-4" />
                   </button>
@@ -228,14 +228,14 @@ export function WorkspacePreviewRail({
             <button
               type="button"
               onClick={onExportSelectedJson}
-              className="min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface-muted text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint inline-flex items-center justify-center gap-space-2 transition-colors duration-state-change whitespace-nowrap"
+              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface-muted text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint inline-flex items-center justify-center gap-space-2 transition-colors duration-state-change whitespace-nowrap"
             >
               <span>Export JSON</span>
             </button>
             <button
               type="button"
               onClick={onDuplicateSelected}
-              className="min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface-muted text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint inline-flex items-center justify-center gap-space-2 transition-colors duration-state-change whitespace-nowrap"
+              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface-muted text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint inline-flex items-center justify-center gap-space-2 transition-colors duration-state-change whitespace-nowrap"
             >
               <DuplicateIcon className="w-4 h-4" />
               <span>Duplicate</span>
@@ -255,7 +255,7 @@ export function WorkspacePreviewRail({
           <button
             type="button"
             onClick={onClearSelection}
-            className="w-full min-h-9 px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change whitespace-nowrap"
+            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-9 px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change whitespace-nowrap"
           >
             Clear selection (Esc)
           </button>
@@ -457,7 +457,7 @@ export function WorkspacePreviewRail({
               </div>
               <ul className="pl-space-5 list-disc text-body-md text-light-on-surface dark:text-dark-on-surface flex flex-col gap-0.5">
                 {singleSummary.topIssues.map((msg, i) => (
-                  <li key={i} className="truncate" title={msg}>
+                  <li key={i} className="leading-snug break-words">
                     {msg}
                   </li>
                 ))}
@@ -483,7 +483,7 @@ export function WorkspacePreviewRail({
           <button
             type="button"
             onClick={() => onDuplicateItem(singleItem)}
-            className="min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface-muted text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint inline-flex items-center justify-center gap-space-2 transition-colors duration-state-change whitespace-nowrap"
+            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface-muted text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint inline-flex items-center justify-center gap-space-2 transition-colors duration-state-change whitespace-nowrap"
           >
             <DuplicateIcon className="w-4 h-4" />
             <span>Duplicate</span>
@@ -491,7 +491,7 @@ export function WorkspacePreviewRail({
           <button
             type="button"
             onClick={() => onExportItemJson(singleItem)}
-            className="min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface-muted text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint inline-flex items-center justify-center gap-space-2 transition-colors duration-state-change whitespace-nowrap"
+            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface-muted text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint inline-flex items-center justify-center gap-space-2 transition-colors duration-state-change whitespace-nowrap"
           >
             <span>Save JSON</span>
           </button>

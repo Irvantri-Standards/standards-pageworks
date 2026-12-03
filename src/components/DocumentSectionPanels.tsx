@@ -481,7 +481,7 @@ export function DocumentSectionPanels({
                 type="button"
                 role="menuitem"
                 onClick={() => insertSlashSnippet('table')}
-                className="w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
                 <TableCellsIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
@@ -498,7 +498,7 @@ export function DocumentSectionPanels({
                 type="button"
                 role="menuitem"
                 onClick={() => insertSlashSnippet('callout')}
-                className="w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
                 <InformationCircleIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
@@ -515,7 +515,7 @@ export function DocumentSectionPanels({
                 type="button"
                 role="menuitem"
                 onClick={() => insertSlashSnippet('clause')}
-                className="w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
                 <NumberedListIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
@@ -532,7 +532,7 @@ export function DocumentSectionPanels({
                 type="button"
                 role="menuitem"
                 onClick={() => insertSlashSnippet('signoff')}
-                className="w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
                 <PencilIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">
@@ -552,7 +552,7 @@ export function DocumentSectionPanels({
                 type="button"
                 role="menuitem"
                 onClick={() => insertSlashSnippet('xref')}
-                className="w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
               >
                 <LinkIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
                 <span className="flex flex-col">

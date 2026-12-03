@@ -910,7 +910,7 @@ export function WorkspaceHome({
                       <button
                         type="button"
                         onClick={() => onOpenItem(selectedItems[0])}
-                        className="min-h-space-11 px-space-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-lg whitespace-nowrap"
+                        className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-lg whitespace-nowrap"
                       >
                         Open
                       </button>
@@ -918,21 +918,21 @@ export function WorkspaceHome({
                     <button
                       type="button"
                       onClick={handleDuplicateSelected}
-                      className="min-h-space-11 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg whitespace-nowrap"
+                      className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg whitespace-nowrap"
                     >
                       Duplicate
                     </button>
                     <button
                       type="button"
                       onClick={handleDeleteSelected}
-                      className="min-h-space-11 px-space-3 rounded-sm bg-light-danger text-light-on-danger dark:bg-dark-danger dark:text-dark-on-danger text-label-lg whitespace-nowrap"
+                      className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 rounded-sm bg-light-danger text-light-on-danger dark:bg-dark-danger dark:text-dark-on-danger text-label-lg whitespace-nowrap"
                     >
                       Delete
                     </button>
                     <button
                       type="button"
                       onClick={() => setSelection(clearSelection())}
-                      className="min-h-space-11 px-space-2 rounded-sm text-label-sm text-light-primary dark:text-dark-primary whitespace-nowrap"
+                      className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-2 rounded-sm text-label-sm text-light-primary dark:text-dark-primary whitespace-nowrap"
                     >
                       Clear
                     </button>
@@ -983,7 +983,7 @@ export function WorkspaceHome({
                         setFilterMode('all');
                         setFilterStatus('all');
                       }}
-                      className="min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap"
+                      className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap"
                     >
                       Reset filters
                     </button>

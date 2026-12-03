@@ -508,7 +508,7 @@ export function ExportDialog({
               <button
                 type="button"
                 onClick={() => triggerScopedPrint(lastPrintVariant)}
-                className="min-h-space-11 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-status-success/30 text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg whitespace-nowrap shrink-0 hover:opacity-90"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-status-success/30 text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg whitespace-nowrap shrink-0 hover:opacity-90"
               >
                 Print again
               </button>
@@ -544,7 +544,7 @@ export function ExportDialog({
                       onClose();
                       setTimeout(() => onFixIssue(sec, item), 30);
                     }}
-                    className="min-h-space-11 px-space-3 text-label-lg text-light-primary dark:text-dark-primary hover:underline shrink-0"
+                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 text-label-lg text-light-primary dark:text-dark-primary hover:underline shrink-0"
                   >
                     Fix
                   </button>
@@ -576,11 +576,11 @@ export function ExportDialog({
               type="button"
               disabled={digitalBlocked}
               onClick={() => handlePrintPdf('digital')}
-              className={
+              className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] ${
                 digitalBlocked
                   ? 'min-h-space-11 px-space-4 bg-light-surface-muted dark:bg-dark-surface-muted text-text-muted rounded-sm text-label-lg shrink-0 cursor-not-allowed whitespace-nowrap'
                   : 'min-h-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm text-label-lg shrink-0 hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover whitespace-nowrap'
-              }
+              }`}
             >
               {invalidRange ? 'Invalid range' : digitalBlocked ? 'Blocked' : 'Print to PDF'}
             </button>
@@ -601,7 +601,7 @@ export function ExportDialog({
               type="button"
               disabled={isFinishing}
               onClick={() => finishInputRef.current?.click()}
-              className="min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg shrink-0 hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap"
+              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg shrink-0 hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap"
             >
               {isFinishing ? 'Finishing…' : 'Choose saved PDF…'}
             </button>
@@ -628,11 +628,11 @@ export function ExportDialog({
               type="button"
               disabled={pressBlocked}
               onClick={() => handlePrintPdf('press')}
-              className={
+              className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] ${
                 pressBlocked
                   ? 'min-h-space-11 px-space-4 bg-light-surface-muted dark:bg-dark-surface-muted text-text-muted rounded-sm text-label-lg shrink-0 cursor-not-allowed whitespace-nowrap'
                   : 'min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg shrink-0 hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap'
-              }
+              }`}
             >
               {!isApproved ? 'Locked' : digitalBlocked ? 'Blocked' : 'Print Press PDF'}
             </button>
@@ -649,7 +649,7 @@ export function ExportDialog({
                   id="btn-export-doc-json"
                   type="button"
                   onClick={handleDownloadJson}
-                  className="min-h-space-11 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap"
+                  className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap"
                 >
                   Save copy (.pageworks.json)
                 </button>
@@ -657,7 +657,7 @@ export function ExportDialog({
                   id="btn-export-doc-md"
                   type="button"
                   onClick={handleDownloadMarkdown}
-                  className="min-h-space-11 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap"
+                  className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap"
                 >
                   Export Markdown (.md)
                 </button>

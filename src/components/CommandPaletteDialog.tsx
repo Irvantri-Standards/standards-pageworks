@@ -272,7 +272,7 @@ export function CommandPaletteDialog({
         e.preventDefault();
         onClose();
       }}
-      className="m-auto w-full max-w-lg rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted shadow-[0_16px_40px_rgba(15,23,42,0.14)] p-0"
+      className="m-auto w-full max-w-xl rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted shadow-[0_16px_40px_rgba(15,23,42,0.14)] p-0"
     >
       <div className="flex items-center gap-space-3 px-space-4 py-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
         <SearchIcon className="w-5 h-5 text-text-muted" />
@@ -370,14 +370,14 @@ export function CommandPaletteDialog({
                       aria-selected={isSelected}
                       onMouseEnter={() => setActiveIdx(globalIdx)}
                       onClick={() => executeItem(it)}
-                      className={`w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center justify-between gap-space-3 text-left transition-colors ${
+                      className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center justify-between gap-space-3 text-left transition-colors ${
                         isSelected
                           ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                           : 'hover:bg-light-surface-tint/60 dark:hover:bg-dark-surface-tint/60'
                       }`}
                     >
                       <span className="min-w-0 flex-1">
-                        <span className="text-body-md block truncate">{it.label}</span>
+                        <span className="text-body-md block leading-snug break-words">{it.label}</span>
                         {snippet && (
                           <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted truncate block">
                             {snippet}
@@ -394,6 +394,13 @@ export function CommandPaletteDialog({
             );
           })
         )}
+      </div>
+      <div className="px-space-4 py-2 border-t border-border-subtle dark:border-dark-surface-muted bg-light-canvas/60 dark:bg-dark-canvas/60 flex items-center justify-between gap-space-3 text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted">
+        <span className="flex items-center gap-space-3">
+          <span><kbd className="font-code">↑↓</kbd> Navigate</span>
+          <span><kbd className="font-code">Enter</kbd> Open</span>
+        </span>
+        <span><kbd className="font-code">Esc</kbd> Close</span>
       </div>
     </dialog>
   );

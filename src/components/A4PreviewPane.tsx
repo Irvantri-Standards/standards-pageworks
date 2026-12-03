@@ -693,12 +693,15 @@ export function A4PreviewPane({
           style={{ transform: `scale(${scale})` }}
           className="a4-sheet bg-light-surface text-light-on-surface border border-border-default p-space-12 flex flex-col gap-space-6"
         >
-          <div className="flex items-center justify-between pb-space-3 border-b border-border-subtle">
-            <div className="flex items-center gap-space-2">
-              <span className="w-2.5 h-2.5 rounded-none bg-brand-accent" aria-hidden="true" />
-              <span className="text-label-lg text-light-deep">Irvantri Standards</span>
+          <div className="flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle">
+            <div className="flex items-center gap-space-2 shrink-0">
+              <span className="w-2.5 h-2.5 rounded-none bg-brand-accent shrink-0" aria-hidden="true" />
+              <span className="text-label-lg text-light-deep whitespace-nowrap">Irvantri Standards</span>
             </div>
-            <span className="font-code text-code-md text-text-muted tabular-nums">
+            <span
+              title={metaText}
+              className="font-code text-code-md text-text-muted tabular-nums min-w-0 truncate text-right"
+            >
               {metaText}
             </span>
           </div>

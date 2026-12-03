@@ -247,7 +247,7 @@ export function PresentationEditor({
           <button
             type="button"
             onClick={() => setDeckSettingsOpen((p) => !p)}
-            className="min-h-space-11 px-space-3 rounded-sm text-label-lg text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 whitespace-nowrap"
+            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 rounded-sm text-label-lg text-light-on-surface-muted dark:text-dark-on-surface-tint hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 whitespace-nowrap"
           >
             Deck Settings
           </button>
@@ -304,7 +304,7 @@ export function PresentationEditor({
                     onClick={() =>
                       updateDeck((prev) => ({ ...prev, activeSlideId: slide.id }))
                     }
-                    className={`flex-1 min-w-0 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change ${
+                    className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] flex-1 min-w-0 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change ${
                       isActive
                         ? 'text-light-primary dark:text-dark-primary font-semibold bg-light-surface-tint/60 dark:bg-dark-surface-tint/60'
                         : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
@@ -326,7 +326,7 @@ export function PresentationEditor({
                     aria-label="Duplicate slide"
                     title="Duplicate slide"
                     onClick={() => handleDuplicateSlide(slide)}
-                    className="min-h-space-11 md:min-h-[28px] min-w-7 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted"
+                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[28px] min-w-7 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted"
                   >
                     <DuplicateIcon className="w-3.5 h-3.5" />
                   </button>
@@ -336,7 +336,7 @@ export function PresentationEditor({
                     aria-label="Delete slide"
                     title="Delete slide"
                     onClick={() => handleDeleteSlide(slide)}
-                    className="min-h-space-11 md:min-h-[28px] min-w-7 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[28px] min-w-7 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <TrashIcon className="w-3.5 h-3.5" />
                   </button>
@@ -350,7 +350,7 @@ export function PresentationEditor({
               id="btn-add-section"
               type="button"
               onClick={handleAddSlide}
-              className="w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint transition-colors duration-state-change"
+              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint transition-colors duration-state-change"
             >
               <PlusIcon className="w-4 h-4" />
               <span className="text-label-lg">Add slide</span>
@@ -574,7 +574,7 @@ export function PresentationEditor({
                 type="button"
                 aria-expanded={checksExpanded}
                 onClick={() => setChecksExpanded((p) => !p)}
-                className="w-full min-h-space-11 px-space-4 py-space-3 flex items-center justify-between gap-space-3 hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-4 py-space-3 flex items-center justify-between gap-space-3 hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted"
               >
                 <span className="inline-flex items-center gap-space-2">
                   <span className="w-2 h-2 rounded-full bg-status-warning shrink-0" />

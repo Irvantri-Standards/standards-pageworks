@@ -428,7 +428,7 @@ export function DocumentOutlineRail({
                 setChapterMenu(null);
                 onChapterAction('move-top', target);
               }}
-              className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed"
+              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <ArrowUpIcon className="w-4 h-4 text-text-muted" />
               <span>Move to top</span>
@@ -442,7 +442,7 @@ export function DocumentOutlineRail({
                 setChapterMenu(null);
                 onChapterAction('move-bottom', target);
               }}
-              className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed"
+              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <ArrowDownIcon className="w-4 h-4 text-text-muted" />
               <span>Move to bottom</span>
@@ -455,7 +455,7 @@ export function DocumentOutlineRail({
                 setChapterMenu(null);
                 onChapterAction('duplicate', target);
               }}
-              className="w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 md:min-h-[32px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
             >
               <DuplicateIcon className="w-4 h-4 text-text-muted" />
               <span>Duplicate chapter</span>
@@ -473,7 +473,7 @@ export function DocumentOutlineRail({
                 setChapterMenu(null);
                 onChapterAction('delete', target);
               }}
-              className="w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg disabled:opacity-40 disabled:cursor-not-allowed"
+              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <TrashIcon className="w-4 h-4" />
               <span>Delete chapter</span>
