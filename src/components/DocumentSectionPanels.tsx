@@ -10,6 +10,12 @@ import {
 } from '../types/pageworks';
 import { DocumentCoverPanel } from './DocumentCoverPanel';
 import {
+  buildFigureMarkdown,
+  deriveAltFromFilename,
+  MAX_FIGURE_IMAGES,
+  validateFigureFile,
+} from '../utils/figures';
+import {
   BackpageSettingsPanel,
   ContentsSettingsPanel,
   DistributionListPanel,
@@ -20,6 +26,7 @@ import {
   LinkIcon,
   NumberedListIcon,
   PencilIcon,
+  PhotoIcon,
   PlusIcon,
   TableCellsIcon,
 } from './Icons';
@@ -87,6 +94,9 @@ export function DocumentSectionPanels({
   const [slashMenuPos, setSlashMenuPos] = useState({ top: 32, left: 0 });
   const [showSlashBtn, setShowSlashBtn] = useState(false);
   const [lineHeights, setLineHeights] = useState<number[]>([]);
+  const [isDraggingFigure, setIsDraggingFigure] = useState(false);
+  const [figureError, setFigureError] = useState<string | null>(null);
+  const figureInputRef = useRef<HTMLInputElement>(null);
 
   const bodyWrapRef = useRef<HTMLDivElement>(null);
   const lineNumbersRef = useRef<HTMLDivElement>(null);
@@ -271,6 +281,80 @@ export function DocumentSectionPanels({
     });
   };
 
+  const insertRawMarkdownBlock = (snippet: string) => {
+    const ta = textareaRef.current;
+    if (!ta) {
+      const prev = activeSection.body || '';
+      onChangeProseBody(prev ? `${prev}\n\n${snippet}` : snippet);
+      return;
+    }
+    let nextValue = ta.value;
+    let nextCursorPos = ta.value.length;
+    if (
+      slashMode === 'slash' &&
+      slashCharIndex >= 0 &&
+      ta.value[slashCharIndex] === '/'
+    ) {
+      const before = ta.value.slice(0, slashCharIndex);
+      const after = ta.value.slice(slashCharIndex + 1);
+      const prefix = before.length > 0 && !before.endsWith('\n') ? '\n' : '';
+      const suffix = after.length > 0 && !after.startsWith('\n') ? '\n' : '';
+      nextValue = before + prefix + snippet + suffix + after;
+      nextCursorPos = before.length + prefix.length + snippet.length;
+    } else {
+      const pos = ta.selectionEnd || ta.value.length;
+      const before = ta.value.slice(0, pos);
+      const after = ta.value.slice(pos);
+      const insertText = (before && !before.endsWith('\n') ? '\n\n' : '') + snippet;
+      nextValue = before + insertText + after;
+      nextCursorPos = before.length + insertText.length;
+    }
+    onChangeProseBody(nextValue);
+    setSlashOpen(false);
+    setSlashCharIndex(-1);
+    requestAnimationFrame(() => {
+      ta.focus();
+      ta.setSelectionRange(nextCursorPos, nextCursorPos);
+    });
+  };
+
+  const handleEmbedFigureFiles = async (fileList: FileList | File[]) => {
+    const files = Array.from(fileList);
+    if (files.length === 0) return;
+    setFigureError(null);
+    if (files.length > MAX_FIGURE_IMAGES) {
+      setFigureError(
+        `Select or drop at most ${MAX_FIGURE_IMAGES} images per figure (E05 §5.6.3 side-by-side limit).`
+      );
+      return;
+    }
+    for (const file of files) {
+      const check = validateFigureFile(file);
+      if (!check.ok) {
+        setFigureError(check.error || 'Unsupported figure file.');
+        return;
+      }
+    }
+    try {
+      const readFile = (f: File) =>
+        new Promise<{ alt: string; dataUri: string }>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () =>
+            resolve({
+              alt: deriveAltFromFilename(f.name),
+              dataUri: String(reader.result || ''),
+            });
+          reader.onerror = () => reject(new Error(`Could not read "${f.name}".`));
+          reader.readAsDataURL(f);
+        });
+      const encoded = await Promise.all(files.map(readFile));
+      const md = buildFigureMarkdown(encoded);
+      insertRawMarkdownBlock(md);
+    } catch {
+      setFigureError('Could not read the selected image file. Please try again.');
+    }
+  };
+
   if (activeSection.type === 'form') {
     return (
       <DocumentCoverPanel
@@ -327,10 +411,57 @@ export function DocumentSectionPanels({
   // Default: Prose Markdown Editor
   return (
     <div id="prose-editor-panel" className="relative flex-1 min-h-0 flex flex-col gap-space-4">
+      {figureError && (
+        <div
+          role="alert"
+          className="px-space-3 py-space-2 bg-light-danger-bg dark:bg-dark-danger-bg border border-status-danger/25 rounded-sm flex items-center justify-between gap-space-2 text-body-md text-light-on-danger-bg dark:text-dark-on-danger-bg"
+        >
+          <span>{figureError}</span>
+          <button
+            type="button"
+            onClick={() => setFigureError(null)}
+            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] px-space-2 py-0.5 rounded-sm text-label-sm hover:underline shrink-0"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+      <input
+        ref={figureInputRef}
+        id="figure-file-input"
+        type="file"
+        accept=".png,.jpg,.jpeg,.svg,image/png,image/jpeg,image/svg+xml"
+        multiple
+        className="hidden"
+        onChange={(e) => {
+          if (e.target.files && e.target.files.length > 0) {
+            void handleEmbedFigureFiles(e.target.files);
+          }
+          e.target.value = '';
+        }}
+      />
       <div className="relative flex-1 min-h-[220px] flex flex-col bg-transparent pt-space-1 pb-space-4">
         <div
           id="editor-body-wrap"
           ref={bodyWrapRef}
+          onDragOver={(e) => {
+            if (e.dataTransfer?.types?.includes('Files')) {
+              e.preventDefault();
+              e.dataTransfer.dropEffect = 'copy';
+              if (!isDraggingFigure) setIsDraggingFigure(true);
+            }
+          }}
+          onDragLeave={(e) => {
+            if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+            setIsDraggingFigure(false);
+          }}
+          onDrop={(e) => {
+            if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
+              e.preventDefault();
+              setIsDraggingFigure(false);
+              void handleEmbedFigureFiles(e.dataTransfer.files);
+            }
+          }}
           onMouseMove={(e) => {
             if (slashOpen || !textareaRef.current) return;
             isPointerInEditorRef.current = true;
@@ -350,7 +481,11 @@ export function DocumentSectionPanels({
             isPointerInEditorRef.current = false;
             updateActiveLineTrigger();
           }}
-          className="relative flex-1 min-h-0 flex items-stretch gap-space-2"
+          className={`relative flex-1 min-h-0 flex items-stretch gap-space-2 rounded-md transition-colors duration-state-change ${
+            isDraggingFigure
+              ? 'ring-2 ring-dashed ring-light-primary dark:ring-dark-primary bg-light-surface-tint/40 dark:bg-dark-surface-tint/40'
+              : ''
+          }`}
         >
           <div className="relative w-7 shrink-0 self-stretch">
             <button
@@ -477,6 +612,26 @@ export function DocumentSectionPanels({
               <p className="px-space-2 py-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                 Blocks
               </p>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setSlashOpen(false);
+                  figureInputRef.current?.click();
+                }}
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+              >
+                <PhotoIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
+                <span className="flex flex-col">
+                  <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                    Figure (PNG, JPEG, SVG)
+                  </span>
+                  <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
+                    Embed 1 or 2 side-by-side images
+                  </span>
+                </span>
+              </button>
+
               <button
                 type="button"
                 role="menuitem"

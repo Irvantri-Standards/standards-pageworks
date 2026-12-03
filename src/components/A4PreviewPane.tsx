@@ -6,7 +6,8 @@ import {
   DocumentSection,
   RevisionRow,
 } from '../types/pageworks';
-import { parseStandaloneImageLine, tokenizeInlineMarkdown } from '../utils/markdownInline';
+import { tokenizeInlineMarkdown } from '../utils/markdownInline';
+import { parseFigureLine } from '../utils/figures';
 import { parseMarkdownTableLines, TableColumnAlign } from '../utils/markdownTable';
 import { CustomSelect } from './CustomSelect';
 import { ChevronLeftIcon, ChevronRightIcon, EyeSlashIcon } from './Icons';
@@ -87,6 +88,7 @@ export function renderMarkdownToA4Nodes(md: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   let i = 0;
   let blockKey = 0;
+  let figureCounter = 0;
 
   while (i < lines.length) {
     const trimmed = lines[i].trim();
@@ -257,27 +259,69 @@ export function renderMarkdownToA4Nodes(md: string): React.ReactNode[] {
       continue;
     }
 
-    const imgBlock = parseStandaloneImageLine(trimmed);
-    if (imgBlock) {
+    const figBlock = parseFigureLine(trimmed);
+    if (figBlock) {
+      figureCounter += 1;
+      const figNum = figureCounter;
+      const nextTrimmed = (lines[i + 1] || '').trim();
+      const capMatch = /^Figure:\s*(.+)$/i.exec(nextTrimmed);
+      const explicitCaption = capMatch ? capMatch[1].trim() : figBlock.items[0]?.title;
+      const captionText =
+        explicitCaption ||
+        (figBlock.items.length === 2
+          ? `${figBlock.items[0]?.alt || 'Left'} and ${figBlock.items[1]?.alt || 'Right'}`
+          : figBlock.items[0]?.alt || '');
+
       nodes.push(
-        <figure key={`blk-${blockKey++}`} className="flex flex-col gap-space-1 my-space-1">
-          {imgBlock.isAllowedLocal ? (
+        <figure
+          key={`blk-${blockKey++}`}
+          className="flex flex-col items-center gap-space-2 my-space-2 w-full break-inside-avoid"
+        >
+          {figBlock.tooManyImages ? (
+            <div className="w-full p-space-3 bg-light-warning-bg border border-status-warning/25 rounded-sm text-body-md text-light-on-warning-bg">
+              Figure blocked (E05 §5.6.3): at most 2 images allowed per figure.
+            </div>
+          ) : figBlock.items.length === 2 ? (
+            <div className="grid grid-cols-2 gap-space-4 w-full items-start">
+              {figBlock.items.map((item, idx) => (
+                <div key={idx} className="flex flex-col items-center gap-space-1 min-w-0">
+                  {item.isAllowed ? (
+                    <img
+                      src={item.src}
+                      alt={item.alt || `Embedded figure (${idx === 0 ? 'a' : 'b'})`}
+                      className="max-h-56 max-w-full object-contain rounded-sm border border-border-subtle bg-light-surface-muted"
+                    />
+                  ) : (
+                    <div className="w-full p-space-2 bg-light-warning-bg border border-status-warning/25 rounded-sm text-body-md text-light-on-warning-bg">
+                      Figure blocked (E05 §5.6.2): {item.alt || item.src}
+                    </div>
+                  )}
+                  <span className="text-label-sm text-text-muted text-center">
+                    ({idx === 0 ? 'a' : 'b'}) {item.alt || 'Untitled'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : figBlock.items[0]?.isAllowed ? (
             <img
-              src={imgBlock.src}
-              alt={imgBlock.alt || 'Embedded figure'}
-              className="max-h-64 max-w-full object-contain rounded-sm border border-border-subtle bg-light-surface-muted self-start"
+              src={figBlock.items[0].src}
+              alt={figBlock.items[0].alt || 'Embedded figure'}
+              className="max-h-64 max-w-full object-contain rounded-sm border border-border-subtle bg-light-surface-muted"
             />
           ) : (
-            <div className="p-space-3 bg-light-warning-bg border border-status-warning/25 rounded-sm text-body-md text-light-on-warning-bg">
-              Remote figure blocked (E05 §5.6.2): {imgBlock.alt || imgBlock.src}
+            <div className="w-full p-space-3 bg-light-warning-bg border border-status-warning/25 rounded-sm text-body-md text-light-on-warning-bg">
+              Figure blocked (E05 §5.6.2): {figBlock.items[0]?.alt || figBlock.items[0]?.src}
             </div>
           )}
-          {imgBlock.alt && (
-            <figcaption className="text-label-sm text-text-muted">{imgBlock.alt}</figcaption>
+          {captionText && (
+            <figcaption className="text-label-sm text-text-muted text-center">
+              <strong className="font-bold text-light-on-surface">Figure {figNum}.</strong>{' '}
+              {captionText}
+            </figcaption>
           )}
         </figure>
       );
-      i += 1;
+      i += capMatch ? 2 : 1;
       continue;
     }
 

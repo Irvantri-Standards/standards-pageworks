@@ -1,3 +1,4 @@
+import { classifyFigureSrc, parseFigureLine } from './figures';
 import {
   DistributionRow,
   DocumentCover,
@@ -352,19 +353,40 @@ export function runDocumentPreflight(params: {
           finalizeTableCheck(tableEndLine);
         }
 
+        const parsedFig = parseFigureLine(line);
+        if (parsedFig?.tooManyImages) {
+          items.push({
+            msg: `Figure on line ${i + 1} contains ${parsedFig.items.length} images; at most 2 side-by-side images are permitted per figure.`,
+            standard: 'E05 §5.6.3',
+            lineIdx: i,
+          });
+        }
         for (const imgM of line.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)) {
           const alt = imgM[1].trim();
           const src = imgM[2].trim().split(/\s+/)[0];
+          const cls = classifyFigureSrc(src);
           if (!alt) {
             items.push({
               msg: `Figure "${src}" is missing alternative text (alt).`,
-              standard: 'E05 §5.6.3',
+              standard: 'E05 §5.6.1',
               lineIdx: i,
             });
           }
-          if (/^https?:\/\//i.test(src)) {
+          if (cls.format === 'remote') {
             items.push({
               msg: `Remote image URL "${src}" is forbidden; embed PNG, JPEG, or SVG locally.`,
+              standard: 'E05 §5.6.2',
+              lineIdx: i,
+            });
+          } else if (cls.format === 'unsupported') {
+            items.push({
+              msg: `Unsupported figure format in "${alt || src}"; embed PNG, JPEG, or SVG only (GIF/WebP blocked).`,
+              standard: 'E05 §5.6.2',
+              lineIdx: i,
+            });
+          } else if (cls.format === 'malformed') {
+            items.push({
+              msg: `Malformed embedded image URI in "${alt || src}".`,
               standard: 'E05 §5.6.2',
               lineIdx: i,
             });

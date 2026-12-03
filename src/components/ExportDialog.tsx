@@ -18,6 +18,7 @@ import {
   sanitizeFilenamePart,
   triggerScopedPrint,
 } from '../utils/exportFiles';
+import { findRasterFiguresInSections } from '../utils/figures';
 import { GlobalPreflightIssue, parseExportPageRange } from '../utils/preflight';
 import { A4SheetContent } from './A4PreviewPane';
 import { CustomSelect } from './CustomSelect';
@@ -210,7 +211,12 @@ export function ExportDialog({
   const scopedTotal = scopedIssues.length;
   const digitalBlocked = invalidRange || scopedTotal > 0 || scopeComputation.printSections.length === 0;
   const isApproved = (cover['cov-status'] || '').trim() === 'Approved';
-  const pressBlocked = digitalBlocked || !isApproved;
+  const rasterFigures = useMemo(
+    () => findRasterFiguresInSections(scopeComputation.printSections.map((entry) => entry.sec)),
+    [scopeComputation.printSections]
+  );
+  const hasRasterFigures = rasterFigures.length > 0;
+  const pressBlocked = digitalBlocked || !isApproved || hasRasterFigures;
 
   const title = (cover['cov-title'] || 'Untitled Document').trim();
   const code = (cover['cov-id'] || 'DOC').trim();
@@ -618,9 +624,11 @@ export function ExportDialog({
                 Press PDF (3 mm bleed)
               </p>
               <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                {isApproved
-                  ? '216 × 303 mm trim-marked A4 layout for Approved controlled release.'
-                  : 'Available only when document status is Approved.'}
+                {!isApproved
+                  ? 'Available only when document status is Approved.'
+                  : hasRasterFigures
+                    ? `Blocked for Press PDF (E05 §5.6.2): replace raster PNG/JPEG figure${rasterFigures.length === 1 ? '' : 's'} (${rasterFigures.map((r) => r.alt).slice(0, 2).join(', ')}) with vector SVG.`
+                    : '216 × 303 mm trim-marked A4 layout for Approved controlled release.'}
               </p>
             </div>
             <button
@@ -634,7 +642,7 @@ export function ExportDialog({
                   : 'min-h-space-11 px-space-4 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg shrink-0 hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap'
               }`}
             >
-              {!isApproved ? 'Locked' : digitalBlocked ? 'Blocked' : 'Print Press PDF'}
+              {!isApproved ? 'Locked' : digitalBlocked || hasRasterFigures ? 'Blocked' : 'Print Press PDF'}
             </button>
           </div>
 
