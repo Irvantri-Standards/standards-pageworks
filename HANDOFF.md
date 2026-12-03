@@ -5,12 +5,12 @@
 > Macro milestones live in [`ROADMAP.md`](./ROADMAP.md); durable architectural trade-offs live in [`DECISIONS.md`](./DECISIONS.md).
 
 - **Last Updated:** 2026-12-03
-- **Active Branch / PR:** `main` (clean; latest merged PR #10 `dcf3e33`; upstream `irvantri-standards` `main` at `17d13b9` / `Library-Index.md v2.1.1`)
+- **Active Branch / PR:** `main` (clean; latest merged PR #11 `1d08817`; upstream `irvantri-standards` `main` at `32bced7` / `Library-Index.md v2.1.1`)
 - **Current Status:** Idle — all cross-repo tooling, CI/E2E/live-smoke gates, multi-platform shims, 4 repo-local skills, and upstream `irvantri-standards` references + Google Drive mirror are synced and verified.
 
 ## Recently Completed
-- **`standards-pageworks` PR #3–#10 (`8324031`..`dcf3e33`):** CI (`bun --frozen-lockfile`, strict `tsc`, 58/58 unit tests across 12 suites, `check-static`), Playwright + `axe-core` + `@media print` E2E, `dist/build-info.json` + `live-smoke.yml` Cloudflare deploy-ready wait gate, `token-drift.yml`, `CLAUDE.md`/`GEMINI.md` shims + AI Studio protocol, 4 repo-local skills (`.agents/skills/` + `.claude/skills` symlink), `HANDOFF.md`/`DECISIONS.md` + proactive reminder rule, and `.archify/` in `.gitignore`.
-- **`irvantri-standards` PR #42, #43, #45, #46 (`f35aef6`..`17d13b9`):** Added `GEMINI.md`, unified `.agents/skills/` + `.claude/skills` symlink + `test_agent_shims.py`, updated all active Standards Pageworks links (`E01 v2.7.1`, `E04 v2.4.1`, `PUB-01`–`PUB-04`, `REC-A03-001`, `README.md`, `browser-e2e.yml`, `REC-A04-033`, `Library-Index.md v2.1.1`), merged Dependabot PRs, and published to Google Drive (`0` drift).
+- **`standards-pageworks` PR #3–#11 (`8324031`..`1d08817`):** CI (`bun --frozen-lockfile`, strict `tsc`, 58/58 unit tests across 12 suites, `check-static`), Playwright + `axe-core` + `@media print` E2E, `dist/build-info.json` + `live-smoke.yml` Cloudflare deploy-ready wait gate, `token-drift.yml`, `CLAUDE.md`/`GEMINI.md` shims + AI Studio protocol, 4 repo-local skills (`.agents/skills/` + `.claude/skills` symlink), `HANDOFF.md`/`DECISIONS.md` + proactive reminder rule, and `.archify/` in `.gitignore`.
+- **`irvantri-standards` PR #42, #43, #45, #46, #47 (`f35aef6`..`32bced7`):** Added `GEMINI.md`, unified `.agents/skills/` + `.claude/skills` symlink + `test_agent_shims.py`, updated all active Standards Pageworks links (`E01 v2.7.1`, `E04 v2.4.1`, `PUB-01`–`PUB-04`, `REC-A03-001`, `README.md`, `browser-e2e.yml`, `REC-A04-033`, `Library-Index.md v2.1.1`), merged Dependabot PRs, and published to Google Drive (`0` drift).
 
 ## Next Recommended Task
 - **M7-05D — Normative Diagram SVG Preset & Validation (`E05 §5.6.4`, `B05 §5.2.1`):**
