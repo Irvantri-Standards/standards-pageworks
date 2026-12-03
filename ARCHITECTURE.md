@@ -74,3 +74,7 @@ The following files are verified, stable building blocks. **Do not modify them u
 - `src/utils/markdownTable.ts` — Unit-tested Markdown pipe table parser (headers, alignments, normalized multi-column rows).
 - `src/utils/preflight.ts` — Unit-tested E01/E02/E04/E05/C02/C04 normative preflight engine.
 - `src/utils/markdownInline.ts` — Unit-tested inline Markdown tokenizer, local-image E05 §5.6.2 guard, and multi-column slide comparison table parser.
+- `src/utils/launchpadMorph.ts` — Unit-tested FLIP scroll progress, easing, and snap math for the Studio Launchpad.
+- `src/components/WorkspaceLaunchpadHeader.tsx` & `src/components/WorkspaceLaunchpadArt.tsx` — Verified full-width morphing Studio Launchpad header (`Standards Pageworks` hero → `Pageworks` 56px sticky bar) and wide-screen A4/16:9 artwork.
+- `src/components/WorkspaceLibraryTable.tsx` — Extracted file-explorer library table, mobile selection bar, empty states, and marquee overlay.
+- `src/components/PresentationOutlineRail.tsx` — Mirrored slide outline rail with drag-to-reorder, `⋮` action popover, and central-edge auto-hide tab.

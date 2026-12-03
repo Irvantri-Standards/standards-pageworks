@@ -23,6 +23,7 @@ Before modifying any code:
 - **No silent mock fallbacks**: Never mask runtime errors, invalid user input, or storage/import failures with hardcoded mock data or silent fallbacks. Surface explicit validation or error notices instead.
 - **Pure logic stays in `src/utils/`**: Keep validation rules, serialization, selection math, and export/print helpers decoupled from React view components so they remain unit-testable via `node:test`.
 - **Prioritise modularisation for size & speed**: Keep new UI features and domain helpers cleanly split into focused modules without affecting functionality, and lazy-load heavy optional dependencies (such as `pdf-lib` and secondary editor views) to keep Vite chunks under 500 kB. Refactor legacy oversized files in dedicated handoffs rather than bundling them into unrelated bug fixes.
+- **Enforce cross-view chrome parity**: Whenever refining a shared chrome pattern (rail headers, central-edge auto-hide tabs, `Export` badges, dropdowns/popovers, modals, or running headers), apply the same standard across all views that share it (`WorkspaceHome`, `DocumentEditor`, `PresentationEditor`) so no view drifts behind.
 - **Keep `bun.lock` in sync for Cloudflare**: Whenever `package.json` changes outside AI Studio, regenerate and commit `bun.lock` (`npx --yes bun install`) so Cloudflare's `bun install --frozen-lockfile` never fails, and keep `package-lock.json` untracked/ignored.
 
 ---
