@@ -103,7 +103,12 @@ async function waitForDeployedSha(baseUrl, expectedSha, timeoutSec) {
 }
 
 async function runAxe(page, label) {
-  await page.addScriptTag({ content: axeSource });
+  const hasAxe = await page.evaluate(() => Boolean(window.axe));
+  if (!hasAxe) {
+    // Evaluate via CDP Runtime.evaluate rather than injecting an inline <script>
+    // tag so strict production CSP (`script-src 'self'`) stays enforced during audits.
+    await page.evaluate(axeSource);
+  }
   const results = await page.evaluate(async () => {
     return window.axe.run(document, {
       runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
@@ -290,7 +295,14 @@ try {
   });
 
   // 1. Workspace Home — Desktop Light
-  await page.goto(BASE_URL, { waitUntil: 'networkidle' });
+  const initialResponse = await page.goto(BASE_URL, { waitUntil: 'networkidle' });
+  if (TARGET_URL_ARG && initialResponse) {
+    const headers = initialResponse.headers();
+    const csp = headers['content-security-policy'] || '';
+    assert.ok(csp.includes("script-src 'self'"), `Expected strict CSP script-src 'self' on live edge, got: ${csp || '(missing)'}`);
+    assert.equal(headers['x-content-type-options'], 'nosniff', 'Expected X-Content-Type-Options: nosniff on live edge');
+    console.log('PASS [security] Strict CSP & X-Content-Type-Options headers verified on live edge');
+  }
   await page.waitForSelector('#btn-new-document-top');
   await assertNoHorizontalOverflow(page, 'Workspace Home (1280px Light)');
   await runAxe(page, 'Workspace Home (Light)');
