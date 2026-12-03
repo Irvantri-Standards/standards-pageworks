@@ -3,6 +3,8 @@ import { WorkspaceItem } from '../types/pageworks';
 import { formatTimestamp } from '../utils/storage';
 import { computeLibraryStats, getWorkspaceItemSummary } from '../utils/workspace';
 import { A4SheetContent } from './A4SheetContent';
+import { A4PageFrame } from './A4PageFrame';
+import { A4_HEIGHT_PX, A4_WIDTH_PX } from '../utils/documentFrame';
 import {
   ArrowRightIcon,
   CheckCircleIcon,
@@ -271,8 +273,8 @@ export function WorkspacePreviewRail({
 
   // Proportionally scale preview sheet so metadata + preflight fit cleanly above the fold
   const a4TargetW = Math.min(availW, 172);
-  const a4Scale = a4TargetW / 595;
-  const a4H = Math.round(842 * a4Scale);
+  const a4Scale = a4TargetW / A4_WIDTH_PX;
+  const a4H = Math.round(A4_HEIGHT_PX * a4Scale);
 
   const slideScale = availW / 960;
   const slideH = Math.round(540 * slideScale);
@@ -359,41 +361,25 @@ export function WorkspacePreviewRail({
               style={{ width: `${a4TargetW}px`, height: `${a4H}px` }}
               className="relative shrink-0 overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.10)] rounded-sm"
             >
-              <article
-                aria-label="Document cover page preview"
+              <A4PageFrame
+                role="cover"
+                status={singleItem.draft.cover['cov-status'] || 'Draft'}
+                version={singleItem.draft.cover['cov-version'] || ''}
+                title={singleItem.draft.cover['cov-title'] || singleItem.title}
+                pageNum={1}
+                totalPages={singleItem.draft.sections.length}
+                ariaLabel="Document cover page preview"
                 style={{ transform: `scale(${a4Scale})` }}
-                className="a4-sheet bg-light-surface text-light-on-surface border border-border-default p-space-12 flex flex-col gap-space-6"
               >
-                <div className="flex items-center justify-between pb-space-3 border-b border-border-subtle">
-                  <div className="flex items-center gap-space-2">
-                    <span className="w-2.5 h-2.5 rounded-none bg-brand-accent" />
-                    <span className="text-label-lg text-light-deep">Irvantri Standards</span>
-                  </div>
-                  <span className="font-code text-code-md text-text-muted tabular-nums">
-                    {singleItem.draft.cover['cov-id']} · {singleItem.draft.cover['cov-version']}
-                  </span>
-                </div>
-                <div className="flex-1 flex flex-col gap-space-4 overflow-hidden">
-                  <A4SheetContent
-                    sec={coverSec}
-                    sections={singleItem.draft.sections}
-                    cover={singleItem.draft.cover}
-                    distributionRows={singleItem.draft.distributionRows}
-                    revisionRows={singleItem.draft.revisionRows}
-                    backpageSettings={singleItem.draft.backpageSettings || DEFAULT_BACKPAGE}
-                  />
-                </div>
-                <div className="pt-space-3 border-t border-border-subtle flex items-center justify-between text-text-muted">
-                  <span className="text-label-sm">
-                    {singleItem.status === 'Draft'
-                      ? 'Draft — Not for distribution'
-                      : `${singleItem.status} — Controlled Document`}
-                  </span>
-                  <span className="font-code text-code-md tabular-nums">
-                    Page 1 of {singleItem.draft.sections.length}
-                  </span>
-                </div>
-              </article>
+                <A4SheetContent
+                  sec={coverSec}
+                  sections={singleItem.draft.sections}
+                  cover={singleItem.draft.cover}
+                  distributionRows={singleItem.draft.distributionRows}
+                  revisionRows={singleItem.draft.revisionRows}
+                  backpageSettings={singleItem.draft.backpageSettings || DEFAULT_BACKPAGE}
+                />
+              </A4PageFrame>
             </div>
           ) : null}
         </div>

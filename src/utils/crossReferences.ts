@@ -267,6 +267,14 @@ export function buildCrossReferenceIndex(params: {
     let i = 0;
 
     while (i < lines.length) {
+      // Flowed pages: step onto the next prose page once its first line is reached.
+      while (true) {
+        const next = secSlices[sliceCursor + 1]?.slice;
+        if (!next || next.kind !== 'prose' || next.startLine > i) break;
+        sliceCursor += 1;
+        snapshotProseSlice(sliceCursor);
+      }
+
       const trimmed = lines[i].trim();
 
       if (/^```/.test(trimmed)) {

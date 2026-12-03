@@ -1,4 +1,5 @@
 import type { DocumentSection } from '../types/pageworks';
+import type { FlowBreak } from './flowLayout';
 
 export type TableColumnAlign = 'left' | 'center' | 'right';
 
@@ -37,6 +38,10 @@ export type ProsePageSlice =
       markdown: string;
       showSectionHeading: boolean;
       tableStartIndex: number;
+      /** Line in `sec.body` where this slice's first Markdown line sits. */
+      startLine: number;
+      /** The slice opens with the rest of a table that began on the previous page. */
+      continuesTable?: boolean;
     }
   | {
       kind: 'landscape-table';
@@ -50,7 +55,22 @@ export interface ExpandedA4Page {
   slice:
     | { kind: 'default' }
     | ProsePageSlice;
+  /** Measurement key of the unflowed page this page came from (see `getFlowKey`). */
+  flowKey: string;
+  /** Content is taller than the 170 × 225 mm body box and would be clipped. */
+  overflow?: boolean;
 }
+
+/** Measured page breaks for one unflowed page, from the flow measurer. */
+export interface SliceFlow {
+  breaks: FlowBreak[];
+  overflowPages: number[];
+}
+
+/** Flow results keyed by `getFlowKey(sectionId, sliceIndex)`. */
+export type DocumentFlow = ReadonlyMap<string, SliceFlow>;
+
+export const getFlowKey = (sectionId: string, sliceIndex: number): string => `${sectionId}#${sliceIndex}`;
 
 export const PORTRAIT_TABLE_MAX_WIDTH_MM = 170;
 export const LANDSCAPE_TABLE_MAX_WIDTH_MM = 222;
@@ -167,6 +187,19 @@ export function parseMarkdownTableLines(rawLines: string[]): ParsedMarkdownTable
 }
 
 /**
+ * Maps a pipe table's raw lines to header, delimiter and body-row positions so a
+ * renderer can tag rows with their source lines. Returns null for tables without
+ * a delimiter in the second row; those stay unsplittable.
+ */
+export function mapTableSourceLines(rawLines: string[]): { header: number; delimiter: number; rows: number[] } | null {
+  const cells = rawLines.map((line) => splitPipeRow(line.trim()));
+  if (cells.length < 2 || !isDelimiterRow(cells[1])) return null;
+  const rows: number[] = [];
+  for (let k = 2; k < cells.length; k += 1) if (!isDelimiterRow(cells[k])) rows.push(k);
+  return { header: 0, delimiter: 1, rows };
+}
+
+/**
  * Estimates whether a parsed table fits within E05 §5.4.8 geometric bounds:
  * - Portrait: 170 mm text block width
  * - Landscape (`{landscape}`): 222 mm width × 170 mm height rotated area
@@ -277,6 +310,7 @@ export function splitProseForLandscapeTables(
   const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
   const slices: ProsePageSlice[] = [];
   let proseBuffer: string[] = [];
+  let bufferStart = 0;
   let proseTableStart = startingTableNum;
   let tableCounter = startingTableNum;
   let hasEmittedHeading = false;
@@ -286,11 +320,14 @@ export function splitProseForLandscapeTables(
   const flushProseBuffer = () => {
     const joined = proseBuffer.join('\n').trim();
     if (joined.length > 0) {
+      let leadingBlank = 0;
+      while (!proseBuffer[leadingBlank].trim()) leadingBlank += 1;
       slices.push({
         kind: 'prose',
         markdown: joined,
         showSectionHeading: !hasEmittedHeading,
         tableStartIndex: proseTableStart,
+        startLine: bufferStart + leadingBlank,
       });
       hasEmittedHeading = true;
     }
@@ -340,6 +377,7 @@ export function splitProseForLandscapeTables(
 
         if (cap.isLandscape) {
           flushProseBuffer();
+          bufferStart = afterTable;
           slices.push({
             kind: 'landscape-table',
             landscape: {
@@ -386,29 +424,75 @@ export function splitProseForLandscapeTables(
       markdown: String(md || ''),
       showSectionHeading: true,
       tableStartIndex: startingTableNum,
+      startLine: 0,
     });
   }
 
   return { slices, nextTableNum: tableCounter };
 }
 
+const PIPE_ROW_RE = /^\|.+\|/;
+
+/**
+ * Splits one prose slice at measured page breaks. A break inside a table carries
+ * the table's header and delimiter rows onto the next page so the header repeats.
+ * Breaks that no longer match the Markdown (stale while the author types) are dropped.
+ */
+export function splitProseSliceAtBreaks(
+  slice: Extract<ProsePageSlice, { kind: 'prose' }>,
+  breaks: readonly FlowBreak[]
+): Extract<ProsePageSlice, { kind: 'prose' }>[] {
+  const lines = slice.markdown.split('\n');
+  const valid: FlowBreak[] = [];
+  for (const brk of [...breaks].sort((a, b) => a.line - b.line)) {
+    const prev = valid.length ? valid[valid.length - 1].line : 0;
+    if (brk.line > prev && brk.line < lines.length) valid.push(brk);
+  }
+  if (valid.length === 0) return [slice];
+
+  return [0, ...valid.map((b) => b.line)].map((from, k) => {
+    const to = k < valid.length ? valid[k].line : lines.length;
+    const body = lines.slice(from, to);
+    const tbl = k > 0 ? valid[k - 1].table : undefined;
+    const repeatHeader =
+      !!tbl &&
+      tbl.delimiterLine < from &&
+      PIPE_ROW_RE.test((lines[tbl.headerLine] || '').trim()) &&
+      PIPE_ROW_RE.test((lines[tbl.delimiterLine] || '').trim()) &&
+      PIPE_ROW_RE.test((lines[from] || '').trim());
+    return {
+      kind: 'prose' as const,
+      markdown: (repeatHeader ? [lines[tbl!.headerLine], lines[tbl!.delimiterLine], ...body] : body).join('\n'),
+      showSectionHeading: k === 0 ? slice.showSectionHeading : false,
+      tableStartIndex: slice.tableStartIndex,
+      startLine: slice.startLine + from,
+      ...(repeatHeader ? { continuesTable: true } : {}),
+    };
+  });
+}
+
 /**
  * Expands printable DocumentSections into concrete portrait A4 pages, giving each
  * `{landscape}` table its own dedicated portrait page with continuous page numbering.
+ * With `flow` (from the flow measurer), prose that is taller than the body box
+ * continues on further pages and pages whose content still cannot fit are flagged.
  */
-export function expandSectionsToA4Pages(sections: DocumentSection[]): ExpandedA4Page[] {
+export function expandSectionsToA4Pages(sections: DocumentSection[], flow?: DocumentFlow): ExpandedA4Page[] {
   const pages: ExpandedA4Page[] = [];
   let pageNum = 0;
   let tableCounter = 0;
 
   for (const sec of sections) {
     if (sec.type !== 'prose') {
+      const flowKey = getFlowKey(sec.id, 0);
       pageNum += 1;
       pages.push({
         pageKey: sec.id,
         sec,
         pageNum,
         slice: { kind: 'default' },
+        flowKey,
+        ...(flow?.get(flowKey)?.overflowPages.length ? { overflow: true } : {}),
       });
       continue;
     }
@@ -416,13 +500,28 @@ export function expandSectionsToA4Pages(sections: DocumentSection[]): ExpandedA4
     const { slices, nextTableNum } = splitProseForLandscapeTables(sec.body, tableCounter);
     tableCounter = nextTableNum;
 
+    const secPages: Array<{ slice: ProsePageSlice; flowKey: string; overflow: boolean }> = [];
     slices.forEach((slice, sliceIdx) => {
+      const flowKey = getFlowKey(sec.id, sliceIdx);
+      const measured = flow?.get(flowKey);
+      if (slice.kind !== 'prose' || !measured) {
+        secPages.push({ slice, flowKey, overflow: false });
+        return;
+      }
+      const parts = splitProseSliceAtBreaks(slice, measured.breaks);
+      const flagged = new Set(parts.length === measured.breaks.length + 1 ? measured.overflowPages : []);
+      parts.forEach((part, partIdx) => secPages.push({ slice: part, flowKey, overflow: flagged.has(partIdx) }));
+    });
+
+    secPages.forEach(({ slice, flowKey, overflow }, idx) => {
       pageNum += 1;
       pages.push({
-        pageKey: slices.length === 1 ? sec.id : `${sec.id}__p${sliceIdx + 1}`,
+        pageKey: secPages.length === 1 ? sec.id : `${sec.id}__p${idx + 1}`,
         sec,
         pageNum,
         slice,
+        flowKey,
+        ...(overflow ? { overflow: true } : {}),
       });
     });
   }
@@ -430,3 +529,13 @@ export function expandSectionsToA4Pages(sections: DocumentSection[]): ExpandedA4
   return pages;
 }
 
+/** Page number that shows a given line of a section's Markdown body. */
+export function findPageNumForLine(pages: readonly ExpandedA4Page[], sectionId: string, line: number): number | null {
+  let found: number | null = null;
+  for (const page of pages) {
+    if (page.sec.id !== sectionId) continue;
+    if (found === null) found = page.pageNum;
+    if (page.slice.kind === 'prose' && page.slice.startLine <= line) found = page.pageNum;
+  }
+  return found;
+}

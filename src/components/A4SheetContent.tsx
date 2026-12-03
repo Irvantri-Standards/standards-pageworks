@@ -5,13 +5,16 @@ import {
   DocumentSection,
   RevisionRow,
 } from '../types/pageworks';
+import { ContentsRow, getContentsRows, getCopyrightLine, getCoverMetaFields } from '../utils/documentFrame';
 import { CrossReferenceIndex, getAppendixLetter } from '../utils/crossReferences';
-import { ExpandedA4Page } from '../utils/markdownTable';
+import { ExpandedA4Page, findPageNumForLine } from '../utils/markdownTable';
 import {
   InlineRenderContext,
   LandscapeTableStage,
   renderMarkdownToA4Nodes,
 } from './A4MarkdownRenderer';
+import { DocStatusBadge, DocStatusBanner } from './A4PageFrame';
+import { ParentLockup } from './Icons';
 // One A4 sheet's content (cover, distribution, contents, prose, revisions,
 // back page). Used by `A4PreviewPane`, `ExportDialog` print output, and the
 // Workspace preview rail.
@@ -29,6 +32,7 @@ export function A4SheetContent({
   xrefIndex,
   isPrintMode = false,
   onSelectSection,
+  trackLines = false,
 }: {
   sec: DocumentSection;
   sections: DocumentSection[];
@@ -42,98 +46,48 @@ export function A4SheetContent({
   xrefIndex?: CrossReferenceIndex;
   isPrintMode?: boolean;
   onSelectSection?: (sectionId: string) => void;
+  /** Flow measurer only: tag Markdown blocks with their source lines. */
+  trackLines?: boolean;
 }) {
   const covTitle = (cover['cov-title'] || 'Untitled Document').trim();
   const covSubtitle = (cover['cov-subtitle'] || '').trim();
-  const covId = (cover['cov-id'] || 'DOC-000').trim();
   const covVer = (cover['cov-version'] || 'v0.1.0').trim();
   const covStatus = (cover['cov-status'] || 'Draft').trim();
   const covCategory = (cover['cov-category'] || 'Procedure').trim();
   const covDate = (cover['cov-date'] || '—').trim();
   const covNextReview = (cover['cov-next-review'] || '—').trim();
-  const covOwner = (cover['cov-owner'] || '—').trim();
-  const covApprover = (cover['cov-approver'] || 'Pending Approver').trim();
   const covClass = (cover['cov-classification'] || 'Internal').trim();
   const covWaiver = Boolean(cover['cov-waiver']);
+  const copyright = getCopyrightLine(covDate);
 
   if (sec.type === 'form') {
-    const statusTone =
-      covStatus === 'Approved'
-        ? 'bg-light-informative-bg text-light-on-informative-bg'
-        : covStatus === 'Deprecated'
-          ? 'bg-light-danger-bg text-light-on-danger-bg'
-          : 'bg-light-surface-tint text-light-primary';
-
+    // TPL-E01-06 cover (E01 §5.1): lockup and status badge, E02 banner, eyebrow,
+    // Display title and subtitle, then the ruled 3 × 2 metadata panel at the foot.
     return (
-      <div className="flex-1 flex flex-col justify-between gap-space-4">
-        <div className="flex flex-col gap-space-4">
-          <div className="flex items-center justify-between gap-space-2">
-            <span
-              className={`inline-flex items-center px-space-3 py-space-1 rounded-sm ${statusTone} text-label-sm`}
-            >
-              {covStatus}
-            </span>
-            {covWaiver && (
-              <span className="inline-flex items-center px-space-3 py-space-1 rounded-sm bg-light-surface-muted text-light-deep text-label-sm">
-                Waiver Applied
-              </span>
-            )}
+      <div className="pw-doc-cover">
+        <header className="pw-doc-chead">
+          <ParentLockup className="pw-doc-cover-lockup" />
+          <div className="pw-doc-chead-right">
+            <DocStatusBadge status={covStatus} />
+            {covWaiver && <span className="pw-doc-badge pw-doc-tone-neutral">Waiver applied</span>}
           </div>
-          <div className="border-t-2 border-brand-accent pt-space-4 flex flex-col gap-space-2">
-            <span className="font-code text-code-md text-light-primary uppercase tracking-wider">
-              {covCategory}
-            </span>
-            <h2 className="font-headline text-headline-lg text-light-deep text-balance">
-              {covTitle}
-            </h2>
-            {covSubtitle && <p className="text-body-md text-text-muted">{covSubtitle}</p>}
-          </div>
+        </header>
+        <DocStatusBanner status={covStatus} version={covVer} />
+        <div className="pw-doc-titles">
+          <div className="pw-doc-eyebrow">{covCategory}</div>
+          <h2 className="pw-doc-dtitle">{covTitle}</h2>
+          {covSubtitle && <p className="pw-doc-dsub">{covSubtitle}</p>}
         </div>
-
-        <div className="flex flex-col gap-space-3">
-          <div className="p-space-4 bg-light-surface-muted border border-border-subtle rounded-sm grid grid-cols-2 gap-x-space-4 gap-y-space-3 text-body-md">
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">Identifier</span>
-              <span className="font-code text-code-md text-light-deep">{covId}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">Version</span>
-              <span className="font-code text-code-md text-light-deep">{covVer}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">Status</span>
-              <span>{covStatus}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">
-                Effective Date
-              </span>
-              <span className="font-code text-code-md">{covDate}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">Owner</span>
-              <span>{covOwner}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">Approver</span>
-              <span>{covApprover}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">
-                Classification
-              </span>
-              <span>{covClass}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">
-                Next Review
-              </span>
-              <span className="font-code text-code-md">{covNextReview}</span>
-            </div>
-          </div>
-          <p className="text-label-sm text-text-muted">
-            © 2026 Irvantri Standards Pte. Ltd. All rights reserved.
-          </p>
+        <div className="pw-doc-panel">
+          <dl>
+            {getCoverMetaFields(cover).map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd className={f.mono ? 'pw-doc-mono' : undefined}>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="pw-doc-cfoot">{copyright}</p>
         </div>
       </div>
     );
@@ -148,7 +102,6 @@ export function A4SheetContent({
     if (pageSlice?.kind === 'landscape-table') {
       return <LandscapeTableStage landscape={pageSlice.landscape} inlineCtx={inlineCtx} />;
     }
-    const heading = sec.num ? `${sec.num}. ${sec.label}` : sec.label;
     const bodyMd = pageSlice?.kind === 'prose' ? pageSlice.markdown : sec.body;
     const showHeading = pageSlice?.kind === 'prose' ? pageSlice.showSectionHeading : true;
     const tableStart = pageSlice?.kind === 'prose' ? pageSlice.tableStartIndex : 0;
@@ -157,11 +110,15 @@ export function A4SheetContent({
     const chapterPrefix = appendixLetter || (sec.num ? sec.num.trim() : null);
     return (
       <>
-        {showHeading && (
-          <h2 className="font-headline text-headline-lg text-light-deep text-balance">
-            {heading}
-          </h2>
-        )}
+        {showHeading &&
+          (sec.group === 'front' ? (
+            <h2 className="pw-doc-front-h">{sec.label}</h2>
+          ) : (
+            <h2 className="pw-doc-h1">
+              {sec.num && <span className="pw-doc-hn">{sec.num.trim()}</span>}
+              {sec.label}
+            </h2>
+          ))}
         {renderMarkdownToA4Nodes(bodyMd, tableStart, {
           xrefIndex,
           isPrintMode,
@@ -169,34 +126,33 @@ export function A4SheetContent({
           chapterPrefix,
           appendixLetter,
           sliceCounters,
+          trackLines,
+          continuesTable: pageSlice?.kind === 'prose' && pageSlice.continuesTable,
         })}
       </>
     );
   }
 
   if (sec.type === 'auto') {
-    const tocItems = sections.filter((s) => s.group === 'chapters' || s.id === 'appA');
-    const resolvePageNum = (targetId: string, fallback: number) => {
+    // E05 §5.8.2 Contents: chapters and their H2 sections, appendices and back matter.
+    const resolvePageNum = (row: ContentsRow) => {
+      const fallback = sections.findIndex((x) => x.id === row.sectionId) + 1;
       if (!expandedPages) return fallback;
-      const found = expandedPages.find((p) => p.sec.id === targetId);
-      return found ? found.pageNum : fallback;
+      return findPageNumForLine(expandedPages, row.sectionId, row.line ?? 0) ?? fallback;
     };
+    const rows = getContentsRows(sections);
     return (
       <>
-        <h2 className="font-headline text-headline-lg text-light-deep">{sec.label}</h2>
-        <div className="flex flex-col gap-space-2 text-body-md text-light-on-surface">
-          {tocItems.map((s) => (
-            <div
-              key={s.id}
-              className="flex items-center justify-between border-b border-border-subtle pb-1"
-            >
-              <span>{s.num ? `${s.num}. ${s.label}` : s.label}</span>
-              <span className="font-code text-code-md text-text-muted tabular-nums">
-                p. {resolvePageNum(s.id, sections.indexOf(s) + 1)}
-              </span>
-            </div>
+        <h2 className="pw-doc-front-h">{sec.label}</h2>
+        <ol className="pw-doc-toc">
+          {rows.map((row) => (
+            <li key={row.key} className={row.level === 2 ? 'l2' : undefined}>
+              <span className="n">{row.number}</span>
+              <span className="t">{row.title}</span>
+              <span className="pg">{resolvePageNum(row)}</span>
+            </li>
           ))}
-        </div>
+        </ol>
       </>
     );
   }
@@ -204,29 +160,33 @@ export function A4SheetContent({
   if (sec.type === 'distribution') {
     return (
       <>
-        <h2 className="font-headline text-headline-lg text-light-deep">{sec.label}</h2>
-        <div className="border border-border-subtle rounded-sm overflow-hidden">
-          <div className="grid grid-cols-3 text-label-sm text-light-deep bg-light-surface-muted px-space-3 py-space-2">
-            <span>Recipient</span>
-            <span>Role</span>
-            <span>Department</span>
-          </div>
-          {distributionRows.length > 0 ? (
-            distributionRows.map((r, rIdx) => (
-              <div
-                key={rIdx}
-                className="grid grid-cols-3 text-body-md px-space-3 py-space-2 border-t border-border-subtle"
-              >
-                <span>{r.name || '—'}</span>
-                <span>{r.role || '—'}</span>
-                <span>{r.org || '—'}</span>
-              </div>
-            ))
-          ) : (
-            <p className="text-body-md text-text-muted px-space-3 py-space-2 border-t border-border-subtle">
-              No recipients added.
-            </p>
-          )}
+        <h2 className="pw-doc-front-h">{sec.label}</h2>
+        <div className="pw-doc-tblock">
+          <p className="pw-doc-caption">Distribution list</p>
+          <table className="pw-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Role</th>
+                <th scope="col">Organization</th>
+              </tr>
+            </thead>
+            <tbody>
+              {distributionRows.length > 0 ? (
+                distributionRows.map((r, rIdx) => (
+                  <tr key={rIdx}>
+                    <td>{r.name || '—'}</td>
+                    <td>{r.role || '—'}</td>
+                    <td>{r.org || '—'}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={3}>No recipients added.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       </>
     );
@@ -235,69 +195,70 @@ export function A4SheetContent({
   if (sec.type === 'revisions') {
     return (
       <>
-        <h2
-          id={isPrintMode ? 'rev' : undefined}
-          data-anchor-id="rev"
-          className="font-headline text-headline-lg text-light-deep"
-        >
+        <h2 id={isPrintMode ? 'rev' : undefined} data-anchor-id="rev" className="pw-doc-h1">
           {sec.label}
         </h2>
         <div
           id={isPrintMode ? 'tbl-history' : undefined}
           data-anchor-id="tbl-history"
-          className="border border-border-subtle rounded-sm overflow-hidden"
+          className="pw-doc-tblock"
         >
-          <div className="grid grid-cols-4 text-label-sm text-light-deep bg-light-surface-muted px-space-3 py-space-2">
-            <span>Version</span>
-            <span>Date</span>
-            <span>Summary</span>
-            <span>Approver</span>
-          </div>
-          {revisionRows.length > 0 ? (
-            revisionRows.map((r, rIdx) => (
-              <div
-                key={rIdx}
-                className="grid grid-cols-4 text-body-md px-space-3 py-space-2 border-t border-border-subtle gap-space-2"
-              >
-                <span className="font-code text-code-md">{r.version || '—'}</span>
-                <span className="font-code text-code-md">{r.date || '—'}</span>
-                <span>{r.summary || '—'}</span>
-                <span>{r.approver || '—'}</span>
-              </div>
-            ))
-          ) : (
-            <p className="text-body-md text-text-muted px-space-3 py-space-2 border-t border-border-subtle">
-              No revisions recorded.
-            </p>
-          )}
+          <p className="pw-doc-caption">Revision history, newest first</p>
+          <table className="pw-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">Date</th>
+                <th scope="col">Type</th>
+                <th scope="col">Summary of changes</th>
+                <th scope="col">Approver</th>
+              </tr>
+            </thead>
+            <tbody>
+              {revisionRows.length > 0 ? (
+                revisionRows.map((r, rIdx) => (
+                  <tr key={rIdx}>
+                    <td className="mono">{r.version || '—'}</td>
+                    <td>{r.date || '—'}</td>
+                    <td>{r.type || '—'}</td>
+                    <td>{r.summary || '—'}</td>
+                    <td>{r.approver || '—'}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={5}>No revisions recorded.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       </>
     );
   }
 
   if (sec.type === 'backpage') {
+    // TPL-E01-06 back page (E05 §5.8.6): lockup and copyright at the foot, no frame.
+    const meta = [
+      covClass !== '—' ? `Classification: ${covClass}` : '',
+      covNextReview !== '—' ? `Next review: ${covNextReview}` : '',
+    ]
+      .filter(Boolean)
+      .join(' · ');
     return (
-      <div className="flex-1 flex flex-col justify-end gap-space-4 pb-space-6">
-        <div className="border-t border-border-subtle pt-space-4 flex flex-col gap-space-1">
-          <span className="text-label-lg text-light-deep">Irvantri Standards</span>
-          <span className="font-code text-code-md text-text-muted">
-            {covId} · {covVer} · {covClass}
-          </span>
-          {backpageSettings.notice && (
-            <p className="text-body-md text-text-muted mt-space-1">{backpageSettings.notice}</p>
-          )}
-          <p className="text-body-md text-text-muted mt-space-2">
-            © 2026 Irvantri Standards Pte. Ltd. All rights reserved.
-          </p>
-        </div>
+      <div className="pw-doc-back">
+        <ParentLockup className="pw-doc-back-lockup" />
+        {meta && <p>{meta}</p>}
+        {backpageSettings.notice && <p>{backpageSettings.notice}</p>}
+        <p>{copyright}</p>
       </div>
     );
   }
 
   return (
     <>
-      <h2 className="font-headline text-headline-lg text-light-deep">{sec.label}</h2>
-      <p className="text-body-md text-text-muted">
+      <h2 className="pw-doc-front-h">{sec.label}</h2>
+      <p className="pw-doc-p">
         Controlled {sec.label.toLowerCase()} block compiled from document metadata.
       </p>
     </>

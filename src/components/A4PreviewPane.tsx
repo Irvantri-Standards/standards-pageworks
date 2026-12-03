@@ -7,9 +7,17 @@ import {
   RevisionRow,
 } from '../types/pageworks';
 import { buildCrossReferenceIndex } from '../utils/crossReferences';
-import { ExpandedA4Page, expandSectionsToA4Pages } from '../utils/markdownTable';
+import { DocumentFlow, ExpandedA4Page, expandSectionsToA4Pages } from '../utils/markdownTable';
 import { CustomSelect } from './CustomSelect';
-import { ChevronLeftIcon, ChevronRightIcon, EyeSlashIcon } from './Icons';import { A4SheetContent } from './A4SheetContent';
+import { ChevronLeftIcon, ChevronRightIcon, EyeSlashIcon } from './Icons';
+import { A4PageFrame } from './A4PageFrame';
+import { A4SheetContent } from './A4SheetContent';
+import {
+  A4_HEIGHT_PX,
+  A4_WIDTH_PX,
+  getPageRole,
+  getRunningSectionName,
+} from '../utils/documentFrame';
 
 export type PreviewMode = 'single' | 'scroll' | 'spread';
 
@@ -30,6 +38,8 @@ interface A4PreviewPaneProps {
   widthPx: number;
   autoHide: boolean;
   onToggleAutoHide: () => void;
+  /** Measured page breaks from A4FlowMeasurer. */
+  flow?: DocumentFlow;
 }
 
 const PREVIEW_MODE_OPTIONS = [
@@ -63,6 +73,7 @@ export function A4PreviewPane({
   widthPx,
   autoHide,
   onToggleAutoHide,
+  flow,
 }: A4PreviewPaneProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [viewportWidth, setViewportWidth] = useState(320);
@@ -91,8 +102,8 @@ export function A4PreviewPane({
   );
 
   const expandedPages = useMemo(
-    () => expandSectionsToA4Pages(printableSections),
-    [printableSections]
+    () => expandSectionsToA4Pages(printableSections, flow),
+    [printableSections, flow]
   );
 
   const xrefIndex = useMemo(
@@ -122,16 +133,13 @@ export function A4PreviewPane({
   const gap = previewMode === 'spread' ? 12 : 0;
   const targetPageW = (availableW - gap) / cols;
   const effectiveZoom = previewMode === 'spread' ? 1 : previewZoom;
-  const scale = (targetPageW / 595) * effectiveZoom;
-  const scaledW = Math.round(595 * scale);
-  const scaledH = Math.round(842 * scale);
+  const scale = (targetPageW / A4_WIDTH_PX) * effectiveZoom;
+  const scaledW = Math.round(A4_WIDTH_PX * scale);
+  const scaledH = Math.round(A4_HEIGHT_PX * scale);
 
-  const covId = (cover['cov-id'] || 'PRC-014').trim();
-  const covVer = (cover['cov-version'] || 'v0.3.0').trim();
+  const covVer = (cover['cov-version'] || 'v0.1.0').trim();
   const covStatus = (cover['cov-status'] || 'Draft').trim();
-  const metaText = `${covId} · ${covVer}`;
-  const footerStatusText =
-    covStatus === 'Draft' ? 'Draft — Not for distribution' : `${covStatus} — Controlled Document`;
+  const covTitle = (cover['cov-title'] || 'Untitled Document').trim();
 
   const renderStage = (
     page: ExpandedA4Page,
@@ -163,46 +171,32 @@ export function A4PreviewPane({
           interactive ? 'cursor-pointer' : ''
         } ${interactive && isActive ? 'ring-2 ring-light-primary dark:ring-dark-primary' : ''}`}
       >
-        <article
-          aria-label={`A4 page ${pageNum} preview`}
+        <A4PageFrame
+          role={getPageRole(sec)}
+          status={covStatus}
+          version={covVer}
+          title={covTitle}
+          sectionName={getRunningSectionName(sec)}
+          pageNum={pageNum}
+          totalPages={totalCount}
+          ariaLabel={`A4 page ${pageNum} preview`}
           style={{ transform: `scale(${scale})` }}
-          className="a4-sheet bg-light-surface text-light-on-surface border border-border-default p-space-12 flex flex-col gap-space-6"
         >
-          <div className="flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle">
-            <div className="flex items-center gap-space-2 shrink-0">
-              <span className="w-2.5 h-2.5 rounded-none bg-brand-accent shrink-0" aria-hidden="true" />
-              <span className="text-label-lg text-light-deep whitespace-nowrap">Irvantri Standards</span>
-            </div>
-            <span
-              title={metaText}
-              className="font-code text-code-md text-text-muted tabular-nums min-w-0 truncate text-right"
-            >
-              {metaText}
-            </span>
-          </div>
-          <div className="flex-1 flex flex-col gap-space-4 overflow-hidden min-h-0">
-            <A4SheetContent
-              sec={sec}
-              sections={sections}
-              cover={cover}
-              distributionRows={distributionRows}
-              revisionRows={revisionRows}
-              backpageSettings={backpageSettings}
-              pageSlice={slice}
-              pageKey={pageKey}
-              expandedPages={expandedPages}
-              xrefIndex={xrefIndex}
-              isPrintMode={false}
-              onSelectSection={onSelectSection}
-            />
-          </div>
-          <div className="pt-space-3 border-t border-border-subtle flex items-center justify-between text-text-muted">
-            <span className="text-label-sm">{footerStatusText}</span>
-            <span className="font-code text-code-md tabular-nums">
-              Page {pageNum} of {totalCount}
-            </span>
-          </div>
-        </article>
+          <A4SheetContent
+            sec={sec}
+            sections={sections}
+            cover={cover}
+            distributionRows={distributionRows}
+            revisionRows={revisionRows}
+            backpageSettings={backpageSettings}
+            pageSlice={slice}
+            pageKey={pageKey}
+            expandedPages={expandedPages}
+            xrefIndex={xrefIndex}
+            isPrintMode={false}
+            onSelectSection={onSelectSection}
+          />
+        </A4PageFrame>
       </div>
     );
   };

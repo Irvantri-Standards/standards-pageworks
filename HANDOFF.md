@@ -5,24 +5,24 @@
 > Macro milestones live in [`ROADMAP.md`](./ROADMAP.md); durable architectural trade-offs live in [`DECISIONS.md`](./DECISIONS.md).
 
 - **Last Updated:** 2026-12-03
-- **Active Branch / PR:** none open (`main` at `2007648`, merge of PR #19; upstream `irvantri-standards` `main` at `0414806` / `Library-Index.md v2.1.1`)
-- **Current Status:** Idle — Milestone 7, the **Maintenance & Modularization Backlog**, and both post-backlog Workspace follow-ups are merged and live. Live smoke on `https://standards-pageworks.haryirfantri.workers.dev/` passed at `2007648` (deploy SHA, Markdown import round-trip, reflow, axe WCAG 2.2 AA, Digital A4 / Press / 16:9 print PDFs).
+- **Active Branch / PR:** `claude/project-thread-cacu3m` → PR #20, "Match formal document output to the TPL-E01-06 master". Holds all three parts as separate commits. Do not merge without the Owner saying "Merge".
+- **Current Status:** The Owner asked for the formal document output to match the retired `TPL-E01-06_Formal-Document-Master.html`. Gap analysis found no conflict with `E01`/`E02`/`B04`; Pageworks was the one out of line. All three parts are implemented; `npm run check` green (114 tests), local E2E 14/14.
 
-## Recently Completed
-- **PR #19 (`2007648`) — Post-backlog Workspace follow-ups:**
-  - Extracted `WorkspaceHome` marquee-selection mouse handling into `src/hooks/useWorkspaceMarquee.ts` with unmount listener cleanup (`WorkspaceHome.tsx` 753 → 671 lines).
-  - Lazy-loaded `src/utils/workspaceImport.ts` on file import in `WorkspaceHome.tsx` with synchronous `FileList` snapshotting (5.55 kB async chunk; main `index` chunk 406.6 → 402.1 kB), removed the eager runtime re-export from `storage.ts`, and guarded `workspaceImport` in `scripts/check-static.mjs`.
-- **PRs #13–#18 (`607bbbe`..`8639702`):** M7-05D normative diagram SVG sanitization/preset and Maintenance backlog splits (`storage.ts`, `A4PreviewPane.tsx`, `DocumentEditor.tsx`, `WorkspaceHome.tsx`).
-- **`irvantri-standards` PR #49 (`0414806`):** Refreshed upstream root `HANDOFF.md` to match post-M7 baseline (`0` Drive drift).
+## Parts (Owner-approved direction)
+1. **Frame:** shared true-size `A4PageFrame` (preview, Workspace rail, print), Parent-Endorsed Lockup, cover spine and edge strip, E02 badge and banner, master cover panel, footer, back page.
+2. **Body styles (`E05`):** heading scale with numbers, tables (caption above, source below), square bullets, callouts, code, quote, clause, sign-off, Contents with H2 rows, distribution and revision history as captioned tables.
+3. **Flowing pagination (ADR-008):** `A4FlowMeasurer` measures each body page in a hidden 170 mm column; `layoutFlow` (`src/utils/flowLayout.ts`) breaks at 225 mm with keep-with-next headings and captions, unsplit table rows with repeated headers, `\pagebreak`, continued `ol` numbering. Overflowing blocks raise an `E01 §5.2` check that blocks export (defect audit H4).
 
-## Next Recommended Task
-- Define **Milestone 8** in `ROADMAP.md` (no items queued yet).
-- Cloudflare branch-preview failure (Workers Builds has no `previews` config; no Wrangler config in repo): Owner chose to **skip for now** (2026-12-03); harmless, production deploys are unaffected.
-
-## Verification Baseline
-- `npm run check`: passing (`tsc --noEmit` 0 errors, 90/90 unit tests across 14 suites, 5 JS chunks `< 500 kB`, main `index` 402.1 kB, 118 buttons with 100% `focus-visible:outline`, 4 repo skills).
-- Live production (`https://standards-pageworks.haryirfantri.workers.dev/`): verified via `live-smoke.yml` at `2007648`.
+## Next Steps
+- Baseline before this PR: `main` at `a80ce4b` (PR #19 live, smoke passed at `2007648`; upstream `irvantri-standards` `0414806`).
+- After merge: live smoke test (`npm run smoke:live -- --wait-for-sha <sha>`).
+- Follow-ups: split long paragraphs by line (`orphans`/`widows`), page-foot footnotes, review watermark (`E02 §5.3.3`), optional section-name toggle, offline fonts (`E01 §5.5.12`).
 
 ## Open Questions / Gotchas
-- `E05 §5.6.4` connectors are **Deep Navy** (preset follows the standard); raise upstream first if that should change (`REC-A04-031`).
-- Main chunk headroom is ~98 kB.
+- Cover now shows the master's six fields; Classification and Next Review moved to the back page. Editor label still says "Effective date" while the cover says "Issue date".
+- Review watermark (`E02 §5.3.3`) and an optional "section name in header" toggle are not yet options; the section name is always shown on chapter, appendix and history pages.
+- Main chunk 422 kB (402 kB on `main` after PR #19; +17 kB inline lockup, +3 kB flow); headroom ~78 kB.
+- Carried from `main`: Cloudflare branch-preview failure is skipped by Owner choice (harmless); `E05 §5.6.4` connectors stay Deep Navy unless changed upstream first.
+- Fonts still come from Google Fonts at runtime (no italic, not offline): separate follow-up against `E01 §5.5.12`.
+- UI `StatusBadge` maps Draft to neutral, while document output follows `E02 §5.2.2` (Draft = warning).
+- Reference renders and PDFs: project files `master-gap/`; gap analysis artifact "Formal Document Master Gap".

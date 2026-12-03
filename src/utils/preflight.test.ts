@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isValidCalendarIsoDate, runDocumentPreflight } from './preflight';
+import { addPageOverflowIssues, isValidCalendarIsoDate, runDocumentPreflight } from './preflight';
+import { expandSectionsToA4Pages, getFlowKey } from './markdownTable';
 import { encodeSvgDataUri } from './diagramSvg';
 import { createSampleFormalDocument } from './storage';
 
@@ -240,4 +241,27 @@ test('runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sani
   const broken = unusable.result.allIssues.find(({ item }) => item.standard === 'E05 §5.6.4');
   assert.ok(broken);
   assert.equal(broken.item.fixType, undefined);
+});
+
+test('a flowed page that still overflows becomes a blocking E01 §5.2 check on its section', () => {
+  const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z').draft!;
+  const base = runDocumentPreflight({
+    cover: sample.cover,
+    sections: sample.sections,
+    distributionRows: sample.distributionRows,
+    revisionRows: sample.revisionRows,
+    distIncludePdf: true,
+    revIncludePdf: true,
+  });
+  const target = sample.sections.find((s) => s.type === 'prose' && s.group === 'chapters')!;
+  const flow = new Map([[getFlowKey(target.id, 0), { breaks: [], overflowPages: [0] }]]);
+  const pages = expandSectionsToA4Pages(sample.sections, flow);
+  const result = addPageOverflowIssues(base, pages);
+  const added = result.allIssues.filter((e) => e.item.standard === 'E01 §5.2');
+  const page = pages.find((p) => p.sec.id === target.id)!;
+  assert.equal(added.length, 1);
+  assert.equal(added[0].sec.id, target.id);
+  assert.match(added[0].item.msg, new RegExp(`^Page ${page.pageNum} is taller`));
+  assert.equal(result.allIssues.length, base.allIssues.length + 1);
+  assert.equal(addPageOverflowIssues(base, expandSectionsToA4Pages(sample.sections)), base);
 });
