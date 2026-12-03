@@ -3,12 +3,16 @@ import assert from 'node:assert/strict';
 import {
   buildFormalDraftForItem,
   buildNewPresentationDraft,
+  checkLocalStorageBudgetForChars,
+  CORRUPT_LIBRARY_BACKUP_KEY,
   createSampleFormalDocument,
   createSamplePresentation,
   DRAFT_KEY,
+  formatTimestamp,
   generateUniqueCopyCode,
   clearLastStorageError,
   getLastStorageError,
+  LIBRARY_KEY,
   loadWorkspaceLibrary,
   setStorageErrorHandler,
   saveActiveFormalDraft,
@@ -210,4 +214,52 @@ test('saveWorkspaceLibrary surfaces QuotaExceededError via storage error handler
       delete (globalThis as { localStorage?: unknown }).localStorage;
     }
   }
+});
+
+test('saveActiveFormalDraft and savePresentationItem preserve updatedAt when touchUpdatedAt is false (M4)', () => {
+  withMockLocalStorage(() => {
+    const fixedTs = '2026-11-15T09:30:00.000Z';
+    const doc = createSampleFormalDocument(fixedTs);
+    const deck = createSamplePresentation(fixedTs);
+    saveWorkspaceLibrary([doc, deck]);
+
+    const draft = buildFormalDraftForItem(doc);
+    const afterDocOpen = saveActiveFormalDraft(draft, { touchUpdatedAt: false });
+    assert.equal(afterDocOpen.find((it) => it.id === doc.id)?.updatedAt, fixedTs);
+
+    const afterDeckOpen = savePresentationItem(deck.presentation!, { touchUpdatedAt: false });
+    assert.equal(afterDeckOpen.find((it) => it.id === deck.id)?.updatedAt, fixedTs);
+  });
+});
+
+test('loadWorkspaceLibrary preserves corrupt library JSON under backup key and reports an alert (M6)', () => {
+  withMockLocalStorage(() => {
+    clearLastStorageError();
+    const corruptRaw = '{not valid json';
+    localStorage.setItem(LIBRARY_KEY, corruptRaw);
+
+    const loaded = loadWorkspaceLibrary();
+    assert.deepEqual(loaded, []);
+    assert.equal(localStorage.getItem(CORRUPT_LIBRARY_BACKUP_KEY), corruptRaw);
+    assert.match(getLastStorageError() || '', /could not be parsed/i);
+    clearLastStorageError();
+  });
+});
+
+test('checkLocalStorageBudgetForChars rejects payloads exceeding remaining browser quota (M7)', () => {
+  withMockLocalStorage(() => {
+    const small = checkLocalStorageBudgetForChars(1024);
+    assert.equal(small.ok, true);
+
+    const tooBig = checkLocalStorageBudgetForChars(6 * 1024 * 1024);
+    assert.equal(tooBig.ok, false);
+    assert.match(tooBig.error || '', /Not enough offline browser storage/i);
+  });
+});
+
+test('formatTimestamp formats timestamps in ISO 8601 YYYY-MM-DD HH:mm with year (L5, C04 §5.1.1)', () => {
+  const formatted = formatTimestamp('2026-12-03T17:18:00.000Z');
+  assert.match(formatted, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
+  assert.equal(formatTimestamp(''), '—');
+  assert.equal(formatTimestamp('not-a-date'), '—');
 });

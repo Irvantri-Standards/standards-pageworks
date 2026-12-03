@@ -18,9 +18,11 @@ import {
 import {
   buildFigureMarkdown,
   deriveAltFromFilename,
+  estimateBase64DataUriChars,
   MAX_FIGURE_IMAGES,
   validateFigureFile,
 } from '../utils/figures';
+import { checkLocalStorageBudgetForChars } from '../utils/storage';
 import {
   applyDiagramPreset,
   encodeSvgDataUri,
@@ -357,12 +359,20 @@ export function DocumentSectionPanels({
       );
       return;
     }
+    let totalEstimatedChars = 0;
     for (const file of files) {
       const check = validateFigureFile(file);
       if (!check.ok) {
         setFigureError(check.error || 'Unsupported figure file.');
         return;
       }
+      totalEstimatedChars += estimateBase64DataUriChars(file.size);
+    }
+    // Active formal draft is stored in both DRAFT_KEY and LIBRARY_KEY.
+    const budgetCheck = checkLocalStorageBudgetForChars(totalEstimatedChars * 2);
+    if (!budgetCheck.ok) {
+      setFigureError(budgetCheck.error || 'Not enough offline browser storage to embed image.');
+      return;
     }
     try {
       const readFile = (f: File) =>
@@ -407,8 +417,14 @@ export function DocumentSectionPanels({
         );
         return;
       }
+      const dataUri = encodeSvgDataUri(preset.svg);
+      const budgetCheck = checkLocalStorageBudgetForChars(dataUri.length * 2);
+      if (!budgetCheck.ok) {
+        setFigureError(budgetCheck.error || 'Not enough offline browser storage to embed diagram.');
+        return;
+      }
       const md = buildFigureMarkdown([
-        { alt: deriveAltFromFilename(file.name), dataUri: encodeSvgDataUri(preset.svg) },
+        { alt: deriveAltFromFilename(file.name), dataUri },
       ]);
       insertRawMarkdownBlock(md);
       if (preset.issues.length > 0) {

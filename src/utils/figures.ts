@@ -8,10 +8,15 @@ export const ALLOWED_FIGURE_MIME_TYPES = [
 
 export const ALLOWED_FIGURE_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.svg'] as const;
 
-export const MAX_FIGURE_FILE_BYTES = 5 * 1024 * 1024; // 5 MB offline localStorage cap
+export const MAX_FIGURE_FILE_BYTES = 2 * 1024 * 1024; // 2 MB raw (~2.67 MB base64, fits in localStorage)
 export const MAX_FIGURE_IMAGES = 2; // E05 §5.6.3
 export const MAX_FIGURE_WIDTH_MM = 170; // E05 §5.6.3 A4 printable text block width
 export const RASTER_PRINT_PPI = 300; // E05 §5.6.2
+
+export function estimateBase64DataUriChars(rawBytes: number): number {
+  if (!Number.isFinite(rawBytes) || rawBytes <= 0) return 0;
+  return Math.ceil(rawBytes / 3) * 4 + 48;
+}
 
 export interface FigureFileValidation {
   ok: boolean;
@@ -64,7 +69,7 @@ export function validateFigureFile(file: {
   if (file.size > MAX_FIGURE_FILE_BYTES) {
     return {
       ok: false,
-      error: `Image "${file.name}" exceeds the 5 MB offline storage limit. Compress or resize it before embedding.`,
+      error: `Image "${file.name}" exceeds the 2 MB offline browser storage limit (base64 encoding adds ~33%). Compress or resize it before embedding.`,
     };
   }
   return { ok: true };

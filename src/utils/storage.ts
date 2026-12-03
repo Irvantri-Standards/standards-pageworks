@@ -25,8 +25,24 @@ export type { ImportFilesResult } from './workspaceImport';
 export const LIBRARY_KEY = 'pageworks-workspace-library-v1';
 export const DRAFT_KEY = 'pageworks-formal-doc-draft-v1';
 export const PALETTE_MRU_KEY = 'pageworks-palette-mru-v1';
+export const CORRUPT_LIBRARY_BACKUP_KEY = 'pageworks-workspace-library-corrupt-v1';
+export const CORRUPT_DRAFT_BACKUP_KEY = 'pageworks-formal-doc-draft-corrupt-v1';
+
+// Approximate conservative Chromium localStorage budget (~5M UTF-16 code units).
+export const LOCAL_STORAGE_QUOTA_CHARS = 5 * 1024 * 1024;
 
 export type StorageWriteErrorHandler = (message: string | null) => void;
+
+export interface LocalStorageBudget {
+  usedChars: number;
+  quotaChars: number;
+  remainingChars: number;
+  percentUsed: number;
+}
+
+export interface SaveOptions {
+  touchUpdatedAt?: boolean;
+}
 
 let storageErrorHandler: StorageWriteErrorHandler | null = null;
 let lastStorageError: string | null = null;
@@ -42,6 +58,53 @@ export function getLastStorageError(): string | null {
 export function clearLastStorageError(): void {
   lastStorageError = null;
   storageErrorHandler?.(null);
+}
+
+export function reportStorageAlert(message: string): void {
+  lastStorageError = message;
+  storageErrorHandler?.(message);
+}
+
+export function getLocalStorageBudget(): LocalStorageBudget {
+  let usedChars = 0;
+  if (typeof localStorage !== 'undefined') {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key) continue;
+        const val = localStorage.getItem(key) || '';
+        usedChars += key.length + val.length;
+      }
+    } catch {
+      // ignore read errors when estimating quota
+    }
+  }
+  const remainingChars = Math.max(0, LOCAL_STORAGE_QUOTA_CHARS - usedChars);
+  const percentUsed = Math.min(100, Math.round((usedChars / LOCAL_STORAGE_QUOTA_CHARS) * 100));
+  return {
+    usedChars,
+    quotaChars: LOCAL_STORAGE_QUOTA_CHARS,
+    remainingChars,
+    percentUsed,
+  };
+}
+
+export function checkLocalStorageBudgetForChars(additionalChars: number): {
+  ok: boolean;
+  budget: LocalStorageBudget;
+  error?: string;
+} {
+  const budget = getLocalStorageBudget();
+  if (additionalChars <= budget.remainingChars) {
+    return { ok: true, budget };
+  }
+  const remainMb = (budget.remainingChars / (1024 * 1024)).toFixed(2);
+  const needMb = (additionalChars / (1024 * 1024)).toFixed(2);
+  return {
+    ok: false,
+    budget,
+    error: `Not enough offline browser storage to embed this image (~${needMb} MB required across draft + library, ~${remainMb} MB remaining). Compress the image, export a JSON backup, or delete older library items.`,
+  };
 }
 
 function formatStorageWriteError(err: unknown): string {
@@ -65,9 +128,7 @@ function formatStorageWriteError(err: unknown): string {
 }
 
 function reportStorageWriteError(err: unknown): void {
-  const message = formatStorageWriteError(err);
-  lastStorageError = message;
-  storageErrorHandler?.(message);
+  reportStorageAlert(formatStorageWriteError(err));
 }
 
 function markStorageWriteSuccess(): void {
@@ -77,32 +138,63 @@ function markStorageWriteSuccess(): void {
   }
 }
 
+function backupCorruptValue(backupKey: string, raw: string): void {
+  try {
+    localStorage.setItem(backupKey, raw);
+  } catch {
+    // best-effort backup only
+  }
+}
+
 export function loadWorkspaceLibrary(): WorkspaceItem[] {
   const nowIso = new Date().toISOString();
   const items: WorkspaceItem[] = [];
   if (typeof localStorage === 'undefined') return items;
-  try {
-    const rawLib = localStorage.getItem(LIBRARY_KEY);
-    if (rawLib) {
-      const parsed = JSON.parse(rawLib);
-      if (Array.isArray(parsed)) {
-        parsed.forEach((it) => {
-          items.push({
-            ...it,
-            createdAt: it.createdAt || it.draft?.createdAt || nowIso,
-            updatedAt: it.updatedAt || it.draft?.updatedAt || it.createdAt || nowIso,
-          });
-        });
-      }
+
+  const rawLib = (() => {
+    try {
+      return localStorage.getItem(LIBRARY_KEY);
+    } catch {
+      return null;
     }
-  } catch {
-    // ignore
+  })();
+
+  if (rawLib) {
+    try {
+      const parsed = JSON.parse(rawLib);
+      if (!Array.isArray(parsed)) {
+        throw new Error('Library JSON is not an array');
+      }
+      parsed.forEach((it) => {
+        if (!it || typeof it !== 'object') return;
+        items.push({
+          ...it,
+          createdAt: it.createdAt || it.draft?.createdAt || nowIso,
+          updatedAt: it.updatedAt || it.draft?.updatedAt || it.createdAt || nowIso,
+        });
+      });
+    } catch {
+      backupCorruptValue(CORRUPT_LIBRARY_BACKUP_KEY, rawLib);
+      reportStorageAlert(
+        `Saved browser library data could not be parsed and was preserved under "${CORRUPT_LIBRARY_BACKUP_KEY}". Export or inspect localStorage before overwriting.`
+      );
+    }
   }
 
-  try {
-    const rawDraft = localStorage.getItem(DRAFT_KEY);
-    if (rawDraft) {
+  const rawDraft = (() => {
+    try {
+      return localStorage.getItem(DRAFT_KEY);
+    } catch {
+      return null;
+    }
+  })();
+
+  if (rawDraft) {
+    try {
       const draft = JSON.parse(rawDraft) as FormalDocumentDraft;
+      if (!draft || typeof draft !== 'object') {
+        throw new Error('Draft JSON is not an object');
+      }
       const docId = draft?.docId || `doc-${Date.now()}`;
       const code = (draft?.cover?.['cov-id'] || '').trim();
       const title = (draft?.cover?.['cov-title'] || '').trim();
@@ -134,9 +226,12 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
           draft,
         });
       }
+    } catch {
+      backupCorruptValue(CORRUPT_DRAFT_BACKUP_KEY, rawDraft);
+      reportStorageAlert(
+        `Saved active draft data could not be parsed and was preserved under "${CORRUPT_DRAFT_BACKUP_KEY}".`
+      );
     }
-  } catch {
-    // ignore
   }
 
   return items;
@@ -154,6 +249,7 @@ export function saveWorkspaceLibrary(items: WorkspaceItem[]): void {
           localStorage.removeItem(DRAFT_KEY);
         }
       } catch {
+        backupCorruptValue(CORRUPT_DRAFT_BACKUP_KEY, rawDraft);
         localStorage.removeItem(DRAFT_KEY);
       }
     }
@@ -163,10 +259,17 @@ export function saveWorkspaceLibrary(items: WorkspaceItem[]): void {
   }
 }
 
-export function saveActiveFormalDraft(draft: FormalDocumentDraft): WorkspaceItem[] {
+export function saveActiveFormalDraft(
+  draft: FormalDocumentDraft,
+  options: SaveOptions = {}
+): WorkspaceItem[] {
+  const { touchUpdatedAt = true } = options;
+  const nextUpdatedAt = touchUpdatedAt
+    ? new Date().toISOString()
+    : draft.updatedAt || draft.createdAt || new Date().toISOString();
   const payload: FormalDocumentDraft = {
     ...draft,
-    updatedAt: new Date().toISOString(),
+    updatedAt: nextUpdatedAt,
   };
   try {
     if (typeof localStorage !== 'undefined') {
@@ -212,10 +315,17 @@ export function saveActiveFormalDraft(draft: FormalDocumentDraft): WorkspaceItem
   return lib;
 }
 
-export function savePresentationItem(deck: PresentationDraft): WorkspaceItem[] {
+export function savePresentationItem(
+  deck: PresentationDraft,
+  options: SaveOptions = {}
+): WorkspaceItem[] {
+  const { touchUpdatedAt = true } = options;
+  const nextUpdatedAt = touchUpdatedAt
+    ? new Date().toISOString()
+    : deck.updatedAt || deck.createdAt || new Date().toISOString();
   const updated: PresentationDraft = {
     ...deck,
-    updatedAt: new Date().toISOString(),
+    updatedAt: nextUpdatedAt,
   };
   const lib = loadWorkspaceLibrary();
   const idx = lib.findIndex((it) => it.id === updated.docId);
