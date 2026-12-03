@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { WorkspaceItem } from '../types/pageworks';
 import { formatTimestamp } from '../utils/storage';
 import { computeLibraryStats, getWorkspaceItemSummary } from '../utils/workspace';
-import { A4SheetContent } from './A4PreviewPane';
+import { A4SheetContent } from './A4SheetContent';
 import {
   ArrowRightIcon,
   CheckCircleIcon,

@@ -22,7 +22,7 @@ import { buildCrossReferenceIndex } from '../utils/crossReferences';
 import { findRasterFiguresInSections } from '../utils/figures';
 import { ExpandedA4Page, expandSectionsToA4Pages } from '../utils/markdownTable';
 import { GlobalPreflightIssue, parseExportPageRange } from '../utils/preflight';
-import { A4SheetContent } from './A4PreviewPane';
+import { A4SheetContent } from './A4SheetContent';
 import { CustomSelect } from './CustomSelect';
 import { CheckCircleIcon, CloseIcon, WarningIcon } from './Icons';
 
