@@ -32,6 +32,10 @@
 ## Maintenance & Modularization Backlog
 
 - [ ] **Modularize oversized modules (dedicated handoffs per `AGENTS.md §2`)**: Split `src/components/A4PreviewPane.tsx`, `src/components/WorkspaceHome.tsx`, `src/components/DocumentEditor.tsx`, and `src/utils/storage.ts` into focused sub-modules when next touched in a dedicated refactor handoff.
+  - [x] `src/utils/storage.ts` → `storage.ts` (persistence) + `workspaceDefaults.ts` (item factories) + `workspaceImport.ts` (import parsing), re-exported for unchanged call sites.
+  - [ ] `src/components/A4PreviewPane.tsx`
+  - [ ] `src/components/DocumentEditor.tsx`
+  - [ ] `src/components/WorkspaceHome.tsx`
 
 ---
 
