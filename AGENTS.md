@@ -10,6 +10,7 @@ All AI Studio Build mode handoffs and contributors must follow these rules.
 
 Before modifying any code:
 1. Read `AGENTS.md`, `ARCHITECTURE.md`, and the relevant governing docs (`PRD.md`, `ROADMAP.md`, `DESIGN.md`).
+   - **Standards-First Single Source of Truth (`REC-A04-031`):** `haryirfantri/irvantri-standards` (**Standards Design**) is the single authoritative source of truth for brand marks (`A03`, `B01`), colors & themes (`B02`), typography (`B03`), grids/heights/elevation (`B04`), design tokens (`D01`, `AST-D01-01`/`02`), interface chrome (`D03`, `D04`), and document/presentation output rules (`E01`–`E05`). Any future design-system or output-standard change MUST be authored in `irvantri-standards` first (via PR + `make check`), then vendored into `src/styles/irvantri-tokens.css`.
 2. Inspect the exact target files in scope—never assume symbols, `localStorage` keys, or CSS tokens without reading them.
 3. Verify whether any target file is listed under **Protected Working Areas** (`ARCHITECTURE.md` §5) or **Finalized UI Areas** (`DESIGN.md` §6). Do not alter protected/finalized areas unless the handoff explicitly authorizes it.
 
@@ -85,6 +86,7 @@ Before concluding any task:
 - [ ] All relevant `src/utils/*.test.ts` tests pass (add/update tests for any changed pure logic).
 - [ ] `npm run lint` (`tsc --noEmit`) passes with 0 errors.
 - [ ] `npm run build` (`vite build`) succeeds cleanly.
+- [ ] Pre-commit static checks pass: zero duplicate JSX `className` attributes, `100%` `focus-visible:outline` button coverage (`D04 §5.2.4` `2px` outline), Heroicons v2.0-only imports in `src/components/Icons.tsx`, and zero orphaned utility exports.
 - [ ] If `package.json` changed, `bun.lock` was regenerated (`npx --yes bun install`) and committed.
 - [ ] For code/UI handoffs, a targeted live website check passed on `https://standards-pageworks.haryirfantri.workers.dev/` after deploy.
 - [ ] Report a clear diff summary of modified/created files.

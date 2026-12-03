@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/irvantri-tokens.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -261,11 +262,11 @@ html[data-theme="irvantri"] .irvantri-accent-bar {
   display: block;
 }
 
-/* Standardized 3-Tier Elevation Tokens */
+/* Standardized 3-Tier Elevation Tokens (aliased to canonical --is-* tokens from AST-D01-02) */
 :root {
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-popover: 0 10px 28px rgba(15, 23, 42, 0.12);
-  --shadow-dialog: 0 16px 40px rgba(15, 23, 42, 0.16);
+  --shadow-card: var(--is-shadow-card);
+  --shadow-popover: var(--is-shadow-popover);
+  --shadow-dialog: var(--is-shadow-dialog);
 }
 
 html[data-theme="irvantri"] body,
