@@ -2,9 +2,9 @@ import { FormalDocumentDraft, PresentationDraft, WorkspaceItem } from '../types/
 
 // `localStorage` persistence: workspace library, active Formal Document draft
 // (`DRAFT_KEY` pruning), presentation saves, quota/write error reporting, and
-// command palette MRU. Item factories live in `workspaceDefaults.ts` and file
-// import parsing in `workspaceImport.ts`; both are re-exported below so
-// existing `../utils/storage` imports keep working.
+// command palette MRU. Item factories live in `workspaceDefaults.ts` (re-exported
+// below); file import parsing lives in `workspaceImport.ts` and is dynamically
+// imported on file import to keep the main bundle lean.
 
 export {
   buildFormalDraftForItem,
@@ -21,7 +21,6 @@ export {
   generateUniqueCopyCode,
 } from './workspaceDefaults';
 export type { ImportFilesResult } from './workspaceImport';
-export { parseImportedFiles, parseImportedFilesDetailed } from './workspaceImport';
 
 export const LIBRARY_KEY = 'pageworks-workspace-library-v1';
 export const DRAFT_KEY = 'pageworks-formal-doc-draft-v1';

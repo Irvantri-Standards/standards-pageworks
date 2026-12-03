@@ -37,7 +37,7 @@ Before modifying any code:
 - **Do NOT commit secrets or API keys**: Never hardcode credentials, tokens, or private keys in source files or `.env.example`.
 - **Do NOT use `window.alert`, `window.confirm`, or `window.open`**: Use the shared `ConfirmDialog` (`src/components/ConfirmDialog.tsx`) and inline status/error notices.
 - **Do NOT bypass preflight gates**: Digital PDF and Approved-only Press PDF exports must respect normative preflight checks (`src/utils/preflight.ts`).
-- **Do NOT statically import heavy lazy-loaded modules**: Keep `DocumentEditor`, `PresentationEditor`, and `src/utils/pdfFinish.ts` (`pdf-lib`) dynamically imported so the initial Workspace Home bundle stays lean.
+- **Do NOT statically import heavy lazy-loaded modules**: Keep `DocumentEditor`, `PresentationEditor`, `src/utils/pdfFinish.ts` (`pdf-lib`), and `src/utils/workspaceImport.ts` dynamically imported so the initial Workspace Home bundle stays lean.
 
 ---
 
@@ -154,7 +154,7 @@ Read AGENTS.md, HANDOFF.md, DECISIONS.md, ARCHITECTURE.md, and DESIGN.md before 
 - Never edit src/styles/irvantri-tokens.css manually; tokens are vendored from haryirfantri/irvantri-standards.
 - Use Heroicons v2.0 (24x24 outline, strokeWidth="1.5") via src/components/Icons.tsx only; never import lucide-react or inline <svg> in other components.
 - Every <button> must include focus-visible:outline (or FOCUS_RING); never use window.alert/confirm/open (use ConfirmDialog).
-- Keep DocumentEditor, PresentationEditor, and src/utils/pdfFinish.ts dynamically imported and #print-export-root a direct child of .pw-print-shell.
+- Keep DocumentEditor, PresentationEditor, src/utils/pdfFinish.ts, and src/utils/workspaceImport.ts dynamically imported and #print-export-root a direct child of .pw-print-shell.
 - Keep metadata.json requestFramePermissions empty.
 - Proactively remind the developer (1 line) to refresh HANDOFF.md / DECISIONS.md after completing a task, settling a major trade-off, or every ~4-6 substantive edit turns.
 ```

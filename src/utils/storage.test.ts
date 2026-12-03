@@ -10,12 +10,12 @@ import {
   clearLastStorageError,
   getLastStorageError,
   loadWorkspaceLibrary,
-  parseImportedFilesDetailed,
   setStorageErrorHandler,
   saveActiveFormalDraft,
   savePresentationItem,
   saveWorkspaceLibrary,
 } from './storage';
+import { parseImportedFilesDetailed } from './workspaceImport';
 
 function withMockLocalStorage(fn: () => void): void {
   const store = new Map<string, string>();
