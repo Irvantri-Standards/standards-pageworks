@@ -5,35 +5,24 @@
 > Macro milestones live in [`ROADMAP.md`](./ROADMAP.md); durable architectural trade-offs live in [`DECISIONS.md`](./DECISIONS.md).
 
 - **Last Updated:** 2026-12-03
-- **Active Branch / PR:** `claude/project-thread-hjchk7` → PR for **Maintenance: split `WorkspaceHome.tsx`** (last of the four backlog split PRs)
-- **Current Status:** Milestone 7 complete and live. Working through the **Maintenance & Modularization Backlog** in `ROADMAP.md`, one file per PR. `storage.ts` (PR #14), `A4PreviewPane.tsx` and `DocumentEditor.tsx` splits done; `WorkspaceHome.tsx` split implemented and verified locally (unit tests, Playwright E2E + print, scripted new/sample/filter/sort/duplicate/delete walkthrough); awaiting PR review, CI, and merge. This clears the Maintenance & Modularization Backlog.
+- **Active Branch / PR:** none open (`main` at `6ab1277`, merge of PR #17). This docs refresh is on `claude/project-thread-hjchk7`.
+- **Current Status:** Milestone 7 and the **Maintenance & Modularization Backlog** are complete, merged, and live. Live smoke on `https://standards-pageworks.haryirfantri.workers.dev/` passed at `6ab1277` (deploy SHA, reflow, axe WCAG 2.2 AA, Digital A4 / Press / 16:9 print PDFs), and the GitHub `live-smoke.yml` run passed.
 
-## Recently Completed
-- **Maintenance — `src/components/WorkspaceHome.tsx` modularization (1,004 → 752 lines):**
-  - Pure `buildNewWorkspaceItem` and `cloneWorkspaceItem` moved to `src/utils/workspaceDefaults.ts` (2 new tests in `workspace.test.ts`); `LibraryStats` type exported from `workspace.ts`.
-  - New `WorkspaceNewMenu.tsx` (`#new-document-popover`) and `WorkspaceLibraryToolbar.tsx` (stats + Format/Status/Sort selects), markup unchanged.
-- **Maintenance — `src/components/DocumentEditor.tsx` modularization (970 → 616 lines):**
-  - New pure `src/utils/documentSections.ts` + `documentSections.test.ts` (12 tests): `renumberChapters`, `reorderSections`, `moveSection`, `duplicateChapterAt`, `removeSection`, `insertNewChapter`, `insertAppendix`, `applyBodyLineFix` (table source / demote H1 / SVG sanitize quick-fixes). Editor handlers now call these; same results.
-  - New `DocumentEditorTopBar.tsx` (chrome bar, markup unchanged), `DocumentEditorOptions.tsx` (popover now owns its open state + outside-click/Escape close), `DocumentSectionChecks.tsx` (checks strip; expanded state stays in the editor).
-  - `AGENTS.md` §4 test list (now 14 suites), `ARCHITECTURE.md`, `ROADMAP.md` updated.
-- **Maintenance — `src/components/A4PreviewPane.tsx` modularization (code moved verbatim, 1,207 → 356 lines):**
-  - New `A4MarkdownRenderer.tsx`: `renderMarkdownToA4Nodes`, inline Markdown/xref rendering, tables, `LandscapeTableStage`.
-  - New `A4SheetContent.tsx`: per-sheet content shared by the pane, `ExportDialog` print output (`#print-export-root`), and `WorkspacePreviewRail`.
-  - `ExportDialog` / `WorkspacePreviewRail` import `A4SheetContent` directly, so the pane itself now ships in the lazy `DocumentEditor` chunk (main `index` 414.6 → 406.1 kB).
-- **Maintenance — `src/utils/storage.ts` modularization (behavior-preserving, code moved verbatim):**
-  - `storage.ts` (~265 lines): `localStorage` keys, write-error reporting, library/draft/presentation persistence, palette MRU. Re-exports the two modules below so every existing `../utils/storage` import (App, editors, WorkspaceHome, tests) is unchanged.
-  - New `workspaceDefaults.ts`: default sections/cover/rows, sample seeds, `buildNewPresentationDraft`, `buildFormalDraftForItem`, `generateUniqueCopyCode`, `formatTimestamp`.
-  - New `workspaceImport.ts`: strict `.json` / `.pageworks.json` / `.md` / `.txt` / `.html` import validation (`parseImportedFilesDetailed`, `parseImportedFiles`).
-  - `ARCHITECTURE.md` §2/§5 and `ROADMAP.md` backlog sub-checklist updated.
+## Recently Completed (Maintenance backlog, PRs #14–#17)
+- **#14 `storage.ts`** → `storage.ts` (persistence, keys, write errors, palette MRU; re-exports the rest) + `workspaceDefaults.ts` (item factories) + `workspaceImport.ts` (strict import parsing).
+- **#15 `A4PreviewPane.tsx`** (1,207 → 356 lines) → `A4MarkdownRenderer.tsx` + `A4SheetContent.tsx`; `ExportDialog` / `WorkspacePreviewRail` import `A4SheetContent` directly, so the pane moved into the lazy `DocumentEditor` chunk (main `index` 414.6 → ~406 kB).
+- **#16 `DocumentEditor.tsx`** (970 → 616 lines) → pure `src/utils/documentSections.ts` (+12 tests) and `DocumentEditorTopBar.tsx` / `DocumentEditorOptions.tsx` / `DocumentSectionChecks.tsx`.
+- **#17 `WorkspaceHome.tsx`** (1,004 → 752 lines) → pure `buildNewWorkspaceItem` / `cloneWorkspaceItem` in `workspaceDefaults.ts` (+2 tests) and `WorkspaceNewMenu.tsx` / `WorkspaceLibraryToolbar.tsx`.
+- Stacked-PR workflow used: each PR was retargeted to `main` before merging in order (repo does not auto-delete merged branches, so stacked bases do not auto-retarget).
 
 ## Next Recommended Task
-- Merge this PR after CI + Browser E2E pass (no UI change; live smoke optional but recommended).
-- Maintenance backlog is clear after this PR. Candidates for next: marquee-selection mouse handling in `WorkspaceHome.tsx` as a hook, lazy-loading `workspaceImport.ts`, or define Milestone 8.
-- Cloudflare branch-preview failure (no `previews` block, no Wrangler config in repo): Owner chose to **skip for now** (2026-12-03); harmless.
+- Define **Milestone 8** in `ROADMAP.md` (no items queued yet).
+- Optional follow-ups if wanted: extract `WorkspaceHome` marquee-selection mouse handling into a hook; lazy-load `workspaceImport.ts` (only used on file import).
+- Cloudflare branch-preview failure (Workers Builds has no `previews` config; no Wrangler config in repo): Owner chose to **skip for now** (2026-12-03); harmless, production deploys are unaffected.
 
 ## Verification Baseline
-- `npm run check` components: `tsc --noEmit` 0 errors, 90/90 unit tests across 14 suites, 4 JS chunks `< 500 kB` (main `index` ~406 kB), 118 buttons with 100% `focus-visible:outline`, 4 repo skills.
+- `npm run check` components: `tsc --noEmit` 0 errors, 90/90 unit tests across 14 suites, 4 JS chunks `< 500 kB` (main `index` ~407 kB), 118 buttons with 100% `focus-visible:outline`, 4 repo skills.
 
 ## Open Questions / Gotchas
 - `E05 §5.6.4` connectors are **Deep Navy** (preset follows the standard); raise upstream first if that should change (`REC-A04-031`).
-- Main chunk headroom is ~94 kB; `workspaceImport.ts` is now isolated and could be lazy-loaded (it is only used on file import) in a later handoff if the main chunk grows.
+- Main chunk headroom is ~93 kB.
