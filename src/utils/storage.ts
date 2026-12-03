@@ -9,6 +9,8 @@ import { FormalDocumentDraft, PresentationDraft, WorkspaceItem } from '../types/
 export {
   buildFormalDraftForItem,
   buildNewPresentationDraft,
+  buildNewWorkspaceItem,
+  cloneWorkspaceItem,
   createDefaultCover,
   createDefaultDistributionRows,
   createDefaultFormalSections,
