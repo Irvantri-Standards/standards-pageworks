@@ -7,8 +7,9 @@ Offline-first browser authoring workspace for controlled **A4 Formal Documents**
 - **Workspace Library**: Create, search, filter, sort, multi-select (click, `Shift`, `Ctrl/Cmd`, marquee drag), duplicate with non-colliding copy codes, delete, import (`.pageworks.json`, `.json`, `.md`, `.txt`, `.html`), and export JSON backups.
 - **Formal Document Editor (A4)**: Structured front matter (Cover, Distribution list, Contents), numbered Markdown chapters with slash-insert snippets (`/`), back matter (Appendices, Revision history, Back page), command palette (`Cmd/Ctrl+K`), live `single`/`scroll`/`spread` A4 preview, and live E01/E02/E05/C02/C04 preflight checks with inline quick-fixes.
 - **16:9 Presentation Editor**: 7 normative slide layouts (`Title Cover`, `Executive Summary`, `Two-Column Split`, `Metric Grid`, `Comparison Table`, `Process Timeline`, `Closing Sign-off`), speaker notes, live 16:9 preview, and E04 preflight checks.
-- **Scoped Print & PDF Finishing**: Scoped Digital A4 PDF, Approved-only Commercial Press A4 PDF (3 mm bleed), 16:9 deck PDF, and lazy-loaded `pdf-lib` Step 2 finishing for ISO 32000-1 metadata, `/Lang`, and clickable `/Outlines` bookmarks.
-- **4 Theme Modes & Heroicons v2.0**: `light`, `irvantri`, `dark`, and `system` themes built on Tailwind CSS v4 `@theme` tokens and Heroicons v2.0 (24×24 outline) icons.
+- **Scoped Print & PDF Finishing**: Scoped Digital A4 PDF, Approved-only Press A4 PDF (`230 × 317 mm`, 3 mm bleed, 3 mm-offset crop marks, on-screen Press Preview), 16:9 deck PDF, and lazy-loaded `pdf-lib` Step 2 finishing for ISO 32000-1 metadata, `/Lang`, `/Outlines` bookmarks, and PDF `TrimBox`/`BleedBox`.
+- **Offline-First PWA & Self-Hosted Fonts**: Pre-cached via generated `/sw.js` with zero external font requests (self-hosted B03 Noto font family), strict CSP headers (`public/_headers`), and pre-paint theme initialization.
+- **4 Theme Modes & Heroicons v2.0**: `light`, `irvantri`, `dark`, and `system` themes mapped directly to canonical `AST-D01-02` `--is-*` design tokens and Heroicons v2.0 (24×24 outline) icons.
 
 ## Tech Stack
 
@@ -24,8 +25,8 @@ npm install
 npm run dev          # Vite dev server on http://localhost:3000
 npm run check        # Full local gate: lint + unit tests + build + static checks
 npm run lint         # tsc --noEmit (strict mode)
-npm test             # Run all 12 unit test suites in src/utils/*.test.ts
-npm run build        # Production build -> dist/ (+ dist/build-info.json)
+npm test             # Run all 19 unit test suites in src/utils/*.test.ts
+npm run build        # Production build -> dist/ (+ dist/build-info.json & dist/sw.js)
 npm run check:static # Static checks (focus rings, Heroicons, lazy boundaries)
 npm run sync:tokens  # Sync src/styles/irvantri-tokens.css from irvantri-standards
 ```

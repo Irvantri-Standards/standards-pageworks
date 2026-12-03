@@ -412,7 +412,7 @@ export function PresentationEditor({
             type="button"
             data-primary-action="true"
             onClick={() => setExportOpen(true)}
-            className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-action hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
           >
             <span className="text-label-lg">Export</span>
             {allIssues.length > 0 && (
@@ -492,7 +492,7 @@ export function PresentationEditor({
           {deckSettingsOpen && (
             <section
               aria-label="Presentation deck metadata"
-              className="irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-4"
+              className="irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-5 shadow-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-4"
             >
               <div className="sm:col-span-2 flex flex-col gap-space-1">
                 <label className="text-label-sm text-text-muted">Deck title</label>
@@ -590,7 +590,7 @@ export function PresentationEditor({
             />
           </div>
 
-          <div className="irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-space-4">
+          <div className="irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-5 shadow-card flex flex-col gap-space-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-space-4">
               <div className="flex flex-col gap-space-1">
                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
@@ -809,7 +809,7 @@ export function PresentationEditor({
                   ? 'Pin slide preview panel'
                   : 'Auto-hide slide preview panel'
             }
-            className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] absolute right-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md border border-r-0 border-border-subtle dark:border-dark-surface-muted shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change ${
+            className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] absolute right-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md border border-r-0 border-border-subtle dark:border-dark-surface-muted shadow-action transition-colors duration-state-change ${
               (isCompact ? compactDrawer !== 'preview' : rightAutoHide && !rightHoverOpen)
                 ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                 : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
@@ -910,7 +910,7 @@ export function PresentationEditor({
             role="dialog"
             aria-modal="true"
             aria-label="Slide command palette"
-            className="w-full max-w-xl rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-subtle dark:border-dark-surface-muted shadow-[0_16px_40px_rgba(15,23,42,0.16)] overflow-hidden"
+            className="w-full max-w-xl rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-subtle dark:border-dark-surface-muted shadow-dialog overflow-hidden"
           >
             <div className="flex items-center gap-space-3 px-space-4 py-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
               <SearchIcon className="w-5 h-5 text-text-muted" />

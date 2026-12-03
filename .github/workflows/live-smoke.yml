@@ -10,10 +10,13 @@ on:
     branches: [main]
     paths:
       - "src/**"
+      - "public/**"
       - "index.html"
       - "package.json"
+      - "bun.lock"
       - "vite.config.ts"
       - "scripts/write-build-info.mjs"
+      - "scripts/write-sw.mjs"
       - "scripts/e2e/**"
       - ".github/workflows/live-smoke.yml"
   workflow_dispatch:
@@ -37,21 +40,21 @@ jobs:
     env:
       LIVE_URL: https://standards-pageworks.haryirfantri.workers.dev/
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
 
       - name: Install dependencies (pdf-lib)
         run: bun install --frozen-lockfile
 
       - name: Install Playwright, axe-core & Chromium
         run: |
-          npm install --no-save playwright axe-core
+          npm install --no-save playwright@1.65.2 axe-core@4.14.1
           npx playwright install --with-deps chromium
 
       - name: Wait for Cloudflare deploy & run live smoke test

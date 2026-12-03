@@ -604,7 +604,7 @@ export function WorkspaceHome({
               onClick={() => setPreviewOpen(true)}
               aria-label="Open preview panel"
               title="Open preview panel"
-              className="hidden lg:inline-flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-20 w-5 h-10 rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+              className="hidden lg:inline-flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-20 w-5 h-10 rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-action transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
             >
               <ChevronLeftIcon className="w-3.5 h-3.5" />
             </button>
@@ -660,7 +660,7 @@ export function WorkspaceHome({
           aria-live="polite"
           className="fixed inset-0 z-50 bg-light-primary/15 dark:bg-dark-primary/15 backdrop-blur-[2px] flex items-center justify-center p-space-6 pointer-events-none"
         >
-          <div className="bg-light-surface dark:bg-dark-surface border-2 border-dashed border-light-primary dark:border-dark-primary rounded-lg px-space-8 py-space-8 shadow-[0_16px_40px_rgba(15,23,42,0.18)] text-center flex flex-col items-center gap-space-2 max-w-md">
+          <div className="bg-light-surface dark:bg-dark-surface border-2 border-dashed border-light-primary dark:border-dark-primary rounded-lg px-space-8 py-space-8 shadow-dialog text-center flex flex-col items-center gap-space-2 max-w-md">
             <UploadIcon className="w-8 h-8 text-light-primary dark:text-dark-primary" />
             <p className="font-headline text-headline-md text-light-deep dark:text-dark-deep">
               Drop files to import

@@ -179,7 +179,7 @@ export function CustomSelect({
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
           style={{ transform: `translateX(calc(-50% + ${shiftX}px))` }}
-          className={`absolute left-1/2 top-full mt-1 z-40 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5 max-h-64 overflow-y-auto ${
+          className={`absolute left-1/2 top-full mt-1 z-40 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5 max-h-64 overflow-y-auto ${
             menuWidth === 'auto'
               ? 'min-w-full w-max max-w-[calc(100vw-16px)]'
               : 'w-full'

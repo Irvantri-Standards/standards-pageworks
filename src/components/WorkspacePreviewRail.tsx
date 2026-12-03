@@ -459,7 +459,7 @@ export function WorkspacePreviewRail({
           type="button"
           data-primary-action="true"
           onClick={() => onOpenItem(singleItem)}
-          className="w-full min-h-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change inline-flex items-center justify-center gap-space-2 text-label-lg whitespace-nowrap"
+          className="w-full min-h-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-action hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change inline-flex items-center justify-center gap-space-2 text-label-lg whitespace-nowrap"
         >
           <span>Open in Editor</span>
           <ArrowRightIcon className="w-4 h-4" />

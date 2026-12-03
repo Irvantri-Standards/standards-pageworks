@@ -37,7 +37,7 @@ export function DistributionListPanel({
   return (
       <div
         id="distribution-panel"
-        className="mx-9 flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-space-4"
+        className="mx-9 flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
       >
         <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
@@ -176,7 +176,7 @@ export function ContentsSettingsPanel({
   return (
       <div
         id="contents-panel"
-        className="mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-space-5"
+        className="mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-5"
       >
         <div className="flex items-start gap-space-3">
           <ListBulletIcon className="w-6 h-6 text-light-primary dark:text-dark-primary mt-0.5" />
@@ -185,7 +185,7 @@ export function ContentsSettingsPanel({
               Auto-generated lists &amp; contents
             </h2>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              Compiled automatically during Paged.js pagination and PDF export. Each enabled list renders as its own front-matter section.
+              Compiled automatically from live A4 pagination and PDF export. Each enabled list renders as its own front-matter section.
             </p>
           </div>
         </div>
@@ -309,7 +309,7 @@ export function RevisionHistoryPanel({
   return (
       <div
         id="revisions-panel"
-        className="mx-9 flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-space-4"
+        className="mx-9 flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
       >
         <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
@@ -483,7 +483,7 @@ export function BackpageSettingsPanel({
   return (
       <div
         id="backpage-panel"
-        className="mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-space-4"
+        className="mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
       >
         <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>

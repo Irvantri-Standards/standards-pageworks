@@ -235,7 +235,7 @@ export function createSamplePresentation(nowIso = new Date().toISOString()): Wor
         num: 1,
         title: 'Q4 Standards Governance Briefing',
         layout: 'Title Cover',
-        body: 'Controlled authoring compliance, Paged.js finishing adoption, and Digital PDF verification across engineering teams.',
+        body: 'Controlled authoring compliance, ISO 32000-1 PDF finishing, and live preflight verification across engineering teams.',
         speakerNotes: 'Introduce Q4 compliance metrics and roadmap milestones.',
         footerNote: 'Irvantri Standards · Governance Office',
       },
