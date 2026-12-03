@@ -31,11 +31,11 @@
 
 ## Maintenance & Modularization Backlog
 
-- [ ] **Modularize oversized modules (dedicated handoffs per `AGENTS.md §2`)**: Split `src/components/A4PreviewPane.tsx`, `src/components/WorkspaceHome.tsx`, `src/components/DocumentEditor.tsx`, and `src/utils/storage.ts` into focused sub-modules when next touched in a dedicated refactor handoff.
+- [x] **Modularize oversized modules (dedicated handoffs per `AGENTS.md §2`)**: Split `src/components/A4PreviewPane.tsx`, `src/components/WorkspaceHome.tsx`, `src/components/DocumentEditor.tsx`, and `src/utils/storage.ts` into focused sub-modules when next touched in a dedicated refactor handoff.
   - [x] `src/utils/storage.ts` → `storage.ts` (persistence) + `workspaceDefaults.ts` (item factories) + `workspaceImport.ts` (import parsing), re-exported for unchanged call sites.
   - [x] `src/components/A4PreviewPane.tsx` → `A4PreviewPane.tsx` (pane chrome) + `A4SheetContent.tsx` (per-sheet content) + `A4MarkdownRenderer.tsx` (Markdown → A4 nodes); main chunk −8.5 kB.
   - [x] `src/components/DocumentEditor.tsx` → pure `src/utils/documentSections.ts` (+ 12 unit tests) and `DocumentEditorTopBar.tsx` / `DocumentEditorOptions.tsx` / `DocumentSectionChecks.tsx` (970 → 616 lines).
-  - [ ] `src/components/WorkspaceHome.tsx`
+  - [x] `src/components/WorkspaceHome.tsx` → pure `buildNewWorkspaceItem` / `cloneWorkspaceItem` in `workspaceDefaults.ts` (+ 2 unit tests) and `WorkspaceNewMenu.tsx` / `WorkspaceLibraryToolbar.tsx` (1,004 → 752 lines).
 
 ---
 

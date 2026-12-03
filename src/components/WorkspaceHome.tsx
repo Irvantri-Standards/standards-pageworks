@@ -6,15 +6,10 @@ import {
   WorkspaceItem,
 } from '../types/pageworks';
 import {
-  buildFormalDraftForItem,
-  buildNewPresentationDraft,
-  createDefaultCover,
-  createDefaultDistributionRows,
-  createDefaultFormalSections,
-  createDefaultRevisionRows,
+  buildNewWorkspaceItem,
+  cloneWorkspaceItem,
   createSampleFormalDocument,
   createSamplePresentation,
-  generateUniqueCopyCode,
   parseImportedFilesDetailed,
 } from '../utils/storage';
 import { downloadJsonFile, sanitizeFilenamePart } from '../utils/exportFiles';
@@ -34,17 +29,14 @@ import {
   rectsIntersect,
   selectAllVisible,
 } from '../utils/workspaceSelection';
-import { CustomSelect, SelectOption } from './CustomSelect';
-import {
-  ChevronLeftIcon,
-  DocumentIcon,
-  PresentationIcon,
-  UploadIcon,
-} from './Icons';
+import { SelectOption } from './CustomSelect';
+import { ChevronLeftIcon, UploadIcon } from './Icons';
 import { getStatusToneClasses } from './StatusBadge';
 import { WorkspaceContextMenu, WorkspaceRowContextMenu } from './WorkspaceContextMenu';
 import { WorkspaceLaunchpadHeader } from './WorkspaceLaunchpadHeader';
 import { WorkspaceLibraryTable, WorkspaceMarqueeBox } from './WorkspaceLibraryTable';
+import { WorkspaceLibraryToolbar } from './WorkspaceLibraryToolbar';
+import { WorkspaceNewMenu } from './WorkspaceNewMenu';
 import { WorkspacePreviewRail } from './WorkspacePreviewRail';
 
 interface WorkspaceHomeProps {
@@ -64,12 +56,6 @@ const STATUS_OPTIONS = [
   { value: 'Approved', label: 'Approved' },
   { value: 'Sync Required', label: 'Sync Required' },
   { value: 'Deprecated', label: 'Deprecated' },
-];
-
-const SORT_OPTIONS: { value: WorkspaceSortKey; label: string }[] = [
-  { value: 'updated-desc', label: 'Recently updated' },
-  { value: 'title-asc', label: 'Title A–Z' },
-  { value: 'code-asc', label: 'Code A–Z' },
 ];
 
 const MARQUEE_THRESHOLD_PX = 4;
@@ -400,68 +386,13 @@ export function WorkspaceHome({
   };
 
   const handleCreateNew = (mode: AuthoringMode) => {
-    const nowIso = new Date().toISOString();
-    const newId = `doc-${Date.now()}`;
-    const code = `${mode === '16:9 Presentation' ? 'DCK' : 'DOC'}-${String(
-      items.length + 1
-    ).padStart(3, '0')}`;
-    const title = `Untitled ${mode}`;
-
-    let newItem: WorkspaceItem;
-    if (mode === 'Formal Document') {
-      const draft = buildFormalDraftForItem({
-        id: newId,
-        code,
-        title,
-        mode,
-        status: 'Draft',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-        draft: {
-          docId: newId,
-          createdAt: nowIso,
-          updatedAt: nowIso,
-          activeId: 'cover',
-          cover: createDefaultCover({
-            'cov-title': title,
-            'cov-subtitle': '',
-            'cov-id': code,
-            'cov-version': 'v0.1.0',
-            'cov-status': 'Draft',
-            'cov-owner': 'Document Owner',
-            'cov-approver': '',
-          }),
-          sections: createDefaultFormalSections(),
-          distributionRows: createDefaultDistributionRows(),
-          revisionRows: createDefaultRevisionRows(),
-        },
-      });
-      newItem = {
-        id: newId,
-        code,
-        title,
-        mode,
-        status: 'Draft',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-        draft,
-      };
-    } else {
-      const presentation = buildNewPresentationDraft(newId, code, title, nowIso);
-      newItem = {
-        id: newId,
-        code,
-        title,
-        mode,
-        status: 'Draft',
-        createdAt: nowIso,
-        updatedAt: nowIso,
-        presentation,
-      };
-    }
-
-    const next = [newItem, ...items];
-    onUpdateItems(next);
+    const newItem = buildNewWorkspaceItem(
+      mode,
+      items.length,
+      `doc-${Date.now()}`,
+      new Date().toISOString()
+    );
+    onUpdateItems([newItem, ...items]);
     onOpenItem(newItem);
   };
 
@@ -514,51 +445,12 @@ export function WorkspaceHome({
 
   const handleExportSelectedJson = () => handleExportItemsJson(selectedItems);
 
-  const cloneWorkspaceItem = (
-    item: WorkspaceItem,
-    nowIso: string,
-    uniqueSuffix: number,
-    usedCodes: Set<string>
-  ): WorkspaceItem => {
-    const newId = `doc-${Date.now()}-${uniqueSuffix}`;
-    const cloned: WorkspaceItem = JSON.parse(JSON.stringify(item));
-    const baseTitle = String(item.title || 'Untitled').trim();
-    const copyTitle = `${baseTitle} (Copy)`;
-    const copyCode = generateUniqueCopyCode(item.code || 'DOC', usedCodes);
-    usedCodes.add(copyCode);
-    cloned.id = newId;
-    cloned.code = copyCode;
-    cloned.title = copyTitle;
-    cloned.status = 'Draft';
-    cloned.createdAt = nowIso;
-    cloned.updatedAt = nowIso;
-    if (cloned.draft) {
-      cloned.draft.docId = newId;
-      cloned.draft.createdAt = nowIso;
-      cloned.draft.updatedAt = nowIso;
-      if (cloned.draft.cover) {
-        cloned.draft.cover['cov-id'] = copyCode;
-        cloned.draft.cover['cov-title'] = copyTitle;
-        cloned.draft.cover['cov-status'] = 'Draft';
-      }
-    }
-    if (cloned.presentation) {
-      cloned.presentation.docId = newId;
-      cloned.presentation.code = copyCode;
-      cloned.presentation.title = copyTitle;
-      cloned.presentation.status = 'Draft';
-      cloned.presentation.createdAt = nowIso;
-      cloned.presentation.updatedAt = nowIso;
-    }
-    return cloned;
-  };
-
   const handleDuplicate = (idx: number) => {
     const item = items[idx];
     if (!item) return;
     const nowIso = new Date().toISOString();
     const usedCodes = new Set(items.map((it) => it.code));
-    const cloned = cloneWorkspaceItem(item, nowIso, 1, usedCodes);
+    const cloned = cloneWorkspaceItem(item, `doc-${Date.now()}-1`, nowIso, usedCodes);
     const next = [...items];
     next.splice(idx + 1, 0, cloned);
     setSelection({ selectedIds: new Set([cloned.id]), anchorId: cloned.id });
@@ -577,7 +469,9 @@ export function WorkspaceHome({
     }
     const nowIso = new Date().toISOString();
     const usedCodes = new Set(items.map((it) => it.code));
-    const clones = targets.map((doc, i) => cloneWorkspaceItem(doc, nowIso, i + 1, usedCodes));
+    const clones = targets.map((doc, i) =>
+      cloneWorkspaceItem(doc, `doc-${Date.now()}-${i + 1}`, nowIso, usedCodes)
+    );
     const next = [...clones, ...items];
     setSelection({
       selectedIds: new Set(clones.map((c) => c.id)),
@@ -705,90 +599,12 @@ export function WorkspaceHome({
             onCycleTheme={onCycleTheme}
             themeMode={themeMode}
             renderNewMenu={(align) => (
-              <div
-                id="new-document-popover"
-                role="menu"
-                aria-label="Create new"
-                className={`absolute ${
-                  align === 'right'
-                    ? 'right-0'
-                    : align === 'left'
-                      ? 'left-0'
-                      : 'left-1/2 -translate-x-1/2'
-                } top-full mt-1 w-64 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 z-40 flex flex-col gap-0.5 text-left`}
-              >
-                <p className="px-space-2 pt-space-1 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                  Create new
-                </p>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setNewMenuOpen(false);
-                    handleCreateNew('Formal Document');
-                  }}
-                  className="w-full min-h-space-11 px-space-2 py-space-2 rounded-sm flex items-center gap-space-3 text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
-                >
-                  <DocumentIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                  <span className="flex flex-col min-w-0">
-                    <span className="text-label-lg leading-tight truncate">
-                      Formal Document
-                    </span>
-                    <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted truncate">
-                      A4 · E01 / E05
-                    </span>
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setNewMenuOpen(false);
-                    handleCreateNew('16:9 Presentation');
-                  }}
-                  className="w-full min-h-space-11 px-space-2 py-space-2 rounded-sm flex items-center gap-space-3 text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
-                >
-                  <PresentationIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                  <span className="flex flex-col min-w-0">
-                    <span className="text-label-lg leading-tight truncate">
-                      16:9 Presentation
-                    </span>
-                    <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted truncate">
-                      Widescreen · E04 §5.2
-                    </span>
-                  </span>
-                </button>
-
-                <div className="my-1 border-t border-border-subtle dark:border-dark-surface-muted" />
-                <p className="px-space-2 pt-0.5 pb-0.5 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                  Load starter sample
-                </p>
-                <div className="grid grid-cols-2 gap-space-1 px-space-1 pb-0.5">
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setNewMenuOpen(false);
-                      handleLoadSample('Formal Document');
-                    }}
-                    className="min-h-space-11 md:min-h-[30px] px-space-2 py-1 rounded-sm text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change text-center whitespace-nowrap"
-                  >
-                    A4 Guide
-                  </button>
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setNewMenuOpen(false);
-                      handleLoadSample('16:9 Presentation');
-                    }}
-                    className="min-h-space-11 md:min-h-[30px] px-space-2 py-1 rounded-sm text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change text-center whitespace-nowrap"
-                  >
-                    16:9 Deck
-                  </button>
-                </div>
-              </div>
+              <WorkspaceNewMenu
+                align={align}
+                onClose={() => setNewMenuOpen(false)}
+                onCreateNew={handleCreateNew}
+                onLoadSample={handleLoadSample}
+              />
             )}
           />
 
@@ -811,87 +627,19 @@ export function WorkspaceHome({
               aria-label="Local Workspace Library"
               className="min-h-[320px] irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-clip flex flex-col"
             >
-              {/* Card-Integrated Explorer Toolbar: Metadata on Left + Format / Status / Sort Dropdowns on Right */}
-              <div className="shrink-0 px-space-4 py-space-3 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex flex-col lg:flex-row lg:items-center justify-between gap-space-3">
-                <div className="flex flex-wrap items-center gap-x-space-3 gap-y-space-1 min-w-0">
-                  {items.length === 0 && (
-                    <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-                      Workspace Library
-                    </h2>
-                  )}
-
-                  <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted flex flex-wrap items-center gap-x-space-2 gap-y-0.5 tabular-nums">
-                    <span>
-                      {stats.total} {stats.total === 1 ? 'item' : 'items'}
-                    </span>
-                    {items.length > 0 && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span>{stats.approvedCount} approved</span>
-                        <span aria-hidden="true">·</span>
-                        <span>
-                          {stats.openCheckCount === 0
-                            ? 'All checks pass'
-                            : `${stats.openCheckCount} open ${
-                                stats.openCheckCount === 1 ? 'check' : 'checks'
-                              }`}
-                        </span>
-                      </>
-                    )}
-                    {hasSelection && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span className="text-light-primary dark:text-dark-primary font-medium">
-                          {selectedItems.length} selected
-                        </span>
-                      </>
-                    )}
-                  </p>
-                </div>
-
-                {items.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-space-2 shrink-0">
-                    <div className="flex-1 min-w-[148px] sm:flex-initial sm:w-44">
-                      <CustomSelect
-                        triggerId="filter-format-trigger"
-                        ariaLabel="Filter by format"
-                        value={filterMode}
-                        options={formatOptions}
-                        onChange={(v) => setFilterMode(v as 'all' | AuthoringMode)}
-                        triggerClassName="min-h-[36px] py-1"
-                        showCheckmark={false}
-                        menuWidth="auto"
-                      />
-                    </div>
-
-                    <div className="flex-1 min-w-[140px] sm:flex-initial sm:w-40">
-                      <CustomSelect
-                        triggerId="filter-status-trigger"
-                        ariaLabel="Filter by lifecycle status"
-                        value={filterStatus}
-                        options={statusOptionsWithCounts}
-                        onChange={setFilterStatus}
-                        triggerClassName="min-h-[36px] py-1"
-                        showCheckmark={false}
-                        menuWidth="auto"
-                      />
-                    </div>
-
-                    <div className="flex-1 min-w-[144px] sm:flex-initial sm:w-40">
-                      <CustomSelect
-                        triggerId="sort-library-trigger"
-                        ariaLabel="Sort library"
-                        value={sortBy}
-                        options={SORT_OPTIONS}
-                        onChange={(v) => setSortBy(v as WorkspaceSortKey)}
-                        triggerClassName="min-h-[36px] py-1"
-                        showCheckmark={false}
-                        menuWidth="auto"
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
+              <WorkspaceLibraryToolbar
+                itemCount={items.length}
+                stats={stats}
+                selectedCount={selectedItems.length}
+                filterMode={filterMode}
+                onChangeFilterMode={setFilterMode}
+                formatOptions={formatOptions}
+                filterStatus={filterStatus}
+                onChangeFilterStatus={setFilterStatus}
+                statusOptions={statusOptionsWithCounts}
+                sortBy={sortBy}
+                onChangeSortBy={setSortBy}
+              />
 
               <WorkspaceLibraryTable
                 totalItemsCount={items.length}

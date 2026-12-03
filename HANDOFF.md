@@ -5,10 +5,13 @@
 > Macro milestones live in [`ROADMAP.md`](./ROADMAP.md); durable architectural trade-offs live in [`DECISIONS.md`](./DECISIONS.md).
 
 - **Last Updated:** 2026-12-03
-- **Active Branch / PR:** `claude/project-thread-hjchk7` → PR for **Maintenance: split `DocumentEditor.tsx`** (follows the `storage.ts` and `A4PreviewPane.tsx` split PRs)
-- **Current Status:** Milestone 7 complete and live. Working through the **Maintenance & Modularization Backlog** in `ROADMAP.md`, one file per PR. `storage.ts` (PR #14) and `A4PreviewPane.tsx` splits done; `DocumentEditor.tsx` split implemented and verified locally (unit tests, Playwright E2E + print, and a scripted chapter/appendix/options/quick-fix walkthrough); awaiting PR review, CI, and merge.
+- **Active Branch / PR:** `claude/project-thread-hjchk7` → PR for **Maintenance: split `WorkspaceHome.tsx`** (last of the four backlog split PRs)
+- **Current Status:** Milestone 7 complete and live. Working through the **Maintenance & Modularization Backlog** in `ROADMAP.md`, one file per PR. `storage.ts` (PR #14), `A4PreviewPane.tsx` and `DocumentEditor.tsx` splits done; `WorkspaceHome.tsx` split implemented and verified locally (unit tests, Playwright E2E + print, scripted new/sample/filter/sort/duplicate/delete walkthrough); awaiting PR review, CI, and merge. This clears the Maintenance & Modularization Backlog.
 
 ## Recently Completed
+- **Maintenance — `src/components/WorkspaceHome.tsx` modularization (1,004 → 752 lines):**
+  - Pure `buildNewWorkspaceItem` and `cloneWorkspaceItem` moved to `src/utils/workspaceDefaults.ts` (2 new tests in `workspace.test.ts`); `LibraryStats` type exported from `workspace.ts`.
+  - New `WorkspaceNewMenu.tsx` (`#new-document-popover`) and `WorkspaceLibraryToolbar.tsx` (stats + Format/Status/Sort selects), markup unchanged.
 - **Maintenance — `src/components/DocumentEditor.tsx` modularization (970 → 616 lines):**
   - New pure `src/utils/documentSections.ts` + `documentSections.test.ts` (12 tests): `renumberChapters`, `reorderSections`, `moveSection`, `duplicateChapterAt`, `removeSection`, `insertNewChapter`, `insertAppendix`, `applyBodyLineFix` (table source / demote H1 / SVG sanitize quick-fixes). Editor handlers now call these; same results.
   - New `DocumentEditorTopBar.tsx` (chrome bar, markup unchanged), `DocumentEditorOptions.tsx` (popover now owns its open state + outside-click/Escape close), `DocumentSectionChecks.tsx` (checks strip; expanded state stays in the editor).
@@ -25,11 +28,11 @@
 
 ## Next Recommended Task
 - Merge this PR after CI + Browser E2E pass (no UI change; live smoke optional but recommended).
-- Last backlog item: `WorkspaceHome.tsx` (1,004 lines). After that the Maintenance backlog is clear; define Milestone 8 or new backlog items.
+- Maintenance backlog is clear after this PR. Candidates for next: marquee-selection mouse handling in `WorkspaceHome.tsx` as a hook, lazy-loading `workspaceImport.ts`, or define Milestone 8.
 - Cloudflare branch-preview failure (no `previews` block, no Wrangler config in repo): Owner chose to **skip for now** (2026-12-03); harmless.
 
 ## Verification Baseline
-- `npm run check` components: `tsc --noEmit` 0 errors, 88/88 unit tests across 14 suites, 4 JS chunks `< 500 kB` (main `index` ~406 kB), 118 buttons with 100% `focus-visible:outline`, 4 repo skills.
+- `npm run check` components: `tsc --noEmit` 0 errors, 90/90 unit tests across 14 suites, 4 JS chunks `< 500 kB` (main `index` ~406 kB), 118 buttons with 100% `focus-visible:outline`, 4 repo skills.
 
 ## Open Questions / Gotchas
 - `E05 §5.6.4` connectors are **Deep Navy** (preset follows the standard); raise upstream first if that should change (`REC-A04-031`).

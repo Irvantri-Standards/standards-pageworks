@@ -103,6 +103,8 @@ export function filterAndSortWorkspaceItems(
   });
 }
 
+export type LibraryStats = ReturnType<typeof computeLibraryStats>;
+
 export function computeLibraryStats(items: WorkspaceItem[]) {
   let formalCount = 0;
   let deckCount = 0;

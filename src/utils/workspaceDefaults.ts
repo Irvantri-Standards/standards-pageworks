@@ -1,4 +1,5 @@
 import {
+  AuthoringMode,
   DocumentCover,
   DocumentSection,
   DistributionRow,
@@ -375,4 +376,115 @@ export function buildFormalDraftForItem(item: WorkspaceItem): FormalDocumentDraf
       includeColophon: true,
     },
   };
+}
+
+/**
+ * Builds a blank `Draft` library item for `mode` (`DOC-nnn` / `DCK-nnn` code
+ * from the current library size) used by Workspace Home `Create new`.
+ */
+export function buildNewWorkspaceItem(
+  mode: AuthoringMode,
+  existingCount: number,
+  newId: string,
+  nowIso: string
+): WorkspaceItem {
+  const code = `${mode === '16:9 Presentation' ? 'DCK' : 'DOC'}-${String(
+    existingCount + 1
+  ).padStart(3, '0')}`;
+  const title = `Untitled ${mode}`;
+
+  if (mode === 'Formal Document') {
+    const draft = buildFormalDraftForItem({
+      id: newId,
+      code,
+      title,
+      mode,
+      status: 'Draft',
+      createdAt: nowIso,
+      updatedAt: nowIso,
+      draft: {
+        docId: newId,
+        createdAt: nowIso,
+        updatedAt: nowIso,
+        activeId: 'cover',
+        cover: createDefaultCover({
+          'cov-title': title,
+          'cov-subtitle': '',
+          'cov-id': code,
+          'cov-version': 'v0.1.0',
+          'cov-status': 'Draft',
+          'cov-owner': 'Document Owner',
+          'cov-approver': '',
+        }),
+        sections: createDefaultFormalSections(),
+        distributionRows: createDefaultDistributionRows(),
+        revisionRows: createDefaultRevisionRows(),
+      },
+    });
+    return {
+      id: newId,
+      code,
+      title,
+      mode,
+      status: 'Draft',
+      createdAt: nowIso,
+      updatedAt: nowIso,
+      draft,
+    };
+  }
+
+  const presentation = buildNewPresentationDraft(newId, code, title, nowIso);
+  return {
+    id: newId,
+    code,
+    title,
+    mode,
+    status: 'Draft',
+    createdAt: nowIso,
+    updatedAt: nowIso,
+    presentation,
+  };
+}
+
+/**
+ * Deep-copies a library item as a new `Draft` with id `newId`, a
+ * `(Copy)` title, and a unique `-COPY[-n]` code (added to `usedCodes`),
+ * keeping the embedded draft / presentation metadata in sync.
+ */
+export function cloneWorkspaceItem(
+  item: WorkspaceItem,
+  newId: string,
+  nowIso: string,
+  usedCodes: Set<string>
+): WorkspaceItem {
+  const cloned: WorkspaceItem = JSON.parse(JSON.stringify(item));
+  const baseTitle = String(item.title || 'Untitled').trim();
+  const copyTitle = `${baseTitle} (Copy)`;
+  const copyCode = generateUniqueCopyCode(item.code || 'DOC', usedCodes);
+  usedCodes.add(copyCode);
+  cloned.id = newId;
+  cloned.code = copyCode;
+  cloned.title = copyTitle;
+  cloned.status = 'Draft';
+  cloned.createdAt = nowIso;
+  cloned.updatedAt = nowIso;
+  if (cloned.draft) {
+    cloned.draft.docId = newId;
+    cloned.draft.createdAt = nowIso;
+    cloned.draft.updatedAt = nowIso;
+    if (cloned.draft.cover) {
+      cloned.draft.cover['cov-id'] = copyCode;
+      cloned.draft.cover['cov-title'] = copyTitle;
+      cloned.draft.cover['cov-status'] = 'Draft';
+    }
+  }
+  if (cloned.presentation) {
+    cloned.presentation.docId = newId;
+    cloned.presentation.code = copyCode;
+    cloned.presentation.title = copyTitle;
+    cloned.presentation.status = 'Draft';
+    cloned.presentation.createdAt = nowIso;
+    cloned.presentation.updatedAt = nowIso;
+  }
+  return cloned;
 }
