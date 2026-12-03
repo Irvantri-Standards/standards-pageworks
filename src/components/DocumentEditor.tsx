@@ -113,7 +113,7 @@ export function DocumentEditor({
       skipNextSyncRef.current = false;
       return;
     }
-    const updatedLib = saveActiveFormalDraft(draft);
+    const updatedLib = saveActiveFormalDraft(draft, { touchUpdatedAt: false });
     onUpdateLibraryItems(updatedLib);
   }, [draft, onUpdateLibraryItems]);
 
@@ -216,7 +216,7 @@ export function DocumentEditor({
   }, [activeSec]);
 
   const selectSection = (id: string) => {
-    updateDraft((prev) => ({ ...prev, activeId: id }));
+    setDraft((prev) => (prev.activeId === id ? prev : { ...prev, activeId: id }));
   };
 
   const handleReorderChapter = (draggedId: string, targetId: string) => {

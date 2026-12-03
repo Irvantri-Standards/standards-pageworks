@@ -11,13 +11,13 @@ import {
 } from './figures';
 import { DocumentSection } from '../types/pageworks';
 
-test('validateFigureFile allows PNG, JPEG, and SVG under 5 MB', () => {
+test('validateFigureFile allows PNG, JPEG, and SVG under 2 MB', () => {
   assert.equal(validateFigureFile({ name: 'chart.png', type: 'image/png', size: 1200 }).ok, true);
   assert.equal(validateFigureFile({ name: 'photo.jpg', type: 'image/jpeg', size: 1200 }).ok, true);
   assert.equal(validateFigureFile({ name: 'diagram.svg', type: 'image/svg+xml', size: 800 }).ok, true);
 });
 
-test('validateFigureFile rejects GIF, WebP, empty, and oversized files (E05 §5.6.2)', () => {
+test('validateFigureFile rejects GIF, WebP, empty, and oversized (> 2 MB) files (E05 §5.6.2, M7)', () => {
   const gif = validateFigureFile({ name: 'anim.gif', type: 'image/gif', size: 500 });
   assert.equal(gif.ok, false);
   assert.match(gif.error || '', /E05 §5\.6\.2/);
@@ -28,8 +28,9 @@ test('validateFigureFile rejects GIF, WebP, empty, and oversized files (E05 §5.
   const empty = validateFigureFile({ name: 'empty.png', type: 'image/png', size: 0 });
   assert.equal(empty.ok, false);
 
-  const huge = validateFigureFile({ name: 'huge.png', type: 'image/png', size: 6 * 1024 * 1024 });
+  const huge = validateFigureFile({ name: 'huge.png', type: 'image/png', size: 2.5 * 1024 * 1024 });
   assert.equal(huge.ok, false);
+  assert.match(huge.error || '', /2 MB/);
 });
 
 test('deriveAltFromFilename cleans separators and capitalizes', () => {

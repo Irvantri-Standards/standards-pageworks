@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ConfirmDialog } from './components/ConfirmDialog';
 const DocumentEditor = lazy(() =>
   import('./components/DocumentEditor').then((m) => ({ default: m.DocumentEditor }))
@@ -18,20 +18,34 @@ import {
   buildFormalDraftForItem,
   buildNewPresentationDraft,
   clearLastStorageError,
+  DRAFT_KEY,
   getLastStorageError,
+  LIBRARY_KEY,
   loadWorkspaceLibrary,
+  reportStorageAlert,
   saveActiveFormalDraft,
   savePresentationItem,
   saveWorkspaceLibrary,
   setStorageErrorHandler,
 } from './utils/storage';
 import { applyThemeMode, getSavedTheme, nextThemeMode } from './utils/theme';
+import { encodeWorkspaceHash, parseWorkspaceHash } from './utils/urlRoute';
 
 type ActiveView = 'home' | 'document' | 'presentation';
 
+function syncUrlHash(hash: string): void {
+  if (typeof window === 'undefined') return;
+  if (window.location.hash === hash) return;
+  if (hash) {
+    window.history.pushState(null, '', hash);
+  } else {
+    window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
+  }
+}
+
 export default function App() {
-  const [view, setView] = useState<ActiveView>('home');
   const [items, setItems] = useState<WorkspaceItem[]>(() => loadWorkspaceLibrary());
+  const [view, setView] = useState<ActiveView>('home');
   const [activeFormalDraft, setActiveFormalDraft] = useState<FormalDocumentDraft | null>(
     null
   );
@@ -41,6 +55,90 @@ export default function App() {
   const [themeMode, setThemeMode] = useState<ThemeMode>(() => getSavedTheme());
   const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
   const [storageError, setStorageError] = useState<string | null>(() => getLastStorageError());
+
+  const viewRef = useRef<ActiveView>(view);
+  viewRef.current = view;
+
+  const openItemInternal = useCallback(
+    (item: WorkspaceItem, updateHash: boolean) => {
+      if (item.mode === '16:9 Presentation') {
+        const deck: PresentationDraft =
+          item.presentation ||
+          buildNewPresentationDraft(
+            item.id,
+            item.code,
+            item.title,
+            item.createdAt || new Date().toISOString()
+          );
+        const nextLib = savePresentationItem(deck, { touchUpdatedAt: false });
+        setItems(nextLib);
+        setActivePresentation(deck);
+        setActiveFormalDraft(null);
+        setView('presentation');
+        if (updateHash) {
+          syncUrlHash(encodeWorkspaceHash({ view: 'presentation', id: item.id }));
+        }
+        return;
+      }
+
+      const draft = buildFormalDraftForItem(item);
+      const nextLib = saveActiveFormalDraft(draft, { touchUpdatedAt: false });
+      setItems(nextLib);
+      setActiveFormalDraft(draft);
+      setActivePresentation(null);
+      setView('document');
+      if (updateHash) {
+        syncUrlHash(encodeWorkspaceHash({ view: 'document', id: item.id }));
+      }
+    },
+    []
+  );
+
+  // Restore open item from URL hash on initial load and on browser Back/Forward (M12)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const applyRouteFromHash = () => {
+      const route = parseWorkspaceHash(window.location.hash);
+      if (route.view === 'home') {
+        setView('home');
+        setItems(loadWorkspaceLibrary());
+        return;
+      }
+      const latestItems = loadWorkspaceLibrary();
+      const target = latestItems.find((it) => it.id === route.id);
+      if (target) {
+        openItemInternal(target, false);
+      } else {
+        setView('home');
+        setItems(latestItems);
+      }
+    };
+
+    applyRouteFromHash();
+    window.addEventListener('hashchange', applyRouteFromHash);
+    window.addEventListener('popstate', applyRouteFromHash);
+    return () => {
+      window.removeEventListener('hashchange', applyRouteFromHash);
+      window.removeEventListener('popstate', applyRouteFromHash);
+    };
+  }, [openItemInternal]);
+
+  // Multi-tab localStorage sync & conflict warning (M6)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key !== LIBRARY_KEY && e.key !== DRAFT_KEY) return;
+      const reloaded = loadWorkspaceLibrary();
+      setItems(reloaded);
+      if (viewRef.current !== 'home') {
+        reportStorageAlert(
+          'Your workspace library was updated in another browser tab. Return to Home or reload before saving to avoid overwriting those changes.'
+        );
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
 
   useEffect(() => {
     setStorageErrorHandler(setStorageError);
@@ -71,32 +169,13 @@ export default function App() {
   };
 
   const handleOpenItem = (item: WorkspaceItem) => {
-    if (item.mode === '16:9 Presentation') {
-      const deck: PresentationDraft =
-        item.presentation ||
-        buildNewPresentationDraft(
-          item.id,
-          item.code,
-          item.title,
-          item.createdAt || new Date().toISOString()
-        );
-      const nextLib = savePresentationItem(deck);
-      setItems(nextLib);
-      setActivePresentation(deck);
-      setView('presentation');
-      return;
-    }
-
-    const draft = buildFormalDraftForItem(item);
-    const nextLib = saveActiveFormalDraft(draft);
-    setItems(nextLib);
-    setActiveFormalDraft(draft);
-    setView('document');
+    openItemInternal(item, true);
   };
 
   const handleBackHome = () => {
     setItems(loadWorkspaceLibrary());
     setView('home');
+    syncUrlHash('');
   };
 
   return (

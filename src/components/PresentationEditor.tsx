@@ -99,7 +99,7 @@ export function PresentationEditor({
       skipNextSyncRef.current = false;
       return;
     }
-    const updatedLib = savePresentationItem(deck);
+    const updatedLib = savePresentationItem(deck, { touchUpdatedAt: false });
     onUpdateLibraryItems(updatedLib);
   }, [deck, onUpdateLibraryItems]);
 
@@ -398,7 +398,7 @@ export function PresentationEditor({
           activeSlideId={activeSlide.id}
           slideChecksMap={slideChecksMap}
           onSelectSlide={(id) => {
-            updateDeck((prev) => ({ ...prev, activeSlideId: id }));
+            setDeck((prev) => (prev.activeSlideId === id ? prev : { ...prev, activeSlideId: id }));
             if (isCompact) setCompactDrawer('none');
           }}
           onReorderSlide={handleReorderSlide}
@@ -808,12 +808,18 @@ export function PresentationEditor({
                   role="button"
                   tabIndex={0}
                   onClick={() =>
-                    updateDeck((prev) => ({ ...prev, activeSlideId: slide.id }))
+                    setDeck((prev) =>
+                      prev.activeSlideId === slide.id ? prev : { ...prev, activeSlideId: slide.id }
+                    )
                   }
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      updateDeck((prev) => ({ ...prev, activeSlideId: slide.id }));
+                      setDeck((prev) =>
+                        prev.activeSlideId === slide.id
+                          ? prev
+                          : { ...prev, activeSlideId: slide.id }
+                      );
                     }
                   }}
                   style={{ width: `${scaledSlideW}px`, height: `${scaledSlideH}px` }}
@@ -904,7 +910,9 @@ export function PresentationEditor({
                     key={s.id}
                     type="button"
                     onClick={() => {
-                      updateDeck((prev) => ({ ...prev, activeSlideId: s.id }));
+                      setDeck((prev) =>
+                        prev.activeSlideId === s.id ? prev : { ...prev, activeSlideId: s.id }
+                      );
                       setPaletteOpen(false);
                     }}
                     className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 md:min-h-[30px] px-space-3 py-1.5 rounded-sm flex items-center justify-between gap-space-3 text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
