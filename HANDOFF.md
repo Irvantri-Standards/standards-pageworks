@@ -5,24 +5,18 @@
 > Macro milestones live in [`ROADMAP.md`](./ROADMAP.md); durable architectural trade-offs live in [`DECISIONS.md`](./DECISIONS.md).
 
 - **Last Updated:** 2026-12-03
-- **Active Branch / PR:** none open (`main` at `6ab1277`, merge of PR #17). This docs refresh is on `claude/project-thread-hjchk7`.
-- **Current Status:** Milestone 7 and the **Maintenance & Modularization Backlog** are complete, merged, and live. Live smoke on `https://standards-pageworks.haryirfantri.workers.dev/` passed at `6ab1277` (deploy SHA, reflow, axe WCAG 2.2 AA, Digital A4 / Press / 16:9 print PDFs), and the GitHub `live-smoke.yml` run passed.
+- **Active Branch / PR:** `claude/project-thread-cacu3m` → PR 1 of 3, "Match formal document output to the TPL-E01-06 master" (frame, cover, lockup, status marking).
+- **Current Status:** The Owner asked for the formal document output to match the retired `TPL-E01-06_Formal-Document-Master.html`. Gap analysis found no conflict with `E01`/`E02`/`B04`; Pageworks was the one out of line. PR 1 adds a shared true-size `A4PageFrame` (preview, Workspace rail and print), the Parent-Endorsed Lockup, cover spine and edge strip, E02 badge and banner, master cover panel, footer and back page.
 
-## Recently Completed (Maintenance backlog, PRs #14–#17)
-- **#14 `storage.ts`** → `storage.ts` (persistence, keys, write errors, palette MRU; re-exports the rest) + `workspaceDefaults.ts` (item factories) + `workspaceImport.ts` (strict import parsing).
-- **#15 `A4PreviewPane.tsx`** (1,207 → 356 lines) → `A4MarkdownRenderer.tsx` + `A4SheetContent.tsx`; `ExportDialog` / `WorkspacePreviewRail` import `A4SheetContent` directly, so the pane moved into the lazy `DocumentEditor` chunk (main `index` 414.6 → ~406 kB).
-- **#16 `DocumentEditor.tsx`** (970 → 616 lines) → pure `src/utils/documentSections.ts` (+12 tests) and `DocumentEditorTopBar.tsx` / `DocumentEditorOptions.tsx` / `DocumentSectionChecks.tsx`.
-- **#17 `WorkspaceHome.tsx`** (1,004 → 752 lines) → pure `buildNewWorkspaceItem` / `cloneWorkspaceItem` in `workspaceDefaults.ts` (+2 tests) and `WorkspaceNewMenu.tsx` / `WorkspaceLibraryToolbar.tsx`.
-- Stacked-PR workflow used: each PR was retargeted to `main` before merging in order (repo does not auto-delete merged branches, so stacked bases do not auto-retarget).
-
-## Next Recommended Task
-- Define **Milestone 8** in `ROADMAP.md` (no items queued yet).
-- Optional follow-ups if wanted: extract `WorkspaceHome` marquee-selection mouse handling into a hook; lazy-load `workspaceImport.ts` (only used on file import).
-- Cloudflare branch-preview failure (Workers Builds has no `previews` config; no Wrangler config in repo): Owner chose to **skip for now** (2026-12-03); harmless, production deploys are unaffected.
-
-## Verification Baseline
-- `npm run check` components: `tsc --noEmit` 0 errors, 90/90 unit tests across 14 suites, 4 JS chunks `< 500 kB` (main `index` ~407 kB), 118 buttons with 100% `focus-visible:outline`, 4 repo skills.
+## Plan (3 PRs, Owner-approved direction)
+1. **PR 1 (this branch):** page frame, cover, back page, status marking. `npm run check` green (98 tests), local E2E 14/14.
+2. **PR 2:** body element styles to master (`E05`): heading scale with `1  Title` numbering, tables (uppercase header, no outer box, caption above, source below), square bullets, five callout types, code, quote, clause, sign-off, Contents with level 2, distribution and revision history as captioned tables (history gains the `Type` column).
+3. **PR 3:** in-house flowing paginator in `src/utils/` (Owner chose this over Paged.js on 2026-12-03): split paragraphs, lists and table rows across `170 × 225 mm` body boxes, repeat table headers, H1 on a new page, Contents page numbers, and block export on overflow (closes defect audit H4).
 
 ## Open Questions / Gotchas
-- `E05 §5.6.4` connectors are **Deep Navy** (preset follows the standard); raise upstream first if that should change (`REC-A04-031`).
-- Main chunk headroom is ~93 kB.
+- Cover now shows the master's six fields; Classification and Next Review moved to the back page. Editor label still says "Effective date" while the cover says "Issue date".
+- Review watermark (`E02 §5.3.3`) and an optional "section name in header" toggle are not yet options; the section name is always shown on chapter, appendix and history pages.
+- Main chunk is ~423 kB (+17 kB for the inline lockup); headroom ~77 kB.
+- Fonts still come from Google Fonts at runtime (no italic, not offline): separate follow-up against `E01 §5.5.12`.
+- UI `StatusBadge` maps Draft to neutral, while document output follows `E02 §5.2.2` (Draft = warning).
+- Reference renders and PDFs: project files `master-gap/`; gap analysis artifact "Formal Document Master Gap".

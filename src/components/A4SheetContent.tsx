@@ -5,6 +5,7 @@ import {
   DocumentSection,
   RevisionRow,
 } from '../types/pageworks';
+import { getCopyrightLine, getCoverMetaFields } from '../utils/documentFrame';
 import { CrossReferenceIndex, getAppendixLetter } from '../utils/crossReferences';
 import { ExpandedA4Page } from '../utils/markdownTable';
 import {
@@ -12,6 +13,8 @@ import {
   LandscapeTableStage,
   renderMarkdownToA4Nodes,
 } from './A4MarkdownRenderer';
+import { DocStatusBadge, DocStatusBanner } from './A4PageFrame';
+import { ParentLockup } from './Icons';
 // One A4 sheet's content (cover, distribution, contents, prose, revisions,
 // back page). Used by `A4PreviewPane`, `ExportDialog` print output, and the
 // Workspace preview rail.
@@ -45,95 +48,43 @@ export function A4SheetContent({
 }) {
   const covTitle = (cover['cov-title'] || 'Untitled Document').trim();
   const covSubtitle = (cover['cov-subtitle'] || '').trim();
-  const covId = (cover['cov-id'] || 'DOC-000').trim();
   const covVer = (cover['cov-version'] || 'v0.1.0').trim();
   const covStatus = (cover['cov-status'] || 'Draft').trim();
   const covCategory = (cover['cov-category'] || 'Procedure').trim();
   const covDate = (cover['cov-date'] || '—').trim();
   const covNextReview = (cover['cov-next-review'] || '—').trim();
-  const covOwner = (cover['cov-owner'] || '—').trim();
-  const covApprover = (cover['cov-approver'] || 'Pending Approver').trim();
   const covClass = (cover['cov-classification'] || 'Internal').trim();
   const covWaiver = Boolean(cover['cov-waiver']);
+  const copyright = getCopyrightLine(covDate);
 
   if (sec.type === 'form') {
-    const statusTone =
-      covStatus === 'Approved'
-        ? 'bg-light-informative-bg text-light-on-informative-bg'
-        : covStatus === 'Deprecated'
-          ? 'bg-light-danger-bg text-light-on-danger-bg'
-          : 'bg-light-surface-tint text-light-primary';
-
+    // TPL-E01-06 cover (E01 §5.1): lockup and status badge, E02 banner, eyebrow,
+    // Display title and subtitle, then the ruled 3 × 2 metadata panel at the foot.
     return (
-      <div className="flex-1 flex flex-col justify-between gap-space-4">
-        <div className="flex flex-col gap-space-4">
-          <div className="flex items-center justify-between gap-space-2">
-            <span
-              className={`inline-flex items-center px-space-3 py-space-1 rounded-sm ${statusTone} text-label-sm`}
-            >
-              {covStatus}
-            </span>
-            {covWaiver && (
-              <span className="inline-flex items-center px-space-3 py-space-1 rounded-sm bg-light-surface-muted text-light-deep text-label-sm">
-                Waiver Applied
-              </span>
-            )}
+      <div className="pw-doc-cover">
+        <header className="pw-doc-chead">
+          <ParentLockup className="pw-doc-cover-lockup" />
+          <div className="pw-doc-chead-right">
+            <DocStatusBadge status={covStatus} />
+            {covWaiver && <span className="pw-doc-badge pw-doc-tone-neutral">Waiver applied</span>}
           </div>
-          <div className="border-t-2 border-brand-accent pt-space-4 flex flex-col gap-space-2">
-            <span className="font-code text-code-md text-light-primary uppercase tracking-wider">
-              {covCategory}
-            </span>
-            <h2 className="font-headline text-headline-lg text-light-deep text-balance">
-              {covTitle}
-            </h2>
-            {covSubtitle && <p className="text-body-md text-text-muted">{covSubtitle}</p>}
-          </div>
+        </header>
+        <DocStatusBanner status={covStatus} version={covVer} />
+        <div className="pw-doc-titles">
+          <div className="pw-doc-eyebrow">{covCategory}</div>
+          <h2 className="pw-doc-dtitle">{covTitle}</h2>
+          {covSubtitle && <p className="pw-doc-dsub">{covSubtitle}</p>}
         </div>
-
-        <div className="flex flex-col gap-space-3">
-          <div className="p-space-4 bg-light-surface-muted border border-border-subtle rounded-sm grid grid-cols-2 gap-x-space-4 gap-y-space-3 text-body-md">
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">Identifier</span>
-              <span className="font-code text-code-md text-light-deep">{covId}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">Version</span>
-              <span className="font-code text-code-md text-light-deep">{covVer}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">Status</span>
-              <span>{covStatus}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">
-                Effective Date
-              </span>
-              <span className="font-code text-code-md">{covDate}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">Owner</span>
-              <span>{covOwner}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">Approver</span>
-              <span>{covApprover}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">
-                Classification
-              </span>
-              <span>{covClass}</span>
-            </div>
-            <div>
-              <span className="text-label-sm text-text-muted block uppercase">
-                Next Review
-              </span>
-              <span className="font-code text-code-md">{covNextReview}</span>
-            </div>
-          </div>
-          <p className="text-label-sm text-text-muted">
-            © 2026 Irvantri Standards Pte. Ltd. All rights reserved.
-          </p>
+        <div className="pw-doc-panel">
+          <dl>
+            {getCoverMetaFields(cover).map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd className={f.mono ? 'pw-doc-mono' : undefined}>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="pw-doc-cfoot">{copyright}</p>
         </div>
       </div>
     );
@@ -276,20 +227,19 @@ export function A4SheetContent({
   }
 
   if (sec.type === 'backpage') {
+    // TPL-E01-06 back page (E05 §5.8.6): lockup and copyright at the foot, no frame.
+    const meta = [
+      covClass !== '—' ? `Classification: ${covClass}` : '',
+      covNextReview !== '—' ? `Next review: ${covNextReview}` : '',
+    ]
+      .filter(Boolean)
+      .join(' · ');
     return (
-      <div className="flex-1 flex flex-col justify-end gap-space-4 pb-space-6">
-        <div className="border-t border-border-subtle pt-space-4 flex flex-col gap-space-1">
-          <span className="text-label-lg text-light-deep">Irvantri Standards</span>
-          <span className="font-code text-code-md text-text-muted">
-            {covId} · {covVer} · {covClass}
-          </span>
-          {backpageSettings.notice && (
-            <p className="text-body-md text-text-muted mt-space-1">{backpageSettings.notice}</p>
-          )}
-          <p className="text-body-md text-text-muted mt-space-2">
-            © 2026 Irvantri Standards Pte. Ltd. All rights reserved.
-          </p>
-        </div>
+      <div className="pw-doc-back">
+        <ParentLockup className="pw-doc-back-lockup" />
+        {meta && <p>{meta}</p>}
+        {backpageSettings.notice && <p>{backpageSettings.notice}</p>}
+        <p>{copyright}</p>
       </div>
     );
   }

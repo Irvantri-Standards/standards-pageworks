@@ -22,6 +22,8 @@ import { buildCrossReferenceIndex } from '../utils/crossReferences';
 import { findRasterFiguresInSections } from '../utils/figures';
 import { ExpandedA4Page, expandSectionsToA4Pages } from '../utils/markdownTable';
 import { GlobalPreflightIssue, parseExportPageRange } from '../utils/preflight';
+import { getPageRole, getRunningSectionName } from '../utils/documentFrame';
+import { A4PageFrame } from './A4PageFrame';
 import { A4SheetContent } from './A4SheetContent';
 import { CustomSelect } from './CustomSelect';
 import { CheckCircleIcon, CloseIcon, WarningIcon } from './Icons';
@@ -729,45 +731,31 @@ export function ExportDialog({
       {/* Hidden-on-screen Print Target for Real Browser PDF Saving (Preserves Normative .a4-sheet Scale) */}
       <div id="print-export-root" className="hidden print:block bg-light-surface text-light-on-surface">
         {scopeComputation.printPages.map((page) => (
-          <article
+          <A4PageFrame
             key={page.pageKey}
-            className="a4-sheet pw-print-page pw-print-a4 mx-auto bg-light-surface text-light-on-surface flex flex-col gap-space-6"
+            role={getPageRole(page.sec)}
+            status={status}
+            version={ver}
+            title={title}
+            sectionName={getRunningSectionName(page.sec)}
+            pageNum={page.pageNum}
+            totalPages={totalPages}
+            className="pw-print-page pw-print-a4"
           >
-            <div className="flex items-center justify-between pb-space-3 border-b border-border-subtle">
-              <div className="flex items-center gap-space-2">
-                <span className="w-2.5 h-2.5 rounded-none bg-brand-accent" />
-                <span className="text-label-lg text-light-deep">Irvantri Standards</span>
-              </div>
-              <span className="font-code text-code-md text-text-muted tabular-nums">
-                {code} · {ver}
-              </span>
-            </div>
-            <div className="flex-1 flex flex-col gap-space-4 min-h-0">
-              <A4SheetContent
-                sec={page.sec}
-                sections={sections}
-                cover={cover}
-                distributionRows={distributionRows}
-                revisionRows={revisionRows}
-                backpageSettings={backpageSettings}
-                pageSlice={page.slice}
-                pageKey={page.pageKey}
-                expandedPages={expandedPrintablePages}
-                xrefIndex={xrefIndex}
-                isPrintMode={true}
-              />
-            </div>
-            <div className="pt-space-3 border-t border-border-subtle flex items-center justify-between text-text-muted">
-              <span className="text-label-sm">
-                {status === 'Draft'
-                  ? 'Draft — Not for distribution'
-                  : `${status} — Controlled Document`}
-              </span>
-              <span className="font-code text-code-md tabular-nums">
-                Page {page.pageNum} of {totalPages}
-              </span>
-            </div>
-          </article>
+            <A4SheetContent
+              sec={page.sec}
+              sections={sections}
+              cover={cover}
+              distributionRows={distributionRows}
+              revisionRows={revisionRows}
+              backpageSettings={backpageSettings}
+              pageSlice={page.slice}
+              pageKey={page.pageKey}
+              expandedPages={expandedPrintablePages}
+              xrefIndex={xrefIndex}
+              isPrintMode={true}
+            />
+          </A4PageFrame>
         ))}
       </div>
     </>
