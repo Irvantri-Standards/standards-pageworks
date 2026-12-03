@@ -4,7 +4,7 @@
  *
  * Checks:
  *   1. Zero duplicate JSX `className` attributes in `src/**\/*.tsx`
- *   2. 100% `focus-visible:outline` coverage on `<button>` elements in `src/**\/*.tsx`
+ *   2. 100% `focus-visible:outline` coverage on `<button>` elements in `src/**\/*.tsx`, solid (no `/NN` alpha, D04 §5.2.4)
  *   3. No inline `<svg>` outside `src/components/Icons.tsx` and `src/components/WorkspaceLaunchpadArt.tsx`
  *   4. No forbidden icon-pack imports (e.g. `lucide-react`, `@heroicons/react`, `react-icons`)
  *   5. No `window.alert`, `window.confirm`, or `window.open` calls in `src/`
@@ -191,6 +191,16 @@ for (const file of tsxFiles) {
     if (!hasInlineOutline && !hasConstOutline && !hasLaunchpadOutline) {
       missingFocusOutlineCount++;
       failures.push(`[focus-visible] ${r}:${btn.line} (<button> missing focus-visible:outline)`);
+    }
+  }
+
+  // 2b. D04 §5.2.4: focus rings are solid Brand Blue, never translucent (`/50`, `/55`)
+  {
+    const alphaRing = /focus-visible:outline-[A-Za-z-]+\/\d+/g;
+    let am;
+    while ((am = alphaRing.exec(source)) !== null) {
+      const line = source.slice(0, am.index).split('\n').length;
+      failures.push(`[focus-visible] ${r}:${line} (translucent focus ring ${am[0]}; D04 §5.2.4 needs a solid 2px ring)`);
     }
   }
 

@@ -1,3 +1,5 @@
+import { coverText } from '../utils/coverFields';
+import { listXrefTargets } from '../utils/snippets';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ConfirmDialogConfig,
@@ -8,7 +10,9 @@ import {
   WorkspaceItem,
 } from '../types/pageworks';
 import {
+  addCoverOverflowIssues,
   addPageOverflowIssues,
+  CoverFit,
   countRealisedDocumentWords,
   countWordsInText,
   runDocumentPreflight,
@@ -133,6 +137,7 @@ export function DocumentEditor({
 
   // Measured page breaks (A4FlowMeasurer) shared by the preview, the export and the checks.
   const [flow, setFlow] = useState<DocumentFlow>(() => new Map());
+  const [coverFit, setCoverFit] = useState<CoverFit | null>(null);
   const printableDraftSections = useMemo(
     () =>
       getPrintableSections(draft.sections, {
@@ -167,10 +172,11 @@ export function DocumentEditor({
     ]
   );
   const preflight = useMemo(
-    () => addPageOverflowIssues(basePreflight, flowedPages),
-    [basePreflight, flowedPages]
+    () => addCoverOverflowIssues(addPageOverflowIssues(basePreflight, flowedPages), coverFit),
+    [basePreflight, flowedPages, coverFit]
   );
 
+  const xrefTargets = useMemo(() => listXrefTargets(draft.sections), [draft.sections]);
   const sections = preflight.sectionsWithChecks;
   const allIssues = preflight.allIssues;
   const activeIdx = Math.max(
@@ -356,8 +362,8 @@ export function DocumentEditor({
     window.addEventListener('mouseup', onUp);
   };
 
-  const docTitle = (draft.cover['cov-title'] || 'Untitled Document').trim();
-  const docCode = (draft.cover['cov-id'] || 'PRC-014').trim();
+  const docTitle = coverText(draft.cover, 'cov-title') || 'Untitled document';
+  const docCode = coverText(draft.cover, 'cov-id');
   const docStatus = (draft.cover['cov-status'] || 'Draft').trim();
   const sectionGroupText =
     activeSec.group === 'chapters'
@@ -434,7 +440,7 @@ export function DocumentEditor({
                 setOutlineWidth((w) => Math.min(380, w + 16));
               }
             }}
-            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 flex items-center justify-center group transition-colors duration-state-change"
+            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
           >
             <span
               className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
@@ -499,6 +505,7 @@ export function DocumentEditor({
 
             <DocumentSectionPanels
               activeSection={activeSec}
+              xrefTargets={xrefTargets}
               cover={draft.cover}
               onChangeCover={(nextCover) =>
                 updateDraft((prev) => ({ ...prev, cover: nextCover }))
@@ -573,7 +580,7 @@ export function DocumentEditor({
                 setPagesWidth((w) => Math.max(260, w - 16));
               }
             }}
-            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 flex items-center justify-center group transition-colors duration-state-change"
+            className="w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
           >
             <span
               className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
@@ -610,6 +617,7 @@ export function DocumentEditor({
         revisionRows={draft.revisionRows}
         backpageSettings={backpageSettings}
         onFlow={setFlow}
+        onCoverFit={setCoverFit}
       />
 
       <CommandPaletteDialog

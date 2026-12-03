@@ -62,7 +62,7 @@ export function DocumentEditorOptions({
         aria-expanded={open}
         aria-controls="editor-options-popover"
         onClick={() => setOpen((p) => !p)}
-        className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] rounded-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
+        className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] rounded-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
           open
             ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
             : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -84,7 +84,7 @@ export function DocumentEditorOptions({
             aria-pressed={paperWidth}
             title="Constrain editor to A4 paper width (210mm)"
             onClick={onTogglePaperWidth}
-            className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+            className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
           >
             <span>Paper width</span>
             <span
@@ -106,7 +106,7 @@ export function DocumentEditorOptions({
                 type="button"
                 aria-pressed={showLineNumbers}
                 onClick={onToggleLineNumbers}
-                className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+                className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
               >
                 <span>Line numbers</span>
                 <span
@@ -127,7 +127,7 @@ export function DocumentEditorOptions({
                 aria-pressed={autoWrap}
                 title="Wrap long lines automatically"
                 onClick={onToggleAutoWrap}
-                className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+                className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
               >
                 <span>Auto-wrap</span>
                 <span

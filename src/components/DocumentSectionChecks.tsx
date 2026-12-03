@@ -30,7 +30,7 @@ export function DocumentSectionChecks({
         type="button"
         aria-expanded={expanded}
         onClick={onToggleExpanded}
-        className="w-full min-h-space-11 px-space-4 py-space-3 flex items-center justify-between gap-space-3 hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+        className="w-full min-h-space-11 px-space-4 py-space-3 flex items-center justify-between gap-space-3 hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
       >
         <span className="inline-flex items-center gap-space-2">
           <span
@@ -76,7 +76,7 @@ export function DocumentSectionChecks({
               <button
                 type="button"
                 onClick={() => onFix(it)}
-                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 text-label-lg text-light-primary dark:text-dark-primary hover:underline shrink-0"
+                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 text-label-lg text-light-primary dark:text-dark-primary hover:underline shrink-0"
               >
                 Fix
               </button>

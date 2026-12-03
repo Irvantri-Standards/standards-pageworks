@@ -316,6 +316,8 @@ dialog::backdrop {
 .pw-flow-measurer { position: fixed; top: 0; left: -10000px; width: 170mm; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; contain: layout style; }
 .pw-flow-measurer .pw-doc-page { width: 170mm; }
 .pw-flow-measurer .pw-doc-page--main .pw-doc-body { position: relative; inset: auto; top: 0; left: 0; width: 170mm; height: auto; overflow: visible; }
+/* The cover is measured at true A4 size so its title box and panel keep their real geometry (E01 §5.5.5) */
+.pw-flow-measurer .pw-doc-page.pw-doc-page--cover { width: 210mm; height: 297mm; }
 
 /* Headings (E05 §5.2.2, §5.2.3): numbers in Brand Primary with a 2 mm gap */
 .pw-doc-h1, .pw-doc-h2, .pw-doc-h3, .pw-doc-h4, .pw-doc-front-h { font-family: var(--is-font-family-display); line-height: 1.2; break-after: avoid; }
@@ -742,13 +744,6 @@ html[data-theme="irvantri"] .pw-lp {
 .pw-lp-field:focus-within {
   outline: 2px solid var(--lp-focus);
   outline-offset: 1px;
-}
-
-@supports (color: color-mix(in oklab, red, red)) {
-  .pw-lp :focus-visible,
-  .pw-lp-field:focus-within {
-    outline-color: color-mix(in oklab, var(--lp-focus) 55%, transparent);
-  }
 }
 
 .pw-lp-field input:focus-visible {

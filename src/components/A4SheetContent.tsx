@@ -15,6 +15,7 @@ import {
 } from './A4MarkdownRenderer';
 import { DocStatusBadge, DocStatusBanner } from './A4PageFrame';
 import { ParentLockup } from './Icons';
+import { coverDisplay, coverText, getWaiverDisclosure } from '../utils/coverFields';
 // One A4 sheet's content (cover, distribution, contents, prose, revisions,
 // back page). Used by `A4PreviewPane`, `ExportDialog` print output, and the
 // Workspace preview rail.
@@ -49,15 +50,16 @@ export function A4SheetContent({
   /** Flow measurer only: tag Markdown blocks with their source lines. */
   trackLines?: boolean;
 }) {
-  const covTitle = (cover['cov-title'] || 'Untitled Document').trim();
-  const covSubtitle = (cover['cov-subtitle'] || '').trim();
-  const covVer = (cover['cov-version'] || 'v0.1.0').trim();
-  const covStatus = (cover['cov-status'] || 'Draft').trim();
-  const covCategory = (cover['cov-category'] || 'Procedure').trim();
-  const covDate = (cover['cov-date'] || '—').trim();
-  const covNextReview = (cover['cov-next-review'] || '—').trim();
-  const covClass = (cover['cov-classification'] || 'Internal').trim();
-  const covWaiver = Boolean(cover['cov-waiver']);
+  // Blank values render as the explicit empty marker, never a sample value (defect audit M3).
+  const covTitle = coverDisplay(cover, 'cov-title');
+  const covSubtitle = coverText(cover, 'cov-subtitle');
+  const covVer = coverDisplay(cover, 'cov-version');
+  const covStatus = coverText(cover, 'cov-status') || 'Draft';
+  const covCategory = coverText(cover, 'cov-category');
+  const covDate = coverDisplay(cover, 'cov-date');
+  const covNextReview = coverDisplay(cover, 'cov-next-review');
+  const covClass = coverDisplay(cover, 'cov-classification');
+  const waiver = getWaiverDisclosure(cover);
   const copyright = getCopyrightLine(covDate);
 
   if (sec.type === 'form') {
@@ -69,7 +71,7 @@ export function A4SheetContent({
           <ParentLockup className="pw-doc-cover-lockup" />
           <div className="pw-doc-chead-right">
             <DocStatusBadge status={covStatus} />
-            {covWaiver && <span className="pw-doc-badge pw-doc-tone-neutral">Waiver applied</span>}
+            {waiver && <span className="pw-doc-badge pw-doc-tone-neutral pw-doc-waiver">{waiver}</span>}
           </div>
         </header>
         <DocStatusBanner status={covStatus} version={covVer} />

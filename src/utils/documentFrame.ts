@@ -29,21 +29,8 @@ export function getPageRole(sec: Pick<DocumentSection, 'type'>): PageRole {
   return 'main';
 }
 
-export type StatusTone = 'informative' | 'warning' | 'success' | 'danger';
-
-/** E02 §5.2.2 controlled status to B02 semantic role. */
-export const STATUS_TONES: Readonly<Record<string, StatusTone>> = {
-  Planned: 'informative',
-  Draft: 'warning',
-  'In Review': 'informative',
-  Approved: 'success',
-  'Sync Required': 'warning',
-  Deprecated: 'danger',
-};
-
-export function getStatusTone(status: string): StatusTone {
-  return STATUS_TONES[String(status || '').trim()] ?? 'warning';
-}
+export { getStatusTone, STATUS_TONES } from './statusTones';
+export type { StatusTone } from './statusTones';
 
 /**
  * E02 §5.3.2 verbatim banner notice for every non-Approved status, or `null`

@@ -78,7 +78,7 @@ function renderInlineMarkdown(text: string, ctx?: InlineRenderContext): React.Re
               e.stopPropagation();
               ctx.onSelectSection?.(target.sectionId);
             }}
-            className="inline p-0 m-0 border-0 bg-transparent text-light-primary underline cursor-pointer rounded-xs focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 focus-visible:outline-offset-[1px]"
+            className="inline p-0 m-0 border-0 bg-transparent text-light-primary underline cursor-pointer rounded-xs focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary focus-visible:outline-offset-[1px]"
           >
             {resolved.text}
           </button>

@@ -52,6 +52,10 @@ export interface DocumentCover {
   'cov-approver': string;
   'cov-classification': string;
   'cov-waiver': boolean;
+  /** E02 §5.3.5 active A04 waiver record, REC-A04-001 to 999 (set when `cov-waiver` is on). */
+  'cov-waiver-id'?: string;
+  /** E02 §5.3.5 waiver expiry date, YYYY-MM-DD. */
+  'cov-waiver-expiry'?: string;
 }
 
 export interface DistributionRow {

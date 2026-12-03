@@ -60,7 +60,7 @@ export function ConfirmDialog({ config, onClose }: ConfirmDialogProps) {
           type="button"
           onClick={onClose}
           aria-label="Close dialog"
-          className="min-h-space-11 min-w-space-11 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted text-text-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
+          className="min-h-space-11 min-w-space-11 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted text-text-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
         >
           <CloseIcon className="w-5 h-5" />
         </button>
@@ -70,7 +70,7 @@ export function ConfirmDialog({ config, onClose }: ConfirmDialogProps) {
           ref={cancelBtnRef}
           type="button"
           onClick={onClose}
-          className="min-h-space-11 px-space-4 rounded-sm border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
+          className="min-h-space-11 px-space-4 rounded-sm border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
         >
           Cancel
         </button>
@@ -81,7 +81,7 @@ export function ConfirmDialog({ config, onClose }: ConfirmDialogProps) {
             onClose();
             if (action) action();
           }}
-          className="min-h-space-11 px-space-5 rounded-sm bg-light-danger text-light-on-danger dark:bg-dark-danger dark:text-dark-on-danger hover:opacity-90 text-label-lg focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px]"
+          className="min-h-space-11 px-space-5 rounded-sm bg-light-danger text-light-on-danger dark:bg-dark-danger dark:text-dark-on-danger hover:opacity-90 text-label-lg focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
         >
           {config?.confirmLabel || 'Delete'}
         </button>

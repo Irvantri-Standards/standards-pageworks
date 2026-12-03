@@ -12,6 +12,7 @@ import { getPageRole, MAIN_BODY_HEIGHT_MM, MAIN_BODY_WIDTH_MM } from '../utils/d
 import { FLOW_TOLERANCE_MM, FlowUnit, layoutFlow } from '../utils/flowLayout';
 import { DocumentFlow, expandSectionsToA4Pages, SliceFlow } from '../utils/markdownTable';
 import { A4SheetContent } from './A4SheetContent';
+import type { CoverFit } from '../utils/preflight';
 
 // Lays out every body page once in an unclipped 170 mm column (hidden, outside
 // the app shell), measures its blocks, list items and table rows, and reports
@@ -25,6 +26,8 @@ interface A4FlowMeasurerProps {
   revisionRows: RevisionRow[];
   backpageSettings: BackpageSettings;
   onFlow: (flow: DocumentFlow) => void;
+  /** E01 §5.5.5: reports whether the cover title block and metadata panel fit their boxes. */
+  onCoverFit?: (fit: CoverFit) => void;
 }
 
 function collectFlowUnits(body: HTMLElement, mmPerPx: number): FlowUnit[] {
@@ -82,9 +85,11 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
   const cover = useDeferredValue(props.cover);
   const distributionRows = useDeferredValue(props.distributionRows);
   const revisionRows = useDeferredValue(props.revisionRows);
-  const { backpageSettings, onFlow } = props;
+  const { backpageSettings, onFlow, onCoverFit } = props;
   const rootRef = useRef<HTMLDivElement>(null);
   const lastSent = useRef<string>('[]');
+  const lastCoverFit = useRef<string>('');
+  const coverSec = useMemo(() => sections.find((s) => getPageRole(s) === 'cover'), [sections]);
 
   const basePages = useMemo(() => expandSectionsToA4Pages(sections), [sections]);
   const xrefIndex = useMemo(
@@ -120,6 +125,24 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
         const result = layoutFlow(collectFlowUnits(body, mmPerPx), MAIN_BODY_HEIGHT_MM);
         if (result.breaks.length || result.overflowPages.length) flow.set(key, result);
       });
+      const coverPage = root.querySelector<HTMLElement>('[data-cover-measure]');
+      if (coverPage && onCoverFit) {
+        const titles = coverPage.querySelector<HTMLElement>('.pw-doc-titles');
+        const panel = coverPage.querySelector<HTMLElement>('.pw-doc-panel');
+        const fit: CoverFit = {
+          // 1 px tolerance for sub-pixel rounding of the 92 mm box
+          titlesOverflow: titles ? titles.scrollHeight > titles.clientHeight + 1 : false,
+          panelOverlap:
+            titles && panel
+              ? titles.getBoundingClientRect().bottom > panel.getBoundingClientRect().top + 1
+              : false,
+        };
+        const key = JSON.stringify(fit);
+        if (key !== lastCoverFit.current) {
+          lastCoverFit.current = key;
+          onCoverFit(fit);
+        }
+      }
       const serialized = serializeFlow(flow);
       if (serialized !== lastSent.current) {
         lastSent.current = serialized;
@@ -144,11 +167,27 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
       ro?.disconnect();
       fonts?.removeEventListener?.('loadingdone', schedule);
     };
-  }, [measured, xrefIndex, cover, distributionRows, revisionRows, backpageSettings, onFlow]);
+  }, [measured, coverSec, xrefIndex, cover, distributionRows, revisionRows, backpageSettings, onFlow, onCoverFit]);
 
   if (typeof document === 'undefined') return null;
   return createPortal(
     <div ref={rootRef} className="pw-flow-measurer" aria-hidden="true" inert>
+      {coverSec && onCoverFit && (
+        <div className="pw-doc-page pw-doc-page--cover" data-cover-measure="">
+          <div className="pw-doc-trim">
+            <div className="pw-doc-body">
+              <A4SheetContent
+                sec={coverSec}
+                sections={sections}
+                cover={cover}
+                distributionRows={distributionRows}
+                revisionRows={revisionRows}
+                backpageSettings={backpageSettings}
+              />
+            </div>
+          </div>
+        </div>
+      )}
       {measured.map((page) => (
         <div
           key={page.pageKey}
