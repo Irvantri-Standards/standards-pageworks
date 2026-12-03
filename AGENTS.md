@@ -55,7 +55,7 @@ npm run build         # runs: vite build
 
 ### Unit Tests (`node:test`)
 
-Thirteen unit test suites exist in `src/utils/`:
+Fourteen unit test suites exist in `src/utils/`:
 - `src/utils/workspace.test.ts`
 - `src/utils/workspaceSelection.test.ts`
 - `src/utils/exportFiles.test.ts`
@@ -69,6 +69,7 @@ Thirteen unit test suites exist in `src/utils/`:
 - `src/utils/pdfFinish.test.ts`
 - `src/utils/theme.test.ts`
 - `src/utils/launchpadMorph.test.ts`
+- `src/utils/documentSections.test.ts`
 
 Run all unit tests, static gates, and token drift checks via `package.json`:
 

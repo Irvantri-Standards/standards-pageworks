@@ -1,0 +1,169 @@
+import { useEffect, useRef, useState } from 'react';
+import { AdjustmentsHorizontalIcon } from './Icons';
+
+// Section-header `Editor options` popover: paper width, line numbers and
+// auto-wrap toggles (prose sections only) plus section / document word count.
+// Closes on outside click or Escape.
+
+interface DocumentEditorOptionsProps {
+  isProse: boolean;
+  paperWidth: boolean;
+  onTogglePaperWidth: () => void;
+  showLineNumbers: boolean;
+  onToggleLineNumbers: () => void;
+  autoWrap: boolean;
+  onToggleAutoWrap: () => void;
+  sectionWordCount: number;
+  sectionLineCount: number;
+  totalRealisedWords: number;
+}
+
+export function DocumentEditorOptions({
+  isProse,
+  paperWidth,
+  onTogglePaperWidth,
+  showLineNumbers,
+  onToggleLineNumbers,
+  autoWrap,
+  onToggleAutoWrap,
+  sectionWordCount,
+  sectionLineCount,
+  totalRealisedWords,
+}: DocumentEditorOptionsProps) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Close Editor Options popover on outside click or Escape
+  useEffect(() => {
+    if (!open) return;
+    const handleMouseDown = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', handleMouseDown);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleMouseDown);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [open]);
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        id="btn-editor-options"
+        type="button"
+        aria-label="Editor options"
+        title="Editor options"
+        aria-expanded={open}
+        aria-controls="editor-options-popover"
+        onClick={() => setOpen((p) => !p)}
+        className={`inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] rounded-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
+          open
+            ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+            : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+        }`}
+      >
+        <AdjustmentsHorizontalIcon className="w-4 h-4" />
+      </button>
+
+      {open && (
+        <div
+          id="editor-options-popover"
+          role="region"
+          aria-label="Editor options and word count"
+          className="absolute right-0 top-full mt-1 z-30 w-48 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-[0_10px_28px_rgba(15,23,42,0.12)] p-1.5 flex flex-col gap-0.5"
+        >
+          <button
+            id="toggle-paper-width"
+            type="button"
+            aria-pressed={paperWidth}
+            title="Constrain editor to A4 paper width (210mm)"
+            onClick={onTogglePaperWidth}
+            className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+          >
+            <span>Paper width</span>
+            <span
+              aria-hidden="true"
+              className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
+                paperWidth
+                  ? 'bg-light-primary dark:bg-dark-primary justify-end'
+                  : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
+              }`}
+            >
+              <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+            </span>
+          </button>
+
+          {isProse && (
+            <>
+              <button
+                id="toggle-line-numbers"
+                type="button"
+                aria-pressed={showLineNumbers}
+                onClick={onToggleLineNumbers}
+                className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+              >
+                <span>Line numbers</span>
+                <span
+                  aria-hidden="true"
+                  className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
+                    showLineNumbers
+                      ? 'bg-light-primary dark:bg-dark-primary justify-end'
+                      : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
+                  }`}
+                >
+                  <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+                </span>
+              </button>
+
+              <button
+                id="toggle-auto-wrap"
+                type="button"
+                aria-pressed={autoWrap}
+                title="Wrap long lines automatically"
+                onClick={onToggleAutoWrap}
+                className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary/50 dark:focus-visible:outline-dark-primary/55 focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+              >
+                <span>Auto-wrap</span>
+                <span
+                  aria-hidden="true"
+                  className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
+                    autoWrap
+                      ? 'bg-light-primary dark:bg-dark-primary justify-end'
+                      : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
+                  }`}
+                >
+                  <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+                </span>
+              </button>
+            </>
+          )}
+
+          <div
+            title={
+              isProse
+                ? `${sectionWordCount} section words · ${sectionLineCount} lines · ${totalRealisedWords} total document words`
+                : `${totalRealisedWords} total document words`
+            }
+            className="mt-1 pt-1.5 px-2.5 pb-0.5 border-t border-border-subtle dark:border-dark-surface-muted font-code text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted tabular-nums"
+          >
+            {isProse ? (
+              <span>
+                <span id="section-word-count">{sectionWordCount}</span>
+                <span aria-hidden="true"> / </span>
+                <span id="status-word-count">{totalRealisedWords} words</span>
+              </span>
+            ) : (
+              <span id="status-word-count">{totalRealisedWords} words total</span>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
