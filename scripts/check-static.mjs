@@ -251,7 +251,34 @@ if (!viteConfig.includes('DISABLE_HMR')) {
   failures.push('[vite-guard] vite.config.ts missing DISABLE_HMR configuration');
 }
 
-// 8. Optional dist chunk budget (< 500 kB)
+// 8. metadata.json hygiene (AI Studio guard)
+const metadataPath = path.join(ROOT, 'metadata.json');
+try {
+  const meta = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
+  if (!meta.name || !meta.description) {
+    failures.push('[metadata-json] metadata.json must define non-empty name and description');
+  }
+  if (!Array.isArray(meta.requestFramePermissions) || meta.requestFramePermissions.length > 0) {
+    failures.push('[metadata-json] metadata.json requestFramePermissions must remain []');
+  }
+} catch (err) {
+  failures.push(`[metadata-json] invalid metadata.json: ${err instanceof Error ? err.message : String(err)}`);
+}
+
+// 9. Multi-platform agent instruction shims (Antigravity, Claude, Gemini)
+for (const requiredFile of ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md']) {
+  const full = path.join(ROOT, requiredFile);
+  if (!fs.existsSync(full)) {
+    failures.push(`[agent-shims] missing required instruction file: ${requiredFile}`);
+  } else if (requiredFile !== 'AGENTS.md') {
+    const content = fs.readFileSync(full, 'utf8');
+    if (!content.includes('@AGENTS.md')) {
+      failures.push(`[agent-shims] ${requiredFile} must reference @AGENTS.md as single source of truth`);
+    }
+  }
+}
+
+// 10. Optional dist chunk budget (< 500 kB)
 let checkedChunks = 0;
 if (CHECK_DIST) {
   const assetsDir = path.join(ROOT, 'dist', 'assets');
@@ -280,6 +307,7 @@ console.log(`Disallowed inline <svg>  : ${forbiddenSvgCount}`);
 console.log(`Disallowed icon imports  : ${forbiddenIconImportCount}`);
 console.log(`Disallowed window dialogs: ${forbiddenDialogCount}`);
 console.log(`Static lazy-module errors: ${forbiddenStaticImportCount}`);
+console.log('Metadata & agent shims   : checked (metadata.json, AGENTS/CLAUDE/GEMINI.md)');
 if (CHECK_DIST) {
   console.log(`Dist JS chunks (< 500 kB): ${checkedChunks} checked`);
 }

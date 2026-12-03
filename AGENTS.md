@@ -113,3 +113,30 @@ Before concluding any task:
 - **`security-audit`:** Use Guidance mode for focused PR reviews (especially file import parsing, SVG handling, and `localStorage` boundaries) and Full Audit mode only for explicit codebase audits. Keep audit outputs outside this repository (`~/security-audit-skill/...`).
 - **Engineering & verification skills (`domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents`, `verification-before-completion`):** Follow these for pure `src/utils/` module design, behavior-first tests, root-cause debugging, and fresh verification evidence before any completion claim; keep `haryirfantri/irvantri-standards` (`Standards Design/`) authoritative for design tokens and normative output rules (`REC-A04-031`).
 
+---
+
+## 7. Multi-Platform Development Protocol
+
+`AGENTS.md` is the single authoritative instruction file across all four platforms used to develop Standards Pageworks:
+
+| Platform | Auto-loaded entry file | Recommended role & verification path |
+| :--- | :--- | :--- |
+| **Antigravity** | `AGENTS.md` | Full local `npm run check`, GitHub PRs, and Cloudflare MCP diagnostics |
+| **Claude** *(Code / Web)* | `CLAUDE.md` → `@AGENTS.md` | Local `npm run check` and feature-branch PRs |
+| **Gemini** *(CLI / Code Assist)* | `GEMINI.md` → `@AGENTS.md` | Local `npm run check` and feature-branch PRs |
+| **Google AI Studio** *(Build mode)* | Paste system instruction below; uses `metadata.json` | Interactive UI prototyping; **always sync to a feature branch → PR** (never directly to `main`) so GitHub Actions verifies `bun.lock`, strict `tsc`, unit tests, static checks, and Playwright E2E before Cloudflare deploys |
+
+### Google AI Studio System Instruction (Copy-Paste Once)
+
+```text
+Read AGENTS.md, ARCHITECTURE.md, and DESIGN.md before editing any file.
+- Keep diffs tightly scoped; do not restyle unrelated UI or edit Protected Working Areas (ARCHITECTURE.md §5) unless explicitly requested.
+- Never modify vite.config.ts guards (copy-unbundled-src-assets, DISABLE_HMR) or add unsolicited packages to package.json (Cloudflare builds use bun install --frozen-lockfile).
+- Never edit src/styles/irvantri-tokens.css manually; tokens are vendored from haryirfantri/irvantri-standards.
+- Use Heroicons v2.0 (24x24 outline, strokeWidth="1.5") via src/components/Icons.tsx only; never import lucide-react or inline <svg> in other components.
+- Every <button> must include focus-visible:outline (or FOCUS_RING); never use window.alert/confirm/open (use ConfirmDialog).
+- Keep DocumentEditor, PresentationEditor, and src/utils/pdfFinish.ts dynamically imported and #print-export-root a direct child of .pw-print-shell.
+- Keep metadata.json requestFramePermissions empty.
+```
+
+
