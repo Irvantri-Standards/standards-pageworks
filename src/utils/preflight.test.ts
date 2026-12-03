@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { isValidCalendarIsoDate, runDocumentPreflight } from './preflight';
+import { encodeSvgDataUri } from './diagramSvg';
 import { createSampleFormalDocument } from './storage';
 
 test('isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days', () => {
@@ -199,3 +200,44 @@ test('runDocumentPreflight enforces E05 §5.7.2 for missing targets, duplicate I
 });
 
 
+
+test('runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)', () => {
+  const svgUri = (inner: string) =>
+    encodeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">${inner}</svg>`);
+  const run = (body: string) => {
+    const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+    const draft = sample.draft!;
+    const chapter = draft.sections.find((s) => s.type === 'prose')!;
+    chapter.body = body;
+    return {
+      chapter,
+      result: runDocumentPreflight({
+        cover: draft.cover,
+        sections: draft.sections,
+        distributionRows: draft.distributionRows,
+        revisionRows: draft.revisionRows,
+        distIncludePdf: true,
+        revIncludePdf: true,
+      }),
+    };
+  };
+
+  const clean = run(`![Pipeline](${svgUri('<rect width="5" height="5" fill="#FFFFFF" stroke="#5F6C7E"/>')})\nFigure: Pipeline`);
+  assert.equal(clean.result.allIssues.some(({ item }) => item.standard === 'E05 §5.6.4'), false);
+
+  const dirty = run(
+    `Intro paragraph.\n\n![Pipeline](${svgUri('<script>x</script><rect width="5" height="5" fill="#FF0000"/>')})\nFigure: Pipeline`
+  );
+  const issue = dirty.result.allIssues.find(
+    ({ sec, item }) => sec.id === dirty.chapter.id && item.standard === 'E05 §5.6.4'
+  );
+  assert.ok(issue);
+  assert.equal(issue.item.fixType, 'sanitize-svg');
+  assert.equal(issue.item.lineIdx, 2);
+  assert.match(issue.item.msg, /1 active script, 1 off-palette color/);
+
+  const unusable = run(`![Broken](${encodeSvgDataUri('<html></html>')})\nFigure: Broken`);
+  const broken = unusable.result.allIssues.find(({ item }) => item.standard === 'E05 §5.6.4');
+  assert.ok(broken);
+  assert.equal(broken.item.fixType, undefined);
+});

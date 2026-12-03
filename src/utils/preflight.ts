@@ -1,4 +1,5 @@
 import { buildCrossReferenceIndex } from './crossReferences';
+import { auditSvgFigureSrc, summarizeDiagramSvgIssues } from './diagramSvg';
 import { classifyFigureSrc, parseFigureLine } from './figures';
 import {
   evaluateTableFit,
@@ -418,6 +419,19 @@ export function runDocumentPreflight(params: {
               standard: 'E05 §5.6.2',
               lineIdx: i,
             });
+          } else if (cls.format === 'svg') {
+            const svgAudit = auditSvgFigureSrc(src);
+            if (svgAudit && !svgAudit.ok) {
+              const summary = summarizeDiagramSvgIssues(svgAudit.issues);
+              items.push({
+                msg: svgAudit.svg
+                  ? `Diagram SVG "${alt || 'figure'}" contains ${summary}; it is stripped in preview and blocks export until sanitized.`
+                  : `Diagram SVG "${alt || 'figure'}" is not a usable SVG (${summary}); replace the file.`,
+                standard: 'E05 §5.6.4',
+                fixType: svgAudit.svg ? 'sanitize-svg' : undefined,
+                lineIdx: i,
+              });
+            }
           }
         }
 

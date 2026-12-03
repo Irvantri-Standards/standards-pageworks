@@ -17,6 +17,7 @@ import {
   SliceRenderCounters,
 } from '../utils/crossReferences';
 import { tokenizeInlineMarkdown } from '../utils/markdownInline';
+import { getRenderableFigureSrc } from '../utils/diagramSvg';
 import { parseFigureLine } from '../utils/figures';
 import {
   ExpandedA4Page,
@@ -469,6 +470,11 @@ export function renderMarkdownToA4Nodes(
         (figBlock.items.length === 2
           ? `${figBlock.items[0]?.alt || 'Left'} and ${figBlock.items[1]?.alt || 'Right'}`
           : figBlock.items[0]?.alt || '');
+      // E05 §5.6.4: embedded SVGs render only in their stripped (safe) form in preview and print.
+      const singleFigureSrc =
+        figBlock.items.length === 1 && figBlock.items[0].isAllowed
+          ? getRenderableFigureSrc(figBlock.items[0].src)
+          : null;
 
       nodes.push(
         <figure
@@ -483,34 +489,38 @@ export function renderMarkdownToA4Nodes(
             </div>
           ) : figBlock.items.length === 2 ? (
             <div className="grid grid-cols-2 gap-space-4 w-full items-start">
-              {figBlock.items.map((item, idx) => (
+              {figBlock.items.map((item, idx) => {
+                const renderSrc = item.isAllowed ? getRenderableFigureSrc(item.src) : null;
+                return (
                 <div key={idx} className="flex flex-col items-center gap-space-1 min-w-0">
-                  {item.isAllowed ? (
+                  {renderSrc ? (
                     <img
-                      src={item.src}
+                      src={renderSrc}
                       alt={item.alt || `Embedded figure (${idx === 0 ? 'a' : 'b'})`}
                       className="max-h-56 max-w-full object-contain rounded-sm border border-border-subtle bg-light-surface-muted"
                     />
                   ) : (
                     <div className="w-full p-space-2 bg-light-warning-bg border border-status-warning/25 rounded-sm text-body-md text-light-on-warning-bg">
-                      Figure blocked (E05 §5.6.2): {item.alt || item.src}
+                      Figure blocked ({item.isAllowed ? 'E05 §5.6.4' : 'E05 §5.6.2'}): {item.alt || item.src}
                     </div>
                   )}
                   <span className="text-label-sm text-text-muted text-center">
                     ({idx === 0 ? 'a' : 'b'}) {item.alt || 'Untitled'}
                   </span>
                 </div>
-              ))}
+                );
+              })}
             </div>
-          ) : figBlock.items[0]?.isAllowed ? (
+          ) : singleFigureSrc ? (
             <img
-              src={figBlock.items[0].src}
+              src={singleFigureSrc}
               alt={figBlock.items[0].alt || 'Embedded figure'}
               className="max-h-64 max-w-full object-contain rounded-sm border border-border-subtle bg-light-surface-muted"
             />
           ) : (
             <div className="w-full p-space-3 bg-light-warning-bg border border-status-warning/25 rounded-sm text-body-md text-light-on-warning-bg">
-              Figure blocked (E05 §5.6.2): {figBlock.items[0]?.alt || figBlock.items[0]?.src}
+              Figure blocked ({figBlock.items[0]?.isAllowed ? 'E05 §5.6.4' : 'E05 §5.6.2'}):{' '}
+              {figBlock.items[0]?.alt || figBlock.items[0]?.src}
             </div>
           )}
           {captionText && (

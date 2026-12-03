@@ -24,7 +24,7 @@ export interface PreflightIssue {
   msg: string;
   standard?: string;
   fieldId?: string;
-  fixType?: 'insert-table-source' | 'demote-h1';
+  fixType?: 'insert-table-source' | 'demote-h1' | 'sanitize-svg';
   lineIdx?: number;
 }
 
