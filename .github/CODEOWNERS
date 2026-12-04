@@ -1,7 +1,7 @@
 # High-risk (R2) paths — Multi-Platform AI-Assisted Development Standard v2, A4.
 # Changes here need the Owner's review. Everything else follows the normal flow.
-# Note: review is enforced only once agents use a separate identity (issue #49);
-# until then this file marks which PRs need the Owner's closer look.
+# Not enforced: every agent works under the Owner's account, so required approvals stay 0
+# (docs/adr/0016-single-owner-identity.md). This file marks which PRs need the Owner's closer look.
 
 # Agent rules and instruction shims
 /AGENTS.md                         @haryirfantri
