@@ -12,6 +12,15 @@ html.dark {
   color-scheme: dark;
 }
 
+/* Baseline keyboard focus for every focusable element (D04 §5.2.4, #47). In the base layer so
+   component focus-visible:outline-* utilities still win; tested by the E2E keyboard walk. */
+@layer base {
+  :focus-visible {
+    outline: var(--is-focus-ring-width) solid var(--is-focus-ring-color);
+    outline-offset: var(--is-focus-ring-offset);
+  }
+}
+
 @media (min-width: 768px) {
   :root {
     --pw-control-height: var(--is-input-height-compact);
