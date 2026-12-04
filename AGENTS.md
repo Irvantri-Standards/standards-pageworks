@@ -82,7 +82,7 @@ CI runs `verify` and `e2e` on every PR; both are required to merge. `e2e` runs t
 
 ## 6. Deploy & Live Smoke
 
-- **Production:** `https://standards-pageworks.haryirfantri.workers.dev/`, deployed by Cloudflare Workers Builds from `main` in about 1–2 minutes. Branch-preview builds fail on PRs and are skipped (#52).
+- **Production:** `https://standards-pageworks.haryirfantri.workers.dev/`, deployed by Cloudflare Workers Builds from `main` in about 1–2 minutes, using the committed `wrangler.jsonc` ([ADR 0014](docs/adr/0014-committed-wrangler-config-and-previews.md)). Change deploy settings only there. Every PR branch also gets a public Worker Preview, linked from the PR's **Workers Builds** check.
 - **Build manifest:** `npm run build` writes `dist/build-info.json` (`sha`, `shortSha`, `branch`, `builtAt`) ([ADR 0002](docs/adr/0002-build-info-deploy-gate.md)).
 - **Smoke:** `.github/workflows/live-smoke.yml` waits up to 5 minutes for `build-info.json` to serve the merged SHA, then runs the Playwright + `axe-core` + `@media print` suite. Locally: `npm run smoke:live -- --wait-for-sha $(git rev-parse HEAD)`. Docs-only commits skip it.
 - **Stalled deploy:** with Cloudflare MCP, inspect Workers Builds history and logs (`GET /accounts/{accountId}/builds/workers/{external_script_id}/builds`).

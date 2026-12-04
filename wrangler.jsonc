@@ -1,0 +1,19 @@
+// Cloudflare Workers deploy configuration for Standards Pageworks (docs/adr/0014).
+// Committed so production and PR Previews deploy from reviewed settings; without this
+// file `wrangler deploy` auto-configures the project on every build (#60).
+{
+  "name": "standards-pageworks",
+  // Fixed on purpose: change it in a reviewed PR, never let it float with the build date.
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  },
+  // Static SPA: Workers Builds runs `bun run build`, then serves dist/ (incl. dist/_headers).
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  // Worker Previews for PR branches. Empty: the app has no bindings, vars or secrets.
+  // Preview URLs are public.
+  "previews": {}
+}
