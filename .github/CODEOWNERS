@@ -1,2 +1,40 @@
-# All Standards Pageworks source, automation, and docs are owned by @haryirfantri.
-* @haryirfantri
+# High-risk (R2) paths — Multi-Platform AI-Assisted Development Standard v2, A4.
+# Changes here need the Owner's review. Everything else follows the normal flow.
+# Note: review is enforced only once agents use a separate identity (issue #49);
+# until then this file marks which PRs need the Owner's closer look.
+
+# Agent rules and instruction shims
+/AGENTS.md                         @haryirfantri
+/CLAUDE.md                         @haryirfantri
+/GEMINI.md                         @haryirfantri
+/.agents/                          @haryirfantri
+/.claude/                          @haryirfantri
+
+# CI, repo automation and build/deploy configuration
+/.github/                          @haryirfantri
+/scripts/                          @haryirfantri
+/vite.config.ts                    @haryirfantri
+/tsconfig.json                     @haryirfantri
+/metadata.json                     @haryirfantri
+
+# Dependencies
+/package.json                      @haryirfantri
+/bun.lock                          @haryirfantri
+
+# Vendored design tokens (upstream: haryirfantri/irvantri-standards)
+/src/styles/irvantri-tokens.css    @haryirfantri
+
+# Security headers and offline caching
+/public/_headers                   @haryirfantri
+/public/theme-init.js              @haryirfantri
+
+# Persistence, file import/parsing, SVG sanitisation and export gates
+/src/utils/storage.ts              @haryirfantri
+/src/utils/workspaceImport.ts      @haryirfantri
+/src/utils/diagramSvg.ts           @haryirfantri
+/src/utils/preflight.ts            @haryirfantri
+/src/utils/pdfFinish.ts            @haryirfantri
+
+# Architecture decisions
+/docs/adr/                         @haryirfantri
+/DECISIONS.md                      @haryirfantri
