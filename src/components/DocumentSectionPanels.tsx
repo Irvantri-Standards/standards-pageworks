@@ -619,7 +619,7 @@ export function DocumentSectionPanels({
           }}
           className={`relative flex-1 min-h-0 flex items-stretch gap-space-2 rounded-md transition-colors duration-state-change ${
             isDraggingFigure
-              ? 'ring-2 ring-dashed ring-light-primary dark:ring-dark-primary bg-light-surface-tint/40 dark:bg-dark-surface-tint/40'
+              ? 'outline-2 outline-dashed outline-light-primary dark:outline-dark-primary -outline-offset-2 bg-light-surface-tint/40 dark:bg-dark-surface-tint/40'
               : ''
           }`}
         >

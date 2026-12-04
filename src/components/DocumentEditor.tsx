@@ -435,6 +435,18 @@ export function DocumentEditor({
       );
       let addedCount = 0;
       let reusedCount = 0;
+      let previewAssets = draft.assets;
+      for (const item of encoded) {
+        const reg = registerFigureAsset({
+          name: item.name,
+          alt: item.alt,
+          dataUri: item.dataUri,
+          assets: previewAssets,
+        });
+        previewAssets = reg.assets;
+        if (reg.reused) reusedCount += 1;
+        else addedCount += 1;
+      }
       updateDraft((prev) => {
         let nextAssets = prev.assets;
         for (const item of encoded) {
@@ -445,8 +457,6 @@ export function DocumentEditor({
             assets: nextAssets,
           });
           nextAssets = reg.assets;
-          if (reg.reused) reusedCount += 1;
-          else addedCount += 1;
         }
         return { ...prev, ...(nextAssets ? { assets: nextAssets } : {}) };
       });

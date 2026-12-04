@@ -75,6 +75,26 @@ export function DocumentOutlineRail({
 
   const addMenuRef = useRef<HTMLDivElement>(null);
   const chapterMenuRef = useRef<HTMLDivElement>(null);
+  const outlineTabRef = useRef<HTMLButtonElement>(null);
+  const assetsTabRef = useRef<HTMLButtonElement>(null);
+
+  const handleRailTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (!onChangeTab) return;
+    let next: 'outline' | 'assets' | null = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      next = activeTab === 'outline' ? 'assets' : 'outline';
+    } else if (e.key === 'Home') {
+      next = 'outline';
+    } else if (e.key === 'End') {
+      next = 'assets';
+    }
+    if (!next) return;
+    e.preventDefault();
+    onChangeTab(next);
+    requestAnimationFrame(() => {
+      (next === 'outline' ? outlineTabRef : assetsTabRef).current?.focus();
+    });
+  };
 
   useEffect(() => {
     if (activeTab !== 'outline') {
@@ -214,34 +234,42 @@ export function DocumentOutlineRail({
               className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted min-w-0"
             >
               <button
+                ref={outlineTabRef}
                 id="btn-rail-tab-outline"
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'outline'}
+                aria-controls="pw-rail-panel-outline"
+                tabIndex={activeTab === 'outline' ? 0 : -1}
                 onClick={() => onChangeTab('outline')}
-                className={`min-h-[28px] px-space-2 rounded-xs text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
+                onKeyDown={handleRailTabKeyDown}
+                className={`min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
                   activeTab === 'outline'
-                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-xs'
+                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
                     : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
                 }`}
               >
                 Outline
               </button>
               <button
+                ref={assetsTabRef}
                 id="btn-rail-tab-assets"
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'assets'}
+                aria-controls="pw-rail-panel-assets"
+                tabIndex={activeTab === 'assets' ? 0 : -1}
                 onClick={() => onChangeTab('assets')}
-                className={`min-h-[28px] px-space-2 rounded-xs text-label-sm inline-flex items-center gap-1 transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
+                onKeyDown={handleRailTabKeyDown}
+                className={`min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm inline-flex items-center gap-1 transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
                   activeTab === 'assets'
-                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-xs'
+                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
                     : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
                 }`}
               >
                 <span>Assets</span>
                 {assetCount > 0 && (
-                  <span className="px-1 py-0.2 rounded-xs bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary font-code text-[11px] tabular-nums leading-tight">
+                  <span className="px-1 py-0.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary font-code text-[11px] tabular-nums leading-tight">
                     {assetCount}
                   </span>
                 )}
@@ -271,9 +299,21 @@ export function DocumentOutlineRail({
         </div>
 
         {activeTab === 'assets' && assetsPanel ? (
-          assetsPanel
+          <div
+            id="pw-rail-panel-assets"
+            role="tabpanel"
+            aria-labelledby="btn-rail-tab-assets"
+            className="flex-1 min-h-0 flex flex-col"
+          >
+            {assetsPanel}
+          </div>
         ) : (
-        <>
+        <div
+          id={onChangeTab && assetsPanel ? 'pw-rail-panel-outline' : undefined}
+          role={onChangeTab && assetsPanel ? 'tabpanel' : undefined}
+          aria-labelledby={onChangeTab && assetsPanel ? 'btn-rail-tab-outline' : undefined}
+          className="flex-1 min-h-0 flex flex-col"
+        >
         <div className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-4">
           <section aria-label="Front matter">
             <p className="px-space-2 pb-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
@@ -567,7 +607,7 @@ export function DocumentOutlineRail({
             </button>
           </div>
         )}
-        </>
+        </div>
         )}
     </nav>
   );
