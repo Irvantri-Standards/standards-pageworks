@@ -19,6 +19,7 @@ These rules bind every AI platform and human contributor. The workflow follows t
 ## 2. Workflow & Scope Discipline
 
 - **One issue → one branch → one PR.** Branch `<type>/<issue#>-<slug>` from current `main`; the PR says `Closes #<issue>`. Never commit to `main` (the ruleset blocks it) and never merge your own PR: the Owner merges.
+- **Say which agent did it.** Every platform works under the Owner's GitHub account ([ADR 0016](docs/adr/0016-single-owner-identity.md)), so name your platform in the PR body and end commits with a `Co-Authored-By:` trailer naming it wherever the platform allows.
 - **Risk class** (label `risk:R0`/`R1`/`R2`): R0 docs, copy, tests · R1 ordinary code · R2 paths in `.github/CODEOWNERS`, dependencies, CI, storage, import/parsing, these rules. A reviewer may raise the class, never lower it.
 - **One concern per PR.** Never bundle a bug fix with restyling or a refactor. If the scope must grow, stop and comment on the issue.
 - **No unsolicited restyling.** Do not change colors, typography, spacing or unrelated layout outside the task.

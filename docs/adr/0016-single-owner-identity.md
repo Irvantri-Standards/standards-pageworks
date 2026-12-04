@@ -1,0 +1,7 @@
+# 0016. Stay on Tier 1: one owner identity for agents and the Owner
+
+- **Status:** Accepted
+- **Date:** 2026-12-05
+- **Decision:** All AI platforms keep working under the Owner's GitHub account (Standard v2 Tier 1). There is no bot or machine account, and the ruleset keeps 0 required approvals. Each platform gets its own fine-grained token on the Owner's account, limited to this repository with a 90-day expiry (#56). Every agent PR names its platform in the PR body, and agent commits carry a `Co-Authored-By:` trailer naming the platform wherever the platform allows it.
+- **Rationale:** The Owner is the only reviewer. A second account (Tier 2) would let GitHub require an approval, but it would add a second login and a waiting step to every agent PR without bringing in a second reviewer. Google AI Studio syncs through the Owner's own login anyway, so it could never move to a bot. The gates that do protect `main` don't depend on identity: the required `verify` and `e2e` checks have no bypass, and only PRs can change `main`.
+- **Consequence:** GitHub can't require an approval, so CODEOWNERS flags sensitive paths but can't block a merge. The Owner reads the diff, the risk label and the handoff note before merging, and that replaces approval. Every platform acts as the Owner, so a leaked platform token is as powerful as the Owner within its scope. Narrow, expiring tokens (#56) are therefore required, not optional. Revisit this ADR if a second human reviewer joins or an agent is allowed to merge.
