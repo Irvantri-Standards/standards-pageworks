@@ -14,6 +14,7 @@
 /.github/                          @haryirfantri
 /scripts/                          @haryirfantri
 /vite.config.ts                    @haryirfantri
+/wrangler.jsonc                    @haryirfantri
 /tsconfig.json                     @haryirfantri
 /metadata.json                     @haryirfantri
 

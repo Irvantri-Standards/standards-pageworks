@@ -19,3 +19,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0011](0011-adopt-development-standard-v2.md) | Adopt the Multi-Platform AI-Assisted Development Standard v2 | Accepted |
 | [0012](0012-allow-window-open.md) | Allow `window.open` | Accepted |
 | [0013](0013-mirror-skills-without-symlink.md) | Mirror repo skills into `.claude/skills/` instead of a symlink | Accepted |
+| [0014](0014-committed-wrangler-config-and-previews.md) | Committed Wrangler config and PR Previews | Accepted |
