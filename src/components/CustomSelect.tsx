@@ -168,7 +168,7 @@ export function CustomSelect({
         } ${triggerClassName}`}
       >
         <span className="truncate">{displayLabel}</span>
-        <ChevronDownIcon className="w-4 h-4 text-text-muted" />
+        <ChevronDownIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
       </button>
 
       {open && (
