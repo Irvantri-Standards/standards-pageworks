@@ -39,7 +39,7 @@ Keep parsing, sanitization, validation, and auto-fix transformations completely 
 ## 4. Update Fixtures, Docs & Verify
 
 1. Add or update reusable test inputs in `tests/fixtures/` when helpful for unit and Playwright E2E tests.
-2. Update `AGENTS.md` / `ARCHITECTURE.md` if a new `src/utils/*.test.ts` suite was added, and mark the milestone item in `ROADMAP.md` when complete.
+2. Mark the milestone item in `ROADMAP.md` when complete. A new `src/utils/*.test.ts` suite needs no doc update: `AGENTS.md` and `ARCHITECTURE.md` do not list test files.
 3. Run the full verification gate:
    ```bash
    npm run check

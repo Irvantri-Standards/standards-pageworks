@@ -40,7 +40,7 @@ npm run sync:tokens -- --check
 
 `npm run check` verifies:
 - Strict TypeScript (`tsc --noEmit`)
-- All 19 `src/utils/*.test.ts` suites (`node:test`)
+- All `src/utils/*.test.ts` suites (`node:test`)
 - Production `vite build` + `dist/build-info.json` + `dist/sw.js`
 - `scripts/check-static.mjs --check-dist`:
   - Zero duplicate JSX `className`
