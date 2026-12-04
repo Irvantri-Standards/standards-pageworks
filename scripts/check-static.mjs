@@ -10,7 +10,9 @@
  *   5. No `window.alert`, `window.confirm`, or `window.open` calls in `src/`
  *   6. Lazy-loading invariants: no static imports/re-exports of `pdfFinish`, `workspaceImport`, `DocumentEditor`, or `PresentationEditor`
  *   7. `vite.config.ts` preserves `copy-unbundled-src-assets` and `DISABLE_HMR`
- *   8. (Optional `--check-dist`) No JS chunk in `dist/assets/` exceeds 500 kB
+ *   8. `metadata.json` hygiene, agent instruction shims (`@AGENTS.md`), and repo-local skills
+ *   9. Root documentation parity (`AGENTS.md`, `ARCHITECTURE.md`, `DESIGN.md`, `ROADMAP.md`) & invalid Tailwind utility guard
+ *  10. (Optional `--check-dist`) No JS chunk in `dist/assets/` exceeds 500 kB
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -307,7 +309,99 @@ if (fs.existsSync(skillsRoot)) {
   }
 }
 
-// 10. Optional dist chunk budget (< 500 kB)
+// 10. Root documentation parity & invalid Tailwind utility guard
+let docParityIssues = 0;
+{
+  const agentsMd = fs.existsSync(path.join(ROOT, 'AGENTS.md'))
+    ? fs.readFileSync(path.join(ROOT, 'AGENTS.md'), 'utf8')
+    : '';
+  const archMd = fs.existsSync(path.join(ROOT, 'ARCHITECTURE.md'))
+    ? fs.readFileSync(path.join(ROOT, 'ARCHITECTURE.md'), 'utf8')
+    : '';
+  const designMd = fs.existsSync(path.join(ROOT, 'DESIGN.md'))
+    ? fs.readFileSync(path.join(ROOT, 'DESIGN.md'), 'utf8')
+    : '';
+  const roadmapMd = fs.existsSync(path.join(ROOT, 'ROADMAP.md'))
+    ? fs.readFileSync(path.join(ROOT, 'ROADMAP.md'), 'utf8')
+    : '';
+
+  // 10a. Every src/utils/*.test.ts file must be listed in AGENTS.md and ARCHITECTURE.md
+  const utilsDir = path.join(SRC_DIR, 'utils');
+  if (fs.existsSync(utilsDir)) {
+    for (const entry of fs.readdirSync(utilsDir).sort()) {
+      if (!entry.endsWith('.test.ts')) continue;
+      if (!agentsMd.includes(entry)) {
+        docParityIssues++;
+        failures.push(`[doc-parity] AGENTS.md missing unit test suite: ${entry}`);
+      }
+      if (!archMd.includes(entry)) {
+        docParityIssues++;
+        failures.push(`[doc-parity] ARCHITECTURE.md missing unit test suite: ${entry}`);
+      }
+    }
+  }
+
+  // 10b. Every src/components/*.tsx and src/hooks/*.ts file must be listed in ARCHITECTURE.md
+  for (const [sub, ext] of [['components', '.tsx'], ['hooks', '.ts']]) {
+    const dir = path.join(SRC_DIR, sub);
+    if (!fs.existsSync(dir)) continue;
+    for (const entry of fs.readdirSync(dir).sort()) {
+      if (!entry.endsWith(ext) || entry.endsWith('.test.ts') || entry.endsWith('.test.tsx')) continue;
+      if (!archMd.includes(entry)) {
+        docParityIssues++;
+        failures.push(`[doc-parity] ARCHITECTURE.md missing src/${sub}/${entry}`);
+      }
+    }
+  }
+
+  // 10c. Cross-doc section references in AGENTS.md (`DESIGN.md` §N / `ARCHITECTURE.md` §N) must exist
+  const docBodies = { 'DESIGN.md': designMd, 'ARCHITECTURE.md': archMd };
+  const secRefRe = /`(DESIGN\.md|ARCHITECTURE\.md)`\s*§(\d+)/g;
+  let sm;
+  while ((sm = secRefRe.exec(agentsMd)) !== null) {
+    const [, docName, secNum] = sm;
+    const headingRe = new RegExp(`^##\\s+${secNum}\\.`, 'm');
+    if (!headingRe.test(docBodies[docName])) {
+      docParityIssues++;
+      failures.push(`[doc-parity] AGENTS.md references ${docName} §${secNum}, but heading "## ${secNum}." does not exist`);
+    }
+  }
+
+  // 10d. Press PDF sheet dimensions in docs must match exportFiles.ts (no superseded 216mm × 303mm)
+  const exportFilesPath = path.join(SRC_DIR, 'utils', 'exportFiles.ts');
+  if (fs.existsSync(exportFilesPath)) {
+    const exportSrc = fs.readFileSync(exportFilesPath, 'utf8');
+    const pressMatch = /size:\s*(\d+mm)\s+(\d+mm)/.exec(exportSrc);
+    if (pressMatch) {
+      const [, pressW, pressH] = pressMatch;
+      for (const [docName, body] of [
+        ['ARCHITECTURE.md', archMd],
+        ['DESIGN.md', designMd],
+        ['ROADMAP.md', roadmapMd],
+      ]) {
+        if (!body.includes(pressW) || !body.includes(pressH)) {
+          docParityIssues++;
+          failures.push(`[doc-parity] ${docName} does not match Press PDF dimensions (${pressW} × ${pressH}) from exportFiles.ts`);
+        }
+      }
+    }
+  }
+
+  // 10e. Reject known invalid Tailwind utilities (`py-0.2`, `ring-dashed`) in TSX files
+  for (const file of tsxFiles) {
+    const source = fs.readFileSync(file, 'utf8');
+    const r = rel(file);
+    for (const badRe of [/\bpy-0\.2\b/g, /\bring-dashed\b/g]) {
+      let bm;
+      while ((bm = badRe.exec(source)) !== null) {
+        docParityIssues++;
+        failures.push(`[tailwind-invalid] ${r}:${lineNumberAt(source, bm.index)} uses non-existent utility "${bm[0]}"`);
+      }
+    }
+  }
+}
+
+// 11. Optional dist chunk budget (< 500 kB)
 let checkedChunks = 0;
 if (CHECK_DIST) {
   const assetsDir = path.join(ROOT, 'dist', 'assets');
@@ -337,6 +431,7 @@ console.log(`Disallowed icon imports  : ${forbiddenIconImportCount}`);
 console.log(`Disallowed window dialogs: ${forbiddenDialogCount}`);
 console.log(`Static lazy-module errors: ${forbiddenStaticImportCount}`);
 console.log(`Metadata, shims & skills : checked (${repoSkillCount} repo skill(s))`);
+console.log(`Root doc parity & CSS    : ${docParityIssues === 0 ? 'OK' : `${docParityIssues} issue(s)`}`);
 if (CHECK_DIST) {
   console.log(`Dist JS chunks (< 500 kB): ${checkedChunks} checked`);
 }
