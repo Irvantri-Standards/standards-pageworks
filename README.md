@@ -25,7 +25,7 @@ npm install
 npm run dev          # Vite dev server on http://localhost:3000
 npm run check        # Full local gate: lint + unit tests + build + static checks
 npm run lint         # tsc --noEmit (strict mode)
-npm test             # Run all 20 unit test suites in src/utils/*.test.ts
+npm test             # Run all unit test suites in src/utils/*.test.ts
 npm run build        # Production build -> dist/ (+ dist/build-info.json & dist/sw.js)
 npm run check:static # Static checks (focus rings, Heroicons, lazy boundaries, doc parity)
 npm run sync:tokens  # Sync src/styles/irvantri-tokens.css from irvantri-standards
