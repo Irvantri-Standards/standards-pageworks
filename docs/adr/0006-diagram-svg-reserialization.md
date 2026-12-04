@@ -1,0 +1,7 @@
+# 0006. Diagram SVG Safety by Re-Serialization; Styling Preset Stays Optional
+
+- **Status:** Accepted
+- **Date:** 2026-12-03
+- **Decision:** `src/utils/diagramSvg.ts` parses embedded `SVG` into a small tree and re-serializes only allowlisted elements/attributes (no DOM, so it runs identically in `node:test`). Safety and palette violations (`E05 §5.6.4`: scripts, event handlers, `<foreignObject>`, `SMIL`, external references, off-palette colors, plus embedded `<image>`, gradients, and DTD entity subsets) are stripped at render and raise a blocking preflight issue with a `sanitize-svg` quick-fix. Node/connector/label styling (`B05 §5.2.1`) is offered as an opt-in preset (slash menu) and is not a blocking check.
+- **Rationale:** Re-serialization cannot leak markup the parser did not recognise, and keeping the raw upload until the author applies the fix preserves the "stripped AND Export Block" semantics without silent data changes. Node/connector detection is heuristic, so blocking on it would produce false Export Blocks; `PreflightIssue` has no non-blocking severity yet.
+- **Consequence:** The diagram palette (`B02 §5.1.1`, `§5.2.1`, `§5.3.1`) is mirrored in `DIAGRAM_PALETTE_HEX` and guarded by a drift test against `src/styles/irvantri-tokens.css`; palette changes still flow upstream-first (`REC-A04-031`). `A4PreviewPane` is lazy-loaded inside `DocumentEditor`, while `WorkspacePreviewRail` renders the cover preview on Workspace Home.

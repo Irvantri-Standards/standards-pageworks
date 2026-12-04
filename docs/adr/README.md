@@ -1,0 +1,19 @@
+# Architecture Decision Records
+
+One decision per file. Read this index, then only the ADRs your task touches.
+
+To record a decision, add `NNNN-short-title.md` (next number) in the same PR as the change, with **Status**, **Date**, **Decision**, **Rationale** and **Consequence**, and list it below. To reverse one, add a new ADR and set the old one's status to `Superseded by NNNN`; never delete or rewrite an accepted ADR.
+
+| ADR | Title | Status |
+| --- | --- | --- |
+| [0001](0001-upstream-first-token-vendoring.md) | Upstream-first design token vendoring (`REC-A04-031`) | Accepted |
+| [0002](0002-build-info-deploy-gate.md) | Zero-secret Cloudflare deploy-ready gate via `dist/build-info.json` | Accepted |
+| [0003](0003-single-playbook-shims-symlinked-skills.md) | Single canonical playbook, thin platform shims and symlinked repo skills | Superseded by 0011 |
+| [0004](0004-strict-ts-static-gate-pure-utils.md) | Strict TypeScript, deterministic static gate and pure `src/utils/` | Accepted |
+| [0005](0005-print-dom-invariant-lazy-modules.md) | Scoped print DOM invariant and lazy-loaded heavy modules | Accepted |
+| [0006](0006-diagram-svg-reserialization.md) | Diagram SVG safety by re-serialization; styling preset stays optional | Accepted |
+| [0007](0007-tpl-e01-06-master-in-house-pagination.md) | Formal document output follows the TPL-E01-06 master; in-house pagination | Accepted |
+| [0008](0008-measured-flowing-pagination.md) | Measured flowing pagination for formal documents | Accepted |
+| [0009](0009-offline-pwa-fonts-tokens-press-geometry.md) | Offline-first PWA, self-hosted Noto fonts, single-source tokens and press proof geometry | Accepted |
+| [0010](0010-asset-id-figure-references.md) | Compact `asset:<id>` figure references backed by `FormalDocumentDraft.assets` | Accepted |
+| [0011](0011-adopt-development-standard-v2.md) | Adopt the Multi-Platform AI-Assisted Development Standard v2 | Accepted |
