@@ -10,7 +10,7 @@
  *   5. No `window.alert` or `window.confirm` calls in `src/` (`window.open` allowed since docs/adr/0012)
  *   6. Lazy-loading invariants: no static imports/re-exports of `pdfFinish`, `workspaceImport`, `DocumentEditor`, or `PresentationEditor`
  *   7. `vite.config.ts` preserves `copy-unbundled-src-assets` and `DISABLE_HMR`
- *   8. `metadata.json` hygiene, agent instruction shims (`@AGENTS.md`), and repo-local skills
+ *   8. `metadata.json` hygiene, pinned bun version (`packageManager` + `setup-bun`), agent instruction shims (`@AGENTS.md`), and repo-local skills
  *   9. Documentation truthfulness: AGENTS.md <= 150 lines, quoted repo paths and relative links exist,
  *      `§N` references resolve, ADR index complete; invalid Tailwind utility guard
  *  10. (Optional `--check-dist`) No JS chunk in `dist/assets/` exceeds 500 kB
@@ -276,6 +276,31 @@ try {
   }
 } catch (err) {
   failures.push(`[metadata-json] invalid metadata.json: ${err instanceof Error ? err.message : String(err)}`);
+}
+
+// 8b. One pinned bun version: package.json `packageManager` is read by Cloudflare Workers Builds,
+//     and every CI `setup-bun` step must read the same field (no floating "latest").
+try {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  if (!/^bun@\d+\.\d+\.\d+$/.test(pkg.packageManager ?? '')) {
+    failures.push('[bun-pin] package.json packageManager must be an exact "bun@x.y.z"');
+  }
+} catch (err) {
+  failures.push(`[bun-pin] invalid package.json: ${err instanceof Error ? err.message : String(err)}`);
+}
+const workflowsDir = path.join(ROOT, '.github', 'workflows');
+if (fs.existsSync(workflowsDir)) {
+  for (const entry of fs.readdirSync(workflowsDir).sort()) {
+    if (!/\.ya?ml$/.test(entry)) continue;
+    const lines = fs.readFileSync(path.join(workflowsDir, entry), 'utf8').split(/\r?\n/);
+    lines.forEach((line, i) => {
+      if (!/uses:\s*oven-sh\/setup-bun@/.test(line)) return;
+      const following = lines.slice(i + 1, i + 4).join('\n');
+      if (!/bun-version-file:\s*package\.json/.test(following)) {
+        failures.push(`[bun-pin] .github/workflows/${entry}:${i + 1} setup-bun must use "bun-version-file: package.json"`);
+      }
+    });
+  }
 }
 
 // 9. Multi-platform agent instruction shims & repo-local skills
