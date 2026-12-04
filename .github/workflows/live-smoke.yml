@@ -38,6 +38,9 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write # only for the regression issue step below (docs/adr/0015)
     env:
       LIVE_URL: https://standards-pageworks.haryirfantri.workers.dev/
     steps:
@@ -78,3 +81,12 @@ jobs:
             cat /tmp/live-smoke.log >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      # Rollback stays manual (docs/adr/0015); this makes sure a failure is recorded with the runbook.
+      - name: Open or update regression issue
+        if: failure() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash scripts/report-regression.sh
