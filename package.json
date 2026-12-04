@@ -12,6 +12,7 @@
     "test": "tsx --test src/utils/*.test.ts",
     "check:static": "node scripts/check-static.mjs",
     "sync:tokens": "node scripts/sync-tokens.mjs",
+    "sync:skills": "node scripts/sync-skills.mjs",
     "check": "npm run lint && npm test && npm run build && npm run check:static -- --check-dist",
     "smoke:live": "node scripts/e2e/verify-pageworks.mjs --url https://standards-pageworks.haryirfantri.workers.dev/"
   },
