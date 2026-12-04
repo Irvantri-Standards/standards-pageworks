@@ -35,6 +35,10 @@ interface DocumentOutlineRailProps {
   activeIndex: number;
   createdAtLabel: string;
   updatedAtLabel: string;
+  activeTab?: 'outline' | 'assets';
+  onChangeTab?: (tab: 'outline' | 'assets') => void;
+  assetCount?: number;
+  assetsPanel?: React.ReactNode;
 }
 
 export function DocumentOutlineRail({
@@ -54,6 +58,10 @@ export function DocumentOutlineRail({
   activeIndex,
   createdAtLabel,
   updatedAtLabel,
+  activeTab = 'outline',
+  onChangeTab,
+  assetCount = 0,
+  assetsPanel,
 }: DocumentOutlineRailProps) {
   const [hoverOpen, setHoverOpen] = useState(false);
   const [draggedId, setDraggedId] = useState<string | null>(null);
@@ -67,6 +75,13 @@ export function DocumentOutlineRail({
 
   const addMenuRef = useRef<HTMLDivElement>(null);
   const chapterMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (activeTab !== 'outline') {
+      setAddMenuOpen(false);
+      setChapterMenu(null);
+    }
+  }, [activeTab]);
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
@@ -132,7 +147,7 @@ export function DocumentOutlineRail({
   return (
     <nav
       id="outline-rail"
-      aria-label="Document outline"
+      aria-label="Document outline and assets"
       onMouseLeave={() => {
         if (!compact && autoHide) setHoverOpen(false);
       }}
@@ -191,19 +206,74 @@ export function DocumentOutlineRail({
 
       {!isOverlayMode && resizer}
 
-        <div className="shrink-0 min-h-[44px] pl-space-3 pr-[20px] py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
-          <span className="px-space-2 text-label-lg text-light-deep dark:text-dark-deep truncate">
-            Outline
-          </span>
-          <span
-            id="status-section-pos"
-            title={`Section ${activeIndex + 1} of ${sections.length}`}
-            className="pr-space-2 font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
-          >
-            {activeIndex + 1}/{sections.length}
-          </span>
+        <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+          {onChangeTab && assetsPanel ? (
+            <div
+              role="tablist"
+              aria-label="Left panel views"
+              className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted min-w-0"
+            >
+              <button
+                id="btn-rail-tab-outline"
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'outline'}
+                onClick={() => onChangeTab('outline')}
+                className={`min-h-[28px] px-space-2 rounded-xs text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
+                  activeTab === 'outline'
+                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-xs'
+                    : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                }`}
+              >
+                Outline
+              </button>
+              <button
+                id="btn-rail-tab-assets"
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'assets'}
+                onClick={() => onChangeTab('assets')}
+                className={`min-h-[28px] px-space-2 rounded-xs text-label-sm inline-flex items-center gap-1 transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
+                  activeTab === 'assets'
+                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-xs'
+                    : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                }`}
+              >
+                <span>Assets</span>
+                {assetCount > 0 && (
+                  <span className="px-1 py-0.2 rounded-xs bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary font-code text-[11px] tabular-nums leading-tight">
+                    {assetCount}
+                  </span>
+                )}
+              </button>
+            </div>
+          ) : (
+            <span className="px-space-2 text-label-lg text-light-deep dark:text-dark-deep truncate">
+              Outline
+            </span>
+          )}
+          {activeTab === 'outline' ? (
+            <span
+              id="status-section-pos"
+              title={`Section ${activeIndex + 1} of ${sections.length}`}
+              className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+            >
+              {activeIndex + 1}/{sections.length}
+            </span>
+          ) : (
+            <span
+              id="pw-assets-count-label"
+              className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+            >
+              {assetCount} {assetCount === 1 ? 'file' : 'files'}
+            </span>
+          )}
         </div>
 
+        {activeTab === 'assets' && assetsPanel ? (
+          assetsPanel
+        ) : (
+        <>
         <div className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-4">
           <section aria-label="Front matter">
             <p className="px-space-2 pb-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
@@ -496,6 +566,8 @@ export function DocumentOutlineRail({
               <span>Delete chapter</span>
             </button>
           </div>
+        )}
+        </>
         )}
     </nav>
   );
