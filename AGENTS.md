@@ -99,7 +99,7 @@ CI runs `verify` and `e2e` on every PR; both are required to merge. `e2e` runs t
 | Gemini (CLI / Code Assist) | `GEMINI.md` → `@AGENTS.md` | Local `npm run check`, PRs | Not recorded (#50) |
 | Google AI Studio (Build) | System instruction below; `metadata.json` | UI prototyping; always syncs to a feature branch → PR | Not recorded (#50) |
 
-- **Repo skills** (`.agents/skills/`, linked as `.claude/skills/`; Windows checkouts: #44): `ai-studio-pr-handoff`, `add-normative-rule`, `sync-standards-tokens`, `verify-print-and-deploy`.
+- **Repo skills:** `ai-studio-pr-handoff`, `add-normative-rule`, `sync-standards-tokens`, `verify-print-and-deploy`. Edit them in `.agents/skills/` only, then run `npm run sync:skills` to copy them to `.claude/skills/`; `check:static` fails if the copy differs ([ADR 0013](docs/adr/0013-mirror-skills-without-symlink.md)).
 - **Global skills:** `modern-web-guidance` (React 19, WCAG 2.2 AA, HTML/SVG sanitization, `@media print`); `security-audit` (Guidance mode for PRs touching import parsing, SVG or `localStorage`; outputs stay outside the repo); engineering skills (`domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents`, `verification-before-completion`).
 - **Archify** (`archify`, `archify-pr`): internal diagrams and PR walkthroughs only; never substitute its styling for `irvantri-standards` tokens. Update checks are off (`ARCHIFY_UPDATE_CHECK_DISABLED=1`, `ARCHIFY_UPDATE_NOTICE_DISABLED=1`), so pin its version (#50).
 - [archify explainer: on-demand]

@@ -10,7 +10,7 @@
  *   5. No `window.alert` or `window.confirm` calls in `src/` (`window.open` allowed since docs/adr/0012)
  *   6. Lazy-loading invariants: no static imports/re-exports of `pdfFinish`, `workspaceImport`, `DocumentEditor`, or `PresentationEditor`
  *   7. `vite.config.ts` preserves `copy-unbundled-src-assets` and `DISABLE_HMR`
- *   8. `metadata.json` hygiene, pinned bun version (`packageManager` + `setup-bun`), agent instruction shims (`@AGENTS.md`), and repo-local skills
+ *   8. `metadata.json` hygiene, pinned bun version (`packageManager` + `setup-bun`), agent instruction shims (`@AGENTS.md`), repo-local skills, and `.claude/skills` mirroring `.agents/skills`
  *   9. Documentation truthfulness: AGENTS.md <= 150 lines, quoted repo paths and relative links exist,
  *      `§N` references resolve, ADR index complete; invalid Tailwind utility guard
  *  10. (Optional `--check-dist`) No JS chunk in `dist/assets/` exceeds 500 kB
@@ -18,6 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { diffSkillTrees } from './sync-skills.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -333,6 +334,11 @@ if (fs.existsSync(skillsRoot)) {
       failures.push(`[repo-skills] .agents/skills/${entry.name}/SKILL.md missing valid name/description frontmatter`);
     }
   }
+}
+
+// 9b. `.claude/skills/` is a real copy of `.agents/skills/` (no symlink: Windows checkouts, docs/adr/0013)
+for (const problem of diffSkillTrees()) {
+  failures.push(`[repo-skills] ${problem} — run \`npm run sync:skills\``);
 }
 
 // 10. Documentation truthfulness & invalid Tailwind utility guard (AGENTS.md §2, docs/adr/0011)
