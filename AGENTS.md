@@ -13,7 +13,7 @@ Before modifying any code:
    - **Cross-Platform Continuity:** `HANDOFF.md` holds the active session baton (branch, WIP, next steps) and `DECISIONS.md` holds durable architectural "why" choices across Antigravity, Claude, Gemini, and Google AI Studio.
    - **Standards-First Single Source of Truth (`REC-A04-031`):** `haryirfantri/irvantri-standards` (**Standards Design**) is the single authoritative source of truth for brand marks (`A03`, `B01`), colors & themes (`B02`), typography (`B03`), grids/heights/elevation (`B04`), design tokens (`D01`, `AST-D01-01`/`02`), interface chrome (`D03`, `D04`), and document/presentation output rules (`E01`–`E05`). Any future design-system or output-standard change MUST be authored in `irvantri-standards` first (via PR + `make check`), then vendored into `src/styles/irvantri-tokens.css`.
 2. Inspect the exact target files in scope—never assume symbols, `localStorage` keys, or CSS tokens without reading them.
-3. Verify whether any target file is listed under **Protected Working Areas** (`ARCHITECTURE.md` §5) or **Finalized UI Areas** (`DESIGN.md` §6). Do not alter protected/finalized areas unless the handoff explicitly authorizes it.
+3. Verify whether any target file is listed under **Protected Working Areas** (`ARCHITECTURE.md` §5) or **Finalized UI Areas** (`DESIGN.md` §5). Do not alter protected/finalized areas unless the handoff explicitly authorizes it.
 
 ---
 
@@ -55,7 +55,7 @@ npm run build         # runs: vite build
 
 ### Unit Tests (`node:test`)
 
-Nineteen unit test suites exist in `src/utils/`:
+Twenty unit test suites exist in `src/utils/`:
 - `src/utils/workspace.test.ts`
 - `src/utils/workspaceSelection.test.ts`
 - `src/utils/exportFiles.test.ts`
@@ -64,6 +64,7 @@ Nineteen unit test suites exist in `src/utils/`:
 - `src/utils/markdownInline.test.ts`
 - `src/utils/crossReferences.test.ts`
 - `src/utils/figures.test.ts`
+- `src/utils/figureAssets.test.ts`
 - `src/utils/diagramSvg.test.ts`
 - `src/utils/preflight.test.ts`
 - `src/utils/pdfFinish.test.ts`
@@ -163,7 +164,3 @@ Read AGENTS.md, HANDOFF.md, DECISIONS.md, ARCHITECTURE.md, and DESIGN.md before 
 - Keep metadata.json requestFramePermissions empty.
 - Proactively remind the developer (1 line) to refresh HANDOFF.md / DECISIONS.md after completing a task, settling a major trade-off, or every ~4-6 substantive edit turns.
 ```
-
-
-
-
