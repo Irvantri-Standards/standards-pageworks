@@ -3,6 +3,7 @@ import test from 'node:test';
 import { DocumentSection } from '../types/pageworks';
 import {
   applyBodyLineFix,
+  applyDraftLineFix,
   duplicateChapterAt,
   getChapterIndices,
   insertAppendix,
@@ -14,7 +15,7 @@ import {
   renumberChapters,
   reorderSections,
 } from './documentSections';
-import { encodeSvgDataUri, sanitizeSvgFiguresInLine } from './diagramSvg';
+import { auditSvgFigureSrc, encodeSvgDataUri, sanitizeSvgFiguresInLine } from './diagramSvg';
 
 function fixture(): DocumentSection[] {
   return [
@@ -140,4 +141,23 @@ test('applyBodyLineFix leaves bodies unchanged for non-line fixes', () => {
   assert.equal(applyBodyLineFix(body, { msg: '', fixType: 'demote-h1' }), body);
   assert.equal(isBodyLineFix({ msg: '', lineIdx: 0 }), false);
   assert.equal(isBodyLineFix({ msg: '', fixType: 'sanitize-svg', lineIdx: 0 }), true);
+});
+
+test('applyDraftLineFix sanitizes asset:<id> SVG figures inside draft.assets while keeping prose compact', () => {
+  const dirty = encodeSvgDataUri(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><script>x</script><rect width="5" height="5" fill="#FF0000"/></svg>'
+  );
+  const body = 'Intro\n![Flow](asset:flow.svg) {#fig-flow}';
+  const assets = { 'flow.svg': dirty };
+
+  const fixed = applyDraftLineFix(body, assets, {
+    msg: '',
+    fixType: 'sanitize-svg',
+    lineIdx: 1,
+  });
+
+  assert.equal(fixed.body, body);
+  assert.ok(fixed.assets);
+  assert.notEqual(fixed.assets['flow.svg'], dirty);
+  assert.equal(auditSvgFigureSrc(fixed.assets['flow.svg'])?.ok, true);
 });

@@ -1,5 +1,6 @@
-import { DocumentSection, PreflightIssue } from '../types/pageworks';
-import { sanitizeSvgFiguresInLine } from './diagramSvg';
+import { DocumentSection, FigureAssetMap, PreflightIssue } from '../types/pageworks';
+import { auditSvgFigureSrc, encodeSvgDataUri, sanitizeSvgFiguresInLine } from './diagramSvg';
+import { getFigureAssetId, isFigureAssetRef } from './figures';
 
 // Pure Formal Document section-list operations used by `DocumentEditor`:
 // chapter renumbering, reordering, duplicate/delete, chapter & appendix
@@ -168,4 +169,43 @@ export function applyBodyLineFix(body: string, item: PreflightIssue): string {
         : sanitizeSvgFiguresInLine(lines[lineIdx]);
   }
   return lines.join('\n');
+}
+
+/**
+ * Applies a body-rewriting preflight quick-fix at `item.lineIdx`, updating
+ * `assets` in place when `sanitize-svg` targets an `asset:<id>` SVG figure.
+ */
+export function applyDraftLineFix(
+  body: string,
+  assets: FigureAssetMap | undefined,
+  item: PreflightIssue
+): { body: string; assets: FigureAssetMap | undefined } {
+  if (!isBodyLineFix(item)) return { body, assets };
+  if (item.fixType !== 'sanitize-svg') {
+    return { body: applyBodyLineFix(body, item), assets };
+  }
+
+  const lineIdx = item.lineIdx as number;
+  const lines = body.split('\n');
+  const line = lines[lineIdx];
+  if (line === undefined) return { body, assets };
+
+  let nextAssets = assets;
+  if (assets && /asset:/i.test(line)) {
+    for (const m of line.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) {
+      const src = m[1];
+      if (!isFigureAssetRef(src)) continue;
+      const assetId = getFigureAssetId(src);
+      if (!assetId) continue;
+      const dataUri = nextAssets?.[assetId];
+      if (!dataUri) continue;
+      const audit = auditSvgFigureSrc(dataUri);
+      if (audit && !audit.ok && audit.svg) {
+        nextAssets = { ...nextAssets, [assetId]: encodeSvgDataUri(audit.svg) };
+      }
+    }
+  }
+
+  lines[lineIdx] = sanitizeSvgFiguresInLine(line);
+  return { body: lines.join('\n'), assets: nextAssets };
 }

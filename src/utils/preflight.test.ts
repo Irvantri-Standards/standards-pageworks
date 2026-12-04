@@ -353,3 +353,52 @@ test('measured 16:9 slide overflow adds a blocking E04 §5.2.3 issue even under 
   assert.equal((merged.get(sample.slides[0].id) || []).length, (base.get(sample.slides[0].id) || []).length);
 });
 
+test('runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 §5.6.2 / §5.6.4)', () => {
+  const dirtySvg = encodeSvgDataUri(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><script>x</script><rect width="5" height="5" fill="#FF0000"/></svg>'
+  );
+  const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z').draft!;
+  const chapter = sample.sections.find((s) => s.type === 'prose')!;
+  chapter.body = [
+    '![Chart](asset:chart.png)',
+    'Figure: Chart',
+    '',
+    '![Missing](asset:deleted.png)',
+    'Figure: Missing',
+    '',
+    '![Pipeline](asset:pipeline.svg)',
+    'Figure: Pipeline',
+  ].join('\n');
+
+  const res = runDocumentPreflight({
+    cover: sample.cover,
+    sections: sample.sections,
+    distributionRows: sample.distributionRows,
+    revisionRows: sample.revisionRows,
+    distIncludePdf: true,
+    revIncludePdf: true,
+    assets: {
+      'chart.png': 'data:image/png;base64,AAAA',
+      'pipeline.svg': dirtySvg,
+    },
+  });
+
+  const missingIssue = res.allIssues.find(
+    ({ item }) => item.standard === 'E05 §5.6.2' && item.msg.includes('asset:deleted.png')
+  );
+  assert.ok(missingIssue);
+  assert.equal(missingIssue.item.lineIdx, 3);
+
+  const svgIssue = res.allIssues.find(
+    ({ item }) => item.standard === 'E05 §5.6.4' && item.fixType === 'sanitize-svg'
+  );
+  assert.ok(svgIssue);
+  assert.equal(svgIssue.item.lineIdx, 6);
+
+  // Valid PNG asset must not raise any E05 §5.6.2 error
+  assert.equal(
+    res.allIssues.some(({ item }) => item.msg.includes('asset:chart.png')),
+    false
+  );
+});
+

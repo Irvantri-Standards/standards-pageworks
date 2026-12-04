@@ -378,6 +378,7 @@ export function WorkspacePreviewRail({
                   distributionRows={singleItem.draft.distributionRows}
                   revisionRows={singleItem.draft.revisionRows}
                   backpageSettings={singleItem.draft.backpageSettings || DEFAULT_BACKPAGE}
+                  assets={singleItem.draft.assets}
                 />
               </A4PageFrame>
             </div>

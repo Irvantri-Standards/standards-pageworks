@@ -35,6 +35,7 @@ export function getWorkspaceItemSummary(item: WorkspaceItem): WorkspaceItemSumma
       revisionRows: item.draft.revisionRows,
       distIncludePdf: item.draft.distIncludePdf ?? true,
       revIncludePdf: item.draft.revIncludePdf ?? true,
+      assets: item.draft.assets,
     });
     const secCount = item.draft.sections.length;
     return {

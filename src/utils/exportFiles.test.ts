@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PDFDocument, PDFName } from 'pdf-lib';
 import {
+  buildDraftExportPayload,
   buildFormalDocumentMarkdown,
   getDynamicPageCss,
   getPrintableSections,
@@ -257,4 +258,48 @@ test('triggerScopedPrint retains print class and style until afterprint fires, t
       delete (globalThis as Record<string, unknown>).window;
     }
   }
+});
+
+test('Markdown and JSON exports round-trip embedded figure assets without base64 clutter', async () => {
+  const pngUri = 'data:image/png;base64,iVBORw0KGgo=';
+  const sample = createSampleFormalDocument('2026-12-01T00:00:00.000Z');
+  const draft = sample.draft!;
+  const chapter = draft.sections.find((s) => s.type === 'prose')!;
+  chapter.body = '![Code Generated Image (1)](asset:code-generated-image-1.png)\nFigure: Code Generated Image (1)';
+  draft.assets = {
+    'code-generated-image-1.png': pngUri,
+    'orphaned-unused.png': 'data:image/png;base64,DEAD',
+  };
+
+  // JSON export preserves referenced assets and prunes orphaned entries
+  const exportedJsonDraft = buildDraftExportPayload(draft, draft.backpageSettings);
+  assert.deepEqual(exportedJsonDraft.assets, { 'code-generated-image-1.png': pngUri });
+  const [reimportedJson] = await parseImportedFiles(
+    [makeMockFile('is-std-001.pageworks.json', JSON.stringify(exportedJsonDraft))],
+    0
+  );
+  assert.deepEqual(reimportedJson.draft?.assets, { 'code-generated-image-1.png': pngUri });
+
+  // Markdown export uses readable CommonMark reference definitions and re-imports cleanly into draft.assets
+  const md = buildFormalDocumentMarkdown({
+    cover: draft.cover,
+    sections: draft.sections,
+    distributionRows: draft.distributionRows,
+    revisionRows: draft.revisionRows,
+    backpageSettings: draft.backpageSettings,
+    assets: draft.assets,
+  });
+  assert.match(md, /!\[Code Generated Image \(1\)\]\[code-generated-image-1\.png\]/);
+  assert.match(md, /^\[code-generated-image-1\.png\]: data:image\/png;base64,iVBORw0KGgo=$/m);
+  assert.doesNotMatch(md, /orphaned-unused\.png/);
+
+  const [reimportedMd] = await parseImportedFiles(
+    [makeMockFile('exported.md', md)],
+    0
+  );
+  const reimportedChapter = reimportedMd.draft?.sections.find((s) => s.type === 'prose');
+  assert.ok(reimportedChapter);
+  assert.match(reimportedChapter.body, /!\[Code Generated Image \(1\)\]\(asset:code-generated-image-1\.png\)/);
+  assert.doesNotMatch(reimportedChapter.body, /data:image\/png;base64/);
+  assert.equal(reimportedMd.draft?.assets?.['code-generated-image-1.png'], pngUri);
 });
