@@ -1,4 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  AnchorRectLike,
+  computeAnchoredPopoverPosition,
+  extractActiveSlashQuery,
+  filterSlashMenuItems,
+} from '../utils/popoverPosition';
 import {
   BackpageSettings,
   ConfirmDialogConfig,
@@ -116,12 +122,26 @@ export function DocumentSectionPanels({
   const [slashOpen, setSlashOpen] = useState(false);
   const [slashMode, setSlashMode] = useState<'gutter' | 'slash'>('gutter');
   const [slashCharIndex, setSlashCharIndex] = useState(-1);
+  const [slashQuery, setSlashQuery] = useState('');
   useEffect(() => {
-    if (!slashOpen) setSlashSubView('root');
+    if (!slashOpen) {
+      setSlashSubView('root');
+      setSlashQuery('');
+    }
   }, [slashOpen]);
   const [slashBtnTop, setSlashBtnTop] = useState(0);
-  const [slashMenuPos, setSlashMenuPos] = useState({ top: 32, left: 0 });
+  const [slashAnchorRect, setSlashAnchorRect] = useState<AnchorRectLike>({
+    left: 32,
+    top: 120,
+    right: 56,
+    bottom: 144,
+    width: 24,
+    height: 24,
+  });
+  const [slashMenuPos, setSlashMenuPos] = useState({ left: 32, top: 148, maxHeight: 460 });
   const [showSlashBtn, setShowSlashBtn] = useState(false);
+  const pendingFocusMenuRef = useRef<'first' | 'last' | string | null>(null);
+  const returnSubViewRef = useRef<'figure' | 'diagram' | 'xref' | null>(null);
   const [lineHeights, setLineHeights] = useState<number[]>([]);
   const [isDraggingFigure, setIsDraggingFigure] = useState(false);
   const [figureError, setFigureError] = useState<string | null>(null);
@@ -191,6 +211,54 @@ export function DocumentSectionPanels({
     };
   }, []);
 
+  useLayoutEffect(() => {
+    if (!slashOpen || !slashMenuRef.current) return;
+    const rect = slashMenuRef.current.getBoundingClientRect();
+    const maxCap = Math.max(180, Math.round(Math.min(window.innerHeight * 0.7, 460)));
+    const pos = computeAnchoredPopoverPosition({
+      anchorRect: slashAnchorRect,
+      popoverWidth: Math.ceil(rect.width) || 320,
+      popoverHeight: Math.ceil(rect.height) || 360,
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+      align: 'start',
+      gap: 4,
+      margin: 8,
+      maxCapHeight: maxCap,
+    });
+    if (
+      pos.left !== slashMenuPos.left ||
+      pos.top !== slashMenuPos.top ||
+      pos.maxHeight !== slashMenuPos.maxHeight
+    ) {
+      setSlashMenuPos({ left: pos.left, top: pos.top, maxHeight: pos.maxHeight });
+    }
+  }, [slashOpen, slashSubView, slashQuery, slashAnchorRect, slashMenuPos]);
+
+  useEffect(() => {
+    if (!slashOpen || (slashSubView !== 'root' && slashSubView !== 'xref')) return;
+    const target = pendingFocusMenuRef.current;
+    if (!target) return;
+    pendingFocusMenuRef.current = null;
+    const raf = requestAnimationFrame(() => {
+      const items = Array.from(
+        slashMenuRef.current?.querySelectorAll<HTMLButtonElement>(
+          'button[role="menuitem"]:not(:disabled)'
+        ) || []
+      );
+      if (items.length === 0) return;
+      if (target === 'first') {
+        items[0].focus();
+      } else if (target === 'last') {
+        items[items.length - 1].focus();
+      } else {
+        const match = items.find((el) => el.dataset.slashItem === target);
+        (match || items[0]).focus();
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [slashOpen, slashSubView]);
+
   useEffect(() => {
     if (!slashOpen) return;
     const handleOutside = (e: MouseEvent) => {
@@ -204,7 +272,14 @@ export function DocumentSectionPanels({
       }
     };
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSlashOpen(false);
+      if (e.key === 'Escape') {
+        if (slashSubView !== 'root') {
+          pendingFocusMenuRef.current = slashSubView;
+          setSlashSubView('root');
+          return;
+        }
+        setSlashOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('keydown', handleEsc);
@@ -212,7 +287,7 @@ export function DocumentSectionPanels({
       document.removeEventListener('mousedown', handleOutside);
       document.removeEventListener('keydown', handleEsc);
     };
-  }, [slashOpen]);
+  }, [slashOpen, slashSubView]);
 
   const getCursorYOffset = () => {
     const ta = textareaRef.current;
@@ -254,7 +329,24 @@ export function DocumentSectionPanels({
     return x;
   };
 
-  const updateActiveLineTrigger = () => {
+  const getCaretAnchorRect = (charPos: number): AnchorRectLike => {
+    const ta = textareaRef.current;
+    if (!ta) return slashAnchorRect;
+    const taRect = ta.getBoundingClientRect();
+    const lh = parseFloat(getComputedStyle(ta).lineHeight) || 26;
+    const x = taRect.left + Math.max(0, getCursorXOffset(charPos) - ta.scrollLeft);
+    const y = taRect.top + Math.max(0, getCursorYOffset() - ta.scrollTop);
+    return {
+      left: x,
+      top: y,
+      right: x + 2,
+      bottom: y + lh,
+      width: 2,
+      height: lh,
+    };
+  };
+
+  const updateActiveLineTrigger = (source: 'pointer' | 'cursor' = 'cursor') => {
     const ta = textareaRef.current;
     if (!ta || slashOpen) return;
     const isFocused = document.activeElement === ta;
@@ -263,12 +355,19 @@ export function DocumentSectionPanels({
       return;
     }
     const lh = parseFloat(getComputedStyle(ta).lineHeight) || 26;
-    const topPx = isPointerInEditorRef.current
-      ? Math.max(0, hoveredLineIdxRef.current * lh - ta.scrollTop)
-      : Math.max(0, getCursorYOffset() - ta.scrollTop);
+    const topPx =
+      source === 'pointer' && isPointerInEditorRef.current
+        ? Math.max(0, hoveredLineIdxRef.current * lh - ta.scrollTop)
+        : Math.max(0, getCursorYOffset() - ta.scrollTop);
     setSlashBtnTop(topPx);
-    setSlashMenuPos((prev) => ({ ...prev, top: topPx + 32 }));
     setShowSlashBtn(true);
+  };
+
+  const getSlashTokenEnd = (ta: HTMLTextAreaElement): number => {
+    const fallbackEnd = slashCharIndex + 1 + slashQuery.length;
+    if (slashCharIndex < 0 || ta.value[slashCharIndex] !== '/') return slashCharIndex + 1;
+    const candidate = ta.value.slice(slashCharIndex + 1, fallbackEnd);
+    return candidate === slashQuery && !/\s/.test(candidate) ? fallbackEnd : slashCharIndex + 1;
   };
 
   const resolveSnippet = (key: string, xrefTarget?: string): string => {
@@ -292,8 +391,9 @@ export function DocumentSectionPanels({
       slashCharIndex >= 0 &&
       ta.value[slashCharIndex] === '/'
     ) {
+      const endIdx = getSlashTokenEnd(ta);
       const before = ta.value.slice(0, slashCharIndex);
-      const after = ta.value.slice(slashCharIndex + 1);
+      const after = ta.value.slice(endIdx);
       if (key === 'xref') {
         nextValue = before + snippet + after;
         nextCursorPos = before.length + snippet.length;
@@ -335,8 +435,9 @@ export function DocumentSectionPanels({
       slashCharIndex >= 0 &&
       ta.value[slashCharIndex] === '/'
     ) {
+      const endIdx = getSlashTokenEnd(ta);
       const before = ta.value.slice(0, slashCharIndex);
-      const after = ta.value.slice(slashCharIndex + 1);
+      const after = ta.value.slice(endIdx);
       const prefix = before.length > 0 && !before.endsWith('\n') ? '\n' : '';
       const suffix = after.length > 0 && !after.startsWith('\n') ? '\n' : '';
       nextValue = before + prefix + snippet + suffix + after;
@@ -461,6 +562,140 @@ export function DocumentSectionPanels({
     } catch {
       setFigureError(`Could not read "${file.name}". Please try again.`);
     }
+  };
+
+  const svgCount = useMemo(
+    () => assetEntries.filter((e) => e.format === 'svg').length,
+    [assetEntries]
+  );
+
+  const slashBlockItems = useMemo(
+    () => [
+      {
+        id: 'figure',
+        title: 'Figure (PNG, JPEG, SVG)',
+        desc:
+          assetEntries.length > 0
+            ? `Choose from ${assetEntries.length} uploaded file${assetEntries.length === 1 ? '' : 's'} or upload new`
+            : 'Embed 1 or 2 side-by-side images',
+        keywords: 'figure png jpeg svg image photo upload',
+        hasPopup: true,
+        icon: <PhotoIcon className="w-5 h-5 shrink-0 text-light-primary dark:text-dark-primary" />,
+        onSelect: () => {
+          returnSubViewRef.current = 'figure';
+          setSlashSubView('figure');
+        },
+      },
+      {
+        id: 'diagram',
+        title: 'Diagram (SVG, normative preset)',
+        desc:
+          svgCount > 0
+            ? `Choose from ${svgCount} uploaded SVG${svgCount === 1 ? '' : 's'} or upload with preset`
+            : 'Sanitize and restyle nodes, connectors, and labels',
+        keywords: 'diagram svg normative preset flowchart',
+        hasPopup: true,
+        icon: (
+          <AdjustmentsHorizontalIcon className="w-5 h-5 shrink-0 text-light-primary dark:text-dark-primary" />
+        ),
+        onSelect: () => {
+          returnSubViewRef.current = 'diagram';
+          setSlashSubView('diagram');
+        },
+      },
+      {
+        id: 'table',
+        title: 'Table with caption',
+        desc: 'Numbered table and caption ID',
+        keywords: 'table caption markdown',
+        hasPopup: false,
+        icon: <TableCellsIcon className="w-5 h-5 shrink-0 text-light-primary dark:text-dark-primary" />,
+        onSelect: () => insertSlashSnippet('table'),
+      },
+      {
+        id: 'landscapeTable',
+        title: 'Landscape table ({landscape})',
+        desc: 'Rotated 90° on portrait A4 (222 × 170 mm)',
+        keywords: 'landscape wide rotated table',
+        hasPopup: false,
+        icon: <TableCellsIcon className="w-5 h-5 shrink-0 text-light-primary dark:text-dark-primary" />,
+        onSelect: () => insertSlashSnippet('landscapeTable'),
+      },
+      {
+        id: 'callout',
+        title: 'Callout',
+        desc: 'Note, Tip, Important, or Warning',
+        keywords: 'callout note tip important warning caution summary',
+        hasPopup: false,
+        icon: (
+          <InformationCircleIcon className="w-5 h-5 shrink-0 text-light-primary dark:text-dark-primary" />
+        ),
+        onSelect: () => insertSlashSnippet('callout'),
+      },
+      {
+        id: 'clause',
+        title: 'Requirement clause',
+        desc: 'Numbered normative clause',
+        keywords: 'requirement clause numbered normative',
+        hasPopup: false,
+        icon: <NumberedListIcon className="w-5 h-5 shrink-0 text-light-primary dark:text-dark-primary" />,
+        onSelect: () => insertSlashSnippet('clause'),
+      },
+      {
+        id: 'signoff',
+        title: 'Sign-off block',
+        desc: 'Formal approval signature fields',
+        keywords: 'signoff sign-off signature approval',
+        hasPopup: false,
+        icon: <PencilIcon className="w-5 h-5 shrink-0 text-light-primary dark:text-dark-primary" />,
+        onSelect: () => insertSlashSnippet('signoff'),
+      },
+    ],
+    [assetEntries.length, svgCount]
+  );
+
+  const slashReferenceItems = useMemo(
+    () => [
+      {
+        id: 'xref',
+        title: 'Cross-reference',
+        desc:
+          xrefTargets.length === 0
+            ? 'Add a captioned table, figure or {#id} heading first'
+            : 'Choose a table, figure, or section to link',
+        keywords: 'cross reference xref link anchor section table figure',
+        disabled: xrefTargets.length === 0,
+        hasPopup: true,
+        icon: <LinkIcon className="w-5 h-5 shrink-0 text-light-primary dark:text-dark-primary" />,
+        onSelect: () => {
+          returnSubViewRef.current = 'xref';
+          pendingFocusMenuRef.current = 'first';
+          setSlashSubView('xref');
+        },
+      },
+    ],
+    [xrefTargets.length]
+  );
+
+  const filteredSlashBlocks = useMemo(
+    () => filterSlashMenuItems(slashBlockItems, slashMode === 'slash' ? slashQuery : ''),
+    [slashBlockItems, slashMode, slashQuery]
+  );
+  const filteredSlashRefs = useMemo(
+    () => filterSlashMenuItems(slashReferenceItems, slashMode === 'slash' ? slashQuery : ''),
+    [slashReferenceItems, slashMode, slashQuery]
+  );
+
+  const closeSlashAndRestoreFocus = () => {
+    const prevMode = slashMode;
+    setSlashOpen(false);
+    requestAnimationFrame(() => {
+      if (prevMode === 'gutter') {
+        slashBtnRef.current?.focus();
+      } else {
+        textareaRef.current?.focus();
+      }
+    });
   };
 
   if (activeSection.type === 'form') {
@@ -611,11 +846,11 @@ export function DocumentSectionPanels({
               (e.clientY - rect.top + textareaRef.current.scrollTop) / lh
             );
             hoveredLineIdxRef.current = Math.max(0, Math.min(maxLines - 1, rawIdx));
-            updateActiveLineTrigger();
+            updateActiveLineTrigger('pointer');
           }}
           onMouseLeave={() => {
             isPointerInEditorRef.current = false;
-            updateActiveLineTrigger();
+            updateActiveLineTrigger('cursor');
           }}
           className={`relative flex-1 min-h-0 flex items-stretch gap-space-2 rounded-md transition-colors duration-state-change ${
             isDraggingFigure
@@ -629,13 +864,47 @@ export function DocumentSectionPanels({
               id="btn-slash-trigger"
               type="button"
               aria-label="Insert block at current line"
+              aria-haspopup="menu"
               aria-expanded={slashOpen}
+              aria-controls={slashOpen ? 'slash-menu' : undefined}
               title="Insert block (/)"
               style={{ top: `${slashBtnTop}px` }}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowDown') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  setSlashAnchorRect({
+                    left: rect.left,
+                    top: rect.top,
+                    right: rect.right,
+                    bottom: rect.bottom,
+                    width: rect.width,
+                    height: rect.height,
+                  });
+                  setSlashMode('gutter');
+                  setSlashQuery('');
+                  pendingFocusMenuRef.current = 'first';
+                  setSlashOpen(true);
+                } else if (e.key === 'Enter' || e.key === ' ') {
+                  if (!slashOpen) {
+                    pendingFocusMenuRef.current = 'first';
+                  }
+                }
+              }}
               onClick={(e) => {
                 e.stopPropagation();
+                const rect = e.currentTarget.getBoundingClientRect();
+                setSlashAnchorRect({
+                  left: rect.left,
+                  top: rect.top,
+                  right: rect.right,
+                  bottom: rect.bottom,
+                  width: rect.width,
+                  height: rect.height,
+                });
                 setSlashMode('gutter');
-                setSlashMenuPos({ top: slashBtnTop + 32, left: 0 });
+                setSlashQuery('');
                 setSlashOpen((prev) => !prev);
               }}
               className={`absolute left-0.5 z-20 w-6 h-6 rounded-sm bg-transparent focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] items-center justify-center transition-colors duration-state-change ${
@@ -701,28 +970,43 @@ export function DocumentSectionPanels({
 
               if (justTypedSlash) {
                 setSlashCharIndex(pos - 1);
+                setSlashQuery('');
                 const topPx = Math.max(0, getCursorYOffset() - ta.scrollTop);
-                const rawLeft = ta.offsetLeft + getCursorXOffset(pos - 1) - ta.scrollLeft;
-                const maxLeft = Math.max(0, (bodyWrapRef.current?.clientWidth || 640) - 320);
                 setSlashBtnTop(topPx);
-                setSlashMenuPos({
-                  top: topPx + 32,
-                  left: Math.max(0, Math.min(maxLeft, rawLeft)),
-                });
+                setSlashAnchorRect(getCaretAnchorRect(pos - 1));
                 setSlashMode('slash');
                 setSlashOpen(true);
               } else if (slashOpen && slashMode === 'slash') {
-                setSlashOpen(false);
+                const activeQuery = extractActiveSlashQuery(val, pos);
+                if (activeQuery && activeQuery.slashIndex === slashCharIndex) {
+                  setSlashQuery(activeQuery.query);
+                } else {
+                  setSlashOpen(false);
+                }
               }
             }}
-            onFocus={updateActiveLineTrigger}
-            onClick={updateActiveLineTrigger}
-            onKeyUp={updateActiveLineTrigger}
+            onKeyDown={(e) => {
+              if (!slashOpen || (slashSubView !== 'root' && slashSubView !== 'xref')) return;
+              if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                const items = Array.from(
+                  slashMenuRef.current?.querySelectorAll<HTMLButtonElement>(
+                    'button[role="menuitem"]:not(:disabled)'
+                  ) || []
+                );
+                if (items.length === 0) return;
+                e.preventDefault();
+                const target = e.key === 'ArrowDown' ? items[0] : items[items.length - 1];
+                target.focus();
+              }
+            }}
+            onFocus={() => updateActiveLineTrigger('cursor')}
+            onClick={() => updateActiveLineTrigger('cursor')}
+            onKeyUp={() => updateActiveLineTrigger('cursor')}
             onScroll={(e) => {
               if (lineNumbersRef.current) {
                 lineNumbersRef.current.scrollTop = e.currentTarget.scrollTop;
               }
-              updateActiveLineTrigger();
+              updateActiveLineTrigger('cursor');
             }}
             onBlur={() => {
               setTimeout(() => {
@@ -757,14 +1041,60 @@ export function DocumentSectionPanels({
                     ? 'Insert SVG diagram'
                     : 'Insert document block'
               }
-              style={{ top: `${slashMenuPos.top}px`, left: `${slashMenuPos.left}px` }}
-              className="absolute z-30 w-80 max-w-[calc(100%-16px)] max-h-[min(70vh,460px)] overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (slashSubView !== 'root') {
+                    pendingFocusMenuRef.current = returnSubViewRef.current || slashSubView;
+                    setSlashSubView('root');
+                  } else {
+                    closeSlashAndRestoreFocus();
+                  }
+                  return;
+                }
+                if (e.key === 'Tab') {
+                  setSlashOpen(false);
+                  return;
+                }
+                if (slashSubView !== 'root' && slashSubView !== 'xref') return;
+                if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+                const items = Array.from(
+                  slashMenuRef.current?.querySelectorAll<HTMLButtonElement>(
+                    'button[role="menuitem"]:not(:disabled)'
+                  ) || []
+                );
+                if (items.length === 0) return;
+                e.preventDefault();
+                const idx = items.indexOf(document.activeElement as HTMLButtonElement);
+                let nextIdx = 0;
+                if (e.key === 'Home') {
+                  nextIdx = 0;
+                } else if (e.key === 'End') {
+                  nextIdx = items.length - 1;
+                } else if (e.key === 'ArrowDown') {
+                  nextIdx = idx >= 0 ? (idx + 1) % items.length : 0;
+                } else {
+                  nextIdx = idx >= 0 ? (idx - 1 + items.length) % items.length : items.length - 1;
+                }
+                items[nextIdx].focus();
+              }}
+              style={{
+                left: `${slashMenuPos.left}px`,
+                top: `${slashMenuPos.top}px`,
+                maxHeight: `${slashMenuPos.maxHeight}px`,
+                scrollbarGutter: 'auto',
+              }}
+              className="fixed z-30 w-80 max-w-[calc(100vw-16px)] overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
             >
               {slashSubView === 'figure' || slashSubView === 'diagram' ? (
                 <AssetPickerPopover
                   mode={slashSubView}
                   entries={assetEntries}
-                  onBack={() => setSlashSubView('root')}
+                  onBack={() => {
+                    pendingFocusMenuRef.current = returnSubViewRef.current || slashSubView;
+                    setSlashSubView('root');
+                  }}
                   onInsertEntries={(picked) => {
                     const md = buildInsertAssetMarkdown(picked);
                     if (md) insertRawMarkdownBlock(md);
@@ -791,188 +1121,114 @@ export function DocumentSectionPanels({
                 />
               ) : (
                 <>
-                  <p className="px-space-2 py-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                    Blocks
-                  </p>
-                  <button
-                    type="button"
-                    role="menuitem"
-                    aria-haspopup="true"
-                    onClick={() => setSlashSubView('figure')}
-                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
-                  >
-                    <PhotoIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                    <span className="flex flex-col">
-                      <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                        Figure (PNG, JPEG, SVG)
-                      </span>
-                      <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                        {assetEntries.length > 0
-                          ? `Choose from ${assetEntries.length} uploaded file${assetEntries.length === 1 ? '' : 's'} or upload new`
-                          : 'Embed 1 or 2 side-by-side images'}
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    role="menuitem"
-                    aria-haspopup="true"
-                    onClick={() => setSlashSubView('diagram')}
-                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
-                  >
-                    <AdjustmentsHorizontalIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                    <span className="flex flex-col">
-                      <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                        Diagram (SVG, normative preset)
-                      </span>
-                      <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                        {(() => {
-                          const svgCount = assetEntries.filter((e) => e.format === 'svg').length;
-                          return svgCount > 0
-                            ? `Choose from ${svgCount} uploaded SVG${svgCount === 1 ? '' : 's'} or upload with preset`
-                            : 'Sanitize and restyle nodes, connectors, and labels';
-                        })()}
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => insertSlashSnippet('table')}
-                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
-                  >
-                    <TableCellsIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                    <span className="flex flex-col">
-                      <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                        Table with caption
-                      </span>
-                      <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                        Numbered table and caption ID
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => insertSlashSnippet('landscapeTable')}
-                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
-                  >
-                    <TableCellsIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                    <span className="flex flex-col">
-                      <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                        Landscape table (&#123;landscape&#125;)
-                      </span>
-                      <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                        Rotated 90° on portrait A4 (222 × 170 mm)
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => insertSlashSnippet('callout')}
-                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
-                  >
-                    <InformationCircleIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                    <span className="flex flex-col">
-                      <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                        Callout
-                      </span>
-                      <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                        Note, Tip, Important, or Warning
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => insertSlashSnippet('clause')}
-                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
-                  >
-                    <NumberedListIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                    <span className="flex flex-col">
-                      <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                        Requirement clause
-                      </span>
-                      <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                        Numbered normative clause
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => insertSlashSnippet('signoff')}
-                    className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
-                  >
-                    <PencilIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                    <span className="flex flex-col">
-                      <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                        Sign-off block
-                      </span>
-                      <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                        Formal approval signature fields
-                      </span>
-                    </span>
-                  </button>
-
-                  <p className="px-space-2 pt-space-2 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted border-t border-border-subtle dark:border-dark-surface-muted">
-                    References
-                  </p>
-                  {slashSubView !== 'xref' ? (
-                    <button
-                      type="button"
-                      role="menuitem"
-                      aria-haspopup="true"
-                      disabled={xrefTargets.length === 0}
-                      onClick={() => setSlashSubView('xref')}
-                      className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:cursor-not-allowed disabled:hover:bg-transparent"
-                    >
-                      <LinkIcon className="w-5 h-5 text-light-primary dark:text-dark-primary" />
-                      <span className="flex flex-col">
-                        <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                          Cross-reference
-                        </span>
-                        <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                          {xrefTargets.length === 0
-                            ? 'Add a captioned table, figure or {#id} heading first'
-                            : 'Choose a table, figure, or section to link'}
-                        </span>
-                      </span>
-                    </button>
+                  {filteredSlashBlocks.length === 0 && filteredSlashRefs.length === 0 ? (
+                    <p className="px-space-3 py-space-2 text-body-md text-text-muted dark:text-dark-on-surface-muted">
+                      No matching blocks for &ldquo;{slashQuery}&rdquo;.
+                    </p>
                   ) : (
-                    <div className="flex flex-col max-h-64 overflow-y-auto" role="group" aria-label="Cross-reference target">
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => setSlashSubView('root')}
-                        className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 rounded-sm text-left text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
-                      >
-                        Back
-                      </button>
-                      {xrefTargets.map((t) => (
-                        <button
-                          key={t.id}
-                          type="button"
-                          role="menuitem"
-                          onClick={() => insertSlashSnippet('xref', t.id)}
-                          className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 flex flex-col justify-center rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
-                        >
-                          <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                            {t.label}
-                          </span>
-                          <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted truncate">
-                            {t.title && t.title !== t.label ? `${t.title} · #${t.id}` : `#${t.id}`}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
+                    <>
+                      {filteredSlashBlocks.length > 0 && (
+                        <>
+                          <p className="px-space-2 py-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+                            Blocks
+                          </p>
+                          {filteredSlashBlocks.map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              role="menuitem"
+                              data-slash-item={item.id}
+                              aria-haspopup={item.hasPopup ? 'true' : undefined}
+                              onClick={item.onSelect}
+                              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-space-2 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                            >
+                              {item.icon}
+                              <span className="flex flex-col min-w-0">
+                                <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                                  {item.title}
+                                </span>
+                                <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
+                                  {item.desc}
+                                </span>
+                              </span>
+                            </button>
+                          ))}
+                        </>
+                      )}
+
+                      {filteredSlashRefs.length > 0 && (
+                        <>
+                          <p
+                            className={`px-space-2 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted ${
+                              filteredSlashBlocks.length > 0
+                                ? 'pt-space-2 border-t border-border-subtle dark:border-dark-surface-muted'
+                                : 'pt-space-1'
+                            }`}
+                          >
+                            References
+                          </p>
+                          {slashSubView !== 'xref' ? (
+                            filteredSlashRefs.map((item) => (
+                              <button
+                                key={item.id}
+                                type="button"
+                                role="menuitem"
+                                data-slash-item={item.id}
+                                aria-haspopup="true"
+                                disabled={item.disabled}
+                                onClick={item.onSelect}
+                                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-space-2 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                              >
+                                {item.icon}
+                                <span className="flex flex-col min-w-0">
+                                  <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                                    {item.title}
+                                  </span>
+                                  <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
+                                    {item.desc}
+                                  </span>
+                                </span>
+                              </button>
+                            ))
+                          ) : (
+                            <div
+                              style={{ scrollbarGutter: 'auto' }}
+                              className="flex flex-col max-h-64 overflow-y-auto"
+                              role="group"
+                              aria-label="Cross-reference target"
+                            >
+                              <button
+                                type="button"
+                                role="menuitem"
+                                onClick={() => {
+                                  pendingFocusMenuRef.current = 'xref';
+                                  setSlashSubView('root');
+                                }}
+                                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-1.5 rounded-sm text-left text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                              >
+                                Back
+                              </button>
+                              {xrefTargets.map((t) => (
+                                <button
+                                  key={t.id}
+                                  type="button"
+                                  role="menuitem"
+                                  onClick={() => insertSlashSnippet('xref', t.id)}
+                                  className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-space-2 flex flex-col justify-center rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                                >
+                                  <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                                    {t.label}
+                                  </span>
+                                  <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted truncate">
+                                    {t.title && t.title !== t.label ? `${t.title} · #${t.id}` : `#${t.id}`}
+                                  </span>
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </>
+                      )}
+                    </>
                   )}
                 </>
               )}
