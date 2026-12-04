@@ -92,16 +92,16 @@ CI runs `verify` and `e2e` on every PR; both are required to merge. `e2e` runs t
 
 ## 7. Platforms & Skills
 
-| Platform | Entry file | Role | Why we use it |
-| --- | --- | --- | --- |
-| Antigravity | `AGENTS.md` | Local `npm run check`, PRs, Cloudflare MCP diagnostics | Not recorded (#50) |
-| Claude (Code / Web) | `CLAUDE.md` → `@AGENTS.md` | Local `npm run check`, PRs | Not recorded (#50) |
-| Gemini (CLI / Code Assist) | `GEMINI.md` → `@AGENTS.md` | Local `npm run check`, PRs | Not recorded (#50) |
-| Google AI Studio (Build) | System instruction below; `metadata.json` | UI prototyping; always syncs to a feature branch → PR | Not recorded (#50) |
+| Platform | Entry file | Role | Why we use it | Last verified |
+| --- | --- | --- | --- | --- |
+| Antigravity | `AGENTS.md` | Local `npm run check`, PRs, Cloudflare MCP diagnostics | Usage-limit fallback: work moves here when another platform hits its limit | Not yet |
+| Claude (Code / Web) | `CLAUDE.md` → `@AGENTS.md` | Local `npm run check`, PRs | Usage-limit fallback: work moves here when another platform hits its limit | 2026-12-05 |
+| Gemini (CLI / Code Assist) | `GEMINI.md` → `@AGENTS.md` | Local `npm run check`, PRs | Usage-limit fallback: work moves here when another platform hits its limit | Not yet |
+| Google AI Studio (Build) | System instruction below; `metadata.json` | UI prototyping; always syncs to a feature branch → PR | Usage-limit fallback: work moves here when another platform hits its limit; browser-only UI prototyping | Not yet |
 
 - **Repo skills:** `ai-studio-pr-handoff`, `add-normative-rule`, `sync-standards-tokens`, `verify-print-and-deploy`. Edit them in `.agents/skills/` only, then run `npm run sync:skills` to copy them to `.claude/skills/`; `check:static` fails if the copy differs ([ADR 0013](docs/adr/0013-mirror-skills-without-symlink.md)).
-- **Global skills:** `modern-web-guidance` (React 19, WCAG 2.2 AA, HTML/SVG sanitization, `@media print`); `security-audit` (Guidance mode for PRs touching import parsing, SVG or `localStorage`; outputs stay outside the repo); engineering skills (`domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents`, `verification-before-completion`).
-- **Archify** (`archify`, `archify-pr`): internal diagrams and PR walkthroughs only; never substitute its styling for `irvantri-standards` tokens. Update checks are off (`ARCHIFY_UPDATE_CHECK_DISABLED=1`, `ARCHIFY_UPDATE_NOTICE_DISABLED=1`), so pin its version (#50).
+- **Global skills:** `modern-web-guidance` (React 19, WCAG 2.2 AA, HTML/SVG sanitization, `@media print`); `security-audit` (Guidance mode for PRs touching import parsing, SVG or `localStorage`; outputs stay outside the repo); engineering skills (`domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents`, `verification-before-completion`). Not pinned yet (#50).
+- **Archify** (`archify`, `archify-pr`): internal diagrams and PR walkthroughs only; never substitute its styling for `irvantri-standards` tokens. Update checks are off (`ARCHIFY_UPDATE_CHECK_DISABLED=1`, `ARCHIFY_UPDATE_NOTICE_DISABLED=1`), so it is pinned: `archify` 3.3.4 and `archify-pr` (3.3), installed 2026-12-04 from archify.si at digests sha256:7607f794… and sha256:49fb4562… (full values in the installer lock file, ~/.agents/.skill-lock.json). Upgrade in its own PR that updates this line.
 - [archify explainer: on-demand]
 - [archify pr: on-demand]
 
