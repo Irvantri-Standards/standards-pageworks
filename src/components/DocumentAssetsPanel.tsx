@@ -295,7 +295,7 @@ export function DocumentAssetsPanel({
               type="button"
               aria-label="Dismiss message"
               onClick={() => setNotice(null)}
-              className={`${FOCUS_RING} inline-flex items-center justify-center w-6 h-6 -mr-1 -mt-0.5 rounded-sm shrink-0 hover:bg-black/5 dark:hover:bg-white/10`}
+              className={`${FOCUS_RING} inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] -mr-1 -mt-0.5 rounded-sm shrink-0 hover:bg-black/5 dark:hover:bg-white/10`}
             >
               <CloseIcon className="w-3.5 h-3.5" />
             </button>
@@ -317,14 +317,14 @@ export function DocumentAssetsPanel({
                 onInsertAssets(selectedEntries);
                 setSelectedIds([]);
               }}
-              className={`${FOCUS_RING} min-h-[30px] px-space-2.5 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap`}
+              className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2.5 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap`}
             >
               {selectedEntries.length === 2 ? 'Insert side-by-side (2)' : 'Insert figure'}
             </button>
             <button
               type="button"
               onClick={() => setSelectedIds([])}
-              className={`${FOCUS_RING} min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
+              className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
             >
               Clear
             </button>
@@ -370,7 +370,7 @@ export function DocumentAssetsPanel({
                       checked={isSelected}
                       disabled={selectionFull}
                       onChange={() => toggleSelect(entry.id)}
-                      className="mt-2.5 w-3.5 h-3.5 shrink-0 rounded-xs border-border-default accent-light-primary dark:accent-dark-primary cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="mt-2.5 w-3.5 h-3.5 shrink-0 rounded-sm border-border-default accent-light-primary dark:accent-dark-primary cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     />
 
                     <div className="w-10 h-10 shrink-0 rounded-sm bg-light-surface border border-border-subtle flex items-center justify-center overflow-hidden p-0.5">
@@ -408,7 +408,7 @@ export function DocumentAssetsPanel({
                                   setRenameError(null);
                                 }
                               }}
-                              className="min-w-0 flex-1 h-7 px-1.5 rounded-xs bg-light-surface dark:bg-dark-surface border border-light-primary dark:border-dark-primary font-code text-code-md text-light-on-surface dark:text-dark-on-surface focus:outline-none"
+                              className="min-w-0 flex-1 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-primary dark:border-dark-primary font-code text-code-md text-light-on-surface dark:text-dark-on-surface focus:outline-none"
                             />
                             <span className="font-code text-[11px] text-text-muted dark:text-dark-on-surface-muted shrink-0">
                               {ext}
@@ -423,7 +423,7 @@ export function DocumentAssetsPanel({
                             <button
                               type="button"
                               onClick={commitRename}
-                              className={`${FOCUS_RING} inline-flex items-center gap-1 px-space-2 h-6 rounded-xs bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-[11px] font-medium`}
+                              className={`${FOCUS_RING} inline-flex items-center gap-1 px-space-2 min-h-space-11 md:min-h-[30px] rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm`}
                             >
                               <CheckIcon className="w-3 h-3" />
                               <span>Save</span>
@@ -434,7 +434,7 @@ export function DocumentAssetsPanel({
                                 setRenamingId(null);
                                 setRenameError(null);
                               }}
-                              className={`${FOCUS_RING} px-space-2 h-6 rounded-xs text-[11px] text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
+                              className={`${FOCUS_RING} px-space-2 min-h-space-11 md:min-h-[30px] rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
                             >
                               Cancel
                             </button>
@@ -449,7 +449,7 @@ export function DocumentAssetsPanel({
                             {entry.id}
                           </p>
                           <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] leading-tight">
-                            <span className="px-1.5 py-0.5 rounded-xs bg-light-surface-muted dark:bg-dark-surface-muted font-code text-light-on-surface dark:text-dark-on-surface">
+                            <span className="px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted font-code text-light-on-surface dark:text-dark-on-surface">
                               {formatLabel}
                             </span>
                             <span className="text-text-muted dark:text-dark-on-surface-muted tabular-nums">
@@ -458,7 +458,7 @@ export function DocumentAssetsPanel({
                             {entry.isRaster && (
                               <span
                                 title="Raster PNG/JPEG blocks Press PDF export (E05 §5.6.2)"
-                                className="px-1.5 py-0.5 rounded-xs bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg"
+                                className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg"
                               >
                                 Digital only
                               </span>
@@ -466,7 +466,7 @@ export function DocumentAssetsPanel({
                             {entry.svgNeedsSanitize && (
                               <span
                                 title={entry.svgIssueSummary || 'SVG requires sanitization (E05 §5.6.4)'}
-                                className="px-1.5 py-0.5 rounded-xs bg-light-danger-bg dark:bg-dark-danger-bg text-light-on-danger-bg dark:text-dark-on-danger-bg"
+                                className="px-1.5 py-0.5 rounded-sm bg-light-danger-bg dark:bg-dark-danger-bg text-light-on-danger-bg dark:text-dark-on-danger-bg"
                               >
                                 Needs sanitize
                               </span>
@@ -488,7 +488,7 @@ export function DocumentAssetsPanel({
                               : 'Switch to a chapter or appendix to insert'
                           }
                           onClick={() => onInsertAssets([entry])}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-35 disabled:cursor-not-allowed transition-colors duration-state-change`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-35 disabled:cursor-not-allowed transition-colors duration-state-change`}
                         >
                           <PlusIcon className="w-4 h-4" />
                         </button>
@@ -515,7 +515,7 @@ export function DocumentAssetsPanel({
                               : rect.bottom + 4;
                             setAssetMenu({ id: entry.id, left, top });
                           }}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change`}
                         >
                           <EllipsisVerticalIcon className="w-4 h-4" />
                         </button>
@@ -526,7 +526,7 @@ export function DocumentAssetsPanel({
                   {/* Where-used chips or Unused pill */}
                   <div className="flex flex-wrap items-center gap-1 pl-[22px]">
                     {entry.usages.length === 0 ? (
-                      <span className="px-1.5 py-0.5 rounded-xs bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] text-text-muted dark:text-dark-on-surface-muted">
+                      <span className="px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] text-text-muted dark:text-dark-on-surface-muted">
                         Unused
                       </span>
                     ) : (
@@ -536,7 +536,7 @@ export function DocumentAssetsPanel({
                           type="button"
                           onClick={() => onJumpToUsage(u.sectionId, u.lineIdx)}
                           title={`Jump to ${u.sectionLabel} (line ${u.lineIdx + 1})`}
-                          className={`${FOCUS_RING} px-1.5 py-0.5 rounded-xs bg-light-surface-tint dark:bg-dark-surface-tint text-[11px] text-light-primary dark:text-dark-primary hover:underline tabular-nums`}
+                          className={`${FOCUS_RING} inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 py-0.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-[11px] text-light-primary dark:text-dark-primary hover:underline tabular-nums`}
                         >
                           {u.sectionLabel}
                           {u.count > 1 ? ` ×${u.count}` : ''}
@@ -568,7 +568,7 @@ export function DocumentAssetsPanel({
             id="btn-assets-clean-unused"
             type="button"
             onClick={onRequestCleanUnused}
-            className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-1.5 min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-status-danger dark:hover:text-dark-danger hover:bg-light-danger-bg/60 dark:hover:bg-dark-danger-bg/50 transition-colors duration-state-change`}
+            className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-1.5 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-status-danger dark:hover:text-dark-danger hover:bg-light-danger-bg/60 dark:hover:bg-dark-danger-bg/50 transition-colors duration-state-change`}
           >
             <TrashIcon className="w-3.5 h-3.5" />
             <span>Clean up unused ({assetIndex.unusedCount})</span>

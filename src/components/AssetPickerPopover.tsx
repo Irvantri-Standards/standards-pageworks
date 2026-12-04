@@ -80,7 +80,7 @@ export function AssetPickerPopover({
         }
       }}
       className={`flex flex-col gap-1 rounded-sm transition-colors duration-state-change ${
-        isDragging ? 'ring-2 ring-dashed ring-light-primary dark:ring-dark-primary bg-light-surface-tint/40 dark:bg-dark-surface-tint/40' : ''
+        isDragging ? 'outline-2 outline-dashed outline-light-primary dark:outline-dark-primary -outline-offset-2 bg-light-surface-tint/40 dark:bg-dark-surface-tint/40' : ''
       }`}
     >
       <div className="flex items-center justify-between gap-space-2 px-space-1 pb-space-1 border-b border-border-subtle dark:border-dark-surface-muted">
@@ -88,7 +88,7 @@ export function AssetPickerPopover({
           id="btn-asset-picker-back"
           type="button"
           onClick={onBack}
-          className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change`}
+          className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change`}
         >
           <ArrowLeftIcon className="w-3.5 h-3.5" />
           <span>Back</span>
@@ -162,7 +162,7 @@ export function AssetPickerPopover({
                       checked={isSelected}
                       disabled={selectionFull}
                       onChange={() => toggleSelect(entry.id)}
-                      className="w-4 h-4 shrink-0 rounded-xs border-border-default accent-light-primary dark:accent-dark-primary cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="w-4 h-4 shrink-0 rounded-sm border-border-default accent-light-primary dark:accent-dark-primary cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     />
                   )}
 
@@ -172,7 +172,7 @@ export function AssetPickerPopover({
                     title={`Insert ${entry.id}`}
                     className={`${FOCUS_RING} flex-1 min-w-0 min-h-space-11 md:min-h-9 flex items-center gap-space-2 text-left rounded-sm`}
                   >
-                    <span className="w-8 h-8 shrink-0 rounded-xs bg-light-surface border border-border-subtle flex items-center justify-center overflow-hidden p-0.5">
+                    <span className="w-8 h-8 shrink-0 rounded-sm bg-light-surface border border-border-subtle flex items-center justify-center overflow-hidden p-0.5">
                       {thumbSrc ? (
                         <img
                           src={thumbSrc}
@@ -202,7 +202,7 @@ export function AssetPickerPopover({
               <button
                 type="button"
                 onClick={() => setSelectedIds([])}
-                className={`${FOCUS_RING} min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
+                className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
               >
                 Clear
               </button>
@@ -210,7 +210,7 @@ export function AssetPickerPopover({
                 id="btn-asset-picker-insert-selected"
                 type="button"
                 onClick={() => onInsertEntries(selectedEntries)}
-                className={`${FOCUS_RING} min-h-[30px] px-space-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover whitespace-nowrap`}
+                className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover whitespace-nowrap`}
               >
                 {selectedEntries.length === 2 ? 'Insert side-by-side (2)' : 'Insert figure'}
               </button>
