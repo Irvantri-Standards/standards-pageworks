@@ -11,7 +11,7 @@
  *   5. No `window.alert` or `window.confirm` calls in `src/` (`window.open` allowed since docs/adr/0012)
  *   6. Lazy-loading invariants: no static imports/re-exports of `pdfFinish`, `workspaceImport`, `DocumentEditor`, or `PresentationEditor`
  *   7. `vite.config.ts` preserves `copy-unbundled-src-assets` and `DISABLE_HMR`
- *   8. `metadata.json` hygiene, pinned bun version (`packageManager` + `setup-bun`), agent instruction shims (`@AGENTS.md`), repo-local skills, and `.claude/skills` mirroring `.agents/skills`
+ *   8. `metadata.json` hygiene, pinned bun version (`packageManager` + `setup-bun`), exact `wrangler` dev dependency, agent instruction shims (`@AGENTS.md`), repo-local skills, and `.claude/skills` mirroring `.agents/skills`
  *   9. Documentation truthfulness: AGENTS.md <= 150 lines, quoted repo paths and relative links exist,
  *      `§N` references resolve, ADR index complete; invalid Tailwind utility guard
  *  10. (Optional `--check-dist`) Gzipped JS budgets: the initial entry (scripts and modulepreloads in
@@ -161,6 +161,10 @@ try {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   if (!/^bun@\d+\.\d+\.\d+$/.test(pkg.packageManager ?? '')) {
     failures.push('[bun-pin] package.json packageManager must be an exact "bun@x.y.z"');
+  }
+  // 8c. Workers Builds deploys with `npx wrangler`, which uses this pin (#71)
+  if (!/^\d+\.\d+\.\d+$/.test(pkg.devDependencies?.wrangler ?? '')) {
+    failures.push('[wrangler-pin] package.json devDependencies.wrangler must be an exact "x.y.z" version');
   }
 } catch (err) {
   failures.push(`[bun-pin] invalid package.json: ${err instanceof Error ? err.message : String(err)}`);
