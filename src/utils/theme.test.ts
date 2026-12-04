@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   THEME_KEY,
   THEME_MODES,
@@ -164,4 +165,12 @@ test('nextThemeMode cycles through all 4 modes and getThemeTooltip labels each m
     const tooltip = getThemeTooltip(mode);
     assert.ok(tooltip.startsWith('Theme: '), `Unexpected tooltip for ${mode}: ${tooltip}`);
   }
+});
+
+test('vendored irvantri-tokens.css keeps OS dark mode from overriding the Irvantri theme (D01 §5.2.3, B02 §5.8)', () => {
+  const css = readFileSync(new URL('../styles/irvantri-tokens.css', import.meta.url), 'utf8');
+  const media = css.match(/@media \(prefers-color-scheme: dark\)\s*\{\s*([^{]+?)\s*\{/);
+  assert.ok(media, 'Expected an @media (prefers-color-scheme: dark) block in irvantri-tokens.css');
+  assert.equal(media[1], ':root:not([data-theme="light"]):not([data-theme="irvantri"])');
+  assert.match(css, /\[data-theme="irvantri"\]\s*\{/);
 });
