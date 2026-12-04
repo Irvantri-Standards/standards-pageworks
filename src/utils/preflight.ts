@@ -2,7 +2,7 @@ import { getCoverLengthIssues, getWaiverIssues } from './coverFields';
 import { buildCrossReferenceIndex } from './crossReferences';
 import { isValidCalendarIsoDate } from './dateRules';
 import { auditSvgFigureSrc, summarizeDiagramSvgIssues } from './diagramSvg';
-import { classifyFigureSrc, parseFigureLine } from './figures';
+import { classifyFigureSrc, parseFigureLine, resolveFigureSrc } from './figures';
 import {
   evaluateTableFit,
   ExpandedA4Page,
@@ -13,6 +13,7 @@ import {
   DistributionRow,
   DocumentCover,
   DocumentSection,
+  FigureAssetMap,
   PreflightIssue,
   PresentationDraft,
   RevisionRow,
@@ -133,12 +134,13 @@ export function runDocumentPreflight(params: {
   revisionRows: RevisionRow[];
   distIncludePdf: boolean;
   revIncludePdf: boolean;
+  assets?: FigureAssetMap;
 }): {
   sectionsWithChecks: DocumentSection[];
   allIssues: GlobalPreflightIssue[];
   missingApprover: boolean;
 } {
-  const { cover, sections, distributionRows, revisionRows, distIncludePdf, revIncludePdf } =
+  const { cover, sections, distributionRows, revisionRows, distIncludePdf, revIncludePdf, assets } =
     params;
 
   const covTitle = (cover['cov-title'] || '').trim();
@@ -462,7 +464,7 @@ export function runDocumentPreflight(params: {
           finalizeTableCheck(tableEndLine);
         }
 
-        const parsedFig = parseFigureLine(line);
+        const parsedFig = parseFigureLine(line, assets);
         if (parsedFig?.tooManyImages) {
           items.push({
             msg: `Figure on line ${i + 1} contains ${parsedFig.items.length} images; at most 2 side-by-side images are permitted per figure.`,
@@ -473,7 +475,7 @@ export function runDocumentPreflight(params: {
         for (const imgM of line.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)) {
           const alt = imgM[1].trim();
           const src = imgM[2].trim().split(/\s+/)[0];
-          const cls = classifyFigureSrc(src);
+          const cls = classifyFigureSrc(src, assets);
           if (!alt) {
             items.push({
               msg: `Figure "${src}" is missing alternative text (alt).`,
@@ -481,7 +483,13 @@ export function runDocumentPreflight(params: {
               lineIdx: i,
             });
           }
-          if (cls.format === 'remote') {
+          if (cls.format === 'missing') {
+            items.push({
+              msg: `Embedded figure asset "${src}" was not found in this document; re-embed the image or fix the reference.`,
+              standard: 'E05 §5.6.2',
+              lineIdx: i,
+            });
+          } else if (cls.format === 'remote') {
             items.push({
               msg: `Remote image URL "${src}" is forbidden; embed PNG, JPEG, or SVG locally.`,
               standard: 'E05 §5.6.2',
@@ -500,7 +508,8 @@ export function runDocumentPreflight(params: {
               lineIdx: i,
             });
           } else if (cls.format === 'svg') {
-            const svgAudit = auditSvgFigureSrc(src);
+            const resolvedSrc = resolveFigureSrc(src, assets);
+            const svgAudit = resolvedSrc ? auditSvgFigureSrc(resolvedSrc) : null;
             if (svgAudit && !svgAudit.ok) {
               const summary = summarizeDiagramSvgIssues(svgAudit.issues);
               items.push({

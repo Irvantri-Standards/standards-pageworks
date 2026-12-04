@@ -85,6 +85,9 @@ export interface BackpageSettings {
   includeColophon: boolean;
 }
 
+/** Embedded figure/diagram data URIs keyed by clean asset ID (referenced as `asset:<id>`). */
+export type FigureAssetMap = Record<string, string>;
+
 export interface FormalDocumentDraft {
   docId: string;
   createdAt: string;
@@ -98,6 +101,7 @@ export interface FormalDocumentDraft {
   revIncludePdf?: boolean;
   contentsSettings?: ContentsSettings;
   backpageSettings?: BackpageSettings;
+  assets?: FigureAssetMap;
 }
 
 export type SlideLayoutKind =

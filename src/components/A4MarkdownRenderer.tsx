@@ -7,9 +7,10 @@ import {
   resolveCrossReference,
   SliceRenderCounters,
 } from '../utils/crossReferences';
+import { FigureAssetMap } from '../types/pageworks';
 import { tokenizeInlineMarkdown } from '../utils/markdownInline';
 import { getRenderableFigureSrc } from '../utils/diagramSvg';
-import { parseFigureLine } from '../utils/figures';
+import { parseFigureLine, resolveFigureSrc } from '../utils/figures';
 import {
   LandscapeTableBlock,
   mapTableSourceLines,
@@ -246,6 +247,8 @@ export function renderMarkdownToA4Nodes(
     trackLines?: boolean;
     /** The first table continues one from the previous page (no caption, no new number). */
     continuesTable?: boolean;
+    /** Embedded figure data URIs referenced by `asset:<id>` Markdown links. */
+    assets?: FigureAssetMap;
   }
 ): React.ReactNode[] {
   const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
@@ -508,7 +511,7 @@ export function renderMarkdownToA4Nodes(
       continue;
     }
 
-    const figBlock = parseFigureLine(trimmed);
+    const figBlock = parseFigureLine(trimmed, options?.assets);
     if (figBlock) {
       figureCounter += 1;
       const figLabel = appendixLetter ? `Figure ${appendixLetter}${figureCounter}` : `Figure ${figureCounter}`;
@@ -522,10 +525,13 @@ export function renderMarkdownToA4Nodes(
           ? `${figBlock.items[0]?.alt || 'Left'} and ${figBlock.items[1]?.alt || 'Right'}`
           : figBlock.items[0]?.alt || '');
       // E05 §5.6.4: embedded SVGs render only in their stripped (safe) form in preview and print.
+      const resolveRenderable = (item: (typeof figBlock.items)[number]) => {
+        if (!item.isAllowed) return null;
+        const resolved = resolveFigureSrc(item.src, options?.assets);
+        return resolved ? getRenderableFigureSrc(resolved) : null;
+      };
       const singleFigureSrc =
-        figBlock.items.length === 1 && figBlock.items[0].isAllowed
-          ? getRenderableFigureSrc(figBlock.items[0].src)
-          : null;
+        figBlock.items.length === 1 ? resolveRenderable(figBlock.items[0]) : null;
 
       nodes.push(
         <figure
@@ -542,14 +548,16 @@ export function renderMarkdownToA4Nodes(
           ) : figBlock.items.length === 2 ? (
             <div className="imgs">
               {figBlock.items.map((item, idx) => {
-                const renderSrc = item.isAllowed ? getRenderableFigureSrc(item.src) : null;
+                const renderSrc = resolveRenderable(item);
                 return (
                   <div key={idx}>
                     {renderSrc ? (
                       <img src={renderSrc} alt={item.alt || `Embedded figure (${idx === 0 ? 'a' : 'b'})`} />
                     ) : (
                       <div className="pw-doc-blocked">
-                        Figure blocked ({item.isAllowed ? 'E05 §5.6.4' : 'E05 §5.6.2'}): {item.alt || item.src}
+                        {item.format === 'missing'
+                          ? `Figure asset not found (E05 §5.6.2): ${item.src}`
+                          : `Figure blocked (${item.isAllowed ? 'E05 §5.6.4' : 'E05 §5.6.2'}): ${item.alt || item.src}`}
                       </div>
                     )}
                     <div className="sub">
@@ -563,8 +571,11 @@ export function renderMarkdownToA4Nodes(
             <img src={singleFigureSrc} alt={figBlock.items[0].alt || 'Embedded figure'} />
           ) : (
             <div className="pw-doc-blocked">
-              Figure blocked ({figBlock.items[0]?.isAllowed ? 'E05 §5.6.4' : 'E05 §5.6.2'}):{' '}
-              {figBlock.items[0]?.alt || figBlock.items[0]?.src}
+              {figBlock.items[0]?.format === 'missing'
+                ? `Figure asset not found (E05 §5.6.2): ${figBlock.items[0].src}`
+                : `Figure blocked (${figBlock.items[0]?.isAllowed ? 'E05 §5.6.4' : 'E05 §5.6.2'}): ${
+                    figBlock.items[0]?.alt || figBlock.items[0]?.src
+                  }`}
             </div>
           )}
           {captionText && (

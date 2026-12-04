@@ -1,9 +1,11 @@
 import { EMPTY_MARK } from './coverFields';
+import { expandFigureAssetsForMarkdownExport, pruneUnusedFigureAssets } from './figures';
 import {
   BackpageSettings,
   DistributionRow,
   DocumentCover,
   DocumentSection,
+  FigureAssetMap,
   FormalDocumentDraft,
   RevisionRow,
 } from '../types/pageworks';
@@ -85,6 +87,7 @@ export function buildFormalDocumentMarkdown(params: {
   backpageSettings?: BackpageSettings;
   distIncludePdf?: boolean;
   revIncludePdf?: boolean;
+  assets?: FigureAssetMap;
 }): string {
   const {
     cover,
@@ -94,6 +97,7 @@ export function buildFormalDocumentMarkdown(params: {
     backpageSettings,
     distIncludePdf,
     revIncludePdf,
+    assets,
   } = params;
   const title = (cover['cov-title'] || '').trim() || EMPTY_MARK;
   const subtitle = (cover['cov-subtitle'] || '').trim();
@@ -129,10 +133,16 @@ export function buildFormalDocumentMarkdown(params: {
     backpageIncludePdf: backpageSettings?.includeInPdf,
   });
 
+  const exportedDefinitions = new Map<string, string>();
+
   for (const sec of printable) {
     if (sec.type === 'prose') {
       const heading = sec.num ? `${sec.num}. ${sec.label}` : sec.label;
-      lines.push(`## ${heading}`, '', (sec.body || '').trim(), '');
+      const expanded = expandFigureAssetsForMarkdownExport((sec.body || '').trim(), assets);
+      expanded.definitions.forEach((uri, id) => {
+        if (!exportedDefinitions.has(id)) exportedDefinitions.set(id, uri);
+      });
+      lines.push(`## ${heading}`, '', expanded.markdown, '');
     } else if (sec.type === 'distribution' && distributionRows.length > 0) {
       lines.push(
         `## ${sec.label}`,
@@ -161,6 +171,14 @@ export function buildFormalDocumentMarkdown(params: {
     }
   }
 
+  if (exportedDefinitions.size > 0) {
+    lines.push(
+      '',
+      ...Array.from(exportedDefinitions.entries()).map(([id, uri]) => `[${id}]: ${uri}`),
+      ''
+    );
+  }
+
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 }
 
@@ -168,9 +186,12 @@ export function buildDraftExportPayload(
   draft: FormalDocumentDraft,
   backpageSettings?: BackpageSettings
 ): FormalDocumentDraft {
+  const prunedAssets = pruneUnusedFigureAssets(draft.sections, draft.assets);
+  const { assets: _ignored, ...rest } = draft;
   return {
-    ...draft,
+    ...rest,
     backpageSettings: backpageSettings ?? draft.backpageSettings,
+    ...(prunedAssets ? { assets: prunedAssets } : {}),
   };
 }
 

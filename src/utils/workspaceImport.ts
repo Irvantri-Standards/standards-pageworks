@@ -1,4 +1,5 @@
 import { FormalDocumentDraft, PresentationDraft, WorkspaceItem } from '../types/pageworks';
+import { extractInlineFiguresFromMarkdown, sanitizeFigureAssetMap } from './figures';
 import {
   createDefaultCover,
   createDefaultDistributionRows,
@@ -96,6 +97,7 @@ function normalizeImportedWorkspaceItem(
       draft: {
         ...docDraft,
         docId: newDocId,
+        assets: sanitizeFigureAssetMap(docDraft.assets),
         distributionRows: Array.isArray(docDraft.distributionRows)
           ? docDraft.distributionRows
           : createDefaultDistributionRows(),
@@ -217,6 +219,7 @@ export async function parseImportedFilesDetailed(
           draft: {
             ...docDraft,
             docId: newDocId,
+            assets: sanitizeFigureAssetMap(docDraft.assets),
             distributionRows: Array.isArray(docDraft.distributionRows)
               ? docDraft.distributionRows
               : createDefaultDistributionRows(),
@@ -289,6 +292,7 @@ export async function parseImportedFilesDetailed(
       let title = nameNoExt;
       const m = /^#\s+(.+)$/m.exec(text);
       if (m) title = m[1].trim();
+      const extracted = extractInlineFiguresFromMarkdown(text.trim());
       const docId = `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
       imported.push({
         id: docId,
@@ -318,13 +322,14 @@ export async function parseImportedFilesDetailed(
               num: '1',
               label: title,
               type: 'prose',
-              body: text.trim() || '**1.1.1** Imported content.',
+              body: extracted.markdown || '**1.1.1** Imported content.',
             },
             { id: 'history', group: 'back', label: 'Revision history', type: 'revisions', body: '' },
             { id: 'backpage', group: 'back', label: 'Back page', type: 'backpage', body: '' },
           ],
           distributionRows: createDefaultDistributionRows(),
           revisionRows: createDefaultRevisionRows(),
+          ...(extracted.assets ? { assets: extracted.assets } : {}),
         },
       });
       seq += 1;

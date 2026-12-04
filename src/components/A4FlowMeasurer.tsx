@@ -5,6 +5,7 @@ import {
   DistributionRow,
   DocumentCover,
   DocumentSection,
+  FigureAssetMap,
   RevisionRow,
 } from '../types/pageworks';
 import { buildCrossReferenceIndex } from '../utils/crossReferences';
@@ -25,6 +26,7 @@ interface A4FlowMeasurerProps {
   distributionRows: DistributionRow[];
   revisionRows: RevisionRow[];
   backpageSettings: BackpageSettings;
+  assets?: FigureAssetMap;
   onFlow: (flow: DocumentFlow) => void;
   /** E01 §5.5.5: reports whether the cover title block and metadata panel fit their boxes. */
   onCoverFit?: (fit: CoverFit) => void;
@@ -85,6 +87,7 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
   const cover = useDeferredValue(props.cover);
   const distributionRows = useDeferredValue(props.distributionRows);
   const revisionRows = useDeferredValue(props.revisionRows);
+  const assets = useDeferredValue(props.assets);
   const { backpageSettings, onFlow, onCoverFit } = props;
   const rootRef = useRef<HTMLDivElement>(null);
   const lastSent = useRef<string>('[]');
@@ -167,7 +170,7 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
       ro?.disconnect();
       fonts?.removeEventListener?.('loadingdone', schedule);
     };
-  }, [measured, coverSec, xrefIndex, cover, distributionRows, revisionRows, backpageSettings, onFlow, onCoverFit]);
+  }, [measured, coverSec, xrefIndex, cover, distributionRows, revisionRows, backpageSettings, assets, onFlow, onCoverFit]);
 
   if (typeof document === 'undefined') return null;
   return createPortal(
@@ -183,6 +186,7 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
                 distributionRows={distributionRows}
                 revisionRows={revisionRows}
                 backpageSettings={backpageSettings}
+                assets={assets}
               />
             </div>
           </div>
@@ -203,6 +207,7 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
               distributionRows={distributionRows}
               revisionRows={revisionRows}
               backpageSettings={backpageSettings}
+              assets={assets}
               pageSlice={page.slice}
               pageKey={page.pageKey}
               expandedPages={basePages}

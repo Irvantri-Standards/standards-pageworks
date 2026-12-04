@@ -257,8 +257,8 @@ export function ExportDialog({
         uniqueSections.push(page.sec);
       }
     }
-    return findRasterFiguresInSections(uniqueSections);
-  }, [scopeComputation.printPages]);
+    return findRasterFiguresInSections(uniqueSections, draft?.assets);
+  }, [scopeComputation.printPages, draft?.assets]);
   const hasRasterFigures = rasterFigures.length > 0;
   const pressBlocked = digitalBlocked || !isApproved || hasRasterFigures;
 
@@ -356,6 +356,7 @@ export function ExportDialog({
       backpageSettings,
       distIncludePdf: draft?.distIncludePdf,
       revIncludePdf: draft?.revIncludePdf,
+      assets: draft?.assets,
     });
     const filename = `${fileStem}.md`;
     downloadTextFile(md, filename, 'text/markdown;charset=utf-8');
@@ -771,6 +772,7 @@ export function ExportDialog({
                           distributionRows={distributionRows}
                           revisionRows={revisionRows}
                           backpageSettings={backpageSettings}
+                          assets={draft?.assets}
                           pageSlice={previewPage.slice}
                           pageKey={previewPage.pageKey}
                           expandedPages={expandedPrintablePages}
@@ -848,6 +850,7 @@ export function ExportDialog({
               distributionRows={distributionRows}
               revisionRows={revisionRows}
               backpageSettings={backpageSettings}
+              assets={draft?.assets}
               pageSlice={page.slice}
               pageKey={page.pageKey}
               expandedPages={expandedPrintablePages}

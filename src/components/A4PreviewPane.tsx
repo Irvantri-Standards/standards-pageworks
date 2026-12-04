@@ -5,6 +5,7 @@ import {
   DistributionRow,
   DocumentCover,
   DocumentSection,
+  FigureAssetMap,
   RevisionRow,
 } from '../types/pageworks';
 import { buildCrossReferenceIndex } from '../utils/crossReferences';
@@ -32,6 +33,7 @@ interface A4PreviewPaneProps {
   distIncludePdf: boolean;
   revIncludePdf: boolean;
   backpageSettings: BackpageSettings;
+  assets?: FigureAssetMap;
   previewMode: PreviewMode;
   onChangePreviewMode: (mode: PreviewMode) => void;
   previewZoom: number;
@@ -71,6 +73,7 @@ export function A4PreviewPane({
   distIncludePdf,
   revIncludePdf,
   backpageSettings,
+  assets,
   previewMode,
   onChangePreviewMode,
   previewZoom,
@@ -198,6 +201,7 @@ export function A4PreviewPane({
             distributionRows={distributionRows}
             revisionRows={revisionRows}
             backpageSettings={backpageSettings}
+            assets={assets}
             pageSlice={slice}
             pageKey={pageKey}
             expandedPages={expandedPages}

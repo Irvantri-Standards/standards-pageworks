@@ -19,7 +19,7 @@ import {
   stripMarkdownSyntaxForWords,
 } from '../utils/preflight';
 import {
-  applyBodyLineFix,
+  applyDraftLineFix,
   ChapterAction,
   duplicateChapterAt,
   getChapterIndices,
@@ -31,6 +31,10 @@ import {
   removeSection,
   reorderSections,
 } from '../utils/documentSections';
+import {
+  extractInlineFiguresFromDraft,
+  pruneUnusedFigureAssets,
+} from '../utils/figures';
 import { formatTimestamp, saveActiveFormalDraft } from '../utils/storage';
 import { getPrintableSections } from '../utils/exportFiles';
 import { DocumentFlow, expandSectionsToA4Pages } from '../utils/markdownTable';
@@ -79,7 +83,9 @@ export function DocumentEditor({
   onCycleTheme,
   onRequestConfirm,
 }: DocumentEditorProps) {
-  const [draft, setDraft] = useState<FormalDocumentDraft>(initialDraft);
+  const [draft, setDraft] = useState<FormalDocumentDraft>(
+    () => extractInlineFiguresFromDraft(initialDraft).draft
+  );
   const [outlineWidth, setOutlineWidth] = useState(228);
   const [pagesWidth, setPagesWidth] = useState(352);
   const [outlineAutoHide, setOutlineAutoHide] = useState(false);
@@ -101,7 +107,7 @@ export function DocumentEditor({
 
   useEffect(() => {
     skipNextSyncRef.current = true;
-    setDraft(initialDraft);
+    setDraft(extractInlineFiguresFromDraft(initialDraft).draft);
   }, [initialDraft.docId]);
 
   useEffect(() => {
@@ -123,6 +129,27 @@ export function DocumentEditor({
       ...updater(prev),
       updatedAt: new Date().toISOString(),
     }));
+  };
+
+  // Reclaim orphaned figure assets when leaving the editor (cut/paste & undo are complete)
+  const flushPrunedAssetsBeforeExit = () => {
+    const pruned = pruneUnusedFigureAssets(draft.sections, draft.assets);
+    if (pruned !== draft.assets) {
+      const { assets: _ignored, ...rest } = draft;
+      const nextDraft: FormalDocumentDraft = pruned ? { ...rest, assets: pruned } : rest;
+      const updatedLib = saveActiveFormalDraft(nextDraft, { touchUpdatedAt: false });
+      onUpdateLibraryItems(updatedLib);
+    }
+  };
+
+  const handleBackHome = () => {
+    flushPrunedAssetsBeforeExit();
+    onBackHome();
+  };
+
+  const handleSwitchLibraryItem = (item: WorkspaceItem) => {
+    flushPrunedAssetsBeforeExit();
+    onSwitchLibraryItem(item);
   };
 
   // Global keyboard shortcut: Cmd/Ctrl + K & Escape to close compact drawer
@@ -170,12 +197,14 @@ export function DocumentEditor({
         revisionRows: draft.revisionRows,
         distIncludePdf,
         revIncludePdf,
+        assets: draft.assets,
       }),
     [
       draft.cover,
       draft.sections,
       draft.distributionRows,
       draft.revisionRows,
+      draft.assets,
       distIncludePdf,
       revIncludePdf,
     ]
@@ -275,7 +304,14 @@ export function DocumentEditor({
         onConfirm: () => {
           updateDraft((prev) => {
             const result = removeSection(prev.sections, chapterId, prev.activeId);
-            return result ? { ...prev, ...result } : prev;
+            if (!result) return prev;
+            const prunedAssets = pruneUnusedFigureAssets(result.sections, prev.assets);
+            const { assets: _ignored, ...rest } = prev;
+            return {
+              ...rest,
+              ...result,
+              ...(prunedAssets ? { assets: prunedAssets } : {}),
+            };
           });
         },
       });
@@ -316,12 +352,20 @@ export function DocumentEditor({
     }
 
     if (isBodyLineFix(item)) {
-      updateDraft((prev) => ({
-        ...prev,
-        sections: prev.sections.map((s) =>
-          s.id === sec.id ? { ...s, body: applyBodyLineFix(s.body, item) } : s
-        ),
-      }));
+      updateDraft((prev) => {
+        let nextAssets = prev.assets;
+        const nextSections = prev.sections.map((s) => {
+          if (s.id !== sec.id) return s;
+          const fixed = applyDraftLineFix(s.body, nextAssets, item);
+          nextAssets = fixed.assets;
+          return { ...s, body: fixed.body };
+        });
+        return {
+          ...prev,
+          sections: nextSections,
+          ...(nextAssets ? { assets: nextAssets } : {}),
+        };
+      });
       return;
     }
 
@@ -404,7 +448,7 @@ export function DocumentEditor({
         docStatus={docStatus}
         totalChecks={totalChecks}
         themeMode={themeMode}
-        onBackHome={onBackHome}
+        onBackHome={handleBackHome}
         onOpenCover={() => selectSection('cover')}
         onOpenPalette={() => setPaletteOpen(true)}
         onCycleTheme={onCycleTheme}
@@ -559,12 +603,14 @@ export function DocumentEditor({
               onChangeBackpageSettings={(next) =>
                 updateDraft((prev) => ({ ...prev, backpageSettings: next }))
               }
-              onChangeProseBody={(body) =>
+              assets={draft.assets}
+              onChangeProseBody={(body, nextAssets) =>
                 updateDraft((prev) => ({
                   ...prev,
                   sections: prev.sections.map((s) =>
                     s.id === activeSec.id ? { ...s, body } : s
                   ),
+                  ...(nextAssets !== undefined ? { assets: nextAssets } : {}),
                 }))
               }
               showLineNumbers={showLineNumbers}
@@ -596,6 +642,7 @@ export function DocumentEditor({
           distIncludePdf={distIncludePdf}
           revIncludePdf={revIncludePdf}
           backpageSettings={backpageSettings}
+          assets={draft.assets}
           previewMode={previewMode}
           onChangePreviewMode={setPreviewMode}
           previewZoom={previewZoom}
@@ -647,6 +694,7 @@ export function DocumentEditor({
         distributionRows={draft.distributionRows}
         revisionRows={draft.revisionRows}
         backpageSettings={backpageSettings}
+        assets={draft.assets}
         onFlow={setFlow}
         onCoverFit={setCoverFit}
       />
@@ -669,7 +717,7 @@ export function DocumentEditor({
         libraryItems={libraryItems}
         currentDocId={draft.docId}
         currentCode={docCode}
-        onSwitchLibraryItem={onSwitchLibraryItem}
+        onSwitchLibraryItem={handleSwitchLibraryItem}
       />
 
       <ExportDialog

@@ -6,6 +6,7 @@ import {
   DistributionRow,
   DocumentCover,
   DocumentSection,
+  FigureAssetMap,
   RevisionRow,
 } from '../types/pageworks';
 import { DocumentCoverPanel } from './DocumentCoverPanel';
@@ -19,7 +20,9 @@ import {
   buildFigureMarkdown,
   deriveAltFromFilename,
   estimateBase64DataUriChars,
+  extractInlineFiguresFromMarkdown,
   MAX_FIGURE_IMAGES,
+  registerFigureAsset,
   validateFigureFile,
 } from '../utils/figures';
 import { checkLocalStorageBudgetForChars } from '../utils/storage';
@@ -62,7 +65,8 @@ interface DocumentSectionPanelsProps {
   onChangeContentsSettings: (next: ContentsSettings) => void;
   backpageSettings: BackpageSettings;
   onChangeBackpageSettings: (next: BackpageSettings) => void;
-  onChangeProseBody: (body: string) => void;
+  assets?: FigureAssetMap;
+  onChangeProseBody: (body: string, nextAssets?: FigureAssetMap) => void;
   showLineNumbers: boolean;
   autoWrap: boolean;
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
@@ -96,6 +100,7 @@ export function DocumentSectionPanels({
   onChangeContentsSettings,
   backpageSettings,
   onChangeBackpageSettings,
+  assets,
   onChangeProseBody,
   showLineNumbers,
   autoWrap,
@@ -312,11 +317,11 @@ export function DocumentSectionPanels({
     });
   };
 
-  const insertRawMarkdownBlock = (snippet: string) => {
+  const insertRawMarkdownBlock = (snippet: string, nextAssets?: FigureAssetMap) => {
     const ta = textareaRef.current;
     if (!ta) {
       const prev = activeSection.body || '';
-      onChangeProseBody(prev ? `${prev}\n\n${snippet}` : snippet);
+      onChangeProseBody(prev ? `${prev}\n\n${snippet}` : snippet, nextAssets);
       return;
     }
     let nextValue = ta.value;
@@ -340,7 +345,7 @@ export function DocumentSectionPanels({
       nextValue = before + insertText + after;
       nextCursorPos = before.length + insertText.length;
     }
-    onChangeProseBody(nextValue);
+    onChangeProseBody(nextValue, nextAssets);
     setSlashOpen(false);
     setSlashCharIndex(-1);
     requestAnimationFrame(() => {
@@ -376,10 +381,11 @@ export function DocumentSectionPanels({
     }
     try {
       const readFile = (f: File) =>
-        new Promise<{ alt: string; dataUri: string }>((resolve, reject) => {
+        new Promise<{ name: string; alt: string; dataUri: string }>((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () =>
             resolve({
+              name: f.name,
               alt: deriveAltFromFilename(f.name),
               dataUri: String(reader.result || ''),
             });
@@ -387,8 +393,19 @@ export function DocumentSectionPanels({
           reader.readAsDataURL(f);
         });
       const encoded = await Promise.all(files.map(readFile));
-      const md = buildFigureMarkdown(encoded);
-      insertRawMarkdownBlock(md);
+      let nextAssets = assets;
+      const refs = encoded.map((item) => {
+        const reg = registerFigureAsset({
+          name: item.name,
+          alt: item.alt,
+          dataUri: item.dataUri,
+          assets: nextAssets,
+        });
+        nextAssets = reg.assets;
+        return { alt: item.alt, dataUri: reg.ref };
+      });
+      const md = buildFigureMarkdown(refs);
+      insertRawMarkdownBlock(md, nextAssets);
     } catch {
       setFigureError('Could not read the selected image file. Please try again.');
     }
@@ -423,10 +440,15 @@ export function DocumentSectionPanels({
         setFigureError(budgetCheck.error || 'Not enough offline browser storage to embed diagram.');
         return;
       }
-      const md = buildFigureMarkdown([
-        { alt: deriveAltFromFilename(file.name), dataUri },
-      ]);
-      insertRawMarkdownBlock(md);
+      const alt = deriveAltFromFilename(file.name);
+      const reg = registerFigureAsset({
+        name: file.name,
+        alt,
+        dataUri,
+        assets,
+      });
+      const md = buildFigureMarkdown([{ alt, dataUri: reg.ref }]);
+      insertRawMarkdownBlock(md, reg.assets);
       if (preset.issues.length > 0) {
         setDiagramNotice(
           `Diagram preset applied to "${file.name}". Removed ${summarizeDiagramSvgIssues(preset.issues)} (E05 §5.6.4); review the figure in the preview.`
@@ -653,12 +675,21 @@ export function DocumentSectionPanels({
             wrap={autoWrap ? 'soft' : 'off'}
             value={activeSection.body}
             onChange={(e) => {
-              const val = e.target.value;
-              onChangeProseBody(val);
+              const rawVal = e.target.value;
+              const extracted = /data:image\//i.test(rawVal)
+                ? extractInlineFiguresFromMarkdown(rawVal, assets)
+                : null;
+              const val = extracted && extracted.extractedCount > 0 ? extracted.markdown : rawVal;
+              if (extracted && extracted.extractedCount > 0) {
+                onChangeProseBody(val, extracted.assets);
+              } else {
+                onChangeProseBody(val);
+              }
               const ta = e.target;
               const pos = ta.selectionStart || 0;
               const nativeEvt = e.nativeEvent as InputEvent;
               const justTypedSlash =
+                (!extracted || extracted.extractedCount === 0) &&
                 pos > 0 &&
                 val[pos - 1] === '/' &&
                 (nativeEvt.data === '/' || nativeEvt.inputType === 'insertText') &&

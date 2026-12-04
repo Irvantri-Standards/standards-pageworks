@@ -3,6 +3,7 @@ import {
   DistributionRow,
   DocumentCover,
   DocumentSection,
+  FigureAssetMap,
   RevisionRow,
 } from '../types/pageworks';
 import { ContentsRow, getContentsRows, getCopyrightLine, getCoverMetaFields } from '../utils/documentFrame';
@@ -27,6 +28,7 @@ export function A4SheetContent({
   distributionRows,
   revisionRows,
   backpageSettings,
+  assets,
   pageSlice,
   pageKey,
   expandedPages,
@@ -41,6 +43,7 @@ export function A4SheetContent({
   distributionRows: DistributionRow[];
   revisionRows: RevisionRow[];
   backpageSettings: BackpageSettings;
+  assets?: FigureAssetMap;
   pageSlice?: ExpandedA4Page['slice'];
   pageKey?: string;
   expandedPages?: ExpandedA4Page[];
@@ -130,6 +133,7 @@ export function A4SheetContent({
           sliceCounters,
           trackLines,
           continuesTable: pageSlice?.kind === 'prose' && pageSlice.continuesTable,
+          assets,
         })}
       </>
     );

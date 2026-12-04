@@ -5,11 +5,17 @@ import {
   classifyFigureSrc,
   computeRasterDisplayWidthMm,
   deriveAltFromFilename,
+  expandFigureAssetsForMarkdownExport,
+  extractInlineFiguresFromDraft,
+  extractInlineFiguresFromMarkdown,
   findRasterFiguresInSections,
   parseFigureLine,
+  pruneUnusedFigureAssets,
+  registerFigureAsset,
+  resolveFigureSrc,
   validateFigureFile,
 } from './figures';
-import { DocumentSection } from '../types/pageworks';
+import { DocumentSection, FormalDocumentDraft } from '../types/pageworks';
 
 test('validateFigureFile allows PNG, JPEG, and SVG under 2 MB', () => {
   assert.equal(validateFigureFile({ name: 'chart.png', type: 'image/png', size: 1200 }).ok, true);
@@ -116,4 +122,179 @@ test('findRasterFiguresInSections detects PNG/JPEG but ignores vector SVG (E05 Â
   assert.equal(rasters.length, 1);
   assert.equal(rasters[0].alt, 'Photo');
   assert.equal(rasters[0].sectionLabel, 'Chapter 1');
+});
+
+test('registerFigureAsset generates compact readable IDs, deduplicates identical URIs, and disambiguates collisions', () => {
+  const pngA = 'data:image/png;base64,AAAA';
+  const pngB = 'data:image/png;base64,BBBB';
+  const first = registerFigureAsset({
+    name: 'Code Generated Image (1).png',
+    alt: 'Code Generated Image (1)',
+    dataUri: pngA,
+  });
+  assert.equal(first.assetId, 'code-generated-image-1.png');
+  assert.equal(first.ref, 'asset:code-generated-image-1.png');
+  assert.equal(first.reused, false);
+  assert.equal(first.assets['code-generated-image-1.png'], pngA);
+
+  // Exact same data URI reuses existing asset ID
+  const dup = registerFigureAsset({
+    name: 'Another Name.png',
+    dataUri: pngA,
+    assets: first.assets,
+  });
+  assert.equal(dup.assetId, 'code-generated-image-1.png');
+  assert.equal(dup.reused, true);
+  assert.equal(dup.assets, first.assets);
+
+  // Different content with same name receives -2 suffix
+  const second = registerFigureAsset({
+    name: 'Code Generated Image (1).png',
+    dataUri: pngB,
+    assets: first.assets,
+  });
+  assert.equal(second.assetId, 'code-generated-image-1-2.png');
+  assert.equal(second.ref, 'asset:code-generated-image-1-2.png');
+  assert.equal(second.assets['code-generated-image-1-2.png'], pngB);
+});
+
+test('asset:<id> references resolve, classify, and enforce Press PDF raster blocking', () => {
+  const assets = {
+    'diagram.svg': 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
+    'photo.png': 'data:image/png;base64,AAAA',
+  };
+  assert.equal(resolveFigureSrc('asset:photo.png', assets), assets['photo.png']);
+  assert.equal(resolveFigureSrc('asset:missing.png', assets), null);
+  assert.equal(resolveFigureSrc('data:image/png;base64,AAAA', assets), 'data:image/png;base64,AAAA');
+
+  assert.deepEqual(classifyFigureSrc('asset:diagram.svg', assets), {
+    format: 'svg',
+    isAllowed: true,
+    isRaster: false,
+  });
+  assert.deepEqual(classifyFigureSrc('asset:photo.png', assets), {
+    format: 'png',
+    isAllowed: true,
+    isRaster: true,
+  });
+  assert.deepEqual(classifyFigureSrc('asset:missing.png', assets), {
+    format: 'missing',
+    isAllowed: false,
+    isRaster: false,
+  });
+
+  const sections: DocumentSection[] = [
+    {
+      id: 'sec-1',
+      label: 'Design',
+      num: '1',
+      type: 'prose',
+      group: 'chapters',
+      body: '![Vector](asset:diagram.svg)\nFigure: Vector\n\n![Photo](asset:photo.png)\nFigure: Photo',
+    },
+  ];
+  const rasters = findRasterFiguresInSections(sections, assets);
+  assert.equal(rasters.length, 1);
+  assert.equal(rasters[0].alt, 'Photo');
+});
+
+test('extractInlineFiguresFromMarkdown hoists inline and reference data URIs while preserving code fences', () => {
+  const pngA = 'data:image/png;base64,iVBORw0KGgo=';
+  const svgA = 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=';
+  const input = [
+    'Intro text.',
+    '',
+    `![Code Generated Image (1)](${pngA}) {#fig-gen}`,
+    'Figure: Code Generated Image (1)',
+    '',
+    '![Architecture][arch-diagram]',
+    'Figure: Architecture',
+    '',
+    '```markdown',
+    `![Example](${pngA})`,
+    '```',
+    '',
+    `[arch-diagram]: ${svgA}`,
+  ].join('\n');
+
+  const extracted = extractInlineFiguresFromMarkdown(input);
+  assert.equal(extracted.extractedCount, 2);
+  assert.ok(extracted.assets);
+  assert.equal(extracted.assets['code-generated-image-1.png'], pngA);
+  assert.equal(extracted.assets['arch-diagram.svg'], svgA);
+  assert.match(extracted.markdown, /!\[Code Generated Image \(1\)\]\(asset:code-generated-image-1\.png\) \{#fig-gen\}/);
+  assert.match(extracted.markdown, /!\[Architecture\]\(asset:arch-diagram\.svg\)/);
+  assert.doesNotMatch(extracted.markdown, /^\[arch-diagram\]:/m);
+  // Fenced code sample must stay untouched
+  assert.match(extracted.markdown, /```markdown\n!\[Example\]\(data:image\/png;base64,iVBORw0KGgo=\)\n```/);
+});
+
+test('extractInlineFiguresFromDraft migrates legacy inline figures and is a no-op when already clean', () => {
+  const baseDraft = {
+    docId: 'doc-1',
+    createdAt: '2026-12-01T00:00:00.000Z',
+    updatedAt: '2026-12-01T00:00:00.000Z',
+    activeId: 'ch1',
+    cover: {
+      'cov-title': 'Test',
+      'cov-subtitle': '',
+      'cov-id': 'DOC-001',
+      'cov-version': 'v1.0.0',
+      'cov-status': 'Draft',
+      'cov-category': 'Standard',
+      'cov-date': '2026-12-01',
+      'cov-next-review': '2027-12-01',
+      'cov-owner': 'Owner',
+      'cov-approver': '',
+      'cov-classification': 'Internal',
+      'cov-waiver': false,
+    },
+    sections: [
+      {
+        id: 'ch1',
+        group: 'chapters' as const,
+        num: '1',
+        label: 'Chapter 1',
+        type: 'prose' as const,
+        body: '![Chart](data:image/png;base64,AAAA)\nFigure: Chart',
+      },
+    ],
+    distributionRows: [],
+    revisionRows: [],
+  } satisfies FormalDocumentDraft;
+
+  const first = extractInlineFiguresFromDraft(baseDraft);
+  assert.equal(first.extractedCount, 1);
+  assert.equal(first.draft.sections[0].body, '![Chart](asset:chart.png)\nFigure: Chart');
+  assert.equal(first.draft.assets?.['chart.png'], 'data:image/png;base64,AAAA');
+  assert.equal(first.draft.updatedAt, baseDraft.updatedAt);
+
+  // Running again is a reference-preserving no-op
+  const second = extractInlineFiguresFromDraft(first.draft);
+  assert.equal(second.extractedCount, 0);
+  assert.equal(second.draft, first.draft);
+});
+
+test('expandFigureAssetsForMarkdownExport and pruneUnusedFigureAssets handle refs cleanly', () => {
+  const assets = {
+    'used.png': 'data:image/png;base64,AAAA',
+    'unused.svg': 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
+  };
+  const body = '![Used](asset:used.png)\nFigure: Used\n\n```\n![Code](asset:unused.svg)\n```';
+  const expanded = expandFigureAssetsForMarkdownExport(body, assets);
+  assert.match(expanded.markdown, /!\[Used\]\[used\.png\]/);
+  assert.match(expanded.markdown, /!\[Code\]\(asset:unused\.svg\)/);
+  assert.equal(expanded.definitions.get('used.png'), assets['used.png']);
+  assert.equal(expanded.definitions.has('unused.svg'), false);
+
+  const sections: DocumentSection[] = [
+    { id: 'ch1', group: 'chapters', num: '1', label: 'One', type: 'prose', body },
+  ];
+  const pruned = pruneUnusedFigureAssets(sections, assets);
+  assert.deepEqual(pruned, { 'used.png': assets['used.png'] });
+  assert.equal(pruneUnusedFigureAssets(sections, pruned), pruned);
+  assert.equal(
+    pruneUnusedFigureAssets([{ ...sections[0], body: 'Plain prose.' }], assets),
+    undefined
+  );
 });
