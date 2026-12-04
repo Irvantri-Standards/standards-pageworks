@@ -1,6 +1,6 @@
 # 0016. Stay on Tier 1: one owner identity for agents and the Owner
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [0017](0017-keep-existing-platform-credentials.md)
 - **Date:** 2026-12-05
 - **Decision:** All AI platforms keep working under the Owner's GitHub account (Standard v2 Tier 1). There is no bot or machine account, and the ruleset keeps 0 required approvals. Each platform gets its own fine-grained token on the Owner's account, limited to this repository with a 90-day expiry (#56). Every agent PR names its platform in the PR body, and agent commits carry a `Co-Authored-By:` trailer naming the platform wherever the platform allows it.
 - **Rationale:** The Owner is the only reviewer. A second account (Tier 2) would let GitHub require an approval, but it would add a second login and a waiting step to every agent PR without bringing in a second reviewer. Google AI Studio syncs through the Owner's own login anyway, so it could never move to a bot. The gates that do protect `main` don't depend on identity: the required `verify` and `e2e` checks have no bypass, and only PRs can change `main`.
