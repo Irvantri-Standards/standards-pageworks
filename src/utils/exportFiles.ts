@@ -1,5 +1,5 @@
 import { EMPTY_MARK } from './coverFields';
-import { expandFigureAssetsForMarkdownExport, pruneUnusedFigureAssets } from './figures';
+import { expandFigureAssetsForMarkdownExport } from './figures';
 import {
   BackpageSettings,
   DistributionRow,
@@ -186,12 +186,12 @@ export function buildDraftExportPayload(
   draft: FormalDocumentDraft,
   backpageSettings?: BackpageSettings
 ): FormalDocumentDraft {
-  const prunedAssets = pruneUnusedFigureAssets(draft.sections, draft.assets);
+  const hasAssets = Boolean(draft.assets && Object.keys(draft.assets).length > 0);
   const { assets: _ignored, ...rest } = draft;
   return {
     ...rest,
     backpageSettings: backpageSettings ?? draft.backpageSettings,
-    ...(prunedAssets ? { assets: prunedAssets } : {}),
+    ...(hasAssets && draft.assets ? { assets: draft.assets } : {}),
   };
 }
 

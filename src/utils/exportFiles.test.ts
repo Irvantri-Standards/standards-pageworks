@@ -271,14 +271,20 @@ test('Markdown and JSON exports round-trip embedded figure assets without base64
     'orphaned-unused.png': 'data:image/png;base64,DEAD',
   };
 
-  // JSON export preserves referenced assets and prunes orphaned entries
+  // JSON backup retains all uploaded assets (including pre-uploaded unused files)
   const exportedJsonDraft = buildDraftExportPayload(draft, draft.backpageSettings);
-  assert.deepEqual(exportedJsonDraft.assets, { 'code-generated-image-1.png': pngUri });
+  assert.deepEqual(exportedJsonDraft.assets, {
+    'code-generated-image-1.png': pngUri,
+    'orphaned-unused.png': 'data:image/png;base64,DEAD',
+  });
   const [reimportedJson] = await parseImportedFiles(
     [makeMockFile('is-std-001.pageworks.json', JSON.stringify(exportedJsonDraft))],
     0
   );
-  assert.deepEqual(reimportedJson.draft?.assets, { 'code-generated-image-1.png': pngUri });
+  assert.deepEqual(reimportedJson.draft?.assets, {
+    'code-generated-image-1.png': pngUri,
+    'orphaned-unused.png': 'data:image/png;base64,DEAD',
+  });
 
   // Markdown export uses readable CommonMark reference definitions and re-imports cleanly into draft.assets
   const md = buildFormalDocumentMarkdown({
