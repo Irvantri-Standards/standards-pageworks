@@ -15,6 +15,7 @@ on:
       - "package.json"
       - "bun.lock"
       - "vite.config.ts"
+      - "wrangler.jsonc"
       - "scripts/write-build-info.mjs"
       - "scripts/write-sw.mjs"
       - "scripts/e2e/**"
