@@ -25,9 +25,9 @@ Revert any unsolicited restyling or out-of-scope edits before proceeding.
 Cloudflare Workers Builds installs with `bun install --frozen-lockfile`.
 1. Check `git diff origin/main...HEAD -- package.json`.
 2. Remove any unsolicited packages (especially `lucide-react`, `@heroicons/react`, or UI kit dependencies).
-3. If legitimate dependencies changed, regenerate and commit `bun.lock`:
+3. If legitimate dependencies changed, regenerate and commit `bun.lock` with the bun version pinned in `package.json` `packageManager`:
    ```bash
-   npx --yes bun install
+   npx --yes "bun@$(node -p "require('./package.json').packageManager.slice(4)")" install
    ```
 4. Ensure `package-lock.json` is NOT tracked or committed.
 
