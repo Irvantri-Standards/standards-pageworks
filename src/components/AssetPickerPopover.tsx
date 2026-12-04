@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { getRenderableFigureSrc } from '../utils/diagramSvg';
 import { DocumentAssetEntry, formatAssetBytes } from '../utils/figureAssets';
 import { MAX_FIGURE_IMAGES } from '../utils/figures';
@@ -31,12 +31,27 @@ export function AssetPickerPopover({
   onDropFiles,
 }: AssetPickerPopoverProps) {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [filterQuery, setFilterQuery] = useState('');
   const [isDragging, setIsDragging] = useState(false);
+  const uploadBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      uploadBtnRef.current?.focus();
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   const visibleEntries = useMemo(
     () => (mode === 'diagram' ? entries.filter((e) => e.format === 'svg') : entries),
     [entries, mode]
   );
+
+  const filteredEntries = useMemo(() => {
+    const q = filterQuery.trim().toLowerCase();
+    if (!q) return visibleEntries;
+    return visibleEntries.filter((e) => e.id.toLowerCase().includes(q));
+  }, [visibleEntries, filterQuery]);
 
   const selectedEntries = useMemo(
     () =>
@@ -99,6 +114,7 @@ export function AssetPickerPopover({
       </div>
 
       <button
+        ref={uploadBtnRef}
         id="btn-asset-picker-upload"
         type="button"
         onClick={onRequestUpload}
@@ -132,12 +148,31 @@ export function AssetPickerPopover({
             )}
           </div>
 
+          {visibleEntries.length > 4 && (
+            <div className="px-space-1 pt-0.5">
+              <input
+                type="search"
+                aria-label="Filter uploaded files"
+                placeholder={`Filter ${mode === 'diagram' ? 'SVGs' : 'files'}…`}
+                value={filterQuery}
+                onChange={(e) => setFilterQuery(e.target.value)}
+                className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted`}
+              />
+            </div>
+          )}
+
           <div
             role="list"
             aria-label="Uploaded files"
-            className="max-h-56 overflow-y-auto flex flex-col gap-0.5 pr-0.5"
+            style={{ scrollbarGutter: 'auto' }}
+            className="max-h-56 overflow-y-auto flex flex-col gap-0.5"
           >
-            {visibleEntries.map((entry) => {
+            {filteredEntries.length === 0 ? (
+              <p className="px-space-2 py-space-3 text-center text-body-md text-text-muted dark:text-dark-on-surface-muted">
+                No matching {mode === 'diagram' ? 'SVGs' : 'files'}.
+              </p>
+            ) : (
+              filteredEntries.map((entry) => {
               const thumbSrc =
                 entry.format === 'svg' ? getRenderableFigureSrc(entry.dataUri) : entry.dataUri;
               const isSelected = selectedIds.includes(entry.id);
@@ -149,7 +184,7 @@ export function AssetPickerPopover({
                 <div
                   key={entry.id}
                   role="listitem"
-                  className={`flex items-center gap-space-2 px-space-1.5 py-1 rounded-sm transition-colors duration-state-change ${
+                  className={`flex items-center gap-space-2 px-space-2 py-1 rounded-sm transition-colors duration-state-change ${
                     isSelected
                       ? 'bg-light-surface-tint dark:bg-dark-surface-tint'
                       : 'hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
@@ -162,7 +197,7 @@ export function AssetPickerPopover({
                       checked={isSelected}
                       disabled={selectionFull}
                       onChange={() => toggleSelect(entry.id)}
-                      className="w-4 h-4 shrink-0 rounded-sm border-border-default accent-light-primary dark:accent-dark-primary cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      className={`${FOCUS_RING} w-4 h-4 shrink-0 rounded-sm border-border-default accent-light-primary dark:accent-dark-primary cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed`}
                     />
                   )}
 
@@ -194,7 +229,8 @@ export function AssetPickerPopover({
                   </button>
                 </div>
               );
-            })}
+            })
+            )}
           </div>
 
           {mode === 'figure' && selectedEntries.length > 0 && (

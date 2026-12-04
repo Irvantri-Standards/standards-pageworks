@@ -1,5 +1,9 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { getRenderableFigureSrc } from '../utils/diagramSvg';
+import {
+  AnchorRectLike,
+  computeAnchoredPopoverPosition,
+} from '../utils/popoverPosition';
 import {
   buildInsertAssetMarkdown,
   dataUriToBlob,
@@ -69,8 +73,10 @@ export function DocumentAssetsPanel({
   const [replaceTargetId, setReplaceTargetId] = useState<string | null>(null);
   const [assetMenu, setAssetMenu] = useState<{
     id: string;
+    anchorRect: AnchorRectLike;
     left: number;
     top: number;
+    maxHeight: number;
   } | null>(null);
 
   const uploadInputRef = useRef<HTMLInputElement>(null);
@@ -79,6 +85,32 @@ export function DocumentAssetsPanel({
   const assetMenuRef = useRef<HTMLDivElement>(null);
 
   // Keep selectedIds pruned when assets are renamed or deleted
+  useLayoutEffect(() => {
+    if (!assetMenu || !assetMenuRef.current) return;
+    const rect = assetMenuRef.current.getBoundingClientRect();
+    const pos = computeAnchoredPopoverPosition({
+      anchorRect: assetMenu.anchorRect,
+      popoverWidth: Math.ceil(rect.width) || 208,
+      popoverHeight: Math.ceil(rect.height) || 260,
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+      align: 'end',
+      gap: 4,
+      margin: 8,
+    });
+    if (
+      pos.left !== assetMenu.left ||
+      pos.top !== assetMenu.top ||
+      pos.maxHeight !== assetMenu.maxHeight
+    ) {
+      setAssetMenu((prev) =>
+        prev && prev.id === assetMenu.id
+          ? { ...prev, left: pos.left, top: pos.top, maxHeight: pos.maxHeight }
+          : prev
+      );
+    }
+  }, [assetMenu]);
+
   useEffect(() => {
     const valid = new Set(assetIndex.entries.map((e) => e.id));
     setSelectedIds((prev) => {
@@ -86,6 +118,32 @@ export function DocumentAssetsPanel({
       return next.length === prev.length ? prev : next;
     });
   }, [assetIndex.entries]);
+
+  useLayoutEffect(() => {
+    if (!assetMenu || !assetMenuRef.current) return;
+    const rect = assetMenuRef.current.getBoundingClientRect();
+    const pos = computeAnchoredPopoverPosition({
+      anchorRect: assetMenu.anchorRect,
+      popoverWidth: Math.ceil(rect.width) || 208,
+      popoverHeight: Math.ceil(rect.height) || 260,
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+      align: 'end',
+      gap: 4,
+      margin: 8,
+    });
+    if (
+      pos.left !== assetMenu.left ||
+      pos.top !== assetMenu.top ||
+      pos.maxHeight !== assetMenu.maxHeight
+    ) {
+      setAssetMenu((prev) =>
+        prev && prev.id === assetMenu.id
+          ? { ...prev, left: pos.left, top: pos.top, maxHeight: pos.maxHeight }
+          : prev
+      );
+    }
+  }, [assetMenu]);
 
   useEffect(() => {
     if (!assetMenu) return;
@@ -103,6 +161,32 @@ export function DocumentAssetsPanel({
       document.removeEventListener('mousedown', handleClick);
       document.removeEventListener('keydown', handleEsc);
     };
+  }, [assetMenu]);
+
+  useLayoutEffect(() => {
+    if (!assetMenu || !assetMenuRef.current) return;
+    const rect = assetMenuRef.current.getBoundingClientRect();
+    const pos = computeAnchoredPopoverPosition({
+      anchorRect: assetMenu.anchorRect,
+      popoverWidth: Math.ceil(rect.width) || 208,
+      popoverHeight: Math.ceil(rect.height) || 260,
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+      align: 'end',
+      gap: 4,
+      margin: 8,
+    });
+    if (
+      pos.left !== assetMenu.left ||
+      pos.top !== assetMenu.top ||
+      pos.maxHeight !== assetMenu.maxHeight
+    ) {
+      setAssetMenu((prev) =>
+        prev && prev.id === assetMenu.id
+          ? { ...prev, left: pos.left, top: pos.top, maxHeight: pos.maxHeight }
+          : prev
+      );
+    }
   }, [assetMenu]);
 
   useEffect(() => {
@@ -280,11 +364,14 @@ export function DocumentAssetsPanel({
         }}
       />
 
-      <div className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-2">
+      <div
+        style={{ scrollbarGutter: 'auto' }}
+        className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-2"
+      >
         {notice && (
           <div
             role={notice.kind === 'err' ? 'alert' : 'status'}
-            className={`px-space-2.5 py-space-2 rounded-sm border text-label-sm flex items-start justify-between gap-space-2 ${
+            className={`px-space-3 py-space-2 rounded-sm border text-label-sm flex items-start justify-between gap-space-2 ${
               notice.kind === 'err'
                 ? 'bg-light-danger-bg dark:bg-dark-danger-bg border-status-danger/25 text-light-on-danger-bg dark:text-dark-on-danger-bg'
                 : 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary/20 dark:border-dark-primary/25 text-light-on-surface dark:text-dark-on-surface'
@@ -303,7 +390,7 @@ export function DocumentAssetsPanel({
         )}
 
         {selectedEntries.length > 0 && (
-          <div className="px-space-2.5 py-space-2 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint border border-light-primary/25 dark:border-dark-primary/30 flex items-center justify-between gap-space-2">
+          <div className="px-space-2 py-space-2 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint border border-light-primary/25 dark:border-dark-primary/30 flex flex-wrap items-center justify-between gap-1.5">
             <button
               id="btn-assets-insert-selected"
               type="button"
@@ -317,7 +404,7 @@ export function DocumentAssetsPanel({
                 onInsertAssets(selectedEntries);
                 setSelectedIds([]);
               }}
-              className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2.5 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap`}
+              className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap`}
             >
               {selectedEntries.length === 2 ? 'Insert side-by-side (2)' : 'Insert figure'}
             </button>
@@ -363,17 +450,17 @@ export function DocumentAssetsPanel({
                       : 'bg-light-canvas dark:bg-dark-canvas border-border-subtle dark:border-dark-surface-muted'
                   }`}
                 >
-                  <div className="flex items-start gap-space-2">
+                  <div className="flex items-center gap-space-2">
                     <input
                       type="checkbox"
                       aria-label={`Select ${entry.id} for figure insertion`}
                       checked={isSelected}
                       disabled={selectionFull}
                       onChange={() => toggleSelect(entry.id)}
-                      className="mt-2.5 w-3.5 h-3.5 shrink-0 rounded-sm border-border-default accent-light-primary dark:accent-dark-primary cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      className={`${FOCUS_RING} w-4 h-4 shrink-0 rounded-sm border-border-default accent-light-primary dark:accent-dark-primary cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed`}
                     />
 
-                    <div className="w-10 h-10 shrink-0 rounded-sm bg-light-surface border border-border-subtle flex items-center justify-center overflow-hidden p-0.5">
+                    <div className="w-9 h-9 shrink-0 rounded-sm bg-light-surface border border-border-subtle flex items-center justify-center overflow-hidden p-0.5">
                       {thumbSrc ? (
                         <img
                           src={thumbSrc}
@@ -385,99 +472,17 @@ export function DocumentAssetsPanel({
                       )}
                     </div>
 
-                    <div className="flex-1 min-w-0">
-                      {isRenaming ? (
-                        <div className="flex flex-col gap-1">
-                          <div className="flex items-center gap-1">
-                            <input
-                              ref={renameInputRef}
-                              type="text"
-                              aria-label="New asset file name"
-                              value={renameDraft}
-                              onChange={(e) => {
-                                setRenameDraft(e.target.value);
-                                setRenameError(null);
-                              }}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter') {
-                                  e.preventDefault();
-                                  commitRename();
-                                } else if (e.key === 'Escape') {
-                                  e.preventDefault();
-                                  setRenamingId(null);
-                                  setRenameError(null);
-                                }
-                              }}
-                              className="min-w-0 flex-1 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-primary dark:border-dark-primary font-code text-code-md text-light-on-surface dark:text-dark-on-surface focus:outline-none"
-                            />
-                            <span className="font-code text-[11px] text-text-muted dark:text-dark-on-surface-muted shrink-0">
-                              {ext}
-                            </span>
-                          </div>
-                          {renameError && (
-                            <p role="alert" className="text-[11px] text-status-danger dark:text-dark-danger leading-tight">
-                              {renameError}
-                            </p>
-                          )}
-                          <div className="flex items-center gap-1">
-                            <button
-                              type="button"
-                              onClick={commitRename}
-                              className={`${FOCUS_RING} inline-flex items-center gap-1 px-space-2 min-h-space-11 md:min-h-[30px] rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm`}
-                            >
-                              <CheckIcon className="w-3 h-3" />
-                              <span>Save</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setRenamingId(null);
-                                setRenameError(null);
-                              }}
-                              className={`${FOCUS_RING} px-space-2 min-h-space-11 md:min-h-[30px] rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        </div>
-                      ) : (
-                        <>
-                          <p
-                            title={entry.id}
-                            className="font-code text-code-md text-light-on-surface dark:text-dark-on-surface truncate leading-tight"
-                          >
-                            {entry.id}
-                          </p>
-                          <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] leading-tight">
-                            <span className="px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted font-code text-light-on-surface dark:text-dark-on-surface">
-                              {formatLabel}
-                            </span>
-                            <span className="text-text-muted dark:text-dark-on-surface-muted tabular-nums">
-                              {formatAssetBytes(entry.estimatedBytes)}
-                            </span>
-                            {entry.isRaster && (
-                              <span
-                                title="Raster PNG/JPEG blocks Press PDF export (E05 §5.6.2)"
-                                className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg"
-                              >
-                                Digital only
-                              </span>
-                            )}
-                            {entry.svgNeedsSanitize && (
-                              <span
-                                title={entry.svgIssueSummary || 'SVG requires sanitization (E05 §5.6.4)'}
-                                className="px-1.5 py-0.5 rounded-sm bg-light-danger-bg dark:bg-dark-danger-bg text-light-on-danger-bg dark:text-dark-on-danger-bg"
-                              >
-                                Needs sanitize
-                              </span>
-                            )}
-                          </div>
-                        </>
-                      )}
+                    <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                      <span className="inline-flex self-start px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted font-code text-[11px] leading-none text-light-on-surface dark:text-dark-on-surface">
+                        {formatLabel}
+                      </span>
+                      <span className="text-[11px] leading-none text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                        {formatAssetBytes(entry.estimatedBytes)}
+                      </span>
                     </div>
 
                     {!isRenaming && (
-                      <div className="flex items-center shrink-0 -mr-1 -mt-0.5">
+                      <div className="flex items-center shrink-0 -mr-1">
                         <button
                           type="button"
                           disabled={!isProseSection}
@@ -506,14 +511,31 @@ export function DocumentAssetsPanel({
                               return;
                             }
                             const rect = e.currentTarget.getBoundingClientRect();
-                            const menuW = 216;
-                            const menuH = 260;
-                            const left = Math.min(window.innerWidth - menuW - 8, Math.max(8, rect.left - menuW + rect.width));
-                            const openAbove = rect.bottom + menuH > window.innerHeight;
-                            const top = openAbove
-                              ? Math.max(8, rect.top - menuH)
-                              : rect.bottom + 4;
-                            setAssetMenu({ id: entry.id, left, top });
+                            const anchorRect: AnchorRectLike = {
+                              left: rect.left,
+                              top: rect.top,
+                              right: rect.right,
+                              bottom: rect.bottom,
+                              width: rect.width,
+                              height: rect.height,
+                            };
+                            const pos = computeAnchoredPopoverPosition({
+                              anchorRect,
+                              popoverWidth: 208,
+                              popoverHeight: 280,
+                              viewportWidth: window.innerWidth,
+                              viewportHeight: window.innerHeight,
+                              align: 'end',
+                              gap: 4,
+                              margin: 8,
+                            });
+                            setAssetMenu({
+                              id: entry.id,
+                              anchorRect,
+                              left: pos.left,
+                              top: pos.top,
+                              maxHeight: pos.maxHeight,
+                            });
                           }}
                           className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change`}
                         >
@@ -523,10 +545,92 @@ export function DocumentAssetsPanel({
                     )}
                   </div>
 
-                  {/* Where-used chips or Unused pill */}
-                  <div className="flex flex-wrap items-center gap-1 pl-[22px]">
+                  {/* Full-width filename or inline rename */}
+                  <div className="pl-6 min-w-0">
+                    {isRenaming ? (
+                      <div className="flex flex-col gap-1">
+                        <div className="flex items-center gap-1">
+                          <input
+                            ref={renameInputRef}
+                            type="text"
+                            aria-label="New asset file name"
+                            value={renameDraft}
+                            onChange={(e) => {
+                              setRenameDraft(e.target.value);
+                              setRenameError(null);
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                e.preventDefault();
+                                commitRename();
+                              } else if (e.key === 'Escape') {
+                                e.preventDefault();
+                                setRenamingId(null);
+                                setRenameError(null);
+                              }
+                            }}
+                            className="min-w-0 flex-1 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-primary dark:border-dark-primary font-code text-code-md text-light-on-surface dark:text-dark-on-surface focus:outline-none"
+                          />
+                          <span className="font-code text-[11px] text-text-muted dark:text-dark-on-surface-muted shrink-0">
+                            {ext}
+                          </span>
+                        </div>
+                        {renameError && (
+                          <p role="alert" className="text-[11px] text-status-danger dark:text-dark-danger leading-tight">
+                            {renameError}
+                          </p>
+                        )}
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={commitRename}
+                            className={`${FOCUS_RING} inline-flex items-center gap-1 px-space-2 min-h-space-11 md:min-h-[30px] rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm`}
+                          >
+                            <CheckIcon className="w-3 h-3" />
+                            <span>Save</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setRenamingId(null);
+                              setRenameError(null);
+                            }}
+                            className={`${FOCUS_RING} px-space-2 min-h-space-11 md:min-h-[30px] rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <p
+                        title={entry.id}
+                        className="font-code text-code-md text-light-on-surface dark:text-dark-on-surface truncate leading-tight"
+                      >
+                        {entry.id}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Status pills and where-used chips */}
+                  <div className="flex flex-wrap items-center gap-1 pl-6">
+                    {entry.isRaster && (
+                      <span
+                        title="Raster PNG/JPEG blocks Press PDF export (E05 §5.6.2)"
+                        className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-[11px] leading-tight whitespace-nowrap text-light-on-warning-bg dark:text-dark-on-warning-bg"
+                      >
+                        Digital only
+                      </span>
+                    )}
+                    {entry.svgNeedsSanitize && (
+                      <span
+                        title={entry.svgIssueSummary || 'SVG requires sanitization (E05 §5.6.4)'}
+                        className="px-1.5 py-0.5 rounded-sm bg-light-danger-bg dark:bg-dark-danger-bg text-[11px] leading-tight whitespace-nowrap text-light-on-danger-bg dark:text-dark-on-danger-bg"
+                      >
+                        Needs sanitize
+                      </span>
+                    )}
                     {entry.usages.length === 0 ? (
-                      <span className="px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] text-text-muted dark:text-dark-on-surface-muted">
+                      <span className="px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] leading-tight text-text-muted dark:text-dark-on-surface-muted">
                         Unused
                       </span>
                     ) : (
@@ -598,8 +702,13 @@ export function DocumentAssetsPanel({
           ref={assetMenuRef}
           role="menu"
           aria-label={`Actions for ${activeMenuEntry.id}`}
-          style={{ left: `${assetMenu.left}px`, top: `${assetMenu.top}px` }}
-          className="fixed z-50 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+          style={{
+            left: `${assetMenu.left}px`,
+            top: `${assetMenu.top}px`,
+            maxHeight: `${assetMenu.maxHeight}px`,
+            scrollbarGutter: 'auto',
+          }}
+          className="fixed z-50 w-52 overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
         >
           <button
             type="button"
