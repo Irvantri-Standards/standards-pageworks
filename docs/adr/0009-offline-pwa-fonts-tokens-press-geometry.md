@@ -1,0 +1,7 @@
+# 0009. Offline-First PWA, Self-Hosted Noto Fonts, Single-Source Tokens & Press Proof Geometry
+
+- **Status:** Accepted
+- **Date:** 2026-12-03
+- **Decision:** Vendor the 13 static B03 Noto TrueType fonts + `OFL.txt` and `AST-B01-19..23` icons into `public/`, emit a zero-dependency precaching service worker (`dist/sw.js` via `scripts/write-sw.mjs`), enforce strict CSP (`public/_headers`), map `@theme inline` directly to canonical `var(--is-*)` variables with explicit `data-theme="light"|"irvantri"|"dark"`, and render Press PDF at `230 × 317 mm` (`E01 §5.3.4`) with `3 mm`-offset crop marks, on-screen Press Preview (`E01 §5.5.7`), and automatic `TrimBox`/`BleedBox` injection in `pdfFinish.ts`.
+- **Rationale:** Eliminates external Google Fonts network dependency so the app truly works offline, prevents FOUC with synchronous `public/theme-init.js` under strict CSP `script-src 'self'`, ensures `irvantri-tokens.css` directly governs rendered UI colors across all three themes, and brings browser press output into exact geometric parity with `irvantri-standards/tools/press_export.py` (while documenting `tools/press_export.py` for CMYK PDF/X-4).
+- **Consequence:** Keep `node scripts/write-sw.mjs` chained on `npm run build` (never precache `/build-info.json` or `/sw.js`), keep `public/theme-init.js` external (never inline `<script>` under strict CSP), and never hand-edit `src/styles/irvantri-tokens.css`.

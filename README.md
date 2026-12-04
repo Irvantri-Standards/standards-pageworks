@@ -45,8 +45,8 @@ npm run sync:tokens  # Sync src/styles/irvantri-tokens.css from irvantri-standar
 ## Project Governance Docs
 
 - [`AGENTS.md`](./AGENTS.md) — AI operating rules, multi-platform protocol, diff discipline, and verification commands
-- [`HANDOFF.md`](./HANDOFF.md) — Rolling active session baton for switching cleanly across Antigravity, Claude, Gemini, and Google AI Studio
-- [`DECISIONS.md`](./DECISIONS.md) — Append-only Architecture & Workflow Decision Log (durable "why" records)
+- [GitHub Issues](https://github.com/haryirfantri/standards-pageworks/issues) — Backlog: one concern per issue, with risk class; handoff notes for unfinished work live on the PR or issue
+- [`docs/adr/`](./docs/adr/README.md) — Architecture Decision Records: one durable "why" per file, with status
 - [`PRD.md`](./PRD.md) — Product scope, core user flows, normative preflight rules, and Out of Scope items
 - [`ARCHITECTURE.md`](./ARCHITECTURE.md) — Tech stack, folder ownership, `localStorage` keys, and Protected Working Areas
 - [`DESIGN.md`](./DESIGN.md) — Color/typography tokens, Heroicons v2.0 convention, and Finalized UI Areas
