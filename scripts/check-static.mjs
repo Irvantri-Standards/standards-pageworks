@@ -3,8 +3,9 @@
  * Deterministic static quality gate for Standards Pageworks (AGENTS.md §3, §5).
  *
  * Checks:
- *   1. Zero duplicate JSX `className` attributes in `src/**\/*.tsx`
- *   2. 100% `focus-visible:outline` coverage on `<button>` elements in `src/**\/*.tsx`, solid (no `/NN` alpha, D04 §5.2.4)
+ *   1. (Removed: duplicate JSX `className` is a `tsc` error, TS17001.)
+ *   2. Focus rings stay solid (no `/NN` alpha on `focus-visible:outline-*`, D04 §5.2.4). Focus visibility itself
+ *      comes from the global `:focus-visible` base style in `src/index.css` and is tested by the E2E keyboard walk.
  *   3. No inline `<svg>` outside `src/components/Icons.tsx` and `src/components/WorkspaceLaunchpadArt.tsx`
  *   4. No forbidden icon-pack imports (e.g. `lucide-react`, `@heroicons/react`, `react-icons`)
  *   5. No `window.alert` or `window.confirm` calls in `src/` (`window.open` allowed since docs/adr/0012)
@@ -13,18 +14,22 @@
  *   8. `metadata.json` hygiene, pinned bun version (`packageManager` + `setup-bun`), agent instruction shims (`@AGENTS.md`), repo-local skills, and `.claude/skills` mirroring `.agents/skills`
  *   9. Documentation truthfulness: AGENTS.md <= 150 lines, quoted repo paths and relative links exist,
  *      `§N` references resolve, ADR index complete; invalid Tailwind utility guard
- *  10. (Optional `--check-dist`) No JS chunk in `dist/assets/` exceeds 500 kB
+ *  10. (Optional `--check-dist`) Gzipped JS budgets: the initial entry (scripts and modulepreloads in
+ *      `dist/index.html`) <= 150 kB in total; every lazily loaded chunk <= 200 kB
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import { diffSkillTrees } from './sync-skills.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SRC_DIR = path.join(ROOT, 'src');
 const CHECK_DIST = process.argv.includes('--check-dist');
-const CHUNK_LIMIT_BYTES = 500 * 1024;
+// Gzipped budgets (#47). At adoption: entry 129.6 kB, largest lazy chunk (pdf-lib) 176.0 kB.
+const ENTRY_GZIP_LIMIT_BYTES = 150 * 1024;
+const LAZY_CHUNK_GZIP_LIMIT_BYTES = 200 * 1024;
 
 const ALLOWED_INLINE_SVG_FILES = new Set([
   'src/components/Icons.tsx',
@@ -56,100 +61,10 @@ function lineNumberAt(text, index) {
   return line;
 }
 
-/**
- * Extract balanced opening JSX tags (e.g. `<button ...>` or any `<Tag ...>`)
- * while respecting strings (`'...'`, `"..."`, `` `...` ``) and nested `{...}` expressions.
- */
-function findJsxOpeningTags(source, tagPattern) {
-  const results = [];
-  const regex = new RegExp(`<(${tagPattern})(?=[\\s>/])`, 'g');
-  let match;
-  while ((match = regex.exec(source)) !== null) {
-    const start = match.index;
-    const tagName = match[1];
-    let i = start + match[0].length;
-    let braceDepth = 0;
-    let quote = null;
-    while (i < source.length) {
-      const ch = source[i];
-      if (quote) {
-        if (ch === '\\') {
-          i += 2;
-          continue;
-        }
-        if (ch === quote) quote = null;
-      } else {
-        if (ch === '"' || ch === "'" || ch === '`') {
-          quote = ch;
-        } else if (ch === '{') {
-          braceDepth++;
-        } else if (ch === '}') {
-          braceDepth = Math.max(0, braceDepth - 1);
-        } else if (ch === '>' && braceDepth === 0) {
-          results.push({
-            tagName,
-            start,
-            line: lineNumberAt(source, start),
-            text: source.slice(start, i + 1),
-          });
-          break;
-        }
-      }
-      i++;
-    }
-  }
-  return results;
-}
-
-/**
- * Count top-level `className=` attributes on a single JSX opening tag
- * (ignoring nested JSX inside `{...}` expressions).
- */
-function countTopLevelClassNameAttrs(tagText) {
-  let braceDepth = 0;
-  let quote = null;
-  let count = 0;
-  for (let i = 0; i < tagText.length; i++) {
-    const ch = tagText[i];
-    if (quote) {
-      if (ch === '\\') {
-        i++;
-        continue;
-      }
-      if (ch === quote) quote = null;
-      continue;
-    }
-    if (ch === '"' || ch === "'" || ch === '`') {
-      quote = ch;
-      continue;
-    }
-    if (ch === '{') {
-      braceDepth++;
-      continue;
-    }
-    if (ch === '}') {
-      braceDepth = Math.max(0, braceDepth - 1);
-      continue;
-    }
-    if (
-      braceDepth === 0 &&
-      tagText.startsWith('className=', i) &&
-      (i === 0 || /\s/.test(tagText[i - 1]))
-    ) {
-      count++;
-      i += 'className='.length - 1;
-    }
-  }
-  return count;
-}
-
 const failures = [];
 const tsxFiles = walkFiles(SRC_DIR, ['.tsx']);
 const allSrcFiles = walkFiles(SRC_DIR, ['.ts', '.tsx']);
 
-let buttonCount = 0;
-let duplicateClassNameCount = 0;
-let missingFocusOutlineCount = 0;
 let forbiddenSvgCount = 0;
 let forbiddenIconImportCount = 0;
 let forbiddenDialogCount = 0;
@@ -159,46 +74,7 @@ for (const file of tsxFiles) {
   const source = fs.readFileSync(file, 'utf8');
   const r = rel(file);
 
-  // 1. Duplicate JSX className on any opening tag
-  for (const tag of findJsxOpeningTags(source, '[A-Za-z][A-Za-z0-9._-]*')) {
-    const attrCount = countTopLevelClassNameAttrs(tag.text);
-    if (attrCount > 1) {
-      duplicateClassNameCount++;
-      failures.push(`[duplicate-className] ${r}:${tag.line} (<${tag.tagName}> has ${attrCount} className attributes)`);
-    }
-  }
-
-  // Collect local string constants that already include `focus-visible:outline` (e.g. FOCUS_RING)
-  const focusRingConsts = new Set();
-  const constRegex = /\bconst\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*=\s*(['"`])([\s\S]*?)\2/g;
-  let cm;
-  while ((cm = constRegex.exec(source)) !== null) {
-    if (cm[3].includes('focus-visible:outline')) {
-      focusRingConsts.add(cm[1]);
-    }
-  }
-
-  const indexCss = fs.readFileSync(path.join(SRC_DIR, 'index.css'), 'utf8');
-  const hasLaunchpadFocusRule = indexCss.includes('.pw-lp :focus-visible');
-
-  // 2. 100% focus-visible:outline coverage on <button>
-  for (const btn of findJsxOpeningTags(source, 'button')) {
-    buttonCount++;
-    const hasInlineOutline = btn.text.includes('focus-visible:outline');
-    const hasConstOutline = [...focusRingConsts].some((name) =>
-      new RegExp(`\\b${name}\\b`).test(btn.text)
-    );
-    const hasLaunchpadOutline =
-      hasLaunchpadFocusRule &&
-      r === 'src/components/WorkspaceLaunchpadHeader.tsx' &&
-      /\bpw-lp-(?:btn|logo)\b/.test(btn.text);
-    if (!hasInlineOutline && !hasConstOutline && !hasLaunchpadOutline) {
-      missingFocusOutlineCount++;
-      failures.push(`[focus-visible] ${r}:${btn.line} (<button> missing focus-visible:outline)`);
-    }
-  }
-
-  // 2b. D04 §5.2.4: focus rings are solid Brand Blue, never translucent (`/50`, `/55`)
+  // 2. D04 §5.2.4: focus rings are solid Brand Blue, never translucent (`/50`, `/55`)
   {
     const alphaRing = /focus-visible:outline-[A-Za-z-]+\/\d+/g;
     let am;
@@ -466,22 +342,37 @@ let docParityIssues = 0;
   }
 }
 
-// 11. Optional dist chunk budget (< 500 kB)
+// 11. Optional gzipped JS budgets (#47): initial entry in total, each lazy chunk on its own
 let checkedChunks = 0;
+let entryGzipBytes = 0;
 if (CHECK_DIST) {
-  const assetsDir = path.join(ROOT, 'dist', 'assets');
+  const distDir = path.join(ROOT, 'dist');
+  const assetsDir = path.join(distDir, 'assets');
   if (!fs.existsSync(assetsDir)) {
     failures.push('[dist-chunks] dist/assets not found — run `npm run build` before `--check-dist`');
   } else {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    const initial = new Set(
+      [...indexHtml.matchAll(/(?:src|href)="\/assets\/([^"]+\.js)"/g)].map((m) => m[1])
+    );
+    if (initial.size === 0) failures.push('[dist-chunks] no entry script found in dist/index.html');
+    const kb = (n) => `${(n / 1024).toFixed(1)} kB`;
     for (const entry of fs.readdirSync(assetsDir)) {
       if (!entry.endsWith('.js')) continue;
       checkedChunks++;
-      const size = fs.statSync(path.join(assetsDir, entry)).size;
-      if (size > CHUNK_LIMIT_BYTES) {
+      const gz = gzipSync(fs.readFileSync(path.join(assetsDir, entry))).length;
+      if (initial.has(entry)) {
+        entryGzipBytes += gz;
+      } else if (gz > LAZY_CHUNK_GZIP_LIMIT_BYTES) {
         failures.push(
-          `[dist-chunks] dist/assets/${entry} is ${(size / 1024).toFixed(1)} kB (limit: 500.0 kB)`
+          `[dist-chunks] lazy chunk dist/assets/${entry} is ${kb(gz)} gzipped (limit: ${kb(LAZY_CHUNK_GZIP_LIMIT_BYTES)})`
         );
       }
+    }
+    if (entryGzipBytes > ENTRY_GZIP_LIMIT_BYTES) {
+      failures.push(
+        `[dist-chunks] initial entry JS is ${kb(entryGzipBytes)} gzipped (limit: ${kb(ENTRY_GZIP_LIMIT_BYTES)})`
+      );
     }
   }
 }
@@ -489,8 +380,6 @@ if (CHECK_DIST) {
 console.log('Standards Pageworks Static Checks');
 console.log('---------------------------------');
 console.log(`TSX files scanned        : ${tsxFiles.length}`);
-console.log(`Buttons checked          : ${buttonCount} (missing focus-visible:outline: ${missingFocusOutlineCount})`);
-console.log(`Duplicate JSX className  : ${duplicateClassNameCount}`);
 console.log(`Disallowed inline <svg>  : ${forbiddenSvgCount}`);
 console.log(`Disallowed icon imports  : ${forbiddenIconImportCount}`);
 console.log(`Disallowed window dialogs: ${forbiddenDialogCount}`);
@@ -498,7 +387,7 @@ console.log(`Static lazy-module errors: ${forbiddenStaticImportCount}`);
 console.log(`Metadata, shims & skills : checked (${repoSkillCount} repo skill(s))`);
 console.log(`Doc references & CSS     : ${docParityIssues === 0 ? 'OK' : `${docParityIssues} issue(s)`}`);
 if (CHECK_DIST) {
-  console.log(`Dist JS chunks (< 500 kB): ${checkedChunks} checked`);
+  console.log(`Dist JS (gzipped)        : entry ${(entryGzipBytes / 1024).toFixed(1)} kB; ${checkedChunks} chunk(s) checked`);
 }
 
 if (failures.length > 0) {

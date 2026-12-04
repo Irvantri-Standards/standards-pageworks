@@ -41,9 +41,9 @@ Each rule states why it exists and what enforces it. "Review" means no automated
 | --- | --- | --- |
 | Icons are Heroicons v2.0 (24×24 outline, `strokeWidth="1.5"`) exported from `src/components/Icons.tsx`; no inline `<svg>` elsewhere, no `lucide-react` or other icon packs | One icon set with consistent stroke and size | `check:static` |
 | No `window.alert` / `window.confirm`; use `ConfirmDialog` (`src/components/ConfirmDialog.tsx`) and inline notices | Accessible, themed, testable dialogs | `check:static` |
-| Every `<button>` has a solid `focus-visible:outline` (or `FOCUS_RING`) | Visible keyboard focus, `D04 §5.2.4` 2px outline | `check:static` (buttons only, #47) |
+| Every focusable element shows a solid 2px focus ring; never remove it without a replacement, never make it translucent | Visible keyboard focus, `D04 §5.2.4` | Global `:focus-visible` style in `src/index.css`; E2E keyboard walk; `check:static` (translucent rings) |
 | `DocumentEditor`, `PresentationEditor`, `src/utils/pdfFinish.ts` (`pdf-lib`) and `src/utils/workspaceImport.ts` stay dynamically imported | Keeps the initial Workspace Home bundle lean ([ADR 0005](docs/adr/0005-print-dom-invariant-lazy-modules.md)) | `check:static` |
-| Every JS chunk stays under 500 kB (raw size) | Load speed | `check:static --check-dist` |
+| Initial entry JS ≤ 150 kB gzipped; each lazy chunk ≤ 200 kB gzipped | Load speed on first visit and on opening an editor or export | `check:static --check-dist` |
 | `#print-export-root` stays a direct child of `.pw-print-shell` | `@media print` hides every other child ([ADR 0005](docs/adr/0005-print-dom-invariant-lazy-modules.md)) | E2E print test |
 | Digital PDF and Approved-only Press PDF exports respect normative preflight (`src/utils/preflight.ts`) | Output must conform to `E01`–`E05` | Unit tests; review |
 | Never hand-edit `src/styles/irvantri-tokens.css`; sync with `npm run sync:tokens` | Tokens are vendored from upstream ([ADR 0001](docs/adr/0001-upstream-first-token-vendoring.md)) | `token-drift.yml`; CODEOWNERS |
@@ -64,7 +64,7 @@ npm run check:static -- --check-dist  # §3 rules, doc references, chunk budget 
 npm run sync:tokens -- --check        # irvantri-tokens.css matches irvantri-standards
 ```
 
-CI runs `verify` and `e2e` on every PR; both are required to merge. `e2e` runs the browser suite (Playwright + `axe-core` + `@media print`) when a PR changes browser-relevant files and passes straight away otherwise. A weekly token-drift check also runs.
+CI runs `verify` and `e2e` on every PR; both are required to merge. `e2e` runs the browser suite (Playwright + `axe-core` + `@media print`) when a PR changes browser-relevant files and passes straight away otherwise. A weekly token-drift job opens or updates a `chore/sync-design-tokens` PR when upstream tokens change.
 
 ---
 
