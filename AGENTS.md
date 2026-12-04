@@ -64,7 +64,7 @@ npm run check:static -- --check-dist  # §3 rules, doc references, chunk budget 
 npm run sync:tokens -- --check        # irvantri-tokens.css matches irvantri-standards
 ```
 
-CI runs `verify` and `e2e` on every PR; both are required to merge. `e2e` runs the browser suite (Playwright + `axe-core` + `@media print`) when a PR changes browser-relevant files and passes straight away otherwise. A weekly token-drift check also runs.
+CI runs `verify` and `e2e` on every PR; both are required to merge. `e2e` runs the browser suite (Playwright + `axe-core` + `@media print`) when a PR changes browser-relevant files and passes straight away otherwise. A weekly token-drift job opens or updates a `chore/sync-design-tokens` PR when upstream tokens change.
 
 ---
 
