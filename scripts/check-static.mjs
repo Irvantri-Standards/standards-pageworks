@@ -7,7 +7,7 @@
  *   2. 100% `focus-visible:outline` coverage on `<button>` elements in `src/**\/*.tsx`, solid (no `/NN` alpha, D04 §5.2.4)
  *   3. No inline `<svg>` outside `src/components/Icons.tsx` and `src/components/WorkspaceLaunchpadArt.tsx`
  *   4. No forbidden icon-pack imports (e.g. `lucide-react`, `@heroicons/react`, `react-icons`)
- *   5. No `window.alert`, `window.confirm`, or `window.open` calls in `src/`
+ *   5. No `window.alert` or `window.confirm` calls in `src/` (`window.open` allowed since docs/adr/0012)
  *   6. Lazy-loading invariants: no static imports/re-exports of `pdfFinish`, `workspaceImport`, `DocumentEditor`, or `PresentationEditor`
  *   7. `vite.config.ts` preserves `copy-unbundled-src-assets` and `DISABLE_HMR`
  *   8. `metadata.json` hygiene, agent instruction shims (`@AGENTS.md`), and repo-local skills
@@ -219,7 +219,7 @@ for (const file of tsxFiles) {
 }
 
 const FORBIDDEN_ICON_PACKAGES = /\bfrom\s+['"](?:lucide-react|@heroicons\/react|react-icons|@radix-ui\/react-icons|phosphor-react|@tabler\/icons-react)['"]/;
-const FORBIDDEN_WINDOW_DIALOGS = /\bwindow\.(alert|confirm|open)\s*\(/g;
+const FORBIDDEN_WINDOW_DIALOGS = /\bwindow\.(alert|confirm)\s*\(/g;
 const STATIC_LAZY_IMPORTS = /^\s*(?:import|export)\s+(?!type\b)[\w*{},\s]*?\bfrom\s+['"](?:[^'"]*\/)?(?:pdfFinish|workspaceImport|DocumentEditor|PresentationEditor)(?:\.[jt]sx?)?['"]/gm;
 
 for (const file of allSrcFiles) {
@@ -233,7 +233,7 @@ for (const file of allSrcFiles) {
     failures.push(`[icon-library] ${r} imports a non-Heroicons icon package`);
   }
 
-  // 5. Forbidden window.alert / confirm / open
+  // 5. Forbidden window.alert / confirm
   if (!isTest) {
     let m;
     FORBIDDEN_WINDOW_DIALOGS.lastIndex = 0;

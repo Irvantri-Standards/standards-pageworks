@@ -41,7 +41,6 @@ Each rule states why it exists and what enforces it. "Review" means no automated
 | --- | --- | --- |
 | Icons are Heroicons v2.0 (24×24 outline, `strokeWidth="1.5"`) exported from `src/components/Icons.tsx`; no inline `<svg>` elsewhere, no `lucide-react` or other icon packs | One icon set with consistent stroke and size | `check:static` |
 | No `window.alert` / `window.confirm`; use `ConfirmDialog` (`src/components/ConfirmDialog.tsx`) and inline notices | Accessible, themed, testable dialogs | `check:static` |
-| No `window.open` | **Reason not recorded: Owner to confirm or drop** | `check:static` |
 | Every `<button>` has a solid `focus-visible:outline` (or `FOCUS_RING`) | Visible keyboard focus, `D04 §5.2.4` 2px outline | `check:static` (buttons only, #47) |
 | `DocumentEditor`, `PresentationEditor`, `src/utils/pdfFinish.ts` (`pdf-lib`) and `src/utils/workspaceImport.ts` stay dynamically imported | Keeps the initial Workspace Home bundle lean ([ADR 0005](docs/adr/0005-print-dom-invariant-lazy-modules.md)) | `check:static` |
 | Every JS chunk stays under 500 kB (raw size) | Load speed | `check:static --check-dist` |
