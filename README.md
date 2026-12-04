@@ -40,7 +40,7 @@ npm run sync:tokens  # Sync src/styles/irvantri-tokens.css from irvantri-standar
   - `CI` (`.github/workflows/ci.yml`) — `bun install --frozen-lockfile`, strict `tsc`, `node:test`, `vite build`, and static/chunk-budget checks
   - `Browser E2E verification` (`.github/workflows/e2e.yml`) — Playwright Chromium + `axe-core` WCAG 2.2 AA + `@media print` A4/Press/16:9 PDF geometry
   - `Live deployment smoke test` (`.github/workflows/live-smoke.yml`) — after merges to `main`, waits for `build-info.json` on `https://standards-pageworks.haryirfantri.workers.dev/` to serve the exact merged commit SHA before running the live Playwright suite
-  - `Upstream design-token drift check` (`.github/workflows/token-drift.yml`) — verifies `irvantri-tokens.css` stays in sync with `haryirfantri/irvantri-standards`
+  - `Upstream design-token drift check` (`.github/workflows/token-drift.yml`) — verifies `irvantri-tokens.css` stays in sync with `haryirfantri/irvantri-standards` on PRs, and weekly opens or updates a sync PR when upstream changes
 
 ## Project Governance Docs
 

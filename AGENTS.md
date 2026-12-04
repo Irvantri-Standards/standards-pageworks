@@ -42,9 +42,9 @@ Each rule states why it exists and what enforces it. "Review" means no automated
 | --- | --- | --- |
 | Icons are Heroicons v2.0 (24×24 outline, `strokeWidth="1.5"`) exported from `src/components/Icons.tsx`; no inline `<svg>` elsewhere, no `lucide-react` or other icon packs | One icon set with consistent stroke and size | `check:static` |
 | No `window.alert` / `window.confirm`; use `ConfirmDialog` (`src/components/ConfirmDialog.tsx`) and inline notices | Accessible, themed, testable dialogs | `check:static` |
-| Every `<button>` has a solid `focus-visible:outline` (or `FOCUS_RING`) | Visible keyboard focus, `D04 §5.2.4` 2px outline | `check:static` (buttons only, #47) |
+| Every focusable element shows a solid 2px focus ring; never remove it without a replacement, never make it translucent | Visible keyboard focus, `D04 §5.2.4` | Global `:focus-visible` style in `src/index.css`; E2E keyboard walk; `check:static` (translucent rings) |
 | `DocumentEditor`, `PresentationEditor`, `src/utils/pdfFinish.ts` (`pdf-lib`) and `src/utils/workspaceImport.ts` stay dynamically imported | Keeps the initial Workspace Home bundle lean ([ADR 0005](docs/adr/0005-print-dom-invariant-lazy-modules.md)) | `check:static` |
-| Every JS chunk stays under 500 kB (raw size) | Load speed | `check:static --check-dist` |
+| Initial entry JS ≤ 150 kB gzipped; each lazy chunk ≤ 200 kB gzipped | Load speed on first visit and on opening an editor or export | `check:static --check-dist` |
 | `#print-export-root` stays a direct child of `.pw-print-shell` | `@media print` hides every other child ([ADR 0005](docs/adr/0005-print-dom-invariant-lazy-modules.md)) | E2E print test |
 | Digital PDF and Approved-only Press PDF exports respect normative preflight (`src/utils/preflight.ts`) | Output must conform to `E01`–`E05` | Unit tests; review |
 | Never hand-edit `src/styles/irvantri-tokens.css`; sync with `npm run sync:tokens` | Tokens are vendored from upstream ([ADR 0001](docs/adr/0001-upstream-first-token-vendoring.md)) | `token-drift.yml`; CODEOWNERS |
@@ -65,7 +65,7 @@ npm run check:static -- --check-dist  # §3 rules, doc references, chunk budget 
 npm run sync:tokens -- --check        # irvantri-tokens.css matches irvantri-standards
 ```
 
-CI runs `verify` and `e2e` on every PR; both are required to merge. `e2e` runs the browser suite (Playwright + `axe-core` + `@media print`) when a PR changes browser-relevant files and passes straight away otherwise. A weekly token-drift check also runs.
+CI runs `verify` and `e2e` on every PR; both are required to merge. `e2e` runs the browser suite (Playwright + `axe-core` + `@media print`) when a PR changes browser-relevant files and passes straight away otherwise. A weekly token-drift job opens or updates a `chore/sync-design-tokens` PR when upstream tokens change.
 
 ---
 
@@ -93,16 +93,16 @@ CI runs `verify` and `e2e` on every PR; both are required to merge. `e2e` runs t
 
 ## 7. Platforms & Skills
 
-| Platform | Entry file | Role | Why we use it |
-| --- | --- | --- | --- |
-| Antigravity | `AGENTS.md` | Local `npm run check`, PRs, Cloudflare MCP diagnostics | Not recorded (#50) |
-| Claude (Code / Web) | `CLAUDE.md` → `@AGENTS.md` | Local `npm run check`, PRs | Not recorded (#50) |
-| Gemini (CLI / Code Assist) | `GEMINI.md` → `@AGENTS.md` | Local `npm run check`, PRs | Not recorded (#50) |
-| Google AI Studio (Build) | System instruction below; `metadata.json` | UI prototyping; always syncs to a feature branch → PR | Not recorded (#50) |
+| Platform | Entry file | Role | Why we use it | Last verified |
+| --- | --- | --- | --- | --- |
+| Antigravity | `AGENTS.md` | Local `npm run check`, PRs, Cloudflare MCP diagnostics | Usage-limit fallback: work moves here when another platform hits its limit | Not yet |
+| Claude (Code / Web) | `CLAUDE.md` → `@AGENTS.md` | Local `npm run check`, PRs | Usage-limit fallback: work moves here when another platform hits its limit | 2026-12-05 |
+| Gemini (CLI / Code Assist) | `GEMINI.md` → `@AGENTS.md` | Local `npm run check`, PRs | Usage-limit fallback: work moves here when another platform hits its limit | Not yet |
+| Google AI Studio (Build) | System instruction below; `metadata.json` | UI prototyping; always syncs to a feature branch → PR | Usage-limit fallback: work moves here when another platform hits its limit; browser-only UI prototyping | Not yet |
 
 - **Repo skills:** `ai-studio-pr-handoff`, `add-normative-rule`, `sync-standards-tokens`, `verify-print-and-deploy`. Edit them in `.agents/skills/` only, then run `npm run sync:skills` to copy them to `.claude/skills/`; `check:static` fails if the copy differs ([ADR 0013](docs/adr/0013-mirror-skills-without-symlink.md)).
-- **Global skills:** `modern-web-guidance` (React 19, WCAG 2.2 AA, HTML/SVG sanitization, `@media print`); `security-audit` (Guidance mode for PRs touching import parsing, SVG or `localStorage`; outputs stay outside the repo); engineering skills (`domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents`, `verification-before-completion`).
-- **Archify** (`archify`, `archify-pr`): internal diagrams and PR walkthroughs only; never substitute its styling for `irvantri-standards` tokens. Update checks are off (`ARCHIFY_UPDATE_CHECK_DISABLED=1`, `ARCHIFY_UPDATE_NOTICE_DISABLED=1`), so pin its version (#50).
+- **Global skills:** `modern-web-guidance` (React 19, WCAG 2.2 AA, HTML/SVG sanitization, `@media print`); `security-audit` (Guidance mode for PRs touching import parsing, SVG or `localStorage`; outputs stay outside the repo); engineering skills (`domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents`, `verification-before-completion`). Not pinned yet (#50).
+- **Archify** (`archify`, `archify-pr`): internal diagrams and PR walkthroughs only; never substitute its styling for `irvantri-standards` tokens. Update checks are off (`ARCHIFY_UPDATE_CHECK_DISABLED=1`, `ARCHIFY_UPDATE_NOTICE_DISABLED=1`), so it is pinned: `archify` 3.3.4 and `archify-pr` (3.3), installed 2026-12-04 from archify.si at digests sha256:7607f794… and sha256:49fb4562… (full values in the installer lock file, ~/.agents/.skill-lock.json). Upgrade in its own PR that updates this line.
 - [archify explainer: on-demand]
 - [archify pr: on-demand]
 

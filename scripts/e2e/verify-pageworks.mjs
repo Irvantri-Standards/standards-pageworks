@@ -176,6 +176,51 @@ async function assertNoHorizontalOverflow(page, label) {
   console.log(`PASS [reflow] ${label}: 0px horizontal overflow`);
 }
 
+/**
+ * Keyboard walk (#47, D04 §5.2.4): Tab through the page and assert every element that takes focus
+ * shows a visible indicator: a solid, non-transparent outline >= 2px, a box-shadow ring, or a
+ * :focus-within outline on a close ancestor (fields that draw the ring on their wrapper).
+ */
+async function verifyKeyboardFocus(page, label, maxTabs = 60) {
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  });
+  const seen = new Set();
+  const missing = [];
+  let checked = 0;
+  for (let i = 0; i < maxTabs; i++) {
+    await page.keyboard.press('Tab');
+    const info = await page.evaluate(() => {
+      const el = document.activeElement;
+      if (!el || el === document.body) return null;
+      const visible = (node) => {
+        const cs = getComputedStyle(node);
+        const transparent = /^(transparent|rgba\([^)]*,\s*0\))$/.test(cs.outlineColor);
+        const outline = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2 && !transparent;
+        return outline || (cs.boxShadow && cs.boxShadow !== 'none');
+      };
+      let ok = visible(el);
+      for (let p = el.parentElement, d = 0; !ok && p && d < 3; p = p.parentElement, d++) {
+        ok = p.matches(':focus-within') && visible(p);
+      }
+      const name = (el.getAttribute('aria-label') || el.textContent || el.getAttribute('placeholder') || '')
+        .trim()
+        .replace(/\s+/g, ' ')
+        .slice(0, 40);
+      const key = `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''} "${name}"`;
+      return { key, ok, path: el.id || `${el.tagName}:${name}:${[...document.querySelectorAll('*')].indexOf(el)}` };
+    });
+    if (!info) continue;
+    if (seen.has(info.path)) break; // wrapped around
+    seen.add(info.path);
+    checked++;
+    if (!info.ok) missing.push(info.key);
+  }
+  assert.ok(checked > 0, `${label}: keyboard Tab never moved focus`);
+  assert.equal(missing.length, 0, `${label}: no visible focus indicator on:\n  ${missing.join('\n  ')}`);
+  console.log(`PASS [focus] ${label}: ${checked} keyboard-focusable element(s) show a visible focus indicator`);
+}
+
 async function verifyEditorResponsive(page, label) {
   for (const vp of [
     { width: 768, height: 1024, tag: '768px Tablet' },
@@ -321,6 +366,7 @@ try {
     localStorage.setItem('pageworks-theme-v1', 'light');
   });
   await page.reload({ waitUntil: 'networkidle' });
+  await verifyKeyboardFocus(page, 'Workspace Home');
 
   // 3. Mobile viewport reflow (375px)
   await page.setViewportSize({ width: 375, height: 812 });
@@ -342,6 +388,7 @@ try {
   await page.locator('#new-document-popover button', { hasText: 'Formal Document' }).first().click();
   await page.waitForSelector('.a4-sheet', { timeout: 10000 });
   console.log('PASS [editor] Formal Document Editor mounted with .a4-sheet preview');
+  await verifyKeyboardFocus(page, 'Document Editor');
   await auditEditorThemes(page, 'Document Editor');
   await verifyEditorResponsive(page, 'Document Editor');
 
