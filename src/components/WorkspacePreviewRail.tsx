@@ -449,6 +449,11 @@ export function WorkspacePreviewRail({
                   </li>
                 ))}
               </ul>
+              {singleSummary.issueCount > singleSummary.topIssues.length && (
+                <p className="pl-space-5 text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                  +{singleSummary.issueCount - singleSummary.topIssues.length} more in editor
+                </p>
+              )}
             </div>
           )}
         </div>

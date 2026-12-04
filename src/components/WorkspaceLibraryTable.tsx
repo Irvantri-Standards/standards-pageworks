@@ -361,7 +361,7 @@ export function WorkspaceLibraryTable({
                         className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-opacity duration-state-change ${
                           isSelected
                             ? 'opacity-100'
-                            : 'opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100'
+                            : 'opacity-100 sm:opacity-60 sm:group-hover:opacity-100 sm:focus-visible:opacity-100'
                         }`}
                       >
                         <EllipsisVerticalIcon className="w-4 h-4" />

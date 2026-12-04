@@ -313,6 +313,7 @@ export function A4PreviewPane({
             options={PREVIEW_MODE_OPTIONS}
             onChange={(v) => onChangePreviewMode(v as PreviewMode)}
             triggerClassName="bg-light-canvas dark:bg-dark-canvas"
+            menuWidth="auto"
           />
         </div>
 
