@@ -86,7 +86,7 @@ CI runs `verify` and `e2e` on every PR; both are required to merge. `e2e` runs t
 - **Build manifest:** `npm run build` writes `dist/build-info.json` (`sha`, `shortSha`, `branch`, `builtAt`) ([ADR 0002](docs/adr/0002-build-info-deploy-gate.md)).
 - **Smoke:** `.github/workflows/live-smoke.yml` waits up to 5 minutes for `build-info.json` to serve the merged SHA, then runs the Playwright + `axe-core` + `@media print` suite. Locally: `npm run smoke:live -- --wait-for-sha $(git rev-parse HEAD)`. Docs-only commits skip it.
 - **Stalled deploy:** with Cloudflare MCP, inspect Workers Builds history and logs (`GET /accounts/{accountId}/builds/workers/{external_script_id}/builds`).
-- **Rollback:** not written down yet (#46).
+- **Rollback:** manual, by the Owner, following [`docs/rollback.md`](docs/rollback.md) ([ADR 0015](docs/adr/0015-manual-rollback.md)). A failed live smoke on `main` opens a `regression` issue automatically. Agents never roll production back themselves.
 
 ---
 
