@@ -2,21 +2,14 @@ name: Browser E2E verification
 
 # Runs reproducible Playwright Chromium + axe-core WCAG 2.2 AA + @media print verification
 # against the built Standards Pageworks SPA (`vite preview`).
+#
+# `e2e` is a required check on `main` (#45), so it runs on every pull request.
+# A required check that path filters skip would leave PRs waiting forever; instead
+# the job exits early (and passes) when a PR changes nothing the browser runs.
+# Keep BROWSER_PATHS below in step with the `push` path filters.
 
 on:
   pull_request:
-    paths:
-      - "src/**"
-      - "public/**"
-      - "index.html"
-      - "package.json"
-      - "bun.lock"
-      - "vite.config.ts"
-      - "tests/fixtures/**"
-      - "scripts/e2e/**"
-      - "scripts/write-build-info.mjs"
-      - "scripts/write-sw.mjs"
-      - ".github/workflows/e2e.yml"
   push:
     branches: [main]
     paths:
@@ -42,6 +35,28 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Detect browser-relevant changes
+        id: changes
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BROWSER_PATHS: '^(src/|public/|index\.html$|package\.json$|bun\.lock$|vite\.config\.ts$|tests/fixtures/|scripts/e2e/|scripts/write-build-info\.mjs$|scripts/write-sw\.mjs$|\.github/workflows/e2e\.yml$)'
+        run: |
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          CHANGED=$(git diff --name-only "$BASE_SHA" HEAD)
+          echo "Changed files:"; echo "$CHANGED"
+          if echo "$CHANGED" | grep -qE "$BROWSER_PATHS"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No browser-relevant files changed; E2E skipped and reported as passing."
+          fi
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
@@ -53,16 +68,19 @@ jobs:
           bun-version-file: package.json
 
       - name: Install dependencies & build
+        if: steps.changes.outputs.run == 'true'
         run: |
           bun install --frozen-lockfile
           npm run build
 
       - name: Install Playwright, axe-core & Chromium
+        if: steps.changes.outputs.run == 'true'
         run: |
           npm install --no-save playwright@1.65.2 axe-core@4.14.1
           npx playwright install --with-deps chromium
 
       - name: Verify Standards Pageworks E2E, WCAG 2.2 AA & @media print
+        if: steps.changes.outputs.run == 'true'
         run: |
           set -o pipefail
           node scripts/e2e/verify-pageworks.mjs 2>&1 | tee /tmp/e2e-pageworks.log
