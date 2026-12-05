@@ -291,6 +291,34 @@ export function useDocumentAssets({
     });
   };
 
+  const handleRequestDeleteAssets = (entries: DocumentAssetEntry[]) => {
+    if (entries.length === 0) return;
+    if (entries.length === 1) {
+      handleRequestDeleteAsset(entries[0]);
+      return;
+    }
+    const referencedCount = entries.filter((e) => e.totalUsages > 0).length;
+    const usageNote =
+      referencedCount > 0
+        ? ` ${referencedCount} of them ${referencedCount === 1 ? 'is' : 'are'} currently referenced in sections; deleting will flag those links until updated or removed.`
+        : ' None of them are referenced in any section.';
+    onRequestConfirm({
+      title: `Delete ${entries.length} uploaded files`,
+      message: `Delete ${entries.length} selected files from this document?${usageNote}`,
+      confirmLabel: `Delete ${entries.length} files`,
+      onConfirm: () => {
+        updateDraft((prev) => {
+          let nextAssets = prev.assets;
+          for (const entry of entries) {
+            nextAssets = deleteDocumentAsset(nextAssets, entry.id);
+          }
+          const { assets: _ignored, ...rest } = prev;
+          return nextAssets ? { ...rest, assets: nextAssets } : rest;
+        });
+      },
+    });
+  };
+
   const handleRequestCleanUnused = () => {
     const count = assetIndex.unusedCount;
     if (count === 0) return;
@@ -316,6 +344,7 @@ export function useDocumentAssets({
     handleReplaceAsset,
     handleSvgAssetAction,
     handleRequestDeleteAsset,
+    handleRequestDeleteAssets,
     handleRequestCleanUnused,
   };
 }
