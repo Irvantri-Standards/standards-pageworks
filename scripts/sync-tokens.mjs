@@ -40,7 +40,8 @@ if (!fs.existsSync(sourceFile)) {
   process.exit(1);
 }
 
-const upstreamCss = fs.readFileSync(sourceFile, 'utf8');
+const normalizeLf = (text) => text.replace(/\r\n/g, '\n');
+const upstreamCss = normalizeLf(fs.readFileSync(sourceFile, 'utf8'));
 
 // Extract the pinned D01 version from the upstream generated header (fallback: v1.3)
 const versionMatch = upstreamCss.match(/Pinned:\s*D01\s*\(([^)]+)\)/);
@@ -53,7 +54,7 @@ const banner = [
 ].join('\n');
 
 const expectedCss = `${banner}\n${upstreamCss}`;
-const currentCss = fs.existsSync(TARGET_FILE) ? fs.readFileSync(TARGET_FILE, 'utf8') : '';
+const currentCss = fs.existsSync(TARGET_FILE) ? normalizeLf(fs.readFileSync(TARGET_FILE, 'utf8')) : '';
 
 if (currentCss === expectedCss) {
   console.log(`OK: src/styles/irvantri-tokens.css is in sync with upstream AST-D01-02 (D01 ${pinnedVersion}).`);

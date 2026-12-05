@@ -17,6 +17,7 @@
  *  10. (Optional `--check-dist`) Gzipped JS budgets: the initial entry (scripts and modulepreloads in
  *      `dist/index.html`) <= 150 kB in total; every lazily loaded chunk <= 200 kB
  */
+import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -169,6 +170,30 @@ try {
 } catch (err) {
   failures.push(`[bun-pin] invalid package.json: ${err instanceof Error ? err.message : String(err)}`);
 }
+
+// 8d. Foreign lockfile rejection (H01 §5.4.2, G01 §5.6.2): only bun.lock is allowed for npm/JS.
+const FOREIGN_LOCKFILES = new Set(['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml']);
+for (const name of FOREIGN_LOCKFILES) {
+  if (fs.existsSync(path.join(ROOT, name))) {
+    failures.push(`[foreign-lockfile] ${name} exists at repo root; only bun.lock is permitted`);
+  }
+}
+try {
+  const trackedFiles = execSync('git ls-files', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] })
+    .toString('utf8')
+    .split(/\r?\n/)
+    .filter(Boolean);
+  for (const relPath of trackedFiles) {
+    if (FOREIGN_LOCKFILES.has(path.basename(relPath)) && !relPath.includes('/')) {
+      continue; // root already reported above if present on disk
+    }
+    if (FOREIGN_LOCKFILES.has(path.basename(relPath))) {
+      failures.push(`[foreign-lockfile] tracked foreign lockfile ${relPath}; only bun.lock is permitted`);
+    }
+  }
+} catch {
+  // Outside a git checkout (e.g. exported archive), root check above still applies.
+}
 const workflowsDir = path.join(ROOT, '.github', 'workflows');
 if (fs.existsSync(workflowsDir)) {
   for (const entry of fs.readdirSync(workflowsDir).sort()) {
@@ -284,7 +309,8 @@ let docParityIssues = 0;
     }
   }
 
-  // 10c. Cross-doc section references (`DESIGN.md` §N / `ARCHITECTURE.md` §N) must exist.
+  // 10c. Cross-doc section references (`DESIGN.md` §N / `ARCHITECTURE.md` §N) and
+  //      bare internal §N references inside AGENTS.md (G01 §5.8.9 item 3) must exist.
   const sectionTargets = { 'DESIGN.md': designMd, 'ARCHITECTURE.md': archMd, 'AGENTS.md': agentsMd };
   const secRefRe = /`(DESIGN\.md|ARCHITECTURE\.md|AGENTS\.md)`\s*§(\d+)/g;
   for (const [doc, body] of Object.entries(docBodies)) {
@@ -296,6 +322,20 @@ let docParityIssues = 0;
       if (!headingRe.test(sectionTargets[docName])) {
         docParityIssues++;
         failures.push(`[doc-stale] ${doc} references ${docName} §${secNum}, but heading "## ${secNum}." does not exist`);
+      }
+    }
+  }
+  {
+    const bareSecRe = /§(\d+)(?!\.\d)/g;
+    let bm;
+    while ((bm = bareSecRe.exec(agentsMd)) !== null) {
+      const prefix = agentsMd.slice(Math.max(0, bm.index - 24), bm.index);
+      if (/\b[A-Z]\d{2}\s+$/.test(prefix) || /(?:DESIGN|ARCHITECTURE)\.md`?\s+$/.test(prefix)) continue;
+      const secNum = bm[1];
+      const headingRe = new RegExp(`^##\\s+${secNum}\\.`, 'm');
+      if (!headingRe.test(agentsMd)) {
+        docParityIssues++;
+        failures.push(`[doc-stale] AGENTS.md:${lineNumberAt(agentsMd, bm.index)} references §${secNum}, but heading "## ${secNum}." does not exist`);
       }
     }
   }
@@ -377,6 +417,27 @@ if (CHECK_DIST) {
       failures.push(
         `[dist-chunks] initial entry JS is ${kb(entryGzipBytes)} gzipped (limit: ${kb(ENTRY_GZIP_LIMIT_BYTES)})`
       );
+    }
+  }
+
+  // 11b. Build Manifest validation (H01 §5.5.1, G02 §5.3.1)
+  const buildInfoPath = path.join(distDir, 'build-info.json');
+  if (!fs.existsSync(buildInfoPath)) {
+    failures.push('[build-manifest] dist/build-info.json is missing');
+  } else {
+    try {
+      const info = JSON.parse(fs.readFileSync(buildInfoPath, 'utf8'));
+      if (typeof info.sha !== 'string' || !info.sha.trim() || info.sha === 'unknown') {
+        failures.push('[build-manifest] dist/build-info.json must contain a non-empty commit sha');
+      }
+      if (typeof info.branch !== 'string' || !info.branch.trim() || info.branch === 'unknown') {
+        failures.push('[build-manifest] dist/build-info.json must contain a non-empty branch');
+      }
+      if (typeof info.builtAt !== 'string' || Number.isNaN(Date.parse(info.builtAt))) {
+        failures.push('[build-manifest] dist/build-info.json must contain a valid ISO-8601 builtAt');
+      }
+    } catch (err) {
+      failures.push(`[build-manifest] invalid dist/build-info.json: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 }
