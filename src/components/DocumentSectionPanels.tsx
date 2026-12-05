@@ -217,7 +217,7 @@ export function DocumentSectionPanels({
     const maxCap = Math.max(180, Math.round(Math.min(window.innerHeight * 0.7, 460)));
     const pos = computeAnchoredPopoverPosition({
       anchorRect: slashAnchorRect,
-      popoverWidth: Math.ceil(rect.width) || 320,
+      popoverWidth: Math.ceil(rect.width) || 344,
       popoverHeight: Math.ceil(rect.height) || 360,
       viewportWidth: window.innerWidth,
       viewportHeight: window.innerHeight,
@@ -1085,7 +1085,7 @@ export function DocumentSectionPanels({
                 maxHeight: `${slashMenuPos.maxHeight}px`,
                 scrollbarGutter: 'auto',
               }}
-              className="fixed z-30 w-80 max-w-[calc(100vw-16px)] overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+              className="fixed z-30 w-[344px] max-w-[calc(100vw-16px)] overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-2 flex flex-col gap-1"
             >
               {slashSubView === 'figure' || slashSubView === 'diagram' ? (
                 <AssetPickerPopover
@@ -1129,7 +1129,7 @@ export function DocumentSectionPanels({
                     <>
                       {filteredSlashBlocks.length > 0 && (
                         <>
-                          <p className="px-space-2 py-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+                          <p className="shrink-0 px-space-3 py-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                             Blocks
                           </p>
                           {filteredSlashBlocks.map((item) => (
@@ -1140,10 +1140,10 @@ export function DocumentSectionPanels({
                               data-slash-item={item.id}
                               aria-haspopup={item.hasPopup ? 'true' : undefined}
                               onClick={item.onSelect}
-                              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-space-2 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                              className="shrink-0 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-4 py-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
                             >
                               {item.icon}
-                              <span className="flex flex-col min-w-0">
+                              <span className="flex flex-col gap-0.5 min-w-0">
                                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                                   {item.title}
                                 </span>
@@ -1159,7 +1159,7 @@ export function DocumentSectionPanels({
                       {filteredSlashRefs.length > 0 && (
                         <>
                           <p
-                            className={`px-space-2 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted ${
+                            className={`shrink-0 px-space-3 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted ${
                               filteredSlashBlocks.length > 0
                                 ? 'pt-space-2 border-t border-border-subtle dark:border-dark-surface-muted'
                                 : 'pt-space-1'
@@ -1177,10 +1177,10 @@ export function DocumentSectionPanels({
                                 aria-haspopup="true"
                                 disabled={item.disabled}
                                 onClick={item.onSelect}
-                                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-space-2 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                                className="shrink-0 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-4 py-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-transparent"
                               >
                                 {item.icon}
-                                <span className="flex flex-col min-w-0">
+                                <span className="flex flex-col gap-0.5 min-w-0">
                                   <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                                     {item.title}
                                   </span>
@@ -1193,7 +1193,7 @@ export function DocumentSectionPanels({
                           ) : (
                             <div
                               style={{ scrollbarGutter: 'auto' }}
-                              className="flex flex-col max-h-64 overflow-y-auto"
+                              className="shrink-0 flex flex-col gap-0.5 max-h-64 overflow-y-auto"
                               role="group"
                               aria-label="Cross-reference target"
                             >
@@ -1204,7 +1204,7 @@ export function DocumentSectionPanels({
                                   pendingFocusMenuRef.current = 'xref';
                                   setSlashSubView('root');
                                 }}
-                                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-1.5 rounded-sm text-left text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                                className="shrink-0 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-4 py-space-2 rounded-sm text-left text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
                               >
                                 Back
                               </button>
@@ -1214,7 +1214,7 @@ export function DocumentSectionPanels({
                                   type="button"
                                   role="menuitem"
                                   onClick={() => insertSlashSnippet('xref', t.id)}
-                                  className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-space-2 flex flex-col justify-center rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                                  className="shrink-0 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-4 py-space-3 flex flex-col gap-0.5 justify-center rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
                                 >
                                   <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                                     {t.label}
