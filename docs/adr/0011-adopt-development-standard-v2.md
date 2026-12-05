@@ -1,6 +1,6 @@
 # 0011. Adopt the Multi-Platform AI-Assisted Development Standard v2
 
-- **Status:** Accepted
+- **Status:** Superseded by [0018](0018-adopt-series-g-h-standards.md)
 - **Date:** 2026-12-05
 - **Supersedes:** [0003](0003-single-playbook-shims-symlinked-skills.md)
 - **Decision:** GitHub holds all shared state across Antigravity, Claude, Gemini and Google AI Studio:

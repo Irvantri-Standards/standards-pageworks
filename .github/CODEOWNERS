@@ -1,4 +1,4 @@
-# High-risk (R2) paths — Multi-Platform AI-Assisted Development Standard v2, A4.
+# High-risk (R2) paths — Standards Design G01 §5.3.2 & §5.3.5.
 # Changes here need the Owner's review. Everything else follows the normal flow.
 # Not enforced: every agent works under the Owner's account, so required approvals stay 0
 # (docs/adr/0016-single-owner-identity.md). This file marks which PRs need the Owner's closer look.
@@ -38,4 +38,3 @@
 
 # Architecture decisions
 /docs/adr/                         @haryirfantri
-/DECISIONS.md                      @haryirfantri

@@ -16,10 +16,11 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0008](0008-measured-flowing-pagination.md) | Measured flowing pagination for formal documents | Accepted |
 | [0009](0009-offline-pwa-fonts-tokens-press-geometry.md) | Offline-first PWA, self-hosted Noto fonts, single-source tokens and press proof geometry | Accepted |
 | [0010](0010-asset-id-figure-references.md) | Compact `asset:<id>` figure references backed by `FormalDocumentDraft.assets` | Accepted |
-| [0011](0011-adopt-development-standard-v2.md) | Adopt the Multi-Platform AI-Assisted Development Standard v2 | Accepted |
+| [0011](0011-adopt-development-standard-v2.md) | Adopt the Multi-Platform AI-Assisted Development Standard v2 | Superseded by 0018 |
 | [0012](0012-allow-window-open.md) | Allow `window.open` | Accepted |
 | [0013](0013-mirror-skills-without-symlink.md) | Mirror repo skills into `.claude/skills/` instead of a symlink | Accepted |
 | [0014](0014-committed-wrangler-config-and-previews.md) | Committed Wrangler config and PR Previews | Accepted |
 | [0015](0015-manual-rollback.md) | Manual rollback, automatic regression issue | Accepted |
 | [0016](0016-single-owner-identity.md) | Stay on Tier 1: one owner identity for agents and the Owner | Accepted, amended by 0017 |
 | [0017](0017-keep-existing-platform-credentials.md) | Keep existing platform credentials | Accepted |
+| [0018](0018-adopt-series-g-h-standards.md) | Adopt Standards Design Series G and H (`v1.0.0`) | Accepted |

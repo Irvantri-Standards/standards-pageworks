@@ -8,7 +8,7 @@ Production: `https://standards-pageworks.haryirfantri.workers.dev/` · Worker: `
 
 1. Check which commit production serves: open `/build-info.json` on the production URL and note `sha`.
 2. Confirm the break, in a browser or from the failed smoke run linked in the `regression` issue.
-3. **Merge nothing else to `main` until step 4 is done.** Every merge to `main` redeploys `main`, which still contains the bad change.
+3. **Declare the Merge Freeze (`G02 §5.6.1`):** comment on the `regression` issue that the Merge Freeze has started, and **merge nothing else to `main` until step 4 is done.** Every merge to `main` redeploys `main`, which still contains the bad change.
 
 ## 2. Roll production back (seconds)
 
@@ -45,13 +45,13 @@ git push -u origin HEAD
 gh pr create --title "revert: <original PR title>" --body "Refs #<regression issue>"
 ```
 
-Merge it once `verify` and `e2e` pass. Its deploy restores the same code as the rollback, and the freeze from step 1 ends. Live smoke runs after merge when the revert touches app files, `wrangler.jsonc` or the smoke workflow; otherwise run it as in step 3.
+Merge it once `verify` and `e2e` pass. Its deploy restores the same code as the rollback, and the freeze from step 1 ends; record the end of the Merge Freeze in a comment on the `regression` issue (`G02 §5.6.1`). Live smoke runs after merge when the revert touches app files, `wrangler.jsonc` or the smoke workflow; otherwise run it as in step 3.
 
 ## 5. Fix forward
 
 Fix the cause in a new PR through the normal flow, with a test that would have caught it. That PR closes the `regression` issue.
 
-## Things a rollback does not undo
+## What a rollback cannot undo
 
 - **Data in users' browsers.** All app data lives in each browser's `localStorage`. If the bad version wrote data in a new or changed format, the older version may not read it. Treat that as a fix-forward incident, and say so in the `regression` issue.
 - **Open pages and the service worker.** Pages loaded before the rollback can still ask for the bad version's files, and the offline service worker updates on a later visit. A reload fixes it for users.
