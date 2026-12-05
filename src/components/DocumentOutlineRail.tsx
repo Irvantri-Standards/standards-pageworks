@@ -269,7 +269,7 @@ export function DocumentOutlineRail({
               >
                 <span>Assets</span>
                 {assetCount > 0 && (
-                  <span className="px-1 py-0.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary font-code text-[11px] tabular-nums leading-tight">
+                  <span className="px-1 py-0.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary text-[11px] font-semibold tabular-nums leading-tight">
                     {assetCount}
                   </span>
                 )}
@@ -284,14 +284,14 @@ export function DocumentOutlineRail({
             <span
               id="status-section-pos"
               title={`Section ${activeIndex + 1} of ${sections.length}`}
-              className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+              className="text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
             >
               {activeIndex + 1}/{sections.length}
             </span>
           ) : (
             <span
               id="pw-assets-count-label"
-              className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+              className="text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
             >
               {assetCount} {assetCount === 1 ? 'file' : 'files'}
             </span>
@@ -532,7 +532,7 @@ export function DocumentOutlineRail({
               <span className="w-1.5 h-1.5 rounded-none bg-status-success" aria-hidden="true" />
               <span>Saved</span>
             </span>
-            <span id="cov-updated-at" className="font-code tabular-nums truncate">
+            <span id="cov-updated-at" className="tabular-nums truncate">
               {updatedAtLabel}
             </span>
           </div>
