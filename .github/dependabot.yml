@@ -11,6 +11,11 @@ updates:
 
   - package-ecosystem: "bun"
     directory: "/"
+    ignore:
+      # Keep the Node types on the Node major the project runs on (.node-version, CI node-version).
+      # Move to a new Node major in one change that updates both.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     schedule:
       interval: "monthly"
     labels:
