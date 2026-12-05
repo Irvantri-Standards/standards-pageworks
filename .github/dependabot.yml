@@ -7,6 +7,7 @@ updates:
     labels:
       - "dependencies"
       - "ci"
+      - "risk:R2"
 
   - package-ecosystem: "bun"
     directory: "/"
@@ -14,3 +15,4 @@ updates:
       interval: "monthly"
     labels:
       - "dependencies"
+      - "risk:R2"
