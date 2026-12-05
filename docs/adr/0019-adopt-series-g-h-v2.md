@@ -1,6 +1,6 @@
 # 0019. Adopt Standards Design Series G and H v2.0.0; agents still never merge or roll back
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by 0020
 - **Date:** 2026-12-06
 - **Supersedes:** [0018](0018-adopt-series-g-h-standards.md)
 - **Decision:** Conform to Standards Design `G01`, `G02`, `H01`, and `H02` `v2.0.0` (Owner Authorization, `haryirfantri/irvantri-standards` #64, register `v2.3.0`). Keep `Agents may merge: never`. Production Rollback and Incident Bypass stay with the Repository Owner. Agents take no Restricted Action in this repository: when a task needs one, they stop and report it (`H02 §5.8.1`). Everything else in [0018](0018-adopt-series-g-h-standards.md), and decisions [0013](0013-mirror-skills-without-symlink.md)–[0017](0017-keep-existing-platform-credentials.md), stands.
