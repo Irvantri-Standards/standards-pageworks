@@ -40,6 +40,9 @@ function parseArgValue(flag) {
 const TARGET_URL_ARG = parseArgValue('--url');
 const WAIT_FOR_SHA = parseArgValue('--wait-for-sha');
 const WAIT_TIMEOUT_SEC = Number(parseArgValue('--wait-timeout') || 300);
+const RAW_MAX_RETRIES = parseArgValue('--max-retries');
+// H01 §5.5.4: retry a failed E2E check at most once (clamped 0..1).
+const MAX_RETRIES = RAW_MAX_RETRIES === null ? 1 : Math.max(0, Math.min(1, Number(RAW_MAX_RETRIES) || 0));
 const PORT = Number(process.env.PW_E2E_PORT || 4173);
 const BASE_URL = (TARGET_URL_ARG || `http://127.0.0.1:${PORT}/`).replace(/\/?$/, '/');
 
@@ -297,29 +300,10 @@ async function verifyScopedPrintPdf(page, { variant, pageCss, sheetSelector, exp
   }
 }
 
-let server = null;
-if (!TARGET_URL_ARG) {
-  const viteBin = path.join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js');
-  server = spawn(
-    process.execPath,
-    [viteBin, 'preview', '--port', String(PORT), '--host', '127.0.0.1', '--strictPort'],
-    { cwd: ROOT, stdio: 'ignore' }
-  );
-}
-
-let browser;
-try {
-  if (WAIT_FOR_SHA) {
-    await waitForDeployedSha(BASE_URL, WAIT_FOR_SHA, WAIT_TIMEOUT_SEC);
-  } else if (server) {
-    await waitForServer(BASE_URL);
-    console.log(`Preview server ready at ${BASE_URL}`);
-  } else {
-    await waitForServer(BASE_URL, 30000);
-    console.log(`Live target reachable at ${BASE_URL}`);
-  }
-
-  browser = await chromium.launch({ headless: true });
+async function runE2eChecks() {
+  let browser;
+  try {
+    browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
 
@@ -507,7 +491,47 @@ try {
   assert.equal(consoleErrors.length, 0, `Console errors observed:\n  ${consoleErrors.join('\n  ')}`);
   assert.equal(pageErrors.length, 0, `Uncaught page errors observed:\n  ${pageErrors.join('\n  ')}`);
   console.log('\nPASS: all Standards Pageworks E2E, WCAG 2.2 AA, offline, and @media print checks passed.');
+  } finally {
+    if (browser) await browser.close();
+  }
+}
+
+let server = null;
+if (!TARGET_URL_ARG) {
+  const viteBin = path.join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js');
+  server = spawn(
+    process.execPath,
+    [viteBin, 'preview', '--port', String(PORT), '--host', '127.0.0.1', '--strictPort'],
+    { cwd: ROOT, stdio: 'ignore' }
+  );
+}
+
+try {
+  if (WAIT_FOR_SHA) {
+    await waitForDeployedSha(BASE_URL, WAIT_FOR_SHA, WAIT_TIMEOUT_SEC);
+  } else if (server) {
+    await waitForServer(BASE_URL);
+    console.log(`Preview server ready at ${BASE_URL}`);
+  } else {
+    await waitForServer(BASE_URL, 30000);
+    console.log(`Live target reachable at ${BASE_URL}`);
+  }
+
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await runE2eChecks();
+      if (attempt > 1) {
+        console.warn(
+          '::warning::FLAKY TEST: E2E failed on attempt 1 and passed on retry 1/1. Open a Flaky Test GitHub issue before merging (H01 §5.5.4).'
+        );
+      }
+      break;
+    } catch (err) {
+      if (attempt > MAX_RETRIES) throw err;
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn(`\nWARN: E2E attempt ${attempt} failed (${msg}); retrying once (H01 §5.5.4)…\n`);
+    }
+  }
 } finally {
-  if (browser) await browser.close();
   if (server) server.kill('SIGTERM');
 }
