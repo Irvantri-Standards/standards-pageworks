@@ -32,6 +32,7 @@ import {
   validateFigureFile,
 } from '../utils/figures';
 import { buildInsertAssetMarkdown, DocumentAssetEntry } from '../utils/figureAssets';
+import { AssetViewMode } from '../utils/assetView';
 import { checkLocalStorageBudgetForChars } from '../utils/storage';
 import {
   applyDiagramPreset,
@@ -75,6 +76,8 @@ interface DocumentSectionPanelsProps {
   onChangeBackpageSettings: (next: BackpageSettings) => void;
   assets?: FigureAssetMap;
   assetEntries?: DocumentAssetEntry[];
+  assetViewMode?: AssetViewMode;
+  onChangeAssetViewMode?: (mode: AssetViewMode) => void;
   onChangeProseBody: (body: string, nextAssets?: FigureAssetMap) => void;
   showLineNumbers: boolean;
   autoWrap: boolean;
@@ -111,6 +114,8 @@ export function DocumentSectionPanels({
   onChangeBackpageSettings,
   assets,
   assetEntries = [],
+  assetViewMode = 'list',
+  onChangeAssetViewMode = () => {},
   onChangeProseBody,
   showLineNumbers,
   autoWrap,
@@ -1091,6 +1096,8 @@ export function DocumentSectionPanels({
                 <AssetPickerPopover
                   mode={slashSubView}
                   entries={assetEntries}
+                  viewMode={assetViewMode}
+                  onChangeViewMode={onChangeAssetViewMode}
                   onBack={() => {
                     pendingFocusMenuRef.current = returnSubViewRef.current || slashSubView;
                     setSlashSubView('root');

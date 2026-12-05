@@ -32,6 +32,11 @@ import {
   reorderSections,
 } from '../utils/documentSections';
 import { extractInlineFiguresFromDraft } from '../utils/figures';
+import {
+  AssetViewMode,
+  getSavedAssetViewMode,
+  saveAssetViewMode,
+} from '../utils/assetView';
 import { formatTimestamp, saveActiveFormalDraft } from '../utils/storage';
 import { getPrintableSections } from '../utils/exportFiles';
 import { DocumentFlow, expandSectionsToA4Pages } from '../utils/markdownTable';
@@ -98,7 +103,15 @@ export function DocumentEditor({
   const [paperWidth, setPaperWidth] = useState(false);
   const [autoWrap, setAutoWrap] = useState(true);
   const [checksExpanded, setChecksExpanded] = useState(true);
+  const [assetViewMode, setAssetViewMode] = useState<AssetViewMode>(() =>
+    getSavedAssetViewMode()
+  );
   const [paletteOpen, setPaletteOpen] = useState(false);
+
+  const handleChangeAssetViewMode = (mode: AssetViewMode) => {
+    setAssetViewMode(mode);
+    saveAssetViewMode(mode);
+  };
   const [exportOpen, setExportOpen] = useState(false);
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -210,6 +223,7 @@ export function DocumentEditor({
     handleReplaceAsset,
     handleSvgAssetAction,
     handleRequestDeleteAsset,
+    handleRequestDeleteAssets,
     handleRequestCleanUnused,
   } = useDocumentAssets({
     draft,
@@ -521,6 +535,8 @@ export function DocumentEditor({
             <DocumentAssetsPanel
               assetIndex={assetIndex}
               isProseSection={activeSec.type === 'prose'}
+              viewMode={assetViewMode}
+              onChangeViewMode={handleChangeAssetViewMode}
               onUploadFiles={handleUploadAssets}
               onInsertAssets={handleInsertAssetsAtCursor}
               onJumpToUsage={focusSectionLine}
@@ -528,6 +544,7 @@ export function DocumentEditor({
               onReplaceAsset={handleReplaceAsset}
               onSvgAction={handleSvgAssetAction}
               onRequestDeleteAsset={handleRequestDeleteAsset}
+              onRequestDeleteAssets={handleRequestDeleteAssets}
               onRequestCleanUnused={handleRequestCleanUnused}
             />
           }
@@ -621,6 +638,8 @@ export function DocumentEditor({
               }
               assets={draft.assets}
               assetEntries={assetIndex.entries}
+              assetViewMode={assetViewMode}
+              onChangeAssetViewMode={handleChangeAssetViewMode}
               onChangeProseBody={(body, nextAssets) =>
                 updateDraft((prev) => ({
                   ...prev,
