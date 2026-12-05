@@ -337,7 +337,7 @@ export function WorkspaceLibraryTable({
                     <td
                       className={`${
                         hasSelection ? 'hidden 2xl:table-cell' : 'hidden lg:table-cell'
-                      } px-space-3 py-2 font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap`}
+                      } px-space-3 py-2 text-body-md text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap`}
                       title={item.createdAt ? `Created: ${item.createdAt}` : undefined}
                     >
                       {formatTimestamp(item.updatedAt || item.createdAt)}

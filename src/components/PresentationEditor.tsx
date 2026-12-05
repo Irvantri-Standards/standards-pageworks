@@ -569,7 +569,7 @@ export function PresentationEditor({
               <span className="text-label-sm text-light-primary dark:text-dark-primary">
                 Slide {activeSlide.num} of {deck.slides.length}
               </span>
-              <span className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap">
+              <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap">
                 {totalWords} words
               </span>
             </div>
@@ -825,7 +825,7 @@ export function PresentationEditor({
             <span
               id="status-slide-pos"
               title={`Slide ${activeSlide.num} of ${deck.slides.length}`}
-              className="pl-space-2 font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+              className="pl-space-2 text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
             >
               {activeSlide.num}/{deck.slides.length}
             </span>
@@ -958,7 +958,7 @@ export function PresentationEditor({
                     <span className="text-body-md truncate">
                       {s.num}. {s.title || 'Untitled'}
                     </span>
-                    <span className="font-code text-[12px] text-text-muted dark:text-dark-on-surface-muted shrink-0">
+                    <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted shrink-0">
                       {s.layout}
                     </span>
                   </button>

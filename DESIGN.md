@@ -21,6 +21,7 @@ Do **not** edit `src/styles/irvantri-tokens.css` manually. Update `irvantri-stan
 - **4 Theme Modes (`src/utils/theme.ts`):** `light` (default), `irvantri` (`html[data-theme="irvantri"]`), `dark` (`.dark`), and `system` (`prefers-color-scheme: dark`).
 - **Always-Light Document Sheets:** `.a4-sheet` (`595px × 842px`) and `.slide-sheet` (`960px × 540px`) explicitly use `--color-light-*` tokens and normative `E01`/`E04` font-size overrides in `src/index.css` so live previews remain print-faithful even in Dark Mode.
 - **Elevation Aliasing:** `--shadow-card`, `--shadow-popover`, and `--shadow-dialog` in `src/index.css` alias directly to `--is-shadow-card`, `--is-shadow-popover`, and `--is-shadow-dialog`.
+- **Monospace Boundary:** Document outputs (`.a4-sheet`, `.pw-doc-*`, `.slide-sheet`) and the editable prose editor (`#section-textarea`, `#editor-line-numbers`) follow their normative/editor monospace rules. Across application UI chrome, `font-code` is reserved strictly for codes & identifiers (document/deck codes, versions, waiver IDs, asset filenames), syntax/rule IDs/code (`{#id}`, `E01 §5.2`, page-range syntax), and `<kbd>` shortcuts. UI counters, ratios, zoom percentages, file/word counts, format pills, and timestamps use the proportional UI font with `tabular-nums`.
 
 ## 3. Icon Convention
 

@@ -144,19 +144,19 @@ export function WorkspacePreviewRail({
           <dl className="divide-y divide-border-subtle dark:divide-dark-surface-muted border-y border-border-subtle dark:border-dark-surface-muted text-body-md">
             <div className="py-1.5 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">Formal Documents</dt>
-              <dd className="font-code text-code-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <dd className="text-body-md font-medium text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {multiStats.formalCount}
               </dd>
             </div>
             <div className="py-1.5 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">16:9 Presentations</dt>
-              <dd className="font-code text-code-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <dd className="text-body-md font-medium text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {multiStats.deckCount}
               </dd>
             </div>
             <div className="py-1.5 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">Approved</dt>
-              <dd className="font-code text-code-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <dd className="text-body-md font-medium text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {multiStats.approvedCount} of {multiStats.total}
               </dd>
             </div>
@@ -420,7 +420,7 @@ export function WorkspacePreviewRail({
             </div>
             <div className="py-1.5 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">Modified</dt>
-              <dd className="font-code text-code-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <dd className="text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {formatTimestamp(singleItem.updatedAt || singleItem.createdAt)}
               </dd>
             </div>

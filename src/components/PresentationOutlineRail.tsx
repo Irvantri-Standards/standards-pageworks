@@ -179,7 +179,7 @@ export function PresentationOutlineRail({
           <span
             id="status-outline-slide-pos"
             title={`Slide ${activeIndex + 1} of ${slides.length}`}
-            className="pr-space-2 font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+            className="pr-space-2 text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
           >
             {activeIndex + 1}/{slides.length}
           </span>
@@ -293,7 +293,7 @@ export function PresentationOutlineRail({
               <span className="w-1.5 h-1.5 rounded-none bg-status-success" aria-hidden="true" />
               <span>Saved</span>
             </span>
-            <span className="font-code tabular-nums truncate">{updatedAtLabel}</span>
+            <span className="tabular-nums truncate">{updatedAtLabel}</span>
           </div>
         </div>
 

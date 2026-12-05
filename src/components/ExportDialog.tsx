@@ -428,7 +428,7 @@ export function ExportDialog({
               </span>
               <span
                 id="export-scope-badge"
-                className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted"
+                className="text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums"
               >
                 {scopeLabel}
               </span>
@@ -506,7 +506,7 @@ export function ExportDialog({
                   </label>
                   <span
                     id="export-pages-hint"
-                    className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums"
+                    className="text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums"
                   >
                     Pages 1–{totalPages}
                   </span>
@@ -719,7 +719,7 @@ export function ExportDialog({
                   className="pt-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col items-center gap-space-2"
                 >
                   <div className="w-full flex items-center justify-between gap-space-2">
-                    <span className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted">
+                    <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums">
                       230 × 317 mm · Trim 210 × 297 mm · Bleed 3 mm
                     </span>
                     {scopeComputation.printPages.length > 1 && (
@@ -732,7 +732,7 @@ export function ExportDialog({
                         >
                           Prev
                         </button>
-                        <span className="font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums px-space-1">
+                        <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums px-space-1">
                           {clampedIdx + 1}/{scopeComputation.printPages.length}
                         </span>
                         <button

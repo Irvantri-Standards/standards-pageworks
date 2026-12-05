@@ -473,7 +473,7 @@ export function DocumentAssetsPanel({
                     </div>
 
                     <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                      <span className="inline-flex self-start px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted font-code text-[11px] leading-none text-light-on-surface dark:text-dark-on-surface">
+                      <span className="inline-flex self-start px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] font-semibold leading-none text-light-on-surface dark:text-dark-on-surface">
                         {formatLabel}
                       </span>
                       <span className="text-[11px] leading-none text-text-muted dark:text-dark-on-surface-muted tabular-nums">

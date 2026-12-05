@@ -295,7 +295,7 @@ export function A4PreviewPane({
               ? `Page ${pagePosLabel.split('/')[0]} of ${totalPrintablePages}`
               : `Excluded from PDF (${totalPrintablePages} printable pages)`
           }
-          className="pl-space-2 font-code text-code-md text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+          className="pl-space-2 text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
         >
           {pagePosLabel}
         </span>
@@ -327,8 +327,8 @@ export function A4PreviewPane({
             disabledTitle="Zoom is locked to Fit in 2-up Spread"
             onChange={(v) => onChangePreviewZoom(Number(v) || 1)}
             isValueHighlighted={effectiveZoom !== 1}
-            triggerClassName="bg-light-canvas dark:bg-dark-canvas font-code tabular-nums"
-            listboxClassName="font-code tabular-nums"
+            triggerClassName="bg-light-canvas dark:bg-dark-canvas tabular-nums"
+            listboxClassName="tabular-nums"
           />
         </div>
       </div>

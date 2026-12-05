@@ -150,7 +150,7 @@ export function DocumentEditorOptions({
                 ? `${sectionWordCount} section words · ${sectionLineCount} lines · ${totalRealisedWords} total document words`
                 : `${totalRealisedWords} total document words`
             }
-            className="mt-1 pt-1.5 px-2.5 pb-0.5 border-t border-border-subtle dark:border-dark-surface-muted font-code text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted tabular-nums"
+            className="mt-1 pt-1.5 px-2.5 pb-0.5 border-t border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums"
           >
             {isProse ? (
               <span>
