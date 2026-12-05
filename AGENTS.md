@@ -63,7 +63,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 | --- | --- | --- | --- | --- |
 | Antigravity | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local `npm run check`, PRs, Cloudflare MCP diagnostics | Usage-limit fallback | `2026-12-05` |
 | Claude (Code / Web) | `CLAUDE.md` → `@AGENTS.md` | `PATCH`, `EXEC`, `GH` — local `npm run check`, PRs | Usage-limit fallback | `2026-12-05` |
-| Gemini (CLI / Code Assist) | `GEMINI.md` → `@AGENTS.md` | `PATCH`, `EXEC`, `GH` — local `npm run check`, PRs | Usage-limit fallback | `Not yet` |
+| Gemini (Web + GitHub MCP) | `TPL-G01-07` (Gem instructions) | `none` — reads issues, PRs and check results only; no line-level edits, no local checks; branch/PR creation not verified | Read-only review & triage fallback | `2026-12-06` |
 | Google AI Studio (Build) | `TPL-G01-07` (`metadata.json`) | `PREVIEW` — UI prototyping; PRs opened via `PATCH` + `GH` | Browser-only UI prototyping & fallback | `Not yet` |
 
 ### Pinned Tools & Skills (`H02 §5.6`; repo skills in `.agents/skills/` mirrored via `npm run sync:skills`, [ADR 0013](docs/adr/0013-mirror-skills-without-symlink.md))
@@ -87,7 +87,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 | Deployed-app clauses marked `N/A` | `none` |
 | Active waivers | `none` |
 
-### Google AI Studio System Instruction (`TPL-G01-07`)
+### Chat-Platform Instruction for Google AI Studio and Gemini Web (`TPL-G01-07`)
 ```text
 AGENTS.md is the source of truth; if this instruction and AGENTS.md disagree, AGENTS.md wins.
 Before editing, read AGENTS.md §1–§3, the GitHub issue you are working on, and ARCHITECTURE.md (DESIGN.md for UI work).
