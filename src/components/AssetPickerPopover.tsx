@@ -1,12 +1,24 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { getRenderableFigureSrc } from '../utils/diagramSvg';
+import { applyAssetSelection, AssetViewMode } from '../utils/assetView';
 import { DocumentAssetEntry, formatAssetBytes } from '../utils/figureAssets';
 import { MAX_FIGURE_IMAGES } from '../utils/figures';
-import { ArrowLeftIcon, PhotoIcon, UploadIcon } from './Icons';
+import {
+  clearSelection,
+  ExplorerSelectionState,
+  reconcileSelection,
+} from '../utils/workspaceSelection';
+import {
+  ArrowLeftIcon,
+  ListBulletIcon,
+  PhotoIcon,
+  Squares2X2Icon,
+  UploadIcon,
+} from './Icons';
 
 // Focused inline Asset Picker subview rendered inside `#slash-menu` (via `/` or
-// gutter `+`). Strictly supports choosing an existing uploaded file (single or
-// 2-up side-by-side in Figure mode) or uploading a new file—no management clutter.
+// gutter `+`). Uses file-explorer selection (Click select, Ctrl/Shift range,
+// Double-click or Enter to insert) and synced List / Grid views.
 
 const FOCUS_RING =
   'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
@@ -16,6 +28,8 @@ export type AssetPickerMode = 'figure' | 'diagram';
 interface AssetPickerPopoverProps {
   mode: AssetPickerMode;
   entries: DocumentAssetEntry[];
+  viewMode: AssetViewMode;
+  onChangeViewMode: (mode: AssetViewMode) => void;
   onBack: () => void;
   onInsertEntries: (entries: DocumentAssetEntry[]) => void;
   onRequestUpload: () => void;
@@ -25,12 +39,14 @@ interface AssetPickerPopoverProps {
 export function AssetPickerPopover({
   mode,
   entries,
+  viewMode,
+  onChangeViewMode,
   onBack,
   onInsertEntries,
   onRequestUpload,
   onDropFiles,
 }: AssetPickerPopoverProps) {
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [selection, setSelection] = useState<ExplorerSelectionState>(() => clearSelection());
   const [filterQuery, setFilterQuery] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const uploadBtnRef = useRef<HTMLButtonElement>(null);
@@ -53,20 +69,29 @@ export function AssetPickerPopover({
     return visibleEntries.filter((e) => e.id.toLowerCase().includes(q));
   }, [visibleEntries, filterQuery]);
 
-  const selectedEntries = useMemo(
-    () =>
-      selectedIds
-        .map((id) => visibleEntries.find((e) => e.id === id))
-        .filter((e): e is DocumentAssetEntry => Boolean(e)),
-    [selectedIds, visibleEntries]
+  const filteredIds = useMemo(
+    () => filteredEntries.map((e) => e.id),
+    [filteredEntries]
   );
 
-  const toggleSelect = (id: string) => {
-    setSelectedIds((prev) => {
-      if (prev.includes(id)) return prev.filter((x) => x !== id);
-      if (prev.length >= MAX_FIGURE_IMAGES) return prev;
-      return [...prev, id];
-    });
+  useEffect(() => {
+    setSelection((prev) => reconcileSelection(prev, filteredIds));
+  }, [filteredIds]);
+
+  const selectedEntries = useMemo(
+    () => visibleEntries.filter((e) => selection.selectedIds.has(e.id)),
+    [selection.selectedIds, visibleEntries]
+  );
+
+  const maxSelectCount = mode === 'diagram' ? 1 : MAX_FIGURE_IMAGES;
+
+  const handleSelectItem = (
+    id: string,
+    modifiers: { ctrlKey?: boolean; metaKey?: boolean; shiftKey?: boolean }
+  ) => {
+    setSelection((prev) =>
+      applyAssetSelection(prev, id, filteredIds, modifiers, maxSelectCount)
+    );
   };
 
   return (
@@ -137,15 +162,47 @@ export function AssetPickerPopover({
         </div>
       ) : (
         <>
-          <div className="flex items-center justify-between px-space-2 pt-space-1">
-            <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+          <div className="flex items-center justify-between gap-space-2 px-space-1 pt-space-1">
+            <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted truncate">
               Uploaded {mode === 'diagram' ? 'SVGs' : 'files'} ({visibleEntries.length})
+              {mode === 'figure' ? ' · 2× insert' : ''}
             </span>
-            {mode === 'figure' && (
-              <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                Click or pick 2
-              </span>
-            )}
+            <div
+              role="group"
+              aria-label="Asset picker view mode"
+              className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0"
+            >
+              <button
+                id="btn-asset-picker-view-list"
+                type="button"
+                aria-label="List view"
+                aria-pressed={viewMode === 'list'}
+                title="List view"
+                onClick={() => onChangeViewMode('list')}
+                className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[24px] md:min-w-[24px] inline-flex items-center justify-center rounded-sm transition-colors duration-state-change ${
+                  viewMode === 'list'
+                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                    : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                }`}
+              >
+                <ListBulletIcon className="w-3.5 h-3.5" />
+              </button>
+              <button
+                id="btn-asset-picker-view-grid"
+                type="button"
+                aria-label="Grid view"
+                aria-pressed={viewMode === 'grid'}
+                title="Grid view"
+                onClick={() => onChangeViewMode('grid')}
+                className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[24px] md:min-w-[24px] inline-flex items-center justify-center rounded-sm transition-colors duration-state-change ${
+                  viewMode === 'grid'
+                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                    : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                }`}
+              >
+                <Squares2X2Icon className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
 
           {visibleEntries.length > 4 && (
@@ -162,10 +219,15 @@ export function AssetPickerPopover({
           )}
 
           <div
-            role="list"
+            role="listbox"
             aria-label="Uploaded files"
+            aria-multiselectable={mode === 'figure'}
             style={{ scrollbarGutter: 'auto' }}
-            className="max-h-56 overflow-y-auto flex flex-col gap-0.5"
+            className={
+              viewMode === 'grid' && filteredEntries.length > 0
+                ? 'max-h-56 overflow-y-auto grid grid-cols-2 gap-1.5'
+                : 'max-h-56 overflow-y-auto flex flex-col gap-0.5'
+            }
           >
             {filteredEntries.length === 0 ? (
               <p className="px-space-2 py-space-3 text-center text-body-md text-text-muted dark:text-dark-on-surface-muted">
@@ -173,39 +235,87 @@ export function AssetPickerPopover({
               </p>
             ) : (
               filteredEntries.map((entry) => {
-              const thumbSrc =
-                entry.format === 'svg' ? getRenderableFigureSrc(entry.dataUri) : entry.dataUri;
-              const isSelected = selectedIds.includes(entry.id);
-              const selectionFull = !isSelected && selectedIds.length >= MAX_FIGURE_IMAGES;
-              const formatLabel =
-                entry.format === 'jpeg' ? 'JPG' : entry.format.toUpperCase();
+                const thumbSrc =
+                  entry.format === 'svg' ? getRenderableFigureSrc(entry.dataUri) : entry.dataUri;
+                const isSelected = selection.selectedIds.has(entry.id);
+                const formatLabel =
+                  entry.format === 'jpeg' ? 'JPG' : entry.format.toUpperCase();
 
-              return (
-                <div
-                  key={entry.id}
-                  role="listitem"
-                  className={`flex items-center gap-space-2 px-space-2 py-1 rounded-sm transition-colors duration-state-change ${
-                    isSelected
-                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint'
-                      : 'hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
-                  }`}
-                >
-                  {mode === 'figure' && (
-                    <input
-                      type="checkbox"
-                      aria-label={`Select ${entry.id} for side-by-side figure`}
-                      checked={isSelected}
-                      disabled={selectionFull}
-                      onChange={() => toggleSelect(entry.id)}
-                      className={`${FOCUS_RING} w-4 h-4 shrink-0 rounded-sm border-border-default accent-light-primary dark:accent-dark-primary cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed`}
-                    />
-                  )}
+                const itemEvents = {
+                  onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
+                    handleSelectItem(entry.id, {
+                      ctrlKey: e.ctrlKey,
+                      metaKey: e.metaKey,
+                      shiftKey: e.shiftKey,
+                    });
+                  },
+                  onDoubleClick: () => {
+                    onInsertEntries([entry]);
+                  },
+                  onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      if (selectedEntries.length > 0 && isSelected) {
+                        onInsertEntries(selectedEntries);
+                      } else {
+                        onInsertEntries([entry]);
+                      }
+                    } else if (e.key === ' ') {
+                      e.preventDefault();
+                      handleSelectItem(entry.id, { ctrlKey: mode === 'figure' });
+                    }
+                  },
+                };
 
+                if (viewMode === 'grid') {
+                  return (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      title={`${entry.id} — Click to select, double-click to insert`}
+                      {...itemEvents}
+                      className={`${FOCUS_RING} p-1.5 rounded-sm border text-left flex flex-col gap-1 transition-colors duration-state-change ${
+                        isSelected
+                          ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary/50 dark:border-dark-primary/50'
+                          : 'bg-light-canvas/60 dark:bg-dark-canvas/60 border-border-subtle dark:border-dark-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                      }`}
+                    >
+                      <span className="aspect-[4/3] w-full rounded-sm bg-light-surface border border-border-subtle flex items-center justify-center overflow-hidden p-0.5">
+                        {thumbSrc ? (
+                          <img
+                            src={thumbSrc}
+                            alt=""
+                            className="max-w-full max-h-full object-contain"
+                          />
+                        ) : (
+                          <PhotoIcon className="w-4 h-4 text-text-muted" />
+                        )}
+                      </span>
+                      <span className="font-code text-code-md text-light-on-surface dark:text-dark-on-surface truncate w-full">
+                        {entry.id}
+                      </span>
+                      <span className="text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                        {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
+                      </span>
+                    </button>
+                  );
+                }
+
+                return (
                   <button
+                    key={entry.id}
                     type="button"
-                    onClick={() => onInsertEntries([entry])}
-                    title={`Insert ${entry.id}`}
-                    className={`${FOCUS_RING} flex-1 min-w-0 min-h-space-11 md:min-h-9 flex items-center gap-space-2 text-left rounded-sm`}
+                    role="option"
+                    aria-selected={isSelected}
+                    title={`${entry.id} — Click to select, double-click to insert`}
+                    {...itemEvents}
+                    className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-10 px-space-2 py-1 rounded-sm border flex items-center gap-space-2 text-left transition-colors duration-state-change ${
+                      isSelected
+                        ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary/40 dark:border-dark-primary/40'
+                        : 'border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                    }`}
                   >
                     <span className="w-8 h-8 shrink-0 rounded-sm bg-light-surface border border-border-subtle flex items-center justify-center overflow-hidden p-0.5">
                       {thumbSrc ? (
@@ -227,17 +337,16 @@ export function AssetPickerPopover({
                       </span>
                     </span>
                   </button>
-                </div>
-              );
-            })
+                );
+              })
             )}
           </div>
 
-          {mode === 'figure' && selectedEntries.length > 0 && (
+          {selectedEntries.length > 0 && (
             <div className="pt-1.5 mt-0.5 border-t border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
               <button
                 type="button"
-                onClick={() => setSelectedIds([])}
+                onClick={() => setSelection(clearSelection())}
                 className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
               >
                 Clear
@@ -248,7 +357,11 @@ export function AssetPickerPopover({
                 onClick={() => onInsertEntries(selectedEntries)}
                 className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover whitespace-nowrap`}
               >
-                {selectedEntries.length === 2 ? 'Insert side-by-side (2)' : 'Insert figure'}
+                {mode === 'diagram'
+                  ? 'Insert diagram'
+                  : selectedEntries.length === 2
+                    ? 'Insert side-by-side (2)'
+                    : 'Insert figure'}
               </button>
             </div>
           )}

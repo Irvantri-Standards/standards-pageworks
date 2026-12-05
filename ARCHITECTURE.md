@@ -37,6 +37,7 @@ All application state is persisted client-side in `localStorage`. No network bac
 | `DRAFT_KEY` | `pageworks-formal-doc-draft-v1` | `src/utils/storage.ts` | Most recently saved `FormalDocumentDraft` snapshot, merged back into `loadWorkspaceLibrary()` and pruned automatically by `saveWorkspaceLibrary()` when deleted. |
 | `PALETTE_MRU_KEY` | `pageworks-palette-mru-v1` | `src/utils/storage.ts` | Up to 8 most recently used command IDs for `CommandPaletteDialog.tsx`. |
 | `THEME_KEY` | `pageworks-theme-v1` | `src/utils/theme.ts` | Selected `ThemeMode` (`light` \| `irvantri` \| `dark` \| `system`). |
+| `ASSETS_VIEW_KEY` | `pageworks-assets-view-v1` | `src/utils/assetView.ts` | Selected file-explorer view (`list` \| `grid`) shared by Asset Manager and Insert Asset popover. |
 
 ---
 
