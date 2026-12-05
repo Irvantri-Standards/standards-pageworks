@@ -23,4 +23,5 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0015](0015-manual-rollback.md) | Manual rollback, automatic regression issue | Accepted |
 | [0016](0016-single-owner-identity.md) | Stay on Tier 1: one owner identity for agents and the Owner | Accepted, amended by 0017 |
 | [0017](0017-keep-existing-platform-credentials.md) | Keep existing platform credentials | Accepted |
-| [0018](0018-adopt-series-g-h-standards.md) | Adopt Standards Design Series G and H (`v1.0.0`) | Accepted |
+| [0018](0018-adopt-series-g-h-standards.md) | Adopt Standards Design Series G and H (`v1.0.0`) | Superseded by 0019 |
+| [0019](0019-adopt-series-g-h-v2.md) | Adopt Standards Design Series G and H `v2.0.0`; agents still never merge or roll back | Accepted |
