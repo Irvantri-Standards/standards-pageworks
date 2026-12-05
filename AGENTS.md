@@ -63,8 +63,8 @@ These rules bind every AI platform and human contributor under Standards Design 
 | --- | --- | --- | --- | --- |
 | Antigravity | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local `npm run check`, PRs, Cloudflare MCP diagnostics | Usage-limit fallback | `2026-12-05` |
 | Claude (Code / Web) | `CLAUDE.md` → `@AGENTS.md` | `PATCH`, `EXEC`, `GH` — local `npm run check`, PRs | Usage-limit fallback | `2026-12-05` |
-| Gemini (CLI / Code Assist) | `GEMINI.md` → `@AGENTS.md` | `PATCH`, `EXEC`, `GH` — local `npm run check`, PRs | Usage-limit fallback | `Not yet` |
-| Google AI Studio (Build) | `TPL-G01-07` (`metadata.json`) | `PREVIEW` — UI prototyping; PRs opened via `PATCH` + `GH` | Browser-only UI prototyping & fallback | `Not yet` |
+| Gemini (Web + GitHub MCP) | `TPL-G01-07` (Gem instructions) | `GH` — branches, commits and PRs through GitHub MCP; whole-file writes only (no `PATCH`), no local checks (no `EXEC`) | Review, triage & GitHub-side fallback | `2026-12-06` |
+| Google AI Studio (Build) | `TPL-G01-07` (system instruction) | `PATCH`, `PREVIEW` — UI prototyping; no git access: the Owner syncs to a feature branch from the AI Studio UI, then a `GH` platform opens the PR (`ai-studio-pr-handoff`) | Browser-only UI prototyping & fallback | `2026-12-06` |
 
 ### Pinned Tools & Skills (`H02 §5.6`; repo skills in `.agents/skills/` mirrored via `npm run sync:skills`, [ADR 0013](docs/adr/0013-mirror-skills-without-symlink.md))
 | Tool | Source | Version / commit | Purpose |
@@ -87,7 +87,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 | Deployed-app clauses marked `N/A` | `none` |
 | Active waivers | `none` |
 
-### Google AI Studio System Instruction (`TPL-G01-07`)
+### Chat-Platform Instruction for Google AI Studio and Gemini Web (`TPL-G01-07`)
 ```text
 AGENTS.md is the source of truth; if this instruction and AGENTS.md disagree, AGENTS.md wins.
 Before editing, read AGENTS.md §1–§3, the GitHub issue you are working on, and ARCHITECTURE.md (DESIGN.md for UI work).
