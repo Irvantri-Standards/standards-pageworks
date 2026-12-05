@@ -1,3 +1,7 @@
+<p>
+  <img src="docs/assets/AST-B01-24_Pageworks-Lockup.svg" alt="Standards Pageworks — a product of Irvantri Standards" width="340" />
+</p>
+
 # Standards Pageworks
 
 Offline-first browser authoring workspace for controlled **A4 Formal Documents** and **16:9 Presentations** with live normative preflight verification, scoped print-to-PDF output, and client-side ISO 32000-1 PDF finishing.
