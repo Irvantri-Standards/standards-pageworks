@@ -1,0 +1,8 @@
+# 0019. Adopt Standards Design Series G and H v2.0.0; agents still never merge or roll back
+
+- **Status:** Accepted
+- **Date:** 2026-12-06
+- **Supersedes:** [0018](0018-adopt-series-g-h-standards.md)
+- **Decision:** Conform to Standards Design `G01`, `G02`, `H01`, and `H02` `v2.0.0` (Owner Authorization, `haryirfantri/irvantri-standards` #64, register `v2.3.0`). Keep `Agents may merge: never`. Production Rollback and Incident Bypass stay with the Repository Owner. Agents take no Restricted Action in this repository: when a task needs one, they stop and report it (`H02 §5.8.1`). Everything else in [0018](0018-adopt-series-g-h-standards.md), and decisions [0013](0013-mirror-skills-without-symlink.md)–[0017](0017-keep-existing-platform-credentials.md), stands.
+- **Rationale:** v2.0.0 is a major release of all four standards, and ADR 0018 said to revisit on one. v2.0.0 *permits* agents to merge, roll back, bypass, or change non-weakening settings on a per-action Owner Authorization; it does not require that. Pageworks is a single-owner, single-identity repository ([0016](0016-single-owner-identity.md)) with long-lived credentials ([0017](0017-keep-existing-platform-credentials.md)), so the stricter v1 behaviour is kept until the Owner chooses otherwise.
+- **Consequence:** `AGENTS.md` (Conformance block, restricted-action rule, AI Studio instruction) and `.github/pull_request_template.md` follow `TPL-G01-01`, `TPL-G01-03`, and `TPL-G01-07` v2.0. `docs/rollback.md` keeps an Owner-only rollback. To let agents act on authorization later, a new ADR changes `Agents may merge` to `on authorization` and updates `docs/rollback.md` from `TPL-G02-03` v2.0. Revisit at the next major release of `G01`–`H02` or if the repository leaves the single-identity model.

@@ -1,6 +1,6 @@
 # 0018. Adopt Standards Design Series G and H (v1.0.0)
 
-- **Status:** Accepted
+- **Status:** Superseded by 0019
 - **Date:** 2026-12-05
 - **Supersedes:** [0011](0011-adopt-development-standard-v2.md)
 - **Decision:** Adopt Standards Design `G01` (Change Workflow & Roles, `v1.0.0`), `G02` (Release, Deploy & Rollback, `v1.0.0`), `H01` (Verification Gates & CI, `v1.0.0`), and `H02` (Agent Access & Supply-Chain Security, `v1.0.0`) from `haryirfantri/irvantri-standards` as the governing engineering, CI, release, and agent-security baseline for Standards Pageworks. Keep all active operational decisions established in [0013](0013-mirror-skills-without-symlink.md)–[0017](0017-keep-existing-platform-credentials.md), and record the repository's Project Profile and Conformance block in [`AGENTS.md`](../../AGENTS.md).
