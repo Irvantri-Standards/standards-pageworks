@@ -5,6 +5,7 @@ import {
   WorkspaceItem,
 } from '../types/pageworks';
 import { sanitizeFigureAssetMap } from './figures';
+import { normalizeDocumentSections } from './nomenclature';
 
 // `localStorage` persistence: workspace library, active Formal Document draft
 // (`DRAFT_KEY` pruning), presentation saves, quota/write error reporting, and
@@ -111,7 +112,7 @@ export function checkLocalStorageBudgetForChars(additionalChars: number): {
   return {
     ok: false,
     budget,
-    error: `Not enough offline browser storage to embed this image (~${needMb} MB required across draft + library, ~${remainMb} MB remaining). Compress the image, export a JSON backup, or delete older library items.`,
+    error: `Not enough offline browser storage to embed this figure (~${needMb} MB required across draft and workspace, ~${remainMb} MB remaining). Compress the image, export workspace as JSON, or delete older folios.`,
   };
 }
 
@@ -130,9 +131,9 @@ function formatStorageWriteError(err: unknown): string {
     errCode === 22 ||
     errCode === 1014
   ) {
-    return 'Browser storage is full — latest changes could not be saved locally. Export a JSON backup or delete older items.';
+    return 'Browser storage is full — latest changes could not be saved locally. Export workspace as JSON or delete older folios.';
   }
-  return 'Could not save to browser storage (check private browsing or storage permissions). Export a JSON backup to avoid losing changes.';
+  return 'Could not save to browser storage (check private browsing or storage permissions). Export workspace as JSON to avoid losing changes.';
 }
 
 function reportStorageWriteError(err: unknown): void {
@@ -175,8 +176,13 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
       }
       parsed.forEach((it) => {
         if (!it || typeof it !== 'object') return;
+        const normalizedDraft =
+          it.draft && Array.isArray(it.draft.sections)
+            ? { ...it.draft, sections: normalizeDocumentSections(it.draft.sections) }
+            : it.draft;
         items.push({
           ...it,
+          ...(normalizedDraft ? { draft: normalizedDraft } : {}),
           createdAt: it.createdAt || it.draft?.createdAt || nowIso,
           updatedAt: it.updatedAt || it.draft?.updatedAt || it.createdAt || nowIso,
         });
@@ -184,7 +190,7 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
     } catch {
       backupCorruptValue(CORRUPT_LIBRARY_BACKUP_KEY, rawLib);
       reportStorageAlert(
-        `Saved browser library data could not be parsed and was preserved under "${CORRUPT_LIBRARY_BACKUP_KEY}". Export or inspect localStorage before overwriting.`
+        `Saved workspace data could not be parsed and was preserved under "${CORRUPT_LIBRARY_BACKUP_KEY}". Export or inspect localStorage before overwriting.`
       );
     }
   }
@@ -199,10 +205,13 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
 
   if (rawDraft) {
     try {
-      const draft = JSON.parse(rawDraft) as FormalDocumentDraft;
-      if (!draft || typeof draft !== 'object') {
+      const parsedDraft = JSON.parse(rawDraft) as FormalDocumentDraft;
+      if (!parsedDraft || typeof parsedDraft !== 'object') {
         throw new Error('Draft JSON is not an object');
       }
+      const draft: FormalDocumentDraft = Array.isArray(parsedDraft.sections)
+        ? { ...parsedDraft, sections: normalizeDocumentSections(parsedDraft.sections) }
+        : parsedDraft;
       const docId = draft?.docId || `doc-${Date.now()}`;
       const code = (draft?.cover?.['cov-id'] || '').trim();
       const title = (draft?.cover?.['cov-title'] || '').trim();
@@ -237,7 +246,7 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
     } catch {
       backupCorruptValue(CORRUPT_DRAFT_BACKUP_KEY, rawDraft);
       reportStorageAlert(
-        `Saved active draft data could not be parsed and was preserved under "${CORRUPT_DRAFT_BACKUP_KEY}".`
+        `Saved active folio data could not be parsed and was preserved under "${CORRUPT_DRAFT_BACKUP_KEY}".`
       );
     }
   }
@@ -380,7 +389,7 @@ export function loadWorkspaceAssets(): FigureAssetMap {
   } catch {
     backupCorruptValue(CORRUPT_ASSETS_BACKUP_KEY, raw);
     reportStorageAlert(
-      `Saved workspace assets data could not be parsed and was preserved under "${CORRUPT_ASSETS_BACKUP_KEY}".`
+      `Saved workspace figures data could not be parsed and was preserved under "${CORRUPT_ASSETS_BACKUP_KEY}".`
     );
     return {};
   }

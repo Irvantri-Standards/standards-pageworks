@@ -12,7 +12,7 @@ export function clampPreviewZoom(zoom: number): number {
 
 /**
  * Zooming out to the minimum stop (50%) automatically transitions the continuous
- * preview into a 2-up spread so two pages/slides fit cleanly side by side.
+ * preview into a 2-up grid so two pages/slides fit cleanly side by side.
  */
 export function isSpreadZoom(zoom: number): boolean {
   return clampPreviewZoom(zoom) <= PREVIEW_ZOOM_MIN;
@@ -34,7 +34,7 @@ export function stepPreviewZoom(current: number, direction: -1 | 1): number {
 
 export function formatPreviewZoomLabel(zoom: number): string {
   const clamped = clampPreviewZoom(zoom);
-  if (isSpreadZoom(clamped)) return '2-up';
+  if (isSpreadZoom(clamped)) return 'Grid';
   if (Math.abs(clamped - PREVIEW_ZOOM_DEFAULT) < 0.005) return 'Fit';
   return `${Math.round(clamped * 100)}%`;
 }

@@ -123,8 +123,8 @@ export function buildFormalDocumentMarkdown(params: {
     `| Classification | ${classification} |`,
     ...(owner ? [`| Owner | ${owner} |`] : []),
     ...(approver ? [`| Approver | ${approver} |`] : []),
-    ...(effective ? [`| Effective Date | ${effective} |`] : []),
-    ...(review ? [`| Next Review | ${review} |`] : []),
+    ...(effective ? [`| Issue date | ${effective} |`] : []),
+    ...(review ? [`| Next review | ${review} |`] : []),
     '',
   ];
 
@@ -159,7 +159,7 @@ export function buildFormalDocumentMarkdown(params: {
       lines.push(
         `## ${sec.label}`,
         '',
-        '| Version | Date | Type | Summary | Approver |',
+        '| Version | Date | Type | Summary of changes | Approver |',
         '| --- | --- | --- | --- | --- |',
         ...revisionRows.map(
           (r) =>

@@ -48,7 +48,7 @@ test('over-long values (for example from an import) name the field and its limit
   assert.equal(issues.length, 1);
   assert.equal(issues[0].fieldId, 'cov-title');
   assert.equal(issues[0].standard, 'E01 §5.5.4');
-  assert.match(issues[0].msg, /^Document title is 121 characters; it fits 120\./);
+  assert.match(issues[0].msg, /^Title is 121 characters; it fits 120\./);
 });
 
 test('an active waiver needs an A04 record ID and a valid, unexpired date (E02 §5.3.5)', () => {

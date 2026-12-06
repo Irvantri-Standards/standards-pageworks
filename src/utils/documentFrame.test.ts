@@ -72,7 +72,7 @@ test('running section name shows on chapter, appendix and history pages only', (
   assert.equal(getRunningSectionName(sec({ group: 'back', label: 'Appendix A — Data' })), 'Appendix A — Data');
   assert.equal(getRunningSectionName(sec({ type: 'revisions', group: 'back', label: 'Revision history' })), 'Revision history');
   assert.equal(getRunningSectionName(sec({ group: 'front', label: 'Summary' })), null);
-  assert.equal(getRunningSectionName(sec({ type: 'auto', group: 'front', label: 'Contents' })), null);
+  assert.equal(getRunningSectionName(sec({ type: 'auto', group: 'front', label: 'Table of contents' })), null);
 });
 
 test('cover panel lists the six master fields in order, with blanks shown as a dash', () => {
@@ -120,7 +120,7 @@ test('document paper colours stay equal to the AST-D01-02 light tier', () => {
   assert.deepEqual(paper, light);
 });
 
-test('Contents lists chapters with numbered H2 sections, appendices and history (E05 §5.8.2)', () => {
+test('Table of contents lists chapters with numbered H2 sections, appendices and history (E05 §5.8.2)', () => {
   const rows = getContentsRows([
     sec({ id: 'cover', group: 'front', type: 'form', label: 'Cover' }),
     sec({ id: 'opening', group: 'front', label: 'Opening', body: '## Not listed' }),

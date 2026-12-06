@@ -61,7 +61,7 @@ export function computeDocumentExportScope({
       invalidRange: false,
       scopedIssues,
       scopeLabel: `Excerpt · p. ${pageRangeText}`,
-      readyMsg: `No open checks in ${secTitle} (p. ${pageRangeText}) — ready for excerpt export`,
+      readyMsg: `All checks pass in ${secTitle} (p. ${pageRangeText}) — ready for excerpt export`,
       digitalDesc: `Prints ${secTitle} only with original page numbers.`,
       printPages: secPages,
       parsedPagesLabel: pageRangeText,
@@ -96,7 +96,7 @@ export function computeDocumentExportScope({
       invalidRange: false,
       scopedIssues,
       scopeLabel: `Excerpt · p. ${parsed.label}`,
-      readyMsg: `No open checks on page${parsed.pages.length > 1 ? 's' : ''} ${parsed.label} — ready for excerpt export`,
+      readyMsg: `All checks pass on page${parsed.pages.length > 1 ? 's' : ''} ${parsed.label} — ready for excerpt export`,
       digitalDesc: 'Prints selected page(s) as an excerpt with original page numbers.',
       printPages: selectedPages,
       parsedPagesLabel: parsed.label,
@@ -115,7 +115,7 @@ export function computeDocumentExportScope({
       excludedCount > 0
         ? `${totalPages} pages · ${excludedCount} excluded`
         : `Full (${totalPages} ${totalPages === 1 ? 'page' : 'pages'})`,
-    readyMsg: 'All normative preflight checks pass — ready for Digital PDF export',
+    readyMsg: 'All preflight checks pass — ready to print to digital PDF',
     digitalDesc: 'Choose Save as PDF, A4, Margins: None, Background graphics: On.',
     printPages: expandedPrintablePages,
     parsedPagesLabel: `1–${totalPages}`,

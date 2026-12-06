@@ -60,6 +60,7 @@ test('computeDocumentExportScope returns full printable pages and filters out ex
   assert.equal(res.printPages.length, 4);
   assert.equal(res.scopedIssues.length, 2);
   assert.equal(res.scopeLabel, '4 pages · 1 excluded');
+  assert.equal(res.readyMsg, 'All preflight checks pass — ready to print to digital PDF');
 });
 
 test('computeDocumentExportScope narrows to selected section pages and issues', () => {

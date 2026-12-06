@@ -15,7 +15,7 @@ test('clampPreviewZoom bounds zoom cleanly between 50% and 150%', () => {
   assert.equal(clampPreviewZoom(0.7500001), 0.75);
 });
 
-test('isSpreadZoom enables 2-up spread at 50% and stays 1-column above 50%', () => {
+test('isSpreadZoom enables 2-up grid at 50% and stays 1-column above 50%', () => {
   assert.equal(isSpreadZoom(0.5), true);
   assert.equal(isSpreadZoom(0.4), true);
   assert.equal(isSpreadZoom(0.55), false);
@@ -23,8 +23,8 @@ test('isSpreadZoom enables 2-up spread at 50% and stays 1-column above 50%', () 
   assert.equal(isSpreadZoom(1.5), false);
 });
 
-test('formatPreviewZoomLabel shows 2-up at 50%, Fit at 100%, and percentages otherwise', () => {
-  assert.equal(formatPreviewZoomLabel(0.5), '2-up');
+test('formatPreviewZoomLabel shows Grid at 50%, Fit at 100%, and percentages otherwise', () => {
+  assert.equal(formatPreviewZoomLabel(0.5), 'Grid');
   assert.equal(formatPreviewZoomLabel(0.75), '75%');
   assert.equal(formatPreviewZoomLabel(1), 'Fit');
   assert.equal(formatPreviewZoomLabel(1.25), '125%');
@@ -54,7 +54,7 @@ test('computePreviewStageLayout fits two columns without overflow at 50% and sca
   });
   assert.equal(spread.isSpread, true);
   assert.equal(spread.cols, 2);
-  assert.equal(spread.label, '2-up');
+  assert.equal(spread.label, 'Grid');
   assert.equal(spread.scaledW * 2 + 12 <= 300, true);
 
   const fit = computePreviewStageLayout({
