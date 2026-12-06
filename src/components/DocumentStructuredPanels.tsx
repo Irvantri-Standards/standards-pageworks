@@ -11,12 +11,12 @@ import { CustomSelect } from './CustomSelect';
 import { ListBulletIcon, PlusIcon, TrashIcon } from './Icons';
 
 const TOC_DEPTH_OPTIONS = [
+  { value: 'Chapters only (H1)', label: 'Chapters only' },
   {
     value: 'Chapters & H2 sections (E05 default)',
-    label: 'Chapters & H2 sections (E05 default)',
+    label: 'Chapters & subsections',
   },
-  { value: 'Chapters only (H1)', label: 'Chapters only (H1)' },
-  { value: 'Full depth (H1–H3)', label: 'Full depth (H1–H3)' },
+  { value: 'Full depth (H1–H3)', label: 'Full depth' },
 ];
 
 interface DistributionListPanelProps {
@@ -42,10 +42,10 @@ export function DistributionListPanel({
         <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-              Distribution list
+              Distribution List
             </h2>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              Controlled recipients printed on the front-matter distribution table.
+              Controlled recipients included in the front sections distribution table.
             </p>
           </div>
           <label className="inline-flex items-center gap-space-2 min-h-space-11 cursor-pointer">
@@ -128,7 +128,7 @@ export function DistributionListPanel({
                         onRequestConfirm({
                           title: 'Remove recipient',
                           message: `Remove "${row.name || 'this recipient'}" from the distribution list?`,
-                          confirmLabel: 'Remove',
+                          confirmLabel: 'Remove recipient',
                           onConfirm: () => {
                             const next = [...distributionRows];
                             next.splice(idx, 1);
@@ -182,10 +182,10 @@ export function ContentsSettingsPanel({
           <ListBulletIcon className="w-6 h-6 text-light-primary dark:text-dark-primary mt-0.5" />
           <div className="flex flex-col gap-space-1">
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-              Auto-generated lists &amp; contents
+              Table of Contents
             </h2>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              Compiled automatically from live A4 pagination and PDF export. Each enabled list renders as its own front-matter section.
+              Compiled automatically from live A4 pagination and PDF export. Each enabled list renders as its own front section.
             </p>
           </div>
         </div>
@@ -195,7 +195,7 @@ export function ContentsSettingsPanel({
             <label className="flex items-start justify-between gap-space-4 cursor-pointer">
               <span className="flex flex-col gap-space-1">
                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                  Table of contents
+                  Table of Contents
                 </span>
                 <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
                   Generated from all numbered chapters and appendices.
@@ -239,7 +239,7 @@ export function ContentsSettingsPanel({
             <label className="flex items-start justify-between gap-space-4 cursor-pointer">
               <span className="flex flex-col gap-space-1">
                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                  Table of figures
+                  List of Figures
                 </span>
                 <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
                   Separate section compiled from captioned figures (
@@ -264,7 +264,7 @@ export function ContentsSettingsPanel({
             <label className="flex items-start justify-between gap-space-4 cursor-pointer">
               <span className="flex flex-col gap-space-1">
                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                  List of tables
+                  List of Tables
                 </span>
                 <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
                   Separate section compiled from captioned tables (
@@ -314,10 +314,10 @@ export function RevisionHistoryPanel({
         <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-              Revision history
+              Revision History
             </h2>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              Controlled change log printed in the back matter.
+              Controlled change log printed in the back sections.
             </p>
           </div>
           <label className="inline-flex items-center gap-space-2 min-h-space-11 cursor-pointer">
@@ -341,7 +341,7 @@ export function RevisionHistoryPanel({
                 <th className="px-space-3 py-space-2">Version</th>
                 <th className="px-space-3 py-space-2">Date</th>
                 <th className="px-space-3 py-space-2">Type</th>
-                <th className="px-space-3 py-space-2">Summary</th>
+                <th className="px-space-3 py-space-2">Summary of changes</th>
                 <th className="px-space-3 py-space-2">Approver</th>
                 <th className="px-space-2 py-space-2 w-10 text-right">
                   <span className="sr-only">Actions</span>
@@ -398,7 +398,7 @@ export function RevisionHistoryPanel({
                       type="text"
                       value={row.summary}
                       placeholder="Summary of changes"
-                      aria-label="Revision summary"
+                      aria-label="Summary of changes"
                       onChange={(e) => {
                         const next = [...revisionRows];
                         next[idx] = { ...next[idx], summary: e.target.value };
@@ -428,9 +428,9 @@ export function RevisionHistoryPanel({
                       aria-label="Remove revision"
                       onClick={() => {
                         onRequestConfirm({
-                          title: 'Remove revision entry',
+                          title: 'Remove revision',
                           message: `Remove "${row.version || 'this revision entry'}" from the revision history?`,
-                          confirmLabel: 'Remove',
+                          confirmLabel: 'Remove revision',
                           onConfirm: () => {
                             const next = [...revisionRows];
                             next.splice(idx, 1);
@@ -488,7 +488,7 @@ export function BackpageSettingsPanel({
         <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-              Back page &amp; colophon
+              Back Page
             </h2>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
               Closing page with controlled document notice and verification hash.
@@ -523,7 +523,7 @@ export function BackpageSettingsPanel({
               htmlFor="back-notice"
               className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
             >
-              Controlled document notice
+              Notice
             </label>
             <input
               id="back-notice"
@@ -551,8 +551,11 @@ export function BackpageSettingsPanel({
               }
               className="rounded-sm border-border-default text-light-primary focus:ring-light-primary"
             />
-            <span className="text-body-md text-light-on-surface dark:text-dark-on-surface">
-              Include Irvantri Standards colophon and document hash on back cover
+            <span
+              title="Include Irvantri Standards colophon and document hash on back page"
+              className="text-body-md text-light-on-surface dark:text-dark-on-surface"
+            >
+              Include colophon
             </span>
           </label>
         </div>

@@ -3,6 +3,11 @@ import { getThemeTooltip } from '../utils/theme';
 import { ArrowLeftIcon, IrvantriLogo, SearchIcon, ThemeIcon } from './Icons';
 import { StatusBadge } from './StatusBadge';
 
+const SHORTCUT_LABEL =
+  typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+    ? '⌘K'
+    : 'Ctrl K';
+
 // Formal Document editor `.chrome-bar` (DESIGN.md §5 finalized top chrome):
 // back, lockup, document title → Cover, status badge, command palette,
 // theme toggle, and the `Export` primary action with its check-count badge.
@@ -41,8 +46,8 @@ export function DocumentEditorTopBar({
           id="btn-back-workspace"
           type="button"
           onClick={onBackHome}
-          aria-label="Back to Standards Pageworks workspace"
-          title="Back to Standards Pageworks workspace"
+          aria-label="Back to workspace"
+          title="Back to workspace"
           className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-deep hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0"
         >
           <ArrowLeftIcon className="w-4 h-4" />
@@ -64,7 +69,7 @@ export function DocumentEditorTopBar({
             id="btn-open-cover"
             type="button"
             onClick={onOpenCover}
-            title={`Open Cover and metadata (${docCode || 'no code yet'})`}
+            title={`Cover and metadata (${docCode || 'no identifier yet'})`}
             className="inline-flex items-center gap-space-2 min-h-space-11 px-space-1.5 sm:px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-w-0 transition-colors duration-state-change"
           >
             <span
@@ -84,8 +89,9 @@ export function DocumentEditorTopBar({
           id="btn-command-palette"
           type="button"
           onClick={onOpenPalette}
-          aria-label="Search or run command (Ctrl+K)"
-          title="Search or run… (Ctrl+K)"
+          aria-label={`Command Palette (${SHORTCUT_LABEL})`}
+          aria-keyshortcuts="Control+K Meta+K"
+          title={`Command Palette (${SHORTCUT_LABEL})`}
           className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-deep hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
         >
           <SearchIcon className="w-4 h-4" />

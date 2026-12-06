@@ -1,5 +1,6 @@
 import React from 'react';
 import { WorkspaceItem } from '../types/pageworks';
+import { getUntitledFolioTitle } from '../utils/nomenclature';
 import { ArrowRightIcon, DocumentIcon, DuplicateIcon, TrashIcon } from './Icons';
 
 export interface WorkspaceRowContextMenu {
@@ -46,8 +47,8 @@ export function WorkspaceContextMenu({
             role="menu"
             aria-label={
               isMulti
-                ? `Actions for ${targetItems.length} selected documents`
-                : `Actions for ${targetItems[0].title || 'document'}`
+                ? `Actions for ${targetItems.length} selected folios`
+                : `Actions for ${targetItems[0].title || getUntitledFolioTitle(targetItems[0].mode)}`
             }
             style={{ left: `${contextMenu.left}px`, top: `${contextMenu.top}px` }}
             className="fixed z-50 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
@@ -69,7 +70,7 @@ export function WorkspaceContextMenu({
                 className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] whitespace-nowrap"
               >
                 <ArrowRightIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-                <span>Open in Editor</span>
+                <span>Open in editor</span>
               </button>
             )}
 
@@ -96,7 +97,7 @@ export function WorkspaceContextMenu({
               className="w-full min-h-space-11 md:min-h-[30px] px-2.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] whitespace-nowrap"
             >
               <DocumentIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-              <span>{isMulti ? `Export JSON (${targetItems.length})` : 'Export JSON'}</span>
+              <span>{isMulti ? `Export as JSON (${targetItems.length})` : 'Export as JSON'}</span>
             </button>
 
             <div className="my-1 border-t border-border-subtle dark:border-dark-surface-muted" />

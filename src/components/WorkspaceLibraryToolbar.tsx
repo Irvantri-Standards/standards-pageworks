@@ -2,14 +2,14 @@ import { AuthoringMode } from '../types/pageworks';
 import { LibraryStats, WorkspaceSortKey } from '../utils/workspace';
 import { CustomSelect, SelectOption } from './CustomSelect';
 
-// Card-integrated Workspace Library toolbar: item / approved / open-check
+// Card-integrated Workspace folios toolbar: folio / approved / remaining-check
 // counts and selection count on the left, Format / Status / Sort dropdowns
 // on the right.
 
 const SORT_OPTIONS: { value: WorkspaceSortKey; label: string }[] = [
   { value: 'updated-desc', label: 'Recently updated' },
   { value: 'title-asc', label: 'Title A–Z' },
-  { value: 'code-asc', label: 'Code A–Z' },
+  { value: 'code-asc', label: 'Identifier A–Z' },
 ];
 
 interface WorkspaceLibraryToolbarProps {
@@ -44,13 +44,13 @@ export function WorkspaceLibraryToolbar({
       <div className="flex flex-wrap items-center gap-x-space-3 gap-y-space-1 min-w-0">
         {itemCount === 0 && (
           <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-            Workspace Library
+            Workspace folios
           </h2>
         )}
 
         <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted flex flex-wrap items-center gap-x-space-2 gap-y-0.5 tabular-nums">
           <span>
-            {stats.total} {stats.total === 1 ? 'item' : 'items'}
+            {stats.total} {stats.total === 1 ? 'folio' : 'folios'}
           </span>
           {itemCount > 0 && (
             <>
@@ -60,9 +60,9 @@ export function WorkspaceLibraryToolbar({
               <span>
                 {stats.openCheckCount === 0
                   ? 'All checks pass'
-                  : `${stats.openCheckCount} open ${
+                  : `${stats.openCheckCount} ${
                       stats.openCheckCount === 1 ? 'check' : 'checks'
-                    }`}
+                    } remaining`}
               </span>
             </>
           )}
@@ -95,7 +95,7 @@ export function WorkspaceLibraryToolbar({
           <div className="flex-1 min-w-[140px] sm:flex-initial sm:w-40">
             <CustomSelect
               triggerId="filter-status-trigger"
-              ariaLabel="Filter by lifecycle status"
+              ariaLabel="Filter by status"
               value={filterStatus}
               options={statusOptions}
               onChange={onChangeFilterStatus}
@@ -108,7 +108,7 @@ export function WorkspaceLibraryToolbar({
           <div className="flex-1 min-w-[144px] sm:flex-initial sm:w-40">
             <CustomSelect
               triggerId="sort-library-trigger"
-              ariaLabel="Sort library"
+              ariaLabel="Sort folios"
               value={sortBy}
               options={SORT_OPTIONS}
               onChange={(v) => onChangeSortBy(v as WorkspaceSortKey)}

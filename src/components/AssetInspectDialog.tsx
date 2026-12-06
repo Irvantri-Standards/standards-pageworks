@@ -108,13 +108,18 @@ export function AssetInspectDialog({
         {/* Header */}
         <div className="shrink-0 px-space-5 py-space-3 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-3">
           <div className="min-w-0 flex flex-col gap-0.5">
-            <h2
-              id="pw-asset-inspect-title"
-              title={entry.id}
-              className="font-code text-headline-sm text-light-deep dark:text-dark-deep truncate"
-            >
-              {entry.id}
-            </h2>
+            <div className="flex items-center gap-2 min-w-0">
+              <h2
+                id="pw-asset-inspect-title"
+                title={entry.id}
+                className="font-code text-headline-sm text-light-deep dark:text-dark-deep truncate"
+              >
+                {entry.id}
+              </h2>
+              <span className="shrink-0 px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+                {entry.isRaster ? 'Image' : 'Vector'}
+              </span>
+            </div>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted tabular-nums">
               {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
               {dimensions ? ` · ${dimensions.w} × ${dimensions.h} px` : ''}
@@ -124,7 +129,7 @@ export function AssetInspectDialog({
             ref={closeBtnRef}
             id="btn-asset-inspect-close"
             type="button"
-            aria-label="Close asset preview"
+            aria-label="Close figure preview"
             onClick={onClose}
             className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[34px] md:min-w-[34px] inline-flex items-center justify-center rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change`}
           >
@@ -164,7 +169,7 @@ export function AssetInspectDialog({
             ) : (
               <div className="flex flex-col items-center gap-space-2 text-text-muted">
                 <WarningIcon className="w-6 h-6 text-status-warning" />
-                <span className="text-body-md">Unable to render preview for this file.</span>
+                <span className="text-body-md">Unable to render preview for this figure.</span>
               </div>
             )}
           </div>
@@ -186,25 +191,25 @@ export function AssetInspectDialog({
                 <div className="flex items-start gap-1.5 text-body-md text-light-on-warning-bg dark:text-dark-on-warning-bg">
                   <WarningIcon className="w-4 h-4 text-status-warning shrink-0 mt-0.5" />
                   <span>
-                    Digital only — raster PNG/JPEG blocks Press PDF export (E05 §5.6.2). Replace with an SVG to unblock.
+                    Digital only — raster PNG/JPEG blocks press PDF export (E05 §5.6.2). Replace with an SVG to unblock.
                   </span>
                 </div>
               ) : (
                 <div className="flex items-start gap-1.5 text-body-md text-light-on-surface dark:text-dark-on-surface">
                   <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0 mt-0.5" />
-                  <span>Vector SVG ready for both Digital and Press PDF output.</span>
+                  <span>Vector SVG ready for both digital and press PDF output.</span>
                 </div>
               )}
             </div>
 
             <div className="p-space-3 rounded-md bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted flex flex-col gap-1.5">
               <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                {currentDocId ? 'Used in document & workspace' : 'Used across workspace'}
+                {currentDocId ? 'Used in folio & workspace' : 'Used across workspace'}
               </span>
               {currentDocId && onJumpToUsage ? (
                 entry.usages.length === 0 && otherDocUsages.length === 0 ? (
                   <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                    Not referenced in any document yet.
+                    Not referenced in any folio yet.
                   </span>
                 ) : (
                   <div className="flex flex-col gap-space-2">
@@ -256,7 +261,7 @@ export function AssetInspectDialog({
                 )
               ) : otherDocUsages.length === 0 ? (
                 <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                  Not referenced in any document yet.
+                  Not referenced in any folio yet.
                 </span>
               ) : (
                 <div className="flex flex-wrap gap-1.5">
@@ -304,7 +309,7 @@ export function AssetInspectDialog({
                 className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint transition-colors duration-state-change`}
               >
                 <AdjustmentsHorizontalIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-                <span>Apply diagram preset</span>
+                <span>Apply normative vector preset</span>
               </button>
             </div>
           )}
@@ -319,7 +324,7 @@ export function AssetInspectDialog({
               className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[34px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
             >
               <DuplicateIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-              <span>Copy MD</span>
+              <span>Copy Markdown</span>
             </button>
             <button
               type="button"
@@ -338,7 +343,7 @@ export function AssetInspectDialog({
               className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[34px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
             >
               <ArrowPathIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-              <span>Replace</span>
+              <span>Replace figure</span>
             </button>
             <button
               type="button"
@@ -346,7 +351,7 @@ export function AssetInspectDialog({
               className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[34px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
             >
               <ArrowDownTrayIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-              <span>Download</span>
+              <span>Download figure</span>
             </button>
             <button
               type="button"

@@ -8,6 +8,7 @@ import {
   RevisionRow,
   WorkspaceItem,
 } from '../types/pageworks';
+import { getUntitledFolioTitle, normalizeDocumentSections } from './nomenclature';
 
 // Pure workspace item factories: default Formal Document sections/cover/rows,
 // sample library seeds, new-draft builders, copy-code and timestamp helpers.
@@ -48,8 +49,8 @@ export function formatTimestamp(iso?: string): string {
 export function createDefaultFormalSections(): DocumentSection[] {
   return [
     { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
-    { id: 'dist', group: 'front', label: 'Distribution list', type: 'distribution', body: '' },
-    { id: 'toc', group: 'front', label: 'Contents', type: 'auto', body: '' },
+    { id: 'dist', group: 'front', label: 'Distribution List', type: 'distribution', body: '' },
+    { id: 'toc', group: 'front', label: 'Table of Contents', type: 'auto', body: '' },
     {
       id: 'opening',
       group: 'front',
@@ -88,8 +89,8 @@ export function createDefaultFormalSections(): DocumentSection[] {
       type: 'prose',
       body: '- [x] Certificate of incorporation verified\n- [ ] Sanctions screening attached',
     },
-    { id: 'history', group: 'back', label: 'Revision history', type: 'revisions', body: '' },
-    { id: 'backpage', group: 'back', label: 'Back page', type: 'backpage', body: '' },
+    { id: 'history', group: 'back', label: 'Revision History', type: 'revisions', body: '' },
+    { id: 'backpage', group: 'back', label: 'Back Page', type: 'backpage', body: '' },
   ];
 }
 
@@ -149,8 +150,8 @@ export function createSampleFormalDocument(nowIso = new Date().toISOString()): W
 
   const sections: DocumentSection[] = [
     { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
-    { id: 'dist', group: 'front', label: 'Distribution list', type: 'distribution', body: '' },
-    { id: 'toc', group: 'front', label: 'Contents', type: 'auto', body: '' },
+    { id: 'dist', group: 'front', label: 'Distribution List', type: 'distribution', body: '' },
+    { id: 'toc', group: 'front', label: 'Table of Contents', type: 'auto', body: '' },
     {
       id: 'ch1',
       group: 'chapters',
@@ -164,10 +165,10 @@ export function createSampleFormalDocument(nowIso = new Date().toISOString()): W
       group: 'back',
       label: 'Appendix A — Supporting Material',
       type: 'prose',
-      body: '- [x] Cover metadata fields verified\n- [x] Revision log aligned to semantic version',
+      body: '- [x] Cover metadata fields verified\n- [x] Revision History aligned to semantic version',
     },
-    { id: 'history', group: 'back', label: 'Revision history', type: 'revisions', body: '' },
-    { id: 'backpage', group: 'back', label: 'Back page', type: 'backpage', body: '' },
+    { id: 'history', group: 'back', label: 'Revision History', type: 'revisions', body: '' },
+    { id: 'backpage', group: 'back', label: 'Back Page', type: 'backpage', body: '' },
   ];
 
   const revisionRows: RevisionRow[] = [
@@ -321,7 +322,7 @@ export function buildFormalDraftForItem(item: WorkspaceItem): FormalDocumentDraf
       cover: createDefaultCover(item.draft.cover),
       sections:
         item.draft.sections && item.draft.sections.length > 0
-          ? item.draft.sections
+          ? normalizeDocumentSections(item.draft.sections)
           : createDefaultFormalSections(),
       distributionRows: item.draft.distributionRows || createDefaultDistributionRows(),
       revisionRows: item.draft.revisionRows || createDefaultRevisionRows(),
@@ -347,7 +348,7 @@ export function buildFormalDraftForItem(item: WorkspaceItem): FormalDocumentDraf
     updatedAt: item.updatedAt || nowIso,
     activeId: 'cover',
     cover: createDefaultCover({
-      'cov-title': item.title || 'Untitled Formal Document',
+      'cov-title': item.title || getUntitledFolioTitle('Formal Document'),
       'cov-subtitle': '',
       'cov-id': item.code || 'DOC-001',
       'cov-version': 'v0.1.0',
@@ -387,7 +388,7 @@ export function buildNewWorkspaceItem(
   const code = `${mode === '16:9 Presentation' ? 'DCK' : 'DOC'}-${String(
     existingCount + 1
   ).padStart(3, '0')}`;
-  const title = `Untitled ${mode}`;
+  const title = getUntitledFolioTitle(mode);
 
   if (mode === 'Formal Document') {
     const draft = buildFormalDraftForItem({
@@ -454,7 +455,7 @@ export function cloneWorkspaceItem(
   usedCodes: Set<string>
 ): WorkspaceItem {
   const cloned: WorkspaceItem = JSON.parse(JSON.stringify(item));
-  const baseTitle = String(item.title || 'Untitled').trim();
+  const baseTitle = String(item.title || getUntitledFolioTitle(item.mode)).trim();
   const copyTitle = `${baseTitle} (Copy)`;
   const copyCode = generateUniqueCopyCode(item.code || 'DOC', usedCodes);
   usedCodes.add(copyCode);

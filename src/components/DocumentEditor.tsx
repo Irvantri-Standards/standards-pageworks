@@ -1,5 +1,6 @@
 import { coverText } from '../utils/coverFields';
 import { listXrefTargets } from '../utils/snippets';
+import { getUntitledFolioTitle } from '../utils/nomenclature';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ConfirmDialogConfig,
@@ -544,15 +545,15 @@ export function DocumentEditor({
     window.addEventListener('mouseup', onUp);
   };
 
-  const docTitle = coverText(draft.cover, 'cov-title') || 'Untitled document';
+  const docTitle = coverText(draft.cover, 'cov-title') || getUntitledFolioTitle('Formal Document');
   const docCode = coverText(draft.cover, 'cov-id');
   const docStatus = (draft.cover['cov-status'] || 'Draft').trim();
   const sectionGroupText =
     activeSec.group === 'chapters'
       ? `Chapter ${activeSec.num}`
       : activeSec.group === 'front'
-        ? 'Front matter'
-        : 'Back matter';
+        ? 'Front sections'
+        : 'Back sections';
   const activeChecks = activeSec.checkItems || [];
   const totalChecks = allIssues.length;
 
@@ -818,12 +819,12 @@ export function DocumentEditor({
               id="pages-resizer"
               role="separator"
               aria-orientation="vertical"
-              aria-label="Resize page preview panel"
+              aria-label="Resize preview panel"
               aria-valuemin={260}
               aria-valuemax={520}
               aria-valuenow={pagesWidth}
               tabIndex={0}
-              title="Drag to resize page preview panel"
+              title="Drag to resize preview panel"
               onMouseDown={(e) => startResizerDrag(e, 'pages')}
               onKeyDown={(e) => {
                 if (e.key === 'ArrowLeft') {

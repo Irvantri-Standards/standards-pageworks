@@ -6,7 +6,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 
 ## 1. Before You Edit
 1. Read the GitHub issue, any existing PR and Handoff Note comment (`TPL-G01-05`), and the ADRs it links ([index](docs/adr/README.md)). Read live state from GitHub, never from memory (`G01 §5.5.1`).
-2. Read `ARCHITECTURE.md` for code tasks, `DESIGN.md` only for UI tasks, and `PRD.md` / `ROADMAP.md` when scope is unclear.
+2. Read `ARCHITECTURE.md` for code tasks, `DESIGN.md` for UI tasks, `GLOSSARY.md` for UI copy/label tasks ([`GLOSSARY.md`](GLOSSARY.md)), and `PRD.md` / `ROADMAP.md` when scope is unclear.
 3. Inspect the exact target files; never assume symbols, `localStorage` keys, or CSS tokens. Leave Protected Working Areas (`ARCHITECTURE.md` §5) and Finalized UI Areas (`DESIGN.md` §5) alone unless the issue puts them in scope.
 4. **Standards first (`REC-A04-031`):** `haryirfantri/irvantri-standards` (**Standards Design**) is the single source of truth for brand marks (`A03`, `B01`), colors (`B02`), typography (`B03`), grids (`B04`), tokens (`D01`, `AST-D01-01`/`02`), chrome (`D03`, `D04`), and output (`E01`–`E05`). Change them there first, then sync into `src/styles/irvantri-tokens.css`.
 

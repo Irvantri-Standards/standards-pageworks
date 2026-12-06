@@ -1,5 +1,11 @@
 import { DocumentSection, FigureAssetMap } from '../types/pageworks';
-import { auditSvgFigureSrc, summarizeDiagramSvgIssues } from './diagramSvg';
+import {
+  applyDiagramPreset,
+  auditSvgFigureSrc,
+  decodeSvgDataUri,
+  encodeSvgDataUri,
+  summarizeDiagramSvgIssues,
+} from './diagramSvg';
 import {
   buildFigureMarkdown,
   classifyFigureSrc,
@@ -232,7 +238,7 @@ export function normalizeRenamedAssetId(
     .replace(/-+$/g, '');
 
   if (!stem) {
-    return { ok: false, error: 'Enter a file name using letters or numbers.' };
+    return { ok: false, error: 'Enter a figure name using letters or numbers.' };
   }
 
   const candidate = `${stem}${ext}`;
@@ -240,7 +246,7 @@ export function normalizeRenamedAssetId(
     return { ok: true, id: candidate, unchanged: true };
   }
   if (Object.prototype.hasOwnProperty.call(assets, candidate)) {
-    return { ok: false, error: `A file named "${candidate}" already exists.` };
+    return { ok: false, error: `A figure named "${candidate}" already exists.` };
   }
   return { ok: true, id: candidate, unchanged: false };
 }
@@ -298,7 +304,7 @@ export function renameDocumentAsset(
   | { ok: true; newId: string; sections: DocumentSection[]; assets: FigureAssetMap; updatedRefs: number }
   | { ok: false; error: string } {
   if (!assets || !Object.prototype.hasOwnProperty.call(assets, oldId)) {
-    return { ok: false, error: `Asset "${oldId}" was not found.` };
+    return { ok: false, error: `Figure "${oldId}" was not found.` };
   }
   const dataUri = assets[oldId];
   const check = normalizeRenamedAssetId(rawNewName, oldId, dataUri, assets);
@@ -421,6 +427,100 @@ export function removeUnusedDocumentAssets(
 
   if (removedIds.length === 0) return { assets, removedIds: [] };
   return { assets: keptCount > 0 ? kept : undefined, removedIds };
+}
+
+export type FigureKindFilter = 'all' | 'image' | 'vector';
+
+/** Filters indexed figure entries by kind (`all` | `image` | `vector`). */
+export function filterFigureEntries(
+  entries: DocumentAssetEntry[],
+  kind: FigureKindFilter
+): DocumentAssetEntry[] {
+  if (kind === 'image') {
+    return entries.filter((e) => e.format === 'png' || e.format === 'jpeg');
+  }
+  if (kind === 'vector') {
+    return entries.filter((e) => e.format === 'svg');
+  }
+  return [...entries];
+}
+
+export interface FigureApprovalUsageInfo {
+  code: string;
+  isApproved: boolean;
+}
+
+export type FigureAssetEntryWithApproval = DocumentAssetEntry & {
+  approvedDocCount?: number;
+  docUsages?: ReadonlyArray<FigureApprovalUsageInfo>;
+};
+
+export type VectorPresetPreparationResult =
+  | {
+      ok: true;
+      nextAssets: FigureAssetMap;
+      changedEntries: FigureAssetEntryWithApproval[];
+      approvedEntries: FigureAssetEntryWithApproval[];
+      issueNotices: string[];
+      additionalChars: number;
+    }
+  | { ok: false; error: string };
+
+/**
+ * Applies `applyDiagramPreset` (ADR 0006 SVG re-serialization) to any SVG entries
+ * in `picked`, returning updated `nextAssets`, changed entries, any `Approved`-folio
+ * referenced entries requiring confirmation, and net serialized character delta.
+ */
+export function prepareVectorPresetAssetUpdates(
+  picked: ReadonlyArray<FigureAssetEntryWithApproval>,
+  currentAssets?: FigureAssetMap
+): VectorPresetPreparationResult {
+  const baseAssets: FigureAssetMap = currentAssets ? { ...currentAssets } : {};
+  const nextAssets: FigureAssetMap = { ...baseAssets };
+  const changedEntries: FigureAssetEntryWithApproval[] = [];
+  const approvedEntries: FigureAssetEntryWithApproval[] = [];
+  const issueNotices: string[] = [];
+
+  for (const entry of picked) {
+    if (entry.format !== 'svg') continue;
+    const decoded = decodeSvgDataUri(entry.dataUri);
+    if (!decoded) {
+      return { ok: false, error: `"${entry.id}" is not a readable SVG figure.` };
+    }
+    const preset = applyDiagramPreset(decoded);
+    if (!preset.svg) {
+      return {
+        ok: false,
+        error: `"${entry.id}" is not a usable SVG (${summarizeDiagramSvgIssues(preset.issues) || 'no SVG root element'}).`,
+      };
+    }
+    const nextUri = encodeSvgDataUri(preset.svg);
+    if (nextUri !== entry.dataUri) {
+      nextAssets[entry.id] = nextUri;
+      changedEntries.push(entry);
+      if ((entry.approvedDocCount ?? 0) > 0) {
+        approvedEntries.push(entry);
+      }
+      if (preset.issues.length > 0) {
+        issueNotices.push(
+          `Normative vector preset applied to "${entry.id}". Removed ${summarizeDiagramSvgIssues(preset.issues)} (E05 §5.6.4); review the figure in the preview.`
+        );
+      }
+    }
+  }
+
+  const prevChars = currentAssets ? JSON.stringify(currentAssets).length : 0;
+  const nextChars = changedEntries.length > 0 ? JSON.stringify(nextAssets).length : prevChars;
+  const additionalChars = Math.max(0, nextChars - prevChars);
+
+  return {
+    ok: true,
+    nextAssets,
+    changedEntries,
+    approvedEntries,
+    issueNotices,
+    additionalChars,
+  };
 }
 
 /** Builds a single or 2-up side-by-side figure Markdown snippet (`E05 §5.6.3`) for stored assets. */

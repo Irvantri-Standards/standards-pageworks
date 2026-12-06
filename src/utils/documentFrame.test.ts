@@ -70,9 +70,9 @@ test('copyright year comes from an ISO issue date (A03 §5.6.1)', () => {
 test('running section name shows on chapter, appendix and history pages only', () => {
   assert.equal(getRunningSectionName(sec({})), 'Scope and Purpose');
   assert.equal(getRunningSectionName(sec({ group: 'back', label: 'Appendix A — Data' })), 'Appendix A — Data');
-  assert.equal(getRunningSectionName(sec({ type: 'revisions', group: 'back', label: 'Revision history' })), 'Revision history');
+  assert.equal(getRunningSectionName(sec({ type: 'revisions', group: 'back', label: 'Revision History' })), 'Revision History');
   assert.equal(getRunningSectionName(sec({ group: 'front', label: 'Summary' })), null);
-  assert.equal(getRunningSectionName(sec({ type: 'auto', group: 'front', label: 'Contents' })), null);
+  assert.equal(getRunningSectionName(sec({ type: 'auto', group: 'front', label: 'Table of Contents' })), null);
 });
 
 test('cover panel lists the six master fields in order, with blanks shown as a dash', () => {
@@ -120,14 +120,14 @@ test('document paper colours stay equal to the AST-D01-02 light tier', () => {
   assert.deepEqual(paper, light);
 });
 
-test('Contents lists chapters with numbered H2 sections, appendices and history (E05 §5.8.2)', () => {
+test('Table of Contents lists chapters with numbered H2 sections, appendices and history (E05 §5.8.2)', () => {
   const rows = getContentsRows([
     sec({ id: 'cover', group: 'front', type: 'form', label: 'Cover' }),
     sec({ id: 'opening', group: 'front', label: 'Opening', body: '## Not listed' }),
     sec({ id: 'ch1', num: '1', label: 'Purpose', body: '## Scope {#sec-scope}\n```md\n## In code\n```\n### Deeper\n## Terms' }),
     sec({ id: 'appA', group: 'back', label: 'Appendix A — Syntax', body: '## Callouts' }),
     sec({ id: 'gloss', group: 'back', label: 'Glossary', body: '## Unnumbered' }),
-    sec({ id: 'history', group: 'back', type: 'revisions', label: 'Revision history' }),
+    sec({ id: 'history', group: 'back', type: 'revisions', label: 'Revision History' }),
   ]);
   assert.deepEqual(
     rows.map((r) => [r.level, r.number, r.title]),
@@ -138,7 +138,7 @@ test('Contents lists chapters with numbered H2 sections, appendices and history 
       [1, '', 'Appendix A — Syntax'],
       [2, 'A.1', 'Callouts'],
       [1, '', 'Glossary'],
-      [1, '', 'Revision history'],
+      [1, '', 'Revision History'],
     ]
   );
   assert.deepEqual(

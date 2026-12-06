@@ -27,3 +27,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0019](0019-adopt-series-g-h-v2.md) | Adopt Standards Design Series G and H `v2.0.0`; agents still never merge or roll back | Accepted, amended by 0020 |
 | [0020](0020-agents-merge-on-authorization.md) | Agents merge on Owner Authorization | Accepted |
 | [0021](0021-gemini-task-and-per-platform-instructions.md) | Gemini Task replaces Gemini Web; per-platform chat instructions | Accepted |
+| [0022](0022-nomenclature-standardization.md) | Standardize product UI nomenclature around the Folio/Figure model and C03 §5.1.2 sentence case | Accepted |

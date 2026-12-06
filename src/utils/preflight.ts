@@ -89,14 +89,14 @@ export function addCoverOverflowIssues<
   const items: PreflightIssue[] = [];
   if (fit.titlesOverflow) {
     items.push({
-      msg: 'Document title and subtitle are taller than the cover title box and would be clipped. Shorten the title or the subtitle.',
+      msg: 'Title and subtitle are taller than the cover title box and would be clipped. Shorten the title or the subtitle.',
       standard: 'E01 §5.5.5',
       fieldId: 'cov-title',
     });
   }
   if (fit.panelOverlap) {
     items.push({
-      msg: 'Cover metadata panel overlaps the title. Shorten the Owner, Approver or Code value, or the title.',
+      msg: 'Cover metadata panel overlaps the title. Shorten the Owner, Approver or Identifier value, or the title.',
       standard: 'E01 §5.5.5',
       fieldId: 'cov-owner',
     });
@@ -180,13 +180,13 @@ export function runDocumentPreflight(params: {
     if (sec.id === 'cover') {
       if (!covTitle)
         items.push({
-          msg: 'Document Title is required before export.',
+          msg: 'Title is required before export.',
           standard: 'E01 §5.1.3',
           fieldId: 'cov-title',
         });
       if (!covId)
         items.push({
-          msg: 'Document Code is required before export.',
+          msg: 'Identifier is required before export.',
           standard: 'E01 §5.1.3',
           fieldId: 'cov-id',
         });
@@ -230,13 +230,13 @@ export function runDocumentPreflight(params: {
       if (covNextReview) {
         if (!isValidCalendarIsoDate(covNextReview)) {
           items.push({
-            msg: `Next review date "${covNextReview}" must be a valid ISO 8601 date (YYYY-MM-DD).`,
+            msg: `Next review "${covNextReview}" must be a valid ISO 8601 date (YYYY-MM-DD).`,
             standard: 'C04 §5.2',
             fieldId: 'cov-next-review',
           });
         } else if (isValidCalendarIsoDate(covDate) && covNextReview < covDate) {
           items.push({
-            msg: `Next review date (${covNextReview}) cannot be earlier than the issue date (${covDate}).`,
+            msg: `Next review (${covNextReview}) cannot be earlier than the issue date (${covDate}).`,
             standard: 'C04 §5.2',
             fieldId: 'cov-next-review',
           });
@@ -256,7 +256,7 @@ export function runDocumentPreflight(params: {
         });
       if (!covApprover)
         items.push({
-          msg: 'Approver name is required before export.',
+          msg: 'Approver is required before export.',
           standard: 'E01 §5.1.3',
           fieldId: 'cov-approver',
         });
@@ -412,7 +412,7 @@ export function runDocumentPreflight(params: {
 
         if (sec.id !== 'opening' && /\[!SUMMARY\]/i.test(line)) {
           items.push({
-            msg: 'Executive Summary ([!SUMMARY]) must appear in Opening before the first chapter.',
+            msg: 'Summary callout ([!SUMMARY]) must appear in Opening before the first chapter.',
             standard: 'E05 §5.8',
             lineIdx: i,
           });
@@ -619,7 +619,7 @@ export function runPresentationPreflight(deck: PresentationDraft): Map<string, P
     }
     if (!slide.footerNote?.trim() && !deck.owner.trim()) {
       issues.push({
-        msg: `Slide ${slide.num} is missing a footer owner attribution.`,
+        msg: `Slide ${slide.num} is missing a footer attribution.`,
         standard: 'E04 §5.2.4',
       });
     }

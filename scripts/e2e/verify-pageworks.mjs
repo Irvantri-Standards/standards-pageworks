@@ -323,7 +323,7 @@ async function runE2eChecks() {
     }
   });
 
-  // 1. Workspace Home — Desktop Light
+  // 1. Workspace — Desktop Light
   const initialResponse = await page.goto(BASE_URL, { waitUntil: 'networkidle' });
   if (TARGET_URL_ARG && initialResponse) {
     const headers = initialResponse.headers();
@@ -333,55 +333,61 @@ async function runE2eChecks() {
     console.log('PASS [security] Strict CSP & X-Content-Type-Options headers verified on live edge');
   }
   await page.waitForSelector('#btn-new-document-top');
-  await assertNoHorizontalOverflow(page, 'Workspace Home (1280px Light)');
-  await runAxe(page, 'Workspace Home (Light)');
+  assert.match((await page.locator('#btn-new-document-top').textContent()) || '', /Create folio/);
+  assert.match((await page.locator('#btn-home-tab-documents').textContent()) || '', /Folios/);
+  assert.match((await page.locator('#btn-home-tab-assets').textContent()) || '', /Figures/);
+  assert.match((await page.locator('#btn-backup-json').textContent()) || '', /Export workspace as JSON/);
+  await assertNoHorizontalOverflow(page, 'Workspace (1280px Light)');
+  await runAxe(page, 'Workspace (Light)');
 
   // 2. Cycle themes (Light -> Irvantri -> Dark) & audit each
   await page.click('#btn-theme-toggle');
   await page.waitForTimeout(150);
-  await runAxe(page, 'Workspace Home (Irvantri)');
+  await runAxe(page, 'Workspace (Irvantri)');
 
   await page.click('#btn-theme-toggle');
   await page.waitForTimeout(150);
-  await runAxe(page, 'Workspace Home (Dark)');
+  await runAxe(page, 'Workspace (Dark)');
 
   // Reset to Light for remaining checks
   await page.evaluate(() => {
     localStorage.setItem('pageworks-theme-v1', 'light');
   });
   await page.reload({ waitUntil: 'networkidle' });
-  await verifyKeyboardFocus(page, 'Workspace Home');
+  await verifyKeyboardFocus(page, 'Workspace');
 
   // 3. Mobile viewport reflow (375px)
   await page.setViewportSize({ width: 375, height: 812 });
   await page.waitForTimeout(150);
-  await assertNoHorizontalOverflow(page, 'Workspace Home (375px Mobile)');
+  await assertNoHorizontalOverflow(page, 'Workspace (375px Mobile)');
   await page.setViewportSize({ width: 1280, height: 800 });
 
   // 4. Markdown import round-trip (sample-formal-doc.md)
   if (fs.existsSync(FIXTURE_MD)) {
-    const fileInput = page.locator('input[type="file"][accept=".json,.md,.html,.txt"]');
+    const fileInput = page.locator('#workspace-file-input');
     await fileInput.setInputFiles(FIXTURE_MD);
     await page.getByText('Standards Pageworks E2E Fixture Document').first().waitFor({ timeout: 5000 });
-    console.log('PASS [import] Markdown fixture imported cleanly into local library');
+    console.log('PASS [import] Markdown fixture imported cleanly into local workspace');
   }
 
-  // 5. Formal Document Editor + 3-theme WCAG 2.2 AA + 768/390px responsive + Export Press Preview + Print PDF
+  // 5. Document Editor + 3-theme WCAG 2.2 AA + 768/390px responsive + Export Press preview + Print PDF
   await page.click('#btn-new-document-top');
   await page.waitForSelector('#new-document-popover');
-  await page.locator('#new-document-popover button', { hasText: 'Formal Document' }).first().click();
+  await page.locator('#new-document-popover button', { hasText: /^Document/ }).first().click();
   await page.waitForSelector('.a4-sheet', { timeout: 10000 });
-  console.log('PASS [editor] Formal Document Editor mounted with .a4-sheet preview');
+  await page.getByText('Table of Contents').first().waitFor({ timeout: 5000 });
+  console.log('PASS [editor] Document Editor mounted with .a4-sheet preview and Table of Contents');
   await verifyKeyboardFocus(page, 'Document Editor');
   await auditEditorThemes(page, 'Document Editor');
   await verifyEditorResponsive(page, 'Document Editor');
 
-  // Drive real inline Export panel & on-screen Press Preview control (E01 §5.5.7)
+  // Drive real inline Export panel & on-screen Press preview control (E01 §5.5.7)
   await page.click('#btn-pages-tab-export');
   await page.waitForSelector('#pw-doc-export-panel', { timeout: 5000 });
+  assert.match((await page.locator('#btn-press-preview').textContent()) || '', /Press preview/);
   await page.click('#btn-press-preview');
   await page.waitForSelector('#press-preview-panel .pw-press-marks', { timeout: 5000 });
-  console.log('PASS [export] Document Export panel opens and renders Press Preview crop marks');
+  console.log('PASS [export] Document Export panel opens and renders Press preview crop marks');
   await page.click('#btn-pages-tab-preview');
 
   await verifyScopedPrintPdf(page, {
@@ -401,16 +407,16 @@ async function runE2eChecks() {
     label: 'Document Commercial Press A4 PDF (3mm bleed + offset crop marks)',
   });
 
-  // Return to Workspace Home
-  await page.click('button[aria-label="Back to Standards Pageworks workspace"]');
+  // Return to Workspace
+  await page.click('button[aria-label="Back to workspace"]');
   await page.waitForSelector('#btn-new-document-top');
 
-  // 6. 16:9 Presentation Editor + 3-theme WCAG 2.2 AA + 768/390px responsive + Overflow gate + Print PDF
+  // 6. Deck Editor + 3-theme WCAG 2.2 AA + 768/390px responsive + Overflow gate + Print PDF
   await page.click('#btn-new-document-top');
   await page.waitForSelector('#new-document-popover');
-  await page.locator('#new-document-popover button', { hasText: '16:9 Presentation' }).first().click();
+  await page.locator('#new-document-popover button', { hasText: /^Deck/ }).first().click();
   await page.waitForSelector('.slide-sheet', { timeout: 10000 });
-  console.log('PASS [editor] 16:9 Presentation Editor mounted with .slide-sheet preview');
+  console.log('PASS [editor] Deck Editor mounted with .slide-sheet preview');
 
   // Verify Parent-Endorsed Lockup (AST-B01-03) on slide output (H3)
   const lockupCount = await page
@@ -419,8 +425,8 @@ async function runE2eChecks() {
   assert.ok(lockupCount >= 1, 'Expected vector ParentLockup (AST-B01-03) inside .slide-sheet');
   console.log(`PASS [brand] Vector Parent-Endorsed Lockup present on ${lockupCount} rendered slide(s)`);
 
-  await auditEditorThemes(page, 'Presentation Editor');
-  await verifyEditorResponsive(page, 'Presentation Editor');
+  await auditEditorThemes(page, 'Deck Editor');
+  await verifyEditorResponsive(page, 'Deck Editor');
 
   // Verify slide overflow blocks export even with < 12 lines (H4 / E04 §5.2.3)
   const slideBodyTextarea = page.locator('#writing-surface textarea').first();
@@ -449,7 +455,7 @@ async function runE2eChecks() {
     sheetSelector: '.slide-sheet',
     expectedWidthPt: 720,
     expectedHeightPt: 405,
-    label: '16:9 Presentation PDF',
+    label: '16:9 Deck PDF',
   });
 
   // 7. Offline Service Worker reload check (H1)

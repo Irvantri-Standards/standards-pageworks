@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AuthoringMode, FigureAssetMap, WorkspaceItem } from '../types/pageworks';
+import { formatFolioFormatLabel, getUntitledFolioTitle } from '../utils/nomenclature';
 import { formatTimestamp } from '../utils/storage';
 import { getWorkspaceItemSummary } from '../utils/workspace';
 import { SelectionModifiers } from '../utils/workspaceSelection';
@@ -132,13 +133,13 @@ export function WorkspaceLibraryTable({
           <div className="flex flex-col items-center gap-space-2 max-w-[48ch]">
             <h3 className="font-headline text-headline-md text-light-deep dark:text-dark-deep text-balance">
               {totalItemsCount === 0
-                ? 'Your local library is empty'
-                : 'No workspace items match your filters'}
+                ? 'Your workspace is empty'
+                : 'No matching folios'}
             </h3>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
               {totalItemsCount === 0
-                ? 'Use New Document or Import file above, drop .pageworks.json, .md, .html, or .txt files anywhere in this window, or explore a starter sample.'
-                : 'Clear your search query or reset the mode and status filters to view all saved items.'}
+                ? 'Use Create folio or Import folio above, drop .pageworks.json, .md, .html, .htm, or .txt folios anywhere in this window, or explore a starter sample.'
+                : 'No folios match your filters — reset the format and status filters.'}
             </p>
           </div>
 
@@ -149,7 +150,7 @@ export function WorkspaceLibraryTable({
                 onClick={() => onLoadSample('Formal Document')}
                 className={`${FOCUS_RING} min-h-space-11 px-space-2 text-label-lg text-light-primary dark:text-dark-primary hover:underline rounded-sm whitespace-nowrap`}
               >
-                Load Governance Guide (A4)
+                Load Governance guide (document)
               </button>
               <span
                 className="hidden sm:inline text-border-default dark:text-dark-surface-muted"
@@ -162,7 +163,7 @@ export function WorkspaceLibraryTable({
                 onClick={() => onLoadSample('16:9 Presentation')}
                 className={`${FOCUS_RING} min-h-space-11 px-space-2 text-label-lg text-light-primary dark:text-dark-primary hover:underline rounded-sm whitespace-nowrap`}
               >
-                Load Governance Briefing (16:9)
+                Load Governance briefing (deck)
               </button>
             </div>
           ) : (
@@ -186,10 +187,10 @@ export function WorkspaceLibraryTable({
             <thead className="sticky top-[56px] z-10 bg-light-canvas dark:bg-dark-canvas rounded-t-md">
               <tr className="border-b border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                 <th scope="col" className="hidden sm:table-cell w-36 pl-space-4 pr-space-3 py-2">
-                  Code
+                  Identifier
                 </th>
                 <th scope="col" className="pl-space-4 sm:pl-space-3 pr-space-3 py-2">
-                  Document
+                  Folio
                 </th>
                 <th scope="col" className="hidden sm:table-cell w-28 px-space-3 py-2">
                   Status
@@ -303,17 +304,17 @@ export function WorkspaceLibraryTable({
                           <StatusBadge status={item.status} />
                         </div>
                         <span
-                          title={item.title || 'Untitled'}
+                          title={item.title || getUntitledFolioTitle(item.mode)}
                           className={`text-label-lg truncate ${
                             isSelected
                               ? 'text-light-primary dark:text-dark-primary'
                               : 'text-light-on-surface dark:text-dark-on-surface'
                           }`}
                         >
-                          {item.title || 'Untitled'}
+                          {item.title || getUntitledFolioTitle(item.mode)}
                         </span>
                         <span className="text-code-md text-text-muted dark:text-dark-on-surface-muted truncate">
-                          {item.mode} · {itemSummary.unitCountLabel}
+                          {formatFolioFormatLabel(item.mode)} · {itemSummary.unitCountLabel}
                         </span>
                       </div>
                     </td>
@@ -352,7 +353,7 @@ export function WorkspaceLibraryTable({
                     >
                       <button
                         type="button"
-                        aria-label={`Actions for ${item.title || 'document'}`}
+                        aria-label={`Actions for ${item.title || getUntitledFolioTitle(item.mode)}`}
                         aria-haspopup="menu"
                         title="More actions (or right-click row)"
                         onClick={(e) => {

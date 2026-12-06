@@ -7,10 +7,12 @@ import {
   dataUriToBlob,
   deleteDocumentAsset,
   estimateDataUriDecodedBytes,
+  filterFigureEntries,
   formatAssetBytes,
   indexDocumentAssets,
   insertMarkdownBlockAtPosition,
   normalizeRenamedAssetId,
+  prepareVectorPresetAssetUpdates,
   removeUnusedDocumentAssets,
   renameDocumentAsset,
   replaceDocumentAsset,
@@ -194,4 +196,123 @@ test('estimateDataUriDecodedBytes, formatAssetBytes, and dataUriToBlob decode pa
   assert.equal(blob.type, 'image/svg+xml');
   assert.match(await blob.text(), /^<svg /);
   assert.equal(dataUriToBlob('not-a-data-uri'), null);
+});
+
+test('filterFigureEntries filters entries by all, image (PNG/JPEG), and vector (SVG)', () => {
+  const JPEG_A = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/';
+  const index = indexDocumentAssets(sampleSections(), {
+    'site-photo.png': PNG_A,
+    'scan.jpg': JPEG_A,
+    'flow.svg': CLEAN_SVG,
+    'bad.txt': 'data:text/plain;base64,SGVsbG8=',
+  });
+
+  const all = filterFigureEntries(index.entries, 'all');
+  assert.deepEqual(
+    all.map((e) => e.id),
+    ['bad.txt', 'flow.svg', 'scan.jpg', 'site-photo.png']
+  );
+
+  const images = filterFigureEntries(index.entries, 'image');
+  assert.deepEqual(
+    images.map((e) => e.id),
+    ['scan.jpg', 'site-photo.png']
+  );
+
+  const vectors = filterFigureEntries(index.entries, 'vector');
+  assert.deepEqual(
+    vectors.map((e) => e.id),
+    ['flow.svg']
+  );
+});
+
+test('prepareVectorPresetAssetUpdates transforms changed SVGs, detects Approved usages, and rejects invalid SVGs', () => {
+  const rawSvg = encodeSvgDataUri(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60"><rect width="40" height="20" fill="#FF00FF"/></svg>'
+  );
+  const alreadyPresetUri = indexDocumentAssets(sampleSections(), {
+    'clean.svg': encodeSvgDataUri(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="8" height="8" fill="#FFFFFF" stroke="#5F6C7E" stroke-width="1.5" rx="4" ry="4"/></svg>'
+    ),
+  }).entries[0].dataUri;
+  const brokenSvg = encodeSvgDataUri('<not-svg/>');
+
+  const baseAssets = {
+    'diagram.svg': rawSvg,
+    'photo.png': PNG_A,
+    'broken.svg': brokenSvg,
+    'already.svg': alreadyPresetUri,
+  };
+
+  // Non-SVG + already-matching SVG produce no asset mutations
+  const noChange = prepareVectorPresetAssetUpdates(
+    [
+      {
+        id: 'photo.png',
+        ref: 'asset:photo.png',
+        dataUri: PNG_A,
+        format: 'png',
+        isRaster: true,
+        estimatedBytes: 10,
+        storedChars: 20,
+        svgNeedsSanitize: false,
+        usages: [],
+        totalUsages: 0,
+      },
+    ],
+    baseAssets
+  );
+  assert.equal(noChange.ok, true);
+  if (noChange.ok) {
+    assert.equal(noChange.changedEntries.length, 0);
+    assert.equal(noChange.approvedEntries.length, 0);
+  }
+
+  // Raw SVG changes and flags Approved folio usage when approvedDocCount > 0
+  const changed = prepareVectorPresetAssetUpdates(
+    [
+      {
+        id: 'diagram.svg',
+        ref: 'asset:diagram.svg',
+        dataUri: rawSvg,
+        format: 'svg',
+        isRaster: false,
+        estimatedBytes: 100,
+        storedChars: 120,
+        svgNeedsSanitize: true,
+        usages: [],
+        totalUsages: 1,
+        approvedDocCount: 1,
+        docUsages: [{ code: 'STD-01', isApproved: true }],
+      },
+    ],
+    baseAssets
+  );
+  assert.equal(changed.ok, true);
+  if (changed.ok) {
+    assert.equal(changed.changedEntries.length, 1);
+    assert.equal(changed.approvedEntries.length, 1);
+    assert.notEqual(changed.nextAssets['diagram.svg'], rawSvg);
+    assert.equal(changed.issueNotices.length, 1);
+  }
+
+  // Invalid SVG returns error without mutating
+  const invalid = prepareVectorPresetAssetUpdates(
+    [
+      {
+        id: 'broken.svg',
+        ref: 'asset:broken.svg',
+        dataUri: brokenSvg,
+        format: 'svg',
+        isRaster: false,
+        estimatedBytes: 20,
+        storedChars: 30,
+        svgNeedsSanitize: true,
+        usages: [],
+        totalUsages: 0,
+      },
+    ],
+    baseAssets
+  );
+  assert.equal(invalid.ok, false);
 });

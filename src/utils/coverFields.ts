@@ -25,7 +25,7 @@ export interface CoverFieldSpec {
  */
 export const COVER_FIELDS: Readonly<Record<CoverTextKey, CoverFieldSpec>> = {
   'cov-title': {
-    label: 'Document title',
+    label: 'Title',
     placeholder: 'e.g. Supplier Onboarding Procedure',
     maxLength: 120,
   },
@@ -34,7 +34,7 @@ export const COVER_FIELDS: Readonly<Record<CoverTextKey, CoverFieldSpec>> = {
     placeholder: 'One sentence on what the document covers',
     maxLength: 200,
   },
-  'cov-id': { label: 'Code', placeholder: 'e.g. PRC-014', maxLength: 24, mono: true },
+  'cov-id': { label: 'Identifier', placeholder: 'e.g. PRC-014', maxLength: 24, mono: true },
   'cov-version': {
     label: 'Version',
     placeholder: 'vMAJOR.MINOR.ERRATA, e.g. v1.0.0',
@@ -65,7 +65,7 @@ export const COVER_FIELDS: Readonly<Record<CoverTextKey, CoverFieldSpec>> = {
     maxLength: 40,
   },
   'cov-waiver-id': {
-    label: 'Waiver ID',
+    label: 'Waiver identifier',
     placeholder: 'REC-A04-001',
     maxLength: 11,
     mono: true,
@@ -117,7 +117,7 @@ export const WAIVER_ID_RE = /^REC-A04-(?!000)\d{3}$/;
 
 /**
  * E02 §5.3.5: a document released under an active A04 waiver discloses the
- * Waiver ID (REC-A04-001 to 999) and its Expiry Date (YYYY-MM-DD).
+ * Waiver identifier (REC-A04-001 to 999) and its expiry date (YYYY-MM-DD).
  */
 export function getWaiverIssues(cover: Partial<DocumentCover>): CoverIssue[] {
   if (!cover['cov-waiver']) return [];
@@ -127,7 +127,7 @@ export function getWaiverIssues(cover: Partial<DocumentCover>): CoverIssue[] {
   const issued = coverText(cover, 'cov-date');
   if (!WAIVER_ID_RE.test(id)) {
     issues.push({
-      msg: `Waiver ID "${id || '(empty)'}" must be an A04 record, REC-A04-001 to REC-A04-999.`,
+      msg: `Waiver identifier "${id || '(empty)'}" must be an A04 record, REC-A04-001 to REC-A04-999.`,
       standard: 'E02 §5.3.5',
       fieldId: 'cov-waiver-id',
     });

@@ -4,14 +4,14 @@
 
 # Standards Pageworks
 
-Offline-first browser authoring workspace for controlled **A4 Formal Documents** and **16:9 Presentations** with live normative preflight verification, scoped print-to-PDF output, and client-side ISO 32000-1 PDF finishing.
+Offline-first browser authoring workspace for controlled **Folios** — A4 **Documents** and 16:9 **Decks** — with attachable **Figures** (**`Image`** / **`Vector`**), live normative **Preflight** verification, scoped print-to-PDF output, and client-side ISO 32000-1 PDF finishing.
 
 ## Key Features
 
-- **Workspace Library**: Create, search, filter, sort, multi-select (click, `Shift`, `Ctrl/Cmd`, marquee drag), duplicate with non-colliding copy codes, delete, import (`.pageworks.json`, `.json`, `.md`, `.txt`, `.html`), and export JSON backups.
-- **Formal Document Editor (A4)**: Structured front matter (Cover, Distribution list, Contents), numbered Markdown chapters with slash-insert snippets (`/`), back matter (Appendices, Revision history, Back page), command palette (`Cmd/Ctrl+K`), live `single`/`scroll`/`spread` A4 preview, and live E01/E02/E05/C02/C04 preflight checks with inline quick-fixes.
-- **16:9 Presentation Editor**: 7 normative slide layouts (`Title Cover`, `Executive Summary`, `Two-Column Split`, `Metric Grid`, `Comparison Table`, `Process Timeline`, `Closing Sign-off`), speaker notes, live 16:9 preview, and E04 preflight checks.
-- **Scoped Print & PDF Finishing**: Scoped Digital A4 PDF, Approved-only Press A4 PDF (`230 × 317 mm`, 3 mm bleed, 3 mm-offset crop marks, on-screen Press Preview), 16:9 deck PDF, and lazy-loaded `pdf-lib` Step 2 finishing for ISO 32000-1 metadata, `/Lang`, `/Outlines` bookmarks, and PDF `TrimBox`/`BleedBox`.
+- **Launchpad & Workspace (`Folios` | `Figures`)**: Create, search, filter, sort, multi-select (click, `Shift`, `Ctrl/Cmd`, marquee drag), duplicate with non-colliding copy identifiers, delete, import (`.pageworks.json`, `.json`, `.md`, `.txt`, `.html`), manage `Image` (PNG/JPEG) and `Vector` (SVG) figures, and run `Export workspace as JSON`.
+- **Document Editor (A4)**: Structured front sections (`Cover`, `Distribution List`, `Table of Contents`, `Opening`), numbered Markdown `Chapters` with slash-insert snippets (`/` including unified `Figure` for `Image` and `Vector`), back sections (`Appendices`, `References`, `Revision History`, `Back Page`), `Command Palette` (`⌘K` / `Ctrl K`), live `Single`/`Scroll`/`Grid` A4 `Preview panel`, and live E01/E02/E05/C02/C04 `Preflight` checks with inline quick-fixes.
+- **Deck Editor (16:9)**: 7 normative slide layouts (`Opening`, `Executive Summary`, `Two-Column Split`, `Metric Grid`, `Comparison Table`, `Process Timeline`, `Closing Sign-off`), `Speaker notes`, `Footer attribution`, live 16:9 `Preview panel`, and E04 `Preflight` checks.
+- **Scoped Print & PDF Finishing**: Print to digital PDF (A4), Approved-only print to press PDF (`230 × 317 mm`, 3 mm bleed, 3 mm-offset crop marks, on-screen `Press preview`), print deck to PDF, and lazy-loaded `pdf-lib` finishing (`Choose saved PDF` → `Finish to digital/press PDF`) for ISO 32000-1 metadata, `/Lang`, `/Outlines` bookmarks, and PDF `TrimBox`/`BleedBox`.
 - **Offline-First PWA & Self-Hosted Fonts**: Pre-cached via generated `/sw.js` with zero external font requests (self-hosted B03 Noto font family), strict CSP headers (`public/_headers`), and pre-paint theme initialization.
 - **4 Theme Modes & Heroicons v2.0**: `light`, `irvantri`, `dark`, and `system` themes mapped directly to canonical `AST-D01-02` `--is-*` design tokens and Heroicons v2.0 (24×24 outline) icons.
 
@@ -54,4 +54,5 @@ npm run sync:tokens  # Sync src/styles/irvantri-tokens.css from irvantri-standar
 - [`PRD.md`](./PRD.md) — Product scope, core user flows, normative preflight rules, and Out of Scope items
 - [`ARCHITECTURE.md`](./ARCHITECTURE.md) — Tech stack, folder ownership, `localStorage` keys, and Protected Working Areas
 - [`DESIGN.md`](./DESIGN.md) — Color/typography tokens, Heroicons v2.0 convention, and Finalized UI Areas
+- [`GLOSSARY.md`](./GLOSSARY.md) — Canonical product UI nomenclature, casing rules, and retired terms
 - [`ROADMAP.md`](./ROADMAP.md) — Completed milestones, upcoming features, and maintenance backlog

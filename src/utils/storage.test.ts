@@ -263,3 +263,63 @@ test('formatTimestamp formats timestamps in ISO 8601 YYYY-MM-DD HH:mm with year 
   assert.equal(formatTimestamp(''), '—');
   assert.equal(formatTimestamp('not-a-date'), '—');
 });
+
+test('legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode', async () => {
+  const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const legacySections = sample.draft!.sections.map((sec) =>
+    sec.id === 'toc' ? { ...sec, type: 'auto' as const, label: 'Contents' } : sec
+  );
+  const legacyItem = {
+    ...sample,
+    id: 'doc-legacy-lib',
+    mode: 'Formal Document' as const,
+    draft: {
+      ...sample.draft!,
+      docId: 'doc-legacy-lib',
+      sections: legacySections,
+    },
+  };
+  const legacyActiveDraft = {
+    ...sample.draft!,
+    docId: 'doc-legacy-active',
+    sections: legacySections,
+  };
+
+  withMockLocalStorage(() => {
+    localStorage.setItem(LIBRARY_KEY, JSON.stringify([legacyItem]));
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(legacyActiveDraft));
+
+    const loaded = loadWorkspaceLibrary();
+    const loadedLibItem = loaded.find((it) => it.id === 'doc-legacy-lib');
+    const loadedActiveItem = loaded.find((it) => it.id === 'doc-legacy-active');
+
+    assert.equal(loadedLibItem?.mode, 'Formal Document');
+    assert.equal(
+      loadedLibItem?.draft?.sections.find((sec) => sec.id === 'toc')?.label,
+      'Table of Contents'
+    );
+    assert.equal(loadedActiveItem?.mode, 'Formal Document');
+    assert.equal(
+      loadedActiveItem?.draft?.sections.find((sec) => sec.id === 'toc')?.label,
+      'Table of Contents'
+    );
+  });
+
+  const imported = await parseImportedFilesDetailed(
+    [
+      makeMockFile('legacy.pageworks.json', JSON.stringify(legacyActiveDraft)),
+      makeMockFile('legacy-bundle.json', JSON.stringify({ items: [legacyItem] })),
+    ],
+    0
+  );
+
+  assert.equal(imported.errors.length, 0);
+  assert.equal(imported.items.length, 2);
+  for (const item of imported.items) {
+    assert.equal(item.mode, 'Formal Document');
+    assert.equal(
+      item.draft?.sections.find((sec) => sec.id === 'toc')?.label,
+      'Table of Contents'
+    );
+  }
+});

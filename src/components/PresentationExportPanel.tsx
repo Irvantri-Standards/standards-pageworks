@@ -6,6 +6,7 @@ import {
   sanitizeFilenamePart,
   triggerScopedPrint,
 } from '../utils/exportFiles';
+import { formatSlideLayoutLabel } from '../utils/nomenclature';
 import { CheckCircleIcon, WarningIcon } from './Icons';
 import { SlideSheetFrame } from './SlideSheetFrame';
 
@@ -38,7 +39,7 @@ export function PresentationExportPanel({
     const stem = sanitizeFilenamePart(deck.code || deck.title, 'deck');
     const filename = `${stem}.pageworks.json`;
     downloadJsonFile(deck, filename);
-    setFinishNotice({ kind: 'ok', text: `Saved "${filename}".` });
+    setFinishNotice({ kind: 'ok', text: `Exported "${filename}".` });
   };
 
   const handlePrintDeckPdf = () => {
@@ -53,7 +54,7 @@ export function PresentationExportPanel({
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const bookmarks = deck.slides.map((slide, idx) => ({
-        title: `Slide ${slide.num}: ${slide.title || slide.layout}`,
+        title: `Slide ${slide.num}: ${slide.title || formatSlideLayoutLabel(slide.layout)}`,
         pageNumber: idx + 1,
       }));
       const { finishPdfBytes } = await import('../utils/pdfFinish');
@@ -139,7 +140,7 @@ export function PresentationExportPanel({
         >
           <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0 mt-0.5" />
           <p className="text-[12px] leading-[17px] font-medium text-light-on-success-bg dark:text-dark-on-success-bg">
-            All E04 §5.2 checks pass — ready for 16:9 PDF export
+            All checks pass — ready for 16:9 PDF export
           </p>
         </div>
       ) : (
@@ -176,14 +177,14 @@ export function PresentationExportPanel({
         </div>
       )}
 
-      {/* Step 1: Print 16:9 PDF */}
+      {/* Step 1: Print deck to PDF */}
       <div className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-3">
         <div className="flex flex-col gap-space-1">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
-            Step 1 · Print 16:9 PDF
+            Step 1 · Print deck to PDF
           </p>
           <p className="text-[12px] leading-[17px] text-text-muted dark:text-dark-on-surface-muted">
-            Choose Save as PDF, Margins: None, and Background graphics: On.
+            Choose Save as PDF, 16:9, Margins: None, and Background graphics: On.
           </p>
         </div>
         <button
@@ -201,11 +202,11 @@ export function PresentationExportPanel({
         </button>
       </div>
 
-      {/* Step 2: Finish Saved PDF */}
+      {/* Step 2: Finish deck to PDF */}
       <div className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-3">
         <div className="flex flex-col gap-space-1">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
-            Step 2 · Finish saved PDF
+            Step 2 · Finish deck to PDF
           </p>
           <p className="text-[12px] leading-[17px] text-text-muted dark:text-dark-on-surface-muted">
             Adds ISO 32000-1 title, author, language, and slide bookmarks to the saved PDF.
@@ -218,11 +219,11 @@ export function PresentationExportPanel({
           onClick={() => finishDeckInputRef.current?.click()}
           className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-50 disabled:cursor-not-allowed`}
         >
-          {isFinishing ? 'Finishing…' : 'Choose saved PDF…'}
+          {isFinishing ? 'Finishing…' : 'Choose saved PDF'}
         </button>
       </div>
 
-      {/* Save Local Copy */}
+      {/* Save local copy */}
       <div className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-2">
         <span className="text-label-lg text-light-deep dark:text-dark-deep">
           Save local copy
@@ -233,7 +234,7 @@ export function PresentationExportPanel({
           onClick={handleDownloadDeckJson}
           className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
         >
-          Export JSON (.pageworks.json)
+          Export deck as JSON
         </button>
         {finishNotice && (
           <p

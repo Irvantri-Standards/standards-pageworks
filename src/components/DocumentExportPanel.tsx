@@ -287,7 +287,7 @@ export function DocumentExportPanel({
         };
     const filename = `${fileStem}.pageworks.json`;
     downloadJsonFile(payload, filename);
-    setFinishNotice({ kind: 'ok', text: `Saved "${filename}".` });
+    setFinishNotice({ kind: 'ok', text: `Exported "${filename}".` });
   };
 
   const handleDownloadMarkdown = () => {
@@ -559,7 +559,7 @@ export function DocumentExportPanel({
       >
         <div className="flex flex-col gap-space-1">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
-            Step 1 · Print Digital PDF (A4)
+            Step 1 · Print document to digital PDF
           </p>
           <p
             id="digital-pdf-desc"
@@ -579,7 +579,7 @@ export function DocumentExportPanel({
               : 'bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover shadow-action'
           }`}
         >
-          {invalidRange ? 'Invalid range' : digitalBlocked ? 'Blocked' : 'Print to PDF'}
+          {invalidRange ? 'Invalid range' : digitalBlocked ? 'Blocked' : 'Print to digital PDF'}
         </button>
       </div>
 
@@ -587,7 +587,7 @@ export function DocumentExportPanel({
       <div className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-3">
         <div className="flex flex-col gap-space-1">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
-            Step 2 · Finish saved PDF
+            Step 2 · Finish document to digital PDF
           </p>
           <p className="text-[12px] leading-[17px] text-text-muted dark:text-dark-on-surface-muted">
             Adds ISO 32000-1 metadata, language, section bookmarks, and press TrimBox/BleedBox.
@@ -600,7 +600,7 @@ export function DocumentExportPanel({
           onClick={() => finishInputRef.current?.click()}
           className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-50 disabled:cursor-not-allowed`}
         >
-          {isFinishing ? 'Finishing…' : 'Choose saved PDF…'}
+          {isFinishing ? 'Finishing…' : 'Choose saved PDF'}
         </button>
       </div>
 
@@ -608,13 +608,13 @@ export function DocumentExportPanel({
       <div className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-3">
         <div className="flex flex-col gap-space-1">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
-            Press PDF (3 mm bleed)
+            Print document to press PDF
           </p>
           <p className="text-[12px] leading-[17px] text-text-muted dark:text-dark-on-surface-muted">
             {!isApproved
               ? 'Available only when document status is Approved.'
               : hasRasterFigures
-                ? `Blocked (E05 §5.6.2): replace raster PNG/JPEG figure${rasterFigures.length === 1 ? '' : 's'} (${rasterFigures.map((r) => r.alt).slice(0, 2).join(', ')}) with SVG.`
+                ? `Blocked (E05 §5.6.2): replace PNG/JPEG image figure${rasterFigures.length === 1 ? '' : 's'} (${rasterFigures.map((r) => r.alt).slice(0, 2).join(', ')}) with SVG.`
                 : '230 × 317 mm press proof (A4 trim, 3 mm bleed, offset crop marks).'}
           </p>
         </div>
@@ -628,7 +628,7 @@ export function DocumentExportPanel({
             onClick={() => setPressPreviewOpen((prev) => !prev)}
             className={`${FOCUS_RING} flex-1 min-w-[108px] min-h-space-11 md:min-h-[34px] px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed`}
           >
-            {pressPreviewOpen ? 'Hide Preview' : 'Press Preview'}
+            {pressPreviewOpen ? 'Hide preview' : 'Press preview'}
           </button>
           <button
             id="btn-print-press-pdf"
@@ -641,7 +641,7 @@ export function DocumentExportPanel({
                 : 'bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
             }`}
           >
-            {!isApproved ? 'Locked' : digitalBlocked || hasRasterFigures ? 'Blocked' : 'Print Press PDF'}
+            {!isApproved ? 'Locked' : digitalBlocked || hasRasterFigures ? 'Blocked' : 'Print to press PDF'}
           </button>
         </div>
 
@@ -742,7 +742,7 @@ export function DocumentExportPanel({
             onClick={handleDownloadJson}
             className={`${FOCUS_RING} flex-1 min-w-[110px] min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap`}
           >
-            Export JSON
+            Export document as JSON
           </button>
           <button
             id="btn-export-doc-md"
@@ -750,7 +750,7 @@ export function DocumentExportPanel({
             onClick={handleDownloadMarkdown}
             className={`${FOCUS_RING} flex-1 min-w-[110px] min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap`}
           >
-            Export Markdown
+            Export document as Markdown
           </button>
         </div>
 

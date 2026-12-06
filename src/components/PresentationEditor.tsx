@@ -19,6 +19,7 @@ import {
   PREVIEW_ZOOM_DEFAULT,
 } from '../utils/previewZoom';
 import { shouldShowTopBarExport } from '../utils/responsiveControl';
+import { formatSlideLayoutLabel, getUntitledFolioTitle } from '../utils/nomenclature';
 import { getThemeTooltip } from '../utils/theme';
 import { useCompactViewport } from '../hooks/useCompactViewport';
 import { CustomSelect } from './CustomSelect';
@@ -53,14 +54,47 @@ interface PresentationEditorProps {
   onRequestConfirm: (config: ConfirmDialogConfig) => void;
 }
 
+const SHORTCUT_LABEL =
+  typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+    ? '⌘K'
+    : 'Ctrl K';
+
 const SLIDE_LAYOUT_OPTIONS: { value: SlideLayoutKind; label: string; sublabel: string }[] = [
-  { value: 'Title Cover', label: 'Title Cover', sublabel: 'Opening title & subtitle' },
-  { value: 'Executive Summary', label: 'Executive Summary', sublabel: 'Key takeaway callouts' },
-  { value: 'Two-Column Split', label: 'Two-Column Split', sublabel: 'Balanced dual blocks' },
-  { value: 'Metric Grid', label: 'Metric Grid', sublabel: 'Value | Label KPI tiles' },
-  { value: 'Comparison Table', label: 'Comparison Table', sublabel: 'Col A | Col B rows' },
-  { value: 'Process Timeline', label: 'Process Timeline', sublabel: 'Sequential numbered steps' },
-  { value: 'Closing Sign-off', label: 'Closing Sign-off', sublabel: 'Approval & next review' },
+  {
+    value: 'Title Cover',
+    label: formatSlideLayoutLabel('Title Cover'),
+    sublabel: 'Opening · Title and subtitle',
+  },
+  {
+    value: 'Executive Summary',
+    label: formatSlideLayoutLabel('Executive Summary'),
+    sublabel: 'Boards · Key takeaway callouts',
+  },
+  {
+    value: 'Two-Column Split',
+    label: formatSlideLayoutLabel('Two-Column Split'),
+    sublabel: 'Boards · Balanced dual blocks',
+  },
+  {
+    value: 'Metric Grid',
+    label: formatSlideLayoutLabel('Metric Grid'),
+    sublabel: 'Boards · Value | Label KPI tiles',
+  },
+  {
+    value: 'Comparison Table',
+    label: formatSlideLayoutLabel('Comparison Table'),
+    sublabel: 'Boards · Column A | Column B rows',
+  },
+  {
+    value: 'Process Timeline',
+    label: formatSlideLayoutLabel('Process Timeline'),
+    sublabel: 'Boards · Sequential numbered steps',
+  },
+  {
+    value: 'Closing Sign-off',
+    label: formatSlideLayoutLabel('Closing Sign-off'),
+    sublabel: 'Closing · Approval and next review',
+  },
 ];
 
 const DECK_STATUS_OPTIONS: { value: DocumentStatus; label: string }[] = [
@@ -256,7 +290,7 @@ export function PresentationEditor({
         {
           id: newId,
           num: prev.slides.length + 1,
-          title: 'New Normative Slide',
+          title: 'New normative slide',
           layout: 'Executive Summary',
           body: '- Key point one\n- Key point two',
           speakerNotes: '',
@@ -289,7 +323,7 @@ export function PresentationEditor({
     if (deck.slides.length <= 1) return;
     onRequestConfirm({
       title: 'Delete slide',
-      message: `Remove Slide ${slide.num} ("${slide.title || 'Untitled'}") from this deck?`,
+      message: `Delete Slide ${slide.num} permanently?`,
       confirmLabel: 'Delete slide',
       onConfirm: () => {
         updateDeck((prev) => {
@@ -379,8 +413,8 @@ export function PresentationEditor({
           <button
             type="button"
             onClick={onBackHome}
-            aria-label="Back to Standards Pageworks workspace"
-            title="Back to Standards Pageworks workspace"
+            aria-label="Back to workspace"
+            title="Back to workspace"
             className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-deep hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0"
           >
             <ArrowLeftIcon className="w-4 h-4" />
@@ -401,11 +435,11 @@ export function PresentationEditor({
             <button
               type="button"
               onClick={() => setDeckSettingsOpen((p) => !p)}
-              title="Edit deck metadata"
+              title={`Deck settings (${deck.code || 'no identifier yet'})`}
               className="inline-flex items-center gap-space-2 min-h-space-11 px-space-1.5 sm:px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-w-0 transition-colors duration-state-change"
             >
               <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep truncate">
-                {deck.title}
+                {deck.title || getUntitledFolioTitle('16:9 Presentation')}
               </span>
             </button>
           </h1>
@@ -419,7 +453,7 @@ export function PresentationEditor({
             onClick={() => setDeckSettingsOpen((p) => !p)}
             className="hidden md:inline-flex items-center focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 rounded-sm text-label-lg text-light-on-surface-muted dark:text-dark-deep hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 whitespace-nowrap"
           >
-            Deck Settings
+            Deck settings
           </button>
 
           <button
@@ -429,8 +463,9 @@ export function PresentationEditor({
               setPaletteQuery('');
               setPaletteOpen(true);
             }}
-            aria-label="Open slide command palette (Ctrl+K)"
-            title="Jump to slide or action (Ctrl+K)"
+            aria-label={`Command Palette (${SHORTCUT_LABEL})`}
+            aria-keyshortcuts="Control+K Meta+K"
+            title={`Command Palette (${SHORTCUT_LABEL})`}
             className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-deep hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0"
           >
             <SearchIcon className="w-4 h-4" />
@@ -543,11 +578,11 @@ export function PresentationEditor({
         >
           {deckSettingsOpen && (
             <section
-              aria-label="Presentation deck metadata"
+              aria-label="Deck settings"
               className="irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-5 shadow-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-4"
             >
               <div className="sm:col-span-2 flex flex-col gap-space-1">
-                <label className="text-label-sm text-text-muted">Deck title</label>
+                <label className="text-label-sm text-text-muted">Title</label>
                 <input
                   type="text"
                   value={deck.title}
@@ -558,7 +593,7 @@ export function PresentationEditor({
                 />
               </div>
               <div className="flex flex-col gap-space-1">
-                <label className="text-label-sm text-text-muted">Code</label>
+                <label className="text-label-sm text-text-muted">Identifier</label>
                 <input
                   type="text"
                   value={deck.code}
@@ -603,7 +638,7 @@ export function PresentationEditor({
                 />
               </div>
               <div className="flex flex-col gap-space-1">
-                <label className="text-label-sm text-text-muted">Date</label>
+                <label className="text-label-sm text-text-muted">Issue date</label>
                 <input
                   type="text"
                   value={deck.date}
@@ -627,7 +662,7 @@ export function PresentationEditor({
             </div>
             <input
               type="text"
-              aria-label="Slide headline"
+              aria-label="Headline"
               value={activeSlide.title}
               onChange={(e) => {
                 const title = e.target.value;
@@ -646,10 +681,10 @@ export function PresentationEditor({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-space-4">
               <div className="flex flex-col gap-space-1">
                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                  Normative layout (E04 §5.2)
+                  Layout
                 </span>
                 <CustomSelect
-                  ariaLabel="Normative slide layout"
+                  ariaLabel="Layout"
                   value={activeSlide.layout}
                   options={SLIDE_LAYOUT_OPTIONS}
                   onChange={(val) =>
@@ -690,7 +725,7 @@ export function PresentationEditor({
 
             <div className="flex flex-col gap-space-1">
               <label className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                Slide content (up to 12 lines for 16:9 compliance)
+                Body
               </label>
               <textarea
                 rows={8}
@@ -704,7 +739,7 @@ export function PresentationEditor({
                     ),
                   }));
                 }}
-                placeholder="Write concise slide bullets, or Value | Label pairs for Metric Grid and Comparison Table."
+                placeholder="Write up to 12 concise lines for 16:9 compliance, or Value | Label pairs for Metric Grid and Comparison Table."
                 className="w-full p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md leading-relaxed font-body resize-y"
               />
             </div>
@@ -725,7 +760,7 @@ export function PresentationEditor({
                     ),
                   }));
                 }}
-                placeholder="Presenter notes (excluded from 16:9 slide output)…"
+                placeholder="Optional speaker notes…"
                 className="w-full p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md resize-y"
               />
             </div>
@@ -733,7 +768,7 @@ export function PresentationEditor({
 
           {activeIssues.length > 0 && (
             <section
-              aria-label="Checks in this slide"
+              aria-label="Checks on this slide"
               className="shrink-0 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-hidden"
             >
               <button
@@ -776,10 +811,10 @@ export function PresentationEditor({
           )}
         </main>
 
-        {/* Right Live 16:9 Slide Preview & Export Rail */}
+        {/* Right Preview & Export Panel */}
         <aside
           id="slide-preview-rail"
-          aria-label="Live 16:9 slide preview and export"
+          aria-label="Preview and export panel"
           onMouseLeave={() => {
             if (!isCompact && rightAutoHide) setRightHoverOpen(false);
           }}
@@ -807,7 +842,7 @@ export function PresentationEditor({
               id="deck-right-resizer"
               role="separator"
               aria-orientation="vertical"
-              aria-label="Resize slide preview panel"
+              aria-label="Resize preview panel"
               aria-valuemin={280}
               aria-valuemax={620}
               aria-valuenow={rightWidth}
@@ -845,21 +880,21 @@ export function PresentationEditor({
             aria-label={
               isCompact
                 ? compactDrawer === 'preview'
-                  ? 'Hide slide preview panel'
-                  : 'Show slide preview panel'
+                  ? 'Hide preview and export panel'
+                  : 'Show preview and export panel'
                 : rightAutoHide
-                  ? 'Pin slide preview panel'
-                  : 'Auto-hide slide preview panel'
+                  ? 'Pin preview and export panel'
+                  : 'Auto-hide preview and export panel'
             }
             aria-pressed={isCompact ? compactDrawer === 'preview' : rightAutoHide}
             title={
               isCompact
                 ? compactDrawer === 'preview'
-                  ? 'Hide slide preview panel'
-                  : 'Show slide preview panel'
+                  ? 'Hide preview and export panel'
+                  : 'Show preview and export panel'
                 : rightAutoHide
-                  ? 'Pin slide preview panel'
-                  : 'Auto-hide slide preview panel'
+                  ? 'Pin preview and export panel'
+                  : 'Auto-hide preview and export panel'
             }
             className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] absolute right-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md border border-r-0 border-border-subtle dark:border-dark-surface-muted shadow-action transition-colors duration-state-change ${
               (isCompact ? compactDrawer !== 'preview' : rightAutoHide && !rightHoverOpen)
@@ -897,13 +932,13 @@ export function PresentationEditor({
                   title:
                     allIssues.length > 0
                       ? `Export — ${allIssues.length} check${allIssues.length === 1 ? '' : 's'} remaining`
-                      : 'Export & Preflight',
+                      : 'Export & preflight',
                 },
               ] as [RailTabSpec, RailTabSpec]
             }
             activeTab={rightRailTab}
             onChangeTab={(id) => setRightRailTab(id as 'preview' | 'export')}
-            ariaLabel="Right panel views"
+            ariaLabel="Sidebar panels"
             dropdownTriggerId="btn-deck-tab-menu"
             dropdownAlign="end"
             widthHint={rightWidth}
@@ -940,7 +975,7 @@ export function PresentationEditor({
                   ref={previewViewportRef}
                   tabIndex={0}
                   role="region"
-                  aria-label="Live 16:9 slide preview"
+                  aria-label="Slide preview"
                   data-preview-layout={isSlideSpread ? 'spread' : 'scroll'}
                   className="flex-1 min-h-0 overflow-auto rounded-md bg-light-surface-muted dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted p-space-3 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[-2px]"
                 >
@@ -1024,7 +1059,7 @@ export function PresentationEditor({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Slide command palette"
+            aria-label="Command Palette"
             className="w-full max-w-xl rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-subtle dark:border-dark-surface-muted shadow-dialog overflow-hidden"
           >
             <div className="flex items-center gap-space-3 px-space-4 py-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
@@ -1041,7 +1076,7 @@ export function PresentationEditor({
               <button
                 type="button"
                 onClick={() => setPaletteOpen(false)}
-                aria-label="Close palette"
+                aria-label="Close command palette"
                 className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] rounded-sm text-text-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted"
               >
                 <CloseIcon className="w-4 h-4" />
@@ -1049,7 +1084,7 @@ export function PresentationEditor({
             </div>
             <div className="max-h-[340px] overflow-y-auto p-space-2 pb-space-3 flex flex-col gap-0.5">
               {(!paletteQuery.trim() ||
-                'open export checks pdf json'.includes(paletteQuery.trim().toLowerCase()) ||
+                'open export checks preflight pdf json'.includes(paletteQuery.trim().toLowerCase()) ||
                 paletteQuery.trim().toLowerCase().includes('export') ||
                 paletteQuery.trim().toLowerCase().includes('pdf')) && (
                 <button
@@ -1065,7 +1100,7 @@ export function PresentationEditor({
                   }}
                   className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 md:min-h-[30px] px-space-3 py-1.5 rounded-sm flex items-center justify-between gap-space-3 text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
                 >
-                  <span className="text-body-md truncate">Open Export &amp; Checks</span>
+                  <span className="text-body-md truncate">Open export &amp; preflight</span>
                   <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted shrink-0">
                     Export
                   </span>
@@ -1078,6 +1113,7 @@ export function PresentationEditor({
                   return (
                     `${s.num}. ${s.title}`.toLowerCase().includes(q) ||
                     s.layout.toLowerCase().includes(q) ||
+                    formatSlideLayoutLabel(s.layout).toLowerCase().includes(q) ||
                     s.body.toLowerCase().includes(q)
                   );
                 })
@@ -1094,10 +1130,10 @@ export function PresentationEditor({
                     className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 md:min-h-[30px] px-space-3 py-1.5 rounded-sm flex items-center justify-between gap-space-3 text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
                   >
                     <span className="text-body-md truncate">
-                      {s.num}. {s.title || 'Untitled'}
+                      {s.num}. {s.title || 'Untitled slide'}
                     </span>
                     <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted shrink-0">
-                      {s.layout}
+                      {formatSlideLayoutLabel(s.layout)}
                     </span>
                   </button>
                 ))}

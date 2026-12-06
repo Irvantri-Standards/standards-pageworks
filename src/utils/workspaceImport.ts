@@ -5,6 +5,7 @@ import {
   WorkspaceItem,
 } from '../types/pageworks';
 import { extractInlineFiguresFromMarkdown, sanitizeFigureAssetMap } from './figures';
+import { normalizeDocumentSections } from './nomenclature';
 import {
   createDefaultCover,
   createDefaultDistributionRows,
@@ -103,6 +104,7 @@ function normalizeImportedWorkspaceItem(
       draft: {
         ...docDraft,
         docId: newDocId,
+        sections: normalizeDocumentSections(docDraft.sections),
         assets: sanitizeFigureAssetMap(docDraft.assets),
         distributionRows: Array.isArray(docDraft.distributionRows)
           ? docDraft.distributionRows
@@ -170,10 +172,10 @@ export async function parseImportedFilesDetailed(
           }
         });
         if (addedFromBundle === 0 && !bundleAssets) {
-          errors.push(`"${file.name}" contains no valid Standards Pageworks items.`);
+          errors.push(`"${file.name}" contains no valid Standards Pageworks folios.`);
         } else if (skippedFromBundle > 0) {
           errors.push(
-            `Skipped ${skippedFromBundle} malformed item${skippedFromBundle === 1 ? '' : 's'} in "${file.name}".`
+            `Skipped ${skippedFromBundle} malformed folio${skippedFromBundle === 1 ? '' : 's'} in "${file.name}".`
           );
         }
         continue;
@@ -230,6 +232,7 @@ export async function parseImportedFilesDetailed(
           draft: {
             ...docDraft,
             docId: newDocId,
+            sections: normalizeDocumentSections(docDraft.sections),
             assets: sanitizeFigureAssetMap(docDraft.assets),
             distributionRows: Array.isArray(docDraft.distributionRows)
               ? docDraft.distributionRows
@@ -278,8 +281,8 @@ export async function parseImportedFilesDetailed(
           }),
           sections: [
             { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
-            { id: 'dist', group: 'front', label: 'Distribution list', type: 'distribution', body: '' },
-            { id: 'toc', group: 'front', label: 'Contents', type: 'auto', body: '' },
+            { id: 'dist', group: 'front', label: 'Distribution List', type: 'distribution', body: '' },
+            { id: 'toc', group: 'front', label: 'Table of Contents', type: 'auto', body: '' },
             {
               id: 'ch1',
               group: 'chapters',
@@ -288,8 +291,8 @@ export async function parseImportedFilesDetailed(
               type: 'prose',
               body: bodyText,
             },
-            { id: 'history', group: 'back', label: 'Revision history', type: 'revisions', body: '' },
-            { id: 'backpage', group: 'back', label: 'Back page', type: 'backpage', body: '' },
+            { id: 'history', group: 'back', label: 'Revision History', type: 'revisions', body: '' },
+            { id: 'backpage', group: 'back', label: 'Back Page', type: 'backpage', body: '' },
           ],
           distributionRows: createDefaultDistributionRows(),
           revisionRows: createDefaultRevisionRows(),
@@ -325,8 +328,8 @@ export async function parseImportedFilesDetailed(
           }),
           sections: [
             { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
-            { id: 'dist', group: 'front', label: 'Distribution list', type: 'distribution', body: '' },
-            { id: 'toc', group: 'front', label: 'Contents', type: 'auto', body: '' },
+            { id: 'dist', group: 'front', label: 'Distribution List', type: 'distribution', body: '' },
+            { id: 'toc', group: 'front', label: 'Table of Contents', type: 'auto', body: '' },
             {
               id: 'ch1',
               group: 'chapters',
@@ -335,8 +338,8 @@ export async function parseImportedFilesDetailed(
               type: 'prose',
               body: extracted.markdown || '**1.1.1** Imported content.',
             },
-            { id: 'history', group: 'back', label: 'Revision history', type: 'revisions', body: '' },
-            { id: 'backpage', group: 'back', label: 'Back page', type: 'backpage', body: '' },
+            { id: 'history', group: 'back', label: 'Revision History', type: 'revisions', body: '' },
+            { id: 'backpage', group: 'back', label: 'Back Page', type: 'backpage', body: '' },
           ],
           distributionRows: createDefaultDistributionRows(),
           revisionRows: createDefaultRevisionRows(),
@@ -347,7 +350,9 @@ export async function parseImportedFilesDetailed(
       continue;
     }
 
-    errors.push(`"${file.name}" has an unsupported file type (use .json, .md, .txt, or .html).`);
+    errors.push(
+      `"${file.name}" has an unsupported file type (use JSON, Markdown, HTML, or TXT: .json, .md, .html, .htm, or .txt).`
+    );
   }
 
   return {
