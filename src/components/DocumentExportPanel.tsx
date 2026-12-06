@@ -56,6 +56,7 @@ interface DocumentExportPanelProps {
   onChangePageRangeInput: (value: string) => void;
   scopeComputation: DocumentExportScopeResult;
   onFixIssue: (sec: DocumentSection, item: PreflightIssue) => void;
+  onOpenPreflight?: () => void;
 }
 
 const FOCUS_RING =
@@ -86,6 +87,7 @@ export function DocumentExportPanel({
   onChangePageRangeInput,
   scopeComputation,
   onFixIssue,
+  onOpenPreflight,
 }: DocumentExportPanelProps) {
   const effectiveAssets = assets ?? draft?.assets;
   const finishInputRef = useRef<HTMLInputElement>(null);
@@ -311,7 +313,7 @@ export function DocumentExportPanel({
       id="pw-doc-export-panel"
       role="tabpanel"
       aria-labelledby="btn-pages-tab-export"
-      className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-3"
+      className="flex-1 min-h-0 overflow-y-auto px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-3"
     >
       <input
         ref={finishInputRef}
@@ -377,11 +379,22 @@ export function DocumentExportPanel({
           role="alert"
           className="p-space-3 bg-light-warning-bg dark:bg-dark-warning-bg rounded-md border border-status-warning/20 flex flex-col gap-space-2"
         >
-          <div className="flex items-center gap-space-2">
-            <WarningIcon className="w-4 h-4 text-status-warning shrink-0" />
-            <p className="text-label-lg text-light-on-warning-bg dark:text-dark-on-warning-bg">
-              {scopedTotal} check{scopedTotal === 1 ? '' : 's'} remaining
-            </p>
+          <div className="flex items-center justify-between gap-space-2">
+            <div className="flex items-center gap-space-2 min-w-0">
+              <WarningIcon className="w-4 h-4 text-status-warning shrink-0" />
+              <p className="text-label-lg text-light-on-warning-bg dark:text-dark-on-warning-bg truncate">
+                {scopedTotal} check{scopedTotal === 1 ? '' : 's'} remaining
+              </p>
+            </div>
+            {onOpenPreflight && (
+              <button
+                type="button"
+                onClick={onOpenPreflight}
+                className={`${FOCUS_RING} shrink-0 px-space-2 py-0.5 rounded-sm text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface/70 dark:hover:bg-dark-surface/60 transition-colors duration-state-change cursor-pointer`}
+              >
+                Preflight
+              </button>
+            )}
           </div>
           <div className="flex flex-col gap-space-2 max-h-56 overflow-y-auto">
             {scopedIssues.map(({ sec, item }, idx) => (
@@ -411,7 +424,7 @@ export function DocumentExportPanel({
       {/* Export Scope Card */}
       <div
         ref={scopeCardRef}
-        className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-3"
+        className="p-space-3 bg-light-surface dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-card flex flex-col gap-space-3"
       >
         <div className="flex items-center justify-between gap-space-2 min-w-0">
           <span className="text-label-lg text-light-deep dark:text-dark-deep shrink-0">
@@ -555,7 +568,7 @@ export function DocumentExportPanel({
       {/* Step 1: Digital PDF Print */}
       <div
         id="digital-pdf-card"
-        className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-3"
+        className="p-space-3 bg-light-surface dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-card flex flex-col gap-space-3"
       >
         <div className="flex flex-col gap-space-1">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
@@ -584,7 +597,7 @@ export function DocumentExportPanel({
       </div>
 
       {/* Step 2: Finish Saved PDF */}
-      <div className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-3">
+      <div className="p-space-3 bg-light-surface dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-card flex flex-col gap-space-3">
         <div className="flex flex-col gap-space-1">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
             Step 2 · Finish document to digital PDF
@@ -605,7 +618,7 @@ export function DocumentExportPanel({
       </div>
 
       {/* Commercial Press PDF */}
-      <div className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-3">
+      <div className="p-space-3 bg-light-surface dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-card flex flex-col gap-space-3">
         <div className="flex flex-col gap-space-1">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
             Print document to press PDF
@@ -731,7 +744,7 @@ export function DocumentExportPanel({
       </div>
 
       {/* Save Local Copies */}
-      <div className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-2">
+      <div className="p-space-3 bg-light-surface dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-card flex flex-col gap-space-2">
         <span className="text-label-lg text-light-deep dark:text-dark-deep">
           Save local copies
         </span>

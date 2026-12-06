@@ -408,7 +408,7 @@ async function runE2eChecks() {
   });
 
   // Return to Workspace
-  await page.click('button[aria-label="Back to workspace"]');
+  await page.locator('button[aria-label*="back to workspace" i]:visible').first().click();
   await page.waitForSelector('#btn-new-document-top');
 
   // 6. Deck Editor + 3-theme WCAG 2.2 AA + 768/390px responsive + Overflow gate + Print PDF

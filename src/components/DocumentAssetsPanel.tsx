@@ -650,7 +650,7 @@ export function DocumentAssetsPanel({
       {/* Compact Utility Bar: All / Unused / Issues Filter + View Mode Toggle */}
       <div
         ref={utilityBarRef}
-        className="@container relative shrink-0 px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-1.5"
+        className="@container relative shrink-0 px-space-4 py-space-2 flex items-center justify-between gap-1.5"
       >
         {hasFilterControl &&
           (toolbarModes.primary === 'dropdown' ? (
@@ -828,9 +828,9 @@ export function DocumentAssetsPanel({
 
       {/* Progressive Search Strip (shown when > 3 assets exist) */}
       {showSearchInput && (
-        <div className="shrink-0 px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted">
+        <div className="shrink-0 px-space-4 pb-space-2">
           <div className="relative flex items-center">
-            <SearchIcon className="w-3.5 h-3.5 text-text-muted dark:text-dark-on-surface-muted absolute left-2 pointer-events-none" />
+            <SearchIcon className="w-3.5 h-3.5 text-text-muted dark:text-dark-on-surface-muted absolute left-2.5 pointer-events-none" />
             <input
               id="input-assets-search"
               type="search"
@@ -838,9 +838,9 @@ export function DocumentAssetsPanel({
               placeholder="Search figures…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] pl-7 ${
-                searchQuery ? 'pr-7' : 'pr-2'
-              } rounded-sm bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted`}
+              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] pl-8 ${
+                searchQuery ? 'pr-7' : 'pr-space-2'
+              } rounded-sm bg-light-surface dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted`}
             />
             {searchQuery && (
               <button
@@ -869,7 +869,7 @@ export function DocumentAssetsPanel({
             setSelection(clearSelection());
           }
         }}
-        className="@container flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-2"
+        className="@container flex-1 min-h-0 overflow-y-auto px-space-4 pt-space-1 pb-space-4 flex flex-col gap-space-2"
       >
         {notice && (
           <div
@@ -1165,10 +1165,10 @@ export function DocumentAssetsPanel({
                     draggable={!isRenaming}
                     onDragStart={(e) => handleAssetDragStart(e, entry)}
                     onContextMenu={handleCardContextMenu}
-                    className={`group relative p-space-2 rounded-md border transition-colors duration-state-change flex flex-col gap-1.5 select-none ${
+                    className={`group relative p-space-2.5 rounded-md border shadow-card transition-colors duration-state-change flex flex-col gap-1.5 select-none ${
                       isSelected
                         ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary dark:border-dark-primary ring-1 ring-inset ring-light-primary/30 dark:ring-dark-primary/30'
-                        : 'bg-light-surface dark:bg-dark-surface border-border-subtle dark:border-dark-surface-muted hover:border-border-default'
+                        : 'bg-light-surface dark:bg-dark-canvas border-border-subtle dark:border-dark-surface-muted hover:border-border-default'
                     }`}
                   >
                     <div className="relative aspect-[16/10] @[240px]:aspect-[4/3] w-full rounded-sm bg-light-surface border border-border-subtle overflow-hidden">
@@ -1304,10 +1304,10 @@ export function DocumentAssetsPanel({
                   draggable={!isRenaming}
                   onDragStart={(e) => handleAssetDragStart(e, entry)}
                   onContextMenu={handleCardContextMenu}
-                  className={`group p-space-2 rounded-md border transition-colors duration-state-change flex flex-col gap-1.5 select-none ${
+                  className={`group p-space-2.5 rounded-md border shadow-card transition-colors duration-state-change flex flex-col gap-1.5 select-none ${
                     isSelected
                       ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary dark:border-dark-primary ring-1 ring-inset ring-light-primary/30 dark:ring-dark-primary/30'
-                      : 'bg-light-surface dark:bg-dark-surface border-border-subtle dark:border-dark-surface-muted hover:border-border-default'
+                      : 'bg-light-surface dark:bg-dark-canvas border-border-subtle dark:border-dark-surface-muted hover:border-border-default'
                   }`}
                 >
                   {isRenaming ? (
@@ -1387,7 +1387,7 @@ export function DocumentAssetsPanel({
                             className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] hidden sm:inline-flex items-center justify-center rounded-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-35 disabled:cursor-not-allowed transition-opacity duration-state-change sm:opacity-0 sm:pointer-events-none sm:group-hover:opacity-100 sm:group-hover:pointer-events-auto sm:group-focus-within:opacity-100 sm:group-focus-within:pointer-events-auto ${
                               isSelected
                                 ? 'bg-light-surface-tint dark:bg-dark-surface-tint'
-                                : 'bg-light-surface dark:bg-dark-surface'
+                                : 'bg-light-surface dark:bg-dark-canvas'
                             }`}
                           >
                             <PlusIcon className="w-4 h-4" />
@@ -1437,12 +1437,12 @@ export function DocumentAssetsPanel({
       </div>
 
       {/* Sticky Footer: Upload, Clean Up Unused, Storage Budget Meter */}
-      <div className="shrink-0 p-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-2">
+      <div className="shrink-0 px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-2">
         <button
           id="btn-assets-upload"
           type="button"
           onClick={() => uploadInputRef.current?.click()}
-          className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] transition-colors duration-state-change`}
+          className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface dark:bg-dark-canvas text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm shadow-card hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
         >
           <UploadIcon className="w-4 h-4" />
           <span className="text-label-lg">Upload figures</span>

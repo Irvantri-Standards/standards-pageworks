@@ -150,3 +150,45 @@ export function shouldShowTopBarExport({
   return compact || rightAutoHide;
 }
 
+export interface EditorChromeStateInput {
+  /** Whether the viewport is below the desktop 3-pane breakpoint (< 1024 px). */
+  compact: boolean;
+  /** Whether the left navigation sidebar is auto-hidden on desktop. */
+  leftAutoHide: boolean;
+  /** Whether the right preview/export sidebar is auto-hidden on desktop. */
+  rightAutoHide: boolean;
+}
+
+export interface EditorChromeState {
+  /** Render the slim 48px vertical icon dock on desktop when the left rail is auto-hidden. */
+  showCollapsedLeftDock: boolean;
+  /** Render the compact mobile header strip only on < 1024 px viewports where rails are drawers. */
+  showCompactHeader: boolean;
+  /** Surface a quick Export trigger in the left chrome when the right rail is auto-hidden on desktop. */
+  showQuickExportInLeftChrome: boolean;
+  /** Surface a check-count badge on the right-edge expand tab when the right rail is auto-hidden on desktop. */
+  showRightEdgeCheckBadge: boolean;
+}
+
+/**
+ * Pure state resolver for the sidebar-first editor shell (DocumentEditor & PresentationEditor):
+ * - Desktop with pinned rails: zero top bar, full-height 3-pane layout.
+ * - Desktop with auto-hidden left rail: 48px vertical icon dock keeps Back, Brand, Outline/Figures,
+ *   Command Palette, Theme, and Export reachable without vertical chrome.
+ * - Desktop with auto-hidden right rail: surfaces Export & preflight check count in left chrome
+ *   and on the right-edge expand tab.
+ * - Compact (< 1024 px): rails become drawers, so a single compact strip keeps navigation & actions reachable.
+ */
+export function resolveEditorChromeState({
+  compact,
+  leftAutoHide,
+  rightAutoHide,
+}: EditorChromeStateInput): EditorChromeState {
+  return {
+    showCollapsedLeftDock: !compact && leftAutoHide,
+    showCompactHeader: compact,
+    showQuickExportInLeftChrome: !compact && rightAutoHide,
+    showRightEdgeCheckBadge: !compact && rightAutoHide,
+  };
+}
+

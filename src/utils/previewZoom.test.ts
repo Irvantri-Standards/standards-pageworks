@@ -78,3 +78,32 @@ test('computePreviewStageLayout fits two columns without overflow at 50% and sca
   assert.equal(zoomed.scaledW, 450);
   assert.equal(zoomed.label, '150%');
 });
+
+test('computePreviewStageLayout honors explicit single, scroll, and grid modes and reports scalePercent', () => {
+  const single = computePreviewStageLayout({
+    viewportWidth: 460,
+    baseWidth: 794,
+    baseHeight: 1123,
+    zoom: 1,
+    mode: 'single',
+    paddingPx: 48,
+  });
+  assert.equal(single.mode, 'single');
+  assert.equal(single.isSpread, false);
+  assert.equal(single.cols, 1);
+  assert.equal(single.scalePercent, Math.round((412 / 794) * 100));
+
+  const gridAtFit = computePreviewStageLayout({
+    viewportWidth: 460,
+    baseWidth: 794,
+    baseHeight: 1123,
+    zoom: 1,
+    mode: 'grid',
+    paddingPx: 48,
+  });
+  assert.equal(gridAtFit.mode, 'grid');
+  assert.equal(gridAtFit.isSpread, true);
+  assert.equal(gridAtFit.cols, 2);
+  assert.equal(gridAtFit.scaledW * 2 + 12 <= 412, true);
+});
+

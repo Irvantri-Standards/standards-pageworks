@@ -8,6 +8,7 @@ const PresentationEditor = lazy(() =>
 );
 import { WorkspaceHome } from './components/WorkspaceHome';
 import {
+  AuthoringMode,
   ConfirmDialogConfig,
   FigureAssetMap,
   FormalDocumentDraft,
@@ -38,6 +39,7 @@ import {
 } from './utils/workspaceAssets';
 import { applyThemeMode, getSavedTheme, nextThemeMode } from './utils/theme';
 import { encodeWorkspaceHash, parseWorkspaceHash } from './utils/urlRoute';
+import { buildNewWorkspaceItem } from './utils/workspaceDefaults';
 
 type ActiveView = 'home' | 'document' | 'presentation';
 
@@ -237,6 +239,20 @@ export default function App() {
     openItemInternal(item, true);
   };
 
+  const handleCreateFolio = useCallback(
+    (mode: AuthoringMode) => {
+      const newItem = buildNewWorkspaceItem(
+        mode,
+        items.length,
+        `doc-${Date.now()}`,
+        new Date().toISOString()
+      );
+      handleUpdateItems([newItem, ...items]);
+      openItemInternal(newItem, true);
+    },
+    [items, handleUpdateItems, openItemInternal]
+  );
+
   const handleBackHome = () => {
     setItems(loadWorkspaceLibrary());
     const reloadedAssets = loadWorkspaceAssets();
@@ -280,6 +296,7 @@ export default function App() {
             onPersistLibraryItems={handleUpdateItems}
             onBackHome={handleBackHome}
             onSwitchLibraryItem={handleOpenItem}
+            onCreateFolio={handleCreateFolio}
             themeMode={themeMode}
             onCycleTheme={handleCycleTheme}
             onRequestConfirm={setConfirmConfig}
@@ -295,8 +312,11 @@ export default function App() {
         >
           <PresentationEditor
             initialDeck={activePresentation}
+            libraryItems={items}
             onUpdateLibraryItems={setItems}
             onBackHome={handleBackHome}
+            onSwitchLibraryItem={handleOpenItem}
+            onCreateFolio={handleCreateFolio}
             themeMode={themeMode}
             onCycleTheme={handleCycleTheme}
             onRequestConfirm={setConfirmConfig}

@@ -840,6 +840,29 @@ export function DocumentSectionPanels({
     );
   }
 
+  const openAnchoredSubView = (
+    subView: 'figure' | 'xref',
+    anchorEl: HTMLElement
+  ) => {
+    const rect = anchorEl.getBoundingClientRect();
+    setSlashAnchorRect({
+      left: rect.left,
+      top: rect.top,
+      right: rect.right,
+      bottom: rect.bottom,
+      width: rect.width,
+      height: rect.height,
+    });
+    setSlashMode('gutter');
+    setSlashQuery('');
+    returnSubViewRef.current = subView;
+    if (subView === 'xref') {
+      pendingFocusMenuRef.current = 'first';
+    }
+    setSlashSubView(subView);
+    setSlashOpen(true);
+  };
+
   // Default: Prose Markdown Editor
   return (
     <div id="prose-editor-panel" className="relative flex-1 min-h-0 flex flex-col gap-space-4">
@@ -888,7 +911,62 @@ export function DocumentSectionPanels({
           e.target.value = '';
         }}
       />
-      <div className="relative flex-1 min-h-[220px] flex flex-col bg-transparent pt-space-1 pb-space-4">
+
+      {/* Quiet Ghost Authoring Strip */}
+      <div
+        role="toolbar"
+        aria-label="Insert document blocks"
+        className="shrink-0 pb-space-2 border-b border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center gap-space-1"
+      >
+        <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted mr-space-2">
+          Insert
+        </span>
+        <button
+          type="button"
+          onClick={() => insertSlashSnippet('table')}
+          className="px-space-2 py-1 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+        >
+          Table
+        </button>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={(e) => openAnchoredSubView('figure', e.currentTarget)}
+          className="px-space-2 py-1 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+        >
+          Figure
+        </button>
+        <button
+          type="button"
+          onClick={() => insertSlashSnippet('callout')}
+          className="px-space-2 py-1 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+        >
+          Callout
+        </button>
+        <button
+          type="button"
+          disabled={xrefTargets.length === 0}
+          aria-haspopup="menu"
+          title={
+            xrefTargets.length === 0
+              ? 'Add a captioned table, figure, or {#id} heading first'
+              : 'Insert cross-reference'
+          }
+          onClick={(e) => openAnchoredSubView('xref', e.currentTarget)}
+          className="px-space-2 py-1 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep disabled:opacity-40 disabled:cursor-not-allowed text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+        >
+          Cross-ref
+        </button>
+        <button
+          type="button"
+          onClick={() => insertSlashSnippet('signoff')}
+          className="px-space-2 py-1 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+        >
+          Sign-off
+        </button>
+      </div>
+
+      <div className="relative flex-1 min-h-[220px] flex flex-col bg-transparent pb-space-4">
         <div
           id="editor-body-wrap"
           ref={bodyWrapRef}
@@ -935,7 +1013,7 @@ export function DocumentSectionPanels({
             if (slashOpen || !textareaRef.current) return;
             isPointerInEditorRef.current = true;
             const rect = textareaRef.current.getBoundingClientRect();
-            const lh = parseFloat(getComputedStyle(textareaRef.current).lineHeight) || 26;
+            const lh = parseFloat(getComputedStyle(textareaRef.current).lineHeight) || 24;
             const maxLines = Math.max(
               1,
               Math.ceil(textareaRef.current.scrollHeight / lh)
@@ -950,47 +1028,25 @@ export function DocumentSectionPanels({
             isPointerInEditorRef.current = false;
             updateActiveLineTrigger('cursor');
           }}
-          className={`relative flex-1 min-h-0 flex items-stretch gap-space-2 rounded-md transition-colors duration-state-change ${
+          className={`relative flex-1 min-h-0 flex items-stretch gap-space-4 rounded-md transition-colors duration-state-change ${
             isDraggingFigure
               ? 'outline-2 outline-dashed outline-light-primary dark:outline-dark-primary -outline-offset-2 bg-light-surface-tint/40 dark:bg-dark-surface-tint/40'
               : ''
           }`}
         >
-          <div className="relative w-7 shrink-0 self-stretch">
-            <button
-              ref={slashBtnRef}
-              id="btn-slash-trigger"
-              type="button"
-              aria-label="Insert block at current line"
-              aria-haspopup="menu"
-              aria-expanded={slashOpen}
-              aria-controls={slashOpen ? 'slash-menu' : undefined}
-              title="Insert block (/)"
-              style={{ top: `${slashBtnTop}px` }}
-              onKeyDown={(e) => {
-                if (e.key === 'ArrowDown') {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  setSlashAnchorRect({
-                    left: rect.left,
-                    top: rect.top,
-                    right: rect.right,
-                    bottom: rect.bottom,
-                    width: rect.width,
-                    height: rect.height,
-                  });
-                  setSlashMode('gutter');
-                  setSlashQuery('');
-                  pendingFocusMenuRef.current = 'first';
-                  setSlashOpen(true);
-                } else if (e.key === 'Enter' || e.key === ' ') {
-                  if (!slashOpen) {
-                    pendingFocusMenuRef.current = 'first';
-                  }
-                }
-              }}
-              onClick={(e) => {
+          <button
+            ref={slashBtnRef}
+            id="btn-slash-trigger"
+            type="button"
+            aria-label="Insert block at current line"
+            aria-haspopup="menu"
+            aria-expanded={slashOpen}
+            aria-controls={slashOpen ? 'slash-menu' : undefined}
+            title="Insert block (/)"
+            style={{ top: `${slashBtnTop}px` }}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowDown') {
+                e.preventDefault();
                 e.stopPropagation();
                 const rect = e.currentTarget.getBoundingClientRect();
                 setSlashAnchorRect({
@@ -1003,33 +1059,53 @@ export function DocumentSectionPanels({
                 });
                 setSlashMode('gutter');
                 setSlashQuery('');
-                setSlashOpen((prev) => !prev);
-              }}
-              className={`absolute left-0.5 z-20 w-6 h-6 rounded-sm bg-transparent focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] items-center justify-center transition-colors duration-state-change ${
-                slashOpen
-                  ? 'inline-flex text-light-primary dark:text-dark-primary bg-light-surface-tint/70 dark:bg-dark-surface-tint/70'
-                  : showSlashBtn
-                    ? 'inline-flex text-text-muted/40 dark:text-dark-on-surface-muted/40 hover:text-light-on-surface/75 dark:hover:text-dark-on-surface/75 hover:bg-light-surface-muted/60 dark:hover:bg-dark-surface-muted/60'
-                    : 'hidden'
-              }`}
-            >
-              <PlusIcon className="w-3.5 h-3.5" />
-            </button>
-          </div>
+                pendingFocusMenuRef.current = 'first';
+                setSlashOpen(true);
+              } else if (e.key === 'Enter' || e.key === ' ') {
+                if (!slashOpen) {
+                  pendingFocusMenuRef.current = 'first';
+                }
+              }
+            }}
+            onClick={(e) => {
+              e.stopPropagation();
+              const rect = e.currentTarget.getBoundingClientRect();
+              setSlashAnchorRect({
+                left: rect.left,
+                top: rect.top,
+                right: rect.right,
+                bottom: rect.bottom,
+                width: rect.width,
+                height: rect.height,
+              });
+              setSlashMode('gutter');
+              setSlashQuery('');
+              setSlashOpen((prev) => !prev);
+            }}
+            className={`absolute -left-7 z-20 w-6 h-6 rounded-sm bg-transparent focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] items-center justify-center transition-colors duration-state-change ${
+              slashOpen
+                ? 'inline-flex text-light-primary dark:text-dark-primary bg-light-surface-tint/70 dark:bg-dark-surface-tint/70'
+                : showSlashBtn
+                  ? 'inline-flex text-text-muted/40 dark:text-dark-on-surface-muted/40 hover:text-light-on-surface/75 dark:hover:text-dark-on-surface/75 hover:bg-light-surface-muted/60 dark:hover:bg-dark-surface-muted/60'
+                  : 'hidden'
+            }`}
+          >
+            <PlusIcon className="w-3.5 h-3.5" />
+          </button>
 
           {showLineNumbers && (
             <div
               ref={lineNumbersRef}
               id="editor-line-numbers"
               aria-hidden="true"
-              className="select-none text-right font-code text-code-md text-text-muted dark:text-dark-on-surface-muted pr-space-3 border-r border-border-subtle dark:border-dark-surface-muted shrink-0 tabular-nums overflow-hidden flex flex-col"
+              className="w-6 select-none text-right font-code text-[12px] leading-6 text-text-muted/80 dark:text-dark-on-surface-muted/70 shrink-0 tabular-nums overflow-hidden flex flex-col"
             >
               {activeSection.body.split('\n').map((_, idx) => (
                 <div
                   key={idx}
                   style={{
-                    height: `${lineHeights[idx] || 26}px`,
-                    lineHeight: '26px',
+                    height: `${lineHeights[idx] || 24}px`,
+                    lineHeight: '24px',
                   }}
                 >
                   {idx + 1}
@@ -1117,14 +1193,9 @@ export function DocumentSectionPanels({
                 }
               }, 120);
             }}
-            className={`flex-1 min-w-0 h-full overflow-y-auto bg-transparent border-0 focus:outline-none focus:ring-0 p-0 text-body-lg leading-relaxed text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted resize-none font-body ${
+            className={`flex-1 min-w-0 h-full overflow-y-auto bg-transparent border-0 focus:outline-none focus:ring-0 p-0 text-[13px] leading-6 text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted resize-none font-code ${
               autoWrap ? '' : 'whitespace-pre overflow-x-auto'
             }`}
-          />
-
-          <div
-            aria-hidden="true"
-            className={showLineNumbers ? 'w-14 shrink-0' : 'w-7 shrink-0'}
           />
 
           {slashOpen && (

@@ -1,8 +1,8 @@
 import { PreflightIssue } from '../types/pageworks';
-import { ChevronDownIcon, ChevronRightIcon } from './Icons';
+import { ChevronDownIcon, ChevronRightIcon, WarningIcon } from './Icons';
 
-// Collapsible `Checks in this section` strip under the writing surface,
-// listing the active section's preflight issues with a `Fix` action each.
+// Sleek single-row preflight notice beneath the active section title,
+// with a direct `Fix` button and expandable list when multiple issues exist.
 
 interface DocumentSectionChecksProps {
   checks: PreflightIssue[];
@@ -10,6 +10,9 @@ interface DocumentSectionChecksProps {
   onToggleExpanded: () => void;
   onFix: (item: PreflightIssue) => void;
 }
+
+const FOCUS_RING =
+  'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
 
 export function DocumentSectionChecks({
   checks,
@@ -19,65 +22,86 @@ export function DocumentSectionChecks({
 }: DocumentSectionChecksProps) {
   if (checks.length === 0) return null;
 
+  const primary = checks[0];
+  const rest = checks.slice(1);
+  const hasMore = rest.length > 0;
+
   return (
     <section
       id="section-checks-strip"
       aria-label="Checks in this section"
-      className="shrink-0 mx-1 sm:mx-9 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-hidden"
+      className="shrink-0 rounded-md bg-light-warning-bg dark:bg-dark-warning-bg/50 border border-border-subtle dark:border-dark-surface-muted overflow-hidden"
     >
-      <button
-        id="btn-toggle-checks"
-        type="button"
-        aria-expanded={expanded}
-        title="Preflight checks in this section"
-        onClick={onToggleExpanded}
-        className="w-full min-h-space-11 px-space-4 py-space-3 flex items-center justify-between gap-space-3 hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
-      >
-        <span className="inline-flex items-center gap-space-2">
-          <span
-            id="checks-dot"
-            className="w-2 h-2 rounded-full bg-status-warning shrink-0"
-            aria-hidden="true"
-          />
+      <div className="px-space-3 py-space-2 flex items-center justify-between gap-space-3">
+        <div className="flex items-center gap-space-2 min-w-0">
+          <WarningIcon className="w-4 h-4 text-status-warning shrink-0" />
+          {primary.standard && (
+            <span className="font-code text-[12px] leading-[18px] text-light-on-warning-bg dark:text-dark-on-warning-bg shrink-0">
+              {primary.standard}
+            </span>
+          )}
           <span
             id="checks-summary-text"
-            className="text-label-lg text-light-on-surface dark:text-dark-on-surface"
+            title={primary.msg}
+            className="text-body-md text-light-on-warning-bg dark:text-dark-on-warning-bg truncate"
           >
-            {checks.length} check
-            {checks.length === 1 ? '' : 's'} in this section
+            {primary.msg}
           </span>
-        </span>
-        {expanded ? (
-          <ChevronDownIcon className="w-5 h-5 text-text-muted dark:text-dark-on-surface-muted" />
-        ) : (
-          <ChevronRightIcon className="w-5 h-5 text-text-muted dark:text-dark-on-surface-muted" />
-        )}
-      </button>
+        </div>
 
-      {expanded && (
+        <div className="flex items-center gap-space-2 shrink-0">
+          {hasMore && (
+            <button
+              id="btn-toggle-checks"
+              type="button"
+              aria-expanded={expanded}
+              title={`Show ${rest.length} more preflight check${rest.length === 1 ? '' : 's'} in this section`}
+              onClick={onToggleExpanded}
+              className={`${FOCUS_RING} inline-flex items-center gap-1 min-h-8 px-space-2 rounded-sm text-label-sm text-light-on-warning-bg dark:text-dark-on-warning-bg hover:bg-light-surface/60 dark:hover:bg-dark-surface/40 transition-colors duration-state-change whitespace-nowrap tabular-nums`}
+            >
+              <span>+{rest.length} more</span>
+              {expanded ? (
+                <ChevronDownIcon className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronRightIcon className="w-3.5 h-3.5" />
+              )}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => onFix(primary)}
+            className={`${FOCUS_RING} shrink-0 min-h-8 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-light-deep dark:text-dark-deep hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint text-label-sm transition-colors duration-state-change`}
+          >
+            Fix
+          </button>
+        </div>
+      </div>
+
+      {hasMore && expanded && (
         <div
           id="section-checks-list"
-          className="max-h-[28vh] overflow-y-auto border-t border-border-subtle dark:border-dark-surface-muted divide-y divide-border-subtle dark:divide-dark-surface-muted"
+          className="max-h-[24vh] overflow-y-auto border-t border-border-subtle dark:border-dark-surface-muted divide-y divide-border-subtle dark:divide-dark-surface-muted"
         >
-          {checks.map((it, idx) => (
+          {rest.map((it, idx) => (
             <div
               key={idx}
-              className="px-space-4 py-space-3 flex items-center justify-between gap-space-4 bg-light-warning-bg/50 dark:bg-dark-warning-bg/40"
+              className="px-space-3 py-space-2 flex items-center justify-between gap-space-3 bg-light-warning-bg/60 dark:bg-dark-warning-bg/35"
             >
-              <div className="flex items-center gap-space-2 min-w-0">
+              <div className="flex items-center gap-space-2 min-w-0 pl-space-6">
                 {it.standard && (
-                  <span className="font-code text-code-md text-light-on-warning-bg dark:text-dark-on-warning-bg shrink-0">
+                  <span className="font-code text-[12px] leading-[18px] text-light-on-warning-bg dark:text-dark-on-warning-bg shrink-0">
                     {it.standard}
                   </span>
                 )}
-                <span className="text-body-md text-light-on-surface dark:text-dark-on-surface">
+                <span className="text-body-md text-light-on-warning-bg dark:text-dark-on-warning-bg truncate">
                   {it.msg}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => onFix(it)}
-                className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 text-label-lg text-light-primary dark:text-dark-primary hover:underline shrink-0"
+                className={`${FOCUS_RING} shrink-0 min-h-8 px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-light-deep dark:text-dark-deep hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint text-label-sm transition-colors duration-state-change`}
               >
                 Fix
               </button>
