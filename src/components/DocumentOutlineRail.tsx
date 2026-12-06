@@ -106,8 +106,8 @@ export function DocumentOutlineRail({
   const rowClass = (isActive: boolean) =>
     `${FOCUS_RING} w-full min-h-space-11 md:min-h-[32px] px-[7px] py-1 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change cursor-pointer ${
       isActive
-        ? 'bg-light-surface dark:bg-dark-surface-tint border border-border-subtle dark:border-dark-primary/40 text-light-deep dark:text-dark-on-surface font-medium shadow-card'
-        : 'border border-transparent text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+        ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-deep dark:text-dark-on-surface font-medium'
+        : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
     }`;
 
   return (
@@ -174,10 +174,10 @@ export function DocumentOutlineRail({
                     setDraggedId(null);
                     setDragOverId(null);
                   }}
-                  className={`group flex items-center gap-0 rounded-sm border transition-colors duration-state-change ${
+                  className={`group flex items-center gap-0 rounded-sm transition-colors duration-state-change ${
                     isActive
-                      ? 'bg-light-surface dark:bg-dark-surface-tint border-border-subtle dark:border-dark-primary/40 shadow-card'
-                      : 'border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint'
+                      : 'hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
                   } ${isDragging ? 'opacity-50' : ''} ${
                     isDragTarget
                       ? 'border-t-2 border-light-primary dark:border-dark-primary'
@@ -279,7 +279,7 @@ export function DocumentOutlineRail({
           aria-expanded={addMenuOpen}
           aria-haspopup="menu"
           onClick={() => setAddMenuOpen((prev) => !prev)}
-          className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface dark:bg-dark-canvas text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm shadow-card hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
+          className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface-muted dark:bg-dark-surface-muted text-light-deep dark:text-dark-deep rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
         >
           <PlusIcon className="w-4 h-4" />
           <span className="text-label-lg">Add section</span>

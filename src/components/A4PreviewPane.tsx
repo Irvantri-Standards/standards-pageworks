@@ -328,7 +328,7 @@ export function A4PreviewPane({
         <div
           role="group"
           aria-label="Preview view mode"
-          className="inline-flex items-center p-[2px] rounded-md bg-light-surface dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted shadow-card shrink-0"
+          className="inline-flex items-center p-[2px] rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0"
         >
           {PREVIEW_MODE_OPTIONS.map((opt) => {
             const selected = previewMode === opt.id;
@@ -360,7 +360,7 @@ export function A4PreviewPane({
           onClick={() => setZoomBarOpen((prev) => !prev)}
           className={`${FOCUS_RING} min-w-[38px] px-space-2 py-space-1 rounded-sm font-code text-[11px] tabular-nums transition-colors duration-state-change cursor-pointer ${
             zoomBarOpen
-              ? 'bg-light-surface dark:bg-dark-canvas text-light-primary dark:text-dark-primary border border-border-subtle dark:border-dark-surface-muted shadow-card'
+              ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
               : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
           }`}
         >
@@ -379,7 +379,7 @@ export function A4PreviewPane({
       {activeSec && !isSectionIncluded(activeSec) && (
         <div
           role="status"
-          className="shrink-0 mx-space-4 mt-space-2 px-space-3 py-space-2 rounded-md bg-light-surface dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted flex items-center gap-space-2 text-[12px] leading-[17px] text-text-muted dark:text-dark-on-surface-muted"
+          className="shrink-0 mx-space-4 mt-space-2 px-space-3 py-space-2 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted flex items-center gap-space-2 text-[12px] leading-[17px] text-text-muted dark:text-dark-on-surface-muted"
         >
           <EyeSlashIcon className="w-3.5 h-3.5 shrink-0" />
           <span className="truncate">{activeSec.label} is excluded from PDF</span>

@@ -163,7 +163,7 @@ export function WorkbenchRightSidebar({
   const railBtnClass = (active: boolean) =>
     `${FOCUS_RING} group relative inline-flex items-center justify-center w-9 h-9 rounded-sm transition-colors duration-state-change cursor-pointer ${
       active
-        ? 'bg-light-surface dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary border border-border-subtle dark:border-dark-surface-muted shadow-card'
+        ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
         : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
     }`;
 

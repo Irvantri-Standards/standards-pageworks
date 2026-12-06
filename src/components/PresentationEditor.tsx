@@ -905,7 +905,7 @@ export function PresentationEditor({
                 <div
                   role="group"
                   aria-label="Preview view mode"
-                  className="inline-flex items-center p-[2px] rounded-md bg-light-surface dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted shadow-card shrink-0"
+                  className="inline-flex items-center p-[2px] rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0"
                 >
                   {(['single', 'scroll', 'grid'] as PreviewViewMode[]).map((mode) => {
                     const selected = previewMode === mode;
@@ -939,7 +939,7 @@ export function PresentationEditor({
                   onClick={() => setZoomBarOpen((prev) => !prev)}
                   className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-w-[38px] px-space-2 py-space-1 rounded-sm font-code text-[11px] tabular-nums transition-colors duration-state-change cursor-pointer ${
                     zoomBarOpen
-                      ? 'bg-light-surface dark:bg-dark-canvas text-light-primary dark:text-dark-primary border border-border-subtle dark:border-dark-surface-muted shadow-card'
+                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                       : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
                   }`}
                 >

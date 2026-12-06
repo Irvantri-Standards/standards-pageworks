@@ -33,7 +33,7 @@ export function PreviewZoomBar({
   const atMax = clamped >= PREVIEW_ZOOM_MAX - 0.005;
 
   return (
-    <div className="shrink-0 chrome-subbar px-space-3 py-space-2 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center gap-space-2">
+    <div className="shrink-0 chrome-subbar px-space-3 py-space-2 bg-light-surface-muted/60 dark:bg-dark-surface-muted/60 border-b border-border-subtle dark:border-dark-surface-muted flex items-center gap-space-2">
       <button
         id={`${idPrefix}-zoom-out`}
         type="button"
@@ -80,7 +80,7 @@ export function PreviewZoomBar({
         title={isFit ? 'Fit (100%)' : 'Reset zoom to Fit (100%)'}
         className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] min-w-[46px] px-space-2 rounded-sm border text-label-sm tabular-nums whitespace-nowrap shrink-0 transition-colors duration-state-change ${
           isFit
-            ? 'bg-light-canvas dark:bg-dark-canvas border-border-subtle dark:border-dark-surface-muted text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+            ? 'bg-light-surface-muted dark:bg-dark-surface-muted border-transparent text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
             : 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary/30 dark:border-dark-primary/40 text-light-primary dark:text-dark-primary hover:bg-light-surface-tint/80'
         }`}
       >

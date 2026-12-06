@@ -420,7 +420,7 @@ export function WorkbenchSidebar({
   const railBtnClass = (active: boolean) =>
     `${FOCUS_RING} group relative inline-flex items-center justify-center w-9 h-9 rounded-sm transition-colors duration-state-change cursor-pointer ${
       active
-        ? 'bg-light-surface dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary border border-border-subtle dark:border-dark-surface-muted shadow-card'
+        ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
         : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
     }`;
 
@@ -728,7 +728,7 @@ export function WorkbenchSidebar({
                     ? 'Search actions, folios, clauses…'
                     : 'Search actions, folios, slides…'
                 }
-                className={`${FOCUS_RING} w-full h-9 pl-9 pr-10 rounded-sm bg-light-surface dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted focus:border-light-primary dark:focus:border-dark-primary transition-colors duration-state-change`}
+                className={`${FOCUS_RING} w-full h-9 pl-9 pr-10 rounded-sm bg-light-surface-muted/70 dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted focus:bg-light-surface dark:focus:bg-dark-canvas focus:border-light-primary dark:focus:border-dark-primary transition-colors duration-state-change`}
               />
               {searchQuery ? (
                 <button
@@ -796,7 +796,7 @@ export function WorkbenchSidebar({
                               }
                               if (compact && !item.targetPanel) onCloseCompact();
                             }}
-                            className={`${FOCUS_RING} w-full text-left px-space-3 py-space-2 rounded-md bg-light-surface dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted shadow-card hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint transition-colors duration-state-change cursor-pointer ${
+                            className={`${FOCUS_RING} w-full text-left px-space-2.5 py-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change cursor-pointer ${
                               group.id === 'actions'
                                 ? 'flex items-center justify-between gap-space-2'
                                 : 'flex flex-col gap-0.5'
@@ -852,7 +852,7 @@ export function WorkbenchSidebar({
                   ) : (
                     <div
                       id="omnisearch-empty"
-                      className="p-space-4 rounded-md bg-light-surface dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted shadow-card text-center text-[12px] text-text-muted dark:text-dark-on-surface-muted"
+                      className="p-space-4 rounded-sm border border-dashed border-border-subtle dark:border-dark-surface-muted text-center text-[12px] text-text-muted dark:text-dark-on-surface-muted"
                     >
                       No matching actions, folios, clauses, or figures.
                     </div>
@@ -897,7 +897,7 @@ export function WorkbenchSidebar({
                       </div>
                     </div>
 
-                    <dl className="p-space-3 rounded-md bg-light-surface dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted shadow-card flex flex-col gap-space-2 text-body-md">
+                    <dl className="pt-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-2 text-body-md">
                       <div className="flex justify-between gap-space-2">
                         <dt className="text-text-muted dark:text-dark-on-surface-muted">Owner</dt>
                         <dd className="text-light-on-surface dark:text-dark-on-surface font-medium text-right truncate">
@@ -941,7 +941,7 @@ export function WorkbenchSidebar({
                         }
                         if (compact) onCloseCompact();
                       }}
-                      className={`${FOCUS_RING} w-full min-h-[36px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted shadow-card text-light-deep dark:text-dark-deep hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint text-label-lg transition-colors duration-state-change cursor-pointer`}
+                      className={`${FOCUS_RING} w-full min-h-[36px] px-space-3 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-light-deep dark:text-dark-deep hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary text-label-lg transition-colors duration-state-change cursor-pointer`}
                     >
                       {metadata.editButtonLabel}
                     </button>
@@ -1072,12 +1072,12 @@ export function WorkbenchSidebar({
                               }
                               openFolioMenuAt(e.clientX, e.clientY, item);
                             }}
-                            className={`group relative rounded-md border shadow-card transition-colors duration-state-change ${
+                            className={`group relative rounded-sm border transition-colors duration-state-change ${
                               isSelected
-                                ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary dark:border-dark-primary ring-1 ring-inset ring-light-primary/30 dark:ring-dark-primary/30'
+                                ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary/40 dark:border-dark-primary/40'
                                 : isCurrent
-                                  ? 'bg-light-surface dark:bg-dark-canvas border-border-default dark:border-dark-primary/40 hover:bg-light-surface-tint/60 dark:hover:bg-dark-surface-tint/60'
-                                  : 'bg-light-surface dark:bg-dark-canvas border-border-subtle dark:border-dark-surface-muted hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
+                                  ? 'bg-light-surface-muted/60 dark:bg-dark-surface-muted/60 border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                                  : 'bg-transparent border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
                             }`}
                           >
                             <button
@@ -1200,7 +1200,7 @@ export function WorkbenchSidebar({
                       aria-expanded={newFolioMenuOpen}
                       aria-haspopup="menu"
                       onClick={() => setNewFolioMenuOpen((prev) => !prev)}
-                      className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface dark:bg-dark-canvas text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm shadow-card hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
+                      className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface-muted dark:bg-dark-surface-muted text-light-deep dark:text-dark-deep rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
                     >
                       <PlusIcon className="w-4 h-4" />
                       <span className="text-label-lg">Create folio</span>

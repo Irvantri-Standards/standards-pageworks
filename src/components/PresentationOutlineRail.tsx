@@ -157,10 +157,10 @@ export function PresentationOutlineRail({
                       setDraggedId(null);
                       setDragOverId(null);
                     }}
-                    className={`group flex items-center gap-0 rounded-sm border transition-colors duration-state-change ${
+                    className={`group flex items-center gap-0 rounded-sm transition-colors duration-state-change ${
                       isActive
-                        ? 'bg-light-surface dark:bg-dark-surface-tint border-border-subtle dark:border-dark-primary/40 shadow-card'
-                        : 'border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                        ? 'bg-light-surface-tint dark:bg-dark-surface-tint'
+                        : 'hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
                     } ${isDragging ? 'opacity-45' : ''} ${
                       isDragOver ? 'ring-2 ring-light-primary dark:ring-dark-primary' : ''
                     }`}

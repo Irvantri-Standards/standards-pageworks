@@ -40,9 +40,9 @@ export function WorkbenchPreflightPanel({
     <section
       key={group.id}
       aria-label={group.label}
-      className={`p-space-3 bg-light-surface dark:bg-dark-canvas border rounded-md shadow-card flex flex-col gap-space-2 ${
+      className={`pt-space-3 border-t flex flex-col gap-space-2 ${
         group.isCurrent
-          ? 'border-light-primary/40 dark:border-dark-primary/40'
+          ? 'border-light-primary/35 dark:border-dark-primary/35'
           : 'border-border-subtle dark:border-dark-surface-muted'
       }`}
     >
@@ -74,7 +74,7 @@ export function WorkbenchPreflightPanel({
             <button
               type="button"
               onClick={entry.onFix}
-              className={`${FOCUS_RING} shrink-0 min-h-space-11 md:min-h-[28px] px-space-2 rounded-sm bg-light-canvas dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint transition-colors duration-state-change cursor-pointer`}
+              className={`${FOCUS_RING} shrink-0 min-h-space-11 md:min-h-[28px] px-space-2 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint transition-colors duration-state-change cursor-pointer`}
             >
               {entry.actionLabel || 'Fix'}
             </button>
@@ -95,7 +95,7 @@ export function WorkbenchPreflightPanel({
         <div
           id="preflight-status-box"
           role="status"
-          className="p-space-3 bg-light-surface dark:bg-dark-canvas rounded-md border border-border-subtle dark:border-dark-surface-muted shadow-card flex flex-col gap-space-3"
+          className="pt-space-2 flex flex-col gap-space-3"
         >
           <div className="flex items-start gap-space-2 min-w-0">
             <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0 mt-0.5" />
@@ -112,7 +112,7 @@ export function WorkbenchPreflightPanel({
           <button
             type="button"
             onClick={onOpenExport}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-canvas dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-deep dark:text-dark-deep hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint transition-colors duration-state-change cursor-pointer`}
+            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-label-lg text-light-deep dark:text-dark-deep hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change cursor-pointer`}
           >
             Open Export
           </button>
