@@ -420,12 +420,12 @@ export function WorkbenchSidebar({
   const railBtnClass = (active: boolean) =>
     `${FOCUS_RING} group relative inline-flex items-center justify-center w-9 h-9 rounded-sm transition-colors duration-state-change cursor-pointer ${
       active
-        ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-        : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+        ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong'
+        : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control hover:text-light-on-control dark:hover:text-dark-on-control'
     }`;
 
   const tooltipClass =
-    'pointer-events-none opacity-0 group-hover:opacity-100 group-hover:delay-200 group-focus-visible:opacity-100 transition-opacity duration-100 absolute left-full ml-2 px-2 py-1 rounded-sm bg-light-deep dark:bg-dark-surface text-light-surface dark:text-dark-on-surface border border-transparent dark:border-dark-surface-muted text-[11px] font-semibold leading-4 whitespace-nowrap shadow-popover z-50';
+    'pointer-events-none opacity-0 group-hover:opacity-100 group-hover:delay-200 group-focus-visible:opacity-100 transition-opacity duration-100 absolute left-full ml-2 px-2 py-1 rounded-sm bg-light-deep dark:bg-dark-surface text-light-surface dark:text-dark-on-surface border border-transparent dark:border-border-structural text-[11px] font-semibold leading-4 whitespace-nowrap shadow-popover z-50';
 
   const drawerExpanded = compact ? compactOpen : effectiveActivePanel !== null;
   const expandedTotalWidth = drawerWidth + 48;
@@ -537,7 +537,7 @@ export function WorkbenchSidebar({
       {!drawerExpanded && !compact && (
         <div
           id="workbench-rail"
-          className="relative z-20 w-14 shrink-0 bg-light-canvas dark:bg-dark-surface border-r border-border-subtle dark:border-dark-surface-muted flex flex-col items-center min-h-0"
+          className="relative z-20 w-14 shrink-0 bg-light-canvas dark:bg-dark-surface border-r border-border-structural flex flex-col items-center min-h-0"
         >
           {/* Centered Brand Mark */}
           <div className="h-12 w-full flex items-center justify-center shrink-0">
@@ -547,7 +547,7 @@ export function WorkbenchSidebar({
               onClick={(e) => handleRailClick('search', e)}
               onDoubleClick={(e) => handleRailDoubleClick('search', e)}
               aria-label="Open search (double-click to pin)"
-              className={`${FOCUS_RING} group relative inline-flex items-center justify-center w-9 h-9 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change cursor-pointer`}
+              className={`${FOCUS_RING} group relative inline-flex items-center justify-center w-9 h-9 rounded-sm hover:bg-light-control dark:hover:bg-dark-control transition-colors duration-state-change cursor-pointer`}
             >
               <IrvantriLogo className="w-6 h-6" />
               <span role="tooltip" className={tooltipClass}>
@@ -587,7 +587,7 @@ export function WorkbenchSidebar({
           id="rail-drawer"
           aria-label="Sidebar workspace"
           style={{ width: `${expandedTotalWidth}px` }}
-          className={`shrink-0 max-w-[92vw] bg-light-canvas dark:bg-dark-surface border-r border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 ${
+          className={`shrink-0 max-w-[92vw] bg-light-canvas dark:bg-dark-surface border-r border-border-structural flex flex-col min-h-0 ${
             isFloating
               ? 'absolute inset-y-0 left-0 z-30 shadow-popover'
               : 'relative z-10'
@@ -618,7 +618,7 @@ export function WorkbenchSidebar({
               className="absolute inset-y-0 -right-1.5 z-10 w-1.5 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
             >
               <span
-                className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
+                className="w-0.5 h-8 rounded-full bg-border-structural opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
                 aria-hidden="true"
               />
             </div>
@@ -635,7 +635,7 @@ export function WorkbenchSidebar({
               onClick={onBackHome}
               aria-label="Pageworks — back to workspace"
               title="Back to workspace"
-              className={`${FOCUS_RING} -ml-space-1 inline-flex items-center gap-1.5 rounded-sm pl-0 pr-space-2 py-0.5 hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change cursor-pointer min-w-0`}
+              className={`${FOCUS_RING} -ml-space-1 inline-flex items-center gap-1.5 rounded-sm pl-0 pr-space-2 py-0.5 hover:bg-light-control dark:hover:bg-dark-control transition-colors duration-state-change cursor-pointer min-w-0`}
             >
               <IrvantriLogo className="w-6 h-6 shrink-0" />
               <span
@@ -653,7 +653,7 @@ export function WorkbenchSidebar({
                 onClick={onCycleTheme}
                 aria-label="Switch interface theme"
                 title={`Theme: ${THEME_LABELS[themeMode]}`}
-                className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer`}
+                className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control hover:text-light-on-control dark:hover:text-dark-on-control transition-colors duration-state-change cursor-pointer`}
               >
                 <ThemeIcon mode={themeMode} />
               </button>
@@ -664,7 +664,7 @@ export function WorkbenchSidebar({
                   onClick={onCloseCompact}
                   aria-label="Close sidebar"
                   title="Close sidebar"
-                  className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer`}
+                  className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control hover:text-light-on-control dark:hover:text-dark-on-control transition-colors duration-state-change cursor-pointer`}
                 >
                   <CloseIcon className="w-4 h-4" />
                 </button>
@@ -678,8 +678,8 @@ export function WorkbenchSidebar({
                   aria-pressed={state.isPinned}
                   className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm transition-colors duration-state-change cursor-pointer ${
                     state.isPinned
-                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
-                      : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                      ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong hover:bg-light-control-hover dark:hover:bg-dark-control-hover'
+                      : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control hover:text-light-on-control dark:hover:text-dark-on-control'
                   }`}
                 >
                   <ViewColumnsIcon className="w-4 h-4" />
@@ -728,14 +728,14 @@ export function WorkbenchSidebar({
                     ? 'Search actions, folios, clauses…'
                     : 'Search actions, folios, slides…'
                 }
-                className={`${FOCUS_RING} w-full h-9 pl-9 pr-10 rounded-sm bg-light-surface-muted/70 dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted focus:bg-light-surface dark:focus:bg-dark-canvas focus:border-light-primary dark:focus:border-dark-primary transition-colors duration-state-change`}
+                className={`${FOCUS_RING} w-full h-9 pl-9 pr-10 rounded-sm bg-light-surface-muted dark:bg-dark-canvas border border-border-structural text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted focus:bg-light-surface dark:focus:bg-dark-canvas focus:border-light-primary dark:focus:border-dark-primary transition-colors duration-state-change`}
               />
               {searchQuery ? (
                 <button
                   type="button"
                   aria-label="Clear search"
                   onClick={handleExitSearch}
-                  className={`${FOCUS_RING} absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 inline-flex items-center justify-center rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted cursor-pointer`}
+                  className={`${FOCUS_RING} absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 inline-flex items-center justify-center rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-control dark:hover:text-dark-on-control hover:bg-light-control dark:hover:bg-dark-control cursor-pointer`}
                 >
                   <CloseIcon className="w-3.5 h-3.5" />
                 </button>
@@ -796,7 +796,7 @@ export function WorkbenchSidebar({
                               }
                               if (compact && !item.targetPanel) onCloseCompact();
                             }}
-                            className={`${FOCUS_RING} w-full text-left px-space-2.5 py-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change cursor-pointer ${
+                            className={`${FOCUS_RING} w-full text-left px-space-2.5 py-space-2 rounded-sm hover:bg-light-control dark:hover:bg-dark-control transition-colors duration-state-change cursor-pointer ${
                               group.id === 'actions'
                                 ? 'flex items-center justify-between gap-space-2'
                                 : 'flex flex-col gap-0.5'
@@ -852,7 +852,7 @@ export function WorkbenchSidebar({
                   ) : (
                     <div
                       id="omnisearch-empty"
-                      className="p-space-4 rounded-sm border border-dashed border-border-subtle dark:border-dark-surface-muted text-center text-[12px] text-text-muted dark:text-dark-on-surface-muted"
+                      className="p-space-4 rounded-sm border border-dashed border-border-structural text-center text-[12px] text-text-muted dark:text-dark-on-surface-muted"
                     >
                       No matching actions, folios, clauses, or figures.
                     </div>
@@ -897,7 +897,7 @@ export function WorkbenchSidebar({
                       </div>
                     </div>
 
-                    <dl className="pt-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-2 text-body-md">
+                    <dl className="pt-space-3 border-t border-border-structural flex flex-col gap-space-2 text-body-md">
                       <div className="flex justify-between gap-space-2">
                         <dt className="text-text-muted dark:text-dark-on-surface-muted">Owner</dt>
                         <dd className="text-light-on-surface dark:text-dark-on-surface font-medium text-right truncate">
@@ -941,7 +941,7 @@ export function WorkbenchSidebar({
                         }
                         if (compact) onCloseCompact();
                       }}
-                      className={`${FOCUS_RING} w-full min-h-[36px] px-space-3 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-light-deep dark:text-dark-deep hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary text-label-lg transition-colors duration-state-change cursor-pointer`}
+                      className={`${FOCUS_RING} w-full min-h-[36px] px-space-3 rounded-sm bg-light-control dark:bg-dark-control text-light-on-control dark:text-dark-on-control hover:bg-light-control-hover dark:hover:bg-dark-control-hover text-label-lg transition-colors duration-state-change cursor-pointer`}
                     >
                       {metadata.editButtonLabel}
                     </button>
@@ -987,8 +987,8 @@ export function WorkbenchSidebar({
                     className="flex-1 min-h-0 px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-2 overflow-y-auto"
                   >
                     {selectedFolios.length > 0 && (
-                      <div className="px-space-2 py-space-2 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint border border-light-primary/25 dark:border-dark-primary/30 flex flex-wrap items-center justify-between gap-1.5 shrink-0">
-                        <span className="text-label-sm text-light-deep dark:text-dark-deep tabular-nums px-space-1">
+                      <div className="px-space-2 py-space-2 rounded-sm bg-light-tint-strong dark:bg-dark-tint-strong border border-light-primary/35 dark:border-dark-primary/35 flex flex-wrap items-center justify-between gap-1.5 shrink-0">
+                        <span className="text-label-sm text-light-on-tint-strong dark:text-dark-on-tint-strong tabular-nums px-space-1">
                           {selectedFolios.length} selected
                         </span>
                         <div className="flex items-center gap-1 ml-auto flex-wrap">
@@ -1074,10 +1074,10 @@ export function WorkbenchSidebar({
                             }}
                             className={`group relative rounded-sm border transition-colors duration-state-change ${
                               isSelected
-                                ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary/40 dark:border-dark-primary/40'
+                                ? 'bg-light-tint-strong dark:bg-dark-tint-strong border-light-primary/45 dark:border-dark-primary/45'
                                 : isCurrent
-                                  ? 'bg-light-surface-muted/60 dark:bg-dark-surface-muted/60 border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
-                                  : 'bg-transparent border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                                  ? 'bg-light-control/70 dark:bg-dark-control/70 border-transparent hover:bg-light-control dark:hover:bg-dark-control'
+                                  : 'bg-transparent border-transparent hover:bg-light-control dark:hover:bg-dark-control'
                             }`}
                           >
                             <button
@@ -1153,7 +1153,7 @@ export function WorkbenchSidebar({
                                   {kindLabel} · {version}
                                 </span>
                                 {isCurrent && (
-                                  <span className="px-1 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-light-primary dark:text-dark-primary font-semibold text-[10px] leading-tight shrink-0">
+                                  <span className="px-1 py-0.5 rounded-sm bg-light-control dark:bg-dark-control text-light-on-control dark:text-dark-on-control font-semibold text-[10px] leading-tight shrink-0">
                                     Open
                                   </span>
                                 )}
@@ -1175,7 +1175,7 @@ export function WorkbenchSidebar({
                                 const rect = e.currentTarget.getBoundingClientRect();
                                 openFolioMenuAt(rect.left, rect.bottom, item);
                               }}
-                              className={`${FOCUS_RING} absolute top-2 right-1.5 min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[26px] inline-flex items-center justify-center rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-opacity duration-state-change cursor-pointer ${
+                              className={`${FOCUS_RING} absolute top-2 right-1.5 min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[26px] inline-flex items-center justify-center rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control-hover dark:hover:bg-dark-control-hover hover:text-light-on-control dark:hover:text-dark-on-control transition-opacity duration-state-change cursor-pointer ${
                                 isMenuOpen
                                   ? 'opacity-100'
                                   : 'opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100'
@@ -1200,7 +1200,7 @@ export function WorkbenchSidebar({
                       aria-expanded={newFolioMenuOpen}
                       aria-haspopup="menu"
                       onClick={() => setNewFolioMenuOpen((prev) => !prev)}
-                      className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface-muted dark:bg-dark-surface-muted text-light-deep dark:text-dark-deep rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
+                      className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-control dark:bg-dark-control text-light-on-control dark:text-dark-on-control rounded-sm hover:bg-light-control-hover dark:hover:bg-dark-control-hover active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
                     >
                       <PlusIcon className="w-4 h-4" />
                       <span className="text-label-lg">Create folio</span>
@@ -1210,7 +1210,7 @@ export function WorkbenchSidebar({
                       <div
                         role="menu"
                         aria-label="Create folio"
-                        className="absolute inset-x-space-4 bottom-full mb-1 z-30 rounded-md bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted shadow-popover p-1.5 flex flex-col gap-0.5"
+                        className="absolute inset-x-space-4 bottom-full mb-1 z-30 rounded-md bg-light-surface dark:bg-dark-surface border border-border-structural shadow-popover p-1.5 flex flex-col gap-0.5"
                       >
                         <button
                           type="button"
@@ -1220,7 +1220,7 @@ export function WorkbenchSidebar({
                             onCreateFolio('Formal Document');
                             if (compact) onCloseCompact();
                           }}
-                          className={`${FOCUS_RING} w-full min-h-[34px] px-space-2 py-1.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
+                          className={`${FOCUS_RING} w-full min-h-[34px] px-space-2 py-1.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-control dark:hover:bg-dark-control cursor-pointer`}
                         >
                           <DocumentIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
                           <span>Document</span>
@@ -1233,7 +1233,7 @@ export function WorkbenchSidebar({
                             onCreateFolio('16:9 Presentation');
                             if (compact) onCloseCompact();
                           }}
-                          className={`${FOCUS_RING} w-full min-h-[34px] px-space-2 py-1.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
+                          className={`${FOCUS_RING} w-full min-h-[34px] px-space-2 py-1.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-control dark:hover:bg-dark-control cursor-pointer`}
                         >
                           <PresentationIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
                           <span>Deck</span>

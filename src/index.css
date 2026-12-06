@@ -32,6 +32,7 @@ html.dark {
 @theme inline {
   --color-brand-accent: var(--is-color-brand-accent);
   --color-border-default: var(--is-input-border);
+  --color-border-structural: var(--is-color-border-default);
   --color-border-subtle: var(--is-color-border-subtle);
   --color-text-muted: var(--is-color-text-muted);
   --color-status-informative: var(--is-color-status-informative);
@@ -54,6 +55,11 @@ html.dark {
   --color-light-on-surface-muted: var(--is-color-text-muted);
   --color-light-surface-tint: var(--is-color-bg-tint);
   --color-light-on-surface-tint: var(--is-color-on-status-informative-bg);
+  --color-light-control: var(--is-color-bg-control);
+  --color-light-control-hover: var(--is-color-bg-control-hover);
+  --color-light-on-control: var(--is-color-on-bg-control);
+  --color-light-tint-strong: var(--is-color-bg-tint-strong);
+  --color-light-on-tint-strong: var(--is-color-on-bg-tint-strong);
   --color-light-danger: var(--is-color-status-danger);
   --color-light-on-danger: var(--is-color-on-status-danger);
   --color-light-danger-bg: var(--is-color-status-danger-bg);
@@ -81,6 +87,11 @@ html.dark {
   --color-dark-on-surface-muted: var(--is-color-text-muted);
   --color-dark-surface-tint: var(--is-color-bg-tint);
   --color-dark-on-surface-tint: var(--is-color-on-status-informative-bg);
+  --color-dark-control: var(--is-color-bg-control);
+  --color-dark-control-hover: var(--is-color-bg-control-hover);
+  --color-dark-on-control: var(--is-color-on-bg-control);
+  --color-dark-tint-strong: var(--is-color-bg-tint-strong);
+  --color-dark-on-tint-strong: var(--is-color-on-bg-tint-strong);
   --color-dark-danger: var(--is-color-status-danger);
   --color-dark-on-danger: var(--is-color-on-status-danger);
   --color-dark-danger-bg: var(--is-color-status-danger-bg);
@@ -240,7 +251,10 @@ dialog::backdrop {
   --is-color-bg-canvas: #F8FAFC;
   --is-color-bg-surface: #FFFFFF;
   --is-color-bg-muted: #F1F5F9;
+  --is-color-bg-control: #E2E8F0;
+  --is-color-bg-control-hover: #CBD5E1;
   --is-color-bg-tint: #EFF6FF;
+  --is-color-bg-tint-strong: #DBEAFE;
   --is-color-border-default: #CBD5E1;
   --is-input-border: #5F6C7E;
   --is-color-border-subtle: #E2E8F0;
@@ -270,6 +284,8 @@ dialog::backdrop {
   --is-color-on-status-warning-bg: #92400E;
   --is-color-on-status-danger-bg: #A42332;
   --is-color-on-status-neutral-bg: #475569;
+  --is-color-on-bg-control: #0F172A;
+  --is-color-on-bg-tint-strong: #092B55;
 }
 
 .pw-doc-page {

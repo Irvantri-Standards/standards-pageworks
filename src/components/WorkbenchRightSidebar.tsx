@@ -163,13 +163,13 @@ export function WorkbenchRightSidebar({
   const railBtnClass = (active: boolean) =>
     `${FOCUS_RING} group relative inline-flex items-center justify-center w-9 h-9 rounded-sm transition-colors duration-state-change cursor-pointer ${
       active
-        ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-        : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+        ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong'
+        : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control hover:text-light-on-control dark:hover:text-dark-on-control'
     }`;
 
   // Tooltips open to the LEFT of the right rail so they never clip off the viewport edge
   const tooltipClass =
-    'pointer-events-none opacity-0 group-hover:opacity-100 group-hover:delay-200 group-focus-visible:opacity-100 transition-opacity duration-100 absolute right-full mr-2 px-2 py-1 rounded-sm bg-light-deep dark:bg-dark-surface text-light-surface dark:text-dark-on-surface border border-transparent dark:border-dark-surface-muted text-[11px] font-semibold leading-4 whitespace-nowrap shadow-popover z-50';
+    'pointer-events-none opacity-0 group-hover:opacity-100 group-hover:delay-200 group-focus-visible:opacity-100 transition-opacity duration-100 absolute right-full mr-2 px-2 py-1 rounded-sm bg-light-deep dark:bg-dark-surface text-light-surface dark:text-dark-on-surface border border-transparent dark:border-border-structural text-[11px] font-semibold leading-4 whitespace-nowrap shadow-popover z-50';
 
   const preflightTooltip =
     preflightCheckCount > 0
@@ -266,7 +266,7 @@ export function WorkbenchRightSidebar({
   const renderRailColumn = (collapsed: boolean) => (
     <div
       id="right-workbench-rail"
-      className="relative z-20 w-14 shrink-0 bg-light-canvas dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col items-center min-h-0"
+      className="relative z-20 w-14 shrink-0 bg-light-canvas dark:bg-dark-surface border-l border-border-structural flex flex-col items-center min-h-0"
     >
       <div className="h-12 w-full flex items-center justify-center shrink-0">
         {renderPreviewButton(collapsed)}
@@ -306,7 +306,7 @@ export function WorkbenchRightSidebar({
           id={kind === 'document' ? 'pages-rail' : 'slide-preview-rail'}
           aria-label="Preview, preflight, and export sidebar"
           style={{ width: `${expandedTotalWidth}px` }}
-          className={`shrink-0 max-w-[92vw] bg-light-canvas dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-row min-h-0 ${
+          className={`shrink-0 max-w-[92vw] bg-light-canvas dark:bg-dark-surface border-l border-border-structural flex flex-row min-h-0 ${
             isFloating
               ? 'absolute inset-y-0 right-0 z-30 shadow-popover'
               : 'relative z-10'
@@ -337,7 +337,7 @@ export function WorkbenchRightSidebar({
               className="absolute inset-y-0 -left-1.5 z-10 w-1.5 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
             >
               <span
-                className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
+                className="w-0.5 h-8 rounded-full bg-border-structural opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
                 aria-hidden="true"
               />
             </div>
@@ -357,7 +357,7 @@ export function WorkbenchRightSidebar({
                     onClick={onCloseCompact}
                     aria-label="Close right sidebar"
                     title="Close right sidebar"
-                    className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer`}
+                    className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control hover:text-light-on-control dark:hover:text-dark-on-control transition-colors duration-state-change cursor-pointer`}
                   >
                     <CloseIcon className="w-4 h-4" />
                   </button>
@@ -372,8 +372,8 @@ export function WorkbenchRightSidebar({
                     aria-pressed={state.isPinned}
                     className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm transition-colors duration-state-change cursor-pointer ${
                       state.isPinned
-                        ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
-                        : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                        ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong hover:bg-light-control-hover dark:hover:bg-dark-control-hover'
+                        : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control hover:text-light-on-control dark:hover:text-dark-on-control'
                     }`}
                   >
                     <ViewColumnsIcon className="w-4 h-4" />
@@ -451,7 +451,7 @@ export function WorkbenchRightSidebar({
                   if (compact) onCloseCompact();
                 }}
                 title={kind === 'document' ? 'Edit Cover metadata' : 'Edit deck metadata'}
-                className={`${FOCUS_RING} w-full inline-flex items-center justify-between gap-space-2 rounded-sm px-space-1 py-0.5 hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change cursor-pointer min-w-0`}
+                className={`${FOCUS_RING} w-full inline-flex items-center justify-between gap-space-2 rounded-sm px-space-1 py-0.5 hover:bg-light-control dark:hover:bg-dark-control transition-colors duration-state-change cursor-pointer min-w-0`}
               >
                 <span className="font-code text-[12px] leading-4 font-semibold text-light-primary dark:text-dark-primary truncate">
                   {folioCode}
