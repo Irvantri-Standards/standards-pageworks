@@ -21,7 +21,7 @@ export function SlideSheetBody({
           {deck.code} · {deck.version}
         </span>
         <h2 className="font-headline text-[42px] leading-[48px] font-extrabold tracking-tight text-light-deep text-balance">
-          {slide.title || 'Untitled Slide'}
+          {slide.title || 'Untitled slide'}
         </h2>
         {lines.length > 0 && (
           <p className="text-[20px] leading-[30px] text-text-muted max-w-[740px]">
@@ -30,7 +30,7 @@ export function SlideSheetBody({
         )}
         <div className="pt-space-4 flex items-center gap-space-6 text-body-md text-text-muted font-code">
           <span>Owner: {deck.owner || 'Unassigned'}</span>
-          <span>Date: {deck.date}</span>
+          <span>Issue date: {deck.date}</span>
           <span>Status: {deck.status}</span>
         </div>
       </div>
@@ -177,7 +177,7 @@ export function SlideSheetBody({
         </div>
         <div className="p-space-5 bg-light-surface-muted border border-border-subtle rounded-md grid grid-cols-3 gap-space-4 text-body-md">
           <div>
-            <span className="text-label-sm text-text-muted block uppercase">Code</span>
+            <span className="text-label-sm text-text-muted block uppercase">Identifier</span>
             <span className="font-code text-code-md text-light-deep">{deck.code}</span>
           </div>
           <div>

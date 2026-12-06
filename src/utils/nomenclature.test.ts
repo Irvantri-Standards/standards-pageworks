@@ -40,6 +40,12 @@ test('formatSlideLayoutLabel maps all 7 SlideLayoutKind values to canonical sent
   }
 });
 
+test('formatSlideLayoutLabel formats .slide-sheet headers without exposing stored Title Case layout enums', () => {
+  assert.equal(`DCK-004 · ${formatSlideLayoutLabel('Title Cover')}`, 'DCK-004 · Opening');
+  assert.equal(`DCK-004 · ${formatSlideLayoutLabel('Closing Sign-off')}`, 'DCK-004 · Closing sign-off');
+  assert.equal(formatSlideLayoutLabel('Custom Layout' as SlideLayoutKind), 'Custom Layout');
+});
+
 test('normalizeDocumentSections maps legacy auto Contents sections to Table of contents without touching prose sections', () => {
   const sections: DocumentSection[] = [
     { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },

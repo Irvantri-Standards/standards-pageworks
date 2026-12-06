@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { PresentationDraft, SlideItem } from '../types/pageworks';
 import { getCopyrightLine } from '../utils/documentFrame';
+import { formatSlideLayoutLabel } from '../utils/nomenclature';
 import { ParentLockup } from './Icons';
 import { SlideSheetBody } from './SlideSheetBody';
 
@@ -42,7 +43,7 @@ export function SlideSheetFrame({
       <header className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle">
         <ParentLockup className="h-9 w-auto block shrink-0" />
         <span className="font-code text-code-md text-text-muted tabular-nums min-w-0 truncate text-right">
-          {codeLabel} · {slide.layout}
+          {codeLabel} · {formatSlideLayoutLabel(slide.layout)}
         </span>
       </header>
 
