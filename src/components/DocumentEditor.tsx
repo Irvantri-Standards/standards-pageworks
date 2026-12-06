@@ -3,6 +3,7 @@ import { listXrefTargets } from '../utils/snippets';
 import { getUntitledFolioTitle } from '../utils/nomenclature';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AuthoringMode,
   ConfirmDialogConfig,
   DocumentSection,
   FigureAssetMap,
@@ -47,20 +48,32 @@ import { formatTimestamp, saveActiveFormalDraft } from '../utils/storage';
 import { getPrintableSections } from '../utils/exportFiles';
 import { buildCrossReferenceIndex } from '../utils/crossReferences';
 import { computeDocumentExportScope, ExportScopeMode } from '../utils/exportScope';
-import { shouldShowTopBarExport } from '../utils/responsiveControl';
+import {
+  INITIAL_WORKBENCH_SIDEBAR_STATE,
+  OmnisearchEntry,
+  openOmnisearchPanel,
+  WorkbenchSidebarState,
+} from '../utils/workbenchSidebar';
+import {
+  INITIAL_RIGHT_SIDEBAR_STATE,
+  openRightSidebarPanel,
+  WorkbenchRightPanel,
+  WorkbenchRightSidebarState,
+} from '../utils/workbenchRightSidebar';
 import { DocumentFlow, expandSectionsToA4Pages } from '../utils/markdownTable';
 import { useCompactViewport } from '../hooks/useCompactViewport';
 import { useDocumentAssets } from '../hooks/useDocumentAssets';
 import { A4FlowMeasurer } from './A4FlowMeasurer';
 import { A4PreviewPane } from './A4PreviewPane';
-import { CommandPaletteDialog } from './CommandPaletteDialog';
 import { DocumentAssetsPanel } from './DocumentAssetsPanel';
 import { DocumentExportPanel, DocumentPrintRoot } from './DocumentExportPanel';
 import { DocumentOutlineRail } from './DocumentOutlineRail';
 import { DocumentSectionPanels } from './DocumentSectionPanels';
 import { DocumentEditorOptions } from './DocumentEditorOptions';
-import { DocumentEditorTopBar } from './DocumentEditorTopBar';
-import { DocumentSectionChecks } from './DocumentSectionChecks';
+import { EditorCompactHeader } from './EditorSidebarChrome';
+import { PreflightCheckGroup, WorkbenchPreflightPanel } from './WorkbenchPreflightPanel';
+import { WorkbenchRightSidebar } from './WorkbenchRightSidebar';
+import { WorkbenchSidebar } from './WorkbenchSidebar';
 
 interface DocumentEditorProps {
   initialDraft: FormalDocumentDraft;
@@ -71,6 +84,10 @@ interface DocumentEditorProps {
   onPersistLibraryItems: (items: WorkspaceItem[]) => void;
   onBackHome: () => void;
   onSwitchLibraryItem: (item: WorkspaceItem) => void;
+  onCreateFolio: (mode: AuthoringMode) => void;
+  onDuplicateFolios?: (targets: WorkspaceItem[]) => void;
+  onExportFoliosJson?: (targets: WorkspaceItem[]) => void;
+  onDeleteFolios?: (targets: WorkspaceItem[], onDeleted?: () => void) => void;
   themeMode: ThemeMode;
   onCycleTheme: () => void;
   onRequestConfirm: (config: ConfirmDialogConfig) => void;
@@ -98,6 +115,10 @@ export function DocumentEditor({
   onPersistLibraryItems,
   onBackHome,
   onSwitchLibraryItem,
+  onCreateFolio,
+  onDuplicateFolios,
+  onExportFoliosJson,
+  onDeleteFolios,
   themeMode,
   onCycleTheme,
   onRequestConfirm,
@@ -105,28 +126,28 @@ export function DocumentEditor({
   const [draft, setDraft] = useState<FormalDocumentDraft>(
     () => extractInlineFiguresFromDraft(initialDraft).draft
   );
-  const [leftRailTab, setLeftRailTab] = useState<'outline' | 'assets'>('outline');
-  const [rightRailTab, setRightRailTab] = useState<'preview' | 'export'>('preview');
+  const [sidebarState, setSidebarState] = useState<WorkbenchSidebarState>(
+    INITIAL_WORKBENCH_SIDEBAR_STATE
+  );
+  const [sidebarDrawerWidth, setSidebarDrawerWidth] = useState(260);
   const [exportScopeMode, setExportScopeMode] = useState<ExportScopeMode>('all');
   const [exportSectionId, setExportSectionId] = useState<string>(
     () => initialDraft.sections[0]?.id || 'cover'
   );
   const [exportPageRange, setExportPageRange] = useState<string>('1');
-  const [outlineWidth, setOutlineWidth] = useState(228);
-  const [pagesWidth, setPagesWidth] = useState(352);
-  const [outlineAutoHide, setOutlineAutoHide] = useState(false);
-  const [pagesAutoHide, setPagesAutoHide] = useState(false);
+  const [rightSidebarState, setRightSidebarState] = useState<WorkbenchRightSidebarState>(
+    INITIAL_RIGHT_SIDEBAR_STATE
+  );
+  const [pagesWidth, setPagesWidth] = useState(420);
   const isCompact = useCompactViewport();
-  const [compactDrawer, setCompactDrawer] = useState<'none' | 'outline' | 'pages'>('none');
+  const [compactDrawer, setCompactDrawer] = useState<'none' | 'sidebar' | 'pages'>('none');
   const [previewZoom, setPreviewZoom] = useState<number>(1);
-  const [showLineNumbers, setShowLineNumbers] = useState(false);
+  const [showLineNumbers, setShowLineNumbers] = useState(true);
   const [paperWidth, setPaperWidth] = useState(false);
   const [autoWrap, setAutoWrap] = useState(true);
-  const [checksExpanded, setChecksExpanded] = useState(true);
   const [assetViewMode, setAssetViewMode] = useState<AssetViewMode>(() =>
     getSavedAssetViewMode()
   );
-  const [paletteOpen, setPaletteOpen] = useState(false);
 
   const handleChangeAssetViewMode = (mode: AssetViewMode) => {
     setAssetViewMode(mode);
@@ -181,19 +202,25 @@ export function DocumentEditor({
     }));
   };
 
-  // Global keyboard shortcut: Cmd/Ctrl + K & Escape to close compact drawer
+  // Global keyboard shortcut: Cmd/Ctrl + K opens Omnisearch; Escape closes compact drawer
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setPaletteOpen((prev) => !prev);
+        setSidebarState((prev) => openOmnisearchPanel(prev));
+        if (isCompact) setCompactDrawer('sidebar');
+        requestAnimationFrame(() => {
+          const input = document.getElementById('omnisearch-input') as HTMLInputElement | null;
+          input?.focus();
+          input?.select();
+        });
       } else if (e.key === 'Escape' && compactDrawer !== 'none') {
         setCompactDrawer('none');
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [compactDrawer]);
+  }, [compactDrawer, isCompact]);
 
   const distIncludePdf = draft.distIncludePdf ?? true;
   const revIncludePdf = draft.revIncludePdf ?? true;
@@ -309,23 +336,22 @@ export function DocumentEditor({
     ]
   );
 
-  const openExportTab = () => {
-    if (isCompact && compactDrawer === 'pages' && rightRailTab === 'export') {
-      setCompactDrawer('none');
+  const openRightTab = (panel: WorkbenchRightPanel) => {
+    if (isCompact) {
+      if (compactDrawer === 'pages' && rightSidebarState.activePanel === panel) {
+        setCompactDrawer('none');
+        return;
+      }
+      setRightSidebarState((prev) => openRightSidebarPanel(prev, panel));
+      setCompactDrawer('pages');
       return;
     }
-    setRightRailTab('export');
-    if (isCompact) {
-      setCompactDrawer('pages');
-    } else if (pagesAutoHide) {
-      setPagesAutoHide(false);
-    }
+    setRightSidebarState((prev) => openRightSidebarPanel(prev, panel));
   };
 
-  const showTopBarExport = shouldShowTopBarExport({
-    compact: isCompact,
-    rightAutoHide: pagesAutoHide,
-  });
+  const openExportPanel = () => openRightTab('export');
+  const openPreflightPanel = () => openRightTab('preflight');
+  const openPreviewDrawer = () => openRightTab('preview');
 
   const {
     assetIndex,
@@ -515,38 +541,21 @@ export function DocumentEditor({
     }
   };
 
-  const startResizerDrag = (
-    e: React.MouseEvent,
-    side: 'outline' | 'pages'
-  ) => {
-    e.preventDefault();
-    const startX = e.clientX;
-    const startW = side === 'outline' ? outlineWidth : pagesWidth;
-    document.body.style.userSelect = 'none';
-    document.body.style.cursor = 'col-resize';
-
-    const onMove = (ev: MouseEvent) => {
-      const dx = ev.clientX - startX;
-      if (side === 'outline') {
-        setOutlineWidth(Math.min(380, Math.max(200, startW + dx)));
-      } else {
-        setPagesWidth(Math.min(520, Math.max(260, startW - dx)));
-      }
-    };
-
-    const onUp = () => {
-      document.body.style.userSelect = '';
-      document.body.style.cursor = '';
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseup', onUp);
-    };
-
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onUp);
+  const insertTableSnippet = () => {
+    if (!activeSec || activeSec.type !== 'prose') return;
+    const snippet =
+      '\n\nTable: Summary table\n\n| Column | Value |\n| --- | --- |\n| Item | Detail |\n\nSource: Internal register.\n';
+    updateDraft((prev) => ({
+      ...prev,
+      sections: prev.sections.map((s) =>
+        s.id === activeSec.id ? { ...s, body: `${s.body.trimEnd()}${snippet}` } : s
+      ),
+    }));
   };
 
   const docTitle = coverText(draft.cover, 'cov-title') || getUntitledFolioTitle('Formal Document');
   const docCode = coverText(draft.cover, 'cov-id');
+  const docVersion = coverText(draft.cover, 'cov-version') || 'v0.1.0';
   const docStatus = (draft.cover['cov-status'] || 'Draft').trim();
   const sectionGroupText =
     activeSec.group === 'chapters'
@@ -554,8 +563,174 @@ export function DocumentEditor({
       : activeSec.group === 'front'
         ? 'Front sections'
         : 'Back sections';
-  const activeChecks = activeSec.checkItems || [];
   const totalChecks = allIssues.length;
+
+  const preflightGroups = useMemo<PreflightCheckGroup[]>(() => {
+    return sections
+      .filter((sec) => (sec.checkItems?.length || 0) > 0)
+      .map((sec) => ({
+        id: sec.id,
+        label: sec.num ? `Ch. ${sec.num} · ${sec.label}` : sec.label,
+        isCurrent: sec.id === activeSec.id,
+        items: (sec.checkItems || []).map((item) => ({
+          issue: item,
+          onFix: () => {
+            if (isCompact) setCompactDrawer('none');
+            applyCheckFix(sec, item);
+          },
+        })),
+      }));
+  }, [sections, activeSec.id, isCompact]);
+
+  const omnisearchEntries = useMemo<OmnisearchEntry[]>(() => {
+    const entries: OmnisearchEntry[] = [];
+
+    if (allIssues.length > 0) {
+      const top = allIssues[0];
+      entries.push({
+        id: 'action-fix-top',
+        group: 'actions',
+        title: 'Fix top preflight check',
+        badge: top.item.standard || 'Check',
+        badgeTone: 'warning',
+        searchText: `${top.item.msg} ${top.sec.label} preflight fix warning`,
+        onSelect: () => applyCheckFix(top.sec, top.item),
+      });
+    }
+
+    entries.push({
+      id: 'action-open-preflight',
+      group: 'actions',
+      title: 'Review preflight checks',
+      badge: allIssues.length > 0 ? `${allIssues.length}` : 'Pass',
+      badgeTone: allIssues.length > 0 ? 'warning' : 'muted',
+      searchText: 'preflight checks normative compliance inspect',
+      onSelect: openPreflightPanel,
+    });
+
+    entries.push({
+      id: 'action-export-pdf',
+      group: 'actions',
+      title: 'Print to digital PDF',
+      badge: 'Export',
+      searchText: 'export pdf print digital press',
+      onSelect: openExportPanel,
+    });
+
+    if (activeSec.type === 'prose') {
+      entries.push({
+        id: 'action-insert-table',
+        group: 'actions',
+        title: 'Insert Table',
+        badge: 'E05',
+        searchText: 'table insert markdown source',
+        onSelect: insertTableSnippet,
+      });
+    }
+
+    entries.push(
+      {
+        id: 'action-add-chapter',
+        group: 'actions',
+        title: 'Add chapter',
+        badge: '+ New',
+        searchText: 'chapter section add new',
+        onSelect: () => handleAddSection('chapter'),
+      },
+      {
+        id: 'action-add-appendix',
+        group: 'actions',
+        title: 'Add appendix',
+        badge: '+ New',
+        searchText: 'appendix section add new',
+        onSelect: () => handleAddSection('appendix'),
+      },
+      {
+        id: 'action-toggle-theme',
+        group: 'actions',
+        title: 'Switch interface theme',
+        badge: themeMode,
+        searchText: 'theme dark light irvantri',
+        onSelect: onCycleTheme,
+      }
+    );
+
+    libraryItems.forEach((item) => {
+      entries.push({
+        id: `folio-${item.id}`,
+        group: 'folios',
+        code: item.code,
+        title: item.title,
+        badge: item.status,
+        subtitle: item.mode === '16:9 Presentation' ? '16:9 Deck' : 'A4 Document',
+        searchText: `${item.code} ${item.title} ${item.mode} ${item.status}`,
+        onSelect: () => {
+          if (item.id !== draft.docId) onSwitchLibraryItem(item);
+        },
+      });
+    });
+
+    sections.forEach((sec) => {
+      entries.push({
+        id: `section-${sec.id}`,
+        group: 'clauses',
+        code: sec.num ? `Ch ${sec.num}` : sec.group === 'front' ? 'Front' : 'Back',
+        title: sec.label,
+        badge: sec.checks?.length
+          ? `${sec.checks.length} check${sec.checks.length === 1 ? '' : 's'}`
+          : undefined,
+        searchText: `${sec.label} ${sec.num || ''} ${sec.group} ${sec.id}`,
+        onSelect: () => selectSection(sec.id),
+      });
+    });
+
+    [...exportXrefIndex.anchors.values()].forEach((anchor) => {
+      entries.push({
+        id: `xref-${anchor.id}`,
+        group: 'clauses',
+        code: anchor.label,
+        title: anchor.title || anchor.label,
+        subtitle: `Page ${anchor.pageNum}`,
+        searchText: `${anchor.id} ${anchor.label} ${anchor.title} ${anchor.kind}`,
+        onSelect: () => {
+          if (typeof anchor.lineIdx === 'number') {
+            focusSectionLine(anchor.sectionId, anchor.lineIdx);
+          } else {
+            selectSection(anchor.sectionId);
+          }
+        },
+      });
+    });
+
+    assetIndex.entries.forEach((entry) => {
+      const firstUsage = entry.usages[0];
+      entries.push({
+        id: `fig-${entry.id}`,
+        group: 'figures',
+        code: entry.id,
+        title: firstUsage ? `Used in ${firstUsage.sectionLabel}` : 'Unused workspace figure',
+        badge: entry.format.toUpperCase(),
+        searchText: `${entry.id} ${entry.format} figure asset ${firstUsage?.sectionLabel || ''}`,
+        targetPanel: firstUsage ? undefined : 'figures',
+        onSelect: () => {
+          if (firstUsage) {
+            focusSectionLine(firstUsage.sectionId, firstUsage.lineIdx);
+          }
+        },
+      });
+    });
+
+    return entries;
+  }, [
+    allIssues,
+    activeSec,
+    themeMode,
+    libraryItems,
+    draft.docId,
+    sections,
+    exportXrefIndex,
+    assetIndex.entries,
+  ]);
 
   return (
     <div className="pw-print-shell h-screen overflow-hidden flex flex-col bg-light-canvas text-light-on-canvas dark:bg-dark-canvas dark:text-dark-on-canvas font-body transition-colors duration-state-change ease-state-change">
@@ -571,23 +746,38 @@ export function DocumentEditor({
         Skip to writing surface
       </a>
 
-      {/* Top Bar */}
-      <DocumentEditorTopBar
-        docTitle={docTitle}
-        docCode={docCode}
-        docStatus={docStatus}
-        totalChecks={totalChecks}
-        showExportButton={showTopBarExport}
-        themeMode={themeMode}
-        onBackHome={onBackHome}
-        onOpenCover={() => selectSection('cover')}
-        onOpenPalette={() => setPaletteOpen(true)}
-        onCycleTheme={onCycleTheme}
-        onOpenExport={openExportTab}
-      />
+      {/* Compact (< 1024 px) drawer bar only; desktop is sidebar-first with zero top bar */}
+      {isCompact && (
+        <EditorCompactHeader
+          kind="document"
+          folioTitle={docTitle}
+          folioStatus={docStatus}
+          totalChecks={totalChecks}
+          leftDrawerOpen={compactDrawer === 'sidebar'}
+          rightDrawerOpen={compactDrawer === 'pages'}
+          onToggleLeftDrawer={() => {
+            if (compactDrawer === 'sidebar') {
+              setCompactDrawer('none');
+            } else {
+              setSidebarState((prev) => ({
+                ...prev,
+                activePanel: prev.activePanel ?? 'outline',
+              }));
+              setCompactDrawer('sidebar');
+            }
+          }}
+          onBackHome={onBackHome}
+          onOpenIdentity={() => {
+            selectSection('cover');
+            setCompactDrawer('none');
+          }}
+          onOpenPreview={openPreviewDrawer}
+          onOpenExport={openExportPanel}
+        />
+      )}
 
       {/* Main 3-Pane Workspace */}
-      <div className="flex-1 flex min-h-0 overflow-hidden relative">
+      <div className="flex-1 flex min-h-0 overflow-x-clip overflow-y-hidden relative">
         {isCompact && compactDrawer !== 'none' && (
           <div
             aria-hidden="true"
@@ -596,60 +786,56 @@ export function DocumentEditor({
           />
         )}
 
-        <DocumentOutlineRail
-          sections={sections}
-          activeId={activeSec.id}
-          onSelectSection={(id) => {
-            selectSection(id);
-            if (isCompact) setCompactDrawer('none');
-          }}
-          onReorderChapter={handleReorderChapter}
-          onChapterAction={handleChapterAction}
-          onAddSection={handleAddSection}
-          widthPx={outlineWidth}
-          autoHide={outlineAutoHide}
-          onToggleAutoHide={() => setOutlineAutoHide((p) => !p)}
+        <WorkbenchSidebar
+          kind="document"
+          state={sidebarState}
+          onChangeState={setSidebarState}
+          drawerWidth={sidebarDrawerWidth}
+          onChangeDrawerWidth={setSidebarDrawerWidth}
           compact={isCompact}
-          overlayOpen={compactDrawer === 'outline'}
-          onToggleOverlay={() =>
-            setCompactDrawer((cur) => (cur === 'outline' ? 'none' : 'outline'))
-          }
-          resizer={
-            <div
-              id="outline-resizer"
-              role="separator"
-              aria-orientation="vertical"
-              aria-label="Resize outline panel"
-              aria-valuemin={200}
-              aria-valuemax={380}
-              aria-valuenow={outlineWidth}
-              tabIndex={0}
-              title="Drag to resize outline panel"
-              onMouseDown={(e) => startResizerDrag(e, 'outline')}
-              onKeyDown={(e) => {
-                if (e.key === 'ArrowLeft') {
-                  e.preventDefault();
-                  setOutlineWidth((w) => Math.max(200, w - 16));
-                } else if (e.key === 'ArrowRight') {
-                  e.preventDefault();
-                  setOutlineWidth((w) => Math.min(380, w + 16));
-                }
+          compactOpen={compactDrawer === 'sidebar'}
+          onCloseCompact={() => setCompactDrawer('none')}
+          themeMode={themeMode}
+          onCycleTheme={onCycleTheme}
+          onBackHome={onBackHome}
+          metadata={{
+            title: docTitle,
+            code: docCode || 'Unassigned',
+            version: docVersion,
+            status: docStatus,
+            owner: coverText(draft.cover, 'cov-owner'),
+            issueDate: coverText(draft.cover, 'cov-date'),
+            nextReview: coverText(draft.cover, 'cov-next-review'),
+            classification: coverText(draft.cover, 'cov-classification'),
+            editButtonLabel: 'Edit Cover metadata',
+            onEditMetadata: () => selectSection('cover'),
+          }}
+          outlineTitle="Outline"
+          outlinePositionLabel={`${activeIdx + 1}/${sections.length}`}
+          outlinePanel={
+            <DocumentOutlineRail
+              sections={sections}
+              activeId={activeSec.id}
+              onSelectSection={(id) => {
+                selectSection(id);
+                if (isCompact) setCompactDrawer('none');
               }}
-              className="absolute inset-y-0 -right-1.5 z-10 w-1.5 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
-            >
-              <span
-                className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
-                aria-hidden="true"
-              />
-            </div>
+              onReorderChapter={handleReorderChapter}
+              onChapterAction={handleChapterAction}
+              onAddSection={handleAddSection}
+              createdAtLabel={formatTimestamp(draft.createdAt)}
+              updatedAtLabel={formatTimestamp(draft.updatedAt)}
+            />
           }
-          activeIndex={activeIdx}
-          createdAtLabel={formatTimestamp(draft.createdAt)}
-          updatedAtLabel={formatTimestamp(draft.updatedAt)}
-          activeTab={leftRailTab}
-          onChangeTab={setLeftRailTab}
-          assetCount={assetIndex.totalCount}
-          assetsPanel={
+          libraryItems={libraryItems}
+          currentFolioId={draft.docId}
+          onSwitchLibraryItem={onSwitchLibraryItem}
+          onCreateFolio={onCreateFolio}
+          onDuplicateFolios={onDuplicateFolios}
+          onExportFoliosJson={onExportFoliosJson}
+          onDeleteFolios={onDeleteFolios}
+          figuresCount={assetIndex.totalCount}
+          figuresPanel={
             <DocumentAssetsPanel
               assetIndex={assetIndex}
               currentDocId={draft.docId}
@@ -671,29 +857,35 @@ export function DocumentEditor({
               onRequestCleanUnused={handleRequestCleanUnused}
             />
           }
+          omnisearchEntries={omnisearchEntries}
         />
 
         {/* Center Writing Surface */}
         <main
           id="writing-surface"
-          className="flex-1 min-w-0 min-h-0 overflow-hidden px-space-3 sm:px-space-6 md:px-space-8 py-space-4 sm:py-space-6 flex flex-col bg-light-canvas dark:bg-dark-canvas"
+          className="flex-1 min-w-0 min-h-0 overflow-hidden px-space-4 sm:px-space-8 py-space-5 sm:py-space-6 flex flex-col bg-light-surface dark:bg-dark-canvas"
         >
           <div
-            className={`w-full flex-1 min-h-0 writing-column flex flex-col gap-space-4 sm:gap-space-6 ${
+            className={`w-full flex-1 min-h-0 writing-column flex flex-col gap-space-4 sm:gap-space-5 ${
               paperWidth ? 'writing-column--paper' : ''
             }`}
           >
-            {/* Section Header + Editor Options Popover */}
-            <div className="shrink-0 flex flex-col gap-0.5 px-1 sm:px-9">
-              <div className="flex items-end justify-between gap-space-3">
+            {/* Chapter Title & Subtle Telemetry */}
+            <div className="shrink-0 flex flex-col gap-space-1">
+              <div className="flex items-center justify-between gap-space-4">
                 <span
                   id="section-group-label"
-                  className="text-label-sm text-light-primary dark:text-dark-primary"
+                  className="font-code text-[12px] leading-[18px] text-light-primary dark:text-dark-primary"
                 >
                   {sectionGroupText}
                 </span>
 
                 <div className="flex items-center gap-space-2 shrink-0">
+                  <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap">
+                    {activeSec.type === 'prose'
+                      ? `${sectionWordCount} words · ${sectionLineCount} lines`
+                      : `${totalRealisedWords} words`}
+                  </span>
                   <DocumentEditorOptions
                     isProse={activeSec.type === 'prose'}
                     paperWidth={paperWidth}
@@ -723,7 +915,7 @@ export function DocumentEditor({
                     ),
                   }));
                 }}
-                className="w-full bg-transparent border-0 border-b border-transparent focus:border-border-default dark:focus:border-dark-primary focus:outline-none focus:ring-0 px-0 pt-0 pb-space-1 font-headline text-headline-lg text-light-deep dark:text-dark-deep placeholder:text-text-muted"
+                className="w-full bg-transparent border-0 border-b border-transparent focus:border-border-default dark:focus:border-dark-primary focus:outline-none focus:ring-0 px-0 pt-0 pb-0.5 font-headline text-[22px] leading-[28px] tracking-[-0.25px] font-bold text-light-deep dark:text-dark-deep placeholder:text-text-muted"
               />
             </div>
 
@@ -779,74 +971,57 @@ export function DocumentEditor({
               textareaRef={textareaRef}
               onRequestConfirm={onRequestConfirm}
             />
-
-            {/* Collapsible Section Checks Strip */}
-            <DocumentSectionChecks
-              checks={activeChecks}
-              expanded={checksExpanded}
-              onToggleExpanded={() => setChecksExpanded((p) => !p)}
-              onFix={(it) => applyCheckFix(activeSec, it)}
-            />
           </div>
         </main>
 
-        <A4PreviewPane
-          sections={sections}
-          activeId={activeSec.id}
-          onSelectSection={(id) => {
-            selectSection(id);
-            if (isCompact) setCompactDrawer('none');
-          }}
-          cover={draft.cover}
-          distributionRows={draft.distributionRows}
-          revisionRows={draft.revisionRows}
-          distIncludePdf={distIncludePdf}
-          revIncludePdf={revIncludePdf}
-          backpageSettings={backpageSettings}
-          assets={effectiveAssets}
-          previewZoom={previewZoom}
-          onChangePreviewZoom={setPreviewZoom}
-          widthPx={pagesWidth}
-          autoHide={pagesAutoHide}
-          onToggleAutoHide={() => setPagesAutoHide((p) => !p)}
+        <WorkbenchRightSidebar
+          kind="document"
+          state={rightSidebarState}
+          onChangeState={setRightSidebarState}
+          drawerWidth={pagesWidth}
+          onChangeDrawerWidth={setPagesWidth}
+          minWidth={300}
+          maxWidth={560}
           compact={isCompact}
-          overlayOpen={compactDrawer === 'pages'}
-          onToggleOverlay={() =>
-            setCompactDrawer((cur) => (cur === 'pages' ? 'none' : 'pages'))
-          }
-          resizer={
-            <div
-              id="pages-resizer"
-              role="separator"
-              aria-orientation="vertical"
-              aria-label="Resize preview panel"
-              aria-valuemin={260}
-              aria-valuemax={520}
-              aria-valuenow={pagesWidth}
-              tabIndex={0}
-              title="Drag to resize preview panel"
-              onMouseDown={(e) => startResizerDrag(e, 'pages')}
-              onKeyDown={(e) => {
-                if (e.key === 'ArrowLeft') {
-                  e.preventDefault();
-                  setPagesWidth((w) => Math.min(520, w + 16));
-                } else if (e.key === 'ArrowRight') {
-                  e.preventDefault();
-                  setPagesWidth((w) => Math.max(260, w - 16));
-                }
+          compactOpen={compactDrawer === 'pages'}
+          onCloseCompact={() => setCompactDrawer('none')}
+          folioCode={docCode || 'Unassigned'}
+          folioStatus={docStatus}
+          onEditMetadata={() => selectSection('cover')}
+          previewPanel={
+            <A4PreviewPane
+              sections={sections}
+              activeId={activeSec.id}
+              onSelectSection={(id) => {
+                selectSection(id);
+                if (isCompact) setCompactDrawer('none');
               }}
-              className="absolute inset-y-0 -left-1.5 z-10 w-1.5 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
-            >
-              <span
-                className="w-0.5 h-8 rounded-full bg-border-default dark:bg-dark-surface-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
-                aria-hidden="true"
-              />
-            </div>
+              cover={draft.cover}
+              distributionRows={draft.distributionRows}
+              revisionRows={draft.revisionRows}
+              distIncludePdf={distIncludePdf}
+              revIncludePdf={revIncludePdf}
+              backpageSettings={backpageSettings}
+              assets={effectiveAssets}
+              previewZoom={previewZoom}
+              onChangePreviewZoom={setPreviewZoom}
+              flow={flow}
+            />
           }
-          flow={flow}
-          activeTab={rightRailTab}
-          onChangeTab={setRightRailTab}
-          exportCheckCount={totalChecks}
+          preflightCheckCount={totalChecks}
+          preflightPanel={
+            <WorkbenchPreflightPanel
+              kind="document"
+              totalChecks={totalChecks}
+              groups={preflightGroups}
+              readyNote={
+                docStatus === 'Approved'
+                  ? 'Ready for digital and press PDF export.'
+                  : 'Ready for digital PDF export. Set status to Approved for press PDF.'
+              }
+              onOpenExport={openExportPanel}
+            />
+          }
           exportPanel={
             <DocumentExportPanel
               draft={draft}
@@ -870,6 +1045,7 @@ export function DocumentEditor({
                 if (isCompact) setCompactDrawer('none');
                 applyCheckFix(sec, item);
               }}
+              onOpenPreflight={openPreflightPanel}
             />
           }
         />
@@ -884,30 +1060,6 @@ export function DocumentEditor({
         assets={effectiveAssets}
         onFlow={setFlow}
         onCoverFit={setCoverFit}
-      />
-
-      <CommandPaletteDialog
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        sections={sections}
-        onSelectSection={selectSection}
-        onFixIssue={applyCheckFix}
-        onOpenExport={openExportTab}
-        onTogglePagesRail={() => setPagesAutoHide((p) => !p)}
-        onToggleOutlineRail={() => setOutlineAutoHide((p) => !p)}
-        onChangePreviewZoom={(zoom) => {
-          setRightRailTab('preview');
-          setPreviewZoom(zoom);
-        }}
-        onCycleTheme={onCycleTheme}
-        proseToolsEnabled={activeSec.type === 'prose'}
-        onToggleLineNumbers={() => setShowLineNumbers((p) => !p)}
-        onTogglePaperWidth={() => setPaperWidth((p) => !p)}
-        onToggleAutoWrap={() => setAutoWrap((p) => !p)}
-        libraryItems={libraryItems}
-        currentDocId={draft.docId}
-        currentCode={docCode}
-        onSwitchLibraryItem={onSwitchLibraryItem}
       />
 
       <DocumentPrintRoot

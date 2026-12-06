@@ -14,6 +14,7 @@ interface PresentationExportPanelProps {
   deck: PresentationDraft;
   allIssues: { slide: SlideItem; issue: PreflightIssue }[];
   onFixSlideIssue: (slideId: string) => void;
+  onOpenPreflight?: () => void;
 }
 
 const FOCUS_RING =
@@ -23,6 +24,7 @@ export function PresentationExportPanel({
   deck,
   allIssues,
   onFixSlideIssue,
+  onOpenPreflight,
 }: PresentationExportPanelProps) {
   const finishDeckInputRef = useRef<HTMLInputElement>(null);
   const [exportConfirmed, setExportConfirmed] = useState(false);
@@ -93,7 +95,7 @@ export function PresentationExportPanel({
       id="pw-deck-export-panel"
       role="tabpanel"
       aria-labelledby="btn-deck-tab-export"
-      className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-3"
+      className="flex-1 min-h-0 overflow-y-auto px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-3"
     >
       <input
         ref={finishDeckInputRef}
@@ -127,7 +129,7 @@ export function PresentationExportPanel({
           <button
             type="button"
             onClick={handlePrintDeckPdf}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-status-success/30 text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg hover:opacity-90`}
+            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
           >
             Print again
           </button>
@@ -149,11 +151,22 @@ export function PresentationExportPanel({
           role="alert"
           className="p-space-3 bg-light-warning-bg dark:bg-dark-warning-bg rounded-md border border-status-warning/20 flex flex-col gap-space-2"
         >
-          <div className="flex items-center gap-space-2">
-            <WarningIcon className="w-4 h-4 text-status-warning shrink-0" />
-            <p className="text-label-lg text-light-on-warning-bg dark:text-dark-on-warning-bg">
-              {allIssues.length} check{allIssues.length === 1 ? '' : 's'} remaining
-            </p>
+          <div className="flex items-center justify-between gap-space-2">
+            <div className="flex items-center gap-space-2 min-w-0">
+              <WarningIcon className="w-4 h-4 text-status-warning shrink-0" />
+              <p className="text-label-lg text-light-on-warning-bg dark:text-dark-on-warning-bg truncate">
+                {allIssues.length} check{allIssues.length === 1 ? '' : 's'} remaining
+              </p>
+            </div>
+            {onOpenPreflight && (
+              <button
+                type="button"
+                onClick={onOpenPreflight}
+                className={`${FOCUS_RING} shrink-0 px-space-2 py-0.5 rounded-sm text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface/70 dark:hover:bg-dark-surface/60 transition-colors duration-state-change cursor-pointer`}
+              >
+                Preflight
+              </button>
+            )}
           </div>
           <div className="flex flex-col gap-space-2 max-h-56 overflow-y-auto">
             {allIssues.map(({ slide, issue }, idx) => (
@@ -178,7 +191,7 @@ export function PresentationExportPanel({
       )}
 
       {/* Step 1: Print deck to PDF */}
-      <div className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-3">
+      <div className="pt-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-3">
         <div className="flex flex-col gap-space-1">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
             Step 1 · Print deck to PDF
@@ -203,7 +216,7 @@ export function PresentationExportPanel({
       </div>
 
       {/* Step 2: Finish deck to PDF */}
-      <div className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-3">
+      <div className="pt-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-3">
         <div className="flex flex-col gap-space-1">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
             Step 2 · Finish deck to PDF
@@ -217,14 +230,14 @@ export function PresentationExportPanel({
           type="button"
           disabled={isFinishing || blocked}
           onClick={() => finishDeckInputRef.current?.click()}
-          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-50 disabled:cursor-not-allowed`}
+          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface-muted dark:bg-dark-surface-muted text-light-deep dark:text-dark-deep rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change cursor-pointer`}
         >
           {isFinishing ? 'Finishing…' : 'Choose saved PDF'}
         </button>
       </div>
 
       {/* Save local copy */}
-      <div className="p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted rounded-md flex flex-col gap-space-2">
+      <div className="pt-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-2">
         <span className="text-label-lg text-light-deep dark:text-dark-deep">
           Save local copy
         </span>
@@ -232,7 +245,7 @@ export function PresentationExportPanel({
           id="btn-export-deck-json"
           type="button"
           onClick={handleDownloadDeckJson}
-          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
+          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-label-lg text-light-deep dark:text-dark-deep hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change cursor-pointer`}
         >
           Export deck as JSON
         </button>

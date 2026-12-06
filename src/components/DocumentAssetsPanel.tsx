@@ -17,6 +17,7 @@ import {
   clearSelection,
   ExplorerSelectionState,
   reconcileSelection,
+  selectAllVisible,
 } from '../utils/workspaceSelection';
 import {
   buildInsertAssetMarkdown,
@@ -543,6 +544,9 @@ export function DocumentAssetsPanel({
           'button[data-asset-focus-btn="true"]'
         );
         buttons?.[nextIdx]?.focus();
+        if (e.shiftKey && filteredEntries[nextIdx]) {
+          handleSelectItem(filteredEntries[nextIdx].id, { shiftKey: true });
+        }
       }
       return;
     }
@@ -650,7 +654,7 @@ export function DocumentAssetsPanel({
       {/* Compact Utility Bar: All / Unused / Issues Filter + View Mode Toggle */}
       <div
         ref={utilityBarRef}
-        className="@container relative shrink-0 px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-1.5"
+        className="@container relative shrink-0 px-space-4 py-space-2 flex items-center justify-between gap-1.5"
       >
         {hasFilterControl &&
           (toolbarModes.primary === 'dropdown' ? (
@@ -680,7 +684,7 @@ export function DocumentAssetsPanel({
                 onClick={() => setFilterTab('all')}
                 className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-1.5 rounded-sm text-[11px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-state-change ${
                   filterTab === 'all'
-                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                    ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                     : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
                 }`}
               >
@@ -696,7 +700,7 @@ export function DocumentAssetsPanel({
                 onClick={() => setFilterTab('unused')}
                 className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-1.5 rounded-sm text-[11px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-state-change disabled:opacity-40 disabled:cursor-not-allowed ${
                   filterTab === 'unused'
-                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                    ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                     : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
                 }`}
               >
@@ -717,7 +721,7 @@ export function DocumentAssetsPanel({
                 onClick={() => setFilterTab('issues')}
                 className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-1.5 rounded-sm text-[11px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-state-change disabled:opacity-40 disabled:cursor-not-allowed ${
                   filterTab === 'issues'
-                    ? 'bg-light-surface dark:bg-dark-surface text-light-on-warning-bg dark:text-dark-on-warning-bg shadow-card'
+                    ? 'bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg'
                     : issueCount > 0
                       ? 'text-light-on-warning-bg dark:text-dark-on-warning-bg hover:text-light-deep dark:hover:text-dark-deep'
                       : 'text-text-muted dark:text-dark-on-surface-muted'
@@ -760,7 +764,7 @@ export function DocumentAssetsPanel({
               onClick={() => onChangeViewMode('list')}
               className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm transition-colors duration-state-change ${
                 viewMode === 'list'
-                  ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                  ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                   : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
               }`}
             >
@@ -775,7 +779,7 @@ export function DocumentAssetsPanel({
               onClick={() => onChangeViewMode('grid')}
               className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm transition-colors duration-state-change ${
                 viewMode === 'grid'
-                  ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                  ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                   : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
               }`}
             >
@@ -828,9 +832,9 @@ export function DocumentAssetsPanel({
 
       {/* Progressive Search Strip (shown when > 3 assets exist) */}
       {showSearchInput && (
-        <div className="shrink-0 px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted">
+        <div className="shrink-0 px-space-4 pb-space-2">
           <div className="relative flex items-center">
-            <SearchIcon className="w-3.5 h-3.5 text-text-muted dark:text-dark-on-surface-muted absolute left-2 pointer-events-none" />
+            <SearchIcon className="w-3.5 h-3.5 text-text-muted dark:text-dark-on-surface-muted absolute left-2.5 pointer-events-none" />
             <input
               id="input-assets-search"
               type="search"
@@ -838,9 +842,9 @@ export function DocumentAssetsPanel({
               placeholder="Search figures…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] pl-7 ${
-                searchQuery ? 'pr-7' : 'pr-2'
-              } rounded-sm bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted`}
+              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] pl-8 ${
+                searchQuery ? 'pr-7' : 'pr-space-2'
+              } rounded-sm bg-light-surface-muted/70 dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted focus:bg-light-surface dark:focus:bg-dark-canvas focus:border-light-primary dark:focus:border-dark-primary`}
             />
             {searchQuery && (
               <button
@@ -865,11 +869,25 @@ export function DocumentAssetsPanel({
           }
         }}
         onKeyDown={(e) => {
-          if (e.key === 'Escape' && !renamingId && !assetMenu && selection.selectedIds.size > 0) {
+          const tag = (e.target as HTMLElement | null)?.tagName;
+          if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
+            e.preventDefault();
+            setSelection(selectAllVisible(visibleIds));
+          } else if (
+            (e.key === 'Delete' || e.key === 'Backspace') &&
+            selectedEntries.length > 0 &&
+            !renamingId
+          ) {
+            e.preventDefault();
+            onRequestDeleteAssets(selectedEntries, (msg) =>
+              setNotice({ kind: 'ok', text: msg })
+            );
+          } else if (e.key === 'Escape' && !renamingId && !assetMenu && selection.selectedIds.size > 0) {
             setSelection(clearSelection());
           }
         }}
-        className="@container flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-2"
+        className="@container flex-1 min-h-0 overflow-y-auto px-space-4 pt-space-1 pb-space-4 flex flex-col gap-space-2"
       >
         {notice && (
           <div
@@ -954,7 +972,7 @@ export function DocumentAssetsPanel({
             </p>
           </div>
         ) : filteredEntries.length === 0 ? (
-          <div className="py-space-6 px-space-3 text-center flex flex-col items-center gap-space-2 rounded-md border border-border-subtle dark:border-dark-surface-muted bg-light-surface dark:bg-dark-surface">
+          <div className="py-space-6 px-space-3 text-center flex flex-col items-center gap-space-2 rounded-sm border border-dashed border-border-subtle dark:border-dark-surface-muted">
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
               No matching figures.
             </p>
@@ -1165,18 +1183,26 @@ export function DocumentAssetsPanel({
                     draggable={!isRenaming}
                     onDragStart={(e) => handleAssetDragStart(e, entry)}
                     onContextMenu={handleCardContextMenu}
-                    className={`group relative p-space-2 rounded-md border transition-colors duration-state-change flex flex-col gap-1.5 select-none ${
+                    className={`group relative p-space-2 rounded-sm border transition-colors duration-state-change flex flex-col gap-1.5 select-none ${
                       isSelected
-                        ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary dark:border-dark-primary ring-1 ring-inset ring-light-primary/30 dark:ring-dark-primary/30'
-                        : 'bg-light-surface dark:bg-dark-surface border-border-subtle dark:border-dark-surface-muted hover:border-border-default'
+                        ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary/40 dark:border-dark-primary/40'
+                        : 'bg-light-surface-muted/45 dark:bg-dark-canvas/60 border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
                     }`}
                   >
                     <div className="relative aspect-[16/10] @[240px]:aspect-[4/3] w-full rounded-sm bg-light-surface border border-border-subtle overflow-hidden">
                       <button
                         type="button"
-                        aria-label={`Inspect ${entry.id}`}
-                        title={`Inspect ${entry.id}`}
+                        aria-label={`Select ${entry.id}`}
+                        title={`Select ${entry.id} (double-click to inspect)`}
                         onClick={(e) => {
+                          e.stopPropagation();
+                          handleSelectItem(entry.id, {
+                            ctrlKey: e.ctrlKey,
+                            metaKey: e.metaKey,
+                            shiftKey: e.shiftKey,
+                          });
+                        }}
+                        onDoubleClick={(e) => {
                           e.stopPropagation();
                           setInspectingId(entry.id);
                         }}
@@ -1304,10 +1330,10 @@ export function DocumentAssetsPanel({
                   draggable={!isRenaming}
                   onDragStart={(e) => handleAssetDragStart(e, entry)}
                   onContextMenu={handleCardContextMenu}
-                  className={`group p-space-2 rounded-md border transition-colors duration-state-change flex flex-col gap-1.5 select-none ${
+                  className={`group p-space-2 rounded-sm border transition-colors duration-state-change flex flex-col gap-1.5 select-none ${
                     isSelected
-                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary dark:border-dark-primary ring-1 ring-inset ring-light-primary/30 dark:ring-dark-primary/30'
-                      : 'bg-light-surface dark:bg-dark-surface border-border-subtle dark:border-dark-surface-muted hover:border-border-default'
+                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary/40 dark:border-dark-primary/40'
+                      : 'bg-transparent border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
                   }`}
                 >
                   {isRenaming ? (
@@ -1317,9 +1343,17 @@ export function DocumentAssetsPanel({
                       <div className="relative flex items-center gap-1.5">
                         <button
                           type="button"
-                          aria-label={`Inspect ${entry.id}`}
-                          title={`Inspect ${entry.id}`}
+                          aria-label={`Select ${entry.id}`}
+                          title={`Select ${entry.id} (double-click to inspect)`}
                           onClick={(e) => {
+                            e.stopPropagation();
+                            handleSelectItem(entry.id, {
+                              ctrlKey: e.ctrlKey,
+                              metaKey: e.metaKey,
+                              shiftKey: e.shiftKey,
+                            });
+                          }}
+                          onDoubleClick={(e) => {
                             e.stopPropagation();
                             setInspectingId(entry.id);
                           }}
@@ -1387,7 +1421,7 @@ export function DocumentAssetsPanel({
                             className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] hidden sm:inline-flex items-center justify-center rounded-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-35 disabled:cursor-not-allowed transition-opacity duration-state-change sm:opacity-0 sm:pointer-events-none sm:group-hover:opacity-100 sm:group-hover:pointer-events-auto sm:group-focus-within:opacity-100 sm:group-focus-within:pointer-events-auto ${
                               isSelected
                                 ? 'bg-light-surface-tint dark:bg-dark-surface-tint'
-                                : 'bg-light-surface dark:bg-dark-surface'
+                                : 'bg-light-surface-muted dark:bg-dark-surface-muted'
                             }`}
                           >
                             <PlusIcon className="w-4 h-4" />
@@ -1437,12 +1471,12 @@ export function DocumentAssetsPanel({
       </div>
 
       {/* Sticky Footer: Upload, Clean Up Unused, Storage Budget Meter */}
-      <div className="shrink-0 p-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-2">
+      <div className="shrink-0 px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-2">
         <button
           id="btn-assets-upload"
           type="button"
           onClick={() => uploadInputRef.current?.click()}
-          className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] transition-colors duration-state-change`}
+          className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface-muted dark:bg-dark-surface-muted text-light-deep dark:text-dark-deep rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
         >
           <UploadIcon className="w-4 h-4" />
           <span className="text-label-lg">Upload figures</span>
@@ -1482,130 +1516,195 @@ export function DocumentAssetsPanel({
         </div>
       </div>
 
-      {/* Floating Asset Actions Menu */}
-      {assetMenu && activeMenuEntry && (
-        <div
-          ref={assetMenuRef}
-          role="menu"
-          aria-label={`Actions for ${activeMenuEntry.id}`}
-          style={{
-            left: `${assetMenu.left}px`,
-            top: `${assetMenu.top}px`,
-            maxHeight: `${assetMenu.maxHeight}px`,
-            scrollbarGutter: 'auto',
-          }}
-          className="fixed z-50 w-52 max-w-[calc(100vw-16px)] overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
-        >
-          <button
-            type="button"
-            role="menuitem"
-            disabled={!isProseSection}
-            onClick={() => {
-              setAssetMenu(null);
-              onInsertAssets([activeMenuEntry]);
+      {/* Floating Asset Actions Menu (single figure or multi-selection) */}
+      {assetMenu && activeMenuEntry && (() => {
+        const isMultiMenu =
+          selectedEntries.length > 1 && selection.selectedIds.has(activeMenuEntry.id);
+        return (
+          <div
+            ref={assetMenuRef}
+            role="menu"
+            aria-label={
+              isMultiMenu
+                ? `Actions for ${selectedEntries.length} selected figures`
+                : `Actions for ${activeMenuEntry.id}`
+            }
+            style={{
+              left: `${assetMenu.left}px`,
+              top: `${assetMenu.top}px`,
+              maxHeight: `${assetMenu.maxHeight}px`,
+              scrollbarGutter: 'auto',
             }}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed`}
+            className="fixed z-50 w-52 max-w-[calc(100vw-16px)] overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
           >
-            <PlusIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-            <span>Insert at cursor</span>
-          </button>
+            {isMultiMenu ? (
+              <>
+                <p className="px-2.5 py-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                  {selectedEntries.length} selected
+                </p>
 
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => {
-              setAssetMenu(null);
-              setInspectingId(activeMenuEntry.id);
-            }}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
-          >
-            <EyeIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-            <span>Inspect</span>
-          </button>
+                {selectedEntries.length === 2 && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    disabled={!isProseSection}
+                    onClick={() => {
+                      setAssetMenu(null);
+                      onInsertAssets(selectedEntries);
+                      setSelection(clearSelection());
+                    }}
+                    className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed`}
+                  >
+                    <PlusIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+                    <span>Insert side-by-side (2)</span>
+                  </button>
+                )}
 
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => void handleCopyMarkdown(activeMenuEntry)}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
-          >
-            <DuplicateIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-            <span>Copy Markdown</span>
-          </button>
-
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => startRename(activeMenuEntry)}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
-          >
-            <PencilIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-            <span>Rename</span>
-          </button>
-
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => handleTriggerReplace(activeMenuEntry.id)}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
-          >
-            <ArrowPathIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-            <span>Replace figure</span>
-          </button>
-
-          {activeMenuEntry.format === 'svg' && (
-            <>
-              {activeMenuEntry.svgNeedsSanitize && (
                 <button
                   type="button"
                   role="menuitem"
-                  onClick={() => handleSvgPresetOrSanitize(activeMenuEntry.id, 'sanitize')}
-                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-warning-bg dark:text-dark-on-warning-bg hover:bg-light-warning-bg/70 dark:hover:bg-dark-warning-bg/60`}
+                  onClick={() => {
+                    setAssetMenu(null);
+                    onRequestDeleteAssets(selectedEntries, (msg) =>
+                      setNotice({ kind: 'ok', text: msg })
+                    );
+                  }}
+                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-status-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg`}
                 >
-                  <WarningIcon className="w-4 h-4" />
-                  <span>Sanitize SVG</span>
+                  <TrashIcon className="w-4 h-4" />
+                  <span>Delete ({selectedEntries.length})</span>
                 </button>
-              )}
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => handleSvgPresetOrSanitize(activeMenuEntry.id, 'preset')}
-                className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
-              >
-                <AdjustmentsHorizontalIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-                <span>Apply normative vector preset</span>
-              </button>
-            </>
-          )}
 
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => handleDownloadAsset(activeMenuEntry)}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
-          >
-            <ArrowDownTrayIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-            <span>Download figure</span>
-          </button>
+                <div className="my-0.5 border-t border-border-subtle dark:border-dark-surface-muted" />
 
-          <div className="my-0.5 border-t border-border-subtle dark:border-dark-surface-muted" />
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setAssetMenu(null);
+                    setSelection(clearSelection());
+                  }}
+                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                >
+                  <CloseIcon className="w-4 h-4" />
+                  <span>Clear selection</span>
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  role="menuitem"
+                  disabled={!isProseSection}
+                  onClick={() => {
+                    setAssetMenu(null);
+                    onInsertAssets([activeMenuEntry]);
+                  }}
+                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed`}
+                >
+                  <PlusIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+                  <span>Insert at cursor</span>
+                </button>
 
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => {
-              setAssetMenu(null);
-              onRequestDeleteAsset(activeMenuEntry, (msg) =>
-                setNotice({ kind: 'ok', text: msg })
-              );
-            }}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-status-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg`}
-          >
-            <TrashIcon className="w-4 h-4" />
-            <span>Delete</span>
-          </button>
-        </div>
-      )}
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setAssetMenu(null);
+                    setInspectingId(activeMenuEntry.id);
+                  }}
+                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
+                >
+                  <EyeIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
+                  <span>Inspect</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => void handleCopyMarkdown(activeMenuEntry)}
+                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
+                >
+                  <DuplicateIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
+                  <span>Copy Markdown</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => startRename(activeMenuEntry)}
+                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
+                >
+                  <PencilIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
+                  <span>Rename</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => handleTriggerReplace(activeMenuEntry.id)}
+                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
+                >
+                  <ArrowPathIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
+                  <span>Replace figure</span>
+                </button>
+
+                {activeMenuEntry.format === 'svg' && (
+                  <>
+                    {activeMenuEntry.svgNeedsSanitize && (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => handleSvgPresetOrSanitize(activeMenuEntry.id, 'sanitize')}
+                        className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-warning-bg dark:text-dark-on-warning-bg hover:bg-light-warning-bg/70 dark:hover:bg-dark-warning-bg/60`}
+                      >
+                        <WarningIcon className="w-4 h-4" />
+                        <span>Sanitize SVG</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleSvgPresetOrSanitize(activeMenuEntry.id, 'preset')}
+                      className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
+                    >
+                      <AdjustmentsHorizontalIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+                      <span>Apply normative vector preset</span>
+                    </button>
+                  </>
+                )}
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => handleDownloadAsset(activeMenuEntry)}
+                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
+                >
+                  <ArrowDownTrayIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
+                  <span>Download figure</span>
+                </button>
+
+                <div className="my-0.5 border-t border-border-subtle dark:border-dark-surface-muted" />
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setAssetMenu(null);
+                    onRequestDeleteAsset(activeMenuEntry, (msg) =>
+                      setNotice({ kind: 'ok', text: msg })
+                    );
+                  }}
+                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-status-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg`}
+                >
+                  <TrashIcon className="w-4 h-4" />
+                  <span>Delete</span>
+                </button>
+              </>
+            )}
+          </div>
+        );
+      })()}
 
       {/* Asset Preview & Inspector Modal */}
       <AssetInspectDialog

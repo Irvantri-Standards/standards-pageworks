@@ -10,12 +10,15 @@ import {
 } from '../types/pageworks';
 import { buildCrossReferenceIndex } from '../utils/crossReferences';
 import { DocumentFlow, ExpandedA4Page, expandSectionsToA4Pages } from '../utils/markdownTable';
-import { computePreviewStageLayout } from '../utils/previewZoom';
-import { ChevronLeftIcon, ChevronRightIcon, EyeSlashIcon } from './Icons';
+import { computePreviewStageLayout, PreviewViewMode } from '../utils/previewZoom';
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  EyeSlashIcon,
+} from './Icons';
 import { A4PageFrame } from './A4PageFrame';
 import { A4SheetContent } from './A4SheetContent';
 import { PreviewZoomBar } from './PreviewZoomBar';
-import { RailTabHeader, RailTabSpec } from './RailTabHeader';
 import {
   A4_HEIGHT_PX,
   A4_WIDTH_PX,
@@ -36,20 +39,18 @@ interface A4PreviewPaneProps {
   assets?: FigureAssetMap;
   previewZoom: number;
   onChangePreviewZoom: (zoom: number) => void;
-  widthPx: number;
-  autoHide: boolean;
-  onToggleAutoHide: () => void;
-  compact?: boolean;
-  overlayOpen?: boolean;
-  onToggleOverlay?: () => void;
-  resizer?: React.ReactNode;
   /** Measured page breaks from A4FlowMeasurer. */
   flow?: DocumentFlow;
-  activeTab?: 'preview' | 'export';
-  onChangeTab?: (tab: 'preview' | 'export') => void;
-  exportCheckCount?: number;
-  exportPanel?: React.ReactNode;
 }
+
+const PREVIEW_MODE_OPTIONS: { id: PreviewViewMode; label: string }[] = [
+  { id: 'single', label: 'Single' },
+  { id: 'scroll', label: 'Scroll' },
+  { id: 'grid', label: 'Grid' },
+];
+
+const FOCUS_RING =
+  'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
 
 export function A4PreviewPane({
   sections,
@@ -64,33 +65,23 @@ export function A4PreviewPane({
   assets,
   previewZoom,
   onChangePreviewZoom,
-  widthPx,
-  autoHide,
-  onToggleAutoHide,
-  compact = false,
-  overlayOpen = false,
-  onToggleOverlay,
-  resizer,
   flow,
-  activeTab = 'preview',
-  onChangeTab,
-  exportCheckCount = 0,
-  exportPanel,
 }: A4PreviewPaneProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
-  const [viewportWidth, setViewportWidth] = useState(320);
-  const [hoverOpen, setHoverOpen] = useState(false);
+  const [viewportWidth, setViewportWidth] = useState(360);
+  const [previewMode, setPreviewMode] = useState<PreviewViewMode>('single');
+  const [zoomBarOpen, setZoomBarOpen] = useState(false);
+  const [focusedPageKey, setFocusedPageKey] = useState<string | null>(null);
 
   useEffect(() => {
-    if (activeTab !== 'preview') return;
     const el = viewportRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
-    const update = () => setViewportWidth(el.clientWidth || 320);
+    const update = () => setViewportWidth(el.clientWidth || 360);
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [widthPx, autoHide, compact, overlayOpen, activeTab]);
+  }, []);
 
   const isSectionIncluded = (sec: DocumentSection) => {
     if (sec.type === 'distribution') return distIncludePdf;
@@ -124,12 +115,45 @@ export function A4PreviewPane({
     [expandedPages, activeId]
   );
   const totalPrintablePages = expandedPages.length;
-  const pagePosLabel =
-    activeExpandedPages.length > 1
-      ? `${activeExpandedPages[0].pageNum}–${activeExpandedPages[activeExpandedPages.length - 1].pageNum}/${totalPrintablePages}`
-      : activeExpandedPages.length === 1
-        ? `${activeExpandedPages[0].pageNum}/${totalPrintablePages}`
-        : `—/${totalPrintablePages}`;
+
+  useEffect(() => {
+    const current = expandedPages.find((p) => p.pageKey === focusedPageKey);
+    if (!current || current.sec.id !== activeId) {
+      setFocusedPageKey(activeExpandedPages[0]?.pageKey ?? expandedPages[0]?.pageKey ?? null);
+    }
+  }, [activeId, activeExpandedPages, expandedPages, focusedPageKey]);
+
+  const currentSingleIndex = useMemo(() => {
+    if (expandedPages.length === 0) return -1;
+    const idx = expandedPages.findIndex((p) => p.pageKey === focusedPageKey);
+    if (idx !== -1) return idx;
+    if (activeExpandedPages.length > 0) {
+      const firstActive = expandedPages.findIndex(
+        (p) => p.pageKey === activeExpandedPages[0].pageKey
+      );
+      if (firstActive !== -1) return firstActive;
+    }
+    return 0;
+  }, [expandedPages, focusedPageKey, activeExpandedPages]);
+
+  const currentSinglePage =
+    currentSingleIndex >= 0 ? expandedPages[currentSingleIndex] : undefined;
+
+  const pagePosLabel = useMemo(() => {
+    if (totalPrintablePages === 0) return '0 pages';
+    if (previewMode === 'single' && currentSinglePage) {
+      return `Page ${currentSinglePage.pageNum} of ${totalPrintablePages}`;
+    }
+    if (activeExpandedPages.length > 1) {
+      return `Pages ${activeExpandedPages[0].pageNum}–${
+        activeExpandedPages[activeExpandedPages.length - 1].pageNum
+      } of ${totalPrintablePages}`;
+    }
+    if (activeExpandedPages.length === 1) {
+      return `Page ${activeExpandedPages[0].pageNum} of ${totalPrintablePages}`;
+    }
+    return `Excluded · ${totalPrintablePages} pp`;
+  }, [previewMode, currentSinglePage, activeExpandedPages, totalPrintablePages]);
 
   const previewLayout = useMemo(
     () =>
@@ -138,13 +162,15 @@ export function A4PreviewPane({
         baseWidth: A4_WIDTH_PX,
         baseHeight: A4_HEIGHT_PX,
         zoom: previewZoom,
+        paddingPx: 40,
+        mode: previewMode,
       }),
-    [viewportWidth, previewZoom]
+    [viewportWidth, previewZoom, previewMode]
   );
-  const { isSpread, scale, scaledW, scaledH } = previewLayout;
+  const { isSpread, scale, scaledW, scaledH, scalePercent } = previewLayout;
 
   useEffect(() => {
-    if (activeTab !== 'preview') return;
+    if (previewMode === 'single') return;
     const container = viewportRef.current;
     if (!container) return;
     const stages = container.querySelectorAll<HTMLElement>('[data-preview-sec]');
@@ -154,7 +180,18 @@ export function A4PreviewPane({
         break;
       }
     }
-  }, [activeId, activeTab, isSpread]);
+  }, [activeId, isSpread, previewMode]);
+
+  const stepSinglePage = (delta: -1 | 1) => {
+    if (expandedPages.length === 0) return;
+    const nextIdx = Math.max(0, Math.min(expandedPages.length - 1, currentSingleIndex + delta));
+    const target = expandedPages[nextIdx];
+    if (!target) return;
+    setFocusedPageKey(target.pageKey);
+    if (target.sec.id !== activeId) {
+      onSelectSection(target.sec.id);
+    }
+  };
 
   const covVer = coverDisplay(cover, 'cov-version');
   const covStatus = (cover['cov-status'] || 'Draft').trim();
@@ -167,6 +204,7 @@ export function A4PreviewPane({
   ) => {
     const { sec, pageNum, pageKey, slice } = page;
     const isActive = sec.id === activeId;
+    const showActiveRing = interactive && isActive && previewMode !== 'single';
     return (
       <div
         key={pageKey}
@@ -174,21 +212,33 @@ export function A4PreviewPane({
         data-preview-page={pageNum}
         role={interactive ? 'button' : undefined}
         tabIndex={interactive ? 0 : undefined}
-        onClick={interactive ? () => onSelectSection(sec.id) : undefined}
+        onClick={
+          interactive
+            ? () => {
+                setFocusedPageKey(pageKey);
+                onSelectSection(sec.id);
+              }
+            : undefined
+        }
         onKeyDown={
           interactive
             ? (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
+                  setFocusedPageKey(pageKey);
                   onSelectSection(sec.id);
                 }
               }
             : undefined
         }
         style={{ width: `${scaledW}px`, height: `${scaledH}px` }}
-        className={`a4-stage relative shrink-0 overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.10)] rounded-sm ${
+        className={`a4-stage relative shrink-0 overflow-hidden bg-light-surface shadow-[0_1px_3px_rgba(15,23,42,0.06),0_12px_32px_rgba(15,23,42,0.09)] rounded-[2px] ${
           interactive ? 'cursor-pointer' : ''
-        } ${interactive && isActive ? 'ring-2 ring-light-primary dark:ring-dark-primary' : ''}`}
+        } ${
+          showActiveRing
+            ? 'ring-2 ring-light-primary dark:ring-dark-primary'
+            : 'ring-1 ring-black/5 dark:ring-white/10'
+        }`}
       >
         <A4PageFrame
           role={getPageRole(sec)}
@@ -221,193 +271,142 @@ export function A4PreviewPane({
     );
   };
 
-  const isOverlayMode = compact || autoHide;
-  const isShown = compact ? overlayOpen : !autoHide || hoverOpen;
-  const handleToggleButton = () => {
-    setHoverOpen(false);
-    if (compact) {
-      onToggleOverlay?.();
-    } else {
-      onToggleAutoHide();
-    }
-  };
-
-  const hasRailTabs = Boolean(onChangeTab && exportPanel);
-  const rightRailTabs = useMemo<[RailTabSpec, RailTabSpec]>(
-    () => [
-      {
-        id: 'preview',
-        buttonId: 'btn-pages-tab-preview',
-        panelId: 'pw-pages-panel-preview',
-        label: 'Preview',
-        badge: pagePosLabel,
-        badgeId: 'status-page-pos',
-        badgeTone: 'neutral',
-        title:
-          activeExpandedPages.length > 0
-            ? `Page ${pagePosLabel.split('/')[0]} of ${totalPrintablePages}`
-            : `Excluded from PDF (${totalPrintablePages} printable pages)`,
-      },
-      {
-        id: 'export',
-        buttonId: 'btn-pages-tab-export',
-        panelId: 'pw-doc-export-panel',
-        label: 'Export',
-        badge: exportCheckCount > 0 ? exportCheckCount : undefined,
-        badgeId: 'pages-export-check-count',
-        badgeTone: 'warning',
-        title:
-          exportCheckCount > 0
-            ? `Export — ${exportCheckCount} check${exportCheckCount === 1 ? '' : 's'} remaining`
-            : 'Export & preflight',
-      },
-    ],
-    [pagePosLabel, activeExpandedPages.length, totalPrintablePages, exportCheckCount]
-  );
+  const renderedPages =
+    previewMode === 'single'
+      ? currentSinglePage
+        ? [currentSinglePage]
+        : []
+      : expandedPages;
 
   return (
-    <aside
-      id="pages-rail"
-      aria-label={hasRailTabs ? 'Preview and export panel' : 'Preview panel'}
-      onMouseLeave={() => {
-        if (!compact && autoHide) setHoverOpen(false);
-      }}
-      style={{ width: `${widthPx}px` }}
-      className={`chrome-rail shrink-0 max-w-[88vw] bg-light-surface dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
-        isOverlayMode
-          ? `absolute inset-y-0 right-0 z-30 shadow-[-12px_0_32px_rgba(15,23,42,0.14)] ${
-              isShown ? 'translate-x-0' : 'translate-x-full'
-            }`
-          : 'relative'
-      }`}
+    <div
+      id="pw-pages-panel-preview"
+      role="tabpanel"
+      aria-labelledby="btn-pages-tab-preview"
+      className="flex-1 min-h-0 flex flex-col"
     >
-      {!compact && autoHide && (
-        <div
-          aria-hidden="true"
-          onMouseEnter={() => setHoverOpen(true)}
-          className="absolute inset-y-0 right-full w-4 z-20"
-        />
-      )}
-
-      <button
-        id="btn-toggle-pages"
-        type="button"
-        onClick={handleToggleButton}
-        aria-label={
-          compact
-            ? overlayOpen
-              ? 'Hide preview and export panel'
-              : 'Show preview and export panel'
-            : autoHide
-              ? 'Pin preview and export panel'
-              : 'Auto-hide preview and export panel'
-        }
-        aria-pressed={compact ? overlayOpen : autoHide}
-        title={
-          compact
-            ? overlayOpen
-              ? 'Hide preview and export panel'
-              : 'Show preview and export panel'
-            : autoHide
-              ? 'Pin preview and export panel'
-              : 'Auto-hide preview and export panel'
-        }
-        className={`absolute right-full top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-5 h-10 rounded-l-md border border-r-0 border-border-subtle dark:border-dark-surface-muted shadow-action focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ${
-          isOverlayMode && !isShown
-            ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-            : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
-        }`}
-      >
-        {isShown ? (
-          <ChevronRightIcon className="w-3.5 h-3.5" />
-        ) : (
-          <ChevronLeftIcon className="w-3.5 h-3.5" />
-        )}
-      </button>
-
-      {!isOverlayMode && resizer}
-
-      {hasRailTabs && onChangeTab ? (
-        <RailTabHeader
-          tabs={rightRailTabs}
-          activeTab={activeTab}
-          onChangeTab={(id) => onChangeTab(id as 'preview' | 'export')}
-          ariaLabel="Sidebar panels"
-          dropdownTriggerId="btn-pages-tab-menu"
-          dropdownAlign="end"
-          widthHint={widthPx}
-          compact={compact}
-        />
-      ) : (
-        <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+      {/* Preview Stage Controls */}
+      <div className="shrink-0 h-9 mt-space-1 px-space-4 flex items-center justify-between gap-space-2">
+        <div className="flex items-center gap-space-1 min-w-0">
+          {previewMode === 'single' && totalPrintablePages > 1 && (
+            <button
+              type="button"
+              disabled={currentSingleIndex <= 0}
+              onClick={() => stepSinglePage(-1)}
+              aria-label="Previous page"
+              title="Previous page"
+              className={`${FOCUS_RING} inline-flex items-center justify-center w-6 h-6 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep disabled:opacity-35 disabled:cursor-not-allowed transition-colors duration-state-change cursor-pointer`}
+            >
+              <ChevronLeftIcon className="w-3.5 h-3.5" />
+            </button>
+          )}
           <span
             id="status-page-pos"
             title={
               activeExpandedPages.length > 0
-                ? `Page ${pagePosLabel.split('/')[0]} of ${totalPrintablePages}`
+                ? pagePosLabel
                 : `Excluded from PDF (${totalPrintablePages} printable pages)`
             }
-            className="pl-space-2 text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+            className="text-[11px] font-medium text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap truncate"
           >
             {pagePosLabel}
           </span>
-          <span className="pr-space-2 text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
-            Page preview
-          </span>
-        </div>
-      )}
-
-      {hasRailTabs && activeTab === 'export' ? (
-        exportPanel
-      ) : (
-        <div
-          id="pw-pages-panel-preview"
-          role={hasRailTabs ? 'tabpanel' : undefined}
-          aria-labelledby={hasRailTabs ? 'btn-pages-tab-preview' : undefined}
-          className="flex-1 min-h-0 flex flex-col"
-        >
-          <PreviewZoomBar
-            zoom={previewZoom}
-            onChangeZoom={onChangePreviewZoom}
-            idPrefix="preview"
-          />
-
-          {activeSec && !isSectionIncluded(activeSec) && (
-            <div
-              role="status"
-              className="shrink-0 px-space-3 py-space-2 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center gap-space-2 text-[12px] leading-[17px] text-text-muted dark:text-dark-on-surface-muted"
+          {previewMode === 'single' && totalPrintablePages > 1 && (
+            <button
+              type="button"
+              disabled={currentSingleIndex >= totalPrintablePages - 1}
+              onClick={() => stepSinglePage(1)}
+              aria-label="Next page"
+              title="Next page"
+              className={`${FOCUS_RING} inline-flex items-center justify-center w-6 h-6 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep disabled:opacity-35 disabled:cursor-not-allowed transition-colors duration-state-change cursor-pointer`}
             >
-              <EyeSlashIcon className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">{activeSec.label} is excluded from PDF</span>
-            </div>
+              <ChevronRightIcon className="w-3.5 h-3.5" />
+            </button>
           )}
+        </div>
 
-          <div className="flex-1 min-h-0 p-space-3 bg-light-surface dark:bg-dark-surface flex flex-col">
-            <div
-              id="preview-viewport"
-              ref={viewportRef}
-              tabIndex={0}
-              role="region"
-              aria-label="Page preview"
-              data-preview-layout={isSpread ? 'spread' : 'scroll'}
-              className="flex-1 min-h-0 overflow-auto rounded-md bg-light-surface-muted dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted p-space-3 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[-2px]"
-            >
-              <div
-                className={
-                  isSpread
-                    ? 'w-full grid grid-cols-2 items-start justify-items-center gap-space-3'
-                    : 'w-fit min-w-full flex flex-col items-center gap-space-4'
-                }
+        <div
+          role="group"
+          aria-label="Preview view mode"
+          className="inline-flex items-center p-[2px] rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0"
+        >
+          {PREVIEW_MODE_OPTIONS.map((opt) => {
+            const selected = previewMode === opt.id;
+            return (
+              <button
+                key={opt.id}
+                id={`btn-preview-mode-${opt.id}`}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setPreviewMode(opt.id)}
+                className={`${FOCUS_RING} px-space-2 py-[3px] rounded-sm text-[11px] font-medium transition-colors duration-state-change cursor-pointer ${
+                  selected
+                    ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary font-semibold'
+                    : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
+                }`}
               >
-                {expandedPages.map((page) =>
-                  renderStage(page, totalPrintablePages, true)
-                )}
-              </div>
-            </div>
-          </div>
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          id="btn-preview-zoom-toggle"
+          type="button"
+          aria-expanded={zoomBarOpen}
+          aria-label={`Preview zoom ${scalePercent}%. Toggle zoom controls`}
+          title={zoomBarOpen ? 'Hide zoom controls' : 'Adjust preview zoom'}
+          onClick={() => setZoomBarOpen((prev) => !prev)}
+          className={`${FOCUS_RING} min-w-[38px] px-space-2 py-space-1 rounded-sm font-code text-[11px] tabular-nums transition-colors duration-state-change cursor-pointer ${
+            zoomBarOpen
+              ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+              : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
+          }`}
+        >
+          {scalePercent}%
+        </button>
+      </div>
+
+      {zoomBarOpen && (
+        <PreviewZoomBar
+          zoom={previewZoom}
+          onChangeZoom={onChangePreviewZoom}
+          idPrefix="preview"
+        />
+      )}
+
+      {activeSec && !isSectionIncluded(activeSec) && (
+        <div
+          role="status"
+          className="shrink-0 mx-space-4 mt-space-2 px-space-3 py-space-2 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted flex items-center gap-space-2 text-[12px] leading-[17px] text-text-muted dark:text-dark-on-surface-muted"
+        >
+          <EyeSlashIcon className="w-3.5 h-3.5 shrink-0" />
+          <span className="truncate">{activeSec.label} is excluded from PDF</span>
         </div>
       )}
-    </aside>
+
+      <div
+        id="preview-viewport"
+        ref={viewportRef}
+        tabIndex={0}
+        role="region"
+        aria-label="Page preview"
+        data-preview-layout={previewMode === 'grid' ? 'spread' : previewMode}
+        className="flex-1 min-h-0 overflow-auto px-space-4 pb-space-6 pt-space-3 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[-2px]"
+      >
+        <div
+          className={
+            isSpread
+              ? 'w-full grid grid-cols-2 items-start justify-items-center gap-space-3'
+              : 'w-fit min-w-full flex flex-col items-center gap-space-5'
+          }
+        >
+          {renderedPages.map((page) =>
+            renderStage(page, totalPrintablePages, true)
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
-

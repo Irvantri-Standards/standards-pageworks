@@ -563,19 +563,35 @@ html[data-theme="irvantri"] #workspace-library-surface thead {
   background-color: var(--is-color-bg-muted);
 }
 
-html[data-theme="irvantri"] .chrome-bar {
+html[data-theme="irvantri"] .chrome-bar,
+html[data-theme="irvantri"] .editor-compact-header {
   background-color: var(--is-color-bg-tint);
   color: var(--is-color-brand-deep);
   border-color: var(--is-color-border-default);
 }
 
-html[data-theme="irvantri"] .chrome-bar .text-light-deep,
-html[data-theme="irvantri"] .chrome-bar button:not([data-primary-action="true"]) {
+html[data-theme="irvantri"] .editor-sidebar-header {
   color: var(--is-color-brand-deep);
 }
 
-html[data-theme="irvantri"] .chrome-bar button:not([data-primary-action="true"]):hover {
+html[data-theme="irvantri"] .chrome-bar .text-light-deep,
+html[data-theme="irvantri"] .chrome-bar button:not([data-primary-action="true"]),
+html[data-theme="irvantri"] .editor-sidebar-header .text-light-deep,
+html[data-theme="irvantri"] .editor-sidebar-header button:not([data-primary-action="true"]),
+html[data-theme="irvantri"] .editor-compact-header .text-light-deep,
+html[data-theme="irvantri"] .editor-compact-header button:not([data-primary-action="true"]) {
+  color: var(--is-color-brand-deep);
+}
+
+html[data-theme="irvantri"] .chrome-bar button:not([data-primary-action="true"]):hover,
+html[data-theme="irvantri"] .editor-sidebar-header button:not([data-primary-action="true"]):hover,
+html[data-theme="irvantri"] .editor-compact-header button:not([data-primary-action="true"]):hover {
   background-color: color-mix(in oklab, var(--is-color-brand-primary) 8%, transparent);
+}
+
+html[data-theme="irvantri"] .editor-collapsed-dock {
+  background-color: var(--is-color-bg-tint);
+  border-color: var(--is-color-border-default);
 }
 
 html[data-theme="irvantri"] #topbar-version-badge,
@@ -615,8 +631,18 @@ html[data-theme="irvantri"] .chrome-rail {
   border-color: var(--is-color-border-subtle);
 }
 
-html[data-theme="irvantri"] #writing-surface {
+html[data-theme="irvantri"] #left-sidebar,
+html[data-theme="irvantri"] #rail-drawer,
+html[data-theme="irvantri"] #outline-rail,
+html[data-theme="irvantri"] #slide-outline-rail,
+html[data-theme="irvantri"] #right-sidebar,
+html[data-theme="irvantri"] #pages-rail,
+html[data-theme="irvantri"] #slide-preview-rail {
   background-color: var(--is-color-bg-canvas);
+}
+
+html[data-theme="irvantri"] #writing-surface {
+  background-color: var(--is-color-bg-surface);
 }
 
 html[data-theme="irvantri"] #writing-surface .bg-light-surface {
@@ -628,9 +654,8 @@ html[data-theme="irvantri"] .chrome-rail .bg-light-surface-tint {
   color: var(--is-color-brand-primary);
 }
 
-html[data-theme="irvantri"] .chrome-rail #btn-add-section {
-  background-color: var(--is-color-bg-surface);
-  border-color: var(--is-input-border);
+html[data-theme="irvantri"] .chrome-rail #btn-add-section,
+html[data-theme="irvantri"] .chrome-rail #btn-add-slide {
   color: var(--is-color-brand-primary);
 }
 

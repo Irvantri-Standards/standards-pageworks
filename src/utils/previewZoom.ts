@@ -39,11 +39,14 @@ export function formatPreviewZoomLabel(zoom: number): string {
   return `${Math.round(clamped * 100)}%`;
 }
 
+export type PreviewViewMode = 'single' | 'scroll' | 'grid';
+
 export interface PreviewStageLayoutInput {
   viewportWidth: number;
   baseWidth: number;
   baseHeight: number;
   zoom: number;
+  mode?: PreviewViewMode;
   paddingPx?: number;
   spreadGapPx?: number;
   minAvailableWidth?: number;
@@ -51,11 +54,13 @@ export interface PreviewStageLayoutInput {
 
 export interface PreviewStageLayout {
   zoom: number;
+  mode: PreviewViewMode;
   isSpread: boolean;
   cols: 1 | 2;
   scale: number;
   scaledW: number;
   scaledH: number;
+  scalePercent: number;
   label: string;
 }
 
@@ -64,23 +69,27 @@ export function computePreviewStageLayout({
   baseWidth,
   baseHeight,
   zoom,
+  mode,
   paddingPx = 28,
   spreadGapPx = 12,
   minAvailableWidth = 160,
 }: PreviewStageLayoutInput): PreviewStageLayout {
   const clampedZoom = clampPreviewZoom(zoom);
-  const spread = isSpreadZoom(clampedZoom);
+  const spread = mode ? mode === 'grid' : isSpreadZoom(clampedZoom);
+  const resolvedMode: PreviewViewMode = mode ?? (spread ? 'grid' : 'scroll');
   const availableW = Math.max(minAvailableWidth, viewportWidth - paddingPx);
   const cols: 1 | 2 = spread ? 2 : 1;
   const targetWidth = spread ? (availableW - spreadGapPx) / 2 : availableW * clampedZoom;
   const scale = targetWidth / baseWidth;
   return {
     zoom: clampedZoom,
+    mode: resolvedMode,
     isSpread: spread,
     cols,
     scale,
     scaledW: Math.round(baseWidth * scale),
     scaledH: Math.round(baseHeight * scale),
+    scalePercent: Math.max(1, Math.round(scale * 100)),
     label: formatPreviewZoomLabel(clampedZoom),
   };
 }

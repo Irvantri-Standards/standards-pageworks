@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   resolveDualControlModes,
+  resolveEditorChromeState,
   resolveSingleControlMode,
   shouldShowTopBarExport,
 } from './responsiveControl';
@@ -119,5 +120,47 @@ test('shouldShowTopBarExport hides trigger when desktop right rail is pinned and
   assert.equal(shouldShowTopBarExport({ compact: false, rightAutoHide: true }), true);
   assert.equal(shouldShowTopBarExport({ compact: true, rightAutoHide: false }), true);
   assert.equal(shouldShowTopBarExport({ compact: true, rightAutoHide: true }), true);
+});
+
+test('resolveEditorChromeState keeps zero top chrome on pinned desktop and enables dock/quick-export when auto-hidden', () => {
+  assert.deepEqual(
+    resolveEditorChromeState({ compact: false, leftAutoHide: false, rightAutoHide: false }),
+    {
+      showCollapsedLeftDock: false,
+      showCompactHeader: false,
+      showQuickExportInLeftChrome: false,
+      showRightEdgeCheckBadge: false,
+    }
+  );
+
+  assert.deepEqual(
+    resolveEditorChromeState({ compact: false, leftAutoHide: true, rightAutoHide: false }),
+    {
+      showCollapsedLeftDock: true,
+      showCompactHeader: false,
+      showQuickExportInLeftChrome: false,
+      showRightEdgeCheckBadge: false,
+    }
+  );
+
+  assert.deepEqual(
+    resolveEditorChromeState({ compact: false, leftAutoHide: true, rightAutoHide: true }),
+    {
+      showCollapsedLeftDock: true,
+      showCompactHeader: false,
+      showQuickExportInLeftChrome: true,
+      showRightEdgeCheckBadge: true,
+    }
+  );
+
+  assert.deepEqual(
+    resolveEditorChromeState({ compact: true, leftAutoHide: true, rightAutoHide: true }),
+    {
+      showCollapsedLeftDock: false,
+      showCompactHeader: true,
+      showQuickExportInLeftChrome: false,
+      showRightEdgeCheckBadge: false,
+    }
+  );
 });
 
