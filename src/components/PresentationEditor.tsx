@@ -938,7 +938,7 @@ export function PresentationEditor({
             }
             activeTab={rightRailTab}
             onChangeTab={(id) => setRightRailTab(id as 'preview' | 'export')}
-            ariaLabel="Right panel views"
+            ariaLabel="Sidebar panels"
             dropdownTriggerId="btn-deck-tab-menu"
             dropdownAlign="end"
             widthHint={rightWidth}
@@ -1100,7 +1100,7 @@ export function PresentationEditor({
                   }}
                   className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 md:min-h-[30px] px-space-3 py-1.5 rounded-sm flex items-center justify-between gap-space-3 text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
                 >
-                  <span className="text-body-md truncate">Open Export &amp; preflight</span>
+                  <span className="text-body-md truncate">Open export &amp; preflight</span>
                   <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted shrink-0">
                     Export
                   </span>

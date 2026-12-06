@@ -332,7 +332,7 @@ export function A4PreviewPane({
           tabs={rightRailTabs}
           activeTab={activeTab}
           onChangeTab={(id) => onChangeTab(id as 'preview' | 'export')}
-          ariaLabel="Right panel views"
+          ariaLabel="Sidebar panels"
           dropdownTriggerId="btn-pages-tab-menu"
           dropdownAlign="end"
           widthHint={widthPx}

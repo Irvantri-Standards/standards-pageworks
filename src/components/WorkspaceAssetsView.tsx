@@ -366,7 +366,7 @@ export function WorkspaceAssetsView({
     if (!currentUri) return;
     const decoded = decodeSvgDataUri(currentUri);
     if (!decoded) {
-      setDialogNotice({ kind: 'err', text: `"${assetId}" is not a readable SVG file.` });
+      setDialogNotice({ kind: 'err', text: `"${assetId}" is not a readable SVG figure.` });
       return;
     }
     const result = mode === 'preset' ? applyDiagramPreset(decoded) : sanitizeDiagramSvg(decoded);
@@ -382,8 +382,8 @@ export function WorkspaceAssetsView({
     const msg =
       mode === 'preset'
         ? summary
-          ? `Diagram preset applied to "${assetId}" (removed ${summary}).`
-          : `Diagram preset applied to "${assetId}".`
+          ? `Normative vector preset applied to "${assetId}" (removed ${summary}).`
+          : `Normative vector preset applied to "${assetId}".`
         : summary
           ? `Sanitized "${assetId}" (removed ${summary}).`
           : `"${assetId}" is already compliant with E05 §5.6.4.`;
@@ -396,7 +396,7 @@ export function WorkspaceAssetsView({
 
     const entry = assetIndex.entries.find((e) => e.id === assetId);
     if (entry && entry.approvedDocCount > 0 && nextUri !== currentUri) {
-      const actionLabel = mode === 'preset' ? 'Apply diagram preset' : 'Sanitize SVG';
+      const actionLabel = mode === 'preset' ? 'Apply normative vector preset' : 'Sanitize SVG';
       onRequestConfirm({
         title: `${actionLabel} in Approved folio`,
         message: `"${assetId}" is referenced in ${entry.approvedDocCount} Approved ${entry.approvedDocCount === 1 ? 'folio' : 'folios'} (${formatDocUsageList(entry)}). Updating this SVG modifies it everywhere it is referenced.`,

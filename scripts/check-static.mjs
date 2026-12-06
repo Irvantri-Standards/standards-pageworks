@@ -119,6 +119,9 @@ const RETIRED_UI_TERMS = [
   'Untitled Formal Document',
   'Untitled 16:9 Presentation',
   'Untitled Slide',
+  'Apply diagram preset',
+  'open checks',
+  'Effective Date',
 ];
 const RETIRED_UI_REGEX = new RegExp(
   `(?<![A-Za-z0-9_])(${RETIRED_UI_TERMS.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-z0-9_])`,
@@ -493,7 +496,7 @@ let docParityIssues = 0;
   }
 }
 
-// 11. Optional gzipped JS budgets (#47): initial entry in total, each lazy chunk on its own
+// 12. Optional gzipped JS budgets (#47): initial entry in total, each lazy chunk on its own
 let checkedChunks = 0;
 let entryGzipBytes = 0;
 if (CHECK_DIST) {

@@ -520,9 +520,12 @@ export function WorkspaceHome({
     const payload = item.draft
       ? buildDraftExportPayload(item.draft, item.draft.backpageSettings, workspaceAssets)
       : item.presentation || item;
-    const stem = sanitizeFilenamePart(item.code || item.title, 'document');
+    const stem = sanitizeFilenamePart(
+      item.code || item.title,
+      item.mode === '16:9 Presentation' ? 'deck' : 'document'
+    );
     downloadJsonFile(payload, `${stem}.pageworks.json`);
-    showNotice(`Saved "${stem}.pageworks.json".`);
+    showNotice(`Exported "${stem}.pageworks.json".`);
   };
 
   const handleExportSelectedJson = () => handleExportItemsJson(selectedItems);

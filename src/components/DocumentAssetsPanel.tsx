@@ -1065,7 +1065,7 @@ export function DocumentAssetsPanel({
                 <div className="flex flex-wrap items-center gap-1">
                   {entry.isRaster && (
                     <span
-                      title="Raster PNG/JPEG blocks Press PDF export (E05 §5.6.2)"
+                      title="Raster PNG/JPEG blocks press PDF export (E05 §5.6.2)"
                       className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-[11px] leading-tight whitespace-nowrap text-light-on-warning-bg dark:text-dark-on-warning-bg"
                     >
                       Digital only

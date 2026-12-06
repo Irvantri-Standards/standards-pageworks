@@ -191,13 +191,13 @@ export function AssetInspectDialog({
                 <div className="flex items-start gap-1.5 text-body-md text-light-on-warning-bg dark:text-dark-on-warning-bg">
                   <WarningIcon className="w-4 h-4 text-status-warning shrink-0 mt-0.5" />
                   <span>
-                    Digital only — raster PNG/JPEG blocks Press PDF export (E05 §5.6.2). Replace with an SVG to unblock.
+                    Digital only — raster PNG/JPEG blocks press PDF export (E05 §5.6.2). Replace with an SVG to unblock.
                   </span>
                 </div>
               ) : (
                 <div className="flex items-start gap-1.5 text-body-md text-light-on-surface dark:text-dark-on-surface">
                   <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0 mt-0.5" />
-                  <span>Vector SVG ready for both Digital and Press PDF output.</span>
+                  <span>Vector SVG ready for both digital and press PDF output.</span>
                 </div>
               )}
             </div>
@@ -309,7 +309,7 @@ export function AssetInspectDialog({
                 className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint transition-colors duration-state-change`}
               >
                 <AdjustmentsHorizontalIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-                <span>Apply diagram preset</span>
+                <span>Apply normative vector preset</span>
               </button>
             </div>
           )}

@@ -23,7 +23,7 @@ export function WorkspaceNewMenu({ align, onClose, onCreateNew, onLoadSample }: 
           : align === 'left'
             ? 'left-0'
             : 'left-1/2 -translate-x-1/2'
-      } top-full mt-1 w-80 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 z-40 flex flex-col gap-0.5 text-left`}
+      } top-full mt-1 w-80 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 z-40 flex flex-col gap-0.5 text-left`}
     >
       <p className="px-space-2 pt-space-1 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
         Create new

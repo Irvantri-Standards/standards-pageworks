@@ -125,7 +125,7 @@ export function CommandPaletteDialog({
     const actions: Omit<PaletteEntry, 'group'>[] = [
       {
         id: 'act:export',
-        label: 'Open Export & preflight',
+        label: 'Open export & preflight',
         badge: 'Export',
         keywords: 'export pdf print checks preflight',
         run: onOpenExport,

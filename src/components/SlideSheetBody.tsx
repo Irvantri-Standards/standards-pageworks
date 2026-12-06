@@ -29,7 +29,7 @@ export function SlideSheetBody({
           </p>
         )}
         <div className="pt-space-4 flex items-center gap-space-6 text-body-md text-text-muted font-code">
-          <span>Owner: {deck.owner || 'Unassigned'}</span>
+          <span>Owner: {deck.owner || '—'}</span>
           <span>Issue date: {deck.date}</span>
           <span>Status: {deck.status}</span>
         </div>
