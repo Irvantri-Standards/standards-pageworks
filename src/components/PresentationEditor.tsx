@@ -18,6 +18,7 @@ import {
   computePreviewStageLayout,
   PREVIEW_ZOOM_DEFAULT,
 } from '../utils/previewZoom';
+import { shouldShowTopBarExport } from '../utils/responsiveControl';
 import { getThemeTooltip } from '../utils/theme';
 import { useCompactViewport } from '../hooks/useCompactViewport';
 import { CustomSelect } from './CustomSelect';
@@ -33,9 +34,13 @@ import {
   ThemeIcon,
   WarningIcon,
 } from './Icons';
-import { PresentationExportDialog } from './PresentationExportDialog';
+import {
+  PresentationExportPanel,
+  PresentationPrintRoot,
+} from './PresentationExportPanel';
 import { PresentationOutlineRail, SlideMenuAction } from './PresentationOutlineRail';
 import { PreviewZoomBar } from './PreviewZoomBar';
+import { RailTabHeader, RailTabSpec } from './RailTabHeader';
 import { SlideSheetFrame } from './SlideSheetFrame';
 import { StatusBadge } from './StatusBadge';
 
@@ -78,7 +83,7 @@ export function PresentationEditor({
   const [deck, setDeck] = useState<PresentationDraft>(initialDeck);
   const [deckSettingsOpen, setDeckSettingsOpen] = useState(false);
   const [checksExpanded, setChecksExpanded] = useState(true);
-  const [exportOpen, setExportOpen] = useState(false);
+  const [rightRailTab, setRightRailTab] = useState<'preview' | 'export'>('preview');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState('');
   const [leftWidth, setLeftWidth] = useState(248);
@@ -116,6 +121,7 @@ export function PresentationEditor({
   }, [deck, onUpdateLibraryItems]);
 
   useEffect(() => {
+    if (rightRailTab !== 'preview') return;
     const el = previewViewportRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
     const update = () => setPreviewWidth(el.clientWidth || 420);
@@ -123,7 +129,7 @@ export function PresentationEditor({
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [rightWidth, rightAutoHide, isCompact, compactDrawer]);
+  }, [rightWidth, rightAutoHide, isCompact, compactDrawer, rightRailTab]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -230,6 +236,7 @@ export function PresentationEditor({
   } = slidePreviewLayout;
 
   useEffect(() => {
+    if (rightRailTab !== 'preview') return;
     const container = previewViewportRef.current;
     if (!container) return;
     const stages = container.querySelectorAll<HTMLElement>('[data-preview-slide]');
@@ -239,7 +246,7 @@ export function PresentationEditor({
         break;
       }
     }
-  }, [deck.activeSlideId, isSlideSpread]);
+  }, [deck.activeSlideId, rightRailTab, isSlideSpread]);
 
   const handleAddSlide = () => {
     const newId = `slide-${Date.now().toString(36)}`;
@@ -439,19 +446,33 @@ export function PresentationEditor({
             <ThemeIcon mode={themeMode} />
           </button>
 
-          <button
-            type="button"
-            data-primary-action="true"
-            onClick={() => setExportOpen(true)}
-            className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-action hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
-          >
-            <span className="text-label-lg">Export</span>
-            {allIssues.length > 0 && (
-              <span className="inline-flex items-center justify-center px-space-2 py-0.5 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/85 dark:text-dark-primary font-semibold text-label-sm tabular-nums">
-                {allIssues.length}
-              </span>
-            )}
-          </button>
+          {shouldShowTopBarExport({ compact: isCompact, rightAutoHide }) && (
+            <button
+              id="btn-open-deck-export"
+              type="button"
+              data-primary-action="true"
+              onClick={() => {
+                if (isCompact && compactDrawer === 'preview' && rightRailTab === 'export') {
+                  setCompactDrawer('none');
+                  return;
+                }
+                setRightRailTab('export');
+                if (isCompact) {
+                  setCompactDrawer('preview');
+                } else if (rightAutoHide) {
+                  setRightAutoHide(false);
+                }
+              }}
+              className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-action hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
+            >
+              <span className="text-label-lg">Export</span>
+              {allIssues.length > 0 && (
+                <span className="inline-flex items-center justify-center px-space-2 py-0.5 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/85 dark:text-dark-primary font-semibold text-label-sm tabular-nums">
+                  {allIssues.length}
+                </span>
+              )}
+            </button>
+          )}
         </div>
       </header>
 
@@ -755,15 +776,15 @@ export function PresentationEditor({
           )}
         </main>
 
-        {/* Right Live 16:9 Slide Preview Rail */}
+        {/* Right Live 16:9 Slide Preview & Export Rail */}
         <aside
           id="slide-preview-rail"
-          aria-label="Live 16:9 slide preview"
+          aria-label="Live 16:9 slide preview and export"
           onMouseLeave={() => {
             if (!isCompact && rightAutoHide) setRightHoverOpen(false);
           }}
           style={{ width: `${rightWidth}px` }}
-          className={`chrome-rail shrink-0 max-w-[88vw] bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
+          className={`chrome-rail shrink-0 max-w-[88vw] bg-light-surface dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
             isCompact || rightAutoHide
               ? `absolute inset-y-0 right-0 z-30 shadow-[-12px_0_32px_rgba(15,23,42,0.14)] ${
                   (isCompact ? compactDrawer === 'preview' : !rightAutoHide || rightHoverOpen)
@@ -852,83 +873,127 @@ export function PresentationEditor({
               <ChevronLeftIcon className="w-3.5 h-3.5" />
             )}
           </button>
-          <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
-            <span
-              id="status-slide-pos"
-              title={`Slide ${activeSlide.num} of ${deck.slides.length}`}
-              className="pl-space-2 text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
-            >
-              {activeSlide.num}/{deck.slides.length}
-            </span>
-            <span className="pr-space-2 text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
-              Slide Preview
-            </span>
-          </div>
-
-          <PreviewZoomBar
-            zoom={previewZoom}
-            onChangeZoom={setPreviewZoom}
-            idPrefix="deck-preview"
+          <RailTabHeader
+            tabs={
+              [
+                {
+                  id: 'preview',
+                  buttonId: 'btn-deck-tab-preview',
+                  panelId: 'pw-deck-panel-preview',
+                  label: 'Preview',
+                  badge: `${activeSlide.num}/${deck.slides.length}`,
+                  badgeId: 'status-slide-pos',
+                  badgeTone: 'neutral',
+                  title: `Slide ${activeSlide.num} of ${deck.slides.length}`,
+                },
+                {
+                  id: 'export',
+                  buttonId: 'btn-deck-tab-export',
+                  panelId: 'pw-deck-export-panel',
+                  label: 'Export',
+                  badge: allIssues.length > 0 ? allIssues.length : undefined,
+                  badgeId: 'deck-export-check-count',
+                  badgeTone: 'warning',
+                  title:
+                    allIssues.length > 0
+                      ? `Export — ${allIssues.length} check${allIssues.length === 1 ? '' : 's'} remaining`
+                      : 'Export & Preflight',
+                },
+              ] as [RailTabSpec, RailTabSpec]
+            }
+            activeTab={rightRailTab}
+            onChangeTab={(id) => setRightRailTab(id as 'preview' | 'export')}
+            ariaLabel="Right panel views"
+            dropdownTriggerId="btn-deck-tab-menu"
+            dropdownAlign="end"
+            widthHint={rightWidth}
+            compact={isCompact}
           />
 
-          <div className="flex-1 min-h-0 p-space-3 bg-light-surface dark:bg-dark-surface flex flex-col">
+          {rightRailTab === 'export' ? (
+            <PresentationExportPanel
+              deck={deck}
+              allIssues={allIssues}
+              onFixSlideIssue={(slideId) => {
+                setDeck((prev) =>
+                  prev.activeSlideId === slideId ? prev : { ...prev, activeSlideId: slideId }
+                );
+                if (isCompact) setCompactDrawer('none');
+              }}
+            />
+          ) : (
             <div
-              id="deck-preview-viewport"
-              ref={previewViewportRef}
-              tabIndex={0}
-              role="region"
-              aria-label="Live 16:9 slide preview"
-              data-preview-layout={isSlideSpread ? 'spread' : 'scroll'}
-              className="flex-1 min-h-0 overflow-auto rounded-md bg-light-surface-muted dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted p-space-3 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[-2px]"
+              id="pw-deck-panel-preview"
+              role="tabpanel"
+              aria-labelledby="btn-deck-tab-preview"
+              className="flex-1 min-h-0 flex flex-col"
             >
-              <div
-                className={
-                  isSlideSpread
-                    ? 'w-full grid grid-cols-2 items-start justify-items-center gap-space-3'
-                    : 'w-fit min-w-full flex flex-col items-center gap-space-4'
-                }
-              >
-                {deck.slides.map((slide) => {
-                  const isSelected = slide.id === activeSlide.id;
-                  return (
-                    <div
-                      key={slide.id}
-                      data-preview-slide={slide.id}
-                      role="button"
-                      tabIndex={0}
-                      onClick={() =>
-                        setDeck((prev) =>
-                          prev.activeSlideId === slide.id ? prev : { ...prev, activeSlideId: slide.id }
-                        )
-                      }
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setDeck((prev) =>
-                            prev.activeSlideId === slide.id
-                              ? prev
-                              : { ...prev, activeSlideId: slide.id }
-                          );
-                        }
-                      }}
-                      style={{ width: `${scaledSlideW}px`, height: `${scaledSlideH}px` }}
-                      className={`relative shrink-0 overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.10)] rounded-sm cursor-pointer ${
-                        isSelected ? 'ring-2 ring-light-primary dark:ring-dark-primary' : ''
-                      }`}
-                    >
-                      <SlideSheetFrame
-                        slide={slide}
-                        deck={deck}
-                        totalSlides={deck.slides.length}
-                        style={{ transform: `scale(${slideScale})` }}
-                        className="border border-border-default"
-                      />
-                    </div>
-                  );
-                })}
+              <PreviewZoomBar
+                zoom={previewZoom}
+                onChangeZoom={setPreviewZoom}
+                idPrefix="deck-preview"
+              />
+
+              <div className="flex-1 min-h-0 p-space-3 bg-light-surface dark:bg-dark-surface flex flex-col">
+                <div
+                  id="deck-preview-viewport"
+                  ref={previewViewportRef}
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Live 16:9 slide preview"
+                  data-preview-layout={isSlideSpread ? 'spread' : 'scroll'}
+                  className="flex-1 min-h-0 overflow-auto rounded-md bg-light-surface-muted dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted p-space-3 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[-2px]"
+                >
+                  <div
+                    className={
+                      isSlideSpread
+                        ? 'w-full grid grid-cols-2 items-start justify-items-center gap-space-3'
+                        : 'w-fit min-w-full flex flex-col items-center gap-space-4'
+                    }
+                  >
+                    {deck.slides.map((slide) => {
+                      const isSelected = slide.id === activeSlide.id;
+                      return (
+                        <div
+                          key={slide.id}
+                          data-preview-slide={slide.id}
+                          role="button"
+                          tabIndex={0}
+                          onClick={() =>
+                            setDeck((prev) =>
+                              prev.activeSlideId === slide.id ? prev : { ...prev, activeSlideId: slide.id }
+                            )
+                          }
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setDeck((prev) =>
+                                prev.activeSlideId === slide.id
+                                  ? prev
+                                  : { ...prev, activeSlideId: slide.id }
+                              );
+                            }
+                          }}
+                          style={{ width: `${scaledSlideW}px`, height: `${scaledSlideH}px` }}
+                          className={`relative shrink-0 overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.10)] rounded-sm cursor-pointer ${
+                            isSelected ? 'ring-2 ring-light-primary dark:ring-dark-primary' : ''
+                          }`}
+                        >
+                          <SlideSheetFrame
+                            slide={slide}
+                            deck={deck}
+                            totalSlides={deck.slides.length}
+                            style={{ transform: `scale(${slideScale})` }}
+                            className="border border-border-default"
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </aside>
       </div>
 
@@ -983,6 +1048,29 @@ export function PresentationEditor({
               </button>
             </div>
             <div className="max-h-[340px] overflow-y-auto p-space-2 pb-space-3 flex flex-col gap-0.5">
+              {(!paletteQuery.trim() ||
+                'open export checks pdf json'.includes(paletteQuery.trim().toLowerCase()) ||
+                paletteQuery.trim().toLowerCase().includes('export') ||
+                paletteQuery.trim().toLowerCase().includes('pdf')) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPaletteOpen(false);
+                    setRightRailTab('export');
+                    if (isCompact) {
+                      setCompactDrawer('preview');
+                    } else if (rightAutoHide) {
+                      setRightAutoHide(false);
+                    }
+                  }}
+                  className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 md:min-h-[30px] px-space-3 py-1.5 rounded-sm flex items-center justify-between gap-space-3 text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                >
+                  <span className="text-body-md truncate">Open Export &amp; Checks</span>
+                  <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted shrink-0">
+                    Export
+                  </span>
+                </button>
+              )}
               {deck.slides
                 .filter((s) => {
                   const q = paletteQuery.trim().toLowerCase();
@@ -1024,12 +1112,7 @@ export function PresentationEditor({
         </div>
       )}
 
-      <PresentationExportDialog
-        open={exportOpen}
-        onClose={() => setExportOpen(false)}
-        deck={deck}
-        allIssues={allIssues}
-      />
+      <PresentationPrintRoot deck={deck} />
     </div>
   );
 }
