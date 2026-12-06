@@ -35,6 +35,11 @@ import {
   WorkspaceSortKey,
 } from '../utils/workspace';
 import {
+  formatDeleteFolioConfirm,
+  formatFolioFormatLabel,
+  getUntitledFolioTitle,
+} from '../utils/nomenclature';
+import {
   applyRowSelection,
   clearSelection,
   ExplorerSelectionState,
@@ -156,8 +161,16 @@ export function WorkspaceHome({
   const formatOptions = useMemo<SelectOption[]>(
     () => [
       { value: 'all', label: 'All formats', badgeCount: stats.total },
-      { value: 'Formal Document', label: 'Formal Documents', badgeCount: stats.formalCount },
-      { value: '16:9 Presentation', label: '16:9 Presentations', badgeCount: stats.deckCount },
+      {
+        value: 'Formal Document',
+        label: formatFolioFormatLabel('Formal Document'),
+        badgeCount: stats.formalCount,
+      },
+      {
+        value: '16:9 Presentation',
+        label: formatFolioFormatLabel('16:9 Presentation'),
+        badgeCount: stats.deckCount,
+      },
     ],
     [stats.total, stats.formalCount, stats.deckCount]
   );
@@ -251,7 +264,7 @@ export function WorkspaceHome({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [visibleIds, effectiveSelection.selectedIds.size, newMenuOpen, contextMenu, previewOpen]);
 
-  // Close top-bar New Document popover on outside pointer down
+  // Close top-bar Create folio popover on outside pointer down
   useEffect(() => {
     if (!newMenuOpen) return;
     const handleOutsideMouseDown = (e: MouseEvent) => {
@@ -368,7 +381,7 @@ export function WorkspaceHome({
     setFilterStatus('all');
     setSearchQuery('');
     setSelection({ selectedIds: new Set([sample.id]), anchorId: sample.id });
-    showNotice(`Loaded sample "${sample.code} · ${sample.title}" into library.`);
+    showNotice(`Loaded sample "${sample.code} · ${sample.title}" into workspace.`);
   };
 
   const handleUploadImageFiles = async (imageFiles: File[]) => {
@@ -384,7 +397,7 @@ export function WorkspaceHome({
     }
     const budget = checkLocalStorageBudgetForChars(totalChars);
     if (!budget.ok) {
-      showNotice(budget.error || 'Not enough offline browser storage to upload file.');
+      showNotice(budget.error || 'Not enough offline browser storage to upload figure.');
       return;
     }
 
@@ -414,14 +427,14 @@ export function WorkspaceHome({
       setHomeTab('assets');
       setPreviewOpen(false);
       if (added > 0 && reused > 0) {
-        showNotice(`Uploaded ${added} workspace asset${added === 1 ? '' : 's'} (${reused} already existed).`);
+        showNotice(`Uploaded ${added} figure${added === 1 ? '' : 's'} (${reused} already existed).`);
       } else if (added > 0) {
-        showNotice(`Uploaded ${added} workspace asset${added === 1 ? '' : 's'}.`);
+        showNotice(`Uploaded ${added} figure${added === 1 ? '' : 's'} to workspace.`);
       } else {
-        showNotice(`${reused === 1 ? 'File is' : 'Files are'} already in workspace assets.`);
+        showNotice(`${reused === 1 ? 'Figure is' : 'Figures are'} already in workspace.`);
       }
     } catch {
-      showNotice('Could not read the dropped image file. Please try again.');
+      showNotice('Could not read the dropped figure. Please try again.');
     }
   };
 
@@ -476,17 +489,17 @@ export function WorkspaceHome({
         });
         const baseMsg =
           migrated.items.length === 1
-            ? `Imported "${migrated.items[0].title}" into local browser library.`
-            : `Imported ${migrated.items.length} items into local browser library.`;
+            ? `Imported "${migrated.items[0].title || getUntitledFolioTitle(migrated.items[0].mode)}" into workspace.`
+            : `Imported ${migrated.items.length} folios into workspace.`;
         showNotice(errors.length > 0 ? `${baseMsg} ${errors[0]}` : baseMsg);
       } else if (assetsChanged) {
         onUpdateWorkspaceAssets(nextWorkspaceAssets);
-        showNotice('Imported workspace assets into local browser library.');
+        showNotice('Imported figures into workspace.');
       } else if (errors.length > 0) {
         showNotice(`Import failed: ${errors.join(' ')}`);
       }
     } catch (err) {
-      const detail = err instanceof Error ? err.message : 'Unable to load file importer.';
+      const detail = err instanceof Error ? err.message : 'Unable to load folio importer.';
       showNotice(`Import failed: ${detail}`);
     }
   };
@@ -500,7 +513,7 @@ export function WorkspaceHome({
       payload,
       `pageworks-workspace-${new Date().toISOString().slice(0, 10)}.json`
     );
-    showNotice('Workspace JSON backup downloaded.');
+    showNotice('Exported workspace as JSON.');
   };
 
   const handleExportItemJson = (item: WorkspaceItem) => {
@@ -524,7 +537,7 @@ export function WorkspaceHome({
     next.splice(idx + 1, 0, cloned);
     setSelection({ selectedIds: new Set([cloned.id]), anchorId: cloned.id });
     onUpdateItems(next);
-    showNotice(`Duplicated "${item.title || 'Untitled'}".`);
+    showNotice(`Duplicated "${item.title || getUntitledFolioTitle(item.mode)}".`);
   };
 
   const handleDuplicateItems = (targets: WorkspaceItem[]) => {
@@ -547,7 +560,7 @@ export function WorkspaceHome({
       anchorId: clones[0].id,
     });
     onUpdateItems(next);
-    showNotice(`Duplicated ${clones.length} selected documents.`);
+    showNotice(`Duplicated ${clones.length} selected folios.`);
   };
 
   const handleDuplicateSelected = () => handleDuplicateItems(selectedItems);
@@ -573,21 +586,22 @@ export function WorkspaceHome({
       payload,
       `pageworks-selected-${targets.length}-${new Date().toISOString().slice(0, 10)}.json`
     );
-    showNotice(`Exported ${targets.length} selected items as JSON.`);
+    showNotice(`Exported ${targets.length} selected folios as JSON.`);
   };
 
   const handleDeleteItems = (targets: WorkspaceItem[]) => {
     const count = targets.length;
     if (count === 0) return;
     const deleteIds = new Set(targets.map((d) => d.id));
-    const noun = count === 1 ? 'document' : 'documents';
+    const { title, confirmLabel } = formatDeleteFolioConfirm(targets);
+    const singleTitle = count === 1 ? targets[0].title || getUntitledFolioTitle(targets[0].mode) : '';
     onRequestConfirm({
-      title: count === 1 ? `Delete "${targets[0].title || 'Untitled'}"` : `Delete selected ${noun}`,
+      title,
       message:
         count === 1
-          ? `Delete "${targets[0].title || 'Untitled'}" from your browser library? This cannot be undone.`
-          : `Delete ${count} selected ${noun} from your browser library? This cannot be undone.`,
-      confirmLabel: count === 1 ? 'Delete document' : `Delete ${count} ${noun}`,
+          ? `Delete "${singleTitle}" from your workspace? This cannot be undone.`
+          : `Delete ${count} selected folios from your workspace? This cannot be undone.`,
+      confirmLabel,
       onConfirm: () => {
         const next = items.filter((it) => !deleteIds.has(it.id));
         setSelection(clearSelection());
@@ -595,8 +609,8 @@ export function WorkspaceHome({
         onUpdateItems(next);
         showNotice(
           count === 1
-            ? `Deleted "${targets[0].title || 'Untitled'}" from browser library.`
-            : `Deleted ${count} ${noun} from browser library.`
+            ? `Deleted "${singleTitle}" from workspace.`
+            : `Deleted ${count} folios from workspace.`
         );
       },
     });
@@ -633,7 +647,7 @@ export function WorkspaceHome({
         href="#main-workspace"
         className="sr-only focus:not-sr-only focus:fixed focus:top-space-2 focus:left-space-2 focus:z-50 focus:px-space-4 focus:py-space-2 focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm"
       >
-        Skip to workspace library
+        Skip to workspace
       </a>
 
       <div
@@ -646,7 +660,7 @@ export function WorkspaceHome({
         ref={fileInputRef}
         id="workspace-file-input"
         type="file"
-        accept=".json,.md,.html,.txt"
+        accept=".json,.md,.html,.htm,.txt"
         multiple
         onChange={(e) => {
           if (e.target.files?.length) {
@@ -704,7 +718,7 @@ export function WorkspaceHome({
           {/* Primary File-Explorer Library Surface (Option A: Card-Integrated Header) */}
           <div id="workspace-library" tabIndex={-1} className="px-space-4 sm:px-space-5 pt-space-4 pb-space-6 scroll-mt-16 focus:outline-none">
             <section
-              aria-label={homeTab === 'documents' ? 'Local Workspace Library' : 'Workspace Assets Manager'}
+              aria-label={homeTab === 'documents' ? 'Workspace folios' : 'Workspace figures'}
               className="min-h-[320px] irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-clip flex flex-col"
             >
               {/* Workspace Section Tabs: Documents | Assets */}
@@ -726,7 +740,7 @@ export function WorkspaceHome({
                         : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
                     }`}
                   >
-                    <span>Documents</span>
+                    <span>Folios</span>
                     <span className="text-[11px] opacity-75 tabular-nums">{items.length}</span>
                   </button>
                   <button
@@ -746,14 +760,14 @@ export function WorkspaceHome({
                     }`}
                   >
                     <PhotoIcon className="w-3.5 h-3.5" />
-                    <span>Assets</span>
+                    <span>Figures</span>
                     <span className="text-[11px] opacity-75 tabular-nums">{workspaceAssetCount}</span>
                   </button>
                 </div>
 
                 {homeTab === 'assets' && (
                   <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                    Shared across all Formal Documents
+                    Shared across all folios
                   </span>
                 )}
               </div>
@@ -891,10 +905,10 @@ export function WorkspaceHome({
           <div className="bg-light-surface dark:bg-dark-surface border-2 border-dashed border-light-primary dark:border-dark-primary rounded-lg px-space-8 py-space-8 shadow-dialog text-center flex flex-col items-center gap-space-2 max-w-md">
             <UploadIcon className="w-8 h-8 text-light-primary dark:text-dark-primary" />
             <p className="font-headline text-headline-md text-light-deep dark:text-dark-deep">
-              Drop files to import
+              Drop folios or figures to import
             </p>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              Supports .pageworks.json, .md, .html, .txt documents and .png, .jpg, .svg assets — processed locally in your browser.
+              Supports .pageworks.json, .md, .html, .htm, and .txt folios and .png, .jpg, and .svg figures — processed locally in your browser.
             </p>
           </div>
         </div>

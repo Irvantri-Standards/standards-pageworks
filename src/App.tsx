@@ -202,7 +202,7 @@ export default function App() {
       setWorkspaceAssets(reloadedAssets);
       if (viewRef.current !== 'home') {
         reportStorageAlert(
-          'Your workspace library was updated in another browser tab. Return to Home or reload before saving to avoid overwriting those changes.'
+          'Your workspace was updated in another browser tab. Return to workspace or reload before saving to avoid overwriting those changes.'
         );
       }
     };
@@ -289,7 +289,7 @@ export default function App() {
         <Suspense
           fallback={
             <div className="flex-1 flex items-center justify-center bg-light-canvas dark:bg-dark-canvas text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              Loading presentation editor…
+              Loading deck editor…
             </div>
           }
         >

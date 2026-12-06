@@ -280,7 +280,7 @@ export function WorkspaceLaunchpadHeader({
     <header
       ref={headerRef}
       id="workspace-launchpad"
-      aria-label="Standards Pageworks Studio Launchpad"
+      aria-label="Standards Pageworks launchpad"
       data-measured={measured ? 'true' : 'false'}
       className="pw-lp @container sticky z-30 shrink-0"
       style={{ top: `${-(Math.max(heroHeight, BAR_HEIGHT) - BAR_HEIGHT)}px` }}
@@ -318,7 +318,7 @@ export function WorkspaceLaunchpadHeader({
           >
             <span className="w-3.5 h-3.5 shrink-0" />
             <span data-lp-label="" className="hidden md:inline">
-              Backup JSON
+              Export workspace as JSON
             </span>
           </span>
           <span
@@ -349,7 +349,7 @@ export function WorkspaceLaunchpadHeader({
           </span>
 
           <p className="pw-lp-fade pw-lp-quiet mt-space-3 text-body-lg md:text-[16px] md:leading-[24px] max-w-[52ch] text-balance">
-            Controlled A4 standards documents and 16:9 executive decks, authored offline in your browser.
+            Controlled documents and decks with live normative preflight checks.
           </p>
 
           <div className="mt-space-6 w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-space-2">
@@ -368,7 +368,7 @@ export function WorkspaceLaunchpadHeader({
               >
                 <span className="w-4 h-4 shrink-0" />
                 <span data-lp-label="" className="inline-flex items-center gap-space-2 text-label-lg">
-                  New Document
+                  Create folio
                   <span className="w-4 h-4 shrink-0" />
                 </span>
               </span>
@@ -379,7 +379,7 @@ export function WorkspaceLaunchpadHeader({
               >
                 <span className="w-4 h-4 shrink-0" />
                 <span data-lp-label="" className="text-label-lg">
-                  Import file…
+                  Import folio
                 </span>
               </span>
             </div>
@@ -468,9 +468,9 @@ export function WorkspaceLaunchpadHeader({
               ref={searchInputRef}
               id="library-search"
               type="search"
-              aria-label="Search documents"
+              aria-label="Search folios"
               aria-keyshortcuts="Control+K Meta+K"
-              placeholder="Search by code, title, or content…"
+              placeholder="Search folios"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               className="w-full h-full pl-10 pr-space-3 sm:pr-16 bg-transparent border-0 rounded-[inherit] text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted"
@@ -498,11 +498,11 @@ export function WorkspaceLaunchpadHeader({
             aria-haspopup="menu"
             aria-expanded={newMenuOpen}
             aria-controls="new-document-popover"
-            aria-label="New Document"
-            title="New Document"
+            aria-label="Create folio"
+            title="Create folio"
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
-              const halfMenu = 128;
+              const halfMenu = 160;
               const center = rect.left + rect.width / 2;
               if (center + halfMenu > window.innerWidth - 8) {
                 setMenuAlign('right');
@@ -518,7 +518,7 @@ export function WorkspaceLaunchpadHeader({
             <PlusIcon className="w-4 h-4" />
             <span className="pw-lp-label text-label-lg">
               <span className="inline-flex items-center gap-space-2">
-                New Document
+                Create folio
                 <ChevronDownIcon
                   className={`w-4 h-4 transition-transform duration-state-change ${
                     newMenuOpen ? 'rotate-180' : ''
@@ -535,12 +535,12 @@ export function WorkspaceLaunchpadHeader({
           id="btn-import-file"
           type="button"
           onClick={onImport}
-          aria-label="Import file"
-          title="Import .pageworks.json, .md, .html, or .txt"
+          aria-label="Import folio"
+          title="Import .pageworks.json, .md, .html, .htm, or .txt"
           className="pw-lp-morph pw-lp-btn pw-lp-outline pointer-events-auto"
         >
           <UploadIcon className="w-4 h-4" />
-          <span className="pw-lp-label text-label-lg">Import file…</span>
+          <span className="pw-lp-label text-label-lg">Import folio</span>
         </button>
 
         <button
@@ -548,12 +548,12 @@ export function WorkspaceLaunchpadHeader({
           id="btn-backup-json"
           type="button"
           onClick={onBackup}
-          aria-label="Backup JSON"
-          title="Download full workspace backup (.json)"
+          aria-label="Export workspace as JSON"
+          title="Export workspace as JSON"
           className="pw-lp-morph pw-lp-btn pw-lp-quiet-btn pointer-events-auto text-label-sm"
         >
           <DuplicateIcon className="w-3.5 h-3.5" />
-          <span className="pw-lp-label">Backup JSON</span>
+          <span className="pw-lp-label">Export workspace as JSON</span>
         </button>
 
         <button

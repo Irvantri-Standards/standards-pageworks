@@ -1,7 +1,7 @@
 {
   "name": "Standards Pageworks",
   "short_name": "Pageworks",
-  "description": "Offline-first authoring workspace for controlled A4 formal documents and 16:9 presentations with live normative preflight verification.",
+  "description": "Offline-first authoring workspace for controlled documents and decks with live normative preflight verification.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

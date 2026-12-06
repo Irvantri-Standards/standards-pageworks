@@ -1,5 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FigureAssetMap, WorkspaceItem } from '../types/pageworks';
+import {
+  formatFolioFormatLabel,
+  formatSlideLayoutLabel,
+  getUntitledFolioTitle,
+} from '../utils/nomenclature';
 import { formatTimestamp } from '../utils/storage';
 import { computeLibraryStats, getWorkspaceItemSummary } from '../utils/workspace';
 import { resolveEffectiveAssets } from '../utils/workspaceAssets';
@@ -107,10 +112,10 @@ export function WorkspacePreviewRail({
         </div>
         <div className="flex-1 min-h-0 flex flex-col items-center justify-center text-center px-space-6 py-space-8 gap-space-2">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
-            No document selected
+            No folio selected
           </p>
           <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted max-w-[26ch]">
-            Select a row in the library to inspect its live cover or slide preview and normative checks.
+            Select a folio in your workspace to inspect its live cover or slide preview and normative checks.
           </p>
         </div>
       </aside>
@@ -122,13 +127,13 @@ export function WorkspacePreviewRail({
     return (
       <aside
         id="workspace-inspector-rail"
-        aria-label="Multiple documents selected"
+        aria-label="Preview panel"
         className="chrome-rail hidden lg:flex w-72 xl:w-[336px] shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex-col min-h-0"
       >
         <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
           <div className="flex items-center gap-space-2 min-w-0">
             <span className="text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap tabular-nums">
-              {selectedItems.length} documents selected
+              {selectedItems.length} folios selected
             </span>
           </div>
           <button
@@ -146,13 +151,13 @@ export function WorkspacePreviewRail({
         <div className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-3">
           <dl className="divide-y divide-border-subtle dark:divide-dark-surface-muted border-y border-border-subtle dark:border-dark-surface-muted text-body-md">
             <div className="py-1.5 flex items-center justify-between gap-space-3">
-              <dt className="text-text-muted dark:text-dark-on-surface-muted">Formal Documents</dt>
+              <dt className="text-text-muted dark:text-dark-on-surface-muted">Documents</dt>
               <dd className="text-body-md font-medium text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {multiStats.formalCount}
               </dd>
             </div>
             <div className="py-1.5 flex items-center justify-between gap-space-3">
-              <dt className="text-text-muted dark:text-dark-on-surface-muted">16:9 Presentations</dt>
+              <dt className="text-text-muted dark:text-dark-on-surface-muted">Decks</dt>
               <dd className="text-body-md font-medium text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {multiStats.deckCount}
               </dd>
@@ -169,7 +174,7 @@ export function WorkspacePreviewRail({
             <div className="p-space-3 rounded-sm bg-light-success-bg dark:bg-dark-success-bg border border-status-success/20 flex items-center gap-space-2">
               <CheckCircleIcon className="w-4 h-4 text-status-success dark:text-dark-on-success-bg" />
               <span className="text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg">
-                All selected items pass checks
+                All selected folios pass checks
               </span>
             </div>
           ) : (
@@ -185,7 +190,7 @@ export function WorkspacePreviewRail({
           <div className="flex flex-col gap-space-2 min-h-0">
             <div className="flex items-center justify-between">
               <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                Selected items
+                Selected folios
               </span>
               <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                 Click to inspect
@@ -209,13 +214,13 @@ export function WorkspacePreviewRail({
                       {doc.code || '—'}
                     </span>
                     <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">
-                      {doc.title || 'Untitled'}
+                      {doc.title || getUntitledFolioTitle(doc.mode)}
                     </span>
                   </button>
                   <button
                     type="button"
                     onClick={() => onDeselectItem(doc.id)}
-                    aria-label={`Remove ${doc.title || 'document'} from selection`}
+                    aria-label={`Remove ${doc.title || getUntitledFolioTitle(doc.mode)} from selection`}
                     title="Remove from selection"
                     className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 min-w-space-11 -my-space-2 -mr-space-2 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change shrink-0"
                   >
@@ -235,7 +240,7 @@ export function WorkspacePreviewRail({
               onClick={onExportSelectedJson}
               className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface-muted text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint inline-flex items-center justify-center gap-space-2 transition-colors duration-state-change whitespace-nowrap"
             >
-              <span>Export JSON</span>
+              <span>Export as JSON</span>
             </button>
             <button
               type="button"
@@ -290,7 +295,7 @@ export function WorkspacePreviewRail({
   return (
     <aside
       id="workspace-inspector-rail"
-      aria-label="Selected item preview"
+      aria-label="Preview panel"
       className="chrome-rail hidden lg:flex w-72 xl:w-[336px] shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex-col min-h-0"
     >
       <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
@@ -323,7 +328,7 @@ export function WorkspacePreviewRail({
               className="relative shrink-0 overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.10)] rounded-sm"
             >
               <article
-                aria-label="Presentation cover slide preview"
+                aria-label="Deck opening slide preview"
                 style={{ transform: `scale(${slideScale})` }}
                 className="slide-sheet bg-light-surface text-light-on-surface border border-border-default p-space-12 flex flex-col gap-space-6"
               >
@@ -333,7 +338,7 @@ export function WorkspacePreviewRail({
                     <span className="text-label-lg text-light-deep">Irvantri Standards</span>
                   </div>
                   <span className="font-code text-code-md text-text-muted tabular-nums">
-                    {singleItem.presentation.code} · {firstSlide.layout}
+                    {singleItem.presentation.code} · {formatSlideLayoutLabel(firstSlide.layout)}
                   </span>
                 </div>
                 <div className="flex-1 flex flex-col justify-center gap-space-4">
@@ -341,7 +346,7 @@ export function WorkspacePreviewRail({
                     {singleItem.presentation.code} · {singleItem.presentation.version}
                   </span>
                   <h3 className="font-headline text-[40px] leading-[46px] font-extrabold text-light-deep text-balance">
-                    {firstSlide.title || singleItem.title}
+                    {firstSlide.title || singleItem.title || getUntitledFolioTitle('16:9 Presentation')}
                   </h3>
                   {firstSlide.body && (
                     <p className="text-[20px] leading-[30px] text-text-muted line-clamp-3">
@@ -396,7 +401,7 @@ export function WorkspacePreviewRail({
                 {singleItem.code} · {singleSummary.version}
               </p>
               <h3 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep text-balance mt-0.5">
-                {singleItem.title}
+                {singleItem.title || getUntitledFolioTitle(singleItem.mode)}
               </h3>
             </div>
             <StatusBadge status={singleItem.status} />
@@ -406,7 +411,7 @@ export function WorkspacePreviewRail({
             <div className="py-1.5 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">Format</dt>
               <dd className="text-light-on-surface dark:text-dark-on-surface font-medium">
-                {singleItem.mode}
+                {formatFolioFormatLabel(singleItem.mode)}
               </dd>
             </div>
             <div className="py-1.5 flex items-center justify-between gap-space-3">
@@ -422,7 +427,7 @@ export function WorkspacePreviewRail({
               </dd>
             </div>
             <div className="py-1.5 flex items-center justify-between gap-space-3">
-              <dt className="text-text-muted dark:text-dark-on-surface-muted">Modified</dt>
+              <dt className="text-text-muted dark:text-dark-on-surface-muted">Updated</dt>
               <dd className="text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {formatTimestamp(singleItem.updatedAt || singleItem.createdAt)}
               </dd>
@@ -470,7 +475,7 @@ export function WorkspacePreviewRail({
           onClick={() => onOpenItem(singleItem)}
           className="w-full min-h-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-action hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change inline-flex items-center justify-center gap-space-2 text-label-lg whitespace-nowrap"
         >
-          <span>Open in Editor</span>
+          <span>Open in editor</span>
           <ArrowRightIcon className="w-4 h-4" />
         </button>
 
@@ -488,7 +493,7 @@ export function WorkspacePreviewRail({
             onClick={() => onExportItemJson(singleItem)}
             className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface-muted text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint inline-flex items-center justify-center gap-space-2 transition-colors duration-state-change whitespace-nowrap"
           >
-            <span>Export JSON</span>
+            <span>Export as JSON</span>
           </button>
         </div>
       </div>

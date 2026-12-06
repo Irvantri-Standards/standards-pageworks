@@ -50,6 +50,7 @@ import { AssetInspectDialog } from './AssetInspectDialog';
 import {
   ArrowDownTrayIcon,
   ArrowPathIcon,
+  DuplicateIcon,
   EyeIcon,
   ListBulletIcon,
   PencilIcon,
@@ -231,14 +232,14 @@ export function WorkspaceAssetsView({
       }
       onUpdateWorkspaceAssets(nextAssets);
       if (added > 0 && reused > 0) {
-        onNotice(`Uploaded ${added} asset${added === 1 ? '' : 's'} (${reused} already existed).`);
+        onNotice(`Uploaded ${added} figure${added === 1 ? '' : 's'} (${reused} already existed).`);
       } else if (added > 0) {
-        onNotice(`Uploaded ${added} asset${added === 1 ? '' : 's'} to workspace.`);
+        onNotice(`Uploaded ${added} figure${added === 1 ? '' : 's'} to workspace.`);
       } else {
-        onNotice(`${reused === 1 ? 'File is' : 'Files are'} already in workspace assets.`);
+        onNotice(`${reused === 1 ? 'Figure is' : 'Figures are'} already in workspace.`);
       }
     } catch {
-      onNotice('Could not read the selected image file. Please try again.');
+      onNotice('Could not read the selected figure. Please try again.');
     }
   };
 
@@ -275,7 +276,7 @@ export function WorkspaceAssetsView({
       if (inspectingId === oldId) setInspectingId(applied.newId);
       const refNote =
         applied.updatedRefs > 0
-          ? ` and updated ${applied.updatedRefs} reference${applied.updatedRefs === 1 ? '' : 's'} across ${applied.updatedDocs} document${applied.updatedDocs === 1 ? '' : 's'}`
+          ? ` and updated ${applied.updatedRefs} reference${applied.updatedRefs === 1 ? '' : 's'} across ${applied.updatedDocs} folio${applied.updatedDocs === 1 ? '' : 's'}`
           : '';
       onNotice(`Renamed to "${applied.newId}"${refNote}.`);
     };
@@ -285,8 +286,8 @@ export function WorkspaceAssetsView({
 
     if (entry && entry.approvedDocCount > 0) {
       onRequestConfirm({
-        title: 'Rename asset in Approved document',
-        message: `"${oldId}" is referenced in ${entry.approvedDocCount} Approved document${entry.approvedDocCount === 1 ? '' : 's'} (${formatDocUsageList(entry)}). Renaming it to "${preview.newId}" will update references across all referencing documents.`,
+        title: 'Rename figure in Approved folio',
+        message: `"${oldId}" is referenced in ${entry.approvedDocCount} Approved ${entry.approvedDocCount === 1 ? 'folio' : 'folios'} (${formatDocUsageList(entry)}). Renaming it to "${preview.newId}" will update references across all referencing folios.`,
         confirmLabel: 'Rename everywhere',
         onConfirm: applyRename,
       });
@@ -314,7 +315,7 @@ export function WorkspaceAssetsView({
     if (delta > 0) {
       const budget = checkLocalStorageBudgetForChars(delta);
       if (!budget.ok) {
-        const err = budget.error || 'Not enough offline browser storage to replace file.';
+        const err = budget.error || 'Not enough offline browser storage to replace figure.';
         onNotice(err);
         if (inspectingId === targetId) setDialogNotice({ kind: 'err', text: err });
         return;
@@ -347,8 +348,8 @@ export function WorkspaceAssetsView({
 
       if (entry && entry.approvedDocCount > 0) {
         onRequestConfirm({
-          title: 'Replace asset in Approved document',
-          message: `"${targetId}" is referenced in ${entry.approvedDocCount} Approved document${entry.approvedDocCount === 1 ? '' : 's'} (${formatDocUsageList(entry)}). Replacing this workspace asset updates the figure in every document that uses it.`,
+          title: 'Replace figure in Approved folio',
+          message: `"${targetId}" is referenced in ${entry.approvedDocCount} Approved ${entry.approvedDocCount === 1 ? 'folio' : 'folios'} (${formatDocUsageList(entry)}). Replacing this figure updates it in every folio that uses it.`,
           confirmLabel: 'Replace everywhere',
           onConfirm: applyReplace,
         });
@@ -397,8 +398,8 @@ export function WorkspaceAssetsView({
     if (entry && entry.approvedDocCount > 0 && nextUri !== currentUri) {
       const actionLabel = mode === 'preset' ? 'Apply diagram preset' : 'Sanitize SVG';
       onRequestConfirm({
-        title: `${actionLabel} in Approved document`,
-        message: `"${assetId}" is referenced in ${entry.approvedDocCount} Approved document${entry.approvedDocCount === 1 ? '' : 's'} (${formatDocUsageList(entry)}). Updating this SVG modifies it everywhere it is referenced.`,
+        title: `${actionLabel} in Approved folio`,
+        message: `"${assetId}" is referenced in ${entry.approvedDocCount} Approved ${entry.approvedDocCount === 1 ? 'folio' : 'folios'} (${formatDocUsageList(entry)}). Updating this SVG modifies it everywhere it is referenced.`,
         confirmLabel: actionLabel,
         onConfirm: applyUpdate,
       });
@@ -437,16 +438,16 @@ export function WorkspaceAssetsView({
       const entry = targets[0];
       const usageNote =
         entry.usedInDocCount > 0
-          ? ` It is referenced in ${entry.usedInDocCount} document${entry.usedInDocCount === 1 ? '' : 's'} (${formatDocUsageList(entry)})${
+          ? ` It is referenced in ${entry.usedInDocCount} folio${entry.usedInDocCount === 1 ? '' : 's'} (${formatDocUsageList(entry)})${
               entry.approvedDocCount > 0
                 ? ` — including ${entry.approvedDocCount} Approved baseline${entry.approvedDocCount === 1 ? '' : 's'}`
                 : ''
             }. Deleting it will break those links until updated or removed.`
-          : ' It is not referenced in any document.';
+          : ' It is not referenced in any folio.';
       onRequestConfirm({
-        title: 'Delete workspace asset',
-        message: `Delete "${entry.id}" from the workspace?${usageNote}`,
-        confirmLabel: 'Delete asset',
+        title: 'Delete figure',
+        message: `Delete "${entry.id}" from your workspace?${usageNote}`,
+        confirmLabel: 'Delete figure',
         onConfirm: () => {
           onUpdateWorkspaceAssets(deleteWorkspaceAssets(workspaceAssets, [entry.id]));
           if (inspectingId === entry.id) setInspectingId(null);
@@ -460,14 +461,14 @@ export function WorkspaceAssetsView({
     const approvedCount = targets.filter((e) => e.approvedDocCount > 0).length;
     const usageNote =
       referencedCount > 0
-        ? ` ${referencedCount} of them ${referencedCount === 1 ? 'is' : 'are'} currently referenced across documents${
+        ? ` ${referencedCount} of them ${referencedCount === 1 ? 'is' : 'are'} currently referenced across folios${
             approvedCount > 0 ? ` (${approvedCount} in Approved baselines)` : ''
           }; deleting will flag those links until updated or removed.`
-        : ' None of them are referenced in any document.';
+        : ' None of them are referenced in any folio.';
     onRequestConfirm({
-      title: `Delete ${targets.length} workspace assets`,
-      message: `Delete ${targets.length} selected assets from the workspace?${usageNote}`,
-      confirmLabel: `Delete ${targets.length} assets`,
+      title: `Delete ${targets.length} figures`,
+      message: `Delete ${targets.length} selected figures from your workspace?${usageNote}`,
+      confirmLabel: `Delete ${targets.length} figures`,
       onConfirm: () => {
         onUpdateWorkspaceAssets(
           deleteWorkspaceAssets(
@@ -476,7 +477,7 @@ export function WorkspaceAssetsView({
           )
         );
         setSelectedIds(new Set());
-        onNotice(`Deleted ${targets.length} assets from workspace.`);
+        onNotice(`Deleted ${targets.length} figures from workspace.`);
       },
     });
   };
@@ -485,9 +486,9 @@ export function WorkspaceAssetsView({
     const count = assetIndex.unusedAcrossWorkspaceCount;
     if (count === 0) return;
     onRequestConfirm({
-      title: 'Clean up unused workspace assets',
-      message: `Remove ${count} unused file${count === 1 ? '' : 's'} not referenced by any document in the workspace? Referenced figures will not be affected.`,
-      confirmLabel: `Remove ${count} unused`,
+      title: 'Clean unused figures',
+      message: `Remove ${count} unused figure${count === 1 ? '' : 's'} not referenced by any folio in your workspace? Referenced figures will not be affected.`,
+      confirmLabel: `Clean unused (${count})`,
       onConfirm: () => {
         const { workspaceAssets: nextAssets, removedIds } = removeUnusedWorkspaceAssets(
           items,
@@ -495,7 +496,7 @@ export function WorkspaceAssetsView({
         );
         onUpdateWorkspaceAssets(nextAssets);
         onNotice(
-          `Removed ${removedIds.length} unused file${removedIds.length === 1 ? '' : 's'} from workspace.`
+          `Removed ${removedIds.length} unused figure${removedIds.length === 1 ? '' : 's'} from workspace.`
         );
       },
     });
@@ -518,7 +519,7 @@ export function WorkspaceAssetsView({
           <input
             ref={renameInputRef}
             type="text"
-            aria-label="New asset file name"
+            aria-label="New figure name"
             value={renameDraft}
             onChange={(e) => {
               setRenameDraft(e.target.value);
@@ -601,7 +602,7 @@ export function WorkspaceAssetsView({
       <div className="px-space-4 py-space-3 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center justify-between gap-space-3">
         <div className="flex flex-wrap items-center gap-x-space-3 gap-y-1 text-body-md text-text-muted dark:text-dark-on-surface-muted tabular-nums">
           <span className="text-label-lg text-light-deep dark:text-dark-deep">
-            {assetIndex.totalCount} {assetIndex.totalCount === 1 ? 'asset' : 'assets'}
+            {assetIndex.totalCount} {assetIndex.totalCount === 1 ? 'figure' : 'figures'}
           </span>
           {assetIndex.totalCount > 0 && (
             <>
@@ -619,7 +620,7 @@ export function WorkspaceAssetsView({
           {assetIndex.totalCount > 0 && (
             <div
               role="group"
-              aria-label="Filter workspace assets"
+              aria-label="Filter workspace figures"
               className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
             >
               {(
@@ -657,24 +658,9 @@ export function WorkspaceAssetsView({
           {assetIndex.totalCount > 0 && (
             <div
               role="group"
-              aria-label="Workspace asset view mode"
+              aria-label="Figure view mode"
               className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
             >
-              <button
-                id="btn-home-assets-view-grid"
-                type="button"
-                aria-label="Grid view"
-                aria-pressed={viewMode === 'grid'}
-                title="Grid view"
-                onClick={() => handleChangeViewMode('grid')}
-                className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm transition-colors duration-state-change ${
-                  viewMode === 'grid'
-                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
-                    : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                }`}
-              >
-                <Squares2X2Icon className="w-4 h-4" />
-              </button>
               <button
                 id="btn-home-assets-view-list"
                 type="button"
@@ -689,6 +675,21 @@ export function WorkspaceAssetsView({
                 }`}
               >
                 <ListBulletIcon className="w-4 h-4" />
+              </button>
+              <button
+                id="btn-home-assets-view-grid"
+                type="button"
+                aria-label="Grid view"
+                aria-pressed={viewMode === 'grid'}
+                title="Grid view"
+                onClick={() => handleChangeViewMode('grid')}
+                className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm transition-colors duration-state-change ${
+                  viewMode === 'grid'
+                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                    : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                }`}
+              >
+                <Squares2X2Icon className="w-4 h-4" />
               </button>
             </div>
           )}
@@ -712,7 +713,7 @@ export function WorkspaceAssetsView({
             className={`${FOCUS_RING} min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover shadow-action text-label-lg inline-flex items-center gap-1.5 whitespace-nowrap transition-colors duration-state-change`}
           >
             <UploadIcon className="w-4 h-4" />
-            <span>Upload assets</span>
+            <span>Upload figures</span>
           </button>
         </div>
       </div>
@@ -731,7 +732,10 @@ export function WorkspaceAssetsView({
               className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm bg-light-danger text-light-on-danger dark:bg-dark-danger dark:text-dark-on-danger text-label-sm inline-flex items-center gap-1.5`}
             >
               <TrashIcon className="w-3.5 h-3.5" />
-              <span>Delete selected ({selectedEntries.length})</span>
+              <span>
+                Delete {selectedEntries.length}{' '}
+                {selectedEntries.length === 1 ? 'figure' : 'figures'}
+              </span>
             </button>
             <button
               type="button"
@@ -752,10 +756,10 @@ export function WorkspaceAssetsView({
           </div>
           <div className="flex flex-col items-center gap-space-1 max-w-[46ch]">
             <h3 className="font-headline text-headline-md text-light-deep dark:text-dark-deep text-balance">
-              No workspace assets yet
+              No figures in your workspace yet
             </h3>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              Upload PNG, JPEG, or SVG figures once and reuse them across every Formal Document in your workspace. You can also drop image files anywhere in this window.
+              Upload PNG, JPEG, or SVG figures once and reuse them across every folio in your workspace. You can also drop image or vector files anywhere in this window.
             </p>
           </div>
           <button
@@ -764,13 +768,13 @@ export function WorkspaceAssetsView({
             className={`${FOCUS_RING} min-h-space-11 px-space-4 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover shadow-action text-label-lg inline-flex items-center gap-space-2`}
           >
             <UploadIcon className="w-4 h-4" />
-            <span>Upload assets</span>
+            <span>Upload figures</span>
           </button>
         </div>
       ) : filteredEntries.length === 0 ? (
         <div className="flex-1 min-h-[240px] px-space-6 py-space-8 flex flex-col items-center justify-center text-center gap-space-3">
           <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-            No workspace assets match your search or filter.
+            No figures match your search or filter.
           </p>
           <button
             type="button"
@@ -786,7 +790,7 @@ export function WorkspaceAssetsView({
       ) : viewMode === 'grid' ? (
         <ul
           role="list"
-          aria-label="Workspace assets grid"
+          aria-label="Workspace figures grid"
           className="p-space-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-space-3"
         >
           {filteredEntries.map((entry) => {
@@ -847,6 +851,9 @@ export function WorkspaceAssetsView({
                         {entry.id}
                       </span>
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                        <span className="px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-text-muted dark:text-dark-on-surface-muted">
+                          {entry.isRaster ? 'Image' : 'Vector'}
+                        </span>
                         <span>
                           {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
                         </span>
@@ -919,7 +926,7 @@ export function WorkspaceAssetsView({
                         <button
                           type="button"
                           aria-label={`Replace ${entry.id}`}
-                          title="Replace file"
+                          title="Replace figure"
                           onClick={() => {
                             setReplaceTargetId(entry.id);
                             replaceInputRef.current?.click();
@@ -931,17 +938,26 @@ export function WorkspaceAssetsView({
                         <button
                           type="button"
                           aria-label={`Download ${entry.id}`}
-                          title="Download"
+                          title="Download figure"
                           onClick={() => handleDownloadAsset(entry)}
                           className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
                         >
                           <ArrowDownTrayIcon className="w-4 h-4" />
                         </button>
+                        <button
+                          type="button"
+                          aria-label={`Copy Markdown for ${entry.id}`}
+                          title="Copy Markdown"
+                          onClick={() => void handleCopyMarkdown(entry)}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                        >
+                          <DuplicateIcon className="w-4 h-4" />
+                        </button>
                       </div>
                       <button
                         type="button"
                         aria-label={`Delete ${entry.id}`}
-                        title="Delete asset"
+                        title="Delete"
                         onClick={() => handleRequestDeleteEntries([entry])}
                         className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger dark:text-dark-on-surface-muted dark:hover:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg`}
                       >
@@ -963,18 +979,18 @@ export function WorkspaceAssetsView({
                   <span className="sr-only">Select</span>
                 </th>
                 <th scope="col" className="px-space-3 py-2">
-                  Asset
+                  Figure
                 </th>
-                <th scope="col" className="hidden sm:table-cell w-32 px-space-3 py-2">
-                  Format &amp; Size
+                <th scope="col" className="hidden sm:table-cell w-44 px-space-3 py-2">
+                  Format &amp; size
                 </th>
                 <th scope="col" className="hidden md:table-cell w-36 px-space-3 py-2">
-                  E05 Status
+                  E05 status
                 </th>
                 <th scope="col" className="px-space-3 py-2">
-                  Used in documents
+                  Used in folios
                 </th>
-                <th scope="col" className="w-36 pr-space-4 py-2 text-right">
+                <th scope="col" className="w-48 pr-space-4 py-2 text-right">
                   Actions
                 </th>
               </tr>
@@ -1039,7 +1055,14 @@ export function WorkspaceAssetsView({
                       )}
                     </td>
                     <td className="hidden sm:table-cell px-space-3 py-2 text-body-md text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap">
-                      {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] text-text-muted dark:text-dark-on-surface-muted">
+                          {entry.isRaster ? 'Image' : 'Vector'}
+                        </span>
+                        <span>
+                          {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
+                        </span>
+                      </span>
                     </td>
                     <td className="hidden md:table-cell px-space-3 py-2 whitespace-nowrap">
                       {entry.svgNeedsSanitize ? (
@@ -1101,7 +1124,7 @@ export function WorkspaceAssetsView({
                         <button
                           type="button"
                           aria-label={`Replace ${entry.id}`}
-                          title="Replace file"
+                          title="Replace figure"
                           onClick={() => {
                             setReplaceTargetId(entry.id);
                             replaceInputRef.current?.click();
@@ -1113,7 +1136,7 @@ export function WorkspaceAssetsView({
                         <button
                           type="button"
                           aria-label={`Download ${entry.id}`}
-                          title="Download"
+                          title="Download figure"
                           onClick={() => handleDownloadAsset(entry)}
                           className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
                         >
@@ -1121,8 +1144,17 @@ export function WorkspaceAssetsView({
                         </button>
                         <button
                           type="button"
+                          aria-label={`Copy Markdown for ${entry.id}`}
+                          title="Copy Markdown"
+                          onClick={() => void handleCopyMarkdown(entry)}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                        >
+                          <DuplicateIcon className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
                           aria-label={`Delete ${entry.id}`}
-                          title="Delete asset"
+                          title="Delete"
                           onClick={() => handleRequestDeleteEntries([entry])}
                           className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg`}
                         >
