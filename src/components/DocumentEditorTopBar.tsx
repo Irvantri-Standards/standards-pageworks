@@ -12,6 +12,7 @@ interface DocumentEditorTopBarProps {
   docCode: string;
   docStatus: string;
   totalChecks: number;
+  showExportButton?: boolean;
   themeMode: ThemeMode;
   onBackHome: () => void;
   onOpenCover: () => void;
@@ -25,6 +26,7 @@ export function DocumentEditorTopBar({
   docCode,
   docStatus,
   totalChecks,
+  showExportButton = true,
   themeMode,
   onBackHome,
   onOpenCover,
@@ -100,23 +102,25 @@ export function DocumentEditorTopBar({
           <ThemeIcon mode={themeMode} />
         </button>
 
-        <button
-          id="btn-open-export"
-          type="button"
-          data-primary-action="true"
-          onClick={onOpenExport}
-          className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-action hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
-        >
-          <span className="text-label-lg">Export</span>
-          {totalChecks > 0 && (
-            <span
-              id="topbar-check-count"
-              className="inline-flex items-center justify-center px-space-2 py-0.5 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/85 dark:text-dark-primary font-semibold text-label-sm tabular-nums"
-            >
-              {totalChecks}
-            </span>
-          )}
-        </button>
+        {showExportButton && (
+          <button
+            id="btn-open-export"
+            type="button"
+            data-primary-action="true"
+            onClick={onOpenExport}
+            className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-action hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
+          >
+            <span className="text-label-lg">Export</span>
+            {totalChecks > 0 && (
+              <span
+                id="topbar-check-count"
+                className="inline-flex items-center justify-center px-space-2 py-0.5 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/85 dark:text-dark-primary font-semibold text-label-sm tabular-nums"
+              >
+                {totalChecks}
+              </span>
+            )}
+          </button>
+        )}
       </div>
     </header>
   );

@@ -376,13 +376,13 @@ async function runE2eChecks() {
   await auditEditorThemes(page, 'Document Editor');
   await verifyEditorResponsive(page, 'Document Editor');
 
-  // Drive real Export dialog & on-screen Press Preview control (E01 §5.5.7)
-  await page.click('button[data-primary-action="true"]');
-  await page.waitForSelector('#export-dialog[open]', { timeout: 5000 });
+  // Drive real inline Export panel & on-screen Press Preview control (E01 §5.5.7)
+  await page.click('#btn-pages-tab-export');
+  await page.waitForSelector('#pw-doc-export-panel', { timeout: 5000 });
   await page.click('#btn-press-preview');
   await page.waitForSelector('#press-preview-panel .pw-press-marks', { timeout: 5000 });
-  console.log('PASS [export] Document Export dialog opens and renders Press Preview crop marks');
-  await page.click('#btn-close-export');
+  console.log('PASS [export] Document Export panel opens and renders Press Preview crop marks');
+  await page.click('#btn-pages-tab-preview');
 
   await verifyScopedPrintPdf(page, {
     variant: 'doc',
@@ -431,15 +431,15 @@ async function runE2eChecks() {
   ).join('\n');
   await slideBodyTextarea.fill(overflowingEightLines);
   await page.waitForTimeout(200);
-  await page.click('button[data-primary-action="true"]');
-  await page.waitForSelector('#deck-export-dialog[open]', { timeout: 5000 });
+  await page.click('#btn-deck-tab-export');
+  await page.waitForSelector('#pw-deck-export-panel', { timeout: 5000 });
   assert.equal(
     await page.locator('#btn-print-deck-pdf').isDisabled(),
     true,
     'Overflowing 16:9 slide must block #btn-print-deck-pdf (E04 §5.2.3)'
   );
   console.log('PASS [preflight] Overflowing 16:9 slide blocks deck PDF export (E04 §5.2.3)');
-  await page.locator('#deck-export-dialog button[aria-label="Close export dialog"]').click();
+  await page.click('#btn-deck-tab-preview');
   await slideBodyTextarea.fill(originalSlideBody);
   await page.waitForTimeout(200);
 

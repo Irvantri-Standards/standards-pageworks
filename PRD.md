@@ -42,7 +42,7 @@ All library items, drafts, theme preferences, and panel settings persist locally
   7. `Closing Sign-off`
 - **Live 16:9 Preview & Preflight**: Normative `960px × 540px` preview canvas (`SlideSheetFrame.tsx`) with vector Parent-Endorsed Lockup (`AST-B01-03`), closing-slide copyright (`A03 §5.6.1`), and live measured E04 overflow + line-count preflight checks per slide.
 
-### 2.4 Export & PDF Finishing (`src/components/ExportDialog.tsx`, `src/utils/exportFiles.ts`, `src/utils/pdfFinish.ts`)
+### 2.4 Export & PDF Finishing (`src/components/DocumentExportPanel.tsx`, `src/components/PresentationExportPanel.tsx`, `src/utils/exportFiles.ts`, `src/utils/pdfFinish.ts`)
 - **Scoped Digital PDF (`A4 portrait`)**: Export `all` sections, a single `section`, or specific `pages` (e.g., `6` or `1, 2–4`) with original page numbers preserved and `Include in PDF` flags honored (`getPrintableSections`). Blocked whenever any preflight check fails in the selected scope or the page range is invalid.
 - **Commercial Press PDF (`230mm × 317mm`, 3 mm bleed + offset crop marks)**: Trim-marked A4 press layout with on-screen **Press Preview** (`E01 §5.5.7`), unlocked **only** when `cov-status === 'Approved'`, no raster figures are present, and all scoped preflight checks pass.
 - **16:9 Presentation PDF (`960px × 540px`)**: One-click scoped print (`triggerScopedPrint('deck')`) gated by E04 slide preflight & measured overflow verification.

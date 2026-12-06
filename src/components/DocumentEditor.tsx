@@ -39,6 +39,9 @@ import {
 } from '../utils/assetView';
 import { formatTimestamp, saveActiveFormalDraft } from '../utils/storage';
 import { getPrintableSections } from '../utils/exportFiles';
+import { buildCrossReferenceIndex } from '../utils/crossReferences';
+import { computeDocumentExportScope, ExportScopeMode } from '../utils/exportScope';
+import { shouldShowTopBarExport } from '../utils/responsiveControl';
 import { DocumentFlow, expandSectionsToA4Pages } from '../utils/markdownTable';
 import { useCompactViewport } from '../hooks/useCompactViewport';
 import { useDocumentAssets } from '../hooks/useDocumentAssets';
@@ -46,9 +49,9 @@ import { A4FlowMeasurer } from './A4FlowMeasurer';
 import { A4PreviewPane } from './A4PreviewPane';
 import { CommandPaletteDialog } from './CommandPaletteDialog';
 import { DocumentAssetsPanel } from './DocumentAssetsPanel';
+import { DocumentExportPanel, DocumentPrintRoot } from './DocumentExportPanel';
 import { DocumentOutlineRail } from './DocumentOutlineRail';
 import { DocumentSectionPanels } from './DocumentSectionPanels';
-import { ExportDialog } from './ExportDialog';
 import { DocumentEditorOptions } from './DocumentEditorOptions';
 import { DocumentEditorTopBar } from './DocumentEditorTopBar';
 import { DocumentSectionChecks } from './DocumentSectionChecks';
@@ -91,6 +94,12 @@ export function DocumentEditor({
     () => extractInlineFiguresFromDraft(initialDraft).draft
   );
   const [leftRailTab, setLeftRailTab] = useState<'outline' | 'assets'>('outline');
+  const [rightRailTab, setRightRailTab] = useState<'preview' | 'export'>('preview');
+  const [exportScopeMode, setExportScopeMode] = useState<ExportScopeMode>('all');
+  const [exportSectionId, setExportSectionId] = useState<string>(
+    () => initialDraft.sections[0]?.id || 'cover'
+  );
+  const [exportPageRange, setExportPageRange] = useState<string>('1');
   const [outlineWidth, setOutlineWidth] = useState(228);
   const [pagesWidth, setPagesWidth] = useState(352);
   const [outlineAutoHide, setOutlineAutoHide] = useState(false);
@@ -111,7 +120,6 @@ export function DocumentEditor({
     setAssetViewMode(mode);
     saveAssetViewMode(mode);
   };
-  const [exportOpen, setExportOpen] = useState(false);
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -213,6 +221,76 @@ export function DocumentEditor({
     sections.findIndex((s) => s.id === draft.activeId)
   );
   const activeSec = sections[activeIdx] || sections[0];
+
+  const printableSectionsWithChecks = useMemo(
+    () =>
+      getPrintableSections(sections, {
+        distIncludePdf,
+        revIncludePdf,
+        backpageIncludePdf: backpageSettings.includeInPdf,
+      }),
+    [sections, distIncludePdf, revIncludePdf, backpageSettings.includeInPdf]
+  );
+
+  const expandedPrintablePages = useMemo(
+    () => expandSectionsToA4Pages(printableSectionsWithChecks, flow),
+    [printableSectionsWithChecks, flow]
+  );
+
+  const exportXrefIndex = useMemo(
+    () =>
+      buildCrossReferenceIndex({
+        sections: printableSectionsWithChecks,
+        expandedPages: expandedPrintablePages,
+      }),
+    [printableSectionsWithChecks, expandedPrintablePages]
+  );
+
+  const effectiveExportSectionId = printableSectionsWithChecks.some(
+    (s) => s.id === exportSectionId
+  )
+    ? exportSectionId
+    : printableSectionsWithChecks[0]?.id || sections[0]?.id || 'cover';
+
+  const exportScopeComputation = useMemo(
+    () =>
+      computeDocumentExportScope({
+        scopeMode: exportScopeMode,
+        selectedSectionId: effectiveExportSectionId,
+        pageRangeInput: exportPageRange,
+        printableSections: printableSectionsWithChecks,
+        expandedPrintablePages,
+        allIssues,
+        excludedCount: sections.length - printableSectionsWithChecks.length,
+      }),
+    [
+      exportScopeMode,
+      effectiveExportSectionId,
+      exportPageRange,
+      printableSectionsWithChecks,
+      expandedPrintablePages,
+      allIssues,
+      sections.length,
+    ]
+  );
+
+  const openExportTab = () => {
+    if (isCompact && compactDrawer === 'pages' && rightRailTab === 'export') {
+      setCompactDrawer('none');
+      return;
+    }
+    setRightRailTab('export');
+    if (isCompact) {
+      setCompactDrawer('pages');
+    } else if (pagesAutoHide) {
+      setPagesAutoHide(false);
+    }
+  };
+
+  const showTopBarExport = shouldShowTopBarExport({
+    compact: isCompact,
+    rightAutoHide: pagesAutoHide,
+  });
 
   const {
     assetIndex,
@@ -459,12 +537,13 @@ export function DocumentEditor({
         docCode={docCode}
         docStatus={docStatus}
         totalChecks={totalChecks}
+        showExportButton={showTopBarExport}
         themeMode={themeMode}
         onBackHome={onBackHome}
         onOpenCover={() => selectSection('cover')}
         onOpenPalette={() => setPaletteOpen(true)}
         onCycleTheme={onCycleTheme}
-        onOpenExport={() => setExportOpen(true)}
+        onOpenExport={openExportTab}
       />
 
       {/* Main 3-Pane Workspace */}
@@ -718,6 +797,34 @@ export function DocumentEditor({
             </div>
           }
           flow={flow}
+          activeTab={rightRailTab}
+          onChangeTab={setRightRailTab}
+          exportCheckCount={totalChecks}
+          exportPanel={
+            <DocumentExportPanel
+              draft={draft}
+              sections={sections}
+              printableSections={printableSectionsWithChecks}
+              expandedPrintablePages={expandedPrintablePages}
+              xrefIndex={exportXrefIndex}
+              cover={draft.cover}
+              distributionRows={draft.distributionRows}
+              revisionRows={draft.revisionRows}
+              backpageSettings={backpageSettings}
+              assets={draft.assets}
+              scopeMode={exportScopeMode}
+              onChangeScopeMode={setExportScopeMode}
+              selectedSectionId={effectiveExportSectionId}
+              onChangeSelectedSectionId={setExportSectionId}
+              pageRangeInput={exportPageRange}
+              onChangePageRangeInput={setExportPageRange}
+              scopeComputation={exportScopeComputation}
+              onFixIssue={(sec, item) => {
+                if (isCompact) setCompactDrawer('none');
+                applyCheckFix(sec, item);
+              }}
+            />
+          }
         />
       </div>
 
@@ -738,10 +845,13 @@ export function DocumentEditor({
         sections={sections}
         onSelectSection={selectSection}
         onFixIssue={applyCheckFix}
-        onOpenExport={() => setExportOpen(true)}
+        onOpenExport={openExportTab}
         onTogglePagesRail={() => setPagesAutoHide((p) => !p)}
         onToggleOutlineRail={() => setOutlineAutoHide((p) => !p)}
-        onChangePreviewZoom={setPreviewZoom}
+        onChangePreviewZoom={(zoom) => {
+          setRightRailTab('preview');
+          setPreviewZoom(zoom);
+        }}
         onCycleTheme={onCycleTheme}
         proseToolsEnabled={activeSec.type === 'prose'}
         onToggleLineNumbers={() => setShowLineNumbers((p) => !p)}
@@ -753,18 +863,16 @@ export function DocumentEditor({
         onSwitchLibraryItem={onSwitchLibraryItem}
       />
 
-      <ExportDialog
-        open={exportOpen}
-        onClose={() => setExportOpen(false)}
-        draft={draft}
+      <DocumentPrintRoot
+        printPages={exportScopeComputation.printPages}
+        expandedPrintablePages={expandedPrintablePages}
         sections={sections}
         cover={draft.cover}
         distributionRows={draft.distributionRows}
         revisionRows={draft.revisionRows}
         backpageSettings={backpageSettings}
-        allIssues={allIssues}
-        onFixIssue={applyCheckFix}
-        flow={flow}
+        assets={draft.assets}
+        xrefIndex={exportXrefIndex}
       />
     </div>
   );
