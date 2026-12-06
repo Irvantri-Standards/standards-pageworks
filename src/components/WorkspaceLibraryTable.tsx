@@ -129,7 +129,7 @@ export function WorkspaceLibraryTable({
       )}
 
       {filtered.length === 0 ? (
-        <div className="flex-1 min-h-[280px] px-space-6 py-space-10 flex flex-col items-center justify-center text-center gap-space-3">
+        <div className="flex-1 min-h-[280px] px-space-6 py-space-12 flex flex-col items-center justify-center text-center gap-space-3">
           <div className="flex flex-col items-center gap-space-2 max-w-[48ch]">
             <h3 className="font-headline text-headline-md text-light-deep dark:text-dark-deep text-balance">
               {totalItemsCount === 0
@@ -386,7 +386,7 @@ export function WorkspaceLibraryTable({
                 width: `${marqueeBox.width}px`,
                 height: `${marqueeBox.height}px`,
               }}
-              className="pointer-events-none absolute z-20 border border-light-primary dark:border-dark-primary bg-light-primary/12 dark:bg-dark-primary/18 rounded-[2px]"
+              className="pointer-events-none absolute z-20 border border-light-primary dark:border-dark-primary bg-light-primary/12 dark:bg-dark-primary/18 rounded-sm"
             />
           )}
         </div>

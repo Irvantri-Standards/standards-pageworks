@@ -355,7 +355,7 @@ export function DocumentExportPanel({
           <button
             type="button"
             onClick={() => triggerScopedPrint(lastPrintVariant)}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-status-success/30 text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg hover:opacity-90`}
+            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-status-success/30 text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg hover:opacity-90`}
           >
             Print again
           </button>
@@ -398,7 +398,7 @@ export function DocumentExportPanel({
                 <button
                   type="button"
                   onClick={() => onFixIssue(sec, item)}
-                  className={`${FOCUS_RING} min-h-space-11 md:min-h-[26px] px-space-2 rounded-sm text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface/70 dark:hover:bg-dark-surface/60 shrink-0`}
+                  className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface/70 dark:hover:bg-dark-surface/60 shrink-0`}
                 >
                   Fix
                 </button>
@@ -534,7 +534,7 @@ export function DocumentExportPanel({
                 invalidRange ? 'export-pages-hint export-pages-error' : 'export-pages-hint'
               }
               onChange={(e) => onChangePageRangeInput(e.target.value)}
-              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] px-space-3 bg-light-surface dark:bg-dark-surface border rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface ${
+              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface dark:bg-dark-surface border rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface ${
                 invalidRange
                   ? 'border-status-danger dark:border-dark-danger'
                   : 'border-border-default dark:border-dark-surface-muted'
@@ -598,7 +598,7 @@ export function DocumentExportPanel({
           type="button"
           disabled={isFinishing || digitalBlocked}
           onClick={() => finishInputRef.current?.click()}
-          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-50 disabled:cursor-not-allowed`}
+          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-50 disabled:cursor-not-allowed`}
         >
           {isFinishing ? 'Finishing…' : 'Choose saved PDF'}
         </button>
@@ -626,7 +626,7 @@ export function DocumentExportPanel({
             disabled={scopeComputation.printPages.length === 0}
             aria-expanded={pressPreviewOpen}
             onClick={() => setPressPreviewOpen((prev) => !prev)}
-            className={`${FOCUS_RING} flex-1 min-w-[108px] min-h-space-11 md:min-h-[34px] px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed`}
+            className={`${FOCUS_RING} flex-1 min-w-[108px] min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed`}
           >
             {pressPreviewOpen ? 'Hide preview' : 'Press preview'}
           </button>
@@ -635,7 +635,7 @@ export function DocumentExportPanel({
             type="button"
             disabled={pressBlocked}
             onClick={() => handlePrintPdf('press')}
-            className={`${FOCUS_RING} flex-1 min-w-[108px] min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm text-label-lg whitespace-nowrap ${
+            className={`${FOCUS_RING} flex-1 min-w-[108px] min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm text-label-lg whitespace-nowrap ${
               pressBlocked
                 ? 'bg-light-surface-muted dark:bg-dark-surface-muted text-text-muted cursor-not-allowed'
                 : 'bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
@@ -668,7 +668,7 @@ export function DocumentExportPanel({
                       type="button"
                       disabled={clampedIdx <= 0}
                       onClick={() => setPressPreviewIdx((i) => Math.max(0, i - 1))}
-                      className={`${FOCUS_RING} min-h-space-11 md:min-h-[26px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-[11px] disabled:opacity-40`}
+                      className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-[11px] disabled:opacity-40`}
                     >
                       Prev
                     </button>
@@ -683,7 +683,7 @@ export function DocumentExportPanel({
                           Math.min(scopeComputation.printPages.length - 1, i + 1)
                         )
                       }
-                      className={`${FOCUS_RING} min-h-space-11 md:min-h-[26px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-[11px] disabled:opacity-40`}
+                      className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-[11px] disabled:opacity-40`}
                     >
                       Next
                     </button>
@@ -735,12 +735,12 @@ export function DocumentExportPanel({
         <span className="text-label-lg text-light-deep dark:text-dark-deep">
           Save local copies
         </span>
-        <div className="flex flex-wrap gap-space-2">
+        <div className="flex flex-col gap-space-2">
           <button
             id="btn-export-doc-json"
             type="button"
             onClick={handleDownloadJson}
-            className={`${FOCUS_RING} flex-1 min-w-[110px] min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap`}
+            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap`}
           >
             Export document as JSON
           </button>
@@ -748,7 +748,7 @@ export function DocumentExportPanel({
             id="btn-export-doc-md"
             type="button"
             onClick={handleDownloadMarkdown}
-            className={`${FOCUS_RING} flex-1 min-w-[110px] min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap`}
+            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint whitespace-nowrap`}
           >
             Export document as Markdown
           </button>

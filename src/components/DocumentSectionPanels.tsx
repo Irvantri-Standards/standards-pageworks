@@ -231,7 +231,7 @@ export function DocumentSectionPanels({
       anchorRect: slashAnchorRect,
       popoverWidth: Math.ceil(rect.width) || 344,
       popoverHeight: Math.ceil(rect.height) || 360,
-      viewportWidth: window.innerWidth,
+      viewportWidth: document.documentElement.clientWidth || window.innerWidth,
       viewportHeight: window.innerHeight,
       align: 'start',
       gap: 4,
@@ -1183,7 +1183,7 @@ export function DocumentSectionPanels({
                 maxHeight: `${slashMenuPos.maxHeight}px`,
                 scrollbarGutter: 'auto',
               }}
-              className="fixed z-30 w-[344px] max-w-[calc(100vw-16px)] overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-2 flex flex-col gap-1"
+              className="fixed z-30 w-[344px] max-w-[calc(100vw-16px)] min-w-0 overflow-x-hidden overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-2 flex flex-col gap-1"
             >
               {slashSubView === 'figure' ? (
                 <AssetPickerPopover

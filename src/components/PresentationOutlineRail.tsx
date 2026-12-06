@@ -192,14 +192,14 @@ export function PresentationOutlineRail({
 
       {!isOverlayMode && resizer}
 
-        <div className="shrink-0 min-h-[44px] pl-space-3 pr-[20px] py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+        <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
           <span className="px-space-2 text-label-lg text-light-deep dark:text-dark-deep truncate">
             Slides
           </span>
           <span
             id="status-outline-slide-pos"
             title={`Slide ${activeIndex + 1} of ${slides.length}`}
-            className="pr-space-2 text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+            className="text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
           >
             {activeIndex + 1}/{slides.length}
           </span>
@@ -327,7 +327,7 @@ export function PresentationOutlineRail({
             role="menu"
             aria-label="Slide actions"
             style={{ left: `${slideMenu.left}px`, top: `${slideMenu.top}px` }}
-            className="fixed z-40 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+            className="fixed z-40 w-52 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
           >
             <button
               type="button"

@@ -16,7 +16,7 @@ const STATUS_OPTIONS = [
 const ALWAYS_SHOWN_STANDARDS = new Set(['E01 §5.5.4', 'E01 §5.5.5']);
 
 const INPUT_BASE =
-  'min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border rounded-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
+  'w-full min-w-0 min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border rounded-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
 
 interface DocumentCoverPanelProps {
   cover: DocumentCover;
@@ -51,7 +51,7 @@ export function DocumentCoverPanel({
     const value = String(cover[key] ?? '');
     const errorId = `${key}-error`;
     return (
-      <div className={`${wide ? 'sm:col-span-2 ' : ''}flex flex-col gap-space-1`}>
+      <div className={`${wide ? 'sm:col-span-2 ' : ''}min-w-0 flex flex-col gap-space-1`}>
         <label htmlFor={key} className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
           {spec.label}
         </label>
@@ -83,7 +83,7 @@ export function DocumentCoverPanel({
   return (
     <div
       id="cover-form-panel"
-      className="mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-5"
+      className="mx-1 sm:mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-5"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-4">
         {textField('cov-title', true)}
@@ -115,7 +115,7 @@ export function DocumentCoverPanel({
         {textField('cov-approver')}
         {textField('cov-classification')}
 
-        <div className="flex items-end pb-space-2">
+        <div className="flex items-end">
           <label className="inline-flex items-center gap-space-2 min-h-space-11 cursor-pointer">
             <input
               id="cov-waiver"

@@ -191,7 +191,7 @@ export function AssetPickerPopover({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setKindFilter(pill.id)}
-                className={`${FOCUS_RING} min-h-space-11 md:min-h-[26px] px-space-2 rounded-sm text-label-sm whitespace-nowrap transition-colors duration-state-change ${
+                className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm whitespace-nowrap transition-colors duration-state-change ${
                   active
                     ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
                     : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -236,9 +236,11 @@ export function AssetPickerPopover({
       ) : (
         <>
           <div className="flex items-center justify-between gap-space-2 px-space-1 pt-space-1">
-            <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted truncate">
+            <span
+              title="Double-click a figure to insert"
+              className="text-label-sm text-text-muted dark:text-dark-on-surface-muted truncate"
+            >
               Uploaded figures ({visibleEntries.length})
-              {' · Double-click to insert'}
             </span>
             <div
               role="group"
@@ -252,7 +254,7 @@ export function AssetPickerPopover({
                 aria-pressed={viewMode === 'list'}
                 title="List view"
                 onClick={() => onChangeViewMode('list')}
-                className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[24px] md:min-w-[24px] inline-flex items-center justify-center rounded-sm transition-colors duration-state-change ${
+                className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm transition-colors duration-state-change ${
                   viewMode === 'list'
                     ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
                     : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -267,7 +269,7 @@ export function AssetPickerPopover({
                 aria-pressed={viewMode === 'grid'}
                 title="Grid view"
                 onClick={() => onChangeViewMode('grid')}
-                className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[24px] md:min-w-[24px] inline-flex items-center justify-center rounded-sm transition-colors duration-state-change ${
+                className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm transition-colors duration-state-change ${
                   viewMode === 'grid'
                     ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
                     : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'

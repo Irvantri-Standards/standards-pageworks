@@ -360,7 +360,7 @@ export function WorkspaceLaunchpadHeader({
                 className="invisible block w-full sm:w-auto sm:flex-1 min-w-0 h-12 text-[16px]"
               />
             )}
-            <div className="flex items-center justify-center gap-space-2 shrink-0">
+            <div className="flex items-center justify-center gap-space-3 md:gap-space-2 shrink-0">
               <span
                 data-lp-from="new"
                 aria-hidden="true"
@@ -463,7 +463,7 @@ export function WorkspaceLaunchpadHeader({
             ref={bindMorph('search')}
             className="pw-lp-morph pw-lp-field pointer-events-auto flex items-center"
           >
-            <SearchIcon className="pw-lp-field-icon w-5 h-5 absolute left-3 pointer-events-none" />
+            <SearchIcon className="pw-lp-field-icon w-5 h-5 absolute left-2.5 sm:left-3 pointer-events-none" />
             <input
               ref={searchInputRef}
               id="library-search"
@@ -473,7 +473,7 @@ export function WorkspaceLaunchpadHeader({
               placeholder="Search folios"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full h-full pl-10 pr-space-3 sm:pr-16 bg-transparent border-0 rounded-[inherit] text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted"
+              className="w-full h-full pl-9 sm:pl-10 pr-space-2 sm:pr-16 bg-transparent border-0 rounded-[inherit] text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted"
             />
             <kbd
               aria-hidden="true"

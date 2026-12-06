@@ -54,25 +54,29 @@ export function WorkspaceLibraryToolbar({
           </span>
           {itemCount > 0 && (
             <>
-              <span aria-hidden="true">·</span>
-              <span>{stats.approvedCount} approved</span>
-              <span aria-hidden="true">·</span>
-              <span>
-                {stats.openCheckCount === 0
-                  ? 'All checks pass'
-                  : `${stats.openCheckCount} ${
-                      stats.openCheckCount === 1 ? 'check' : 'checks'
-                    } remaining`}
+              <span className="inline-flex items-center gap-x-space-2 whitespace-nowrap">
+                <span aria-hidden="true">·</span>
+                <span>{stats.approvedCount} approved</span>
+              </span>
+              <span className="inline-flex items-center gap-x-space-2 whitespace-nowrap">
+                <span aria-hidden="true">·</span>
+                <span>
+                  {stats.openCheckCount === 0
+                    ? 'All checks pass'
+                    : `${stats.openCheckCount} ${
+                        stats.openCheckCount === 1 ? 'check' : 'checks'
+                      } remaining`}
+                </span>
               </span>
             </>
           )}
           {selectedCount > 0 && (
-            <>
+            <span className="inline-flex items-center gap-x-space-2 whitespace-nowrap">
               <span aria-hidden="true">·</span>
               <span className="text-light-primary dark:text-dark-primary font-medium">
                 {selectedCount} selected
               </span>
-            </>
+            </span>
           )}
         </p>
       </div>
@@ -86,7 +90,7 @@ export function WorkspaceLibraryToolbar({
               value={filterMode}
               options={formatOptions}
               onChange={(v) => onChangeFilterMode(v as 'all' | AuthoringMode)}
-              triggerClassName="min-h-[36px] py-1"
+              triggerClassName="min-h-space-11 md:min-h-[36px] py-1"
               showCheckmark={false}
               menuWidth="auto"
             />
@@ -99,7 +103,7 @@ export function WorkspaceLibraryToolbar({
               value={filterStatus}
               options={statusOptions}
               onChange={onChangeFilterStatus}
-              triggerClassName="min-h-[36px] py-1"
+              triggerClassName="min-h-space-11 md:min-h-[36px] py-1"
               showCheckmark={false}
               menuWidth="auto"
             />
@@ -112,7 +116,7 @@ export function WorkspaceLibraryToolbar({
               value={sortBy}
               options={SORT_OPTIONS}
               onChange={(v) => onChangeSortBy(v as WorkspaceSortKey)}
-              triggerClassName="min-h-[36px] py-1"
+              triggerClassName="min-h-space-11 md:min-h-[36px] py-1"
               showCheckmark={false}
               menuWidth="auto"
             />
