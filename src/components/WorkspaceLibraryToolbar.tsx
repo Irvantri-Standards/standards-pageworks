@@ -2,7 +2,7 @@ import { AuthoringMode } from '../types/pageworks';
 import { LibraryStats, WorkspaceSortKey } from '../utils/workspace';
 import { CustomSelect, SelectOption } from './CustomSelect';
 
-// Card-integrated Workspace folios toolbar: folio / approved / open-check
+// Card-integrated Workspace folios toolbar: folio / approved / remaining-check
 // counts and selection count on the left, Format / Status / Sort dropdowns
 // on the right.
 
@@ -60,9 +60,9 @@ export function WorkspaceLibraryToolbar({
               <span>
                 {stats.openCheckCount === 0
                   ? 'All checks pass'
-                  : `${stats.openCheckCount} open ${
+                  : `${stats.openCheckCount} ${
                       stats.openCheckCount === 1 ? 'check' : 'checks'
-                    }`}
+                    } remaining`}
               </span>
             </>
           )}

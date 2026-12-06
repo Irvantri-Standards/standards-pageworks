@@ -181,8 +181,8 @@ export function WorkspacePreviewRail({
             <div className="p-space-3 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg border border-status-warning/20 flex items-center gap-space-2">
               <WarningIcon className="w-4 h-4 text-status-warning dark:text-dark-on-warning-bg" />
               <span className="text-label-lg text-light-on-warning-bg dark:text-dark-on-warning-bg tabular-nums">
-                {multiStats.openCheckCount} open{' '}
-                {multiStats.openCheckCount === 1 ? 'check' : 'checks'} across selection
+                {multiStats.openCheckCount}{' '}
+                {multiStats.openCheckCount === 1 ? 'check' : 'checks'} remaining across selection
               </span>
             </div>
           )}
@@ -447,7 +447,7 @@ export function WorkspacePreviewRail({
               <div className="flex items-center gap-space-2">
                 <WarningIcon className="w-4 h-4 text-status-warning dark:text-dark-on-warning-bg" />
                 <span className="text-label-lg text-light-on-warning-bg dark:text-dark-on-warning-bg tabular-nums">
-                  {singleSummary.issueCount} open check{singleSummary.issueCount === 1 ? '' : 's'}
+                  {singleSummary.issueCount} {singleSummary.issueCount === 1 ? 'check' : 'checks'} remaining
                 </span>
               </div>
               <ul className="pl-space-5 list-disc text-body-md text-light-on-surface dark:text-dark-on-surface flex flex-col gap-0.5">

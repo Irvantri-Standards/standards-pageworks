@@ -204,7 +204,7 @@ export function WorkspaceAssetsView({
     }
     const budget = checkLocalStorageBudgetForChars(totalChars);
     if (!budget.ok) {
-      onNotice(budget.error || 'Not enough offline browser storage to upload file.');
+      onNotice(budget.error || 'Not enough offline browser storage to upload figure.');
       return;
     }
 
