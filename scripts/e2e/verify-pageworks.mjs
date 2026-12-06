@@ -375,8 +375,8 @@ async function runE2eChecks() {
   await page.waitForSelector('#new-document-popover');
   await page.locator('#new-document-popover button', { hasText: /^Document/ }).first().click();
   await page.waitForSelector('.a4-sheet', { timeout: 10000 });
-  await page.getByText('Table of contents').first().waitFor({ timeout: 5000 });
-  console.log('PASS [editor] Document Editor mounted with .a4-sheet preview and Table of contents');
+  await page.getByText('Table of Contents').first().waitFor({ timeout: 5000 });
+  console.log('PASS [editor] Document Editor mounted with .a4-sheet preview and Table of Contents');
   await verifyKeyboardFocus(page, 'Document Editor');
   await auditEditorThemes(page, 'Document Editor');
   await verifyEditorResponsive(page, 'Document Editor');

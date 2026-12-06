@@ -46,16 +46,18 @@ test('formatSlideLayoutLabel formats .slide-sheet headers without exposing store
   assert.equal(formatSlideLayoutLabel('Custom Layout' as SlideLayoutKind), 'Custom Layout');
 });
 
-test('normalizeDocumentSections maps legacy auto Contents sections to Table of contents without touching prose sections', () => {
+test('normalizeDocumentSections maps legacy auto Contents and Table of contents sections to Table of Contents without touching prose sections', () => {
   const sections: DocumentSection[] = [
     { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
     { id: 'toc', group: 'front', label: 'Contents', type: 'auto', body: '' },
+    { id: 'toc-lower', group: 'front', label: 'Table of contents', type: 'auto', body: '' },
     { id: 'ch-1', group: 'chapters', num: '1', label: 'Contents', type: 'prose', body: 'Kept prose label.' },
   ];
   const normalized = normalizeDocumentSections(sections);
   assert.equal(normalized[0].label, 'Cover');
-  assert.equal(normalized[1].label, 'Table of contents');
-  assert.equal(normalized[2].label, 'Contents');
+  assert.equal(normalized[1].label, 'Table of Contents');
+  assert.equal(normalized[2].label, 'Table of Contents');
+  assert.equal(normalized[3].label, 'Contents');
   assert.notEqual(normalized, sections);
   assert.equal(sections[1].label, 'Contents');
 });

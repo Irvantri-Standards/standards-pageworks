@@ -30,11 +30,11 @@ export function formatSlideLayoutLabel(layout: SlideLayoutKind): string {
   return SLIDE_LAYOUT_LABELS[layout] ?? layout;
 }
 
-/** Normalizes legacy `'Contents'` labels on auto-generated table-of-contents sections on load/import. */
+/** Normalizes legacy `'Contents'` or `'Table of contents'` labels on auto-generated table-of-contents sections on load/import. */
 export function normalizeDocumentSections(sections: DocumentSection[]): DocumentSection[] {
   return sections.map((sec) =>
-    sec.type === 'auto' && sec.label === 'Contents'
-      ? { ...sec, label: 'Table of contents' }
+    sec.type === 'auto' && (sec.label === 'Contents' || sec.label === 'Table of contents')
+      ? { ...sec, label: 'Table of Contents' }
       : sec
   );
 }

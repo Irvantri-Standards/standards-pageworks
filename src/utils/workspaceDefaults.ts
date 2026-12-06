@@ -50,7 +50,7 @@ export function createDefaultFormalSections(): DocumentSection[] {
   return [
     { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
     { id: 'dist', group: 'front', label: 'Distribution list', type: 'distribution', body: '' },
-    { id: 'toc', group: 'front', label: 'Table of contents', type: 'auto', body: '' },
+    { id: 'toc', group: 'front', label: 'Table of Contents', type: 'auto', body: '' },
     {
       id: 'opening',
       group: 'front',
@@ -151,7 +151,7 @@ export function createSampleFormalDocument(nowIso = new Date().toISOString()): W
   const sections: DocumentSection[] = [
     { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
     { id: 'dist', group: 'front', label: 'Distribution list', type: 'distribution', body: '' },
-    { id: 'toc', group: 'front', label: 'Table of contents', type: 'auto', body: '' },
+    { id: 'toc', group: 'front', label: 'Table of Contents', type: 'auto', body: '' },
     {
       id: 'ch1',
       group: 'chapters',

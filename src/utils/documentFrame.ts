@@ -89,7 +89,7 @@ export interface ContentsRow {
 }
 
 /**
- * E05 §5.8.2 Table of contents rows (default depth: chapters and H2 sections): every
+ * E05 §5.8.2 Table of Contents rows (default depth: chapters and H2 sections): every
  * chapter with its numbered `##` sections, then appendices and other back-section
  * prose (appendix sections numbered `A.1`), then the revision history.
  * Headings inside fenced code blocks are ignored.

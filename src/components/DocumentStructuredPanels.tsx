@@ -182,7 +182,7 @@ export function ContentsSettingsPanel({
           <ListBulletIcon className="w-6 h-6 text-light-primary dark:text-dark-primary mt-0.5" />
           <div className="flex flex-col gap-space-1">
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-              Table of contents
+              Table of Contents
             </h2>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
               Compiled automatically from live A4 pagination and PDF export. Each enabled list renders as its own front section.
@@ -195,7 +195,7 @@ export function ContentsSettingsPanel({
             <label className="flex items-start justify-between gap-space-4 cursor-pointer">
               <span className="flex flex-col gap-space-1">
                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                  Table of contents
+                  Table of Contents
                 </span>
                 <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
                   Generated from all numbered chapters and appendices.

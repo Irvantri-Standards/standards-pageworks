@@ -264,7 +264,7 @@ test('formatTimestamp formats timestamps in ISO 8601 YYYY-MM-DD HH:mm with year 
   assert.equal(formatTimestamp('not-a-date'), '—');
 });
 
-test('legacy saved and imported drafts normalize auto Contents section to Table of contents while preserving Formal Document mode', async () => {
+test('legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode', async () => {
   const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
   const legacySections = sample.draft!.sections.map((sec) =>
     sec.id === 'toc' ? { ...sec, type: 'auto' as const, label: 'Contents' } : sec
@@ -296,12 +296,12 @@ test('legacy saved and imported drafts normalize auto Contents section to Table 
     assert.equal(loadedLibItem?.mode, 'Formal Document');
     assert.equal(
       loadedLibItem?.draft?.sections.find((sec) => sec.id === 'toc')?.label,
-      'Table of contents'
+      'Table of Contents'
     );
     assert.equal(loadedActiveItem?.mode, 'Formal Document');
     assert.equal(
       loadedActiveItem?.draft?.sections.find((sec) => sec.id === 'toc')?.label,
-      'Table of contents'
+      'Table of Contents'
     );
   });
 
@@ -319,7 +319,7 @@ test('legacy saved and imported drafts normalize auto Contents section to Table 
     assert.equal(item.mode, 'Formal Document');
     assert.equal(
       item.draft?.sections.find((sec) => sec.id === 'toc')?.label,
-      'Table of contents'
+      'Table of Contents'
     );
   }
 });

@@ -282,7 +282,7 @@ export async function parseImportedFilesDetailed(
           sections: [
             { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
             { id: 'dist', group: 'front', label: 'Distribution list', type: 'distribution', body: '' },
-            { id: 'toc', group: 'front', label: 'Table of contents', type: 'auto', body: '' },
+            { id: 'toc', group: 'front', label: 'Table of Contents', type: 'auto', body: '' },
             {
               id: 'ch1',
               group: 'chapters',
@@ -329,7 +329,7 @@ export async function parseImportedFilesDetailed(
           sections: [
             { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
             { id: 'dist', group: 'front', label: 'Distribution list', type: 'distribution', body: '' },
-            { id: 'toc', group: 'front', label: 'Table of contents', type: 'auto', body: '' },
+            { id: 'toc', group: 'front', label: 'Table of Contents', type: 'auto', body: '' },
             {
               id: 'ch1',
               group: 'chapters',
