@@ -1,9 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { DocumentSection } from '../types/pageworks';
+import {
+  ControlPresentation,
+  resolveSingleControlMode,
+} from '../utils/responsiveControl';
+import { CompactSelectMenu, CompactSelectOption } from './CompactSelectMenu';
 import {
   ArrowDownIcon,
   ArrowUpIcon,
-  CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   DocumentIcon,
@@ -73,10 +77,80 @@ export function DocumentOutlineRail({
     top: number;
   } | null>(null);
 
+  const [tabsMode, setTabsMode] = useState<ControlPresentation>('inline');
+
   const addMenuRef = useRef<HTMLDivElement>(null);
   const chapterMenuRef = useRef<HTMLDivElement>(null);
   const outlineTabRef = useRef<HTMLButtonElement>(null);
   const assetsTabRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const outlineProbeRef = useRef<HTMLSpanElement>(null);
+  const assetsProbeRef = useRef<HTMLSpanElement>(null);
+
+  const hasRailTabs = Boolean(onChangeTab && assetsPanel);
+  const sectionPosText = `${activeIndex + 1}/${sections.length}`;
+
+  useLayoutEffect(() => {
+    if (!hasRailTabs) {
+      setTabsMode('inline');
+      return;
+    }
+    const headerEl = headerRef.current;
+    const outlineProbeEl = outlineProbeRef.current;
+    const assetsProbeEl = assetsProbeRef.current;
+    if (!headerEl || !outlineProbeEl || !assetsProbeEl) return;
+
+    const measure = () => {
+      const style = getComputedStyle(headerEl);
+      const innerWidth =
+        headerEl.clientWidth -
+        (parseFloat(style.paddingLeft) || 0) -
+        (parseFloat(style.paddingRight) || 0);
+      const maxTabWidth = Math.max(
+        Math.ceil(outlineProbeEl.getBoundingClientRect().width),
+        Math.ceil(assetsProbeEl.getBoundingClientRect().width)
+      );
+      // Equal 50/50 grid-cols-2 needs 2 * maxTabWidth + track padding/gap (6px)
+      const controlWidth = maxTabWidth * 2 + 6;
+      setTabsMode((prev) =>
+        resolveSingleControlMode({
+          availableWidth: innerWidth,
+          controlWidth,
+          siblingWidth: 0,
+          gapPx: 0,
+          isCurrentlyCollapsed: prev === 'dropdown',
+          hysteresisPx: 6,
+        })
+      );
+    };
+
+    measure();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', measure);
+      return () => window.removeEventListener('resize', measure);
+    }
+    const ro = new ResizeObserver(measure);
+    ro.observe(headerEl);
+    ro.observe(outlineProbeEl);
+    ro.observe(assetsProbeEl);
+    return () => ro.disconnect();
+  }, [hasRailTabs, activeTab, assetCount, activeIndex, sections.length, widthPx, compact]);
+
+  const railTabOptions = useMemo<CompactSelectOption[]>(
+    () => [
+      {
+        value: 'outline',
+        label: 'Outline',
+        badgeCount: sectionPosText,
+      },
+      {
+        value: 'assets',
+        label: 'Assets',
+        badgeCount: assetCount > 0 ? assetCount : undefined,
+      },
+    ],
+    [sectionPosText, assetCount]
+  );
 
   const handleRailTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     if (!onChangeTab) return;
@@ -139,7 +213,7 @@ export function DocumentOutlineRail({
         </span>
       );
     }
-    return <CheckIcon className="w-4 h-4 text-status-success dark:text-dark-on-success-bg" />;
+    return null;
   };
 
   const activeChapter = chapterMenu
@@ -226,75 +300,137 @@ export function DocumentOutlineRail({
 
       {!isOverlayMode && resizer}
 
-        <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+        <div
+          ref={headerRef}
+          className="relative shrink-0 min-h-[44px] px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2"
+        >
           {onChangeTab && assetsPanel ? (
-            <div
-              role="tablist"
-              aria-label="Left panel views"
-              className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted min-w-0"
-            >
-              <button
-                ref={outlineTabRef}
-                id="btn-rail-tab-outline"
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'outline'}
-                aria-controls="pw-rail-panel-outline"
-                tabIndex={activeTab === 'outline' ? 0 : -1}
-                onClick={() => onChangeTab('outline')}
-                onKeyDown={handleRailTabKeyDown}
-                className={`min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
-                  activeTab === 'outline'
-                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
-                    : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                }`}
+            tabsMode === 'dropdown' ? (
+              <div data-responsive-mode="dropdown" className="flex w-full min-w-0">
+                <CompactSelectMenu
+                  triggerId="btn-rail-tab-menu"
+                  ariaLabel="Left panel views"
+                  value={activeTab}
+                  onChange={(val) => onChangeTab(val as 'outline' | 'assets')}
+                  options={railTabOptions}
+                  align="start"
+                  fullWidth
+                  triggerBadge={
+                    activeTab === 'outline' ? (
+                      <span
+                        id="status-section-pos"
+                        title={`Section ${activeIndex + 1} of ${sections.length}`}
+                        className="text-[11px] font-medium tabular-nums text-text-muted dark:text-dark-on-surface-muted"
+                      >
+                        {sectionPosText}
+                      </span>
+                    ) : assetCount > 0 ? (
+                      <span
+                        id="pw-assets-count-label"
+                        className="text-[11px] font-medium tabular-nums text-text-muted dark:text-dark-on-surface-muted"
+                      >
+                        {assetCount}
+                      </span>
+                    ) : null
+                  }
+                />
+              </div>
+            ) : (
+              <div
+                role="tablist"
+                aria-label="Left panel views"
+                data-responsive-mode="inline"
+                className="w-full grid grid-cols-2 items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted min-w-0"
               >
+                <button
+                  ref={outlineTabRef}
+                  id="btn-rail-tab-outline"
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'outline'}
+                  aria-controls="pw-rail-panel-outline"
+                  tabIndex={activeTab === 'outline' ? 0 : -1}
+                  title={`Outline — Section ${activeIndex + 1} of ${sections.length}`}
+                  onClick={() => onChangeTab('outline')}
+                  onKeyDown={handleRailTabKeyDown}
+                  className={`w-full min-w-0 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
+                    activeTab === 'outline'
+                      ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                      : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                  }`}
+                >
+                  <span>Outline</span>
+                  <span
+                    id="status-section-pos"
+                    className="text-[11px] font-medium tabular-nums text-text-muted dark:text-dark-on-surface-muted"
+                  >
+                    {sectionPosText}
+                  </span>
+                </button>
+                <button
+                  ref={assetsTabRef}
+                  id="btn-rail-tab-assets"
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'assets'}
+                  aria-controls="pw-rail-panel-assets"
+                  tabIndex={activeTab === 'assets' ? 0 : -1}
+                  title={`Assets (${assetCount} ${assetCount === 1 ? 'file' : 'files'})`}
+                  onClick={() => onChangeTab('assets')}
+                  onKeyDown={handleRailTabKeyDown}
+                  className={`w-full min-w-0 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
+                    activeTab === 'assets'
+                      ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                      : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                  }`}
+                >
+                  <span>Assets</span>
+                  {assetCount > 0 && (
+                    <span
+                      id="pw-assets-count-label"
+                      className="text-[11px] font-medium tabular-nums text-text-muted dark:text-dark-on-surface-muted"
+                    >
+                      {assetCount}
+                    </span>
+                  )}
+                </button>
+              </div>
+            )
+          ) : (
+            <>
+              <span className="px-space-2 text-label-lg text-light-deep dark:text-dark-deep truncate">
                 Outline
-              </button>
-              <button
-                ref={assetsTabRef}
-                id="btn-rail-tab-assets"
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'assets'}
-                aria-controls="pw-rail-panel-assets"
-                tabIndex={activeTab === 'assets' ? 0 : -1}
-                onClick={() => onChangeTab('assets')}
-                onKeyDown={handleRailTabKeyDown}
-                className={`min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm inline-flex items-center gap-1 transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
-                  activeTab === 'assets'
-                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
-                    : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                }`}
+              </span>
+              <span
+                id="status-section-pos"
+                title={`Section ${activeIndex + 1} of ${sections.length}`}
+                className="text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
+              >
+                {sectionPosText}
+              </span>
+            </>
+          )}
+          {hasRailTabs && (
+            <>
+              <span
+                ref={outlineProbeRef}
+                aria-hidden="true"
+                className="pointer-events-none invisible absolute left-0 top-0 -z-10 px-space-2 text-label-sm inline-flex items-center gap-1.5 whitespace-nowrap"
+              >
+                <span>Outline</span>
+                <span className="text-[11px] font-medium tabular-nums">{sectionPosText}</span>
+              </span>
+              <span
+                ref={assetsProbeRef}
+                aria-hidden="true"
+                className="pointer-events-none invisible absolute left-0 top-0 -z-10 px-space-2 text-label-sm inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <span>Assets</span>
                 {assetCount > 0 && (
-                  <span className="px-1 py-0.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary text-[11px] font-semibold tabular-nums leading-tight">
-                    {assetCount}
-                  </span>
+                  <span className="text-[11px] font-medium tabular-nums">{assetCount}</span>
                 )}
-              </button>
-            </div>
-          ) : (
-            <span className="px-space-2 text-label-lg text-light-deep dark:text-dark-deep truncate">
-              Outline
-            </span>
-          )}
-          {activeTab === 'outline' ? (
-            <span
-              id="status-section-pos"
-              title={`Section ${activeIndex + 1} of ${sections.length}`}
-              className="text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
-            >
-              {activeIndex + 1}/{sections.length}
-            </span>
-          ) : (
-            <span
-              id="pw-assets-count-label"
-              className="text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums shrink-0"
-            >
-              {assetCount} {assetCount === 1 ? 'file' : 'files'}
-            </span>
+              </span>
+            </>
           )}
         </div>
 
@@ -401,12 +537,13 @@ export function DocumentOutlineRail({
                       }`}
                     >
                       <span className="flex items-center gap-space-2 min-w-0">
-                        <GripDotsIcon className="w-3.5 h-3.5 text-text-muted cursor-grab" />
+                        <GripDotsIcon className="w-3.5 h-3.5 text-text-muted cursor-grab shrink-0" />
                         <span className="text-body-md truncate">
                           {sec.num ? `${sec.num}. ` : ''}
                           {sec.label}
                         </span>
                       </span>
+                      {renderStatus(sec)}
                     </button>
 
                     <button
@@ -433,10 +570,6 @@ export function DocumentOutlineRail({
                     >
                       <EllipsisVerticalIcon className="w-4 h-4" />
                     </button>
-
-                    <span className="w-8 flex items-center justify-end shrink-0 pr-space-2">
-                      {renderStatus(sec)}
-                    </span>
                   </li>
                 );
               })}

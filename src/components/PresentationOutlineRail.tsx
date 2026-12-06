@@ -3,7 +3,6 @@ import { PreflightIssue, SlideItem } from '../types/pageworks';
 import {
   ArrowDownIcon,
   ArrowUpIcon,
-  CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   DuplicateIcon,
@@ -96,7 +95,7 @@ export function PresentationOutlineRail({
         </span>
       );
     }
-    return <CheckIcon className="w-4 h-4 text-status-success dark:text-dark-on-success-bg" />;
+    return null;
   };
 
   const isOverlayMode = compact || autoHide;
@@ -236,11 +235,12 @@ export function PresentationOutlineRail({
                     }`}
                   >
                     <span className="flex items-center gap-space-2 min-w-0">
-                      <GripDotsIcon className="w-3.5 h-3.5 text-text-muted cursor-grab" />
+                      <GripDotsIcon className="w-3.5 h-3.5 text-text-muted cursor-grab shrink-0" />
                       <span className="text-body-md truncate">
                         {slide.num}. {slide.title || 'Untitled'}
                       </span>
                     </span>
+                    {renderStatus(slide)}
                   </button>
 
                   <button
@@ -265,10 +265,6 @@ export function PresentationOutlineRail({
                   >
                     <EllipsisVerticalIcon className="w-4 h-4" />
                   </button>
-
-                  <span className="w-8 flex items-center justify-end shrink-0 pr-space-2">
-                    {renderStatus(slide)}
-                  </span>
                 </li>
               );
             })}
