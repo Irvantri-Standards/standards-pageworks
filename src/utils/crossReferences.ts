@@ -198,18 +198,18 @@ export function buildCrossReferenceIndex(params: {
   anchors.set('rev', {
     id: 'rev',
     kind: 'section',
-    label: 'Revision history',
+    label: 'Revision History',
     numberLabel: '',
-    title: 'Revision history',
+    title: 'Revision History',
     sectionId: historySectionId,
     pageNum: historyPageNum,
   });
   anchors.set('tbl-history', {
     id: 'tbl-history',
     kind: 'table',
-    label: 'Revision history',
+    label: 'Revision History',
     numberLabel: '',
-    title: 'Revision history',
+    title: 'Revision History',
     sectionId: historySectionId,
     pageNum: historyPageNum,
   });

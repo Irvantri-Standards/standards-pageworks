@@ -8,7 +8,7 @@ Authoritative product UI nomenclature for **Standards Pageworks** ([ADR 0022](do
 
 - **Scope split:** `GLOSSARY.md` governs **Standards Pageworks** product UI terminology (surfaces, navigation chrome, form labels, action controls, preflight messages, and editor copy). **Standards Design** (`haryirfantri/irvantri-standards`: `C02`, `C03`, `E01`–`E05`) governs cross-organization standards, brand marks, controlled statuses, and normative A4/16:9 output rules.
 - **Sentence case (`C03 §5.1.2`):** All UI labels, tabs, panel headings, dialog titles, table column headers, buttons, tooltips, placeholders, `aria-label` attributes, and notifications SHALL use **sentence case**. Title Case applies ONLY to:
-  - Proper nouns, proper unit names (`Table of Contents`), and registered Offerings: `Standards Pageworks`, `Pageworks`, `Irvantri Standards`, `Irvantri` (theme name).
+  - Proper nouns, proper unit names (`Distribution List`, `Table of Contents`, `List of Figures`, `List of Tables`, `Revision History`, `Back Page`, named slide layouts, `Command Palette`, `Bottom Bar`), and registered Offerings: `Standards Pageworks`, `Pageworks`, `Irvantri Standards`, `Irvantri` (theme name).
   - Controlled `C02 §5.4.1` statuses: `Planned`, `Draft`, `In Review`, `Approved`, `Sync Required`, `Deprecated`.
   - Exempt uppercase initialisms/acronyms (`C02 §5.2.2`): `PDF`, `JSON`, `SVG`, `PNG`, `JPEG`, `HTML`, `CSS`, `CSV`, `URL`, `ASCII`, `A4`, `E01`–`E05`, `C02`, `ISO`.
 - **Control label boundary:** Physical output specs (`A4`, `3 mm bleed`, `.pageworks.json`) SHALL NOT appear in interactive control labels; place them in helper or info copy only.
@@ -41,9 +41,9 @@ Authoritative product UI nomenclature for **Standards Pageworks** ([ADR 0022](do
 | --- | --- | --- |
 | **`Topbar`** | Top application header bar; divided by toggles or dropdowns into **`Tab`** controls. | — |
 | **`Sidebar`** | Left or right dockable side region; divided by toggles or dropdowns into **`Panel`** views (`Outline panel`, `Slides panel`, `Figures panel`, `Preview panel`, `Export panel`). | `rail`, `inspector` (in UI copy and `aria-label`s) |
-| **`Bottom bar`** | Bottom bar region (when present); divided into **`Tab`** controls. | — |
+| **`Bottom Bar`** | Bottom bar region (when present); divided into **`Tab`** controls. | — |
 | **`Canvas`** | Main center authoring/editing area where work is performed. | — |
-| **`Command palette`** | Keyboard-invoked (`⌘K` / `Ctrl K`, OS-aware) search and action modal. Theme-switching copy includes `System`. | `Slide command palette`, bare `palette`, hardcoded `(Ctrl+K)` |
+| **`Command Palette`** | Keyboard-invoked (`⌘K` / `Ctrl K`, OS-aware) search and action modal. Theme-switching copy includes `System`. | `Slide command palette`, bare `palette`, hardcoded `(Ctrl+K)` |
 | **`Fit`** / **`Grid`** | Preview zoom/layout controls (`Fit` = fit width; `Grid` = multi-page 2-up grid layout). | `Fit width`, `Fit to width`, `Fit to panel width`, `2-up`, `2-up spread`, `2-up Spread (50%)`, `Scroll all` |
 
 ---
@@ -52,9 +52,9 @@ Authoritative product UI nomenclature for **Standards Pageworks** ([ADR 0022](do
 
 | Group | Canonical Sections, Subparts & Blocks | Retired Variants |
 | --- | --- | --- |
-| **Front sections** | **`Cover`**: `Title`, `Subtitle`, `Identifier`, `Version`, `Status`, `Category`, `Issue date`, `Next review`, `Owner`, `Approver`, `Classification`, `Waiver` (`Waiver identifier`, `Waiver expiry date`)<br>**`Distribution list`**: `Include in PDF` toggle; columns `Name`, `Role`, `Organization`; `Add recipient`, `Remove recipient`<br>**`Table of Contents`**: `Table of Contents` toggle + depth (`Chapters only`, `Chapters & subsections`, `Full depth`), `List of figures`, `List of tables` *(applies to editor UI, new/imported drafts, load-time normalization of legacy `'Contents'`/`'Table of contents'` `auto` sections, A4 PDF heading, and `E05 §5.8.1`–`§5.8.2`)*<br>**`Opening`**: prose canvas (only section accepting `Summary` callout) | `Front matter`, `Front`, `Cover and metadata`, `Document title`, `Code`, `Document Code`, `Waiver ID`, `Contents`, `Auto-generated lists & contents` |
+| **Front sections** | **`Cover`**: `Title`, `Subtitle`, `Identifier`, `Version`, `Status`, `Category`, `Issue date`, `Next review`, `Owner`, `Approver`, `Classification`, `Waiver` (`Waiver identifier`, `Waiver expiry date`)<br>**`Distribution List`**: `Include in PDF` toggle; columns `Name`, `Role`, `Organization`; `Add recipient`, `Remove recipient`<br>**`Table of Contents`**: `Table of Contents` toggle + depth (`Chapters only`, `Chapters & subsections`, `Full depth`), `List of Figures`, `List of Tables` *(applies to editor UI, new/imported drafts, load-time normalization of legacy section labels, A4 PDF heading, and `E05 §5.8.1`–`§5.8.2`)*<br>**`Opening`**: prose canvas (only section accepting `Summary` callout) | `Front matter`, `Front`, `Cover and metadata`, `Document title`, `Code`, `Document Code`, `Waiver ID`, `Contents`, `Auto-generated lists & contents` |
 | **Chapters** | Numbered prose **`Chapters`**; insertable `/` blocks: unified **`Figure`** (`Image` / `Vector`, including the optional SVG normative preset inside the unified figure picker), `Table`, `Landscape table`, `Callout` (`Note`, `Tip`, `Important`, `Warning`, `Caution`, `Summary`), `Clause`, `Sign-off`, `Cross-reference`, `Footnote`, `Code block`, `Quote` | Separate top-level `Diagram (SVG, normative preset)` `/` menu item |
-| **Back sections** | **`Appendix`** / **`Appendices`** *(lettered `Appendix A`, `Appendix B`, …)*<br>**`References`** *(plural)*<br>**`Revision history`**: `Include in PDF` toggle; columns `Version`, `Date`, `Type`, `Summary of changes`, `Approver`; `Add revision`, `Remove revision`<br>**`Back page`**: `Include in PDF` toggle, `Notice`, `Include colophon` toggle | `Back matter`, `Back`, `Appendices & back`, `Appendices and references`, `Revision log`, bare `Summary` (as revision column), `Back page & colophon`, `back cover` |
+| **Back sections** | **`Appendix`** / **`Appendices`** *(lettered `Appendix A`, `Appendix B`, …)*<br>**`References`** *(plural)*<br>**`Revision History`**: `Include in PDF` toggle; columns `Version`, `Date`, `Type`, `Summary of changes`, `Approver`; `Add revision`, `Remove revision`<br>**`Back Page`**: `Include in PDF` toggle, `Notice`, `Include colophon` toggle | `Back matter`, `Back`, `Appendices & back`, `Appendices and references`, `Revision log`, bare `Summary` (as revision column), `Back page & colophon`, `back cover` |
 
 ---
 
@@ -65,9 +65,9 @@ Authoritative product UI nomenclature for **Standards Pageworks** ([ADR 0022](do
 | **Slide groups** | **`Opening`**, **`Boards`**, **`Closing`** | — |
 | **Deck settings** | `Title`, `Identifier`, `Status`, `Owner`, `Version`, `Issue date` | `Deck Settings`, `Deck title`, `Code`, `Date` |
 | **Per-slide fields** | **`Headline`** *(slide title)*, `Layout`, `Footer attribution`, `Body`, `Speaker notes` | `Slide headline`, `Presenter notes`, `footer owner attribution` |
-| **Slide layout UI labels** | `Opening` *(stored `Title Cover`)*, `Executive summary`, `Two-column split`, `Metric grid`, `Comparison table`, `Process timeline`, `Closing sign-off` *(stored `Closing Sign-off`)* | Title Case layout names (`Title Cover`, `Executive Summary`, etc.) in visible UI and `.slide-sheet` |
+| **Slide layout UI labels** | `Opening` *(stored `Title Cover`)*, `Executive Summary`, `Two-Column Split`, `Metric Grid`, `Comparison Table`, `Process Timeline`, `Closing Sign-off` | `Title Cover` (replaced by `Opening` in visible UI and `.slide-sheet`) |
 
-> **`.slide-sheet` alignment:** Rendered 16:9 slides (`SlideSheetFrame` / `SlideSheetBody`) display `Identifier`, `Issue date:`, `Untitled slide`, and the sentence-case layout labels above while keeping stored `SlideLayoutKind` values intact.
+> **`.slide-sheet` alignment:** Rendered 16:9 slides (`SlideSheetFrame` / `SlideSheetBody`) display `Identifier`, `Issue date:`, `Untitled slide`, and the proper layout names above while keeping stored `SlideLayoutKind` values intact.
 
 ---
 

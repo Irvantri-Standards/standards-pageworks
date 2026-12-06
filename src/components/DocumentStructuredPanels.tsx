@@ -42,7 +42,7 @@ export function DistributionListPanel({
         <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-              Distribution list
+              Distribution List
             </h2>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
               Controlled recipients included in the front sections distribution table.
@@ -239,7 +239,7 @@ export function ContentsSettingsPanel({
             <label className="flex items-start justify-between gap-space-4 cursor-pointer">
               <span className="flex flex-col gap-space-1">
                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                  List of figures
+                  List of Figures
                 </span>
                 <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
                   Separate section compiled from captioned figures (
@@ -264,7 +264,7 @@ export function ContentsSettingsPanel({
             <label className="flex items-start justify-between gap-space-4 cursor-pointer">
               <span className="flex flex-col gap-space-1">
                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                  List of tables
+                  List of Tables
                 </span>
                 <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
                   Separate section compiled from captioned tables (
@@ -314,7 +314,7 @@ export function RevisionHistoryPanel({
         <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-              Revision history
+              Revision History
             </h2>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
               Controlled change log printed in the back sections.
@@ -488,7 +488,7 @@ export function BackpageSettingsPanel({
         <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
-              Back page
+              Back Page
             </h2>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
               Closing page with controlled document notice and verification hash.

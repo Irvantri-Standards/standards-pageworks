@@ -89,9 +89,9 @@ export function DocumentEditorTopBar({
           id="btn-command-palette"
           type="button"
           onClick={onOpenPalette}
-          aria-label={`Command palette (${SHORTCUT_LABEL})`}
+          aria-label={`Command Palette (${SHORTCUT_LABEL})`}
           aria-keyshortcuts="Control+K Meta+K"
-          title={`Command palette (${SHORTCUT_LABEL})`}
+          title={`Command Palette (${SHORTCUT_LABEL})`}
           className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-deep hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
         >
           <SearchIcon className="w-4 h-4" />

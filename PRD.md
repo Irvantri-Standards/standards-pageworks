@@ -23,23 +23,23 @@ All folios, figures, drafts, theme preferences, and panel settings persist local
 
 ### 2.2 Document Editor (`src/components/DocumentEditor.tsx`, `DocumentOutlineRail.tsx`, `DocumentSectionPanels.tsx`, `A4PreviewPane.tsx`)
 - **Structured Document Anatomy (`Section`)**:
-  - **Front sections**: `Cover` metadata form (`cov-title`, `cov-subtitle`, `cov-id`, `cov-version`, `cov-status`, `cov-category`, `cov-date`, `cov-next-review`, `cov-owner`, `cov-approver`, `cov-classification`, `cov-waiver`, `cov-waiver-id`, `cov-waiver-expiry`), `Distribution list` (with `distIncludePdf` toggle), `Table of Contents` (`contentsSettings`: TOC, TOC depth, List of figures, List of tables), and optional `Opening` prose section.
+  - **Front sections**: `Cover` metadata form (`cov-title`, `cov-subtitle`, `cov-id`, `cov-version`, `cov-status`, `cov-category`, `cov-date`, `cov-next-review`, `cov-owner`, `cov-approver`, `cov-classification`, `cov-waiver`, `cov-waiver-id`, `cov-waiver-expiry`), `Distribution List` (with `distIncludePdf` toggle), `Table of Contents` (`contentsSettings`: TOC, TOC depth, List of Figures, List of Tables), and optional `Opening` prose section.
   - **Chapters**: Numbered Markdown prose `Chapters` with slash-insert snippets (`/`) for tables, landscape tables, callouts (`[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`, `[!SUMMARY]`), unified `Figure` (`Image` / `Vector`, including optional normative SVG preset), cross-references, footnotes, code blocks, quotes, and `signoff` blocks.
-  - **Back sections**: `Appendices`, `References`, `Revision history` (with `revIncludePdf` toggle and `Summary of changes`), and `Back page` (`backpageSettings`: `includeInPdf`, `Notice`, `Include colophon`).
+  - **Back sections**: `Appendices`, `References`, `Revision History` (with `revIncludePdf` toggle and `Summary of changes`), and `Back Page` (`backpageSettings`: `includeInPdf`, `Notice`, `Include colophon`).
 - **Command Palette (`⌘K` / `Ctrl K`)**: `CommandPaletteDialog.tsx` for jumping across sections, switching folios, and triggering authoring actions (including `System` theme switching) with MRU persistence (`pageworks-palette-mru-v1`).
 - **Live A4 `Preview panel` (`A4PreviewPane.tsx`)**: Real-time A4 sheet preview supporting `Single`, `Scroll`, and `Grid` (2-up) modes plus `Fit` / zoom controls, respecting `Include in PDF` flags.
 - **Live Normative `Preflight` (`src/utils/preflight.ts`)**: Continuous check validation across cover metadata, cover/body overflow measurement, distribution/revision rows, and chapter Markdown, with inline quick-fixes (`insert-table-source`, `demote-h1`, `sanitize-svg`) and field jump focus.
 
 ### 2.3 Deck Editor (`src/components/PresentationEditor.tsx`)
 - **Slide Authoring**: `Slides panel` (`PresentationOutlineRail.tsx`), deck settings (`Identifier`, `Title`, `Status`, `Owner`, `Version`, `Issue date`), slide reordering/duplication/deletion across `Opening`, `Boards`, and `Closing` groups, `Headline`, `Body`, `Speaker notes`, and `Footer attribution`.
-- **7 Supported Slide Layouts (`SlideLayoutKind`, displayed in sentence case)**:
+- **7 Supported Slide Layouts (`SlideLayoutKind`, displayed by proper unit name)**:
   1. `Opening` *(stored `'Title Cover'`)*
-  2. `Executive summary` *(stored `'Executive Summary'`)*
-  3. `Two-column split` *(stored `'Two-Column Split'`)*
-  4. `Metric grid` *(stored `'Metric Grid'`)*
-  5. `Comparison table` *(stored `'Comparison Table'`)*
-  6. `Process timeline` *(stored `'Process Timeline'`)*
-  7. `Closing sign-off` *(stored `'Closing Sign-off'`)*
+  2. `Executive Summary`
+  3. `Two-Column Split`
+  4. `Metric Grid`
+  5. `Comparison Table`
+  6. `Process Timeline`
+  7. `Closing Sign-off`
 - **Live 16:9 `Preview panel` & `Preflight`**: Normative `960px × 540px` preview canvas (`SlideSheetFrame.tsx`) with vector Parent-Endorsed Lockup (`AST-B01-03`), closing-slide copyright (`A03 §5.6.1`), `Identifier` and `Issue date:` metadata, `Untitled slide` fallback, and live measured E04 overflow + line-count preflight checks per slide.
 
 ### 2.4 Export & PDF Finishing (`src/components/DocumentExportPanel.tsx`, `src/components/PresentationExportPanel.tsx`, `src/utils/exportFiles.ts`, `src/utils/pdfFinish.ts`)

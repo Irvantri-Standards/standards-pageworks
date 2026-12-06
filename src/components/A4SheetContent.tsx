@@ -168,7 +168,7 @@ export function A4SheetContent({
       <>
         <h2 className="pw-doc-front-h">{sec.label}</h2>
         <div className="pw-doc-tblock">
-          <p className="pw-doc-caption">Distribution list</p>
+          <p className="pw-doc-caption">Distribution List</p>
           <table className="pw-doc-table">
             <thead>
               <tr>
@@ -209,7 +209,7 @@ export function A4SheetContent({
           data-anchor-id="tbl-history"
           className="pw-doc-tblock"
         >
-          <p className="pw-doc-caption">Revision history, newest first</p>
+          <p className="pw-doc-caption">Revision History, newest first</p>
           <table className="pw-doc-table">
             <thead>
               <tr>

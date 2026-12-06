@@ -59,7 +59,7 @@ test('buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded
   assert.match(md, /\| Next review \| 2027-11-30 \|/);
   assert.match(md, /\| Version \| Date \| Type \| Summary of changes \| Approver \|/);
   assert.match(md, /## 1\. Scope and Purpose/);
-  assert.doesNotMatch(md, /## Distribution list/);
+  assert.doesNotMatch(md, /## Distribution List/);
 });
 
 test('getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck', () => {

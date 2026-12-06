@@ -2,12 +2,12 @@ import type { AuthoringMode, DocumentSection, SlideLayoutKind } from '../types/p
 
 const SLIDE_LAYOUT_LABELS: Record<SlideLayoutKind, string> = {
   'Title Cover': 'Opening',
-  'Executive Summary': 'Executive summary',
-  'Two-Column Split': 'Two-column split',
-  'Metric Grid': 'Metric grid',
-  'Comparison Table': 'Comparison table',
-  'Process Timeline': 'Process timeline',
-  'Closing Sign-off': 'Closing sign-off',
+  'Executive Summary': 'Executive Summary',
+  'Two-Column Split': 'Two-Column Split',
+  'Metric Grid': 'Metric Grid',
+  'Comparison Table': 'Comparison Table',
+  'Process Timeline': 'Process Timeline',
+  'Closing Sign-off': 'Closing Sign-off',
 };
 
 /** Maps a stored `AuthoringMode` enum value to its canonical UI format label. */
@@ -25,18 +25,28 @@ export function getUntitledFolioTitle(mode: AuthoringMode): 'Untitled document' 
   return mode === '16:9 Presentation' ? 'Untitled deck' : 'Untitled document';
 }
 
-/** Maps a stored `SlideLayoutKind` enum value to its canonical sentence-case UI label. */
+/** Maps a stored `SlideLayoutKind` enum value to its canonical UI layout name. */
 export function formatSlideLayoutLabel(layout: SlideLayoutKind): string {
   return SLIDE_LAYOUT_LABELS[layout] ?? layout;
 }
 
-/** Normalizes legacy `'Contents'` or `'Table of contents'` labels on auto-generated table-of-contents sections on load/import. */
+/** Normalizes legacy section unit labels (`Contents`/`Table of contents`, sentence-case front/back names) on load/import. */
 export function normalizeDocumentSections(sections: DocumentSection[]): DocumentSection[] {
-  return sections.map((sec) =>
-    sec.type === 'auto' && (sec.label === 'Contents' || sec.label === 'Table of contents')
-      ? { ...sec, label: 'Table of Contents' }
-      : sec
-  );
+  return sections.map((sec) => {
+    if (sec.type === 'auto' && (sec.label === 'Contents' || sec.label === 'Table of contents')) {
+      return { ...sec, label: 'Table of Contents' };
+    }
+    if (sec.type === 'distribution' && sec.label === 'Distribution list') {
+      return { ...sec, label: 'Distribution List' };
+    }
+    if (sec.type === 'revisions' && sec.label === 'Revision history') {
+      return { ...sec, label: 'Revision History' };
+    }
+    if (sec.type === 'backpage' && sec.label === 'Back page') {
+      return { ...sec, label: 'Back Page' };
+    }
+    return sec;
+  });
 }
 
 /** Returns canonical confirmation dialog title and confirm button label for deleting one or more folios. */

@@ -266,7 +266,7 @@ export function CommandPaletteDialog({
     <dialog
       ref={dialogRef}
       id="command-dialog"
-      aria-label="Command palette"
+      aria-label="Command Palette"
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
@@ -323,7 +323,7 @@ export function CommandPaletteDialog({
           id="btn-close-command"
           type="button"
           onClick={onClose}
-          aria-label="Close command palette"
+          aria-label="Close Command Palette"
           className="min-h-space-11 min-w-space-11 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
         >
           <CloseIcon className="w-4 h-4" />
@@ -333,7 +333,7 @@ export function CommandPaletteDialog({
       <div
         id="command-results"
         role="listbox"
-        aria-label="Command palette results"
+        aria-label="Command Palette results"
         className="p-space-3 max-h-80 overflow-y-auto flex flex-col gap-space-3"
       >
         {visibleItems.length === 0 ? (

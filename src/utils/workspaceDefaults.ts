@@ -49,7 +49,7 @@ export function formatTimestamp(iso?: string): string {
 export function createDefaultFormalSections(): DocumentSection[] {
   return [
     { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
-    { id: 'dist', group: 'front', label: 'Distribution list', type: 'distribution', body: '' },
+    { id: 'dist', group: 'front', label: 'Distribution List', type: 'distribution', body: '' },
     { id: 'toc', group: 'front', label: 'Table of Contents', type: 'auto', body: '' },
     {
       id: 'opening',
@@ -89,8 +89,8 @@ export function createDefaultFormalSections(): DocumentSection[] {
       type: 'prose',
       body: '- [x] Certificate of incorporation verified\n- [ ] Sanctions screening attached',
     },
-    { id: 'history', group: 'back', label: 'Revision history', type: 'revisions', body: '' },
-    { id: 'backpage', group: 'back', label: 'Back page', type: 'backpage', body: '' },
+    { id: 'history', group: 'back', label: 'Revision History', type: 'revisions', body: '' },
+    { id: 'backpage', group: 'back', label: 'Back Page', type: 'backpage', body: '' },
   ];
 }
 
@@ -150,7 +150,7 @@ export function createSampleFormalDocument(nowIso = new Date().toISOString()): W
 
   const sections: DocumentSection[] = [
     { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
-    { id: 'dist', group: 'front', label: 'Distribution list', type: 'distribution', body: '' },
+    { id: 'dist', group: 'front', label: 'Distribution List', type: 'distribution', body: '' },
     { id: 'toc', group: 'front', label: 'Table of Contents', type: 'auto', body: '' },
     {
       id: 'ch1',
@@ -165,10 +165,10 @@ export function createSampleFormalDocument(nowIso = new Date().toISOString()): W
       group: 'back',
       label: 'Appendix A — Supporting Material',
       type: 'prose',
-      body: '- [x] Cover metadata fields verified\n- [x] Revision history aligned to semantic version',
+      body: '- [x] Cover metadata fields verified\n- [x] Revision History aligned to semantic version',
     },
-    { id: 'history', group: 'back', label: 'Revision history', type: 'revisions', body: '' },
-    { id: 'backpage', group: 'back', label: 'Back page', type: 'backpage', body: '' },
+    { id: 'history', group: 'back', label: 'Revision History', type: 'revisions', body: '' },
+    { id: 'backpage', group: 'back', label: 'Back Page', type: 'backpage', body: '' },
   ];
 
   const revisionRows: RevisionRow[] = [

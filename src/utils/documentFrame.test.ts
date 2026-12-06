@@ -70,7 +70,7 @@ test('copyright year comes from an ISO issue date (A03 §5.6.1)', () => {
 test('running section name shows on chapter, appendix and history pages only', () => {
   assert.equal(getRunningSectionName(sec({})), 'Scope and Purpose');
   assert.equal(getRunningSectionName(sec({ group: 'back', label: 'Appendix A — Data' })), 'Appendix A — Data');
-  assert.equal(getRunningSectionName(sec({ type: 'revisions', group: 'back', label: 'Revision history' })), 'Revision history');
+  assert.equal(getRunningSectionName(sec({ type: 'revisions', group: 'back', label: 'Revision History' })), 'Revision History');
   assert.equal(getRunningSectionName(sec({ group: 'front', label: 'Summary' })), null);
   assert.equal(getRunningSectionName(sec({ type: 'auto', group: 'front', label: 'Table of Contents' })), null);
 });
@@ -127,7 +127,7 @@ test('Table of Contents lists chapters with numbered H2 sections, appendices and
     sec({ id: 'ch1', num: '1', label: 'Purpose', body: '## Scope {#sec-scope}\n```md\n## In code\n```\n### Deeper\n## Terms' }),
     sec({ id: 'appA', group: 'back', label: 'Appendix A — Syntax', body: '## Callouts' }),
     sec({ id: 'gloss', group: 'back', label: 'Glossary', body: '## Unnumbered' }),
-    sec({ id: 'history', group: 'back', type: 'revisions', label: 'Revision history' }),
+    sec({ id: 'history', group: 'back', type: 'revisions', label: 'Revision History' }),
   ]);
   assert.deepEqual(
     rows.map((r) => [r.level, r.number, r.title]),
@@ -138,7 +138,7 @@ test('Table of Contents lists chapters with numbered H2 sections, appendices and
       [1, '', 'Appendix A — Syntax'],
       [2, 'A.1', 'Callouts'],
       [1, '', 'Glossary'],
-      [1, '', 'Revision history'],
+      [1, '', 'Revision History'],
     ]
   );
   assert.deepEqual(

@@ -463,9 +463,9 @@ export function PresentationEditor({
               setPaletteQuery('');
               setPaletteOpen(true);
             }}
-            aria-label={`Command palette (${SHORTCUT_LABEL})`}
+            aria-label={`Command Palette (${SHORTCUT_LABEL})`}
             aria-keyshortcuts="Control+K Meta+K"
-            title={`Command palette (${SHORTCUT_LABEL})`}
+            title={`Command Palette (${SHORTCUT_LABEL})`}
             className="inline-flex items-center justify-center min-h-space-11 min-w-space-11 rounded-sm text-light-on-surface-muted dark:text-dark-deep hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change shrink-0"
           >
             <SearchIcon className="w-4 h-4" />
@@ -739,7 +739,7 @@ export function PresentationEditor({
                     ),
                   }));
                 }}
-                placeholder="Write up to 12 concise lines for 16:9 compliance, or Value | Label pairs for Metric grid and Comparison table."
+                placeholder="Write up to 12 concise lines for 16:9 compliance, or Value | Label pairs for Metric Grid and Comparison Table."
                 className="w-full p-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md leading-relaxed font-body resize-y"
               />
             </div>
@@ -1059,7 +1059,7 @@ export function PresentationEditor({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Command palette"
+            aria-label="Command Palette"
             className="w-full max-w-xl rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-subtle dark:border-dark-surface-muted shadow-dialog overflow-hidden"
           >
             <div className="flex items-center gap-space-3 px-space-4 py-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
