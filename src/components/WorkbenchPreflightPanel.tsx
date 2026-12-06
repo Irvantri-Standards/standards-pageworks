@@ -42,8 +42,8 @@ export function WorkbenchPreflightPanel({
       aria-label={group.label}
       className={`pt-space-3 border-t flex flex-col gap-space-2 ${
         group.isCurrent
-          ? 'border-light-primary/35 dark:border-dark-primary/35'
-          : 'border-border-subtle dark:border-dark-surface-muted'
+          ? 'border-light-primary/40 dark:border-dark-primary/40'
+          : 'border-border-structural'
       }`}
     >
       <div className="flex items-center justify-between gap-space-2 min-w-0">
@@ -55,7 +55,7 @@ export function WorkbenchPreflightPanel({
         </span>
       </div>
 
-      <div className="flex flex-col divide-y divide-border-subtle dark:divide-dark-surface-muted">
+      <div className="flex flex-col divide-y divide-border-structural">
         {group.items.map((entry, idx) => (
           <div
             key={`${group.id}-${idx}`}
@@ -74,7 +74,7 @@ export function WorkbenchPreflightPanel({
             <button
               type="button"
               onClick={entry.onFix}
-              className={`${FOCUS_RING} shrink-0 min-h-space-11 md:min-h-[28px] px-space-2 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint transition-colors duration-state-change cursor-pointer`}
+              className={`${FOCUS_RING} shrink-0 min-h-space-11 md:min-h-[28px] px-space-2 rounded-sm bg-light-control dark:bg-dark-control text-label-sm text-light-on-control dark:text-dark-on-control hover:bg-light-control-hover dark:hover:bg-dark-control-hover transition-colors duration-state-change cursor-pointer`}
             >
               {entry.actionLabel || 'Fix'}
             </button>
@@ -112,7 +112,7 @@ export function WorkbenchPreflightPanel({
           <button
             type="button"
             onClick={onOpenExport}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-label-lg text-light-deep dark:text-dark-deep hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change cursor-pointer`}
+            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-control dark:bg-dark-control text-label-lg text-light-on-control dark:text-dark-on-control hover:bg-light-control-hover dark:hover:bg-dark-control-hover transition-colors duration-state-change cursor-pointer`}
           >
             Open Export
           </button>

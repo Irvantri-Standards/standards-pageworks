@@ -106,8 +106,8 @@ export function DocumentOutlineRail({
   const rowClass = (isActive: boolean) =>
     `${FOCUS_RING} w-full min-h-space-11 md:min-h-[32px] px-[7px] py-1 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change cursor-pointer ${
       isActive
-        ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-deep dark:text-dark-on-surface font-medium'
-        : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+        ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong font-medium'
+        : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-control dark:hover:bg-dark-control'
     }`;
 
   return (
@@ -176,8 +176,8 @@ export function DocumentOutlineRail({
                   }}
                   className={`group flex items-center gap-0 rounded-sm transition-colors duration-state-change ${
                     isActive
-                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint'
-                      : 'hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                      ? 'bg-light-tint-strong dark:bg-dark-tint-strong'
+                      : 'hover:bg-light-control dark:hover:bg-dark-control'
                   } ${isDragging ? 'opacity-50' : ''} ${
                     isDragTarget
                       ? 'border-t-2 border-light-primary dark:border-dark-primary'
@@ -201,7 +201,7 @@ export function DocumentOutlineRail({
                     onClick={() => onSelectSection(sec.id)}
                     className={`${FOCUS_RING} flex-1 min-w-0 min-h-space-11 md:min-h-[32px] px-[7px] py-1 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change cursor-pointer ${
                       isActive
-                        ? 'text-light-deep dark:text-dark-on-surface font-medium'
+                        ? 'text-light-on-tint-strong dark:text-dark-on-tint-strong font-medium'
                         : 'text-light-on-surface dark:text-dark-on-surface'
                     }`}
                   >
@@ -232,7 +232,7 @@ export function DocumentOutlineRail({
                         : rect.bottom + 4;
                       setChapterMenu({ id: sec.id, left, top });
                     }}
-                    className={`${FOCUS_RING} inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all duration-state-change cursor-pointer overflow-hidden ${
+                    className={`${FOCUS_RING} inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control-hover dark:hover:bg-dark-control-hover hover:text-light-on-control dark:hover:text-dark-on-control transition-all duration-state-change cursor-pointer overflow-hidden ${
                       isMenuOpen
                         ? 'min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[26px] md:w-[26px] mr-0.5 opacity-100'
                         : 'min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-0 md:w-0 md:opacity-0 md:group-hover:w-[26px] md:group-hover:mr-0.5 md:group-hover:opacity-100 md:group-focus-within:w-[26px] md:group-focus-within:mr-0.5 md:group-focus-within:opacity-100'
@@ -279,7 +279,7 @@ export function DocumentOutlineRail({
           aria-expanded={addMenuOpen}
           aria-haspopup="menu"
           onClick={() => setAddMenuOpen((prev) => !prev)}
-          className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface-muted dark:bg-dark-surface-muted text-light-deep dark:text-dark-deep rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
+          className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-control dark:bg-dark-control text-light-on-control dark:text-dark-on-control rounded-sm hover:bg-light-control-hover dark:hover:bg-dark-control-hover active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
         >
           <PlusIcon className="w-4 h-4" />
           <span className="text-label-lg">Add section</span>
@@ -289,7 +289,7 @@ export function DocumentOutlineRail({
           <div
             role="menu"
             aria-label="Add section"
-            className="absolute inset-x-space-4 bottom-full mb-1 z-30 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+            className="absolute inset-x-space-4 bottom-full mb-1 z-30 bg-light-surface dark:bg-dark-surface border border-border-structural rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
           >
             <button
               type="button"

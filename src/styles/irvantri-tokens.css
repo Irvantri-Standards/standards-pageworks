@@ -1,10 +1,10 @@
 /* Vendored from haryirfantri/irvantri-standards: Standards Design/02_Assets/AST-D01-02_Design-Tokens.css
- * Governed by D01 (v1.3) & REC-A04-031. Do not edit manually; sync from irvantri-standards after Standards Design releases.
+ * Governed by D01 (v1.4) & REC-A04-031. Do not edit manually; sync from irvantri-standards after Standards Design releases.
  */
 /*
  * Standards Design (Irvantri Standards Design System) — Generated CSS Custom Properties
- * Single Source: 02_Assets/AST-D01-01_Design-Tokens.json | Pinned: D01 (v1.3)
- * Compiled: 2026-12-03 | Generated programmatically by tools/build_tokens_css.py; do not edit manually (D01 §5.3.1)
+ * Single Source: 02_Assets/AST-D01-01_Design-Tokens.json | Pinned: D01 (v1.4)
+ * Compiled: 2026-12-07 | Generated programmatically by tools/build_tokens_css.py; do not edit manually (D01 §5.3.1)
  */
 :root {
   color-scheme: light;
@@ -16,7 +16,10 @@
   --is-color-bg-canvas: #F8FAFC;
   --is-color-bg-surface: #FFFFFF;
   --is-color-bg-muted: #F1F5F9;
+  --is-color-bg-control: #E2E8F0;
+  --is-color-bg-control-hover: #CBD5E1;
   --is-color-bg-tint: #EFF6FF;
+  --is-color-bg-tint-strong: #DBEAFE;
   --is-color-border-default: #CBD5E1;
   --is-color-border-subtle: #E2E8F0;
   --is-color-text-primary: #0F172A;
@@ -45,6 +48,8 @@
   --is-color-on-status-warning-bg: #92400E;
   --is-color-on-status-danger-bg: #A42332;
   --is-color-on-status-neutral-bg: #475569;
+  --is-color-on-bg-control: #0F172A;
+  --is-color-on-bg-tint-strong: #092B55;
   --is-font-family-display: 'Noto Sans Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Arial, sans-serif;
   --is-font-family-text: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Arial, sans-serif;
   --is-font-family-mono: 'Noto Sans Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace;
@@ -137,9 +142,12 @@
   --is-color-bg-canvas: #0B1120;
   --is-color-bg-surface: #111C2E;
   --is-color-bg-muted: #1A2740;
-  --is-color-bg-tint: #142A4C;
-  --is-color-border-default: #334766;
-  --is-color-border-subtle: #1E2E47;
+  --is-color-bg-control: #22324D;
+  --is-color-bg-control-hover: #2B3E5E;
+  --is-color-bg-tint: #163058;
+  --is-color-bg-tint-strong: #1D3E72;
+  --is-color-border-default: #3B5275;
+  --is-color-border-subtle: #263957;
   --is-color-text-primary: #F8FAFC;
   --is-color-text-muted: #A3B3C9;
   --is-color-text-inverse: #0B1120;
@@ -166,6 +174,8 @@
   --is-color-on-status-warning-bg: #FCD34D;
   --is-color-on-status-danger-bg: #FF8A96;
   --is-color-on-status-neutral-bg: #CBD5E1;
+  --is-color-on-bg-control: #F8FAFC;
+  --is-color-on-bg-tint-strong: #E2E8F0;
   --is-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.32);
   --is-shadow-action: 0 2px 6px rgba(0, 0, 0, 0.42);
   --is-shadow-popover: 0 10px 28px rgba(0, 0, 0, 0.42);
@@ -176,7 +186,7 @@
   --is-button-primary-bg-hover: #93C5FD;
   --is-button-primary-text: #0B1120;
   --is-button-secondary-bg: #111C2E;
-  --is-button-secondary-bg-hover: #142A4C;
+  --is-button-secondary-bg-hover: #163058;
   --is-button-secondary-text: #E2E8F0;
   --is-button-secondary-border: #A3B3C9;
   --is-button-disabled-bg: #1A2740;
@@ -185,9 +195,9 @@
   --is-input-border: #A3B3C9;
   --is-input-border-error: #FF8A96;
   --is-card-bg: #111C2E;
-  --is-card-border: #334766;
+  --is-card-border: #3B5275;
   --is-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
-  --is-provenance-bg: #142A4C;
+  --is-provenance-bg: #163058;
   --is-provenance-border: #66B2FF;
 }
 
@@ -202,9 +212,12 @@
     --is-color-bg-canvas: #0B1120;
     --is-color-bg-surface: #111C2E;
     --is-color-bg-muted: #1A2740;
-    --is-color-bg-tint: #142A4C;
-    --is-color-border-default: #334766;
-    --is-color-border-subtle: #1E2E47;
+    --is-color-bg-control: #22324D;
+    --is-color-bg-control-hover: #2B3E5E;
+    --is-color-bg-tint: #163058;
+    --is-color-bg-tint-strong: #1D3E72;
+    --is-color-border-default: #3B5275;
+    --is-color-border-subtle: #263957;
     --is-color-text-primary: #F8FAFC;
     --is-color-text-muted: #A3B3C9;
     --is-color-text-inverse: #0B1120;
@@ -231,6 +244,8 @@
     --is-color-on-status-warning-bg: #FCD34D;
     --is-color-on-status-danger-bg: #FF8A96;
     --is-color-on-status-neutral-bg: #CBD5E1;
+    --is-color-on-bg-control: #F8FAFC;
+    --is-color-on-bg-tint-strong: #E2E8F0;
     --is-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.32);
     --is-shadow-action: 0 2px 6px rgba(0, 0, 0, 0.42);
     --is-shadow-popover: 0 10px 28px rgba(0, 0, 0, 0.42);
@@ -241,7 +256,7 @@
     --is-button-primary-bg-hover: #93C5FD;
     --is-button-primary-text: #0B1120;
     --is-button-secondary-bg: #111C2E;
-    --is-button-secondary-bg-hover: #142A4C;
+    --is-button-secondary-bg-hover: #163058;
     --is-button-secondary-text: #E2E8F0;
     --is-button-secondary-border: #A3B3C9;
     --is-button-disabled-bg: #1A2740;
@@ -250,9 +265,9 @@
     --is-input-border: #A3B3C9;
     --is-input-border-error: #FF8A96;
     --is-card-bg: #111C2E;
-    --is-card-border: #334766;
+    --is-card-border: #3B5275;
     --is-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
-    --is-provenance-bg: #142A4C;
+    --is-provenance-bg: #163058;
     --is-provenance-border: #66B2FF;
   }
 }
@@ -262,15 +277,18 @@
   color-scheme: light;
   /* Semantic Tier (Irvantri) */
   --is-color-bg-canvas: #EEF4FC;
-  --is-color-bg-muted: #E6EFFB;
-  --is-color-bg-tint: #DCE6FA;
-  --is-color-border-default: #C2D0EC;
-  --is-color-border-subtle: #C8D8F0;
+  --is-color-bg-muted: #E2EDFA;
+  --is-color-bg-control: #D5E3F7;
+  --is-color-bg-control-hover: #C0D4F2;
+  --is-color-bg-tint: #D3E1F8;
+  --is-color-bg-tint-strong: #C5D9F8;
+  --is-color-border-default: #A3BCE0;
+  --is-color-border-subtle: #B8CCE8;
   /* Component Tier (Irvantri) */
-  --is-button-secondary-bg-hover: #DCE6FA;
-  --is-button-disabled-bg: #E6EFFB;
-  --is-card-border: #C2D0EC;
-  --is-provenance-bg: #DCE6FA;
+  --is-button-secondary-bg-hover: #D3E1F8;
+  --is-button-disabled-bg: #E2EDFA;
+  --is-card-border: #A3BCE0;
+  --is-provenance-bg: #D3E1F8;
 }
 
 /* Reduced Motion (D01 §5.2.4, B05 §5.4.2) */

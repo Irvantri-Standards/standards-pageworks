@@ -129,7 +129,7 @@ export function PresentationExportPanel({
           <button
             type="button"
             onClick={handlePrintDeckPdf}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
+            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-control dark:bg-dark-control text-label-lg text-light-on-control dark:text-dark-on-control hover:bg-light-control-hover dark:hover:bg-dark-control-hover cursor-pointer`}
           >
             Print again
           </button>
@@ -191,7 +191,7 @@ export function PresentationExportPanel({
       )}
 
       {/* Step 1: Print deck to PDF */}
-      <div className="pt-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-3">
+      <div className="pt-space-3 border-t border-border-structural flex flex-col gap-space-3">
         <div className="flex flex-col gap-space-1">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
             Step 1 · Print deck to PDF
@@ -216,7 +216,7 @@ export function PresentationExportPanel({
       </div>
 
       {/* Step 2: Finish deck to PDF */}
-      <div className="pt-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-3">
+      <div className="pt-space-3 border-t border-border-structural flex flex-col gap-space-3">
         <div className="flex flex-col gap-space-1">
           <p className="text-label-lg text-light-deep dark:text-dark-deep">
             Step 2 · Finish deck to PDF
@@ -230,14 +230,14 @@ export function PresentationExportPanel({
           type="button"
           disabled={isFinishing || blocked}
           onClick={() => finishDeckInputRef.current?.click()}
-          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface-muted dark:bg-dark-surface-muted text-light-deep dark:text-dark-deep rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change cursor-pointer`}
+          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 bg-light-control dark:bg-dark-control text-light-on-control dark:text-dark-on-control rounded-sm text-label-lg hover:bg-light-control-hover dark:hover:bg-dark-control-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change cursor-pointer`}
         >
           {isFinishing ? 'Finishing…' : 'Choose saved PDF'}
         </button>
       </div>
 
       {/* Save local copy */}
-      <div className="pt-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-2">
+      <div className="pt-space-3 border-t border-border-structural flex flex-col gap-space-2">
         <span className="text-label-lg text-light-deep dark:text-dark-deep">
           Save local copy
         </span>
@@ -245,7 +245,7 @@ export function PresentationExportPanel({
           id="btn-export-deck-json"
           type="button"
           onClick={handleDownloadDeckJson}
-          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-label-lg text-light-deep dark:text-dark-deep hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change cursor-pointer`}
+          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-control dark:bg-dark-control text-label-lg text-light-on-control dark:text-dark-on-control hover:bg-light-control-hover dark:hover:bg-dark-control-hover transition-colors duration-state-change cursor-pointer`}
         >
           Export deck as JSON
         </button>

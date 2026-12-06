@@ -684,7 +684,7 @@ export function DocumentAssetsPanel({
                 onClick={() => setFilterTab('all')}
                 className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-1.5 rounded-sm text-[11px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-state-change ${
                   filterTab === 'all'
-                    ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                    ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong'
                     : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
                 }`}
               >
@@ -700,7 +700,7 @@ export function DocumentAssetsPanel({
                 onClick={() => setFilterTab('unused')}
                 className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-1.5 rounded-sm text-[11px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-state-change disabled:opacity-40 disabled:cursor-not-allowed ${
                   filterTab === 'unused'
-                    ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                    ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong'
                     : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
                 }`}
               >
@@ -764,7 +764,7 @@ export function DocumentAssetsPanel({
               onClick={() => onChangeViewMode('list')}
               className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm transition-colors duration-state-change ${
                 viewMode === 'list'
-                  ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                  ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong'
                   : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
               }`}
             >
@@ -779,7 +779,7 @@ export function DocumentAssetsPanel({
               onClick={() => onChangeViewMode('grid')}
               className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm transition-colors duration-state-change ${
                 viewMode === 'grid'
-                  ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                  ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong'
                   : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
               }`}
             >
@@ -844,7 +844,7 @@ export function DocumentAssetsPanel({
               onChange={(e) => setSearchQuery(e.target.value)}
               className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] pl-8 ${
                 searchQuery ? 'pr-7' : 'pr-space-2'
-              } rounded-sm bg-light-surface-muted/70 dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted focus:bg-light-surface dark:focus:bg-dark-canvas focus:border-light-primary dark:focus:border-dark-primary`}
+              } rounded-sm bg-light-surface-muted dark:bg-dark-canvas border border-border-structural text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted focus:bg-light-surface dark:focus:bg-dark-canvas focus:border-light-primary dark:focus:border-dark-primary`}
             />
             {searchQuery && (
               <button
@@ -911,7 +911,7 @@ export function DocumentAssetsPanel({
         )}
 
         {selectedEntries.length > 0 && (
-          <div className="px-space-2 py-space-2 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint border border-light-primary/25 dark:border-dark-primary/30 flex flex-wrap items-center justify-between gap-1.5">
+          <div className="px-space-2 py-space-2 rounded-sm bg-light-tint-strong dark:bg-dark-tint-strong border border-light-primary/35 dark:border-dark-primary/35 flex flex-wrap items-center justify-between gap-1.5">
             {selectedEntries.length <= 2 ? (
               <button
                 id="btn-assets-insert-selected"
@@ -962,7 +962,7 @@ export function DocumentAssetsPanel({
         )}
 
         {assetIndex.entries.length === 0 ? (
-          <div className="flex-1 min-h-[180px] flex flex-col items-center justify-center text-center px-space-3 py-space-6 gap-space-2 border border-dashed border-border-default dark:border-dark-surface-muted rounded-md">
+          <div className="flex-1 min-h-[180px] flex flex-col items-center justify-center text-center px-space-3 py-space-6 gap-space-2 border border-dashed border-border-structural rounded-md">
             <PhotoIcon className="w-6 h-6 text-text-muted dark:text-dark-on-surface-muted" />
             <p className="text-label-lg text-light-deep dark:text-dark-deep">
               No figures yet
@@ -972,7 +972,7 @@ export function DocumentAssetsPanel({
             </p>
           </div>
         ) : filteredEntries.length === 0 ? (
-          <div className="py-space-6 px-space-3 text-center flex flex-col items-center gap-space-2 rounded-sm border border-dashed border-border-subtle dark:border-dark-surface-muted">
+          <div className="py-space-6 px-space-3 text-center flex flex-col items-center gap-space-2 rounded-sm border border-dashed border-border-structural">
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
               No matching figures.
             </p>
@@ -984,7 +984,7 @@ export function DocumentAssetsPanel({
                   setFilterTab('all');
                   setSearchQuery('');
                 }}
-                className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm text-label-sm text-light-primary dark:text-dark-primary bg-light-surface-tint dark:bg-dark-surface-tint hover:underline`}
+                className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm text-label-sm text-light-on-tint-strong dark:text-dark-on-tint-strong bg-light-tint-strong dark:bg-dark-tint-strong hover:underline`}
               >
                 Reset filters
               </button>
@@ -1185,11 +1185,11 @@ export function DocumentAssetsPanel({
                     onContextMenu={handleCardContextMenu}
                     className={`group relative p-space-2 rounded-sm border transition-colors duration-state-change flex flex-col gap-1.5 select-none ${
                       isSelected
-                        ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary/40 dark:border-dark-primary/40'
-                        : 'bg-light-surface-muted/45 dark:bg-dark-canvas/60 border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                        ? 'bg-light-tint-strong dark:bg-dark-tint-strong border-light-primary/45 dark:border-dark-primary/45'
+                        : 'bg-light-control/45 dark:bg-dark-canvas/70 border-transparent hover:bg-light-control dark:hover:bg-dark-control'
                     }`}
                   >
-                    <div className="relative aspect-[16/10] @[240px]:aspect-[4/3] w-full rounded-sm bg-light-surface border border-border-subtle overflow-hidden">
+                    <div className="relative aspect-[16/10] @[240px]:aspect-[4/3] w-full rounded-sm bg-light-surface border border-border-structural overflow-hidden">
                       <button
                         type="button"
                         aria-label={`Select ${entry.id}`}
@@ -1332,8 +1332,8 @@ export function DocumentAssetsPanel({
                   onContextMenu={handleCardContextMenu}
                   className={`group p-space-2 rounded-sm border transition-colors duration-state-change flex flex-col gap-1.5 select-none ${
                     isSelected
-                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary/40 dark:border-dark-primary/40'
-                      : 'bg-transparent border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                      ? 'bg-light-tint-strong dark:bg-dark-tint-strong border-light-primary/45 dark:border-dark-primary/45'
+                      : 'bg-transparent border-transparent hover:bg-light-control dark:hover:bg-dark-control'
                   }`}
                 >
                   {isRenaming ? (
@@ -1357,7 +1357,7 @@ export function DocumentAssetsPanel({
                             e.stopPropagation();
                             setInspectingId(entry.id);
                           }}
-                          className={`${FOCUS_RING} w-8 h-8 shrink-0 rounded-sm bg-light-surface border border-border-subtle hover:border-light-primary/60 dark:hover:border-dark-primary/60 flex items-center justify-center overflow-hidden p-0.5 transition-colors duration-state-change`}
+                          className={`${FOCUS_RING} w-8 h-8 shrink-0 rounded-sm bg-light-surface border border-border-structural hover:border-light-primary/60 dark:hover:border-dark-primary/60 flex items-center justify-center overflow-hidden p-0.5 transition-colors duration-state-change`}
                         >
                           {thumbSrc ? (
                             <img
@@ -1418,10 +1418,10 @@ export function DocumentAssetsPanel({
                               e.stopPropagation();
                               onInsertAssets([entry]);
                             }}
-                            className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] hidden sm:inline-flex items-center justify-center rounded-sm text-light-primary dark:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-35 disabled:cursor-not-allowed transition-opacity duration-state-change sm:opacity-0 sm:pointer-events-none sm:group-hover:opacity-100 sm:group-hover:pointer-events-auto sm:group-focus-within:opacity-100 sm:group-focus-within:pointer-events-auto ${
+                            className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] hidden sm:inline-flex items-center justify-center rounded-sm text-light-on-control dark:text-dark-on-control hover:bg-light-control-hover dark:hover:bg-dark-control-hover disabled:opacity-35 disabled:cursor-not-allowed transition-opacity duration-state-change sm:opacity-0 sm:pointer-events-none sm:group-hover:opacity-100 sm:group-hover:pointer-events-auto sm:group-focus-within:opacity-100 sm:group-focus-within:pointer-events-auto ${
                               isSelected
-                                ? 'bg-light-surface-tint dark:bg-dark-surface-tint'
-                                : 'bg-light-surface-muted dark:bg-dark-surface-muted'
+                                ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong'
+                                : 'bg-light-control dark:bg-dark-control'
                             }`}
                           >
                             <PlusIcon className="w-4 h-4" />
@@ -1453,7 +1453,7 @@ export function DocumentAssetsPanel({
                                 'end'
                               );
                             }}
-                            className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change`}
+                            className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control-hover dark:hover:bg-dark-control-hover hover:text-light-on-control dark:hover:text-dark-on-control transition-colors duration-state-change`}
                           >
                             <EllipsisVerticalIcon className="w-4 h-4" />
                           </button>
@@ -1476,7 +1476,7 @@ export function DocumentAssetsPanel({
           id="btn-assets-upload"
           type="button"
           onClick={() => uploadInputRef.current?.click()}
-          className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface-muted dark:bg-dark-surface-muted text-light-deep dark:text-dark-deep rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:text-light-primary dark:hover:text-dark-primary active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
+          className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-control dark:bg-dark-control text-light-on-control dark:text-dark-on-control rounded-sm hover:bg-light-control-hover dark:hover:bg-dark-control-hover active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
         >
           <UploadIcon className="w-4 h-4" />
           <span className="text-label-lg">Upload figures</span>
@@ -1535,7 +1535,7 @@ export function DocumentAssetsPanel({
               maxHeight: `${assetMenu.maxHeight}px`,
               scrollbarGutter: 'auto',
             }}
-            className="fixed z-50 w-52 max-w-[calc(100vw-16px)] overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+            className="fixed z-50 w-52 max-w-[calc(100vw-16px)] overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-structural rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
           >
             {isMultiMenu ? (
               <>
@@ -1575,7 +1575,7 @@ export function DocumentAssetsPanel({
                   <span>Delete ({selectedEntries.length})</span>
                 </button>
 
-                <div className="my-0.5 border-t border-border-subtle dark:border-dark-surface-muted" />
+                <div className="my-0.5 border-t border-border-structural" />
 
                 <button
                   type="button"
@@ -1584,7 +1584,7 @@ export function DocumentAssetsPanel({
                     setAssetMenu(null);
                     setSelection(clearSelection());
                   }}
-                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control`}
                 >
                   <CloseIcon className="w-4 h-4" />
                   <span>Clear selection</span>
@@ -1684,7 +1684,7 @@ export function DocumentAssetsPanel({
                   <span>Download figure</span>
                 </button>
 
-                <div className="my-0.5 border-t border-border-subtle dark:border-dark-surface-muted" />
+                <div className="my-0.5 border-t border-border-structural" />
 
                 <button
                   type="button"

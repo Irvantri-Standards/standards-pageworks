@@ -159,8 +159,8 @@ export function PresentationOutlineRail({
                     }}
                     className={`group flex items-center gap-0 rounded-sm transition-colors duration-state-change ${
                       isActive
-                        ? 'bg-light-surface-tint dark:bg-dark-surface-tint'
-                        : 'hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                        ? 'bg-light-tint-strong dark:bg-dark-tint-strong'
+                        : 'hover:bg-light-control dark:hover:bg-dark-control'
                     } ${isDragging ? 'opacity-45' : ''} ${
                       isDragOver ? 'ring-2 ring-light-primary dark:ring-dark-primary' : ''
                     }`}
@@ -182,7 +182,7 @@ export function PresentationOutlineRail({
                       onClick={() => onSelectSlide(slide.id)}
                       className={`${FOCUS_RING} flex-1 min-w-0 min-h-space-11 md:min-h-[32px] px-[7px] py-1 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change cursor-pointer ${
                         isActive
-                          ? 'text-light-deep dark:text-dark-on-surface font-medium'
+                          ? 'text-light-on-tint-strong dark:text-dark-on-tint-strong font-medium'
                           : 'text-light-on-surface dark:text-dark-on-surface'
                       }`}
                     >
@@ -210,7 +210,7 @@ export function PresentationOutlineRail({
                         const top = openAbove ? Math.max(12, rect.top - 190) : rect.bottom + 4;
                         setSlideMenu({ id: slide.id, left, top });
                       }}
-                      className={`${FOCUS_RING} inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all duration-state-change cursor-pointer overflow-hidden ${
+                      className={`${FOCUS_RING} inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control-hover dark:hover:bg-dark-control-hover hover:text-light-on-control dark:hover:text-dark-on-control transition-all duration-state-change cursor-pointer overflow-hidden ${
                         slideMenu?.id === slide.id
                           ? 'min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[26px] md:w-[26px] mr-0.5 opacity-100'
                           : 'min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-0 md:w-0 md:opacity-0 md:group-hover:w-[26px] md:group-hover:mr-0.5 md:group-hover:opacity-100 md:group-focus-within:w-[26px] md:group-focus-within:mr-0.5 md:group-focus-within:opacity-100'
@@ -244,7 +244,7 @@ export function PresentationOutlineRail({
           role="menu"
           aria-label="Slide actions"
           style={{ left: `${slideMenu.left}px`, top: `${slideMenu.top}px` }}
-          className="fixed z-40 w-52 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+          className="fixed z-40 w-52 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-structural rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
         >
           <button
             type="button"
