@@ -20,6 +20,7 @@ import {
   buildFormalDraftForItem,
   buildNewPresentationDraft,
   clearLastStorageError,
+  cloneWorkspaceItem,
   DRAFT_KEY,
   getLastStorageError,
   LIBRARY_KEY,
@@ -34,9 +35,19 @@ import {
   WORKSPACE_ASSETS_KEY,
 } from './utils/storage';
 import {
+  buildDraftExportPayload,
+  downloadJsonFile,
+  sanitizeFilenamePart,
+} from './utils/exportFiles';
+import {
+  bundleReferencedAssetsForDraft,
   mergeAssetsIntoWorkspace,
   migrateLegacyLibraryAssets,
 } from './utils/workspaceAssets';
+import {
+  formatDeleteFolioConfirm,
+  getUntitledFolioTitle,
+} from './utils/nomenclature';
 import { applyThemeMode, getSavedTheme, nextThemeMode } from './utils/theme';
 import { encodeWorkspaceHash, parseWorkspaceHash } from './utils/urlRoute';
 import { buildNewWorkspaceItem } from './utils/workspaceDefaults';
@@ -253,14 +264,123 @@ export default function App() {
     [items, handleUpdateItems, openItemInternal]
   );
 
-  const handleBackHome = () => {
+  const handleBackHome = useCallback(() => {
     setItems(loadWorkspaceLibrary());
     const reloadedAssets = loadWorkspaceAssets();
     workspaceAssetsRef.current = reloadedAssets;
     setWorkspaceAssets(reloadedAssets);
     setView('home');
     syncUrlHash('');
-  };
+  }, []);
+
+  const handleDuplicateFolios = useCallback(
+    (targets: WorkspaceItem[]) => {
+      if (targets.length === 0) return;
+      const nowIso = new Date().toISOString();
+      const usedCodes = new Set(items.map((it) => it.code));
+      const clones = targets.map((doc, i) =>
+        cloneWorkspaceItem(doc, `doc-${Date.now()}-${i + 1}`, nowIso, usedCodes)
+      );
+      if (targets.length === 1) {
+        const idx = items.findIndex((it) => it.id === targets[0].id);
+        const next = [...items];
+        if (idx >= 0) {
+          next.splice(idx + 1, 0, clones[0]);
+        } else {
+          next.unshift(clones[0]);
+        }
+        handleUpdateItems(next);
+        return;
+      }
+      handleUpdateItems([...clones, ...items]);
+    },
+    [items, handleUpdateItems]
+  );
+
+  const handleExportFoliosJson = useCallback(
+    (targets: WorkspaceItem[]) => {
+      if (targets.length === 0) return;
+      if (targets.length === 1) {
+        const item = targets[0];
+        const payload = item.draft
+          ? buildDraftExportPayload(
+              item.draft,
+              item.draft.backpageSettings,
+              workspaceAssetsRef.current
+            )
+          : item.presentation || item;
+        const stem = sanitizeFilenamePart(
+          item.code || item.title,
+          item.mode === '16:9 Presentation' ? 'deck' : 'document'
+        );
+        downloadJsonFile(payload, `${stem}.pageworks.json`);
+        return;
+      }
+      const bundledAssets: FigureAssetMap = {};
+      for (const target of targets) {
+        if (target.draft) {
+          const refMap = bundleReferencedAssetsForDraft(
+            target.draft,
+            workspaceAssetsRef.current
+          );
+          if (refMap) Object.assign(bundledAssets, refMap);
+        }
+      }
+      const payload =
+        Object.keys(bundledAssets).length > 0
+          ? {
+              exportedAt: new Date().toISOString(),
+              items: targets,
+              workspaceAssets: bundledAssets,
+            }
+          : { exportedAt: new Date().toISOString(), items: targets };
+      downloadJsonFile(
+        payload,
+        `pageworks-selected-${targets.length}-${new Date().toISOString().slice(0, 10)}.json`
+      );
+    },
+    []
+  );
+
+  const handleDeleteFolios = useCallback(
+    (targets: WorkspaceItem[], onDeleted?: () => void) => {
+      const count = targets.length;
+      if (count === 0) return;
+      const deleteIds = new Set(targets.map((d) => d.id));
+      const { title, confirmLabel } = formatDeleteFolioConfirm(targets);
+      const singleTitle =
+        count === 1
+          ? targets[0].title || getUntitledFolioTitle(targets[0].mode)
+          : '';
+      const activeId =
+        viewRef.current === 'document'
+          ? activeFormalDraft?.docId
+          : viewRef.current === 'presentation'
+            ? activePresentation?.docId
+            : null;
+      setConfirmConfig({
+        title,
+        message:
+          count === 1
+            ? `Delete "${singleTitle}" from your workspace? This cannot be undone.`
+            : `Delete ${count} selected folios from your workspace? This cannot be undone.`,
+        confirmLabel,
+        onConfirm: () => {
+          const next = items.filter((it) => !deleteIds.has(it.id));
+          handleUpdateItems(next);
+          onDeleted?.();
+          if (activeId && deleteIds.has(activeId)) {
+            if (next.length > 0) {
+              openItemInternal(next[0], true);
+            } else {
+              handleBackHome();
+            }
+          }
+        },
+      });
+    },
+    [items, activeFormalDraft, activePresentation, handleUpdateItems, openItemInternal, handleBackHome]
+  );
 
   return (
     <>
@@ -297,6 +417,9 @@ export default function App() {
             onBackHome={handleBackHome}
             onSwitchLibraryItem={handleOpenItem}
             onCreateFolio={handleCreateFolio}
+            onDuplicateFolios={handleDuplicateFolios}
+            onExportFoliosJson={handleExportFoliosJson}
+            onDeleteFolios={handleDeleteFolios}
             themeMode={themeMode}
             onCycleTheme={handleCycleTheme}
             onRequestConfirm={setConfirmConfig}
@@ -317,6 +440,9 @@ export default function App() {
             onBackHome={handleBackHome}
             onSwitchLibraryItem={handleOpenItem}
             onCreateFolio={handleCreateFolio}
+            onDuplicateFolios={handleDuplicateFolios}
+            onExportFoliosJson={handleExportFoliosJson}
+            onDeleteFolios={handleDeleteFolios}
             themeMode={themeMode}
             onCycleTheme={handleCycleTheme}
             onRequestConfirm={setConfirmConfig}

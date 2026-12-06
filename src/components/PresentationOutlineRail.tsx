@@ -157,7 +157,7 @@ export function PresentationOutlineRail({
                       setDraggedId(null);
                       setDragOverId(null);
                     }}
-                    className={`group flex items-center gap-0.5 rounded-sm border transition-colors duration-state-change ${
+                    className={`group flex items-center gap-0 rounded-sm border transition-colors duration-state-change ${
                       isActive
                         ? 'bg-light-surface dark:bg-dark-surface-tint border-border-subtle dark:border-dark-primary/40 shadow-card'
                         : 'border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
@@ -165,6 +165,17 @@ export function PresentationOutlineRail({
                       isDragOver ? 'ring-2 ring-light-primary dark:ring-dark-primary' : ''
                     }`}
                   >
+                    <span
+                      title="Drag to reorder slide"
+                      className={`hidden md:inline-flex items-center justify-center overflow-hidden text-text-muted/60 cursor-grab transition-all duration-state-change shrink-0 ${
+                        slideMenu?.id === slide.id
+                          ? 'w-4 ml-1 opacity-100'
+                          : 'w-0 ml-0 opacity-0 group-hover:w-4 group-hover:ml-1 group-hover:opacity-100 group-focus-within:w-4 group-focus-within:ml-1 group-focus-within:opacity-100'
+                      }`}
+                    >
+                      <GripDotsIcon className="w-3.5 h-3.5" />
+                    </span>
+
                     <button
                       type="button"
                       aria-current={isActive ? 'page' : undefined}
@@ -181,41 +192,32 @@ export function PresentationOutlineRail({
                       {renderStatus(slide)}
                     </button>
 
-                    <div className="flex items-center shrink-0 mr-0.5">
-                      <span
-                        title="Drag to reorder slide"
-                        className="hidden md:inline-flex items-center justify-center w-5 h-7 text-text-muted/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 cursor-grab transition-opacity duration-state-change"
-                      >
-                        <GripDotsIcon className="w-3.5 h-3.5" />
-                      </span>
-
-                      <button
-                        type="button"
-                        aria-haspopup="menu"
-                        aria-expanded={slideMenu?.id === slide.id}
-                        aria-label={`Slide ${slide.num} actions`}
-                        title="Slide actions"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (slideMenu?.id === slide.id) {
-                            setSlideMenu(null);
-                            return;
-                          }
-                          const rect = e.currentTarget.getBoundingClientRect();
-                          const left = Math.min(window.innerWidth - 220, Math.max(12, rect.left));
-                          const openAbove = rect.bottom + 190 > window.innerHeight;
-                          const top = openAbove ? Math.max(12, rect.top - 190) : rect.bottom + 4;
-                          setSlideMenu({ id: slide.id, left, top });
-                        }}
-                        className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[26px] inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all duration-state-change cursor-pointer ${
-                          slideMenu?.id === slide.id
-                            ? 'opacity-100'
-                            : 'opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100'
-                        }`}
-                      >
-                        <EllipsisVerticalIcon className="w-4 h-4" />
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={slideMenu?.id === slide.id}
+                      aria-label={`Slide ${slide.num} actions`}
+                      title="Slide actions"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (slideMenu?.id === slide.id) {
+                          setSlideMenu(null);
+                          return;
+                        }
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const left = Math.min(window.innerWidth - 220, Math.max(12, rect.left));
+                        const openAbove = rect.bottom + 190 > window.innerHeight;
+                        const top = openAbove ? Math.max(12, rect.top - 190) : rect.bottom + 4;
+                        setSlideMenu({ id: slide.id, left, top });
+                      }}
+                      className={`${FOCUS_RING} inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all duration-state-change cursor-pointer overflow-hidden ${
+                        slideMenu?.id === slide.id
+                          ? 'min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[26px] md:w-[26px] mr-0.5 opacity-100'
+                          : 'min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-0 md:w-0 md:opacity-0 md:group-hover:w-[26px] md:group-hover:mr-0.5 md:group-hover:opacity-100 md:group-focus-within:w-[26px] md:group-focus-within:mr-0.5 md:group-focus-within:opacity-100'
+                      }`}
+                    >
+                      <EllipsisVerticalIcon className="w-4 h-4" />
+                    </button>
                   </li>
                 );
               })}

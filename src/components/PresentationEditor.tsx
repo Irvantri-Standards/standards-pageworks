@@ -59,6 +59,9 @@ interface PresentationEditorProps {
   onBackHome: () => void;
   onSwitchLibraryItem: (item: WorkspaceItem) => void;
   onCreateFolio: (mode: AuthoringMode) => void;
+  onDuplicateFolios?: (targets: WorkspaceItem[]) => void;
+  onExportFoliosJson?: (targets: WorkspaceItem[]) => void;
+  onDeleteFolios?: (targets: WorkspaceItem[], onDeleted?: () => void) => void;
   themeMode: ThemeMode;
   onCycleTheme: () => void;
   onRequestConfirm: (config: ConfirmDialogConfig) => void;
@@ -118,6 +121,9 @@ export function PresentationEditor({
   onBackHome,
   onSwitchLibraryItem,
   onCreateFolio,
+  onDuplicateFolios,
+  onExportFoliosJson,
+  onDeleteFolios,
   themeMode,
   onCycleTheme,
   onRequestConfirm,
@@ -629,6 +635,9 @@ export function PresentationEditor({
           currentFolioId={deck.docId}
           onSwitchLibraryItem={onSwitchLibraryItem}
           onCreateFolio={onCreateFolio}
+          onDuplicateFolios={onDuplicateFolios}
+          onExportFoliosJson={onExportFoliosJson}
+          onDeleteFolios={onDeleteFolios}
           omnisearchEntries={omnisearchEntries}
         />
 

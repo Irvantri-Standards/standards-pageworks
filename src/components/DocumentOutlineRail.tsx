@@ -8,6 +8,7 @@ import {
   EllipsisVerticalIcon,
   GripDotsIcon,
   ListBulletIcon,
+  PlusIcon,
   TrashIcon,
 } from './Icons';
 
@@ -137,63 +138,16 @@ export function DocumentOutlineRail({
         </section>
 
         <section aria-label="Chapters">
-          <div
-            ref={addMenuRef}
-            className="relative flex items-center justify-between px-space-2 pb-space-1"
-          >
-            <p className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-              Chapters
-            </p>
-            <button
-              id="btn-add-section"
-              type="button"
-              aria-expanded={addMenuOpen}
-              aria-haspopup="menu"
-              onClick={() => setAddMenuOpen((prev) => !prev)}
-              className={`${FOCUS_RING} -mr-1.5 text-light-primary dark:text-dark-primary hover:text-light-primary-hover dark:hover:text-dark-primary-hover text-label-sm px-1.5 py-0.5 rounded-sm transition-colors duration-state-change cursor-pointer`}
-            >
-              + Add
-            </button>
-
-            {addMenuOpen && (
-              <div
-                role="menu"
-                aria-label="Add section"
-                className="absolute right-0 top-full mt-1 z-30 w-44 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
-              >
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setAddMenuOpen(false);
-                    onAddSection('chapter');
-                  }}
-                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
-                >
-                  <DocumentIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-                  <span>New chapter</span>
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setAddMenuOpen(false);
-                    onAddSection('appendix');
-                  }}
-                  className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
-                >
-                  <ListBulletIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-                  <span>New appendix</span>
-                </button>
-              </div>
-            )}
-          </div>
+          <p className="px-space-2 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+            Chapters
+          </p>
 
           <ul className="flex flex-col gap-0.5" role="list">
             {chapterSections.map((sec) => {
               const isActive = sec.id === activeId;
               const isDragging = draggedId === sec.id;
               const isDragTarget = dragOverId === sec.id && draggedId !== sec.id;
+              const isMenuOpen = chapterMenu?.id === sec.id;
               return (
                 <li
                   key={sec.id}
@@ -220,7 +174,7 @@ export function DocumentOutlineRail({
                     setDraggedId(null);
                     setDragOverId(null);
                   }}
-                  className={`group flex items-center gap-0.5 rounded-sm border transition-colors duration-state-change ${
+                  className={`group flex items-center gap-0 rounded-sm border transition-colors duration-state-change ${
                     isActive
                       ? 'bg-light-surface dark:bg-dark-surface-tint border-border-subtle dark:border-dark-primary/40 shadow-card'
                       : 'border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
@@ -230,6 +184,17 @@ export function DocumentOutlineRail({
                       : ''
                   }`}
                 >
+                  <span
+                    title="Drag to reorder chapter"
+                    className={`hidden md:inline-flex items-center justify-center overflow-hidden text-text-muted/60 cursor-grab transition-all duration-state-change shrink-0 ${
+                      isMenuOpen
+                        ? 'w-4 ml-1 opacity-100'
+                        : 'w-0 ml-0 opacity-0 group-hover:w-4 group-hover:ml-1 group-hover:opacity-100 group-focus-within:w-4 group-focus-within:ml-1 group-focus-within:opacity-100'
+                    }`}
+                  >
+                    <GripDotsIcon className="w-3.5 h-3.5" />
+                  </span>
+
                   <button
                     type="button"
                     aria-current={isActive ? 'page' : undefined}
@@ -247,43 +212,34 @@ export function DocumentOutlineRail({
                     {renderStatus(sec)}
                   </button>
 
-                  <div className="flex items-center shrink-0 mr-0.5">
-                    <span
-                      title="Drag to reorder chapter"
-                      className="hidden md:inline-flex items-center justify-center w-5 h-7 text-text-muted/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 cursor-grab transition-opacity duration-state-change"
-                    >
-                      <GripDotsIcon className="w-3.5 h-3.5" />
-                    </span>
-
-                    <button
-                      type="button"
-                      aria-haspopup="menu"
-                      aria-expanded={chapterMenu?.id === sec.id}
-                      aria-label={`Chapter ${sec.num ? `${sec.num} ` : ''}actions`}
-                      title="Chapter actions"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (chapterMenu?.id === sec.id) {
-                          setChapterMenu(null);
-                          return;
-                        }
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        const left = Math.min(window.innerWidth - 220, Math.max(12, rect.left));
-                        const openAbove = rect.bottom + 180 > window.innerHeight;
-                        const top = openAbove
-                          ? Math.max(12, rect.top - 180)
-                          : rect.bottom + 4;
-                        setChapterMenu({ id: sec.id, left, top });
-                      }}
-                      className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[26px] inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all duration-state-change cursor-pointer ${
-                        chapterMenu?.id === sec.id
-                          ? 'opacity-100'
-                          : 'opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100'
-                      }`}
-                    >
-                      <EllipsisVerticalIcon className="w-4 h-4" />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    aria-haspopup="menu"
+                    aria-expanded={isMenuOpen}
+                    aria-label={`Chapter ${sec.num ? `${sec.num} ` : ''}actions`}
+                    title="Chapter actions"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (isMenuOpen) {
+                        setChapterMenu(null);
+                        return;
+                      }
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const left = Math.min(window.innerWidth - 220, Math.max(12, rect.left));
+                      const openAbove = rect.bottom + 180 > window.innerHeight;
+                      const top = openAbove
+                        ? Math.max(12, rect.top - 180)
+                        : rect.bottom + 4;
+                      setChapterMenu({ id: sec.id, left, top });
+                    }}
+                    className={`${FOCUS_RING} inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all duration-state-change cursor-pointer overflow-hidden ${
+                      isMenuOpen
+                        ? 'min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[26px] md:w-[26px] mr-0.5 opacity-100'
+                        : 'min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-0 md:w-0 md:opacity-0 md:group-hover:w-[26px] md:group-hover:mr-0.5 md:group-hover:opacity-100 md:group-focus-within:w-[26px] md:group-focus-within:mr-0.5 md:group-focus-within:opacity-100'
+                    }`}
+                  >
+                    <EllipsisVerticalIcon className="w-4 h-4" />
+                  </button>
                 </li>
               );
             })}
@@ -313,6 +269,54 @@ export function DocumentOutlineRail({
             })}
           </ul>
         </section>
+      </div>
+
+      {/* Sticky Bottom Action: Add section (matches Upload figures) */}
+      <div ref={addMenuRef} className="relative shrink-0 px-space-4 pt-space-2">
+        <button
+          id="btn-add-section"
+          type="button"
+          aria-expanded={addMenuOpen}
+          aria-haspopup="menu"
+          onClick={() => setAddMenuOpen((prev) => !prev)}
+          className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface dark:bg-dark-canvas text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm shadow-card hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
+        >
+          <PlusIcon className="w-4 h-4" />
+          <span className="text-label-lg">Add section</span>
+        </button>
+
+        {addMenuOpen && (
+          <div
+            role="menu"
+            aria-label="Add section"
+            className="absolute inset-x-space-4 bottom-full mb-1 z-30 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+          >
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setAddMenuOpen(false);
+                onAddSection('chapter');
+              }}
+              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
+            >
+              <DocumentIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+              <span>New chapter</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setAddMenuOpen(false);
+                onAddSection('appendix');
+              }}
+              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
+            >
+              <ListBulletIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+              <span>New appendix</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Subtle Updated Timestamp Footer */}

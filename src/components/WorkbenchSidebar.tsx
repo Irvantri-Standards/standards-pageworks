@@ -19,16 +19,30 @@ import {
 import {
   CloseIcon,
   DocumentIcon,
+  EllipsisVerticalIcon,
   FolderIcon,
   IrvantriLogo,
   ListBulletIcon,
   PhotoIcon,
+  PlusIcon,
   PresentationIcon,
   SearchIcon,
   ThemeIcon,
   ViewColumnsIcon,
 } from './Icons';
 import { StatusBadge } from './StatusBadge';
+import {
+  WorkspaceContextMenu,
+  WorkspaceRowContextMenu,
+} from './WorkspaceContextMenu';
+import { getUntitledFolioTitle } from '../utils/nomenclature';
+import {
+  applyRowSelection,
+  clearSelection,
+  ExplorerSelectionState,
+  reconcileSelection,
+  selectAllVisible,
+} from '../utils/workspaceSelection';
 
 export interface WorkbenchMetadataSummary {
   title: string;
@@ -65,6 +79,9 @@ interface WorkbenchSidebarProps {
   currentFolioId: string;
   onSwitchLibraryItem: (item: WorkspaceItem) => void;
   onCreateFolio: (mode: AuthoringMode) => void;
+  onDuplicateFolios?: (targets: WorkspaceItem[]) => void;
+  onExportFoliosJson?: (targets: WorkspaceItem[]) => void;
+  onDeleteFolios?: (targets: WorkspaceItem[], onDeleted?: () => void) => void;
   figuresCount?: number;
   figuresPanel?: React.ReactNode;
   omnisearchEntries: OmnisearchEntry[];
@@ -135,6 +152,9 @@ export function WorkbenchSidebar({
   currentFolioId,
   onSwitchLibraryItem,
   onCreateFolio,
+  onDuplicateFolios,
+  onExportFoliosJson,
+  onDeleteFolios,
   figuresCount,
   figuresPanel,
   omnisearchEntries,
@@ -142,12 +162,19 @@ export function WorkbenchSidebar({
   const sidebarRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const newFolioMenuRef = useRef<HTMLDivElement>(null);
+  const folioContextMenuRef = useRef<HTMLDivElement>(null);
+  const folioButtonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const searchFocusTimerRef = useRef<number | null>(null);
   const deferSearchFocusRef = useRef(false);
   const lastKeyPressRef = useRef<{ key: string; at: number } | null>(null);
   const lastNonSearchPanelRef = useRef<Exclude<WorkbenchSidebarPanel, 'search'>>('outline');
   const [searchQuery, setSearchQuery] = useState('');
   const [newFolioMenuOpen, setNewFolioMenuOpen] = useState(false);
+  const [folioSelection, setFolioSelection] = useState<ExplorerSelectionState>(() =>
+    clearSelection()
+  );
+  const [folioContextMenu, setFolioContextMenu] = useState<WorkspaceRowContextMenu | null>(null);
+  const [focusedFolioId, setFocusedFolioId] = useState<string | null>(null);
 
   const effectiveActivePanel: WorkbenchSidebarPanel | null = compact
     ? state.activePanel ?? 'outline'
@@ -216,7 +243,7 @@ export function WorkbenchSidebar({
     };
   }, [isFloating, onChangeState]);
 
-  // Close + New folio menu on outside click / Escape
+  // Close Create folio menu on outside click / Escape
   useEffect(() => {
     if (!newFolioMenuOpen) return;
     const onDown = (e: MouseEvent) => {
@@ -234,6 +261,64 @@ export function WorkbenchSidebar({
       document.removeEventListener('keydown', onKey);
     };
   }, [newFolioMenuOpen]);
+
+  const folioIds = useMemo(() => libraryItems.map((it) => it.id), [libraryItems]);
+  const selectedFolios = useMemo(
+    () => libraryItems.filter((it) => folioSelection.selectedIds.has(it.id)),
+    [libraryItems, folioSelection.selectedIds]
+  );
+
+  // Keep Folios selection reconciled when library items change
+  useEffect(() => {
+    setFolioSelection((prev) => reconcileSelection(prev, folioIds));
+  }, [folioIds]);
+
+  // Close Folios context menu on outside click / Escape
+  useEffect(() => {
+    if (!folioContextMenu) return;
+    const onDown = (e: MouseEvent) => {
+      if (
+        folioContextMenuRef.current &&
+        !folioContextMenuRef.current.contains(e.target as Node)
+      ) {
+        setFolioContextMenu(null);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setFolioContextMenu(null);
+      }
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [folioContextMenu]);
+
+  const openFolioInEditor = (item: WorkspaceItem) => {
+    if (item.id !== currentFolioId) {
+      onSwitchLibraryItem(item);
+    }
+    if (!state.isPinned && !compact) {
+      onChangeState((prev) => dismissFloatingSidebar(prev));
+    }
+    if (compact) onCloseCompact();
+  };
+
+  const openFolioMenuAt = (clientX: number, clientY: number, item: WorkspaceItem) => {
+    const isTargetSelected = folioSelection.selectedIds.has(item.id);
+    const targetIds =
+      isTargetSelected && folioSelection.selectedIds.size > 1
+        ? folioIds.filter((id) => folioSelection.selectedIds.has(id))
+        : [item.id];
+    const left = Math.min(window.innerWidth - 220, Math.max(12, clientX));
+    const openAbove = clientY + 210 > window.innerHeight;
+    const top = openAbove ? Math.max(12, clientY - 210) : clientY + 4;
+    setFolioContextMenu({ left, top, targetIds });
+  };
 
   const filteredOmni = useMemo(
     () => filterOmnisearchEntries(omnisearchEntries, searchQuery),
@@ -864,103 +949,311 @@ export function WorkbenchSidebar({
                 </div>
               )}
 
-              {/* 3. Folio Manager Panel */}
+              {/* 3. Folio Manager Panel (Workspace selection & file-management parity) */}
               {effectiveActivePanel === 'folios' && (
-                <div data-rail-panel="folios" className="flex-1 flex flex-col min-h-0">
+                <div
+                  data-rail-panel="folios"
+                  onKeyDown={(e) => {
+                    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
+                      e.preventDefault();
+                      setFolioSelection(selectAllVisible(folioIds));
+                    } else if (e.key === 'Escape' && !folioContextMenu && !newFolioMenuOpen) {
+                      if (folioSelection.selectedIds.size > 0) {
+                        e.stopPropagation();
+                        setFolioSelection(clearSelection());
+                      }
+                    } else if (
+                      (e.key === 'Delete' || e.key === 'Backspace') &&
+                      selectedFolios.length > 0 &&
+                      onDeleteFolios
+                    ) {
+                      const tag = (e.target as HTMLElement | null)?.tagName;
+                      if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+                        e.preventDefault();
+                        onDeleteFolios(selectedFolios, () => setFolioSelection(clearSelection()));
+                      }
+                    }
+                  }}
+                  className="flex-1 flex flex-col min-h-0"
+                >
                   <PanelHeader title="Folios" count={libraryItems.length} />
 
-                  <div className="flex-1 min-h-0 px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-3 overflow-y-auto">
-                    <div ref={newFolioMenuRef} className="relative shrink-0">
-                      <button
-                        type="button"
-                        aria-expanded={newFolioMenuOpen}
-                        aria-haspopup="menu"
-                        onClick={() => setNewFolioMenuOpen((prev) => !prev)}
-                        className={`${FOCUS_RING} w-full min-h-[36px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted shadow-card text-light-deep dark:text-dark-deep hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint text-label-lg transition-colors duration-state-change cursor-pointer`}
-                      >
-                        + New folio
-                      </button>
-
-                      {newFolioMenuOpen && (
-                        <div
-                          role="menu"
-                          aria-label="Create folio"
-                          className="absolute inset-x-0 top-full mt-1 z-30 rounded-md bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted shadow-popover p-1.5 flex flex-col gap-0.5"
-                        >
+                  <div
+                    onClick={(e) => {
+                      if (e.target === e.currentTarget && folioSelection.selectedIds.size > 0) {
+                        setFolioSelection(clearSelection());
+                      }
+                    }}
+                    className="flex-1 min-h-0 px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-2 overflow-y-auto"
+                  >
+                    {selectedFolios.length > 0 && (
+                      <div className="px-space-2 py-space-2 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint border border-light-primary/25 dark:border-dark-primary/30 flex flex-wrap items-center justify-between gap-1.5 shrink-0">
+                        <span className="text-label-sm text-light-deep dark:text-dark-deep tabular-nums px-space-1">
+                          {selectedFolios.length} selected
+                        </span>
+                        <div className="flex items-center gap-1 ml-auto flex-wrap">
+                          {selectedFolios.length === 1 &&
+                            selectedFolios[0].id !== currentFolioId && (
+                              <button
+                                id="btn-folios-open-selected"
+                                type="button"
+                                onClick={() => openFolioInEditor(selectedFolios[0])}
+                                className={`${FOCUS_RING} min-h-space-11 md:min-h-[28px] px-space-2 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover whitespace-nowrap cursor-pointer`}
+                              >
+                                Open
+                              </button>
+                            )}
+                          {onDuplicateFolios && (
+                            <button
+                              id="btn-folios-duplicate-selected"
+                              type="button"
+                              onClick={() => onDuplicateFolios(selectedFolios)}
+                              className={`${FOCUS_RING} min-h-space-11 md:min-h-[28px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface whitespace-nowrap cursor-pointer`}
+                            >
+                              Duplicate
+                            </button>
+                          )}
+                          {onDeleteFolios && (
+                            <button
+                              id="btn-folios-delete-selected"
+                              type="button"
+                              onClick={() =>
+                                onDeleteFolios(selectedFolios, () =>
+                                  setFolioSelection(clearSelection())
+                                )
+                              }
+                              className={`${FOCUS_RING} min-h-space-11 md:min-h-[28px] px-space-2 rounded-sm text-label-sm text-status-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg whitespace-nowrap cursor-pointer`}
+                            >
+                              Delete
+                            </button>
+                          )}
                           <button
                             type="button"
-                            role="menuitem"
-                            onClick={() => {
-                              setNewFolioMenuOpen(false);
-                              onCreateFolio('Formal Document');
-                              if (compact) onCloseCompact();
-                            }}
-                            className={`${FOCUS_RING} w-full min-h-[34px] px-space-2 py-1.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
+                            onClick={() => setFolioSelection(clearSelection())}
+                            className={`${FOCUS_RING} min-h-space-11 md:min-h-[28px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer`}
                           >
-                            <DocumentIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-                            <span>Formal Document (A4)</span>
-                          </button>
-                          <button
-                            type="button"
-                            role="menuitem"
-                            onClick={() => {
-                              setNewFolioMenuOpen(false);
-                              onCreateFolio('16:9 Presentation');
-                              if (compact) onCloseCompact();
-                            }}
-                            className={`${FOCUS_RING} w-full min-h-[34px] px-space-2 py-1.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
-                          >
-                            <PresentationIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-                            <span>16:9 Presentation</span>
+                            Clear
                           </button>
                         </div>
-                      )}
-                    </div>
+                      </div>
+                    )}
 
-                    <div className="flex flex-col gap-space-2">
-                      {libraryItems.map((item) => {
+                    <ul
+                      role="list"
+                      aria-label="Workspace folios"
+                      className="flex flex-col gap-space-2 select-none"
+                    >
+                      {libraryItems.map((item, idx) => {
                         const isCurrent = item.id === currentFolioId;
+                        const isSelected = folioSelection.selectedIds.has(item.id);
+                        const isMenuOpen =
+                          folioContextMenu?.targetIds.includes(item.id) ?? false;
                         const kindLabel =
                           item.mode === '16:9 Presentation' ? '16:9 Deck' : 'A4 Document';
                         const version =
                           item.draft?.cover?.['cov-version'] ||
                           item.presentation?.version ||
                           'v0.1.0';
+                        const activeStopId =
+                          (focusedFolioId && folioIds.includes(focusedFolioId) && focusedFolioId) ||
+                          folioIds.find((id) => folioSelection.selectedIds.has(id)) ||
+                          folioIds[0];
+
                         return (
-                          <button
+                          <li
                             key={item.id}
-                            type="button"
-                            aria-current={isCurrent ? 'true' : undefined}
-                            onClick={() => {
-                              if (!isCurrent) onSwitchLibraryItem(item);
-                              if (!state.isPinned && !compact) {
-                                onChangeState((prev) => dismissFloatingSidebar(prev));
+                            onContextMenu={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              if (!isSelected) {
+                                setFolioSelection(
+                                  applyRowSelection(clearSelection(), item.id, folioIds, {})
+                                );
                               }
-                              if (compact) onCloseCompact();
+                              openFolioMenuAt(e.clientX, e.clientY, item);
                             }}
-                            className={`${FOCUS_RING} w-full text-left p-space-3 rounded-md bg-light-surface dark:bg-dark-canvas border shadow-card flex flex-col gap-1 transition-colors duration-state-change cursor-pointer ${
-                              isCurrent
-                                ? 'border-light-primary dark:border-dark-primary'
-                                : 'border-border-subtle dark:border-dark-surface-muted hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
+                            className={`group relative rounded-md border shadow-card transition-colors duration-state-change ${
+                              isSelected
+                                ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary dark:border-dark-primary ring-1 ring-inset ring-light-primary/30 dark:ring-dark-primary/30'
+                                : isCurrent
+                                  ? 'bg-light-surface dark:bg-dark-canvas border-border-default dark:border-dark-primary/40 hover:bg-light-surface-tint/60 dark:hover:bg-dark-surface-tint/60'
+                                  : 'bg-light-surface dark:bg-dark-canvas border-border-subtle dark:border-dark-surface-muted hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
                             }`}
                           >
-                            <div className="flex items-center justify-between gap-space-2">
-                              <span className="font-code text-[12px] text-light-primary dark:text-dark-primary truncate">
-                                {item.code}
+                            <button
+                              ref={(el) => {
+                                if (el) folioButtonRefs.current.set(item.id, el);
+                                else folioButtonRefs.current.delete(item.id);
+                              }}
+                              type="button"
+                              tabIndex={item.id === activeStopId ? 0 : -1}
+                              aria-pressed={isSelected}
+                              aria-current={isCurrent ? 'true' : undefined}
+                              onFocus={() => setFocusedFolioId(item.id)}
+                              onClick={(e) => {
+                                setFocusedFolioId(item.id);
+                                setFolioSelection((prev) =>
+                                  applyRowSelection(prev, item.id, folioIds, {
+                                    ctrlKey: e.ctrlKey,
+                                    metaKey: e.metaKey,
+                                    shiftKey: e.shiftKey,
+                                  })
+                                );
+                              }}
+                              onDoubleClick={() => openFolioInEditor(item)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+                                  e.preventDefault();
+                                  const nextIdx =
+                                    e.key === 'Home'
+                                      ? 0
+                                      : e.key === 'End'
+                                        ? libraryItems.length - 1
+                                        : Math.max(
+                                            0,
+                                            Math.min(
+                                              libraryItems.length - 1,
+                                              idx + (e.key === 'ArrowDown' ? 1 : -1)
+                                            )
+                                          );
+                                  const nextItem = libraryItems[nextIdx];
+                                  if (!nextItem) return;
+                                  setFocusedFolioId(nextItem.id);
+                                  folioButtonRefs.current.get(nextItem.id)?.focus();
+                                  if (e.shiftKey) {
+                                    setFolioSelection((prev) =>
+                                      applyRowSelection(prev, nextItem.id, folioIds, {
+                                        shiftKey: true,
+                                      })
+                                    );
+                                  }
+                                } else if (e.key === 'Enter') {
+                                  e.preventDefault();
+                                  openFolioInEditor(item);
+                                } else if (e.key === ' ') {
+                                  e.preventDefault();
+                                  setFolioSelection((prev) =>
+                                    applyRowSelection(prev, item.id, folioIds, { ctrlKey: true })
+                                  );
+                                }
+                              }}
+                              className={`${FOCUS_RING} w-full text-left p-space-3 pr-8 rounded-md flex flex-col gap-1 cursor-pointer min-w-0`}
+                            >
+                              <div className="flex items-center justify-between gap-space-2 min-w-0">
+                                <span className="font-code text-[12px] text-light-primary dark:text-dark-primary truncate">
+                                  {item.code}
+                                </span>
+                                <StatusBadge status={item.status} />
+                              </div>
+                              <span className="text-[12px] font-medium text-light-deep dark:text-dark-deep truncate">
+                                {item.title || getUntitledFolioTitle(item.mode)}
                               </span>
-                              <StatusBadge status={item.status} />
-                            </div>
-                            <span className="text-[12px] font-medium text-light-deep dark:text-dark-deep truncate">
-                              {item.title}
-                            </span>
-                            <span className="text-[11px] text-text-muted dark:text-dark-on-surface-muted">
-                              {kindLabel} · {version}
-                            </span>
-                          </button>
+                              <span className="text-[11px] text-text-muted dark:text-dark-on-surface-muted flex items-center gap-1.5">
+                                <span className="truncate">
+                                  {kindLabel} · {version}
+                                </span>
+                                {isCurrent && (
+                                  <span className="px-1 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-light-primary dark:text-dark-primary font-semibold text-[10px] leading-tight shrink-0">
+                                    Open
+                                  </span>
+                                )}
+                              </span>
+                            </button>
+
+                            <button
+                              type="button"
+                              aria-haspopup="menu"
+                              aria-expanded={isMenuOpen}
+                              aria-label={`Actions for ${item.title || getUntitledFolioTitle(item.mode)}`}
+                              title="Folio actions"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (folioContextMenu && isMenuOpen) {
+                                  setFolioContextMenu(null);
+                                  return;
+                                }
+                                const rect = e.currentTarget.getBoundingClientRect();
+                                openFolioMenuAt(rect.left, rect.bottom, item);
+                              }}
+                              className={`${FOCUS_RING} absolute top-2 right-1.5 min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[26px] inline-flex items-center justify-center rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-opacity duration-state-change cursor-pointer ${
+                                isMenuOpen
+                                  ? 'opacity-100'
+                                  : 'opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100'
+                              }`}
+                            >
+                              <EllipsisVerticalIcon className="w-4 h-4" />
+                            </button>
+                          </li>
                         );
                       })}
-                    </div>
+                    </ul>
                   </div>
+
+                  {/* Sticky Bottom Action: Create folio (matches Add section & Upload figures) */}
+                  <div
+                    ref={newFolioMenuRef}
+                    className="relative shrink-0 px-space-4 pt-space-2 pb-space-4"
+                  >
+                    <button
+                      id="btn-create-folio-sidebar"
+                      type="button"
+                      aria-expanded={newFolioMenuOpen}
+                      aria-haspopup="menu"
+                      onClick={() => setNewFolioMenuOpen((prev) => !prev)}
+                      className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface dark:bg-dark-canvas text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm shadow-card hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
+                    >
+                      <PlusIcon className="w-4 h-4" />
+                      <span className="text-label-lg">Create folio</span>
+                    </button>
+
+                    {newFolioMenuOpen && (
+                      <div
+                        role="menu"
+                        aria-label="Create folio"
+                        className="absolute inset-x-space-4 bottom-full mb-1 z-30 rounded-md bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted shadow-popover p-1.5 flex flex-col gap-0.5"
+                      >
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setNewFolioMenuOpen(false);
+                            onCreateFolio('Formal Document');
+                            if (compact) onCloseCompact();
+                          }}
+                          className={`${FOCUS_RING} w-full min-h-[34px] px-space-2 py-1.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
+                        >
+                          <DocumentIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+                          <span>Document</span>
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setNewFolioMenuOpen(false);
+                            onCreateFolio('16:9 Presentation');
+                            if (compact) onCloseCompact();
+                          }}
+                          className={`${FOCUS_RING} w-full min-h-[34px] px-space-2 py-1.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
+                        >
+                          <PresentationIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+                          <span>Deck</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  <WorkspaceContextMenu
+                    contextMenu={folioContextMenu}
+                    contextMenuRef={folioContextMenuRef}
+                    items={libraryItems}
+                    onClose={() => setFolioContextMenu(null)}
+                    onOpenItem={openFolioInEditor}
+                    onDuplicateItems={(targets) => onDuplicateFolios?.(targets)}
+                    onExportItemsJson={(targets) => onExportFoliosJson?.(targets)}
+                    onDeleteItems={(targets) =>
+                      onDeleteFolios?.(targets, () => setFolioSelection(clearSelection()))
+                    }
+                  />
                 </div>
               )}
 
