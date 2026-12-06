@@ -31,12 +31,16 @@ import {
   registerFigureAsset,
   validateFigureFile,
 } from '../utils/figures';
-import { buildInsertAssetMarkdown, DocumentAssetEntry } from '../utils/figureAssets';
+import {
+  buildInsertAssetMarkdown,
+  DocumentAssetEntry,
+  FigureAssetEntryWithApproval,
+  prepareVectorPresetAssetUpdates,
+} from '../utils/figureAssets';
 import { ASSET_DRAG_MIME, AssetViewMode } from '../utils/assetView';
 import { checkLocalStorageBudgetForChars } from '../utils/storage';
 import {
   applyDiagramPreset,
-  decodeSvgDataUri,
   encodeSvgDataUri,
   summarizeDiagramSvgIssues,
 } from '../utils/diagramSvg';
@@ -75,7 +79,7 @@ interface DocumentSectionPanelsProps {
   backpageSettings: BackpageSettings;
   onChangeBackpageSettings: (next: BackpageSettings) => void;
   assets?: FigureAssetMap;
-  assetEntries?: DocumentAssetEntry[];
+  assetEntries?: FigureAssetEntryWithApproval[];
   assetViewMode?: AssetViewMode;
   onChangeAssetViewMode?: (mode: AssetViewMode) => void;
   onChangeProseBody: (body: string, nextAssets?: FigureAssetMap) => void;
@@ -429,22 +433,30 @@ export function DocumentSectionPanels({
     });
   };
 
-  const insertRawMarkdownBlock = (snippet: string, nextAssets?: FigureAssetMap) => {
+  const insertRawMarkdownBlock = (
+    snippet: string,
+    nextAssets?: FigureAssetMap,
+    slashSnapshot?: { mode: 'gutter' | 'slash'; charIndex: number; query: string }
+  ) => {
     const ta = textareaRef.current;
     if (!ta) {
       const prev = activeSection.body || '';
       onChangeProseBody(prev ? `${prev}\n\n${snippet}` : snippet, nextAssets);
+      setSlashOpen(false);
+      setSlashCharIndex(-1);
       return;
     }
+    const mode = slashSnapshot ? slashSnapshot.mode : slashMode;
+    const charIdx = slashSnapshot ? slashSnapshot.charIndex : slashCharIndex;
+    const query = slashSnapshot ? slashSnapshot.query : slashQuery;
     let nextValue = ta.value;
     let nextCursorPos = ta.value.length;
-    if (
-      slashMode === 'slash' &&
-      slashCharIndex >= 0 &&
-      ta.value[slashCharIndex] === '/'
-    ) {
-      const endIdx = getSlashTokenEnd(ta);
-      const before = ta.value.slice(0, slashCharIndex);
+    if (mode === 'slash' && charIdx >= 0 && ta.value[charIdx] === '/') {
+      const fallbackEnd = charIdx + 1 + query.length;
+      const candidate = ta.value.slice(charIdx + 1, fallbackEnd);
+      const endIdx =
+        candidate === query && !/\s/.test(candidate) ? fallbackEnd : charIdx + 1;
+      const before = ta.value.slice(0, charIdx);
       const after = ta.value.slice(endIdx);
       const prefix = before.length > 0 && !before.endsWith('\n') ? '\n' : '';
       const suffix = after.length > 0 && !after.startsWith('\n') ? '\n' : '';
@@ -596,36 +608,73 @@ export function DocumentSectionPanels({
     setFigureError(null);
     setDiagramNotice(null);
 
-    if (applyVectorPreset) {
-      let nextAssets = assets ? { ...assets } : undefined;
-      const notices: string[] = [];
-      for (const entry of picked) {
-        if (entry.format !== 'svg') continue;
-        const decoded = decodeSvgDataUri(entry.dataUri);
-        if (!decoded) continue;
-        const preset = applyDiagramPreset(decoded);
-        if (!preset.svg) {
-          setFigureError(
-            `"${entry.id}" is not a usable SVG (${summarizeDiagramSvgIssues(preset.issues) || 'no SVG root element'}).`
-          );
-          return;
-        }
-        const nextUri = encodeSvgDataUri(preset.svg);
-        nextAssets = { ...(nextAssets || {}), [entry.id]: nextUri };
-        if (preset.issues.length > 0) {
-          notices.push(
-            `Normative vector preset applied to "${entry.id}". Removed ${summarizeDiagramSvgIssues(preset.issues)} (E05 §5.6.4); review the figure in the preview.`
-          );
-        }
-      }
-      const md = buildInsertAssetMarkdown(picked);
-      if (md) insertRawMarkdownBlock(md, nextAssets);
-      if (notices.length > 0) setDiagramNotice(notices.join(' '));
+    const enrichedPicked: FigureAssetEntryWithApproval[] = picked.map(
+      (entry) => assetEntries.find((a) => a.id === entry.id) || entry
+    );
+    const md = buildInsertAssetMarkdown(enrichedPicked);
+    if (!md) return;
+
+    if (!applyVectorPreset) {
+      insertRawMarkdownBlock(md);
       return;
     }
 
-    const md = buildInsertAssetMarkdown(picked);
-    if (md) insertRawMarkdownBlock(md);
+    const prep = prepareVectorPresetAssetUpdates(enrichedPicked, assets);
+    if (!prep.ok) {
+      setSlashOpen(false);
+      setFigureError(prep.error);
+      return;
+    }
+    if (prep.changedEntries.length === 0) {
+      insertRawMarkdownBlock(md);
+      return;
+    }
+
+    const budgetCheck = checkLocalStorageBudgetForChars(prep.additionalChars);
+    if (!budgetCheck.ok) {
+      setSlashOpen(false);
+      setFigureError(
+        budgetCheck.error || 'Not enough offline browser storage to update figure.'
+      );
+      return;
+    }
+
+    if (prep.approvedEntries.length > 0) {
+      const target = prep.approvedEntries[0];
+      const usageLabels = (target.docUsages || [])
+        .slice(0, 3)
+        .map((d) => `${d.code}${d.isApproved ? ' (Approved)' : ''}`);
+      const extraCount = (target.docUsages?.length || 0) - 3;
+      const usageSummary =
+        usageLabels.length > 0
+          ? ` (${usageLabels.join(', ')}${extraCount > 0 ? ` +${extraCount} more` : ''})`
+          : '';
+      const approvedCount = target.approvedDocCount ?? 1;
+      const slashSnapshot = {
+        mode: slashMode,
+        charIndex: slashCharIndex,
+        query: slashQuery,
+      };
+      setSlashOpen(false);
+      setSlashCharIndex(-1);
+      onRequestConfirm({
+        title: 'Apply normative vector preset in Approved folio',
+        message: `"${target.id}" is referenced in ${approvedCount} Approved ${approvedCount === 1 ? 'folio' : 'folios'}${usageSummary}. Applying the normative vector preset updates this SVG everywhere it is referenced.`,
+        confirmLabel: 'Apply normative vector preset',
+        onConfirm: () => {
+          insertRawMarkdownBlock(md, prep.nextAssets, slashSnapshot);
+          if (prep.issueNotices.length > 0) {
+            setDiagramNotice(prep.issueNotices.join(' '));
+          }
+        },
+      });
+      return;
+    }
+
+    insertRawMarkdownBlock(md, prep.nextAssets);
+    if (prep.issueNotices.length > 0) {
+      setDiagramNotice(prep.issueNotices.join(' '));
+    }
   };
 
   const slashBlockItems = useMemo(

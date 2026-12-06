@@ -1,5 +1,11 @@
 import { DocumentSection, FigureAssetMap } from '../types/pageworks';
-import { auditSvgFigureSrc, summarizeDiagramSvgIssues } from './diagramSvg';
+import {
+  applyDiagramPreset,
+  auditSvgFigureSrc,
+  decodeSvgDataUri,
+  encodeSvgDataUri,
+  summarizeDiagramSvgIssues,
+} from './diagramSvg';
 import {
   buildFigureMarkdown,
   classifyFigureSrc,
@@ -437,6 +443,84 @@ export function filterFigureEntries(
     return entries.filter((e) => e.format === 'svg');
   }
   return [...entries];
+}
+
+export interface FigureApprovalUsageInfo {
+  code: string;
+  isApproved: boolean;
+}
+
+export type FigureAssetEntryWithApproval = DocumentAssetEntry & {
+  approvedDocCount?: number;
+  docUsages?: ReadonlyArray<FigureApprovalUsageInfo>;
+};
+
+export type VectorPresetPreparationResult =
+  | {
+      ok: true;
+      nextAssets: FigureAssetMap;
+      changedEntries: FigureAssetEntryWithApproval[];
+      approvedEntries: FigureAssetEntryWithApproval[];
+      issueNotices: string[];
+      additionalChars: number;
+    }
+  | { ok: false; error: string };
+
+/**
+ * Applies `applyDiagramPreset` (ADR 0006 SVG re-serialization) to any SVG entries
+ * in `picked`, returning updated `nextAssets`, changed entries, any `Approved`-folio
+ * referenced entries requiring confirmation, and net serialized character delta.
+ */
+export function prepareVectorPresetAssetUpdates(
+  picked: ReadonlyArray<FigureAssetEntryWithApproval>,
+  currentAssets?: FigureAssetMap
+): VectorPresetPreparationResult {
+  const baseAssets: FigureAssetMap = currentAssets ? { ...currentAssets } : {};
+  const nextAssets: FigureAssetMap = { ...baseAssets };
+  const changedEntries: FigureAssetEntryWithApproval[] = [];
+  const approvedEntries: FigureAssetEntryWithApproval[] = [];
+  const issueNotices: string[] = [];
+
+  for (const entry of picked) {
+    if (entry.format !== 'svg') continue;
+    const decoded = decodeSvgDataUri(entry.dataUri);
+    if (!decoded) {
+      return { ok: false, error: `"${entry.id}" is not a readable SVG figure.` };
+    }
+    const preset = applyDiagramPreset(decoded);
+    if (!preset.svg) {
+      return {
+        ok: false,
+        error: `"${entry.id}" is not a usable SVG (${summarizeDiagramSvgIssues(preset.issues) || 'no SVG root element'}).`,
+      };
+    }
+    const nextUri = encodeSvgDataUri(preset.svg);
+    if (nextUri !== entry.dataUri) {
+      nextAssets[entry.id] = nextUri;
+      changedEntries.push(entry);
+      if ((entry.approvedDocCount ?? 0) > 0) {
+        approvedEntries.push(entry);
+      }
+      if (preset.issues.length > 0) {
+        issueNotices.push(
+          `Normative vector preset applied to "${entry.id}". Removed ${summarizeDiagramSvgIssues(preset.issues)} (E05 §5.6.4); review the figure in the preview.`
+        );
+      }
+    }
+  }
+
+  const prevChars = currentAssets ? JSON.stringify(currentAssets).length : 0;
+  const nextChars = changedEntries.length > 0 ? JSON.stringify(nextAssets).length : prevChars;
+  const additionalChars = Math.max(0, nextChars - prevChars);
+
+  return {
+    ok: true,
+    nextAssets,
+    changedEntries,
+    approvedEntries,
+    issueNotices,
+    additionalChars,
+  };
 }
 
 /** Builds a single or 2-up side-by-side figure Markdown snippet (`E05 §5.6.3`) for stored assets. */
