@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { getRenderableFigureSrc } from '../utils/diagramSvg';
-import { applyAssetSelection, AssetViewMode } from '../utils/assetView';
+import {
+  applyAssetSelection,
+  AssetViewMode,
+  nextAssetFocusIndex,
+} from '../utils/assetView';
 import { DocumentAssetEntry, formatAssetBytes } from '../utils/figureAssets';
 import { MAX_FIGURE_IMAGES } from '../utils/figures';
 import {
@@ -18,7 +22,7 @@ import {
 
 // Focused inline Asset Picker subview rendered inside `#slash-menu` (via `/` or
 // gutter `+`). Uses file-explorer selection (Click select, Ctrl/Shift range,
-// Double-click or Enter to insert) and synced List / Grid views.
+// Double-click or Enter to insert), arrow-key navigation, and synced List / Grid views.
 
 const FOCUS_RING =
   'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
@@ -50,6 +54,7 @@ export function AssetPickerPopover({
   const [filterQuery, setFilterQuery] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const uploadBtnRef = useRef<HTMLButtonElement>(null);
+  const listboxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
@@ -165,7 +170,7 @@ export function AssetPickerPopover({
           <div className="flex items-center justify-between gap-space-2 px-space-1 pt-space-1">
             <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted truncate">
               Uploaded {mode === 'diagram' ? 'SVGs' : 'files'} ({visibleEntries.length})
-              {mode === 'figure' ? ' · 2× insert' : ''}
+              {' · Double-click to insert'}
             </span>
             <div
               role="group"
@@ -219,6 +224,7 @@ export function AssetPickerPopover({
           )}
 
           <div
+            ref={listboxRef}
             role="listbox"
             aria-label="Uploaded files"
             aria-multiselectable={mode === 'figure'}
@@ -234,7 +240,7 @@ export function AssetPickerPopover({
                 No matching {mode === 'diagram' ? 'SVGs' : 'files'}.
               </p>
             ) : (
-              filteredEntries.map((entry) => {
+              filteredEntries.map((entry, idx) => {
                 const thumbSrc =
                   entry.format === 'svg' ? getRenderableFigureSrc(entry.dataUri) : entry.dataUri;
                 const isSelected = selection.selectedIds.has(entry.id);
@@ -253,6 +259,22 @@ export function AssetPickerPopover({
                     onInsertEntries([entry]);
                   },
                   onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => {
+                    if (
+                      e.key === 'ArrowDown' ||
+                      e.key === 'ArrowUp' ||
+                      e.key === 'Home' ||
+                      e.key === 'End'
+                    ) {
+                      e.preventDefault();
+                      const nextIdx = nextAssetFocusIndex(idx, e.key, filteredEntries.length);
+                      if (nextIdx >= 0) {
+                        const options = listboxRef.current?.querySelectorAll<HTMLButtonElement>(
+                          'button[role="option"]'
+                        );
+                        options?.[nextIdx]?.focus();
+                      }
+                      return;
+                    }
                     if (e.key === 'Enter') {
                       e.preventDefault();
                       if (selectedEntries.length > 0 && isSelected) {
@@ -266,6 +288,16 @@ export function AssetPickerPopover({
                     }
                   },
                 };
+
+                const statusTag = entry.svgNeedsSanitize ? (
+                  <span className="px-1 py-0.5 rounded-sm bg-light-danger-bg dark:bg-dark-danger-bg text-[10px] leading-none text-light-on-danger-bg dark:text-dark-on-danger-bg shrink-0">
+                    Needs sanitize
+                  </span>
+                ) : entry.isRaster ? (
+                  <span className="px-1 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-[10px] leading-none text-light-on-warning-bg dark:text-dark-on-warning-bg shrink-0">
+                    Digital only
+                  </span>
+                ) : null;
 
                 if (viewMode === 'grid') {
                   return (
@@ -296,8 +328,11 @@ export function AssetPickerPopover({
                       <span className="font-code text-code-md text-light-on-surface dark:text-dark-on-surface truncate w-full">
                         {entry.id}
                       </span>
-                      <span className="text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
-                        {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
+                      <span className="flex flex-wrap items-center justify-between gap-1 w-full">
+                        <span className="text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                          {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
+                        </span>
+                        {statusTag}
                       </span>
                     </button>
                   );
@@ -332,8 +367,11 @@ export function AssetPickerPopover({
                       <span className="font-code text-code-md text-light-on-surface dark:text-dark-on-surface truncate">
                         {entry.id}
                       </span>
-                      <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums">
-                        {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
+                      <span className="flex items-center gap-1.5">
+                        <span className="text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                          {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
+                        </span>
+                        {statusTag}
                       </span>
                     </span>
                   </button>

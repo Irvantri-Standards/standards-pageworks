@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { WorkspaceItem } from '../types/pageworks';
+import { FigureAssetMap, WorkspaceItem } from '../types/pageworks';
 import { formatTimestamp } from '../utils/storage';
 import { computeLibraryStats, getWorkspaceItemSummary } from '../utils/workspace';
+import { resolveEffectiveAssets } from '../utils/workspaceAssets';
 import { A4SheetContent } from './A4SheetContent';
 import { A4PageFrame } from './A4PageFrame';
 import { A4_HEIGHT_PX, A4_WIDTH_PX } from '../utils/documentFrame';
@@ -19,6 +20,7 @@ interface WorkspacePreviewRailProps {
   isOpen: boolean;
   onClosePanel: () => void;
   selectedItems: WorkspaceItem[];
+  workspaceAssets?: FigureAssetMap;
   onOpenItem: (item: WorkspaceItem) => void;
   onDuplicateItem: (item: WorkspaceItem) => void;
   onExportItemJson: (item: WorkspaceItem) => void;
@@ -40,6 +42,7 @@ export function WorkspacePreviewRail({
   isOpen,
   onClosePanel,
   selectedItems,
+  workspaceAssets,
   onOpenItem,
   onDuplicateItem,
   onExportItemJson,
@@ -66,13 +69,13 @@ export function WorkspacePreviewRail({
   }, [singleItem?.id]);
 
   const singleSummary = useMemo(
-    () => (singleItem ? getWorkspaceItemSummary(singleItem) : null),
-    [singleItem]
+    () => (singleItem ? getWorkspaceItemSummary(singleItem, workspaceAssets) : null),
+    [singleItem, workspaceAssets]
   );
 
   const multiStats = useMemo(
-    () => (selectedItems.length > 1 ? computeLibraryStats(selectedItems) : null),
-    [selectedItems]
+    () => (selectedItems.length > 1 ? computeLibraryStats(selectedItems, workspaceAssets) : null),
+    [selectedItems, workspaceAssets]
   );
 
   if (!isOpen) {
@@ -378,7 +381,7 @@ export function WorkspacePreviewRail({
                   distributionRows={singleItem.draft.distributionRows}
                   revisionRows={singleItem.draft.revisionRows}
                   backpageSettings={singleItem.draft.backpageSettings || DEFAULT_BACKPAGE}
-                  assets={singleItem.draft.assets}
+                  assets={resolveEffectiveAssets(workspaceAssets, singleItem.draft.assets)}
                 />
               </A4PageFrame>
             </div>

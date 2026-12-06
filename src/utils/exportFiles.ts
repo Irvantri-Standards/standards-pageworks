@@ -1,5 +1,6 @@
 import { EMPTY_MARK } from './coverFields';
 import { expandFigureAssetsForMarkdownExport } from './figures';
+import { bundleReferencedAssetsForDraft } from './workspaceAssets';
 import {
   BackpageSettings,
   DistributionRow,
@@ -184,14 +185,19 @@ export function buildFormalDocumentMarkdown(params: {
 
 export function buildDraftExportPayload(
   draft: FormalDocumentDraft,
-  backpageSettings?: BackpageSettings
+  backpageSettings?: BackpageSettings,
+  workspaceAssets?: FigureAssetMap
 ): FormalDocumentDraft {
-  const hasAssets = Boolean(draft.assets && Object.keys(draft.assets).length > 0);
+  const bundledAssets = workspaceAssets
+    ? bundleReferencedAssetsForDraft(draft, workspaceAssets)
+    : draft.assets && Object.keys(draft.assets).length > 0
+      ? draft.assets
+      : undefined;
   const { assets: _ignored, ...rest } = draft;
   return {
     ...rest,
     backpageSettings: backpageSettings ?? draft.backpageSettings,
-    ...(hasAssets && draft.assets ? { assets: draft.assets } : {}),
+    ...(bundledAssets ? { assets: bundledAssets } : {}),
   };
 }
 

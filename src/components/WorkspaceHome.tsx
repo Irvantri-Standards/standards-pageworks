@@ -2,16 +2,33 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   AuthoringMode,
   ConfirmDialogConfig,
+  FigureAssetMap,
   ThemeMode,
   WorkspaceItem,
 } from '../types/pageworks';
 import {
   buildNewWorkspaceItem,
+  checkLocalStorageBudgetForChars,
   cloneWorkspaceItem,
   createSampleFormalDocument,
   createSamplePresentation,
 } from '../utils/storage';
-import { downloadJsonFile, sanitizeFilenamePart } from '../utils/exportFiles';
+import {
+  buildDraftExportPayload,
+  downloadJsonFile,
+  sanitizeFilenamePart,
+} from '../utils/exportFiles';
+import {
+  deriveAltFromFilename,
+  estimateBase64DataUriChars,
+  registerFigureAsset,
+  validateFigureFile,
+} from '../utils/figures';
+import {
+  bundleReferencedAssetsForDraft,
+  mergeAssetsIntoWorkspace,
+  migrateLegacyLibraryAssets,
+} from '../utils/workspaceAssets';
 import {
   computeLibraryStats,
   filterAndSortWorkspaceItems,
@@ -27,9 +44,13 @@ import {
 } from '../utils/workspaceSelection';
 import { useWorkspaceMarquee } from '../hooks/useWorkspaceMarquee';
 import { SelectOption } from './CustomSelect';
-import { ChevronLeftIcon, UploadIcon } from './Icons';
+import { ChevronLeftIcon, PhotoIcon, UploadIcon } from './Icons';
 import { getStatusToneClasses } from './StatusBadge';
 import { WorkspaceContextMenu, WorkspaceRowContextMenu } from './WorkspaceContextMenu';
+
+const WorkspaceAssetsView = React.lazy(() =>
+  import('./WorkspaceAssetsView').then((m) => ({ default: m.WorkspaceAssetsView }))
+);
 import { WorkspaceLaunchpadHeader } from './WorkspaceLaunchpadHeader';
 import { WorkspaceLibraryTable } from './WorkspaceLibraryTable';
 import { WorkspaceLibraryToolbar } from './WorkspaceLibraryToolbar';
@@ -38,6 +59,8 @@ import { WorkspacePreviewRail } from './WorkspacePreviewRail';
 
 interface WorkspaceHomeProps {
   items: WorkspaceItem[];
+  workspaceAssets: FigureAssetMap;
+  onUpdateWorkspaceAssets: (next: FigureAssetMap) => void;
   onUpdateItems: (nextItems: WorkspaceItem[]) => void;
   onOpenItem: (item: WorkspaceItem) => void;
   themeMode: ThemeMode;
@@ -62,14 +85,35 @@ function isEditableElement(target: EventTarget | null): boolean {
   return target.isContentEditable;
 }
 
+function isImageAssetFile(file: File): boolean {
+  const name = (file.name || '').toLowerCase();
+  if (/\.(png|jpe?g|svg)$/i.test(name)) return true;
+  return (
+    file.type === 'image/png' ||
+    file.type === 'image/jpeg' ||
+    file.type === 'image/svg+xml'
+  );
+}
+
+const readFileAsDataUri = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error(`Could not read "${file.name}".`));
+    reader.readAsDataURL(file);
+  });
+
 export function WorkspaceHome({
   items,
+  workspaceAssets,
+  onUpdateWorkspaceAssets,
   onUpdateItems,
   onOpenItem,
   themeMode,
   onCycleTheme,
   onRequestConfirm,
 }: WorkspaceHomeProps) {
+  const [homeTab, setHomeTab] = useState<'documents' | 'assets'>('documents');
   const [searchQuery, setSearchQuery] = useState('');
   const [filterMode, setFilterMode] = useState<'all' | AuthoringMode>('all');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -100,7 +144,14 @@ export function WorkspaceHome({
     }, 5000);
   }, []);
 
-  const stats = useMemo(() => computeLibraryStats(items), [items]);
+  const stats = useMemo(
+    () => computeLibraryStats(items, workspaceAssets),
+    [items, workspaceAssets]
+  );
+  const workspaceAssetCount = useMemo(
+    () => Object.keys(workspaceAssets).length,
+    [workspaceAssets]
+  );
 
   const formatOptions = useMemo<SelectOption[]>(
     () => [
@@ -320,28 +371,117 @@ export function WorkspaceHome({
     showNotice(`Loaded sample "${sample.code} · ${sample.title}" into library.`);
   };
 
+  const handleUploadImageFiles = async (imageFiles: File[]) => {
+    if (imageFiles.length === 0) return;
+    let totalChars = 0;
+    for (const file of imageFiles) {
+      const check = validateFigureFile(file);
+      if (!check.ok) {
+        showNotice(check.error || 'Unsupported figure file.');
+        return;
+      }
+      totalChars += estimateBase64DataUriChars(file.size);
+    }
+    const budget = checkLocalStorageBudgetForChars(totalChars);
+    if (!budget.ok) {
+      showNotice(budget.error || 'Not enough offline browser storage to upload file.');
+      return;
+    }
+
+    try {
+      const encoded = await Promise.all(
+        imageFiles.map(async (f) => ({
+          name: f.name,
+          alt: deriveAltFromFilename(f.name),
+          dataUri: await readFileAsDataUri(f),
+        }))
+      );
+      let nextAssets: FigureAssetMap = workspaceAssets;
+      let added = 0;
+      let reused = 0;
+      for (const item of encoded) {
+        const reg = registerFigureAsset({
+          name: item.name,
+          alt: item.alt,
+          dataUri: item.dataUri,
+          assets: nextAssets,
+        });
+        nextAssets = reg.assets;
+        if (reg.reused) reused += 1;
+        else added += 1;
+      }
+      onUpdateWorkspaceAssets(nextAssets);
+      setHomeTab('assets');
+      setPreviewOpen(false);
+      if (added > 0 && reused > 0) {
+        showNotice(`Uploaded ${added} workspace asset${added === 1 ? '' : 's'} (${reused} already existed).`);
+      } else if (added > 0) {
+        showNotice(`Uploaded ${added} workspace asset${added === 1 ? '' : 's'}.`);
+      } else {
+        showNotice(`${reused === 1 ? 'File is' : 'Files are'} already in workspace assets.`);
+      }
+    } catch {
+      showNotice('Could not read the dropped image file. Please try again.');
+    }
+  };
+
   const handleImportFiles = async (files: FileList | File[]) => {
     // Snapshot live FileList synchronously before awaiting dynamic import, because
     // clearing `input.value = ''` (or finishing a `drop` event) empties the live list.
     const fileSnapshot = Array.from(files);
     if (fileSnapshot.length === 0) return;
+
+    const imageFiles = fileSnapshot.filter(isImageAssetFile);
+    const docFiles = fileSnapshot.filter((f) => !isImageAssetFile(f));
+
+    if (imageFiles.length > 0 && docFiles.length === 0) {
+      await handleUploadImageFiles(imageFiles);
+      return;
+    }
+    if (imageFiles.length > 0) {
+      await handleUploadImageFiles(imageFiles);
+    }
+
     try {
       const { parseImportedFilesDetailed } = await import('../utils/workspaceImport');
-      const { items: imported, errors } = await parseImportedFilesDetailed(
-        fileSnapshot,
-        items.length
-      );
+      const {
+        items: imported,
+        errors,
+        workspaceAssets: importedWorkspaceAssets,
+      } = await parseImportedFilesDetailed(docFiles, items.length);
+
+      let nextWorkspaceAssets = workspaceAssets;
+      let assetsChanged = false;
+
+      if (importedWorkspaceAssets && Object.keys(importedWorkspaceAssets).length > 0) {
+        const mergedTop = mergeAssetsIntoWorkspace(
+          nextWorkspaceAssets,
+          importedWorkspaceAssets
+        );
+        nextWorkspaceAssets = mergedTop.workspaceAssets;
+        if (mergedTop.addedCount > 0) assetsChanged = true;
+      }
+
       if (imported.length > 0) {
-        onUpdateItems([...imported, ...items]);
+        const migrated = migrateLegacyLibraryAssets(imported, nextWorkspaceAssets);
+        nextWorkspaceAssets = migrated.workspaceAssets;
+        if (migrated.addedAssets > 0) assetsChanged = true;
+        if (assetsChanged) {
+          onUpdateWorkspaceAssets(nextWorkspaceAssets);
+        }
+        onUpdateItems([...migrated.items, ...items]);
         setSelection({
-          selectedIds: new Set(imported.map((d) => d.id)),
-          anchorId: imported[0].id,
+          selectedIds: new Set(migrated.items.map((d) => d.id)),
+          anchorId: migrated.items[0].id,
         });
         const baseMsg =
-          imported.length === 1
-            ? `Imported "${imported[0].title}" into local browser library.`
-            : `Imported ${imported.length} items into local browser library.`;
+          migrated.items.length === 1
+            ? `Imported "${migrated.items[0].title}" into local browser library.`
+            : `Imported ${migrated.items.length} items into local browser library.`;
         showNotice(errors.length > 0 ? `${baseMsg} ${errors[0]}` : baseMsg);
+      } else if (assetsChanged) {
+        onUpdateWorkspaceAssets(nextWorkspaceAssets);
+        showNotice('Imported workspace assets into local browser library.');
       } else if (errors.length > 0) {
         showNotice(`Import failed: ${errors.join(' ')}`);
       }
@@ -352,15 +492,21 @@ export function WorkspaceHome({
   };
 
   const handleBackupJson = () => {
+    const payload =
+      Object.keys(workspaceAssets).length > 0
+        ? { exportedAt: new Date().toISOString(), items, workspaceAssets }
+        : { exportedAt: new Date().toISOString(), items };
     downloadJsonFile(
-      { exportedAt: new Date().toISOString(), items },
+      payload,
       `pageworks-workspace-${new Date().toISOString().slice(0, 10)}.json`
     );
     showNotice('Workspace JSON backup downloaded.');
   };
 
   const handleExportItemJson = (item: WorkspaceItem) => {
-    const payload = item.draft || item.presentation || item;
+    const payload = item.draft
+      ? buildDraftExportPayload(item.draft, item.draft.backpageSettings, workspaceAssets)
+      : item.presentation || item;
     const stem = sanitizeFilenamePart(item.code || item.title, 'document');
     downloadJsonFile(payload, `${stem}.pageworks.json`);
     showNotice(`Saved "${stem}.pageworks.json".`);
@@ -412,8 +558,19 @@ export function WorkspaceHome({
       handleExportItemJson(targets[0]);
       return;
     }
+    const bundledAssets: FigureAssetMap = {};
+    for (const target of targets) {
+      if (target.draft) {
+        const refMap = bundleReferencedAssetsForDraft(target.draft, workspaceAssets);
+        if (refMap) Object.assign(bundledAssets, refMap);
+      }
+    }
+    const payload =
+      Object.keys(bundledAssets).length > 0
+        ? { exportedAt: new Date().toISOString(), items: targets, workspaceAssets: bundledAssets }
+        : { exportedAt: new Date().toISOString(), items: targets };
     downloadJsonFile(
-      { exportedAt: new Date().toISOString(), items: targets },
+      payload,
       `pageworks-selected-${targets.length}-${new Date().toISOString().slice(0, 10)}.json`
     );
     showNotice(`Exported ${targets.length} selected items as JSON.`);
@@ -547,57 +704,127 @@ export function WorkspaceHome({
           {/* Primary File-Explorer Library Surface (Option A: Card-Integrated Header) */}
           <div id="workspace-library" tabIndex={-1} className="px-space-4 sm:px-space-5 pt-space-4 pb-space-6 scroll-mt-16 focus:outline-none">
             <section
-              aria-label="Local Workspace Library"
+              aria-label={homeTab === 'documents' ? 'Local Workspace Library' : 'Workspace Assets Manager'}
               className="min-h-[320px] irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-clip flex flex-col"
             >
-              <WorkspaceLibraryToolbar
-                itemCount={items.length}
-                stats={stats}
-                selectedCount={selectedItems.length}
-                filterMode={filterMode}
-                onChangeFilterMode={setFilterMode}
-                formatOptions={formatOptions}
-                filterStatus={filterStatus}
-                onChangeFilterStatus={setFilterStatus}
-                statusOptions={statusOptionsWithCounts}
-                sortBy={sortBy}
-                onChangeSortBy={setSortBy}
-              />
+              {/* Workspace Section Tabs: Documents | Assets */}
+              <div className="px-space-4 py-space-2 bg-light-canvas/60 dark:bg-dark-canvas/60 border-b border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center justify-between gap-space-2">
+                <div
+                  role="tablist"
+                  aria-label="Workspace views"
+                  className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
+                >
+                  <button
+                    id="btn-home-tab-documents"
+                    type="button"
+                    role="tab"
+                    aria-selected={homeTab === 'documents'}
+                    onClick={() => setHomeTab('documents')}
+                    className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm text-label-lg inline-flex items-center gap-1.5 transition-colors duration-state-change whitespace-nowrap ${
+                      homeTab === 'documents'
+                        ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                        : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                    }`}
+                  >
+                    <span>Documents</span>
+                    <span className="text-[11px] opacity-75 tabular-nums">{items.length}</span>
+                  </button>
+                  <button
+                    id="btn-home-tab-assets"
+                    type="button"
+                    role="tab"
+                    aria-selected={homeTab === 'assets'}
+                    onClick={() => {
+                      setHomeTab('assets');
+                      setPreviewOpen(false);
+                      setContextMenu(null);
+                    }}
+                    className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm text-label-lg inline-flex items-center gap-1.5 transition-colors duration-state-change whitespace-nowrap ${
+                      homeTab === 'assets'
+                        ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                        : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                    }`}
+                  >
+                    <PhotoIcon className="w-3.5 h-3.5" />
+                    <span>Assets</span>
+                    <span className="text-[11px] opacity-75 tabular-nums">{workspaceAssetCount}</span>
+                  </button>
+                </div>
 
-              <WorkspaceLibraryTable
-                totalItemsCount={items.length}
-                filtered={filtered}
-                selectedIds={effectiveSelection.selectedIds}
-                selectedItems={selectedItems}
-                marqueeBox={marqueeBox}
-                librarySurfaceRef={librarySurfaceRef}
-                rowElementsRef={rowElementsRef}
-                onLibraryMouseDown={handleLibraryMouseDown}
-                onRowClick={handleRowClick}
-                onRowKeySelect={handleRowKeySelect}
-                onRowDoubleClick={handleRowDoubleClick}
-                onRowContextMenu={handleRowContextMenu}
-                onOpenRowMenuAt={openRowContextMenuAt}
-                onOpenItem={onOpenItem}
-                onDuplicateSelected={handleDuplicateSelected}
-                onDeleteSelected={handleDeleteSelected}
-                onClearSelection={() => {
-                  setSelection(clearSelection());
-                  setPreviewOpen(false);
-                }}
-                onLoadSample={handleLoadSample}
-                onResetFilters={() => {
-                  setSearchQuery('');
-                  setFilterMode('all');
-                  setFilterStatus('all');
-                }}
-              />
+                {homeTab === 'assets' && (
+                  <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+                    Shared across all Formal Documents
+                  </span>
+                )}
+              </div>
+
+              {homeTab === 'documents' ? (
+                <>
+                  <WorkspaceLibraryToolbar
+                    itemCount={items.length}
+                    stats={stats}
+                    selectedCount={selectedItems.length}
+                    filterMode={filterMode}
+                    onChangeFilterMode={setFilterMode}
+                    formatOptions={formatOptions}
+                    filterStatus={filterStatus}
+                    onChangeFilterStatus={setFilterStatus}
+                    statusOptions={statusOptionsWithCounts}
+                    sortBy={sortBy}
+                    onChangeSortBy={setSortBy}
+                  />
+
+                  <WorkspaceLibraryTable
+                    totalItemsCount={items.length}
+                    filtered={filtered}
+                    workspaceAssets={workspaceAssets}
+                    selectedIds={effectiveSelection.selectedIds}
+                    selectedItems={selectedItems}
+                    marqueeBox={marqueeBox}
+                    librarySurfaceRef={librarySurfaceRef}
+                    rowElementsRef={rowElementsRef}
+                    onLibraryMouseDown={handleLibraryMouseDown}
+                    onRowClick={handleRowClick}
+                    onRowKeySelect={handleRowKeySelect}
+                    onRowDoubleClick={handleRowDoubleClick}
+                    onRowContextMenu={handleRowContextMenu}
+                    onOpenRowMenuAt={openRowContextMenuAt}
+                    onOpenItem={onOpenItem}
+                    onDuplicateSelected={handleDuplicateSelected}
+                    onDeleteSelected={handleDeleteSelected}
+                    onClearSelection={() => {
+                      setSelection(clearSelection());
+                      setPreviewOpen(false);
+                    }}
+                    onLoadSample={handleLoadSample}
+                    onResetFilters={() => {
+                      setSearchQuery('');
+                      setFilterMode('all');
+                      setFilterStatus('all');
+                    }}
+                  />
+                </>
+              ) : (
+                <React.Suspense fallback={null}>
+                  <WorkspaceAssetsView
+                    items={items}
+                    workspaceAssets={workspaceAssets}
+                    searchQuery={searchQuery}
+                    onUpdateWorkspaceAssets={onUpdateWorkspaceAssets}
+                    onUpdateItems={onUpdateItems}
+                    onOpenItem={onOpenItem}
+                    onRequestConfirm={onRequestConfirm}
+                    onNotice={showNotice}
+                    onResetSearch={() => setSearchQuery('')}
+                  />
+                </React.Suspense>
+              )}
             </section>
           </div>
           </div>
 
           {/* Dedicated Symbol-Only Edge Button to Open Preview Panel */}
-          {!previewOpen && (
+          {homeTab === 'documents' && !previewOpen && (
             <button
               id="btn-toggle-workspace-preview"
               type="button"
@@ -613,9 +840,10 @@ export function WorkspaceHome({
 
         {/* Right Live Preview & Multi-Selection Inspector */}
         <WorkspacePreviewRail
-          isOpen={previewOpen}
+          isOpen={homeTab === 'documents' && previewOpen}
           onClosePanel={() => setPreviewOpen(false)}
           selectedItems={selectedItems}
+          workspaceAssets={workspaceAssets}
           onOpenItem={onOpenItem}
           onDuplicateItem={(target) => {
             const idx = items.findIndex((x) => x.id === target.id);
@@ -666,7 +894,7 @@ export function WorkspaceHome({
               Drop files to import
             </p>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              Supports .pageworks.json, .md, .html, and .txt files — parsed locally in your browser.
+              Supports .pageworks.json, .md, .html, .txt documents and .png, .jpg, .svg assets — processed locally in your browser.
             </p>
           </div>
         </div>

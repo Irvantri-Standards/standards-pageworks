@@ -273,7 +273,7 @@ export function DocumentExportPanel({
 
   const handleDownloadJson = () => {
     const payload = draft
-      ? buildDraftExportPayload(draft, backpageSettings)
+      ? buildDraftExportPayload(draft, backpageSettings, effectiveAssets)
       : {
           docId: `doc-${Date.now()}`,
           createdAt: new Date().toISOString(),
