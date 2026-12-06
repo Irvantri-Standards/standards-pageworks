@@ -145,7 +145,7 @@ export function DocumentOutlineRail({
       },
       {
         value: 'assets',
-        label: 'Assets',
+        label: 'Figures',
         badgeCount: assetCount > 0 ? assetCount : undefined,
       },
     ],
@@ -241,7 +241,7 @@ export function DocumentOutlineRail({
   return (
     <nav
       id="outline-rail"
-      aria-label="Document outline and assets"
+      aria-label="Outline panel"
       onMouseLeave={() => {
         if (!compact && autoHide) setHoverOpen(false);
       }}
@@ -309,7 +309,7 @@ export function DocumentOutlineRail({
               <div data-responsive-mode="dropdown" className="flex w-full min-w-0">
                 <CompactSelectMenu
                   triggerId="btn-rail-tab-menu"
-                  ariaLabel="Left panel views"
+                  ariaLabel="Sidebar panels"
                   value={activeTab}
                   onChange={(val) => onChangeTab(val as 'outline' | 'assets')}
                   options={railTabOptions}
@@ -338,7 +338,7 @@ export function DocumentOutlineRail({
             ) : (
               <div
                 role="tablist"
-                aria-label="Left panel views"
+                aria-label="Sidebar panels"
                 data-responsive-mode="inline"
                 className="w-full grid grid-cols-2 items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted min-w-0"
               >
@@ -375,7 +375,7 @@ export function DocumentOutlineRail({
                   aria-selected={activeTab === 'assets'}
                   aria-controls="pw-rail-panel-assets"
                   tabIndex={activeTab === 'assets' ? 0 : -1}
-                  title={`Assets (${assetCount} ${assetCount === 1 ? 'file' : 'files'})`}
+                  title={`Figures (${assetCount} ${assetCount === 1 ? 'figure' : 'figures'})`}
                   onClick={() => onChangeTab('assets')}
                   onKeyDown={handleRailTabKeyDown}
                   className={`w-full min-w-0 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] ${
@@ -384,7 +384,7 @@ export function DocumentOutlineRail({
                       : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
                   }`}
                 >
-                  <span>Assets</span>
+                  <span>Figures</span>
                   {assetCount > 0 && (
                     <span
                       id="pw-assets-count-label"
@@ -425,7 +425,7 @@ export function DocumentOutlineRail({
                 aria-hidden="true"
                 className="pointer-events-none invisible absolute left-0 top-0 -z-10 px-space-2 text-label-sm inline-flex items-center gap-1.5 whitespace-nowrap"
               >
-                <span>Assets</span>
+                <span>Figures</span>
                 {assetCount > 0 && (
                   <span className="text-[11px] font-medium tabular-nums">{assetCount}</span>
                 )}
@@ -451,9 +451,9 @@ export function DocumentOutlineRail({
           className="flex-1 min-h-0 flex flex-col"
         >
         <div className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-4">
-          <section aria-label="Front matter">
+          <section aria-label="Front sections">
             <p className="px-space-2 pb-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-              Front matter
+              Front sections
             </p>
             <ul className="flex flex-col gap-0.5" role="list">
               {frontSections.map((sec) => {
@@ -576,9 +576,9 @@ export function DocumentOutlineRail({
             </ul>
           </section>
 
-          <section aria-label="Appendices and references">
+          <section aria-label="Back sections">
             <p className="px-space-2 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-              Appendices &amp; back
+              Back sections
             </p>
             <ul className="flex flex-col gap-0.5" role="list">
               {backSections.map((sec) => {
@@ -615,7 +615,7 @@ export function DocumentOutlineRail({
           {addMenuOpen && (
             <div
               role="menu"
-              aria-label="Add document section"
+              aria-label="Add section"
               className="absolute left-0 right-0 bottom-full mb-1 z-30 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
             >
               <button
@@ -658,12 +658,12 @@ export function DocumentOutlineRail({
           </div>
           <div
             id="status-timestamps"
-            title={`Saved in this browser · Created: ${createdAtLabel} · Modified: ${updatedAtLabel}`}
+            title={`Saved in this browser · Created: ${createdAtLabel} · Updated: ${updatedAtLabel}`}
             className="mt-space-2 px-space-1 flex items-center justify-between gap-space-2 text-label-sm text-text-muted dark:text-dark-on-surface-muted"
           >
             <span className="inline-flex items-center gap-1.5 shrink-0">
               <span className="w-1.5 h-1.5 rounded-none bg-status-success" aria-hidden="true" />
-              <span>Saved</span>
+              <span>Updated</span>
             </span>
             <span id="cov-updated-at" className="tabular-nums truncate">
               {updatedAtLabel}

@@ -5,7 +5,12 @@ import {
   AssetViewMode,
   nextAssetFocusIndex,
 } from '../utils/assetView';
-import { DocumentAssetEntry, formatAssetBytes } from '../utils/figureAssets';
+import {
+  DocumentAssetEntry,
+  FigureKindFilter,
+  filterFigureEntries,
+  formatAssetBytes,
+} from '../utils/figureAssets';
 import { MAX_FIGURE_IMAGES } from '../utils/figures';
 import {
   clearSelection,
@@ -20,28 +25,31 @@ import {
   UploadIcon,
 } from './Icons';
 
-// Focused inline Asset Picker subview rendered inside `#slash-menu` (via `/` or
-// gutter `+`). Uses file-explorer selection (Click select, Ctrl/Shift range,
-// Double-click or Enter to insert), arrow-key navigation, and synced List / Grid views.
+// Focused inline Figure Picker subview rendered inside `#slash-menu` (via `/` or
+// gutter `+`). Supports unified `All` / `Image` / `Vector` filtering, optional
+// normative vector preset for SVG figures, file-explorer selection (Click select,
+// Ctrl/Shift range, Double-click or Enter to insert), arrow-key navigation, and
+// synced List / Grid views.
 
 const FOCUS_RING =
   'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
 
-export type AssetPickerMode = 'figure' | 'diagram';
+export interface AssetPickerUploadOptions {
+  kindFilter: FigureKindFilter;
+  applyVectorPreset: boolean;
+}
 
 interface AssetPickerPopoverProps {
-  mode: AssetPickerMode;
   entries: DocumentAssetEntry[];
   viewMode: AssetViewMode;
   onChangeViewMode: (mode: AssetViewMode) => void;
   onBack: () => void;
-  onInsertEntries: (entries: DocumentAssetEntry[]) => void;
-  onRequestUpload: () => void;
-  onDropFiles: (files: FileList | File[]) => void;
+  onInsertEntries: (entries: DocumentAssetEntry[], applyVectorPreset: boolean) => void;
+  onRequestUpload: (options: AssetPickerUploadOptions) => void;
+  onDropFiles: (files: FileList | File[], options: AssetPickerUploadOptions) => void;
 }
 
 export function AssetPickerPopover({
-  mode,
   entries,
   viewMode,
   onChangeViewMode,
@@ -51,6 +59,8 @@ export function AssetPickerPopover({
   onDropFiles,
 }: AssetPickerPopoverProps) {
   const [selection, setSelection] = useState<ExplorerSelectionState>(() => clearSelection());
+  const [kindFilter, setKindFilter] = useState<FigureKindFilter>('all');
+  const [applyVectorPreset, setApplyVectorPreset] = useState(false);
   const [filterQuery, setFilterQuery] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const uploadBtnRef = useRef<HTMLButtonElement>(null);
@@ -64,8 +74,8 @@ export function AssetPickerPopover({
   }, []);
 
   const visibleEntries = useMemo(
-    () => (mode === 'diagram' ? entries.filter((e) => e.format === 'svg') : entries),
-    [entries, mode]
+    () => filterFigureEntries(entries, kindFilter),
+    [entries, kindFilter]
   );
 
   const filteredEntries = useMemo(() => {
@@ -88,12 +98,18 @@ export function AssetPickerPopover({
     [selection.selectedIds, visibleEntries]
   );
 
-  const maxSelectCount = mode === 'diagram' ? 1 : MAX_FIGURE_IMAGES;
-
   const handleSelectItem = (
     id: string,
     modifiers: { ctrlKey?: boolean; metaKey?: boolean; shiftKey?: boolean }
   ) => {
+    const clickedEntry = visibleEntries.find((e) => e.id === id);
+    const hasSelectedVector =
+      selection.selectedIds.size > 0 &&
+      visibleEntries.some((e) => selection.selectedIds.has(e.id) && e.format === 'svg');
+    const maxSelectCount =
+      kindFilter === 'vector' || clickedEntry?.format === 'svg' || hasSelectedVector
+        ? 1
+        : MAX_FIGURE_IMAGES;
     setSelection((prev) =>
       applyAssetSelection(prev, id, filteredIds, modifiers, maxSelectCount)
     );
@@ -103,7 +119,7 @@ export function AssetPickerPopover({
     <div
       id="pw-asset-picker-popover"
       role="group"
-      aria-label={mode === 'diagram' ? 'Insert SVG diagram' : 'Insert figure'}
+      aria-label="Insert figure"
       onDragOver={(e) => {
         if (e.dataTransfer?.types?.includes('Files')) {
           e.preventDefault();
@@ -121,7 +137,7 @@ export function AssetPickerPopover({
           e.preventDefault();
           e.stopPropagation();
           setIsDragging(false);
-          onDropFiles(e.dataTransfer.files);
+          onDropFiles(e.dataTransfer.files, { kindFilter, applyVectorPreset });
         }
       }}
       className={`flex flex-col gap-1 rounded-sm transition-colors duration-state-change ${
@@ -139,7 +155,7 @@ export function AssetPickerPopover({
           <span>Back</span>
         </button>
         <span className="pr-space-2 text-label-sm text-light-deep dark:text-dark-deep truncate">
-          {mode === 'diagram' ? 'Insert SVG diagram' : 'Insert figure'}
+          Insert figure
         </span>
       </div>
 
@@ -147,34 +163,86 @@ export function AssetPickerPopover({
         ref={uploadBtnRef}
         id="btn-asset-picker-upload"
         type="button"
-        onClick={onRequestUpload}
+        onClick={() => onRequestUpload({ kindFilter, applyVectorPreset })}
         className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-9 px-space-3 rounded-sm bg-light-surface-tint/70 dark:bg-dark-surface-tint/60 text-light-primary dark:text-dark-primary border border-light-primary/25 dark:border-dark-primary/30 hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint inline-flex items-center justify-center gap-space-2 text-label-lg transition-colors duration-state-change`}
       >
         <UploadIcon className="w-4 h-4" />
-        <span>
-          {mode === 'diagram' ? 'Upload new SVG (apply preset)…' : 'Upload new image…'}
-        </span>
+        <span>Upload figures</span>
       </button>
+
+      <div className="flex items-center justify-between gap-space-2 px-space-1 pt-0.5">
+        <div
+          role="group"
+          aria-label="Filter figures by type"
+          className="w-full grid grid-cols-3 items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
+        >
+          {(
+            [
+              { id: 'all', label: 'All' },
+              { id: 'image', label: 'Image' },
+              { id: 'vector', label: 'Vector' },
+            ] as const
+          ).map((pill) => {
+            const active = kindFilter === pill.id;
+            return (
+              <button
+                key={pill.id}
+                id={`btn-asset-picker-kind-${pill.id}`}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setKindFilter(pill.id)}
+                className={`${FOCUS_RING} min-h-space-11 md:min-h-[26px] px-space-2 rounded-sm text-label-sm whitespace-nowrap transition-colors duration-state-change ${
+                  active
+                    ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                    : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                }`}
+              >
+                {pill.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {kindFilter !== 'image' && (
+        <label
+          title="Sanitize and apply E05 §5.6.4 normative styling when uploading or inserting vector SVG figures"
+          className="mx-space-1 px-space-2 py-1 rounded-sm border border-border-subtle dark:border-dark-surface-muted bg-light-canvas/60 dark:bg-dark-canvas/60 flex items-center gap-space-2 min-h-space-11 md:min-h-[30px] cursor-pointer"
+        >
+          <input
+            id="chk-asset-picker-vector-preset"
+            type="checkbox"
+            checked={applyVectorPreset}
+            onChange={(e) => setApplyVectorPreset(e.target.checked)}
+            className="rounded-sm border-border-default text-light-primary focus:ring-light-primary shrink-0"
+          />
+          <span className="text-label-sm text-light-on-surface dark:text-dark-on-surface">
+            Apply normative vector preset
+          </span>
+        </label>
+      )}
 
       {visibleEntries.length === 0 ? (
         <div className="px-space-3 py-space-4 text-center flex flex-col items-center gap-1.5">
           <PhotoIcon className="w-5 h-5 text-text-muted dark:text-dark-on-surface-muted" />
           <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-            {mode === 'diagram'
-              ? 'No uploaded SVGs yet. Upload or drop an SVG file above.'
-              : 'No uploaded files yet. Upload or drop PNG, JPEG, or SVG above.'}
+            {entries.length === 0
+              ? 'No figures uploaded yet. Upload or drop PNG, JPEG, or SVG above.'
+              : kindFilter === 'image'
+                ? 'No image figures uploaded yet. Upload or drop PNG or JPEG above.'
+                : 'No vector figures uploaded yet. Upload or drop an SVG above.'}
           </p>
         </div>
       ) : (
         <>
           <div className="flex items-center justify-between gap-space-2 px-space-1 pt-space-1">
             <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted truncate">
-              Uploaded {mode === 'diagram' ? 'SVGs' : 'files'} ({visibleEntries.length})
+              Uploaded figures ({visibleEntries.length})
               {' · Double-click to insert'}
             </span>
             <div
               role="group"
-              aria-label="Asset picker view mode"
+              aria-label="Figure view mode"
               className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0"
             >
               <button
@@ -214,8 +282,8 @@ export function AssetPickerPopover({
             <div className="px-space-1 pt-0.5">
               <input
                 type="search"
-                aria-label="Filter uploaded files"
-                placeholder={`Filter ${mode === 'diagram' ? 'SVGs' : 'files'}…`}
+                aria-label="Filter uploaded figures"
+                placeholder="Filter figures…"
                 value={filterQuery}
                 onChange={(e) => setFilterQuery(e.target.value)}
                 className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted`}
@@ -226,8 +294,8 @@ export function AssetPickerPopover({
           <div
             ref={listboxRef}
             role="listbox"
-            aria-label="Uploaded files"
-            aria-multiselectable={mode === 'figure'}
+            aria-label="Uploaded figures"
+            aria-multiselectable={kindFilter !== 'vector'}
             style={{ scrollbarGutter: 'auto' }}
             className={
               viewMode === 'grid' && filteredEntries.length > 0
@@ -237,7 +305,7 @@ export function AssetPickerPopover({
           >
             {filteredEntries.length === 0 ? (
               <p className="px-space-2 py-space-3 text-center text-body-md text-text-muted dark:text-dark-on-surface-muted">
-                No matching {mode === 'diagram' ? 'SVGs' : 'files'}.
+                No matching figures.
               </p>
             ) : (
               filteredEntries.map((entry, idx) => {
@@ -246,6 +314,11 @@ export function AssetPickerPopover({
                 const isSelected = selection.selectedIds.has(entry.id);
                 const formatLabel =
                   entry.format === 'jpeg' ? 'JPG' : entry.format.toUpperCase();
+                const kindLabel = entry.isRaster
+                  ? 'Image'
+                  : entry.format === 'svg'
+                    ? 'Vector'
+                    : null;
 
                 const itemEvents = {
                   onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -256,7 +329,7 @@ export function AssetPickerPopover({
                     });
                   },
                   onDoubleClick: () => {
-                    onInsertEntries([entry]);
+                    onInsertEntries([entry], applyVectorPreset);
                   },
                   onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => {
                     if (
@@ -278,13 +351,15 @@ export function AssetPickerPopover({
                     if (e.key === 'Enter') {
                       e.preventDefault();
                       if (selectedEntries.length > 0 && isSelected) {
-                        onInsertEntries(selectedEntries);
+                        onInsertEntries(selectedEntries, applyVectorPreset);
                       } else {
-                        onInsertEntries([entry]);
+                        onInsertEntries([entry], applyVectorPreset);
                       }
                     } else if (e.key === ' ') {
                       e.preventDefault();
-                      handleSelectItem(entry.id, { ctrlKey: mode === 'figure' });
+                      handleSelectItem(entry.id, {
+                        ctrlKey: kindFilter !== 'vector' && entry.format !== 'svg',
+                      });
                     }
                   },
                 };
@@ -330,6 +405,7 @@ export function AssetPickerPopover({
                       </span>
                       <span className="flex flex-wrap items-center justify-between gap-1 w-full">
                         <span className="text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                          {kindLabel ? `${kindLabel} · ` : ''}
                           {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
                         </span>
                         {statusTag}
@@ -369,6 +445,7 @@ export function AssetPickerPopover({
                       </span>
                       <span className="flex items-center gap-1.5">
                         <span className="text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                          {kindLabel ? `${kindLabel} · ` : ''}
                           {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
                         </span>
                         {statusTag}
@@ -392,14 +469,10 @@ export function AssetPickerPopover({
               <button
                 id="btn-asset-picker-insert-selected"
                 type="button"
-                onClick={() => onInsertEntries(selectedEntries)}
+                onClick={() => onInsertEntries(selectedEntries, applyVectorPreset)}
                 className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover whitespace-nowrap`}
               >
-                {mode === 'diagram'
-                  ? 'Insert diagram'
-                  : selectedEntries.length === 2
-                    ? 'Insert side-by-side (2)'
-                    : 'Insert figure'}
+                {selectedEntries.length === 2 ? 'Insert side-by-side (2)' : 'Insert figure'}
               </button>
             </div>
           )}

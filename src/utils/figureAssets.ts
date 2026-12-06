@@ -232,7 +232,7 @@ export function normalizeRenamedAssetId(
     .replace(/-+$/g, '');
 
   if (!stem) {
-    return { ok: false, error: 'Enter a file name using letters or numbers.' };
+    return { ok: false, error: 'Enter a figure name using letters or numbers.' };
   }
 
   const candidate = `${stem}${ext}`;
@@ -240,7 +240,7 @@ export function normalizeRenamedAssetId(
     return { ok: true, id: candidate, unchanged: true };
   }
   if (Object.prototype.hasOwnProperty.call(assets, candidate)) {
-    return { ok: false, error: `A file named "${candidate}" already exists.` };
+    return { ok: false, error: `A figure named "${candidate}" already exists.` };
   }
   return { ok: true, id: candidate, unchanged: false };
 }
@@ -298,7 +298,7 @@ export function renameDocumentAsset(
   | { ok: true; newId: string; sections: DocumentSection[]; assets: FigureAssetMap; updatedRefs: number }
   | { ok: false; error: string } {
   if (!assets || !Object.prototype.hasOwnProperty.call(assets, oldId)) {
-    return { ok: false, error: `Asset "${oldId}" was not found.` };
+    return { ok: false, error: `Figure "${oldId}" was not found.` };
   }
   const dataUri = assets[oldId];
   const check = normalizeRenamedAssetId(rawNewName, oldId, dataUri, assets);
@@ -421,6 +421,22 @@ export function removeUnusedDocumentAssets(
 
   if (removedIds.length === 0) return { assets, removedIds: [] };
   return { assets: keptCount > 0 ? kept : undefined, removedIds };
+}
+
+export type FigureKindFilter = 'all' | 'image' | 'vector';
+
+/** Filters indexed figure entries by kind (`all` | `image` | `vector`). */
+export function filterFigureEntries(
+  entries: DocumentAssetEntry[],
+  kind: FigureKindFilter
+): DocumentAssetEntry[] {
+  if (kind === 'image') {
+    return entries.filter((e) => e.format === 'png' || e.format === 'jpeg');
+  }
+  if (kind === 'vector') {
+    return entries.filter((e) => e.format === 'svg');
+  }
+  return [...entries];
 }
 
 /** Builds a single or 2-up side-by-side figure Markdown snippet (`E05 §5.6.3`) for stored assets. */

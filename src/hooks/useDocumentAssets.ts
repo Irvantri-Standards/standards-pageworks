@@ -116,7 +116,7 @@ export function useDocumentAssets({
     if (!budgetCheck.ok) {
       return {
         ok: false,
-        error: budgetCheck.error || 'Not enough offline browser storage to upload file.',
+        error: budgetCheck.error || 'Not enough offline browser storage to upload figure.',
       };
     }
 
@@ -145,13 +145,13 @@ export function useDocumentAssets({
       onUpdateWorkspaceAssets(nextAssets);
       const message =
         addedCount > 0 && reusedCount > 0
-          ? `Uploaded ${addedCount} file${addedCount === 1 ? '' : 's'} to workspace (${reusedCount} already existed).`
+          ? `Uploaded ${addedCount} figure${addedCount === 1 ? '' : 's'} to workspace (${reusedCount} already existed).`
           : addedCount > 0
-            ? `Uploaded ${addedCount} file${addedCount === 1 ? '' : 's'} to workspace.`
-            : `${reusedCount === 1 ? 'File is' : 'Files are'} already in workspace assets.`;
+            ? `Uploaded ${addedCount} figure${addedCount === 1 ? '' : 's'} to workspace.`
+            : `${reusedCount === 1 ? 'Figure is' : 'Figures are'} already in workspace.`;
       return { ok: true, message };
     } catch {
-      return { ok: false, error: 'Could not read the selected file. Please try again.' };
+      return { ok: false, error: 'Could not read the selected figure. Please try again.' };
     }
   };
 
@@ -206,7 +206,7 @@ export function useDocumentAssets({
       }
       const refNote =
         applied.updatedRefs > 0
-          ? ` and updated ${applied.updatedRefs} reference${applied.updatedRefs === 1 ? '' : 's'} across ${applied.updatedDocs} document${applied.updatedDocs === 1 ? '' : 's'}`
+          ? ` and updated ${applied.updatedRefs} reference${applied.updatedRefs === 1 ? '' : 's'} across ${applied.updatedDocs} folio${applied.updatedDocs === 1 ? '' : 's'}`
           : '';
       return {
         ok: true,
@@ -217,8 +217,8 @@ export function useDocumentAssets({
 
     if (entry && entry.approvedDocCount > 0) {
       onRequestConfirm({
-        title: 'Rename asset in Approved document',
-        message: `"${oldId}" is referenced in ${entry.approvedDocCount} Approved document${entry.approvedDocCount === 1 ? '' : 's'} (${formatDocUsageSummary(entry)}). Renaming it to "${res.newId}" will update references across all referencing documents.`,
+        title: 'Rename figure in Approved folio',
+        message: `"${oldId}" is referenced in ${entry.approvedDocCount} Approved ${entry.approvedDocCount === 1 ? 'folio' : 'folios'} (${formatDocUsageSummary(entry)}). Renaming it to "${res.newId}" will update references across all referencing folios.`,
         confirmLabel: 'Rename everywhere',
         onConfirm: () => {
           onConfirmed?.(applyRename());
@@ -246,7 +246,7 @@ export function useDocumentAssets({
       if (!budgetCheck.ok) {
         return {
           ok: false,
-          error: budgetCheck.error || 'Not enough offline browser storage to replace file.',
+          error: budgetCheck.error || 'Not enough offline browser storage to replace figure.',
         };
       }
     }
@@ -254,7 +254,7 @@ export function useDocumentAssets({
     try {
       const dataUri = await readFileAsDataUri(file);
       const preview = replaceWorkspaceAsset(libraryItems, workspaceAssets, assetId, dataUri, draft);
-      if (!preview) return { ok: false, error: `Asset "${assetId}" was not found.` };
+      if (!preview) return { ok: false, error: `Figure "${assetId}" was not found.` };
 
       const entry = assetIndex.entries.find((e) => e.id === assetId);
       const applyReplace = (): AssetActionResult => {
@@ -265,7 +265,7 @@ export function useDocumentAssets({
           dataUri,
           draft
         );
-        if (!applied) return { ok: false, error: `Asset "${assetId}" was not found.` };
+        if (!applied) return { ok: false, error: `Figure "${assetId}" was not found.` };
         onUpdateWorkspaceAssets(applied.workspaceAssets);
         if (applied.activeDraft && applied.activeDraft !== draft) {
           updateDraft((prev) => ({ ...prev, sections: applied.activeDraft!.sections }));
@@ -276,7 +276,7 @@ export function useDocumentAssets({
         if (applied.extensionChanged) {
           const refNote =
             applied.updatedRefs > 0
-              ? ` and updated ${applied.updatedRefs} reference${applied.updatedRefs === 1 ? '' : 's'} across ${applied.updatedDocs} document${applied.updatedDocs === 1 ? '' : 's'}`
+              ? ` and updated ${applied.updatedRefs} reference${applied.updatedRefs === 1 ? '' : 's'} across ${applied.updatedDocs} folio${applied.updatedDocs === 1 ? '' : 's'}`
               : '';
           return {
             ok: true,
@@ -286,15 +286,15 @@ export function useDocumentAssets({
         }
         const docNote =
           entry && entry.usedInDocCount > 1
-            ? ` across ${entry.usedInDocCount} documents`
+            ? ` across ${entry.usedInDocCount} folios`
             : '';
         return { ok: true, nextId: assetId, message: `Replaced "${assetId}" in place${docNote}.` };
       };
 
       if (entry && entry.approvedDocCount > 0) {
         onRequestConfirm({
-          title: 'Replace asset in Approved document',
-          message: `"${assetId}" is referenced in ${entry.approvedDocCount} Approved document${entry.approvedDocCount === 1 ? '' : 's'} (${formatDocUsageSummary(entry)}). Replacing this workspace asset updates the figure in every document that uses it.`,
+          title: 'Replace figure in Approved folio',
+          message: `"${assetId}" is referenced in ${entry.approvedDocCount} Approved ${entry.approvedDocCount === 1 ? 'folio' : 'folios'} (${formatDocUsageSummary(entry)}). Replacing this figure updates it in every folio that uses it.`,
           confirmLabel: 'Replace everywhere',
           onConfirm: () => {
             onConfirmed?.(applyReplace());
@@ -315,9 +315,9 @@ export function useDocumentAssets({
     onConfirmed?: (result: AssetActionResult) => void
   ): AssetActionResult => {
     const currentUri = workspaceAssets[assetId];
-    if (!currentUri) return { ok: false, error: `Asset "${assetId}" was not found.` };
+    if (!currentUri) return { ok: false, error: `Figure "${assetId}" was not found.` };
     const decoded = decodeSvgDataUri(currentUri);
-    if (!decoded) return { ok: false, error: `"${assetId}" is not a readable SVG file.` };
+    if (!decoded) return { ok: false, error: `"${assetId}" is not a readable SVG figure.` };
 
     const result = mode === 'preset' ? applyDiagramPreset(decoded) : sanitizeDiagramSvg(decoded);
     if (!result.svg) {
@@ -334,8 +334,8 @@ export function useDocumentAssets({
         return {
           ok: true,
           message: summary
-            ? `Diagram preset applied to "${assetId}" (removed ${summary}).`
-            : `Diagram preset applied to "${assetId}".`,
+            ? `Normative vector preset applied to "${assetId}" (removed ${summary}).`
+            : `Normative vector preset applied to "${assetId}".`,
         };
       }
       return {
@@ -353,10 +353,10 @@ export function useDocumentAssets({
 
     const entry = assetIndex.entries.find((e) => e.id === assetId);
     if (entry && entry.approvedDocCount > 0 && nextUri !== currentUri) {
-      const actionLabel = mode === 'preset' ? 'Apply diagram preset' : 'Sanitize SVG';
+      const actionLabel = mode === 'preset' ? 'Apply normative vector preset' : 'Sanitize SVG';
       onRequestConfirm({
-        title: `${actionLabel} in Approved document`,
-        message: `"${assetId}" is referenced in ${entry.approvedDocCount} Approved document${entry.approvedDocCount === 1 ? '' : 's'} (${formatDocUsageSummary(entry)}). Updating this SVG modifies it everywhere it is referenced.`,
+        title: `${actionLabel} in Approved folio`,
+        message: `"${assetId}" is referenced in ${entry.approvedDocCount} Approved ${entry.approvedDocCount === 1 ? 'folio' : 'folios'} (${formatDocUsageSummary(entry)}). Updating this SVG modifies it everywhere it is referenced.`,
         confirmLabel: actionLabel,
         onConfirm: () => {
           onConfirmed?.(applySvgUpdate());
@@ -377,16 +377,16 @@ export function useDocumentAssets({
     const approvedCount = wsEntry?.approvedDocCount ?? 0;
     const usageNote =
       usedInDocs > 0 && wsEntry
-        ? ` It is referenced in ${usedInDocs} document${usedInDocs === 1 ? '' : 's'} (${formatDocUsageSummary(wsEntry)})${
+        ? ` It is referenced in ${usedInDocs} ${usedInDocs === 1 ? 'folio' : 'folios'} (${formatDocUsageSummary(wsEntry)})${
             approvedCount > 0
               ? ` — including ${approvedCount} Approved baseline${approvedCount === 1 ? '' : 's'}`
               : ''
           }. Deleting it from the workspace will break those links until updated or removed.`
-        : ' It is not referenced in any document.';
+        : ' It is not referenced in any folio.';
     onRequestConfirm({
-      title: 'Delete workspace asset',
+      title: 'Delete figure',
       message: `Delete "${entry.id}" from the workspace?${usageNote}`,
-      confirmLabel: 'Delete asset',
+      confirmLabel: 'Delete figure',
       onConfirm: () => {
         onUpdateWorkspaceAssets(deleteWorkspaceAssets(workspaceAssets, [entry.id]));
         onDone?.(`Deleted "${entry.id}" from workspace.`);
@@ -410,14 +410,14 @@ export function useDocumentAssets({
     const approvedAssetCount = wsEntries.filter((e) => (e?.approvedDocCount ?? 0) > 0).length;
     const usageNote =
       referencedCount > 0
-        ? ` ${referencedCount} of them ${referencedCount === 1 ? 'is' : 'are'} currently referenced across workspace documents${
+        ? ` ${referencedCount} of them ${referencedCount === 1 ? 'is' : 'are'} currently referenced across workspace folios${
             approvedAssetCount > 0 ? ` (${approvedAssetCount} in Approved baselines)` : ''
           }; deleting will flag those links until updated or removed.`
-        : ' None of them are referenced in any document.';
+        : ' None of them are referenced in any folio.';
     onRequestConfirm({
-      title: `Delete ${entries.length} workspace assets`,
-      message: `Delete ${entries.length} selected files from the workspace?${usageNote}`,
-      confirmLabel: `Delete ${entries.length} files`,
+      title: `Delete ${entries.length} figures`,
+      message: `Delete ${entries.length} selected figures from the workspace?${usageNote}`,
+      confirmLabel: `Delete ${entries.length} figures`,
       onConfirm: () => {
         onUpdateWorkspaceAssets(
           deleteWorkspaceAssets(
@@ -425,7 +425,7 @@ export function useDocumentAssets({
             entries.map((e) => e.id)
           )
         );
-        onDone?.(`Deleted ${entries.length} workspace assets.`);
+        onDone?.(`Deleted ${entries.length} figures.`);
       },
     });
   };
@@ -434,9 +434,9 @@ export function useDocumentAssets({
     const count = assetIndex.unusedAcrossWorkspaceCount;
     if (count === 0) return;
     onRequestConfirm({
-      title: 'Clean up unused workspace assets',
-      message: `Remove ${count} unused file${count === 1 ? '' : 's'} not referenced by any document in the workspace? Referenced figures will not be affected.`,
-      confirmLabel: `Remove ${count} unused`,
+      title: 'Clean unused figures',
+      message: `Remove ${count} unused figure${count === 1 ? '' : 's'} not referenced by any folio in the workspace? Referenced figures will not be affected.`,
+      confirmLabel: `Clean unused (${count})`,
       onConfirm: () => {
         const { workspaceAssets: nextAssets, removedIds } = removeUnusedWorkspaceAssets(
           libraryItems,
@@ -445,7 +445,7 @@ export function useDocumentAssets({
         );
         onUpdateWorkspaceAssets(nextAssets);
         onDone?.(
-          `Removed ${removedIds.length} unused file${removedIds.length === 1 ? '' : 's'} from workspace.`
+          `Removed ${removedIds.length} unused figure${removedIds.length === 1 ? '' : 's'} from workspace.`
         );
       },
     });

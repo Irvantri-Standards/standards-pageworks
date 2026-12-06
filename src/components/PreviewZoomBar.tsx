@@ -40,7 +40,7 @@ export function PreviewZoomBar({
         disabled={atMin}
         onClick={() => onChangeZoom(stepPreviewZoom(clamped, -1))}
         aria-label="Zoom out preview"
-        title={atMin ? 'Minimum zoom (2-up spread)' : 'Zoom out (50% switches to 2-up spread)'}
+        title={atMin ? 'Minimum zoom (Grid)' : 'Zoom out (50% switches to Grid)'}
         className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-state-change`}
       >
         <MinusIcon className="w-3.5 h-3.5" />
@@ -54,8 +54,8 @@ export function PreviewZoomBar({
         step={PREVIEW_ZOOM_SLIDER_STEP}
         value={clamped}
         aria-label="Preview zoom"
-        aria-valuetext={spread ? '50%, 2-up spread' : isFit ? '100%, Fit to width' : label}
-        title="Drag to zoom (far left switches to 2-up spread)"
+        aria-valuetext={spread ? '50%, Grid' : isFit ? '100%, Fit' : label}
+        title="Drag to zoom (far left switches to Grid)"
         onChange={(e) => onChangeZoom(clampPreviewZoom(Number(e.target.value)))}
         className={`${FOCUS_RING} flex-1 min-w-0 h-1.5 rounded-full accent-light-primary dark:accent-dark-primary cursor-pointer`}
       />
@@ -76,8 +76,8 @@ export function PreviewZoomBar({
         id={`${idPrefix}-zoom-reset`}
         type="button"
         onClick={() => onChangeZoom(PREVIEW_ZOOM_DEFAULT)}
-        aria-label={isFit ? 'Zoom is set to Fit width' : `Current zoom ${label}. Click to reset to Fit width`}
-        title={isFit ? 'Fit to panel width (100%)' : 'Reset zoom to Fit (100%)'}
+        aria-label={isFit ? 'Zoom is set to Fit' : `Current zoom ${label}. Click to reset to Fit`}
+        title={isFit ? 'Fit (100%)' : 'Reset zoom to Fit (100%)'}
         className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] min-w-[46px] px-space-2 rounded-sm border text-label-sm tabular-nums whitespace-nowrap shrink-0 transition-colors duration-state-change ${
           isFit
             ? 'bg-light-canvas dark:bg-dark-canvas border-border-subtle dark:border-dark-surface-muted text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'

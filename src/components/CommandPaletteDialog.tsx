@@ -5,11 +5,17 @@ import {
   WorkspaceItem,
 } from '../types/pageworks';
 import { getPaletteMru, recordPaletteMru } from '../utils/storage';
+import { formatFolioFormatLabel, getUntitledFolioTitle } from '../utils/nomenclature';
 import { CloseIcon, SearchIcon } from './Icons';
+
+const SHORTCUT_LABEL =
+  typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+    ? '⌘K'
+    : 'Ctrl K';
 
 interface PaletteEntry {
   id: string;
-  group: 'Checks' | 'Sections' | 'Actions' | 'Library';
+  group: 'Checks' | 'Sections' | 'Actions' | 'Folios';
   label: string;
   badge: string;
   keywords: string;
@@ -104,7 +110,11 @@ export function CommandPaletteDialog({
         group: 'Sections',
         label: title,
         badge:
-          sec.group === 'front' ? 'Front' : sec.group === 'chapters' ? 'Chapter' : 'Back',
+          sec.group === 'front'
+            ? 'Front sections'
+            : sec.group === 'chapters'
+              ? 'Chapter'
+              : 'Back sections',
         keywords: `${title} ${sec.body || ''}`,
         body: sec.body || '',
         run: () => onSelectSection(sec.id),
@@ -115,44 +125,44 @@ export function CommandPaletteDialog({
     const actions: Omit<PaletteEntry, 'group'>[] = [
       {
         id: 'act:export',
-        label: 'Open Export & Checks',
+        label: 'Open Export & preflight',
         badge: 'Export',
         keywords: 'export pdf print checks preflight',
         run: onOpenExport,
       },
       {
         id: 'act:toggle-pages',
-        label: 'Toggle Page preview rail',
+        label: 'Toggle preview panel',
         badge: 'View',
-        keywords: 'pages preview a4 rail hide show',
+        keywords: 'pages preview a4 panel sidebar hide show',
         run: onTogglePagesRail,
       },
       {
         id: 'act:toggle-outline',
-        label: 'Toggle Outline rail',
+        label: 'Toggle outline panel',
         badge: 'View',
-        keywords: 'outline sidebar rail hide show',
+        keywords: 'outline sidebar panel hide show',
         run: onToggleOutlineRail,
       },
       {
         id: 'act:preview-fit',
-        label: 'Page preview: Fit width (Scroll all)',
+        label: 'Page preview: Fit',
         badge: 'Preview',
-        keywords: 'fit scroll all pages preview zoom 100%',
+        keywords: 'fit pages preview zoom 100%',
         run: () => onChangePreviewZoom(1),
       },
       {
         id: 'act:preview-spread',
-        label: 'Page preview: 2-up Spread (50%)',
+        label: 'Page preview: Grid',
         badge: 'Preview',
-        keywords: 'spread two up pages preview zoom 50%',
+        keywords: 'grid spread two up pages preview zoom 50%',
         run: () => onChangePreviewZoom(0.5),
       },
       {
         id: 'act:theme',
-        label: 'Switch interface theme (Light / Irvantri / Dark)',
+        label: 'Switch interface theme (Light / Irvantri / Dark / System)',
         badge: 'Theme',
-        keywords: 'theme dark light irvantri mode',
+        keywords: 'theme dark light irvantri system mode',
         run: onCycleTheme,
       },
       {
@@ -199,10 +209,10 @@ export function CommandPaletteDialog({
       }
       items.push({
         id: `lib:${libItem.id || idx}`,
-        group: 'Library',
-        label: `${libItem.code || 'DOC'} · ${libItem.title || 'Untitled'}`,
-        badge: `${libItem.mode || 'Document'} · ${libItem.status || 'Draft'}`,
-        keywords: `${libItem.code || ''} ${libItem.title || ''} ${libItem.mode || ''} ${libItem.status || ''} library open`,
+        group: 'Folios',
+        label: `${libItem.code || 'DOC'} · ${libItem.title || getUntitledFolioTitle(libItem.mode)}`,
+        badge: `${formatFolioFormatLabel(libItem.mode)} · ${libItem.status || 'Draft'}`,
+        keywords: `${libItem.code || ''} ${libItem.title || ''} ${formatFolioFormatLabel(libItem.mode)} ${libItem.status || ''} folio open`,
         run: () => onSwitchLibraryItem(libItem),
       });
     });
@@ -249,7 +259,7 @@ export function CommandPaletteDialog({
     entry.run();
   };
 
-  const groups: PaletteEntry['group'][] = ['Checks', 'Sections', 'Actions', 'Library'];
+  const groups: PaletteEntry['group'][] = ['Checks', 'Sections', 'Actions', 'Folios'];
   const qLower = query.trim().toLowerCase();
 
   return (
@@ -281,7 +291,7 @@ export function CommandPaletteDialog({
           aria-activedescendant={
             visibleItems.length > 0 ? `command-opt-${clampedActiveIdx}` : ''
           }
-          placeholder="Type a section, action, check, or library file…"
+          placeholder="Type a section, action, check, or folio…"
           onChange={(e) => {
             setQuery(e.target.value);
             setActiveIdx(0);
@@ -392,7 +402,10 @@ export function CommandPaletteDialog({
           <span><kbd className="font-code">↑↓</kbd> Navigate</span>
           <span><kbd className="font-code">Enter</kbd> Open</span>
         </span>
-        <span><kbd className="font-code">Esc</kbd> Close</span>
+        <span className="flex items-center gap-space-3">
+          <span><kbd className="font-code">{SHORTCUT_LABEL}</kbd> Toggle</span>
+          <span><kbd className="font-code">Esc</kbd> Close</span>
+        </span>
       </div>
     </dialog>
   );

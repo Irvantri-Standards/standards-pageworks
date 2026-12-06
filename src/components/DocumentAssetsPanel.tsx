@@ -215,7 +215,7 @@ export function DocumentAssetsPanel({
     () => [
       {
         value: 'all',
-        label: 'All files',
+        label: 'All figures',
         triggerLabel: 'All',
         badgeCount: assetIndex.totalCount,
       },
@@ -430,7 +430,7 @@ export function DocumentAssetsPanel({
     const prevId = renamingId;
     const applyOutcome = (res: AssetActionResultLike) => {
       if (!res.ok) {
-        setRenameError(res.error || 'Could not rename file.');
+        setRenameError(res.error || 'Could not rename figure.');
         return;
       }
       if (inspectingId === prevId && res.nextId) {
@@ -657,7 +657,7 @@ export function DocumentAssetsPanel({
             <div data-responsive-mode="dropdown" className="inline-flex min-w-0">
               <CompactSelectMenu
                 triggerId="btn-assets-filter-menu"
-                ariaLabel="Filter assets by status"
+                ariaLabel="Filter figures by status"
                 value={filterTab}
                 onChange={(val) => setFilterTab(val as AssetFilterTab)}
                 options={filterDropdownOptions}
@@ -668,7 +668,7 @@ export function DocumentAssetsPanel({
           ) : (
             <div
               role="group"
-              aria-label="Filter assets by status"
+              aria-label="Filter figures by status"
               data-responsive-mode="inline"
               className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted min-w-0"
             >
@@ -676,7 +676,7 @@ export function DocumentAssetsPanel({
                 id="btn-assets-filter-all"
                 type="button"
                 aria-pressed={filterTab === 'all'}
-                title={`All files (${assetIndex.totalCount})`}
+                title={`All figures (${assetIndex.totalCount})`}
                 onClick={() => setFilterTab('all')}
                 className={`${FOCUS_RING} min-h-space-11 md:min-h-[26px] px-1.5 rounded-sm text-[11px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-state-change ${
                   filterTab === 'all'
@@ -734,7 +734,7 @@ export function DocumentAssetsPanel({
           <div data-responsive-mode="dropdown" className="inline-flex shrink-0 ml-auto">
             <CompactSelectMenu
               triggerId="btn-assets-view-menu"
-              ariaLabel="Asset view mode"
+              ariaLabel="Figure view mode"
               value={viewMode}
               onChange={(val) => onChangeViewMode(val as AssetViewMode)}
               options={viewModeDropdownOptions}
@@ -747,7 +747,7 @@ export function DocumentAssetsPanel({
         ) : (
           <div
             role="group"
-            aria-label="Asset view mode"
+            aria-label="Figure view mode"
             data-responsive-mode="inline"
             className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0 ml-auto"
           >
@@ -834,8 +834,8 @@ export function DocumentAssetsPanel({
             <input
               id="input-assets-search"
               type="search"
-              aria-label="Search uploaded assets"
-              placeholder="Search assets…"
+              aria-label="Search uploaded figures"
+              placeholder="Search figures…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] pl-7 ${
@@ -845,7 +845,7 @@ export function DocumentAssetsPanel({
             {searchQuery && (
               <button
                 type="button"
-                aria-label="Clear asset search"
+                aria-label="Clear figure search"
                 onClick={() => setSearchQuery('')}
                 className={`${FOCUS_RING} absolute right-1 min-h-[24px] min-w-[24px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
               >
@@ -914,7 +914,7 @@ export function DocumentAssetsPanel({
               </button>
             ) : (
               <span className="text-[11px] text-text-muted dark:text-dark-on-surface-muted px-space-1">
-                Select 1–2 files to insert
+                Select 1–2 figures to insert
               </span>
             )}
             <div className="flex items-center gap-1 ml-auto">
@@ -928,7 +928,9 @@ export function DocumentAssetsPanel({
                 }
                 className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-status-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg whitespace-nowrap`}
               >
-                {selectedEntries.length > 1 ? `Delete (${selectedEntries.length})` : 'Delete'}
+                {selectedEntries.length > 1
+                  ? `Delete ${selectedEntries.length} figures`
+                  : 'Delete figure'}
               </button>
               <button
                 type="button"
@@ -945,16 +947,16 @@ export function DocumentAssetsPanel({
           <div className="flex-1 min-h-[180px] flex flex-col items-center justify-center text-center px-space-3 py-space-6 gap-space-2 border border-dashed border-border-default dark:border-dark-surface-muted rounded-md">
             <PhotoIcon className="w-6 h-6 text-text-muted dark:text-dark-on-surface-muted" />
             <p className="text-label-lg text-light-deep dark:text-dark-deep">
-              No uploaded files yet
+              No figures yet
             </p>
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted leading-snug">
-              Drop PNG, JPEG, or SVG files here, or upload below to reuse them across documents.
+              Drop PNG, JPEG, or SVG figures here, or upload below to reuse them across folios.
             </p>
           </div>
         ) : filteredEntries.length === 0 ? (
           <div className="py-space-6 px-space-3 text-center flex flex-col items-center gap-space-2 rounded-md border border-border-subtle dark:border-dark-surface-muted bg-light-surface dark:bg-dark-surface">
             <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
-              No matching assets.
+              No matching figures.
             </p>
             {hasActiveFilter && (
               <button
@@ -974,7 +976,7 @@ export function DocumentAssetsPanel({
           <ul
             ref={listRef}
             role="list"
-            aria-label="Uploaded document assets"
+            aria-label="Uploaded figures"
             className={
               viewMode === 'grid'
                 ? 'grid grid-cols-1 @[240px]:grid-cols-2 gap-space-2'
@@ -1006,7 +1008,7 @@ export function DocumentAssetsPanel({
                     <input
                       ref={renameInputRef}
                       type="text"
-                      aria-label="New asset file name"
+                      aria-label="New figure name"
                       value={renameDraft}
                       onChange={(e) => {
                         setRenameDraft(e.target.value);
@@ -1121,12 +1123,12 @@ export function DocumentAssetsPanel({
                             e.stopPropagation();
                             setInspectingId(entry.id);
                           }}
-                          title={`Used in ${otherDocCount} other workspace document${otherDocCount === 1 ? '' : 's'} — click to inspect`}
+                          title={`Used in ${otherDocCount} other workspace ${otherDocCount === 1 ? 'folio' : 'folios'} — click to inspect`}
                           className={`${FOCUS_RING} inline-flex items-center min-h-[22px] px-1.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] leading-tight text-text-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary tabular-nums`}
                         >
                           {entry.usages.length > 0
-                            ? `+${otherDocCount} doc${otherDocCount === 1 ? '' : 's'}`
-                            : `In ${otherDocCount} doc${otherDocCount === 1 ? '' : 's'}`}
+                            ? `+${otherDocCount} ${otherDocCount === 1 ? 'folio' : 'folios'}`
+                            : `In ${otherDocCount} ${otherDocCount === 1 ? 'folio' : 'folios'}`}
                         </button>
                       )}
                     </>
@@ -1172,8 +1174,8 @@ export function DocumentAssetsPanel({
                     <div className="relative aspect-[16/10] @[240px]:aspect-[4/3] w-full rounded-sm bg-light-surface border border-border-subtle overflow-hidden">
                       <button
                         type="button"
-                        aria-label={`Preview ${entry.id}`}
-                        title={`Preview ${entry.id}`}
+                        aria-label={`Inspect ${entry.id}`}
+                        title={`Inspect ${entry.id}`}
                         onClick={(e) => {
                           e.stopPropagation();
                           setInspectingId(entry.id);
@@ -1221,7 +1223,7 @@ export function DocumentAssetsPanel({
                             aria-haspopup="menu"
                             aria-expanded={isMenuOpen}
                             aria-label={`Actions for ${entry.id}`}
-                            title="Asset actions"
+                            title="Figure actions"
                             onClick={(e) => {
                               e.stopPropagation();
                               if (isMenuOpen) {
@@ -1282,6 +1284,8 @@ export function DocumentAssetsPanel({
                             {entry.id}
                           </span>
                           <span className="text-[11px] leading-tight text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                            {entry.isRaster ? 'Image' : entry.format === 'svg' ? 'Vector' : formatLabel}
+                            {' · '}
                             {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
                           </span>
                         </button>
@@ -1313,8 +1317,8 @@ export function DocumentAssetsPanel({
                       <div className="relative flex items-center gap-1.5">
                         <button
                           type="button"
-                          aria-label={`Preview ${entry.id}`}
-                          title={`Preview ${entry.id}`}
+                          aria-label={`Inspect ${entry.id}`}
+                          title={`Inspect ${entry.id}`}
                           onClick={(e) => {
                             e.stopPropagation();
                             setInspectingId(entry.id);
@@ -1360,6 +1364,8 @@ export function DocumentAssetsPanel({
                             {entry.id}
                           </span>
                           <span className="text-[11px] leading-tight text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                            {entry.isRaster ? 'Image' : entry.format === 'svg' ? 'Vector' : formatLabel}
+                            {' · '}
                             {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
                           </span>
                         </button>
@@ -1392,7 +1398,7 @@ export function DocumentAssetsPanel({
                             aria-haspopup="menu"
                             aria-expanded={isMenuOpen}
                             aria-label={`Actions for ${entry.id}`}
-                            title="Asset actions"
+                            title="Figure actions"
                             onClick={(e) => {
                               e.stopPropagation();
                               if (isMenuOpen) {
@@ -1439,7 +1445,7 @@ export function DocumentAssetsPanel({
           className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint hover:border-light-primary/40 dark:hover:border-dark-primary/40 active:scale-[0.98] transition-colors duration-state-change`}
         >
           <UploadIcon className="w-4 h-4" />
-          <span className="text-label-lg">Upload files</span>
+          <span className="text-label-lg">Upload figures</span>
         </button>
 
         {assetIndex.unusedCount > 0 && (
@@ -1452,17 +1458,17 @@ export function DocumentAssetsPanel({
             className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-1.5 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-status-danger dark:hover:text-dark-danger hover:bg-light-danger-bg/60 dark:hover:bg-dark-danger-bg/50 transition-colors duration-state-change`}
           >
             <TrashIcon className="w-3.5 h-3.5" />
-            <span>Clean up unused ({assetIndex.unusedCount})</span>
+            <span>Clean unused ({assetIndex.unusedCount})</span>
           </button>
         )}
 
         <div
           id="pw-assets-storage-meter"
-          title={`Workspace assets: ${formatAssetBytes(assetIndex.totalEstimatedBytes)} · Browser localStorage: ${storageBudget.percentUsed}% used`}
+          title={`Workspace figures: ${formatAssetBytes(assetIndex.totalEstimatedBytes)} · Browser localStorage: ${storageBudget.percentUsed}% used`}
           className="pt-1 flex flex-col gap-1"
         >
           <div className="flex items-center justify-between gap-space-2 text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
-            <span>Files: {formatAssetBytes(assetIndex.totalEstimatedBytes)}</span>
+            <span>Figures: {formatAssetBytes(assetIndex.totalEstimatedBytes)}</span>
             <span>Storage {storageBudget.percentUsed}%</span>
           </div>
           <div className="w-full h-1.5 rounded-full bg-light-surface-muted dark:bg-dark-surface-muted overflow-hidden">
@@ -1514,7 +1520,7 @@ export function DocumentAssetsPanel({
             className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
           >
             <EyeIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-            <span>Preview &amp; inspect…</span>
+            <span>Inspect</span>
           </button>
 
           <button
@@ -1534,7 +1540,7 @@ export function DocumentAssetsPanel({
             className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
           >
             <PencilIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-            <span>Rename…</span>
+            <span>Rename</span>
           </button>
 
           <button
@@ -1544,7 +1550,7 @@ export function DocumentAssetsPanel({
             className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
           >
             <ArrowPathIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-            <span>Replace file…</span>
+            <span>Replace figure</span>
           </button>
 
           {activeMenuEntry.format === 'svg' && (
@@ -1567,7 +1573,7 @@ export function DocumentAssetsPanel({
                 className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
               >
                 <AdjustmentsHorizontalIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-                <span>Apply diagram preset</span>
+                <span>Apply normative vector preset</span>
               </button>
             </>
           )}
@@ -1579,7 +1585,7 @@ export function DocumentAssetsPanel({
             className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
           >
             <ArrowDownTrayIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
-            <span>Download file</span>
+            <span>Download figure</span>
           </button>
 
           <div className="my-0.5 border-t border-border-subtle dark:border-dark-surface-muted" />

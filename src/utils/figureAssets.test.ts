@@ -7,6 +7,7 @@ import {
   dataUriToBlob,
   deleteDocumentAsset,
   estimateDataUriDecodedBytes,
+  filterFigureEntries,
   formatAssetBytes,
   indexDocumentAssets,
   insertMarkdownBlockAtPosition,
@@ -194,4 +195,32 @@ test('estimateDataUriDecodedBytes, formatAssetBytes, and dataUriToBlob decode pa
   assert.equal(blob.type, 'image/svg+xml');
   assert.match(await blob.text(), /^<svg /);
   assert.equal(dataUriToBlob('not-a-data-uri'), null);
+});
+
+test('filterFigureEntries filters entries by all, image (PNG/JPEG), and vector (SVG)', () => {
+  const JPEG_A = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/';
+  const index = indexDocumentAssets(sampleSections(), {
+    'site-photo.png': PNG_A,
+    'scan.jpg': JPEG_A,
+    'flow.svg': CLEAN_SVG,
+    'bad.txt': 'data:text/plain;base64,SGVsbG8=',
+  });
+
+  const all = filterFigureEntries(index.entries, 'all');
+  assert.deepEqual(
+    all.map((e) => e.id),
+    ['bad.txt', 'flow.svg', 'scan.jpg', 'site-photo.png']
+  );
+
+  const images = filterFigureEntries(index.entries, 'image');
+  assert.deepEqual(
+    images.map((e) => e.id),
+    ['scan.jpg', 'site-photo.png']
+  );
+
+  const vectors = filterFigureEntries(index.entries, 'vector');
+  assert.deepEqual(
+    vectors.map((e) => e.id),
+    ['flow.svg']
+  );
 });

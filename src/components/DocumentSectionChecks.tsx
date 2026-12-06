@@ -29,6 +29,7 @@ export function DocumentSectionChecks({
         id="btn-toggle-checks"
         type="button"
         aria-expanded={expanded}
+        title="Preflight checks in this section"
         onClick={onToggleExpanded}
         className="w-full min-h-space-11 px-space-4 py-space-3 flex items-center justify-between gap-space-3 hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
       >

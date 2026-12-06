@@ -198,7 +198,7 @@ export function A4PreviewPane({
           sectionName={getRunningSectionName(sec)}
           pageNum={pageNum}
           totalPages={totalCount}
-          ariaLabel={`A4 page ${pageNum} preview`}
+          ariaLabel={`Page ${pageNum} preview`}
           style={{ transform: `scale(${scale})` }}
         >
           <A4SheetContent
@@ -258,8 +258,8 @@ export function A4PreviewPane({
         badgeTone: 'warning',
         title:
           exportCheckCount > 0
-            ? `Export — ${exportCheckCount} preflight check${exportCheckCount === 1 ? '' : 's'} remaining`
-            : 'Export & Preflight',
+            ? `Export — ${exportCheckCount} check${exportCheckCount === 1 ? '' : 's'} remaining`
+            : 'Export & preflight',
       },
     ],
     [pagePosLabel, activeExpandedPages.length, totalPrintablePages, exportCheckCount]
@@ -268,7 +268,7 @@ export function A4PreviewPane({
   return (
     <aside
       id="pages-rail"
-      aria-label={hasRailTabs ? 'Live A4 page preview and export' : 'Live A4 page preview'}
+      aria-label={hasRailTabs ? 'Preview and export panel' : 'Preview panel'}
       onMouseLeave={() => {
         if (!compact && autoHide) setHoverOpen(false);
       }}
@@ -352,7 +352,7 @@ export function A4PreviewPane({
             {pagePosLabel}
           </span>
           <span className="pr-space-2 text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
-            Page Preview
+            Page preview
           </span>
         </div>
       )}
@@ -388,7 +388,7 @@ export function A4PreviewPane({
               ref={viewportRef}
               tabIndex={0}
               role="region"
-              aria-label="Live A4 page preview"
+              aria-label="Page preview"
               data-preview-layout={isSpread ? 'spread' : 'scroll'}
               className="flex-1 min-h-0 overflow-auto rounded-md bg-light-surface-muted dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted p-space-3 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[-2px]"
             >

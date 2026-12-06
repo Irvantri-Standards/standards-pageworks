@@ -36,10 +36,11 @@ import { ASSET_DRAG_MIME, AssetViewMode } from '../utils/assetView';
 import { checkLocalStorageBudgetForChars } from '../utils/storage';
 import {
   applyDiagramPreset,
+  decodeSvgDataUri,
   encodeSvgDataUri,
   summarizeDiagramSvgIssues,
 } from '../utils/diagramSvg';
-import { AssetPickerPopover } from './AssetPickerPopover';
+import { AssetPickerPopover, AssetPickerUploadOptions } from './AssetPickerPopover';
 import {
   BackpageSettingsPanel,
   ContentsSettingsPanel,
@@ -47,7 +48,6 @@ import {
   RevisionHistoryPanel,
 } from './DocumentStructuredPanels';
 import {
-  AdjustmentsHorizontalIcon,
   InformationCircleIcon,
   LinkIcon,
   NumberedListIcon,
@@ -123,7 +123,7 @@ export function DocumentSectionPanels({
   onRequestConfirm,
   xrefTargets,
 }: DocumentSectionPanelsProps) {
-  const [slashSubView, setSlashSubView] = useState<'root' | 'xref' | 'figure' | 'diagram'>('root');
+  const [slashSubView, setSlashSubView] = useState<'root' | 'xref' | 'figure'>('root');
   const [slashOpen, setSlashOpen] = useState(false);
   const [slashMode, setSlashMode] = useState<'gutter' | 'slash'>('gutter');
   const [slashCharIndex, setSlashCharIndex] = useState(-1);
@@ -146,12 +146,15 @@ export function DocumentSectionPanels({
   const [slashMenuPos, setSlashMenuPos] = useState({ left: 32, top: 148, maxHeight: 460 });
   const [showSlashBtn, setShowSlashBtn] = useState(false);
   const pendingFocusMenuRef = useRef<'first' | 'last' | string | null>(null);
-  const returnSubViewRef = useRef<'figure' | 'diagram' | 'xref' | null>(null);
+  const returnSubViewRef = useRef<'figure' | 'xref' | null>(null);
+  const pendingUploadOptionsRef = useRef<AssetPickerUploadOptions>({
+    kindFilter: 'all',
+    applyVectorPreset: false,
+  });
   const [lineHeights, setLineHeights] = useState<number[]>([]);
   const [isDraggingFigure, setIsDraggingFigure] = useState(false);
   const [figureError, setFigureError] = useState<string | null>(null);
   const figureInputRef = useRef<HTMLInputElement>(null);
-  const diagramInputRef = useRef<HTMLInputElement>(null);
   const [diagramNotice, setDiagramNotice] = useState<string | null>(null);
 
   const bodyWrapRef = useRef<HTMLDivElement>(null);
@@ -464,16 +467,24 @@ export function DocumentSectionPanels({
     });
   };
 
-  const handleEmbedFigureFiles = async (fileList: FileList | File[]) => {
+  const handleEmbedFigureFiles = async (
+    fileList: FileList | File[],
+    options?: Partial<AssetPickerUploadOptions>
+  ) => {
     const files = Array.from(fileList);
     if (files.length === 0) return;
     setFigureError(null);
+    setDiagramNotice(null);
+    const kindFilter = options?.kindFilter ?? 'all';
+    const applyVectorPreset = Boolean(options?.applyVectorPreset);
+
     if (files.length > MAX_FIGURE_IMAGES) {
       setFigureError(
-        `Select or drop at most ${MAX_FIGURE_IMAGES} images per figure (E05 §5.6.3 side-by-side limit).`
+        `Select or drop at most ${MAX_FIGURE_IMAGES} figures per block (E05 §5.6.3 side-by-side limit).`
       );
       return;
     }
+
     let totalEstimatedChars = 0;
     for (const file of files) {
       const check = validateFigureFile(file);
@@ -481,28 +492,81 @@ export function DocumentSectionPanels({
         setFigureError(check.error || 'Unsupported figure file.');
         return;
       }
+      const lowerName = (file.name || '').toLowerCase();
+      const isSvg = lowerName.endsWith('.svg') || file.type === 'image/svg+xml';
+      if (kindFilter === 'vector' && !isSvg) {
+        setFigureError(
+          `"${file.name}" is not a vector SVG. Switch the filter to All or Image to upload raster images, or drop an SVG.`
+        );
+        return;
+      }
+      if (kindFilter === 'image' && isSvg) {
+        setFigureError(
+          `"${file.name}" is a vector SVG. Switch the filter to All or Vector to upload SVG figures.`
+        );
+        return;
+      }
       totalEstimatedChars += estimateBase64DataUriChars(file.size);
     }
-    // Active formal draft is stored in both DRAFT_KEY and LIBRARY_KEY.
-    const budgetCheck = checkLocalStorageBudgetForChars(totalEstimatedChars * 2);
-    if (!budgetCheck.ok) {
-      setFigureError(budgetCheck.error || 'Not enough offline browser storage to embed image.');
-      return;
+
+    if (!applyVectorPreset) {
+      // Active formal draft is stored in both DRAFT_KEY and LIBRARY_KEY.
+      const budgetCheck = checkLocalStorageBudgetForChars(totalEstimatedChars * 2);
+      if (!budgetCheck.ok) {
+        setFigureError(budgetCheck.error || 'Not enough offline browser storage to embed figure.');
+        return;
+      }
     }
+
     try {
-      const readFile = (f: File) =>
-        new Promise<{ name: string; alt: string; dataUri: string }>((resolve, reject) => {
+      const readAsDataUri = (f: File) =>
+        new Promise<string>((resolve, reject) => {
           const reader = new FileReader();
-          reader.onload = () =>
-            resolve({
-              name: f.name,
-              alt: deriveAltFromFilename(f.name),
-              dataUri: String(reader.result || ''),
-            });
+          reader.onload = () => resolve(String(reader.result || ''));
           reader.onerror = () => reject(new Error(`Could not read "${f.name}".`));
           reader.readAsDataURL(f);
         });
-      const encoded = await Promise.all(files.map(readFile));
+
+      const presetIssuesNotes: string[] = [];
+      const encoded: { name: string; alt: string; dataUri: string }[] = [];
+      let encodedChars = 0;
+
+      for (const f of files) {
+        const lowerName = (f.name || '').toLowerCase();
+        const isSvg = lowerName.endsWith('.svg') || f.type === 'image/svg+xml';
+        const alt = deriveAltFromFilename(f.name);
+        if (applyVectorPreset && isSvg) {
+          const text = await f.text();
+          const preset = applyDiagramPreset(text);
+          if (!preset.svg) {
+            setFigureError(
+              `"${f.name}" is not a usable SVG (${summarizeDiagramSvgIssues(preset.issues) || 'no SVG root element'}).`
+            );
+            return;
+          }
+          const dataUri = encodeSvgDataUri(preset.svg);
+          encodedChars += dataUri.length;
+          encoded.push({ name: f.name, alt, dataUri });
+          if (preset.issues.length > 0) {
+            presetIssuesNotes.push(
+              `Normative vector preset applied to "${f.name}". Removed ${summarizeDiagramSvgIssues(preset.issues)} (E05 §5.6.4); review the figure in the preview.`
+            );
+          }
+        } else {
+          const dataUri = await readAsDataUri(f);
+          encodedChars += dataUri.length;
+          encoded.push({ name: f.name, alt, dataUri });
+        }
+      }
+
+      if (applyVectorPreset) {
+        const budgetCheck = checkLocalStorageBudgetForChars(encodedChars * 2);
+        if (!budgetCheck.ok) {
+          setFigureError(budgetCheck.error || 'Not enough offline browser storage to embed figure.');
+          return;
+        }
+      }
+
       let nextAssets = assets;
       const refs = encoded.map((item) => {
         const reg = registerFigureAsset({
@@ -516,96 +580,66 @@ export function DocumentSectionPanels({
       });
       const md = buildFigureMarkdown(refs);
       insertRawMarkdownBlock(md, nextAssets);
+      if (presetIssuesNotes.length > 0) {
+        setDiagramNotice(presetIssuesNotes.join(' '));
+      }
     } catch {
-      setFigureError('Could not read the selected image file. Please try again.');
+      setFigureError('Could not read the selected figure. Please try again.');
     }
   };
 
-  // E05 §5.6.4 / B05 §5.2.1: optional normative diagram preset for an uploaded SVG.
-  const handleEmbedDiagramPreset = async (file: File) => {
+  const handleInsertPickedFigures = (
+    picked: DocumentAssetEntry[],
+    applyVectorPreset: boolean
+  ) => {
+    if (picked.length === 0) return;
     setFigureError(null);
     setDiagramNotice(null);
-    const lowerName = (file.name || '').toLowerCase();
-    if (!lowerName.endsWith('.svg') && file.type !== 'image/svg+xml') {
-      setFigureError(`"${file.name}" is not an SVG. The diagram preset applies to vector SVG files only (E05 §5.6.4).`);
-      return;
-    }
-    const check = validateFigureFile(file);
-    if (!check.ok) {
-      setFigureError(check.error || 'Unsupported diagram file.');
-      return;
-    }
-    try {
-      const text = await file.text();
-      const preset = applyDiagramPreset(text);
-      if (!preset.svg) {
-        setFigureError(
-          `"${file.name}" is not a usable SVG (${summarizeDiagramSvgIssues(preset.issues) || 'no SVG root element'}).`
-        );
-        return;
-      }
-      const dataUri = encodeSvgDataUri(preset.svg);
-      const budgetCheck = checkLocalStorageBudgetForChars(dataUri.length * 2);
-      if (!budgetCheck.ok) {
-        setFigureError(budgetCheck.error || 'Not enough offline browser storage to embed diagram.');
-        return;
-      }
-      const alt = deriveAltFromFilename(file.name);
-      const reg = registerFigureAsset({
-        name: file.name,
-        alt,
-        dataUri,
-        assets,
-      });
-      const md = buildFigureMarkdown([{ alt, dataUri: reg.ref }]);
-      insertRawMarkdownBlock(md, reg.assets);
-      if (preset.issues.length > 0) {
-        setDiagramNotice(
-          `Diagram preset applied to "${file.name}". Removed ${summarizeDiagramSvgIssues(preset.issues)} (E05 §5.6.4); review the figure in the preview.`
-        );
-      }
-    } catch {
-      setFigureError(`Could not read "${file.name}". Please try again.`);
-    }
-  };
 
-  const svgCount = useMemo(
-    () => assetEntries.filter((e) => e.format === 'svg').length,
-    [assetEntries]
-  );
+    if (applyVectorPreset) {
+      let nextAssets = assets ? { ...assets } : undefined;
+      const notices: string[] = [];
+      for (const entry of picked) {
+        if (entry.format !== 'svg') continue;
+        const decoded = decodeSvgDataUri(entry.dataUri);
+        if (!decoded) continue;
+        const preset = applyDiagramPreset(decoded);
+        if (!preset.svg) {
+          setFigureError(
+            `"${entry.id}" is not a usable SVG (${summarizeDiagramSvgIssues(preset.issues) || 'no SVG root element'}).`
+          );
+          return;
+        }
+        const nextUri = encodeSvgDataUri(preset.svg);
+        nextAssets = { ...(nextAssets || {}), [entry.id]: nextUri };
+        if (preset.issues.length > 0) {
+          notices.push(
+            `Normative vector preset applied to "${entry.id}". Removed ${summarizeDiagramSvgIssues(preset.issues)} (E05 §5.6.4); review the figure in the preview.`
+          );
+        }
+      }
+      const md = buildInsertAssetMarkdown(picked);
+      if (md) insertRawMarkdownBlock(md, nextAssets);
+      if (notices.length > 0) setDiagramNotice(notices.join(' '));
+      return;
+    }
+
+    const md = buildInsertAssetMarkdown(picked);
+    if (md) insertRawMarkdownBlock(md);
+  };
 
   const slashBlockItems = useMemo(
     () => [
       {
         id: 'figure',
-        title: 'Figure (PNG, JPEG, SVG)',
-        desc:
-          assetEntries.length > 0
-            ? `Choose from ${assetEntries.length} uploaded file${assetEntries.length === 1 ? '' : 's'} or upload new`
-            : 'Embed 1 or 2 side-by-side images',
-        keywords: 'figure png jpeg svg image photo upload',
+        title: 'Figure',
+        desc: 'Insert image or vector figure, or upload new',
+        keywords: 'figure png jpeg svg image vector diagram normative preset photo upload',
         hasPopup: true,
         icon: <PhotoIcon className="w-5 h-5 shrink-0 text-light-primary dark:text-dark-primary" />,
         onSelect: () => {
           returnSubViewRef.current = 'figure';
           setSlashSubView('figure');
-        },
-      },
-      {
-        id: 'diagram',
-        title: 'Diagram (SVG, normative preset)',
-        desc:
-          svgCount > 0
-            ? `Choose from ${svgCount} uploaded SVG${svgCount === 1 ? '' : 's'} or upload with preset`
-            : 'Sanitize and restyle nodes, connectors, and labels',
-        keywords: 'diagram svg normative preset flowchart',
-        hasPopup: true,
-        icon: (
-          <AdjustmentsHorizontalIcon className="w-5 h-5 shrink-0 text-light-primary dark:text-dark-primary" />
-        ),
-        onSelect: () => {
-          returnSubViewRef.current = 'diagram';
-          setSlashSubView('diagram');
         },
       },
       {
@@ -620,7 +654,7 @@ export function DocumentSectionPanels({
       {
         id: 'landscapeTable',
         title: 'Landscape table ({landscape})',
-        desc: 'Rotated 90° on portrait A4 (222 × 170 mm)',
+        desc: 'Rotated 90° wide table (222 × 170 mm)',
         keywords: 'landscape wide rotated table',
         hasPopup: false,
         icon: <TableCellsIcon className="w-5 h-5 shrink-0 text-light-primary dark:text-dark-primary" />,
@@ -656,7 +690,7 @@ export function DocumentSectionPanels({
         onSelect: () => insertSlashSnippet('signoff'),
       },
     ],
-    [assetEntries.length, svgCount]
+    []
   );
 
   const slashReferenceItems = useMemo(
@@ -791,18 +825,6 @@ export function DocumentSectionPanels({
         </div>
       )}
       <input
-        ref={diagramInputRef}
-        id="diagram-file-input"
-        type="file"
-        accept=".svg,image/svg+xml"
-        className="hidden"
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          if (file) void handleEmbedDiagramPreset(file);
-          e.target.value = '';
-        }}
-      />
-      <input
         ref={figureInputRef}
         id="figure-file-input"
         type="file"
@@ -811,8 +833,9 @@ export function DocumentSectionPanels({
         className="hidden"
         onChange={(e) => {
           if (e.target.files && e.target.files.length > 0) {
-            void handleEmbedFigureFiles(e.target.files);
+            void handleEmbedFigureFiles(e.target.files, pendingUploadOptionsRef.current);
           }
+          pendingUploadOptionsRef.current = { kindFilter: 'all', applyVectorPreset: false };
           e.target.value = '';
         }}
       />
@@ -1059,13 +1082,11 @@ export function DocumentSectionPanels({
             <div
               ref={slashMenuRef}
               id="slash-menu"
-              role={slashSubView === 'figure' || slashSubView === 'diagram' ? 'dialog' : 'menu'}
+              role={slashSubView === 'figure' ? 'dialog' : 'menu'}
               aria-label={
                 slashSubView === 'figure'
                   ? 'Insert figure'
-                  : slashSubView === 'diagram'
-                    ? 'Insert SVG diagram'
-                    : 'Insert document block'
+                  : 'Insert document block'
               }
               onKeyDown={(e) => {
                 if (e.key === 'Escape') {
@@ -1115,9 +1136,8 @@ export function DocumentSectionPanels({
               }}
               className="fixed z-30 w-[344px] max-w-[calc(100vw-16px)] overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-2 flex flex-col gap-1"
             >
-              {slashSubView === 'figure' || slashSubView === 'diagram' ? (
+              {slashSubView === 'figure' ? (
                 <AssetPickerPopover
-                  mode={slashSubView}
                   entries={assetEntries}
                   viewMode={assetViewMode}
                   onChangeViewMode={onChangeAssetViewMode}
@@ -1125,28 +1145,23 @@ export function DocumentSectionPanels({
                     pendingFocusMenuRef.current = returnSubViewRef.current || slashSubView;
                     setSlashSubView('root');
                   }}
-                  onInsertEntries={(picked) => {
-                    const md = buildInsertAssetMarkdown(picked);
-                    if (md) insertRawMarkdownBlock(md);
-                  }}
-                  onRequestUpload={() => {
-                    const targetMode = slashSubView;
+                  onInsertEntries={handleInsertPickedFigures}
+                  onRequestUpload={(uploadOptions) => {
+                    pendingUploadOptionsRef.current = uploadOptions;
                     setSlashOpen(false);
-                    if (targetMode === 'diagram') {
-                      diagramInputRef.current?.click();
-                    } else {
-                      figureInputRef.current?.click();
+                    if (figureInputRef.current) {
+                      figureInputRef.current.accept =
+                        uploadOptions.kindFilter === 'vector'
+                          ? '.svg,image/svg+xml'
+                          : uploadOptions.kindFilter === 'image'
+                            ? '.png,.jpg,.jpeg,image/png,image/jpeg'
+                            : '.png,.jpg,.jpeg,.svg,image/png,image/jpeg,image/svg+xml';
+                      figureInputRef.current.click();
                     }
                   }}
-                  onDropFiles={(files) => {
-                    const targetMode = slashSubView;
+                  onDropFiles={(files, dropOptions) => {
                     setSlashOpen(false);
-                    if (targetMode === 'diagram') {
-                      const first = Array.from(files)[0];
-                      if (first) void handleEmbedDiagramPreset(first);
-                    } else {
-                      void handleEmbedFigureFiles(files);
-                    }
+                    void handleEmbedFigureFiles(files, dropOptions);
                   }}
                 />
               ) : (
