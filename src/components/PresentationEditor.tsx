@@ -14,6 +14,10 @@ import {
   runPresentationPreflight,
 } from '../utils/preflight';
 import { formatTimestamp, savePresentationItem } from '../utils/storage';
+import {
+  computePreviewStageLayout,
+  PREVIEW_ZOOM_DEFAULT,
+} from '../utils/previewZoom';
 import { getThemeTooltip } from '../utils/theme';
 import { useCompactViewport } from '../hooks/useCompactViewport';
 import { CustomSelect } from './CustomSelect';
@@ -31,6 +35,7 @@ import {
 } from './Icons';
 import { PresentationExportDialog } from './PresentationExportDialog';
 import { PresentationOutlineRail, SlideMenuAction } from './PresentationOutlineRail';
+import { PreviewZoomBar } from './PreviewZoomBar';
 import { SlideSheetFrame } from './SlideSheetFrame';
 import { StatusBadge } from './StatusBadge';
 
@@ -84,6 +89,7 @@ export function PresentationEditor({
   const isCompact = useCompactViewport();
   const [compactDrawer, setCompactDrawer] = useState<'none' | 'outline' | 'preview'>('none');
   const [previewWidth, setPreviewWidth] = useState(400);
+  const [previewZoom, setPreviewZoom] = useState<number>(PREVIEW_ZOOM_DEFAULT);
 
   const previewViewportRef = useRef<HTMLDivElement>(null);
   const slideMeasurerRef = useRef<HTMLDivElement>(null);
@@ -205,10 +211,35 @@ export function PresentationEditor({
     [deck.slides]
   );
 
-  const availPreviewW = Math.max(220, previewWidth - 32);
-  const slideScale = availPreviewW / 960;
-  const scaledSlideW = Math.round(960 * slideScale);
-  const scaledSlideH = Math.round(540 * slideScale);
+  const slidePreviewLayout = useMemo(
+    () =>
+      computePreviewStageLayout({
+        viewportWidth: previewWidth,
+        baseWidth: 960,
+        baseHeight: 540,
+        zoom: previewZoom,
+        minAvailableWidth: 180,
+      }),
+    [previewWidth, previewZoom]
+  );
+  const {
+    isSpread: isSlideSpread,
+    scale: slideScale,
+    scaledW: scaledSlideW,
+    scaledH: scaledSlideH,
+  } = slidePreviewLayout;
+
+  useEffect(() => {
+    const container = previewViewportRef.current;
+    if (!container) return;
+    const stages = container.querySelectorAll<HTMLElement>('[data-preview-slide]');
+    for (const el of stages) {
+      if (el.dataset.previewSlide === deck.activeSlideId) {
+        el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+        break;
+      }
+    }
+  }, [deck.activeSlideId, isSlideSpread]);
 
   const handleAddSlide = () => {
     const newId = `slide-${Date.now().toString(36)}`;
@@ -834,50 +865,69 @@ export function PresentationEditor({
             </span>
           </div>
 
-          <div
-            ref={previewViewportRef}
-            tabIndex={0}
-            role="region"
-            aria-label="Live slide preview"
-            className="flex-1 min-h-0 overflow-y-auto p-space-4 flex flex-col items-center gap-space-4 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[-2px]"
-          >
-            {deck.slides.map((slide) => {
-              const isSelected = slide.id === activeSlide.id;
-              return (
-                <div
-                  key={slide.id}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() =>
-                    setDeck((prev) =>
-                      prev.activeSlideId === slide.id ? prev : { ...prev, activeSlideId: slide.id }
-                    )
-                  }
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setDeck((prev) =>
-                        prev.activeSlideId === slide.id
-                          ? prev
-                          : { ...prev, activeSlideId: slide.id }
-                      );
-                    }
-                  }}
-                  style={{ width: `${scaledSlideW}px`, height: `${scaledSlideH}px` }}
-                  className={`relative shrink-0 overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.10)] rounded-sm cursor-pointer ${
-                    isSelected ? 'ring-2 ring-light-primary dark:ring-dark-primary' : ''
-                  }`}
-                >
-                  <SlideSheetFrame
-                    slide={slide}
-                    deck={deck}
-                    totalSlides={deck.slides.length}
-                    style={{ transform: `scale(${slideScale})` }}
-                    className="border border-border-default"
-                  />
-                </div>
-              );
-            })}
+          <PreviewZoomBar
+            zoom={previewZoom}
+            onChangeZoom={setPreviewZoom}
+            idPrefix="deck-preview"
+          />
+
+          <div className="flex-1 min-h-0 p-space-3 bg-light-surface dark:bg-dark-surface flex flex-col">
+            <div
+              id="deck-preview-viewport"
+              ref={previewViewportRef}
+              tabIndex={0}
+              role="region"
+              aria-label="Live 16:9 slide preview"
+              data-preview-layout={isSlideSpread ? 'spread' : 'scroll'}
+              className="flex-1 min-h-0 overflow-auto rounded-md bg-light-surface-muted dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted p-space-3 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[-2px]"
+            >
+              <div
+                className={
+                  isSlideSpread
+                    ? 'w-full grid grid-cols-2 items-start justify-items-center gap-space-3'
+                    : 'w-fit min-w-full flex flex-col items-center gap-space-4'
+                }
+              >
+                {deck.slides.map((slide) => {
+                  const isSelected = slide.id === activeSlide.id;
+                  return (
+                    <div
+                      key={slide.id}
+                      data-preview-slide={slide.id}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() =>
+                        setDeck((prev) =>
+                          prev.activeSlideId === slide.id ? prev : { ...prev, activeSlideId: slide.id }
+                        )
+                      }
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setDeck((prev) =>
+                            prev.activeSlideId === slide.id
+                              ? prev
+                              : { ...prev, activeSlideId: slide.id }
+                          );
+                        }
+                      }}
+                      style={{ width: `${scaledSlideW}px`, height: `${scaledSlideH}px` }}
+                      className={`relative shrink-0 overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.10)] rounded-sm cursor-pointer ${
+                        isSelected ? 'ring-2 ring-light-primary dark:ring-dark-primary' : ''
+                      }`}
+                    >
+                      <SlideSheetFrame
+                        slide={slide}
+                        deck={deck}
+                        totalSlides={deck.slides.length}
+                        style={{ transform: `scale(${slideScale})` }}
+                        className="border border-border-default"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </aside>
       </div>

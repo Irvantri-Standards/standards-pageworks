@@ -43,7 +43,7 @@ import { DocumentFlow, expandSectionsToA4Pages } from '../utils/markdownTable';
 import { useCompactViewport } from '../hooks/useCompactViewport';
 import { useDocumentAssets } from '../hooks/useDocumentAssets';
 import { A4FlowMeasurer } from './A4FlowMeasurer';
-import { A4PreviewPane, PreviewMode } from './A4PreviewPane';
+import { A4PreviewPane } from './A4PreviewPane';
 import { CommandPaletteDialog } from './CommandPaletteDialog';
 import { DocumentAssetsPanel } from './DocumentAssetsPanel';
 import { DocumentOutlineRail } from './DocumentOutlineRail';
@@ -97,7 +97,6 @@ export function DocumentEditor({
   const [pagesAutoHide, setPagesAutoHide] = useState(false);
   const isCompact = useCompactViewport();
   const [compactDrawer, setCompactDrawer] = useState<'none' | 'outline' | 'pages'>('none');
-  const [previewMode, setPreviewMode] = useState<PreviewMode>('single');
   const [previewZoom, setPreviewZoom] = useState<number>(1);
   const [showLineNumbers, setShowLineNumbers] = useState(false);
   const [paperWidth, setPaperWidth] = useState(false);
@@ -679,8 +678,6 @@ export function DocumentEditor({
           revIncludePdf={revIncludePdf}
           backpageSettings={backpageSettings}
           assets={draft.assets}
-          previewMode={previewMode}
-          onChangePreviewMode={setPreviewMode}
           previewZoom={previewZoom}
           onChangePreviewZoom={setPreviewZoom}
           widthPx={pagesWidth}
@@ -744,7 +741,7 @@ export function DocumentEditor({
         onOpenExport={() => setExportOpen(true)}
         onTogglePagesRail={() => setPagesAutoHide((p) => !p)}
         onToggleOutlineRail={() => setOutlineAutoHide((p) => !p)}
-        onChangePreviewMode={setPreviewMode}
+        onChangePreviewZoom={setPreviewZoom}
         onCycleTheme={onCycleTheme}
         proseToolsEnabled={activeSec.type === 'prose'}
         onToggleLineNumbers={() => setShowLineNumbers((p) => !p)}

@@ -5,7 +5,6 @@ import {
   WorkspaceItem,
 } from '../types/pageworks';
 import { getPaletteMru, recordPaletteMru } from '../utils/storage';
-import { PreviewMode } from './A4PreviewPane';
 import { CloseIcon, SearchIcon } from './Icons';
 
 interface PaletteEntry {
@@ -27,7 +26,7 @@ interface CommandPaletteDialogProps {
   onOpenExport: () => void;
   onTogglePagesRail: () => void;
   onToggleOutlineRail: () => void;
-  onChangePreviewMode: (mode: PreviewMode) => void;
+  onChangePreviewZoom: (zoom: number) => void;
   onCycleTheme: () => void;
   proseToolsEnabled: boolean;
   onToggleLineNumbers: () => void;
@@ -48,7 +47,7 @@ export function CommandPaletteDialog({
   onOpenExport,
   onTogglePagesRail,
   onToggleOutlineRail,
-  onChangePreviewMode,
+  onChangePreviewZoom,
   onCycleTheme,
   proseToolsEnabled,
   onToggleLineNumbers,
@@ -136,25 +135,18 @@ export function CommandPaletteDialog({
         run: onToggleOutlineRail,
       },
       {
-        id: 'act:preview-single',
-        label: 'Page preview: Single page',
+        id: 'act:preview-fit',
+        label: 'Page preview: Fit width (Scroll all)',
         badge: 'Preview',
-        keywords: 'single page preview mode',
-        run: () => onChangePreviewMode('single'),
-      },
-      {
-        id: 'act:preview-scroll',
-        label: 'Page preview: Scroll whole document',
-        badge: 'Preview',
-        keywords: 'scroll all pages preview mode',
-        run: () => onChangePreviewMode('scroll'),
+        keywords: 'fit scroll all pages preview zoom 100%',
+        run: () => onChangePreviewZoom(1),
       },
       {
         id: 'act:preview-spread',
-        label: 'Page preview: 2-up Spread',
+        label: 'Page preview: 2-up Spread (50%)',
         badge: 'Preview',
-        keywords: 'spread two up pages preview mode',
-        run: () => onChangePreviewMode('spread'),
+        keywords: 'spread two up pages preview zoom 50%',
+        run: () => onChangePreviewZoom(0.5),
       },
       {
         id: 'act:theme',
@@ -228,7 +220,7 @@ export function CommandPaletteDialog({
     onOpenExport,
     onTogglePagesRail,
     onToggleOutlineRail,
-    onChangePreviewMode,
+    onChangePreviewZoom,
     onCycleTheme,
     onToggleLineNumbers,
     onTogglePaperWidth,
