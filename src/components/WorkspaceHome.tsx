@@ -751,6 +751,7 @@ export function WorkspaceHome({
                     type="button"
                     role="tab"
                     aria-selected={homeTab === 'assets'}
+                    aria-controls="workspace-assets-manager"
                     onClick={() => {
                       setHomeTab('assets');
                       setPreviewOpen(false);

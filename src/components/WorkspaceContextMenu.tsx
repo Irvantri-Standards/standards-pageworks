@@ -51,7 +51,7 @@ export function WorkspaceContextMenu({
                 : `Actions for ${targetItems[0].title || getUntitledFolioTitle(targetItems[0].mode)}`
             }
             style={{ left: `${contextMenu.left}px`, top: `${contextMenu.top}px` }}
-            className="fixed z-50 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+            className="fixed z-50 w-52 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
           >
             {isMulti && (
               <p className="px-2.5 py-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums">

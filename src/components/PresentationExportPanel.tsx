@@ -127,7 +127,7 @@ export function PresentationExportPanel({
           <button
             type="button"
             onClick={handlePrintDeckPdf}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-status-success/30 text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg hover:opacity-90`}
+            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-status-success/30 text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg hover:opacity-90`}
           >
             Print again
           </button>
@@ -167,7 +167,7 @@ export function PresentationExportPanel({
                 <button
                   type="button"
                   onClick={() => onFixSlideIssue(slide.id)}
-                  className={`${FOCUS_RING} min-h-space-11 md:min-h-[26px] px-space-2 rounded-sm text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface/70 dark:hover:bg-dark-surface/60 shrink-0`}
+                  className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface/70 dark:hover:bg-dark-surface/60 shrink-0`}
                 >
                   Fix
                 </button>
@@ -217,7 +217,7 @@ export function PresentationExportPanel({
           type="button"
           disabled={isFinishing || blocked}
           onClick={() => finishDeckInputRef.current?.click()}
-          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-50 disabled:cursor-not-allowed`}
+          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-50 disabled:cursor-not-allowed`}
         >
           {isFinishing ? 'Finishing…' : 'Choose saved PDF'}
         </button>
@@ -232,7 +232,7 @@ export function PresentationExportPanel({
           id="btn-export-deck-json"
           type="button"
           onClick={handleDownloadDeckJson}
-          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
+          className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
         >
           Export deck as JSON
         </button>

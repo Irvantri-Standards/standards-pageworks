@@ -302,7 +302,7 @@ export function DocumentOutlineRail({
 
         <div
           ref={headerRef}
-          className="relative shrink-0 min-h-[44px] px-space-3 py-1.5 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2"
+          className="relative shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2"
         >
           {onChangeTab && assetsPanel ? (
             tabsMode === 'dropdown' ? (
@@ -452,7 +452,7 @@ export function DocumentOutlineRail({
         >
         <div className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-4">
           <section aria-label="Front sections">
-            <p className="px-space-2 pb-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+            <p className="px-space-2 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
               Front sections
             </p>
             <ul className="flex flex-col gap-0.5" role="list">
@@ -677,7 +677,7 @@ export function DocumentOutlineRail({
             role="menu"
             aria-label="Chapter actions"
             style={{ left: `${chapterMenu.left}px`, top: `${chapterMenu.top}px` }}
-            className="fixed z-40 w-52 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+            className="fixed z-40 w-52 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
           >
             <button
               type="button"
@@ -733,7 +733,7 @@ export function DocumentOutlineRail({
                 setChapterMenu(null);
                 onChapterAction('delete', target);
               }}
-              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-3 py-space-2 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg disabled:opacity-40 disabled:cursor-not-allowed"
+              className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <TrashIcon className="w-4 h-4" />
               <span>Delete chapter</span>

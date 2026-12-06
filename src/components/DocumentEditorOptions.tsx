@@ -76,7 +76,7 @@ export function DocumentEditorOptions({
           id="editor-options-popover"
           role="region"
           aria-label="Editor options and word count"
-          className="absolute right-0 top-full mt-1 z-30 w-48 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+          className="absolute right-0 top-full mt-1 z-30 w-48 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
         >
           <button
             id="toggle-paper-width"

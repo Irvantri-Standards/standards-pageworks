@@ -550,7 +550,7 @@ export function WorkspaceAssetsView({
           <button
             type="button"
             onClick={commitRename}
-            className={`${FOCUS_RING} min-h-space-11 md:min-h-[28px] px-space-2 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm`}
+            className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-sm`}
           >
             Save
           </button>
@@ -560,7 +560,7 @@ export function WorkspaceAssetsView({
               setRenamingId(null);
               setRenameError(null);
             }}
-            className={`${FOCUS_RING} min-h-space-11 md:min-h-[28px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
+            className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
           >
             Cancel
           </button>
@@ -570,7 +570,12 @@ export function WorkspaceAssetsView({
   };
 
   return (
-    <div id="workspace-assets-manager" className="flex-1 flex flex-col min-h-[320px]">
+    <div
+      id="workspace-assets-manager"
+      role="tabpanel"
+      aria-labelledby="btn-home-tab-assets"
+      className="flex-1 flex flex-col min-h-[320px]"
+    >
       <input
         ref={uploadInputRef}
         id="workspace-assets-upload-input"
@@ -699,7 +704,7 @@ export function WorkspaceAssetsView({
               id="btn-home-assets-clean-unused"
               type="button"
               onClick={handleRequestCleanUnused}
-              className={`${FOCUS_RING} min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm border border-border-default dark:border-dark-surface-muted bg-light-surface dark:bg-dark-surface text-label-lg text-text-muted dark:text-dark-on-surface-muted hover:text-status-danger dark:hover:text-dark-danger hover:bg-light-danger-bg/60 dark:hover:bg-dark-danger-bg/50 inline-flex items-center gap-1.5 whitespace-nowrap`}
+              className={`${FOCUS_RING} min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm border border-border-default dark:border-dark-surface-muted bg-light-surface dark:bg-dark-surface text-label-lg text-text-muted dark:text-dark-on-surface-muted hover:text-status-danger dark:hover:text-dark-danger hover:bg-light-danger-bg/60 dark:hover:bg-dark-danger-bg/50 inline-flex items-center gap-1.5 whitespace-nowrap`}
             >
               <TrashIcon className="w-4 h-4" />
               <span>Clean unused ({assetIndex.unusedAcrossWorkspaceCount})</span>
@@ -710,7 +715,7 @@ export function WorkspaceAssetsView({
             id="btn-workspace-assets-upload"
             type="button"
             onClick={() => uploadInputRef.current?.click()}
-            className={`${FOCUS_RING} min-h-space-11 md:min-h-[34px] px-space-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover shadow-action text-label-lg inline-flex items-center gap-1.5 whitespace-nowrap transition-colors duration-state-change`}
+            className={`${FOCUS_RING} min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover shadow-action text-label-lg inline-flex items-center gap-1.5 whitespace-nowrap transition-colors duration-state-change`}
           >
             <UploadIcon className="w-4 h-4" />
             <span>Upload figures</span>
@@ -750,7 +755,7 @@ export function WorkspaceAssetsView({
 
       {/* Body */}
       {assetIndex.totalCount === 0 ? (
-        <div className="flex-1 min-h-[280px] px-space-6 py-space-10 flex flex-col items-center justify-center text-center gap-space-3">
+        <div className="flex-1 min-h-[280px] px-space-6 py-space-12 flex flex-col items-center justify-center text-center gap-space-3">
           <div className="w-12 h-12 rounded-md bg-light-surface-muted dark:bg-dark-surface-muted flex items-center justify-center text-text-muted dark:text-dark-on-surface-muted">
             <PhotoIcon className="w-6 h-6" />
           </div>
@@ -883,7 +888,7 @@ export function WorkspaceAssetsView({
                               type="button"
                               onClick={() => handleOpenDocById(doc.docId)}
                               title={`Open ${doc.code} · ${doc.title} (${doc.status})`}
-                              className={`${FOCUS_RING} inline-flex items-center gap-1 min-h-[24px] px-1.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-[11px] text-light-primary dark:text-dark-primary hover:underline font-code tabular-nums`}
+                              className={`${FOCUS_RING} inline-flex items-center gap-1 min-h-[28px] md:min-h-[24px] px-1.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-[11px] text-light-primary dark:text-dark-primary hover:underline font-code tabular-nums`}
                             >
                               <span>{doc.code}</span>
                               {doc.count > 1 && <span className="opacity-75">×{doc.count}</span>}
@@ -893,7 +898,7 @@ export function WorkspaceAssetsView({
                             <button
                               type="button"
                               onClick={() => setInspectingId(entry.id)}
-                              className={`${FOCUS_RING} min-h-[24px] px-1.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] text-text-muted dark:text-dark-on-surface-muted`}
+                              className={`${FOCUS_RING} min-h-[28px] md:min-h-[24px] px-1.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] text-text-muted dark:text-dark-on-surface-muted`}
                             >
                               +{entry.docUsages.length - 3} more
                             </button>
@@ -910,7 +915,7 @@ export function WorkspaceAssetsView({
                           aria-label={`Inspect ${entry.id}`}
                           title="Inspect"
                           onClick={() => setInspectingId(entry.id)}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
                         >
                           <EyeIcon className="w-4 h-4" />
                         </button>
@@ -919,7 +924,7 @@ export function WorkspaceAssetsView({
                           aria-label={`Rename ${entry.id}`}
                           title="Rename"
                           onClick={() => startRename(entry)}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
                         >
                           <PencilIcon className="w-4 h-4" />
                         </button>
@@ -931,7 +936,7 @@ export function WorkspaceAssetsView({
                             setReplaceTargetId(entry.id);
                             replaceInputRef.current?.click();
                           }}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
                         >
                           <ArrowPathIcon className="w-4 h-4" />
                         </button>
@@ -940,7 +945,7 @@ export function WorkspaceAssetsView({
                           aria-label={`Download ${entry.id}`}
                           title="Download figure"
                           onClick={() => handleDownloadAsset(entry)}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
                         >
                           <ArrowDownTrayIcon className="w-4 h-4" />
                         </button>
@@ -949,7 +954,7 @@ export function WorkspaceAssetsView({
                           aria-label={`Copy Markdown for ${entry.id}`}
                           title="Copy Markdown"
                           onClick={() => void handleCopyMarkdown(entry)}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
                         >
                           <DuplicateIcon className="w-4 h-4" />
                         </button>
@@ -959,7 +964,7 @@ export function WorkspaceAssetsView({
                         aria-label={`Delete ${entry.id}`}
                         title="Delete"
                         onClick={() => handleRequestDeleteEntries([entry])}
-                        className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger dark:text-dark-on-surface-muted dark:hover:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg`}
+                        className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger dark:text-dark-on-surface-muted dark:hover:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg`}
                       >
                         <TrashIcon className="w-4 h-4" />
                       </button>
@@ -1092,7 +1097,7 @@ export function WorkspaceAssetsView({
                               type="button"
                               onClick={() => handleOpenDocById(doc.docId)}
                               title={`Open ${doc.code} · ${doc.title} (${doc.status})`}
-                              className={`${FOCUS_RING} inline-flex items-center gap-1 min-h-[24px] px-1.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-[11px] text-light-primary dark:text-dark-primary hover:underline font-code tabular-nums`}
+                              className={`${FOCUS_RING} inline-flex items-center gap-1 min-h-[28px] md:min-h-[24px] px-1.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-[11px] text-light-primary dark:text-dark-primary hover:underline font-code tabular-nums`}
                             >
                               <span>{doc.code}</span>
                               {doc.count > 1 && <span className="opacity-75">×{doc.count}</span>}
@@ -1108,7 +1113,7 @@ export function WorkspaceAssetsView({
                           aria-label={`Inspect ${entry.id}`}
                           title="Inspect"
                           onClick={() => setInspectingId(entry.id)}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
                         >
                           <EyeIcon className="w-4 h-4" />
                         </button>
@@ -1117,7 +1122,7 @@ export function WorkspaceAssetsView({
                           aria-label={`Rename ${entry.id}`}
                           title="Rename"
                           onClick={() => startRename(entry)}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
                         >
                           <PencilIcon className="w-4 h-4" />
                         </button>
@@ -1129,7 +1134,7 @@ export function WorkspaceAssetsView({
                             setReplaceTargetId(entry.id);
                             replaceInputRef.current?.click();
                           }}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
                         >
                           <ArrowPathIcon className="w-4 h-4" />
                         </button>
@@ -1138,7 +1143,7 @@ export function WorkspaceAssetsView({
                           aria-label={`Download ${entry.id}`}
                           title="Download figure"
                           onClick={() => handleDownloadAsset(entry)}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
                         >
                           <ArrowDownTrayIcon className="w-4 h-4" />
                         </button>
@@ -1147,7 +1152,7 @@ export function WorkspaceAssetsView({
                           aria-label={`Copy Markdown for ${entry.id}`}
                           title="Copy Markdown"
                           onClick={() => void handleCopyMarkdown(entry)}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
                         >
                           <DuplicateIcon className="w-4 h-4" />
                         </button>
@@ -1156,7 +1161,7 @@ export function WorkspaceAssetsView({
                           aria-label={`Delete ${entry.id}`}
                           title="Delete"
                           onClick={() => handleRequestDeleteEntries([entry])}
-                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[28px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg`}
+                          className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg`}
                         >
                           <TrashIcon className="w-4 h-4" />
                         </button>

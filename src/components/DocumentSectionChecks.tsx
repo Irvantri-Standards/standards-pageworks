@@ -23,7 +23,7 @@ export function DocumentSectionChecks({
     <section
       id="section-checks-strip"
       aria-label="Checks in this section"
-      className="shrink-0 mx-9 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-hidden"
+      className="shrink-0 mx-1 sm:mx-9 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-hidden"
     >
       <button
         id="btn-toggle-checks"

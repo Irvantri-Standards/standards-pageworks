@@ -274,7 +274,7 @@ export function CommandPaletteDialog({
         e.preventDefault();
         onClose();
       }}
-      className="m-auto w-full max-w-xl rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted shadow-dialog p-0"
+      className="m-auto w-[calc(100%-2rem)] max-w-xl rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted shadow-dialog p-0"
     >
       <div className="flex items-center gap-space-3 px-space-4 py-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
         <SearchIcon className="w-5 h-5 text-text-muted" />
@@ -397,7 +397,7 @@ export function CommandPaletteDialog({
           })
         )}
       </div>
-      <div className="px-space-4 py-2 border-t border-border-subtle dark:border-dark-surface-muted bg-light-canvas/60 dark:bg-dark-canvas/60 flex items-center justify-between gap-space-3 text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted">
+      <div className="px-space-4 py-2 border-t border-border-subtle dark:border-dark-surface-muted bg-light-canvas/60 dark:bg-dark-canvas/60 flex flex-wrap items-center justify-between gap-space-3 text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted">
         <span className="flex items-center gap-space-3">
           <span><kbd className="font-code">↑↓</kbd> Navigate</span>
           <span><kbd className="font-code">Enter</kbd> Open</span>

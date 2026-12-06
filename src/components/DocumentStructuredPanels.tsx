@@ -37,9 +37,9 @@ export function DistributionListPanel({
   return (
       <div
         id="distribution-panel"
-        className="mx-9 flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
+        className="mx-1 sm:mx-9 flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
       >
-        <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
               Distribution List
@@ -63,7 +63,7 @@ export function DistributionListPanel({
         </div>
 
         <div className="flex-1 min-h-0 border border-border-subtle dark:border-dark-surface-muted rounded-sm overflow-auto">
-          <table className="w-full text-left border-collapse text-body-md">
+          <table className="w-full min-w-[460px] text-left border-collapse text-body-md">
             <thead className="sticky top-0 z-10">
               <tr className="bg-light-canvas dark:bg-dark-canvas border-b border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                 <th className="px-space-3 py-space-2">Name</th>
@@ -88,7 +88,7 @@ export function DistributionListPanel({
                         next[idx] = { ...next[idx], name: e.target.value };
                         onChangeDistributionRows(next);
                       }}
-                      className="w-full min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
+                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2">
@@ -102,7 +102,7 @@ export function DistributionListPanel({
                         next[idx] = { ...next[idx], role: e.target.value };
                         onChangeDistributionRows(next);
                       }}
-                      className="w-full min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
+                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2">
@@ -116,7 +116,7 @@ export function DistributionListPanel({
                         next[idx] = { ...next[idx], org: e.target.value };
                         onChangeDistributionRows(next);
                       }}
-                      className="w-full min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
+                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2 text-right w-10">
@@ -136,7 +136,7 @@ export function DistributionListPanel({
                           },
                         });
                       }}
-                      className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-9 min-w-9 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg transition-colors duration-state-change"
+                      className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 min-w-space-11 md:min-h-9 md:min-w-9 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg transition-colors duration-state-change"
                     >
                       <TrashIcon className="w-4 h-4" />
                     </button>
@@ -176,7 +176,7 @@ export function ContentsSettingsPanel({
   return (
       <div
         id="contents-panel"
-        className="mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-5"
+        className="mx-1 sm:mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-5"
       >
         <div className="flex items-start gap-space-3">
           <ListBulletIcon className="w-6 h-6 text-light-primary dark:text-dark-primary mt-0.5" />
@@ -213,7 +213,7 @@ export function ContentsSettingsPanel({
                 className="mt-1 rounded-sm border-border-default text-light-primary focus:ring-light-primary shrink-0"
               />
             </label>
-            <div className="flex items-center justify-between gap-space-4 pl-space-1">
+            <div className="flex flex-wrap items-center justify-between gap-space-4 pl-space-1">
               <span
                 id="toc-depth-label"
                 className="text-label-sm text-text-muted dark:text-dark-on-surface-muted"
@@ -309,9 +309,9 @@ export function RevisionHistoryPanel({
   return (
       <div
         id="revisions-panel"
-        className="mx-9 flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
+        className="mx-1 sm:mx-9 flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
       >
-        <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
               Revision History
@@ -335,7 +335,7 @@ export function RevisionHistoryPanel({
         </div>
 
         <div className="flex-1 min-h-0 border border-border-subtle dark:border-dark-surface-muted rounded-sm overflow-auto">
-          <table className="w-full text-left border-collapse text-body-md">
+          <table className="w-full min-w-[580px] text-left border-collapse text-body-md">
             <thead className="sticky top-0 z-10">
               <tr className="bg-light-canvas dark:bg-dark-canvas border-b border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                 <th className="px-space-3 py-space-2">Version</th>
@@ -362,7 +362,7 @@ export function RevisionHistoryPanel({
                         next[idx] = { ...next[idx], version: e.target.value };
                         onChangeRevisionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface"
+                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2 w-32">
@@ -376,7 +376,7 @@ export function RevisionHistoryPanel({
                         next[idx] = { ...next[idx], date: e.target.value };
                         onChangeRevisionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface"
+                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2 w-24">
@@ -390,7 +390,7 @@ export function RevisionHistoryPanel({
                         next[idx] = { ...next[idx], type: e.target.value };
                         onChangeRevisionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
+                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2">
@@ -404,7 +404,7 @@ export function RevisionHistoryPanel({
                         next[idx] = { ...next[idx], summary: e.target.value };
                         onChangeRevisionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
+                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2 w-28">
@@ -418,7 +418,7 @@ export function RevisionHistoryPanel({
                         next[idx] = { ...next[idx], approver: e.target.value };
                         onChangeRevisionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
+                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2 text-right w-10">
@@ -438,7 +438,7 @@ export function RevisionHistoryPanel({
                           },
                         });
                       }}
-                      className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-9 min-w-9 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg transition-colors duration-state-change"
+                      className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 min-w-space-11 md:min-h-9 md:min-w-9 inline-flex items-center justify-center rounded-sm text-text-muted hover:text-status-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg transition-colors duration-state-change"
                     >
                       <TrashIcon className="w-4 h-4" />
                     </button>
@@ -483,9 +483,9 @@ export function BackpageSettingsPanel({
   return (
       <div
         id="backpage-panel"
-        className="mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
+        className="mx-1 sm:mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
       >
-        <div className="shrink-0 flex items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
               Back Page

@@ -408,8 +408,8 @@ export function PresentationEditor({
       />
 
       {/* Top Bar */}
-      <header className="chrome-bar h-12 shrink-0 bg-light-surface dark:bg-dark-surface-tint border-b border-border-subtle dark:border-dark-informative-bg px-space-2 sm:px-space-5 flex items-center justify-between gap-space-2 sm:gap-space-4">
-        <div className="flex items-center gap-space-1.5 sm:gap-space-2 min-w-0 overflow-hidden">
+      <header className="chrome-bar h-12 shrink-0 bg-light-surface dark:bg-dark-surface-tint border-b border-border-subtle dark:border-dark-informative-bg px-space-2 sm:px-space-5 flex items-center justify-between gap-space-1 sm:gap-space-4">
+        <div className="flex-1 flex items-center gap-space-1 sm:gap-space-2 min-w-0 overflow-hidden">
           <button
             type="button"
             onClick={onBackHome}
@@ -436,7 +436,7 @@ export function PresentationEditor({
               type="button"
               onClick={() => setDeckSettingsOpen((p) => !p)}
               title={`Deck settings (${deck.code || 'no identifier yet'})`}
-              className="inline-flex items-center gap-space-2 min-h-space-11 px-space-1.5 sm:px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-w-0 transition-colors duration-state-change"
+              className="inline-flex items-center gap-space-2 min-h-space-11 px-space-1.5 sm:px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-w-0 max-w-full transition-colors duration-state-change"
             >
               <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep truncate">
                 {deck.title || getUntitledFolioTitle('16:9 Presentation')}
@@ -444,7 +444,9 @@ export function PresentationEditor({
             </button>
           </h1>
 
-          <StatusBadge id="topbar-status-badge" status={deck.status} />
+          <span className="shrink-0">
+            <StatusBadge id="topbar-status-badge" status={deck.status} />
+          </span>
         </div>
 
         <div className="flex items-center gap-space-1 sm:gap-space-2 shrink-0">
@@ -498,7 +500,7 @@ export function PresentationEditor({
                   setRightAutoHide(false);
                 }
               }}
-              className="inline-flex items-center justify-center gap-space-2 min-h-space-11 min-w-space-11 px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-action hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-space-1 sm:gap-space-2 min-h-space-11 min-w-space-11 px-space-3 sm:px-space-4 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-action hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change ease-state-change whitespace-nowrap"
             >
               <span className="text-label-lg">Export</span>
               {allIssues.length > 0 && (
@@ -615,7 +617,7 @@ export function PresentationEditor({
                   triggerClassName="bg-light-canvas dark:bg-dark-canvas"
                 />
               </div>
-              <div className="flex flex-col gap-space-1">
+              <div className="sm:col-span-2 flex flex-col gap-space-1">
                 <label className="text-label-sm text-text-muted">Owner</label>
                 <input
                   type="text"
@@ -651,7 +653,7 @@ export function PresentationEditor({
             </section>
           )}
 
-          <div className="flex flex-col gap-space-1">
+          <div className="px-space-5 flex flex-col gap-space-1">
             <div className="flex items-center justify-between gap-space-2">
               <span className="text-label-sm text-light-primary dark:text-dark-primary">
                 Slide {activeSlide.num} of {deck.slides.length}
@@ -1138,7 +1140,7 @@ export function PresentationEditor({
                   </button>
                 ))}
             </div>
-            <div className="px-space-4 py-2 border-t border-border-subtle dark:border-dark-surface-muted bg-light-canvas/60 dark:bg-dark-canvas/60 flex items-center justify-between text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted">
+            <div className="px-space-4 py-2 border-t border-border-subtle dark:border-dark-surface-muted bg-light-canvas/60 dark:bg-dark-canvas/60 flex flex-wrap items-center justify-between gap-space-3 text-[12px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted">
               <span>Click or press Enter to jump to slide</span>
               <span>
                 <kbd className="font-code">Esc</kbd> Close

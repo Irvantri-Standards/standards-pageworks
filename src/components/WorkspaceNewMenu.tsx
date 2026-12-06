@@ -72,7 +72,7 @@ export function WorkspaceNewMenu({ align, onClose, onCreateNew, onLoadSample }: 
       <p className="px-space-2 pt-0.5 pb-0.5 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
         Load starter sample
       </p>
-      <div className="flex flex-col gap-0.5 px-space-1 pb-0.5">
+      <div className="flex flex-col gap-0.5 pb-0.5">
         <button
           type="button"
           role="menuitem"

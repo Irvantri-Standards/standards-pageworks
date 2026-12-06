@@ -172,14 +172,14 @@ export function WorkspacePreviewRail({
 
           {multiStats.openCheckCount === 0 ? (
             <div className="p-space-3 rounded-sm bg-light-success-bg dark:bg-dark-success-bg border border-status-success/20 flex items-center gap-space-2">
-              <CheckCircleIcon className="w-4 h-4 text-status-success dark:text-dark-on-success-bg" />
+              <CheckCircleIcon className="w-4 h-4 shrink-0 text-status-success dark:text-dark-on-success-bg" />
               <span className="text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg">
                 All selected folios pass checks
               </span>
             </div>
           ) : (
             <div className="p-space-3 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg border border-status-warning/20 flex items-center gap-space-2">
-              <WarningIcon className="w-4 h-4 text-status-warning dark:text-dark-on-warning-bg" />
+              <WarningIcon className="w-4 h-4 shrink-0 text-status-warning dark:text-dark-on-warning-bg" />
               <span className="text-label-lg text-light-on-warning-bg dark:text-dark-on-warning-bg tabular-nums">
                 {multiStats.openCheckCount}{' '}
                 {multiStats.openCheckCount === 1 ? 'check' : 'checks'} remaining across selection
@@ -436,16 +436,16 @@ export function WorkspacePreviewRail({
 
           {/* Live Preflight Readout */}
           {singleSummary.issueCount === 0 ? (
-            <div className="px-space-3 py-2 rounded-sm bg-light-success-bg dark:bg-dark-success-bg border border-status-success/20 flex items-center gap-space-2">
-              <CheckCircleIcon className="w-4 h-4 text-status-success dark:text-dark-on-success-bg" />
+            <div className="p-space-3 rounded-sm bg-light-success-bg dark:bg-dark-success-bg border border-status-success/20 flex items-center gap-space-2">
+              <CheckCircleIcon className="w-4 h-4 shrink-0 text-status-success dark:text-dark-on-success-bg" />
               <span className="text-label-lg text-light-on-success-bg dark:text-dark-on-success-bg">
                 All normative checks pass
               </span>
             </div>
           ) : (
-            <div className="px-space-3 py-2 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg border border-status-warning/20 flex flex-col gap-space-1">
+            <div className="p-space-3 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg border border-status-warning/20 flex flex-col gap-space-1">
               <div className="flex items-center gap-space-2">
-                <WarningIcon className="w-4 h-4 text-status-warning dark:text-dark-on-warning-bg" />
+                <WarningIcon className="w-4 h-4 shrink-0 text-status-warning dark:text-dark-on-warning-bg" />
                 <span className="text-label-lg text-light-on-warning-bg dark:text-dark-on-warning-bg tabular-nums">
                   {singleSummary.issueCount} {singleSummary.issueCount === 1 ? 'check' : 'checks'} remaining
                 </span>
@@ -468,7 +468,7 @@ export function WorkspacePreviewRail({
       </div>
 
       {/* Pinned Single-Item Actions */}
-      <div className="shrink-0 p-space-3 bg-light-surface dark:bg-dark-surface border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-2">
+      <div className="shrink-0 p-space-4 bg-light-surface dark:bg-dark-surface border-t border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-2">
         <button
           type="button"
           data-primary-action="true"
