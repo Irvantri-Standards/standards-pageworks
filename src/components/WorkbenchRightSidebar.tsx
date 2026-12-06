@@ -15,7 +15,6 @@ import {
   EyeIcon,
   ShieldCheckIcon,
   ViewColumnsIcon,
-  WarningIcon,
 } from './Icons';
 import { StatusBadge } from './StatusBadge';
 
@@ -86,7 +85,6 @@ export function WorkbenchRightSidebar({
 }: WorkbenchRightSidebarProps) {
   const sidebarRef = useRef<HTMLDivElement>(null);
   const lastKeyPressRef = useRef<{ key: string; at: number } | null>(null);
-  const lastNonPreflightPanelRef = useRef<Exclude<WorkbenchRightPanel, 'preflight'>>('preview');
 
   const effectiveActivePanel: WorkbenchRightPanel | null = compact
     ? state.activePanel ?? 'preview'
@@ -94,12 +92,6 @@ export function WorkbenchRightSidebar({
   const isFloating = !compact && isRightDrawerFloating(state, false);
   const drawerExpanded = compact ? compactOpen : effectiveActivePanel !== null;
   const expandedTotalWidth = drawerWidth + 48;
-
-  useEffect(() => {
-    if (effectiveActivePanel && effectiveActivePanel !== 'preflight') {
-      lastNonPreflightPanelRef.current = effectiveActivePanel;
-    }
-  }, [effectiveActivePanel]);
 
   // Dismiss floating unpinned right drawer on outside click or Escape
   useEffect(() => {
@@ -163,17 +155,6 @@ export function WorkbenchRightSidebar({
     onChangeState((prev) => pinRightSidebarPanel(prev, panel));
   };
 
-  const handlePreflightBarClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (e.detail >= 2) return;
-    onChangeState((prev) => ({
-      ...prev,
-      activePanel:
-        effectiveActivePanel === 'preflight'
-          ? lastNonPreflightPanelRef.current
-          : 'preflight',
-    }));
-  };
-
   const handlePinToggle = () => {
     onChangeState((prev) => toggleRightSidebarPin(prev));
   };
@@ -229,45 +210,51 @@ export function WorkbenchRightSidebar({
       ? `Export panel (${preflightCheckCount} check${preflightCheckCount === 1 ? '' : 's'} remaining)`
       : 'Export panel';
 
-  const renderPanelToggleIcons = (includePreflight: boolean) => (
-    <div className="flex flex-col items-center gap-space-2">
-      {includePreflight && (
-        <button
-          id={kind === 'document' ? 'btn-pages-tab-preflight' : 'btn-deck-tab-preflight'}
-          type="button"
-          data-right-rail-btn="preflight"
-          aria-label={preflightAriaLabel}
-          aria-pressed={drawerExpanded && effectiveActivePanel === 'preflight'}
-          onClick={(e) => handleRailClick('preflight', e)}
-          onDoubleClick={(e) => handleRailDoubleClick('preflight', e)}
-          className={railBtnClass(drawerExpanded && effectiveActivePanel === 'preflight')}
-        >
-          <ShieldCheckIcon className="w-5 h-5" />
-          {preflightCheckCount > 0 && (
-            <span
-              className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-warning"
-              aria-hidden="true"
-            />
-          )}
-          <span role="tooltip" className={tooltipClass}>
-            {preflightTooltip}
-          </span>
-        </button>
-      )}
+  const renderPreviewButton = (collapsed: boolean) => (
+    <button
+      id={kind === 'document' ? 'btn-pages-tab-preview' : 'btn-deck-tab-preview'}
+      type="button"
+      data-right-rail-btn="preview"
+      aria-label={
+        collapsed
+          ? `${kind === 'document' ? 'Preview panel' : 'Slide preview panel'} (double-click to pin)`
+          : kind === 'document'
+            ? 'Preview panel'
+            : 'Slide preview panel'
+      }
+      aria-pressed={drawerExpanded && effectiveActivePanel === 'preview'}
+      onClick={(e) => handleRailClick('preview', e)}
+      onDoubleClick={(e) => handleRailDoubleClick('preview', e)}
+      className={railBtnClass(drawerExpanded && effectiveActivePanel === 'preview')}
+    >
+      <EyeIcon className="w-5 h-5" />
+      <span role="tooltip" className={tooltipClass}>
+        {collapsed ? 'Preview · double-click to pin' : 'Preview'}
+      </span>
+    </button>
+  );
 
+  const renderSecondaryPanelIcons = () => (
+    <div className="flex flex-col items-center gap-space-2">
       <button
-        id={kind === 'document' ? 'btn-pages-tab-preview' : 'btn-deck-tab-preview'}
+        id={kind === 'document' ? 'btn-pages-tab-preflight' : 'btn-deck-tab-preflight'}
         type="button"
-        data-right-rail-btn="preview"
-        aria-label={kind === 'document' ? 'Preview panel' : 'Slide preview panel'}
-        aria-pressed={drawerExpanded && effectiveActivePanel === 'preview'}
-        onClick={(e) => handleRailClick('preview', e)}
-        onDoubleClick={(e) => handleRailDoubleClick('preview', e)}
-        className={railBtnClass(drawerExpanded && effectiveActivePanel === 'preview')}
+        data-right-rail-btn="preflight"
+        aria-label={preflightAriaLabel}
+        aria-pressed={drawerExpanded && effectiveActivePanel === 'preflight'}
+        onClick={(e) => handleRailClick('preflight', e)}
+        onDoubleClick={(e) => handleRailDoubleClick('preflight', e)}
+        className={railBtnClass(drawerExpanded && effectiveActivePanel === 'preflight')}
       >
-        <EyeIcon className="w-5 h-5" />
+        <ShieldCheckIcon className="w-5 h-5" />
+        {preflightCheckCount > 0 && (
+          <span
+            className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-warning"
+            aria-hidden="true"
+          />
+        )}
         <span role="tooltip" className={tooltipClass}>
-          Preview
+          {preflightTooltip}
         </span>
       </button>
 
@@ -295,6 +282,13 @@ export function WorkbenchRightSidebar({
     </div>
   );
 
+  const renderPanelToggleIcons = (includePreview: boolean) => (
+    <div className="flex flex-col items-center gap-space-2">
+      {includePreview && renderPreviewButton(false)}
+      {renderSecondaryPanelIcons()}
+    </div>
+  );
+
   return (
     <div
       ref={sidebarRef}
@@ -317,36 +311,23 @@ export function WorkbenchRightSidebar({
           id="right-workbench-rail"
           className="relative z-20 w-14 shrink-0 bg-light-canvas dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col items-center min-h-0"
         >
-          {/* Centered Pin/Expand Control (mirrors left h-12 brand mark slot) */}
+          {/* Top-row Preview icon (mirrors left h-12 brand mark slot; pin toggle lives on expanded inner-left edge) */}
           <div className="h-12 w-full flex items-center justify-center shrink-0">
-            <button
-              id={kind === 'document' ? 'btn-toggle-pages' : 'btn-toggle-slide-preview'}
-              type="button"
-              onClick={handlePinToggle}
-              aria-label="Pin right sidebar"
-              aria-pressed={false}
-              className={`${FOCUS_RING} group relative inline-flex items-center justify-center w-9 h-9 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer`}
-            >
-              <ViewColumnsIcon className="w-4 h-4" />
-              <span role="tooltip" className={tooltipClass}>
-                Pin right sidebar
-              </span>
-            </button>
+            {renderPreviewButton(true)}
           </div>
 
           <nav
-            aria-label="Preview, preflight, and export navigation"
+            aria-label="Preflight and export navigation"
             className="flex-1 w-full py-space-3 flex flex-col items-center justify-between min-h-0"
           >
-            {renderPanelToggleIcons(true)}
+            {renderSecondaryPanelIcons()}
           </nav>
         </div>
       )}
 
       {/* Unified Expanded Right Sidebar: Mirror of Left #rail-drawer
-          Row 1: Constant Top Header ([Pin] on inner-left + [Identifier · Status] on outer-right)
-          Row 2: Constant Full-Width Preflight Status Bar (replaces Preflight rail icon at y = 60–96px)
-          Row 3: Lower Split Area (Inner Active Panel with PanelHeader + Borderless Outer-Right Rail) */}
+          Row 1: Constant Top Header ([Pin] on inner-left edge + [Identifier · Status] on outer-right)
+          Row 2: Lower Split Area (Inner Active Panel with PanelHeader + Outer-Right Rail: Preview, Preflight, Export) */}
       {drawerExpanded && effectiveActivePanel && (
         <aside
           id={kind === 'document' ? 'pages-rail' : 'slide-preview-rail'}
@@ -451,70 +432,10 @@ export function WorkbenchRightSidebar({
             </button>
           </div>
 
-          {/* Row 2: Constant Full-Width Preflight Status Bar (exact mirror of left Search bar at y = 60–96px) */}
-          <div className="shrink-0 mt-space-3 px-space-4">
-            <button
-              id={kind === 'document' ? 'btn-pages-tab-preflight' : 'btn-deck-tab-preflight'}
-              type="button"
-              data-right-rail-btn="preflight"
-              aria-pressed={effectiveActivePanel === 'preflight'}
-              onClick={handlePreflightBarClick}
-              onDoubleClick={(e) => handleRailDoubleClick('preflight', e)}
-              className={`${FOCUS_RING} w-full h-9 px-3 rounded-sm border flex items-center justify-between gap-space-2 transition-colors duration-state-change cursor-pointer ${
-                preflightCheckCount > 0
-                  ? effectiveActivePanel === 'preflight'
-                    ? 'bg-light-warning-bg dark:bg-dark-warning-bg border-status-warning shadow-card'
-                    : 'bg-light-warning-bg/75 dark:bg-dark-warning-bg/75 border-status-warning/40 hover:border-status-warning'
-                  : effectiveActivePanel === 'preflight'
-                    ? 'bg-light-surface dark:bg-dark-canvas border-light-primary dark:border-dark-primary shadow-card'
-                    : 'bg-light-surface dark:bg-dark-canvas border-border-default dark:border-dark-surface-muted hover:border-light-primary/60 dark:hover:border-dark-primary/60'
-              }`}
-            >
-              <span className="flex items-center gap-space-2 min-w-0">
-                {preflightCheckCount > 0 ? (
-                  <WarningIcon className="w-4 h-4 text-status-warning shrink-0" />
-                ) : (
-                  <ShieldCheckIcon className="w-4 h-4 text-status-success shrink-0" />
-                )}
-                <span
-                  className={`text-body-md truncate ${
-                    preflightCheckCount > 0
-                      ? 'font-semibold text-light-on-warning-bg dark:text-dark-on-warning-bg'
-                      : 'font-medium text-light-on-surface dark:text-dark-on-surface'
-                  }`}
-                >
-                  {preflightCheckCount > 0
-                    ? `${preflightCheckCount} check${preflightCheckCount === 1 ? '' : 's'} remaining`
-                    : 'All checks pass'}
-                </span>
-              </span>
-
-              {preflightCheckCount > 0 ? (
-                <span className="text-[11px] font-semibold text-light-on-warning-bg dark:text-dark-on-warning-bg shrink-0">
-                  {effectiveActivePanel === 'preflight' ? 'Open' : 'Review'}
-                </span>
-              ) : (
-                <span className="px-1.5 py-0.5 rounded-sm bg-light-success-bg dark:bg-dark-success-bg text-light-on-success-bg dark:text-dark-on-success-bg text-[11px] font-semibold shrink-0">
-                  Pass
-                </span>
-              )}
-            </button>
-          </div>
-
-          {/* Row 3: Lower Split Area (Inner Active Panel + Borderless Outer-Right Icon Rail at y = 104px+) */}
+          {/* Lower Split Area (Inner Active Panel + Outer-Right Icon Rail: Preview on top row, Preflight, Export) */}
           <div className="flex-1 min-h-0 flex flex-row">
             <div className="flex-1 min-w-0 flex flex-col min-h-0">
-              {/* 0. Preflight Results Pane (no redundant heading, mirrors left Search pane) */}
-              {effectiveActivePanel === 'preflight' && (
-                <div
-                  data-right-panel="preflight"
-                  className="flex-1 flex flex-col min-h-0"
-                >
-                  {preflightPanel}
-                </div>
-              )}
-
-              {/* 1. Preview Panel */}
+              {/* 0. Preview Panel */}
               {effectiveActivePanel === 'preview' && (
                 <div
                   data-right-panel="preview"
@@ -522,6 +443,30 @@ export function WorkbenchRightSidebar({
                 >
                   <RightPanelHeader title="Preview" />
                   {previewPanel}
+                </div>
+              )}
+
+              {/* 1. Preflight Panel */}
+              {effectiveActivePanel === 'preflight' && (
+                <div
+                  data-right-panel="preflight"
+                  className="flex-1 flex flex-col min-h-0"
+                >
+                  <RightPanelHeader
+                    title="Preflight"
+                    trailing={
+                      preflightCheckCount > 0 ? (
+                        <span className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg text-[11px] font-semibold tabular-nums shrink-0">
+                          {preflightCheckCount} check{preflightCheckCount === 1 ? '' : 's'}
+                        </span>
+                      ) : (
+                        <span className="px-1.5 py-0.5 rounded-sm bg-light-success-bg dark:bg-dark-success-bg text-light-on-success-bg dark:text-dark-on-success-bg text-[11px] font-semibold shrink-0">
+                          Pass
+                        </span>
+                      )
+                    }
+                  />
+                  {preflightPanel}
                 </div>
               )}
 
@@ -552,10 +497,10 @@ export function WorkbenchRightSidebar({
 
             <nav
               id="right-workbench-rail"
-              aria-label="Preview and export navigation"
+              aria-label="Preview, preflight, and export navigation"
               className="w-[48px] shrink-0 pl-[2px] pr-[10px] pt-space-2 pb-space-3 flex flex-col items-center justify-between min-h-0"
             >
-              {renderPanelToggleIcons(false)}
+              {renderPanelToggleIcons(true)}
             </nav>
           </div>
         </aside>
