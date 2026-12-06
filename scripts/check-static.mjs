@@ -16,6 +16,7 @@
  *      `§N` references resolve, ADR index complete; invalid Tailwind utility guard
  *  10. (Optional `--check-dist`) Gzipped JS budgets: the initial entry (scripts and modulepreloads in
  *      `dist/index.html`) <= 150 kB in total; every lazily loaded chunk <= 200 kB
+ *  11. Retired UI nomenclature guard (GLOSSARY.md): no retired UI strings in non-test `src/` files
  */
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -70,6 +71,7 @@ let forbiddenSvgCount = 0;
 let forbiddenIconImportCount = 0;
 let forbiddenDialogCount = 0;
 let forbiddenStaticImportCount = 0;
+let retiredNomenclatureCount = 0;
 
 for (const file of tsxFiles) {
   const source = fs.readFileSync(file, 'utf8');
@@ -100,6 +102,99 @@ const FORBIDDEN_ICON_PACKAGES = /\bfrom\s+['"](?:lucide-react|@heroicons\/react|
 const FORBIDDEN_WINDOW_DIALOGS = /\bwindow\.(alert|confirm)\s*\(/g;
 const STATIC_LAZY_IMPORTS = /^\s*(?:import|export)\s+(?!type\b)[\w*{},\s]*?\bfrom\s+['"](?:[^'"]*\/)?(?:pdfFinish|workspaceImport|DocumentEditor|PresentationEditor)(?:\.[jt]sx?)?['"]/gm;
 
+// 11. Retired UI Nomenclature Guard (GLOSSARY.md)
+const RETIRED_UI_TERMS = [
+  'Backup JSON',
+  'Studio Launchpad',
+  'Presenter notes',
+  'Revision log',
+  'Deck Settings',
+  'New Document',
+  'Upload assets',
+  'Upload files',
+  'Slide command palette',
+  'Appendices & back',
+  'Appendices and references',
+  'Export JSON (.pageworks.json)',
+  'Untitled Formal Document',
+  'Untitled 16:9 Presentation',
+  'Untitled Slide',
+];
+const RETIRED_UI_REGEX = new RegExp(
+  `(?<![A-Za-z0-9_])(${RETIRED_UI_TERMS.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-z0-9_])`,
+  'g'
+);
+
+function isInsideStringOnLine(line, idx) {
+  for (const q of ["'", '"', '`']) {
+    let before = 0;
+    for (let k = 0; k < idx; k++) {
+      if (line[k] === '\\') {
+        k++;
+        continue;
+      }
+      if (line[k] === q) before++;
+    }
+    if (before % 2 === 1) {
+      for (let k = idx + 2; k < line.length; k++) {
+        if (line[k] === '\\') {
+          k++;
+          continue;
+        }
+        if (line[k] === q) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function maskCommentsPreserveLines(source) {
+  let out = '';
+  let i = 0;
+  let inBlockComment = false;
+  while (i < source.length) {
+    const ch = source[i];
+    const next = source[i + 1];
+    if (inBlockComment) {
+      if (ch === '*' && next === '/') {
+        out += '  ';
+        i += 2;
+        inBlockComment = false;
+      } else {
+        out += ch === '\n' ? '\n' : ' ';
+        i++;
+      }
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      const prev = i > 0 ? source[i - 1] : '\n';
+      if (/[\s{;(,=]/.test(prev)) {
+        out += '  ';
+        i += 2;
+        inBlockComment = true;
+        continue;
+      }
+    }
+    if (ch === '/' && next === '/') {
+      const lineStart = source.lastIndexOf('\n', i - 1) + 1;
+      const lineEndIdx = source.indexOf('\n', i);
+      const line = source.slice(lineStart, lineEndIdx === -1 ? source.length : lineEndIdx);
+      const col = i - lineStart;
+      const prev = i > 0 ? source[i - 1] : '\n';
+      if (prev !== ':' && /[\s;{(,)=]/.test(prev) && !isInsideStringOnLine(line, col)) {
+        while (i < source.length && source[i] !== '\n') {
+          out += ' ';
+          i++;
+        }
+        continue;
+      }
+    }
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
 for (const file of allSrcFiles) {
   const source = fs.readFileSync(file, 'utf8');
   const r = rel(file);
@@ -128,6 +223,18 @@ for (const file of allSrcFiles) {
     while ((m = STATIC_LAZY_IMPORTS.exec(source)) !== null) {
       forbiddenStaticImportCount++;
       failures.push(`[lazy-boundary] ${r}:${lineNumberAt(source, m.index)} statically imports a lazy-loaded module`);
+    }
+  }
+
+  // 11. Retired UI Nomenclature Guard (GLOSSARY.md)
+  if (!isTest) {
+    const codeText = maskCommentsPreserveLines(source);
+    let nm;
+    RETIRED_UI_REGEX.lastIndex = 0;
+    while ((nm = RETIRED_UI_REGEX.exec(codeText)) !== null) {
+      retiredNomenclatureCount++;
+      const line = lineNumberAt(codeText, nm.index);
+      failures.push(`[nomenclature] ${r}:${line} uses retired UI term "${nm[1]}" (see GLOSSARY.md)`);
     }
   }
 }
@@ -451,6 +558,7 @@ console.log(`Disallowed window dialogs: ${forbiddenDialogCount}`);
 console.log(`Static lazy-module errors: ${forbiddenStaticImportCount}`);
 console.log(`Metadata, shims & skills : checked (${repoSkillCount} repo skill(s))`);
 console.log(`Doc references & CSS     : ${docParityIssues === 0 ? 'OK' : `${docParityIssues} issue(s)`}`);
+console.log(`Retired UI nomenclature  : ${retiredNomenclatureCount}`);
 if (CHECK_DIST) {
   console.log(`Dist JS (gzipped)        : entry ${(entryGzipBytes / 1024).toFixed(1)} kB; ${checkedChunks} chunk(s) checked`);
 }

@@ -165,7 +165,7 @@ export function createSampleFormalDocument(nowIso = new Date().toISOString()): W
       group: 'back',
       label: 'Appendix A — Supporting Material',
       type: 'prose',
-      body: '- [x] Cover metadata fields verified\n- [x] Revision log aligned to semantic version',
+      body: '- [x] Cover metadata fields verified\n- [x] Revision history aligned to semantic version',
     },
     { id: 'history', group: 'back', label: 'Revision history', type: 'revisions', body: '' },
     { id: 'backpage', group: 'back', label: 'Back page', type: 'backpage', body: '' },
