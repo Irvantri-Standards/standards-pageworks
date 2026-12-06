@@ -1,4 +1,9 @@
-import { FormalDocumentDraft, PresentationDraft, WorkspaceItem } from '../types/pageworks';
+import {
+  FigureAssetMap,
+  FormalDocumentDraft,
+  PresentationDraft,
+  WorkspaceItem,
+} from '../types/pageworks';
 import { extractInlineFiguresFromMarkdown, sanitizeFigureAssetMap } from './figures';
 import {
   createDefaultCover,
@@ -13,6 +18,7 @@ import {
 export interface ImportFilesResult {
   items: WorkspaceItem[];
   errors: string[];
+  workspaceAssets?: FigureAssetMap;
 }
 
 function isPlainRecord(val: unknown): val is Record<string, unknown> {
@@ -118,6 +124,7 @@ export async function parseImportedFilesDetailed(
   const nowIso = new Date().toISOString();
   const imported: WorkspaceItem[] = [];
   const errors: string[] = [];
+  let importedWorkspaceAssets: FigureAssetMap | undefined;
   let seq = existingCount + 1;
 
   for (const file of Array.from(files)) {
@@ -139,8 +146,12 @@ export async function parseImportedFilesDetailed(
         continue;
       }
 
-      // Workspace bundle: { items: WorkspaceItem[] }
+      // Workspace bundle: { items: WorkspaceItem[], workspaceAssets?: FigureAssetMap }
       if (Array.isArray(parsed.items)) {
+        const bundleAssets = sanitizeFigureAssetMap(parsed.workspaceAssets);
+        if (bundleAssets) {
+          importedWorkspaceAssets = { ...(importedWorkspaceAssets || {}), ...bundleAssets };
+        }
         let addedFromBundle = 0;
         let skippedFromBundle = 0;
         parsed.items.forEach((rawItem) => {
@@ -158,7 +169,7 @@ export async function parseImportedFilesDetailed(
             skippedFromBundle += 1;
           }
         });
-        if (addedFromBundle === 0) {
+        if (addedFromBundle === 0 && !bundleAssets) {
           errors.push(`"${file.name}" contains no valid Standards Pageworks items.`);
         } else if (skippedFromBundle > 0) {
           errors.push(
@@ -339,7 +350,11 @@ export async function parseImportedFilesDetailed(
     errors.push(`"${file.name}" has an unsupported file type (use .json, .md, .txt, or .html).`);
   }
 
-  return { items: imported, errors };
+  return {
+    items: imported,
+    errors,
+    ...(importedWorkspaceAssets ? { workspaceAssets: importedWorkspaceAssets } : {}),
+  };
 }
 
 export async function parseImportedFiles(

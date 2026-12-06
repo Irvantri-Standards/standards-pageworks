@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ConfirmDialogConfig,
   DocumentSection,
+  FigureAssetMap,
   FormalDocumentDraft,
   PreflightIssue,
   ThemeMode,
@@ -37,6 +38,10 @@ import {
   getSavedAssetViewMode,
   saveAssetViewMode,
 } from '../utils/assetView';
+import {
+  mergeAssetsIntoWorkspace,
+  resolveEffectiveAssets,
+} from '../utils/workspaceAssets';
 import { formatTimestamp, saveActiveFormalDraft } from '../utils/storage';
 import { getPrintableSections } from '../utils/exportFiles';
 import { buildCrossReferenceIndex } from '../utils/crossReferences';
@@ -59,7 +64,10 @@ import { DocumentSectionChecks } from './DocumentSectionChecks';
 interface DocumentEditorProps {
   initialDraft: FormalDocumentDraft;
   libraryItems: WorkspaceItem[];
+  workspaceAssets: FigureAssetMap;
+  onUpdateWorkspaceAssets: (next: FigureAssetMap) => void;
   onUpdateLibraryItems: (items: WorkspaceItem[]) => void;
+  onPersistLibraryItems: (items: WorkspaceItem[]) => void;
   onBackHome: () => void;
   onSwitchLibraryItem: (item: WorkspaceItem) => void;
   themeMode: ThemeMode;
@@ -83,7 +91,10 @@ const DEFAULT_BACKPAGE = {
 export function DocumentEditor({
   initialDraft,
   libraryItems,
+  workspaceAssets,
+  onUpdateWorkspaceAssets,
   onUpdateLibraryItems,
+  onPersistLibraryItems,
   onBackHome,
   onSwitchLibraryItem,
   themeMode,
@@ -125,10 +136,28 @@ export function DocumentEditor({
 
   const skipNextSyncRef = useRef(true);
 
+  const workspaceAssetsRef = useRef<FigureAssetMap>(workspaceAssets);
+  workspaceAssetsRef.current = workspaceAssets;
+
   useEffect(() => {
     skipNextSyncRef.current = true;
-    setDraft(extractInlineFiguresFromDraft(initialDraft).draft);
-  }, [initialDraft.docId]);
+    const extracted = extractInlineFiguresFromDraft(initialDraft).draft;
+    if (extracted.assets && Object.keys(extracted.assets).length > 0) {
+      const merged = mergeAssetsIntoWorkspace(
+        workspaceAssetsRef.current,
+        extracted.assets,
+        extracted.sections
+      );
+      onUpdateWorkspaceAssets(merged.workspaceAssets);
+      const { assets: _stripped, ...restDraft } = extracted;
+      setDraft({ ...restDraft, sections: merged.sections || restDraft.sections });
+    } else if (extracted.assets) {
+      const { assets: _empty, ...restDraft } = extracted;
+      setDraft(restDraft);
+    } else {
+      setDraft(extracted);
+    }
+  }, [initialDraft.docId, onUpdateWorkspaceAssets]);
 
   useEffect(() => {
     if (!isCompact) setCompactDrawer('none');
@@ -187,6 +216,11 @@ export function DocumentEditor({
     [printableDraftSections, flow]
   );
 
+  const effectiveAssets = useMemo(
+    () => resolveEffectiveAssets(workspaceAssets, draft.assets),
+    [workspaceAssets, draft.assets]
+  );
+
   const basePreflight = useMemo(
     () =>
       runDocumentPreflight({
@@ -196,14 +230,14 @@ export function DocumentEditor({
         revisionRows: draft.revisionRows,
         distIncludePdf,
         revIncludePdf,
-        assets: draft.assets,
+        assets: effectiveAssets,
       }),
     [
       draft.cover,
       draft.sections,
       draft.distributionRows,
       draft.revisionRows,
-      draft.assets,
+      effectiveAssets,
       distIncludePdf,
       revIncludePdf,
     ]
@@ -304,10 +338,14 @@ export function DocumentEditor({
     handleRequestCleanUnused,
   } = useDocumentAssets({
     draft,
+    libraryItems,
+    workspaceAssets,
     activeSec,
     isCompact,
     textareaRef,
     updateDraft,
+    onUpdateWorkspaceAssets,
+    onPersistLibraryItems,
     onRequestConfirm,
     onCloseCompactDrawer: () => setCompactDrawer('none'),
   });
@@ -453,20 +491,21 @@ export function DocumentEditor({
     }
 
     if (isBodyLineFix(item)) {
-      updateDraft((prev) => {
-        let nextAssets = prev.assets;
-        const nextSections = prev.sections.map((s) => {
-          if (s.id !== sec.id) return s;
-          const fixed = applyDraftLineFix(s.body, nextAssets, item);
-          nextAssets = fixed.assets;
-          return { ...s, body: fixed.body };
-        });
-        return {
+      let nextAssets = effectiveAssets;
+      const targetSec = draft.sections.find((s) => s.id === sec.id);
+      if (targetSec) {
+        const previewFix = applyDraftLineFix(targetSec.body, nextAssets, item);
+        nextAssets = previewFix.assets;
+        if (nextAssets && nextAssets !== effectiveAssets) {
+          onUpdateWorkspaceAssets(nextAssets);
+        }
+        updateDraft((prev) => ({
           ...prev,
-          sections: nextSections,
-          ...(nextAssets ? { assets: nextAssets } : {}),
-        };
-      });
+          sections: prev.sections.map((s) =>
+            s.id === sec.id ? { ...s, body: previewFix.body } : s
+          ),
+        }));
+      }
       return;
     }
 
@@ -612,12 +651,17 @@ export function DocumentEditor({
           assetsPanel={
             <DocumentAssetsPanel
               assetIndex={assetIndex}
+              currentDocId={draft.docId}
               isProseSection={activeSec.type === 'prose'}
               viewMode={assetViewMode}
               onChangeViewMode={handleChangeAssetViewMode}
               onUploadFiles={handleUploadAssets}
               onInsertAssets={handleInsertAssetsAtCursor}
               onJumpToUsage={focusSectionLine}
+              onOpenDocument={(docId) => {
+                const target = libraryItems.find((it) => it.id === docId);
+                if (target) onSwitchLibraryItem(target);
+              }}
               onRenameAsset={handleRenameAsset}
               onReplaceAsset={handleReplaceAsset}
               onSvgAction={handleSvgAssetAction}
@@ -714,19 +758,21 @@ export function DocumentEditor({
               onChangeBackpageSettings={(next) =>
                 updateDraft((prev) => ({ ...prev, backpageSettings: next }))
               }
-              assets={draft.assets}
+              assets={effectiveAssets}
               assetEntries={assetIndex.entries}
               assetViewMode={assetViewMode}
               onChangeAssetViewMode={handleChangeAssetViewMode}
-              onChangeProseBody={(body, nextAssets) =>
+              onChangeProseBody={(body, nextAssets) => {
+                if (nextAssets !== undefined) {
+                  onUpdateWorkspaceAssets(nextAssets);
+                }
                 updateDraft((prev) => ({
                   ...prev,
                   sections: prev.sections.map((s) =>
                     s.id === activeSec.id ? { ...s, body } : s
                   ),
-                  ...(nextAssets !== undefined ? { assets: nextAssets } : {}),
-                }))
-              }
+                }));
+              }}
               showLineNumbers={showLineNumbers}
               autoWrap={autoWrap}
               textareaRef={textareaRef}
@@ -756,7 +802,7 @@ export function DocumentEditor({
           distIncludePdf={distIncludePdf}
           revIncludePdf={revIncludePdf}
           backpageSettings={backpageSettings}
-          assets={draft.assets}
+          assets={effectiveAssets}
           previewZoom={previewZoom}
           onChangePreviewZoom={setPreviewZoom}
           widthPx={pagesWidth}
@@ -811,7 +857,7 @@ export function DocumentEditor({
               distributionRows={draft.distributionRows}
               revisionRows={draft.revisionRows}
               backpageSettings={backpageSettings}
-              assets={draft.assets}
+              assets={effectiveAssets}
               scopeMode={exportScopeMode}
               onChangeScopeMode={setExportScopeMode}
               selectedSectionId={effectiveExportSectionId}
@@ -834,7 +880,7 @@ export function DocumentEditor({
         distributionRows={draft.distributionRows}
         revisionRows={draft.revisionRows}
         backpageSettings={backpageSettings}
-        assets={draft.assets}
+        assets={effectiveAssets}
         onFlow={setFlow}
         onCoverFit={setCoverFit}
       />
@@ -871,7 +917,7 @@ export function DocumentEditor({
         distributionRows={draft.distributionRows}
         revisionRows={draft.revisionRows}
         backpageSettings={backpageSettings}
-        assets={draft.assets}
+        assets={effectiveAssets}
         xrefIndex={exportXrefIndex}
       />
     </div>

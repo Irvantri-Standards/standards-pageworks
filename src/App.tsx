@@ -9,6 +9,7 @@ const PresentationEditor = lazy(() =>
 import { WorkspaceHome } from './components/WorkspaceHome';
 import {
   ConfirmDialogConfig,
+  FigureAssetMap,
   FormalDocumentDraft,
   PresentationDraft,
   ThemeMode,
@@ -21,13 +22,20 @@ import {
   DRAFT_KEY,
   getLastStorageError,
   LIBRARY_KEY,
+  loadWorkspaceAssets,
   loadWorkspaceLibrary,
   reportStorageAlert,
   saveActiveFormalDraft,
   savePresentationItem,
+  saveWorkspaceAssets,
   saveWorkspaceLibrary,
   setStorageErrorHandler,
+  WORKSPACE_ASSETS_KEY,
 } from './utils/storage';
+import {
+  mergeAssetsIntoWorkspace,
+  migrateLegacyLibraryAssets,
+} from './utils/workspaceAssets';
 import { applyThemeMode, getSavedTheme, nextThemeMode } from './utils/theme';
 import { encodeWorkspaceHash, parseWorkspaceHash } from './utils/urlRoute';
 
@@ -43,8 +51,29 @@ function syncUrlHash(hash: string): void {
   }
 }
 
+function loadAndMigrateWorkspace(): {
+  items: WorkspaceItem[];
+  workspaceAssets: FigureAssetMap;
+} {
+  const loadedItems = loadWorkspaceLibrary();
+  const loadedAssets = loadWorkspaceAssets();
+  const migrated = migrateLegacyLibraryAssets(loadedItems, loadedAssets);
+  if (migrated.migratedDocs > 0) {
+    saveWorkspaceAssets(migrated.workspaceAssets);
+    saveWorkspaceLibrary(migrated.items);
+  }
+  return {
+    items: migrated.items,
+    workspaceAssets: migrated.workspaceAssets,
+  };
+}
+
 export default function App() {
-  const [items, setItems] = useState<WorkspaceItem[]>(() => loadWorkspaceLibrary());
+  const [initialWorkspace] = useState(() => loadAndMigrateWorkspace());
+  const [items, setItems] = useState<WorkspaceItem[]>(initialWorkspace.items);
+  const [workspaceAssets, setWorkspaceAssets] = useState<FigureAssetMap>(
+    initialWorkspace.workspaceAssets
+  );
   const [view, setView] = useState<ActiveView>('home');
   const [activeFormalDraft, setActiveFormalDraft] = useState<FormalDocumentDraft | null>(
     null
@@ -58,6 +87,19 @@ export default function App() {
 
   const viewRef = useRef<ActiveView>(view);
   viewRef.current = view;
+  const workspaceAssetsRef = useRef<FigureAssetMap>(workspaceAssets);
+  workspaceAssetsRef.current = workspaceAssets;
+
+  const handleUpdateWorkspaceAssets = useCallback((nextAssets: FigureAssetMap) => {
+    workspaceAssetsRef.current = nextAssets;
+    setWorkspaceAssets(nextAssets);
+    saveWorkspaceAssets(nextAssets);
+  }, []);
+
+  const handleUpdateItems = useCallback((nextItems: WorkspaceItem[]) => {
+    setItems(nextItems);
+    saveWorkspaceLibrary(nextItems);
+  }, []);
 
   const openItemInternal = useCallback(
     (item: WorkspaceItem, updateHash: boolean) => {
@@ -81,7 +123,23 @@ export default function App() {
         return;
       }
 
-      const draft = buildFormalDraftForItem(item);
+      let draft = buildFormalDraftForItem(item);
+      if (draft.assets && Object.keys(draft.assets).length > 0) {
+        const merged = mergeAssetsIntoWorkspace(
+          workspaceAssetsRef.current,
+          draft.assets,
+          draft.sections
+        );
+        handleUpdateWorkspaceAssets(merged.workspaceAssets);
+        const { assets: _stripped, ...restDraft } = draft;
+        draft = {
+          ...restDraft,
+          sections: merged.sections || restDraft.sections,
+        };
+      } else if (draft.assets) {
+        const { assets: _empty, ...restDraft } = draft;
+        draft = restDraft;
+      }
       const nextLib = saveActiveFormalDraft(draft, { touchUpdatedAt: false });
       setItems(nextLib);
       setActiveFormalDraft(draft);
@@ -91,7 +149,7 @@ export default function App() {
         syncUrlHash(encodeWorkspaceHash({ view: 'document', id: item.id }));
       }
     },
-    []
+    [handleUpdateWorkspaceAssets]
   );
 
   // Restore open item from URL hash on initial load and on browser Back/Forward (M12)
@@ -102,6 +160,9 @@ export default function App() {
       if (route.view === 'home') {
         setView('home');
         setItems(loadWorkspaceLibrary());
+        const reloadedAssets = loadWorkspaceAssets();
+        workspaceAssetsRef.current = reloadedAssets;
+        setWorkspaceAssets(reloadedAssets);
         return;
       }
       const latestItems = loadWorkspaceLibrary();
@@ -127,9 +188,18 @@ export default function App() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const handleStorage = (e: StorageEvent) => {
-      if (e.key !== LIBRARY_KEY && e.key !== DRAFT_KEY) return;
+      if (
+        e.key !== LIBRARY_KEY &&
+        e.key !== DRAFT_KEY &&
+        e.key !== WORKSPACE_ASSETS_KEY
+      ) {
+        return;
+      }
       const reloaded = loadWorkspaceLibrary();
+      const reloadedAssets = loadWorkspaceAssets();
       setItems(reloaded);
+      workspaceAssetsRef.current = reloadedAssets;
+      setWorkspaceAssets(reloadedAssets);
       if (viewRef.current !== 'home') {
         reportStorageAlert(
           'Your workspace library was updated in another browser tab. Return to Home or reload before saving to avoid overwriting those changes.'
@@ -163,17 +233,15 @@ export default function App() {
     setThemeMode((prev) => nextThemeMode(prev));
   };
 
-  const handleUpdateItems = (nextItems: WorkspaceItem[]) => {
-    setItems(nextItems);
-    saveWorkspaceLibrary(nextItems);
-  };
-
   const handleOpenItem = (item: WorkspaceItem) => {
     openItemInternal(item, true);
   };
 
   const handleBackHome = () => {
     setItems(loadWorkspaceLibrary());
+    const reloadedAssets = loadWorkspaceAssets();
+    workspaceAssetsRef.current = reloadedAssets;
+    setWorkspaceAssets(reloadedAssets);
     setView('home');
     syncUrlHash('');
   };
@@ -206,7 +274,10 @@ export default function App() {
           <DocumentEditor
             initialDraft={activeFormalDraft}
             libraryItems={items}
+            workspaceAssets={workspaceAssets}
+            onUpdateWorkspaceAssets={handleUpdateWorkspaceAssets}
             onUpdateLibraryItems={setItems}
+            onPersistLibraryItems={handleUpdateItems}
             onBackHome={handleBackHome}
             onSwitchLibraryItem={handleOpenItem}
             themeMode={themeMode}
@@ -234,6 +305,8 @@ export default function App() {
       ) : (
         <WorkspaceHome
           items={items}
+          workspaceAssets={workspaceAssets}
+          onUpdateWorkspaceAssets={handleUpdateWorkspaceAssets}
           onUpdateItems={handleUpdateItems}
           onOpenItem={handleOpenItem}
           themeMode={themeMode}

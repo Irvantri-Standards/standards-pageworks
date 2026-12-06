@@ -1,6 +1,7 @@
 import { EMPTY_MARK } from './coverFields';
-import { WorkspaceItem } from '../types/pageworks';
+import { FigureAssetMap, WorkspaceItem } from '../types/pageworks';
 import { runDocumentPreflight, runPresentationPreflight } from './preflight';
+import { resolveEffectiveAssets } from './workspaceAssets';
 
 export type WorkspaceSortKey = 'updated-desc' | 'title-asc' | 'code-asc';
 
@@ -12,7 +13,10 @@ export interface WorkspaceItemSummary {
   owner: string;
 }
 
-export function getWorkspaceItemSummary(item: WorkspaceItem): WorkspaceItemSummary {
+export function getWorkspaceItemSummary(
+  item: WorkspaceItem,
+  workspaceAssets?: FigureAssetMap
+): WorkspaceItemSummary {
   if (item.mode === '16:9 Presentation' && item.presentation) {
     const map = runPresentationPreflight(item.presentation);
     const issues: string[] = [];
@@ -35,7 +39,7 @@ export function getWorkspaceItemSummary(item: WorkspaceItem): WorkspaceItemSumma
       revisionRows: item.draft.revisionRows,
       distIncludePdf: item.draft.distIncludePdf ?? true,
       revIncludePdf: item.draft.revIncludePdf ?? true,
-      assets: item.draft.assets,
+      assets: resolveEffectiveAssets(workspaceAssets, item.draft.assets),
     });
     const secCount = item.draft.sections.length;
     return {
@@ -107,7 +111,10 @@ export function filterAndSortWorkspaceItems(
 
 export type LibraryStats = ReturnType<typeof computeLibraryStats>;
 
-export function computeLibraryStats(items: WorkspaceItem[]) {
+export function computeLibraryStats(
+  items: WorkspaceItem[],
+  workspaceAssets?: FigureAssetMap
+) {
   let formalCount = 0;
   let deckCount = 0;
   let approvedCount = 0;
@@ -128,7 +135,7 @@ export function computeLibraryStats(items: WorkspaceItem[]) {
     if (item.status) {
       statusCounts[item.status] = (statusCounts[item.status] || 0) + 1;
     }
-    openCheckCount += getWorkspaceItemSummary(item).issueCount;
+    openCheckCount += getWorkspaceItemSummary(item, workspaceAssets).issueCount;
   }
 
   return {

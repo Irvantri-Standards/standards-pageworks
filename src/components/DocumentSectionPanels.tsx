@@ -32,7 +32,7 @@ import {
   validateFigureFile,
 } from '../utils/figures';
 import { buildInsertAssetMarkdown, DocumentAssetEntry } from '../utils/figureAssets';
-import { AssetViewMode } from '../utils/assetView';
+import { ASSET_DRAG_MIME, AssetViewMode } from '../utils/assetView';
 import { checkLocalStorageBudgetForChars } from '../utils/storage';
 import {
   applyDiagramPreset,
@@ -821,7 +821,8 @@ export function DocumentSectionPanels({
           id="editor-body-wrap"
           ref={bodyWrapRef}
           onDragOver={(e) => {
-            if (e.dataTransfer?.types?.includes('Files')) {
+            const types = e.dataTransfer?.types;
+            if (types?.includes('Files') || types?.includes(ASSET_DRAG_MIME)) {
               e.preventDefault();
               e.dataTransfer.dropEffect = 'copy';
               if (!isDraggingFigure) setIsDraggingFigure(true);
@@ -832,6 +833,26 @@ export function DocumentSectionPanels({
             setIsDraggingFigure(false);
           }}
           onDrop={(e) => {
+            const rawAssetDrag = e.dataTransfer?.getData(ASSET_DRAG_MIME);
+            if (rawAssetDrag) {
+              e.preventDefault();
+              setIsDraggingFigure(false);
+              try {
+                const parsed = JSON.parse(rawAssetDrag);
+                if (Array.isArray(parsed)) {
+                  const picked = parsed
+                    .map((id) => assetEntries.find((entry) => entry.id === id))
+                    .filter((entry): entry is DocumentAssetEntry => Boolean(entry));
+                  if (picked.length > 0) {
+                    const md = buildInsertAssetMarkdown(picked);
+                    if (md) insertRawMarkdownBlock(md);
+                  }
+                }
+              } catch {
+                // Ignore malformed internal drag payload
+              }
+              return;
+            }
             if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
               e.preventDefault();
               setIsDraggingFigure(false);
@@ -1059,7 +1080,9 @@ export function DocumentSectionPanels({
                   return;
                 }
                 if (e.key === 'Tab') {
-                  setSlashOpen(false);
+                  if (slashSubView === 'root' || slashSubView === 'xref') {
+                    setSlashOpen(false);
+                  }
                   return;
                 }
                 if (slashSubView !== 'root' && slashSubView !== 'xref') return;

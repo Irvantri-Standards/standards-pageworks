@@ -1,4 +1,10 @@
-import { FormalDocumentDraft, PresentationDraft, WorkspaceItem } from '../types/pageworks';
+import {
+  FigureAssetMap,
+  FormalDocumentDraft,
+  PresentationDraft,
+  WorkspaceItem,
+} from '../types/pageworks';
+import { sanitizeFigureAssetMap } from './figures';
 
 // `localStorage` persistence: workspace library, active Formal Document draft
 // (`DRAFT_KEY` pruning), presentation saves, quota/write error reporting, and
@@ -24,9 +30,11 @@ export type { ImportFilesResult } from './workspaceImport';
 
 export const LIBRARY_KEY = 'pageworks-workspace-library-v1';
 export const DRAFT_KEY = 'pageworks-formal-doc-draft-v1';
+export const WORKSPACE_ASSETS_KEY = 'pageworks-workspace-assets-v1';
 export const PALETTE_MRU_KEY = 'pageworks-palette-mru-v1';
 export const CORRUPT_LIBRARY_BACKUP_KEY = 'pageworks-workspace-library-corrupt-v1';
 export const CORRUPT_DRAFT_BACKUP_KEY = 'pageworks-formal-doc-draft-corrupt-v1';
+export const CORRUPT_ASSETS_BACKUP_KEY = 'pageworks-workspace-assets-corrupt-v1';
 
 // Approximate conservative Chromium localStorage budget (~5M UTF-16 code units).
 export const LOCAL_STORAGE_QUOTA_CHARS = 5 * 1024 * 1024;
@@ -354,6 +362,43 @@ export function savePresentationItem(
   }
   saveWorkspaceLibrary(lib);
   return lib;
+}
+
+export function loadWorkspaceAssets(): FigureAssetMap {
+  if (typeof localStorage === 'undefined') return {};
+  const raw = (() => {
+    try {
+      return localStorage.getItem(WORKSPACE_ASSETS_KEY);
+    } catch {
+      return null;
+    }
+  })();
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return sanitizeFigureAssetMap(parsed) || {};
+  } catch {
+    backupCorruptValue(CORRUPT_ASSETS_BACKUP_KEY, raw);
+    reportStorageAlert(
+      `Saved workspace assets data could not be parsed and was preserved under "${CORRUPT_ASSETS_BACKUP_KEY}".`
+    );
+    return {};
+  }
+}
+
+export function saveWorkspaceAssets(assets: FigureAssetMap): void {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    const clean = sanitizeFigureAssetMap(assets) || {};
+    if (Object.keys(clean).length === 0) {
+      localStorage.removeItem(WORKSPACE_ASSETS_KEY);
+    } else {
+      localStorage.setItem(WORKSPACE_ASSETS_KEY, JSON.stringify(clean));
+    }
+    markStorageWriteSuccess();
+  } catch (err) {
+    reportStorageWriteError(err);
+  }
 }
 
 export function getPaletteMru(): string[] {

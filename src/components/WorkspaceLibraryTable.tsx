@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { AuthoringMode, WorkspaceItem } from '../types/pageworks';
+import { AuthoringMode, FigureAssetMap, WorkspaceItem } from '../types/pageworks';
 import { formatTimestamp } from '../utils/storage';
 import { getWorkspaceItemSummary } from '../utils/workspace';
 import { SelectionModifiers } from '../utils/workspaceSelection';
-import { CheckIcon, EllipsisVerticalIcon } from './Icons';
+import { EllipsisVerticalIcon } from './Icons';
 import { StatusBadge } from './StatusBadge';
 
 export interface WorkspaceMarqueeBox {
@@ -16,6 +16,7 @@ export interface WorkspaceMarqueeBox {
 interface WorkspaceLibraryTableProps {
   totalItemsCount: number;
   filtered: { item: WorkspaceItem; idx: number }[];
+  workspaceAssets?: FigureAssetMap;
   selectedIds: Set<string>;
   selectedItems: WorkspaceItem[];
   marqueeBox: WorkspaceMarqueeBox | null;
@@ -41,6 +42,7 @@ const FOCUS_RING =
 export function WorkspaceLibraryTable({
   totalItemsCount,
   filtered,
+  workspaceAssets,
   selectedIds,
   selectedItems,
   marqueeBox,
@@ -212,7 +214,7 @@ export function WorkspaceLibraryTable({
             <tbody className="divide-y divide-border-subtle dark:divide-dark-surface-muted text-body-md">
               {filtered.map(({ item }, rowIdx) => {
                 const isSelected = selectedIds.has(item.id);
-                const itemSummary = getWorkspaceItemSummary(item);
+                const itemSummary = getWorkspaceItemSummary(item, workspaceAssets);
 
                 return (
                   <tr
@@ -322,9 +324,8 @@ export function WorkspaceLibraryTable({
 
                     <td className="hidden md:table-cell px-space-3 py-2 whitespace-nowrap tabular-nums">
                       {itemSummary.issueCount === 0 ? (
-                        <span className="inline-flex items-center gap-1 text-body-md text-status-success dark:text-dark-on-success-bg">
-                          <CheckIcon className="w-3.5 h-3.5" />
-                          <span>Pass</span>
+                        <span className="text-body-md text-status-success dark:text-dark-on-success-bg">
+                          Pass
                         </span>
                       ) : (
                         <span className="text-label-lg text-light-on-warning-bg dark:text-dark-on-warning-bg">
