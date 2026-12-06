@@ -45,25 +45,6 @@ interface WorkbenchRightSidebarProps {
 const FOCUS_RING =
   'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
 
-interface RightPanelHeaderProps {
-  title: string;
-  trailing?: React.ReactNode;
-}
-
-function RightPanelHeader({ title, trailing }: RightPanelHeaderProps) {
-  return (
-    <div className="shrink-0 h-9 mt-space-2 px-space-4 flex items-center justify-between gap-space-2">
-      <span
-        id="right-panel-title"
-        className="font-headline text-[14px] leading-5 font-semibold text-light-deep dark:text-dark-deep truncate"
-      >
-        {title}
-      </span>
-      {trailing}
-    </div>
-  );
-}
-
 export function WorkbenchRightSidebar({
   kind,
   state,
@@ -91,7 +72,7 @@ export function WorkbenchRightSidebar({
     : state.activePanel;
   const isFloating = !compact && isRightDrawerFloating(state, false);
   const drawerExpanded = compact ? compactOpen : effectiveActivePanel !== null;
-  const expandedTotalWidth = drawerWidth + 48;
+  const expandedTotalWidth = drawerWidth + 56;
 
   // Dismiss floating unpinned right drawer on outside click or Escape
   useEffect(() => {
@@ -282,10 +263,21 @@ export function WorkbenchRightSidebar({
     </div>
   );
 
-  const renderPanelToggleIcons = (includePreview: boolean) => (
-    <div className="flex flex-col items-center gap-space-2">
-      {includePreview && renderPreviewButton(false)}
-      {renderSecondaryPanelIcons()}
+  const renderRailColumn = (collapsed: boolean) => (
+    <div
+      id="right-workbench-rail"
+      className="relative z-20 w-14 shrink-0 bg-light-canvas dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col items-center min-h-0"
+    >
+      <div className="h-12 w-full flex items-center justify-center shrink-0">
+        {renderPreviewButton(collapsed)}
+      </div>
+
+      <nav
+        aria-label="Preflight and export navigation"
+        className="flex-1 w-full py-space-3 flex flex-col items-center justify-between min-h-0"
+      >
+        {renderSecondaryPanelIcons()}
+      </nav>
     </div>
   );
 
@@ -305,35 +297,16 @@ export function WorkbenchRightSidebar({
             : 'relative w-14'
       }`}
     >
-      {/* Contracted 56px Right Rail (exact mirror of contracted left #workbench-rail) */}
-      {!drawerExpanded && !compact && (
-        <div
-          id="right-workbench-rail"
-          className="relative z-20 w-14 shrink-0 bg-light-canvas dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col items-center min-h-0"
-        >
-          {/* Top-row Preview icon (mirrors left h-12 brand mark slot; pin toggle lives on expanded inner-left edge) */}
-          <div className="h-12 w-full flex items-center justify-center shrink-0">
-            {renderPreviewButton(true)}
-          </div>
+      {/* Contracted 56px Right Rail */}
+      {!drawerExpanded && !compact && renderRailColumn(true)}
 
-          <nav
-            aria-label="Preflight and export navigation"
-            className="flex-1 w-full py-space-3 flex flex-col items-center justify-between min-h-0"
-          >
-            {renderSecondaryPanelIcons()}
-          </nav>
-        </div>
-      )}
-
-      {/* Unified Expanded Right Sidebar: Mirror of Left #rail-drawer
-          Row 1: Constant Top Header ([Pin] on inner-left edge + [Identifier · Status] on outer-right)
-          Row 2: Lower Split Area (Inner Active Panel with PanelHeader + Outer-Right Rail: Preview, Preflight, Export) */}
+      {/* Expanded Right Sidebar: Strict 2-column split (Drawer left | full-height Rail right) */}
       {drawerExpanded && effectiveActivePanel && (
         <aside
           id={kind === 'document' ? 'pages-rail' : 'slide-preview-rail'}
           aria-label="Preview, preflight, and export sidebar"
           style={{ width: `${expandedTotalWidth}px` }}
-          className={`shrink-0 max-w-[92vw] bg-light-canvas dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-col min-h-0 ${
+          className={`shrink-0 max-w-[92vw] bg-light-canvas dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex flex-row min-h-0 ${
             isFloating
               ? 'absolute inset-y-0 right-0 z-30 shadow-popover'
               : 'relative z-10'
@@ -370,139 +343,130 @@ export function WorkbenchRightSidebar({
             </div>
           )}
 
-          {/* Row 1: Constant Top Header (exact horizontal mirror of left #brand-header) */}
-          <div
-            id="right-panel-header"
-            className="editor-sidebar-header h-12 px-space-4 flex items-center justify-between gap-space-2 shrink-0"
-          >
-            {/* Inner-left Pin/Close (mirrors left inner-right #brand-actions) */}
-            <div id="right-panel-actions" className="-ml-space-1 flex items-center gap-space-1 shrink-0">
-              {compact ? (
-                <button
-                  type="button"
-                  onClick={onCloseCompact}
-                  aria-label="Close right sidebar"
-                  title="Close right sidebar"
-                  className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer`}
+          {/* Column 1: Bounded Drawer (Single Header + Active Panel + Folio Footer) */}
+          <div className="flex-1 min-w-0 flex flex-col min-h-0 overflow-hidden">
+            {/* Single Top Row: Pin/Close on left, Panel Title (+ badge) on right */}
+            <div
+              id="right-panel-header"
+              className="editor-sidebar-header h-12 px-space-4 flex items-center justify-between gap-space-2 shrink-0"
+            >
+              <div id="right-panel-actions" className="-ml-space-1 flex items-center gap-space-1 shrink-0">
+                {compact ? (
+                  <button
+                    type="button"
+                    onClick={onCloseCompact}
+                    aria-label="Close right sidebar"
+                    title="Close right sidebar"
+                    className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer`}
+                  >
+                    <CloseIcon className="w-4 h-4" />
+                  </button>
+                ) : (
+                  <button
+                    id={kind === 'document' ? 'btn-toggle-pages' : 'btn-toggle-slide-preview'}
+                    data-right-panel-pin="true"
+                    type="button"
+                    onClick={handlePinToggle}
+                    aria-label={state.isPinned ? 'Unpin right sidebar' : 'Pin right sidebar'}
+                    title={state.isPinned ? 'Unpin right sidebar' : 'Pin right sidebar'}
+                    aria-pressed={state.isPinned}
+                    className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm transition-colors duration-state-change cursor-pointer ${
+                      state.isPinned
+                        ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
+                        : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                    }`}
+                  >
+                    <ViewColumnsIcon className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-space-2 min-w-0">
+                {effectiveActivePanel !== 'preview' &&
+                  (preflightCheckCount > 0 ? (
+                    <span className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg text-[11px] font-semibold tabular-nums shrink-0">
+                      {preflightCheckCount} check{preflightCheckCount === 1 ? '' : 's'}
+                    </span>
+                  ) : (
+                    <span className="px-1.5 py-0.5 rounded-sm bg-light-success-bg dark:bg-dark-success-bg text-light-on-success-bg dark:text-dark-on-success-bg text-[11px] font-semibold shrink-0">
+                      {effectiveActivePanel === 'preflight' ? 'Pass' : 'Ready'}
+                    </span>
+                  ))}
+                <span
+                  id="right-panel-title"
+                  className="font-headline text-[14px] leading-5 font-semibold text-light-deep dark:text-dark-deep truncate"
                 >
-                  <CloseIcon className="w-4 h-4" />
-                </button>
-              ) : (
-                <button
-                  id={kind === 'document' ? 'btn-toggle-pages' : 'btn-toggle-slide-preview'}
-                  data-right-panel-pin="true"
-                  type="button"
-                  onClick={handlePinToggle}
-                  aria-label={state.isPinned ? 'Unpin right sidebar' : 'Pin right sidebar'}
-                  title={state.isPinned ? 'Unpin right sidebar' : 'Pin right sidebar'}
-                  aria-pressed={state.isPinned}
-                  className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm transition-colors duration-state-change cursor-pointer ${
-                    state.isPinned
-                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
-                      : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                  }`}
-                >
-                  <ViewColumnsIcon className="w-4 h-4" />
-                </button>
-              )}
+                  {effectiveActivePanel === 'preview'
+                    ? 'Preview'
+                    : effectiveActivePanel === 'preflight'
+                      ? 'Preflight'
+                      : 'Export'}
+                </span>
+              </div>
             </div>
 
-            {/* Outer-right Folio Identity + Controlled Status (mirrors left outer-left #btn-brand-home) */}
-            <button
-              id="btn-right-folio-status"
-              type="button"
-              onClick={() => {
-                onEditMetadata();
-                if (!state.isPinned && !compact) {
-                  onChangeState((prev) => dismissFloatingRightSidebar(prev));
-                }
-                if (compact) onCloseCompact();
-              }}
-              title={kind === 'document' ? 'Edit Cover metadata' : 'Edit deck metadata'}
-              className={`${FOCUS_RING} -mr-space-1 inline-flex items-center gap-space-2 rounded-sm pl-space-2 pr-space-1 py-0.5 hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change cursor-pointer min-w-0`}
-            >
-              <span className="font-code text-[12px] leading-4 font-semibold text-light-primary dark:text-dark-primary truncate">
-                {folioCode}
-              </span>
-              {' '}
-              <StatusBadge status={folioStatus} />
-              <span className="sr-only">
-                {kind === 'document' ? ' — edit Cover metadata' : ' — edit deck metadata'}
-              </span>
-            </button>
-          </div>
-
-          {/* Lower Split Area (Inner Active Panel + Outer-Right Icon Rail: Preview on top row, Preflight, Export) */}
-          <div className="flex-1 min-h-0 flex flex-row">
-            <div className="flex-1 min-w-0 flex flex-col min-h-0">
-              {/* 0. Preview Panel */}
+            {/* Active Panel Body */}
+            <div className="flex-1 min-h-0 flex flex-col">
               {effectiveActivePanel === 'preview' && (
                 <div
                   data-right-panel="preview"
                   className="flex-1 flex flex-col min-h-0"
                 >
-                  <RightPanelHeader title="Preview" />
                   {previewPanel}
                 </div>
               )}
 
-              {/* 1. Preflight Panel */}
               {effectiveActivePanel === 'preflight' && (
                 <div
                   data-right-panel="preflight"
                   className="flex-1 flex flex-col min-h-0"
                 >
-                  <RightPanelHeader
-                    title="Preflight"
-                    trailing={
-                      preflightCheckCount > 0 ? (
-                        <span className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg text-[11px] font-semibold tabular-nums shrink-0">
-                          {preflightCheckCount} check{preflightCheckCount === 1 ? '' : 's'}
-                        </span>
-                      ) : (
-                        <span className="px-1.5 py-0.5 rounded-sm bg-light-success-bg dark:bg-dark-success-bg text-light-on-success-bg dark:text-dark-on-success-bg text-[11px] font-semibold shrink-0">
-                          Pass
-                        </span>
-                      )
-                    }
-                  />
                   {preflightPanel}
                 </div>
               )}
 
-              {/* 2. Export Panel */}
               {effectiveActivePanel === 'export' && (
                 <div
                   data-right-panel="export"
                   className="flex-1 flex flex-col min-h-0"
                 >
-                  <RightPanelHeader
-                    title="Export"
-                    trailing={
-                      preflightCheckCount > 0 ? (
-                        <span className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg text-[11px] font-semibold tabular-nums shrink-0">
-                          {preflightCheckCount} check{preflightCheckCount === 1 ? '' : 's'}
-                        </span>
-                      ) : (
-                        <span className="px-1.5 py-0.5 rounded-sm bg-light-success-bg dark:bg-dark-success-bg text-light-on-success-bg dark:text-dark-on-success-bg text-[11px] font-semibold shrink-0">
-                          Ready
-                        </span>
-                      )
-                    }
-                  />
                   {exportPanel}
                 </div>
               )}
             </div>
 
-            <nav
-              id="right-workbench-rail"
-              aria-label="Preview, preflight, and export navigation"
-              className="w-[48px] shrink-0 pl-[2px] pr-[10px] pt-space-2 pb-space-3 flex flex-col items-center justify-between min-h-0"
+            {/* Bottom Folio Identity + Status Footer (mirrors left sidebar Updated footer) */}
+            <div
+              id="right-panel-footer"
+              className="shrink-0 px-space-4 py-space-3 flex items-center"
             >
-              {renderPanelToggleIcons(true)}
-            </nav>
+              <button
+                id="btn-right-folio-status"
+                type="button"
+                onClick={() => {
+                  onEditMetadata();
+                  if (!state.isPinned && !compact) {
+                    onChangeState((prev) => dismissFloatingRightSidebar(prev));
+                  }
+                  if (compact) onCloseCompact();
+                }}
+                title={kind === 'document' ? 'Edit Cover metadata' : 'Edit deck metadata'}
+                className={`${FOCUS_RING} w-full inline-flex items-center justify-between gap-space-2 rounded-sm px-space-1 py-0.5 hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change cursor-pointer min-w-0`}
+              >
+                <span className="font-code text-[12px] leading-4 font-semibold text-light-primary dark:text-dark-primary truncate">
+                  {folioCode}
+                </span>
+                {' '}
+                <StatusBadge status={folioStatus} />
+                <span className="sr-only">
+                  {kind === 'document' ? ' — edit Cover metadata' : ' — edit deck metadata'}
+                </span>
+              </button>
+            </div>
           </div>
+
+          {/* Column 2: Outer-Right Rail (strict full-height boundary via border-l) */}
+          {renderRailColumn(false)}
         </aside>
       )}
     </div>
