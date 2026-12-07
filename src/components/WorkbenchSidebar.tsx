@@ -765,7 +765,7 @@ export function WorkbenchSidebar({
               {effectiveActivePanel === 'search' && (
                 <div
                   data-rail-panel="search"
-                  className="flex-1 min-h-0 px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-3 overflow-y-auto"
+                  className="flex-1 min-h-0 px-space-4 pt-space-3 pb-space-4 flex flex-col gap-space-3 overflow-y-auto"
                 >
                   {groupedOmni.length > 0 ? (
                     groupedOmni.map((group) => (
