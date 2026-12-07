@@ -749,6 +749,7 @@ html[data-theme="irvantri"] .chrome-rail #btn-add-slide {
   --lp-new-ink-hero: var(--is-color-on-brand-primary);
   --lp-new-bg-bar: var(--is-color-brand-primary);
   --lp-new-ink-bar: var(--is-color-on-brand-primary);
+  --lp-outline-hero: color-mix(in oklab, var(--is-color-text-primary) 45%, transparent);
   --lp-focus-hero: var(--is-color-brand-primary);
   --lp-focus-bar: var(--is-color-brand-primary);
 }
