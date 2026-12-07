@@ -644,7 +644,7 @@ export function WorkspaceHome({
           handleImportFiles(e.dataTransfer.files);
         }
       }}
-      className="h-screen overflow-hidden flex flex-col bg-light-canvas text-light-on-canvas dark:bg-dark-canvas dark:text-dark-on-canvas font-body transition-colors duration-state-change ease-state-change relative"
+      className="flex-1 min-h-0 overflow-hidden flex flex-col bg-light-canvas text-light-on-canvas dark:bg-dark-canvas dark:text-dark-on-canvas font-body transition-colors duration-state-change ease-state-change relative"
     >
       <a
         href="#main-workspace"
