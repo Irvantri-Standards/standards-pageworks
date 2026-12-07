@@ -62,7 +62,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 | Platform | Entry file | Capabilities & role | Why we use it | Last verified |
 | --- | --- | --- | --- | --- |
 | Antigravity | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local `npm run check`, PRs, Cloudflare MCP diagnostics | Usage-limit fallback | `2026-12-05` |
-| Claude (Code / Web) | `CLAUDE.md` → `@AGENTS.md` | `PATCH`, `EXEC`, `GH` — local `npm run check`, PRs | Usage-limit fallback | `2026-12-05` |
+| Claude (Code / Web) | `CLAUDE.md` → `@AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local `npm run check`, PRs | Usage-limit fallback | `2026-12-08` |
 | OpenCode (T3 Code) | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local `npm run check` (no pinned `bun@1.4.5` yet), PRs | Usage-limit fallback (Antigravity / Claude) | `2026-12-08` |
 | Gemini (Task: Linux sandbox + GitHub MCP) | `TPL-G01-07` (task instructions) | `GH`, `EXEC`, `WEB` — PRs through GitHub MCP (whole-file writes, no `PATCH`); `npm run check` on Node 22 in its sandbox; never changes R2 paths ([ADR 0021](docs/adr/0021-gemini-task-and-per-platform-instructions.md)) | Non-R2 implementation, triage & review fallback | `2026-12-06` |
 | Google AI Studio (Build) | `TPL-G01-07` (system instruction) | `PATCH`, `PREVIEW` — UI prototyping; no git access: the Owner syncs to a feature branch from the AI Studio UI, then a `GH` platform opens the PR (`ai-studio-pr-handoff`) | Browser-only UI prototyping & fallback | `2026-12-06` |
