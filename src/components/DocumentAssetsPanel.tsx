@@ -825,8 +825,8 @@ export function DocumentAssetsPanel({
           aria-hidden="true"
           className="pointer-events-none invisible absolute left-0 top-0 -z-10 inline-flex items-center gap-0.5 p-0.5 whitespace-nowrap"
         >
-          <span className="min-w-space-11 md:min-w-[26px] inline-flex" />
-          <span className="min-w-space-11 md:min-w-[26px] inline-flex" />
+          <span className="min-w-space-11 md:min-w-[30px] inline-flex" />
+          <span className="min-w-space-11 md:min-w-[30px] inline-flex" />
         </span>
       </div>
 
@@ -1385,7 +1385,7 @@ export function DocumentAssetsPanel({
                             if (isProseSection) onInsertAssets([entry]);
                           }}
                           onKeyDown={(e) => handleAssetButtonKeyDown(e, entry, idx, isSelected)}
-                          className={`${FOCUS_RING} flex-1 min-w-0 text-left flex flex-col gap-0.5 rounded-sm py-0.5 pr-10 md:pr-6`}
+                          className={`${FOCUS_RING} flex-1 min-w-0 text-left flex flex-col gap-0.5 rounded-sm py-0.5`}
                         >
                           <span
                             title={entry.id}
@@ -1404,7 +1404,7 @@ export function DocumentAssetsPanel({
                           </span>
                         </button>
 
-                        <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center">
+                        <div className="shrink-0 flex items-center">
                           <button
                             type="button"
                             disabled={!isProseSection}
