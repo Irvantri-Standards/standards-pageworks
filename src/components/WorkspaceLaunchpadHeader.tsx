@@ -360,11 +360,11 @@ export function WorkspaceLaunchpadHeader({
                 className="invisible block w-full sm:w-auto sm:flex-1 min-w-0 h-12 text-[16px]"
               />
             )}
-            <div className="flex items-center justify-center gap-space-3 md:gap-space-2 shrink-0">
+            <div className="flex w-full flex-col min-[360px]:w-auto min-[360px]:flex-row items-stretch min-[360px]:items-center justify-center gap-space-3 md:gap-space-2 shrink-0">
               <span
                 data-lp-from="new"
                 aria-hidden="true"
-                className="invisible flex-1 sm:flex-initial inline-flex items-center justify-center gap-space-2 h-12 px-space-4 whitespace-nowrap"
+                className="invisible flex-none min-[360px]:flex-1 sm:flex-initial inline-flex items-center justify-center gap-space-2 h-12 px-space-4 whitespace-nowrap"
               >
                 <span className="w-4 h-4 shrink-0" />
                 <span data-lp-label="" className="inline-flex items-center gap-space-2 text-label-lg">
@@ -375,7 +375,7 @@ export function WorkspaceLaunchpadHeader({
               <span
                 data-lp-from="import"
                 aria-hidden="true"
-                className="invisible flex-1 sm:flex-initial inline-flex items-center justify-center gap-space-2 h-12 px-space-4 border border-transparent whitespace-nowrap"
+                className="invisible flex-none min-[360px]:flex-1 sm:flex-initial inline-flex items-center justify-center gap-space-2 h-12 px-space-4 border border-transparent whitespace-nowrap"
               >
                 <span className="w-4 h-4 shrink-0" />
                 <span data-lp-label="" className="text-label-lg">
@@ -427,7 +427,7 @@ export function WorkspaceLaunchpadHeader({
 
         <span className="justify-self-end flex items-center gap-space-2">
           <span data-lp-to="new" className="inline-block w-11 h-11" />
-          <span data-lp-to="import" className="inline-block w-11 h-11" />
+          <span data-lp-to="import" className="hidden min-[480px]:inline-block w-11 h-11" />
           <span data-lp-to="backup" className="hidden sm:inline-block w-11 h-11" />
           <span data-lp-to="theme" className="inline-block w-11 h-11" />
         </span>
@@ -463,7 +463,7 @@ export function WorkspaceLaunchpadHeader({
             ref={bindMorph('search')}
             className="pw-lp-morph pw-lp-field pointer-events-auto flex items-center"
           >
-            <SearchIcon className="pw-lp-field-icon w-5 h-5 absolute left-2.5 sm:left-3 pointer-events-none" />
+            <SearchIcon className="pw-lp-field-icon w-5 h-5 absolute left-2.5 sm:left-3 pointer-events-none hidden min-[480px]:block" />
             <input
               ref={searchInputRef}
               id="library-search"
@@ -473,7 +473,7 @@ export function WorkspaceLaunchpadHeader({
               placeholder="Search folios"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full h-full pl-9 sm:pl-10 pr-space-2 sm:pr-16 bg-transparent border-0 rounded-[inherit] text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted"
+              className="w-full h-full pl-space-3 min-[480px]:pl-9 sm:pl-10 pr-space-2 sm:pr-16 bg-transparent border-0 rounded-[inherit] text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted"
             />
             <kbd
               aria-hidden="true"
