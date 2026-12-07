@@ -1,0 +1,16 @@
+{
+  "$comment": "Shrinking baseline for T3 (theme-contrast-pairs, PW-INSP-20261207-F09 / B02 v2.3.0 §5.7). Pre-existing failures cannot regress below floorRatio; count shrinks to 0 as R1.4 and token contrast fixes merge.",
+  "total": 2,
+  "entries": {
+    "dark:--lp-outline-hero/--lp-bg-hero": {
+      "minRequired": 3,
+      "floorRatio": 1.2,
+      "finding": "PW-INSP-20261207-F09"
+    },
+    "irvantri:--lp-quiet-bar/--lp-bg-bar": {
+      "minRequired": 4.5,
+      "floorRatio": 4.0,
+      "finding": "Pre-existing Irvantri sticky bar quiet ink on tint surface"
+    }
+  }
+}
