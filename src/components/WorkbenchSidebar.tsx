@@ -772,7 +772,7 @@ export function WorkbenchSidebar({
                       <div
                         key={group.id}
                         data-omni-group={group.id}
-                        className="flex flex-col gap-space-1.5"
+                        className="flex flex-col gap-space-1"
                       >
                         <div className="px-0 pb-0.5 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                           {group.label}
@@ -796,7 +796,7 @@ export function WorkbenchSidebar({
                               }
                               if (compact && !item.targetPanel) onCloseCompact();
                             }}
-                            className={`${FOCUS_RING} w-full text-left px-space-2.5 py-space-2 rounded-sm hover:bg-light-control dark:hover:bg-dark-control transition-colors duration-state-change cursor-pointer ${
+                            className={`${FOCUS_RING} w-full text-left px-space-3 py-space-2 rounded-sm hover:bg-light-control dark:hover:bg-dark-control transition-colors duration-state-change cursor-pointer ${
                               group.id === 'actions'
                                 ? 'flex items-center justify-between gap-space-2'
                                 : 'flex flex-col gap-0.5'
@@ -882,7 +882,7 @@ export function WorkbenchSidebar({
                   <PanelHeader title={kind === 'document' ? 'Document' : 'Deck'} />
 
                   <div className="flex-1 min-h-0 px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-3 overflow-y-auto">
-                    <div className="flex flex-col gap-space-1.5">
+                    <div className="flex flex-col gap-space-1">
                       <div className="font-headline text-[16px] leading-[22px] font-semibold text-light-deep dark:text-dark-deep">
                         {metadata.title}
                       </div>
