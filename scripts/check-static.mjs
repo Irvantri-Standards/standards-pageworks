@@ -16,7 +16,13 @@
  *      `§N` references resolve, ADR index complete; invalid Tailwind utility guard
  *  10. (Optional `--check-dist`) Gzipped JS budgets: the initial entry (scripts and modulepreloads in
  *      `dist/index.html`) <= 150 kB in total; every lazily loaded chunk <= 200 kB
- *  11. Retired UI nomenclature guard (GLOSSARY.md): no retired UI strings in non-test `src/` files
+ *  11. Retired UI nomenclature guard (GLOSSARY.md): zero retired UI strings + T6 shrinking baseline
+ *  12. (Optional `--check-dist`) Gzipped JS budgets & dist/build-info.json validation
+ *  13. Inspection convergence gates (#121):
+ *      - T1 (`token-aware-spacing`): every `*-space-*` utility in `src/` resolves to `--spacing-space-*` in `src/index.css`
+ *      - T2 (`grid-4px-ratchet`): off-4px spacing utilities bounded by `scripts/baselines/grid-spacing.json`
+ *      - T3 (`theme-contrast-pairs`): Light/Irvantri/Dark CSS token pairs bounded by `scripts/baselines/theme-contrast.json`
+ *      - T6 (`retired-nomenclature-ext`): active UI copy drift bounded by `scripts/baselines/retired-nomenclature.json`
  */
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -128,6 +134,74 @@ const RETIRED_UI_REGEX = new RegExp(
   'g'
 );
 
+// T1, T2, T6 regexes & helpers (G03 §5.10 / H01 §5.6.1 / #121)
+const indexCssText = fs.readFileSync(path.join(ROOT, 'src', 'index.css'), 'utf8');
+const DEFINED_SPACE_TOKENS = new Set(
+  [...indexCssText.matchAll(/--spacing-(space-[\w.-]+)\s*:/g)].map((m) => m[1])
+);
+if (DEFINED_SPACE_TOKENS.size === 0) {
+  failures.push('[T1/spacing-token] failed to extract --spacing-space-* tokens from src/index.css');
+}
+const SPACE_TOKEN_UTIL_RE =
+  /(?:^|[\s'"`:])-?(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y|w|h|min-w|min-h|max-w|max-h|top|right|bottom|left|inset|inset-x|inset-y)-(space-[\w.]+)(?![A-Za-z0-9_.-])/g;
+const OFF_GRID_4PX_RE =
+  /(?:^|[\s'"`:])-?(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y)-(?:0\.5|1\.5|2\.5|3\.5|\[(\d+)px\])(?![A-Za-z0-9_.-])/g;
+
+const RETIRED_UI_TERMS_T6 = [
+  '16:9 Deck',
+  'A4 Document',
+  'Cover and metadata',
+  'Clauses & Tables',
+  'Insert Table',
+  'Open Export',
+  'Cross-ref',
+  'Landscape table ({landscape})',
+];
+const RETIRED_T6_REGEX = new RegExp(
+  `(?<![A-Za-z0-9_])(${RETIRED_UI_TERMS_T6.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-z0-9_])`,
+  'g'
+);
+const RETIRED_T6_FRONT_BACK_JSX_RE = />\s*(Front|Back)\s*</g;
+const RETIRED_T6_FRONT_BACK_TERNARY_RE = /(?:\?|:)\s*['"](Front|Back)['"]/g;
+
+let t1SpacingErrors = 0;
+let t2OffGridTotal = 0;
+const t2OffGridByFile = {};
+let t6NomenclatureTotal = 0;
+const t6NomenclatureByFile = {};
+
+function verifyShrinkingRatchet({ checkTag, baselineRelPath, currentTotal, currentByFile, failureList }) {
+  const fullPath = path.join(ROOT, baselineRelPath);
+  if (!fs.existsSync(fullPath)) {
+    failureList.push(`[${checkTag}] missing baseline file: ${baselineRelPath}`);
+    return null;
+  }
+  let baseline;
+  try {
+    baseline = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  } catch (err) {
+    failureList.push(`[${checkTag}] invalid baseline JSON (${baselineRelPath}): ${err instanceof Error ? err.message : String(err)}`);
+    return null;
+  }
+  if (typeof baseline?.total !== 'number' || !baseline?.byFile || typeof baseline.byFile !== 'object') {
+    failureList.push(`[${checkTag}] baseline ${baselineRelPath} must contain numeric "total" and object "byFile"`);
+    return null;
+  }
+  if (currentTotal > baseline.total) {
+    failureList.push(`[${checkTag}] total ${currentTotal} exceeds baseline ${baseline.total} in ${baselineRelPath}`);
+  }
+  for (const [filePath, count] of Object.entries(currentByFile)) {
+    const allowed = baseline.byFile[filePath] ?? 0;
+    if (count > allowed) {
+      failureList.push(`[${checkTag}] ${filePath}: ${count} violation(s) exceeds baseline ${allowed} in ${baselineRelPath}`);
+    }
+  }
+  if (currentTotal < baseline.total) {
+    console.log(`  [info] ${checkTag}: count shrank from ${baseline.total} to ${currentTotal}; tighten ${baselineRelPath}.`);
+  }
+  return baseline;
+}
+
 function isInsideStringOnLine(line, idx) {
   for (const q of ["'", '"', '`']) {
     let before = 0;
@@ -229,7 +303,7 @@ for (const file of allSrcFiles) {
     }
   }
 
-  // 11. Retired UI Nomenclature Guard (GLOSSARY.md)
+  // 11. Retired UI Nomenclature Guard (GLOSSARY.md) + T1 / T2 / T6 source checks
   if (!isTest) {
     const codeText = maskCommentsPreserveLines(source);
     let nm;
@@ -238,6 +312,43 @@ for (const file of allSrcFiles) {
       retiredNomenclatureCount++;
       const line = lineNumberAt(codeText, nm.index);
       failures.push(`[nomenclature] ${r}:${line} uses retired UI term "${nm[1]}" (see GLOSSARY.md)`);
+    }
+
+    // T1: every *-space-* utility in src/ must exist in src/index.css @theme inline
+    let sm;
+    SPACE_TOKEN_UTIL_RE.lastIndex = 0;
+    while ((sm = SPACE_TOKEN_UTIL_RE.exec(codeText)) !== null) {
+      if (!DEFINED_SPACE_TOKENS.has(sm[1])) {
+        t1SpacingErrors++;
+        const line = lineNumberAt(codeText, sm.index);
+        failures.push(
+          `[T1/spacing-token] ${r}:${line} uses undefined spacing utility "${sm[0].trim()}" (missing --spacing-${sm[1]} in src/index.css)`
+        );
+      }
+    }
+
+    // T2: off-4px spacing utilities tracked by shrinking baseline
+    let gm;
+    let fileT2 = 0;
+    OFF_GRID_4PX_RE.lastIndex = 0;
+    while ((gm = OFF_GRID_4PX_RE.exec(codeText)) !== null) {
+      if (gm[1] !== undefined && Number(gm[1]) % 4 === 0) continue;
+      fileT2++;
+    }
+    if (fileT2 > 0) {
+      t2OffGridByFile[r] = fileT2;
+      t2OffGridTotal += fileT2;
+    }
+
+    // T6: extended retired nomenclature & Front/Back section labels tracked by shrinking baseline
+    let fileT6 = 0;
+    for (const re of [RETIRED_T6_REGEX, RETIRED_T6_FRONT_BACK_JSX_RE, RETIRED_T6_FRONT_BACK_TERNARY_RE]) {
+      re.lastIndex = 0;
+      while (re.exec(codeText) !== null) fileT6++;
+    }
+    if (fileT6 > 0) {
+      t6NomenclatureByFile[r] = fileT6;
+      t6NomenclatureTotal += fileT6;
     }
   }
 }
@@ -496,6 +607,171 @@ let docParityIssues = 0;
   }
 }
 
+// 13. T2 (`grid-4px-ratchet`), T3 (`theme-contrast-pairs`), T6 (`retired-nomenclature-ext`)
+const t2Baseline = verifyShrinkingRatchet({
+  checkTag: 'T2/grid-4px',
+  baselineRelPath: 'scripts/baselines/grid-spacing.json',
+  currentTotal: t2OffGridTotal,
+  currentByFile: t2OffGridByFile,
+  failureList: failures,
+});
+const t6Baseline = verifyShrinkingRatchet({
+  checkTag: 'T6/nomenclature-ratchet',
+  baselineRelPath: 'scripts/baselines/retired-nomenclature.json',
+  currentTotal: t6NomenclatureTotal,
+  currentByFile: t6NomenclatureByFile,
+  failureList: failures,
+});
+
+function extractCssVarBlock(cssText, blockRe) {
+  const m = cssText.match(blockRe);
+  if (!m) return {};
+  const vars = {};
+  for (const vm of m[1].matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+    vars[vm[1].trim()] = vm[2].trim();
+  }
+  return vars;
+}
+
+function resolveCssColor(val, vars, bgRgb, depth = 0) {
+  if (depth > 8 || !val) return null;
+  const trimmed = val.trim();
+  const hex = trimmed.match(/^#([0-9a-f]{6})$/i);
+  if (hex) {
+    const s = hex[1];
+    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+  }
+  const varRef = trimmed.match(/^var\((--[a-z0-9-]+)\)$/i);
+  if (varRef) return resolveCssColor(vars[varRef[1]], vars, bgRgb, depth + 1);
+  const cm = trimmed.match(/^color-mix\(\s*in\s+\w+\s*,\s*(.+?)\s+(\d+(?:\.\d+)?)%\s*,\s*transparent\s*\)$/i);
+  if (cm && bgRgb) {
+    const fg = resolveCssColor(cm[1], vars, bgRgb, depth + 1);
+    if (!fg) return null;
+    const a = Number(cm[2]) / 100;
+    return [
+      Math.round(fg[0] * a + bgRgb[0] * (1 - a)),
+      Math.round(fg[1] * a + bgRgb[1] * (1 - a)),
+      Math.round(fg[2] * a + bgRgb[2] * (1 - a)),
+    ];
+  }
+  return null;
+}
+
+function contrastRatio(rgb1, rgb2) {
+  const relLum = (rgb) => {
+    const [r, g, b] = rgb.map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const l1 = relLum(rgb1);
+  const l2 = relLum(rgb2);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+let t3CheckedPairs = 0;
+let t3Failures = 0;
+{
+  const tokensCssPath = path.join(ROOT, 'src', 'styles', 'irvantri-tokens.css');
+  const tokensCssText = fs.readFileSync(tokensCssPath, 'utf8');
+  const rootVars = extractCssVarBlock(tokensCssText, /:root\s*\{([\s\S]*?)\n\}/);
+  const irvantriVars = { ...rootVars, ...extractCssVarBlock(tokensCssText, /\[data-theme="irvantri"\]\s*\{([\s\S]*?)\n\}/) };
+  const darkVars = { ...rootVars, ...extractCssVarBlock(tokensCssText, /\[data-theme="dark"\]\s*\{([\s\S]*?)\n\}/) };
+
+  const lpBase = extractCssVarBlock(indexCssText, /\.pw-lp\s*\{([\s\S]*?)\n\}/);
+  const lpIrvantri = { ...lpBase, ...extractCssVarBlock(indexCssText, /html\[data-theme="irvantri"\]\s+\.pw-lp\s*\{([\s\S]*?)\n\}/) };
+  const lpDark = { ...lpBase, ...extractCssVarBlock(indexCssText, /\.dark\s+\.pw-lp\s*\{([\s\S]*?)\n\}/) };
+
+  const themeMaps = {
+    light: { ...rootVars, ...lpBase },
+    irvantri: { ...irvantriVars, ...lpIrvantri },
+    dark: { ...darkVars, ...lpDark },
+  };
+  const contrastPairs = [
+    ['--is-color-text-primary', '--is-color-bg-canvas', 4.5],
+    ['--is-color-text-primary', '--is-color-bg-surface', 4.5],
+    ['--is-color-text-primary', '--is-color-bg-muted', 4.5],
+    ['--is-color-text-muted', '--is-color-bg-canvas', 4.5],
+    ['--is-color-text-muted', '--is-color-bg-surface', 4.5],
+    ['--is-color-text-muted', '--is-color-bg-muted', 4.5],
+    ['--is-color-on-brand-primary', '--is-color-brand-primary', 4.5],
+    ['--is-color-on-bg-control', '--is-color-bg-control', 4.5],
+    ['--is-color-on-bg-tint-strong', '--is-color-bg-tint-strong', 4.5],
+    ['--is-color-on-status-informative-bg', '--is-color-status-informative-bg', 4.5],
+    ['--is-color-on-status-success-bg', '--is-color-status-success-bg', 4.5],
+    ['--is-color-on-status-warning-bg', '--is-color-status-warning-bg', 4.5],
+    ['--is-color-on-status-danger-bg', '--is-color-status-danger-bg', 4.5],
+    ['--is-color-on-status-neutral-bg', '--is-color-status-neutral-bg', 4.5],
+    ['--is-button-primary-text', '--is-button-primary-bg', 4.5],
+    ['--is-button-secondary-text', '--is-button-secondary-bg', 4.5],
+    ['--is-button-secondary-border', '--is-button-secondary-bg', 3.0],
+    ['--is-input-border', '--is-input-bg', 3.0],
+    ['--is-focus-ring-color', '--is-color-bg-surface', 3.0],
+    ['--lp-ink-hero', '--lp-bg-hero', 4.5],
+    ['--lp-quiet-hero', '--lp-bg-hero', 4.5],
+    ['--lp-ink-bar', '--lp-bg-bar', 4.5],
+    ['--lp-quiet-bar', '--lp-bg-bar', 4.5],
+    ['--lp-new-ink-hero', '--lp-new-bg-hero', 4.5],
+    ['--lp-new-ink-bar', '--lp-new-bg-bar', 4.5],
+    ['--lp-outline-hero', '--lp-bg-hero', 3.0],
+  ];
+
+  const t3BaselinePath = path.join(ROOT, 'scripts', 'baselines', 'theme-contrast.json');
+  let t3Baseline = { total: 0, entries: {} };
+  if (!fs.existsSync(t3BaselinePath)) {
+    failures.push('[T3/theme-contrast] missing baseline file: scripts/baselines/theme-contrast.json');
+  } else {
+    try {
+      t3Baseline = JSON.parse(fs.readFileSync(t3BaselinePath, 'utf8'));
+    } catch (err) {
+      failures.push(`[T3/theme-contrast] invalid theme-contrast.json: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+
+  const failingKeys = [];
+  for (const [themeName, vars] of Object.entries(themeMaps)) {
+    for (const [fg, bg, minRatio] of contrastPairs) {
+      t3CheckedPairs++;
+      const bgRgb = resolveCssColor(vars[bg], vars, null);
+      const fgRgb = resolveCssColor(vars[fg], vars, bgRgb);
+      if (!bgRgb || !fgRgb) {
+        t3Failures++;
+        failures.push(`[T3/theme-contrast] ${themeName}: unable to resolve ${fg} or ${bg}`);
+        continue;
+      }
+      const ratio = contrastRatio(fgRgb, bgRgb);
+      if (ratio < minRatio) {
+        const key = `${themeName}:${fg}/${bg}`;
+        failingKeys.push(key);
+        const baselineEntry = t3Baseline?.entries?.[key];
+        if (!baselineEntry) {
+          t3Failures++;
+          failures.push(
+            `[T3/theme-contrast] ${key} contrast ${ratio.toFixed(2)}:1 < ${minRatio.toFixed(1)}:1`
+          );
+        } else if (ratio < baselineEntry.floorRatio) {
+          t3Failures++;
+          failures.push(
+            `[T3/theme-contrast] ${key} regressed to ${ratio.toFixed(2)}:1 < floor ${baselineEntry.floorRatio.toFixed(2)}:1`
+          );
+        }
+      }
+    }
+  }
+  if (typeof t3Baseline?.total === 'number' && failingKeys.length > t3Baseline.total) {
+    t3Failures++;
+    failures.push(
+      `[T3/theme-contrast] failing pair count ${failingKeys.length} exceeds baseline ${t3Baseline.total}`
+    );
+  }
+  if (typeof t3Baseline?.total === 'number' && failingKeys.length < t3Baseline.total) {
+    console.log(
+      `  [info] T3/theme-contrast: failing pairs shrank from ${t3Baseline.total} to ${failingKeys.length}; tighten scripts/baselines/theme-contrast.json.`
+    );
+  }
+}
+
 // 12. Optional gzipped JS budgets (#47): initial entry in total, each lazy chunk on its own
 let checkedChunks = 0;
 let entryGzipBytes = 0;
@@ -562,6 +838,10 @@ console.log(`Static lazy-module errors: ${forbiddenStaticImportCount}`);
 console.log(`Metadata, shims & skills : checked (${repoSkillCount} repo skill(s))`);
 console.log(`Doc references & CSS     : ${docParityIssues === 0 ? 'OK' : `${docParityIssues} issue(s)`}`);
 console.log(`Retired UI nomenclature  : ${retiredNomenclatureCount}`);
+console.log(`T1 spacing tokens        : ${t1SpacingErrors === 0 ? `OK (${DEFINED_SPACE_TOKENS.size} tokens)` : `${t1SpacingErrors} error(s)`}`);
+console.log(`T2 off-4px grid ratchet  : ${t2OffGridTotal} (baseline ${t2Baseline?.total ?? '?'})`);
+console.log(`T3 theme contrast pairs  : ${t3CheckedPairs} checked (${t3Failures === 0 ? 'OK' : `${t3Failures} regression(s)`})`);
+console.log(`T6 nomenclature ratchet  : ${t6NomenclatureTotal} (baseline ${t6Baseline?.total ?? '?'})`);
 if (CHECK_DIST) {
   console.log(`Dist JS (gzipped)        : entry ${(entryGzipBytes / 1024).toFixed(1)} kB; ${checkedChunks} chunk(s) checked`);
 }
