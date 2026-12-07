@@ -1,6 +1,6 @@
 ---
 template: TPL-G03-01
-governed_by: G03 (v0.1)
+governed_by: G03 (v1.0)
 inspection_id: "PW-INSP-20261207-01"
 activity: Inspection
 subject_type: Product
@@ -14,7 +14,7 @@ approver: Hary Irfantri
 cadence: annually
 next_review: "2027-12-07"
 release_recommendation: Blocked
-draft_pilot: true
+draft_pilot: false
 ---
 
 # Standards Pageworks Website-Wide UI & UX — Inspection Report
@@ -34,9 +34,9 @@ draft_pilot: true
 | **Inspector** | Antigravity |
 | **Inspection Reviewer** | Hary Irfantri |
 | **Approver** | Hary Irfantri |
-| **Inspection cadence** | `annually` (proposed; formal `AGENTS.md` Conformance declaration pending `G03 v1.0.0` promotion) |
-| **Next review** | `2027-12-07` (or event-driven upon `G03 v1.0.0` promotion / `Blocking` closure) |
-| **Draft pilot** | `true — informative draft pilot under G03 (v0.1.0) per A01 (v3.0.0) §5.4.2; measurements preserved verbatim from initial 2026-12-07 inspection` |
+| **Inspection cadence** | `annually` (declared in `AGENTS.md` Conformance block; registered in `standards-design/tools/product-inspections.json`) |
+| **Next review** | `2027-12-07` (or event-driven upon closure of remaining `Blocking` finding `F02`) |
+| **Draft pilot** | `false — conforming baseline under G03 (v1.0.0); initial measurements preserved from 2026-12-07 commit 4bc3100 with F01 (#123), F10 (#125), and T1–T6 (#130) recorded` |
 | **Scope in** | All 40 files in `src/components/`, [`src/App.tsx`](../../src/App.tsx), [`index.html`](../../index.html), [`src/index.css`](../../src/index.css), [`src/styles/irvantri-tokens.css`](../../src/styles/irvantri-tokens.css), and [`src/utils/responsiveControl.ts`](../../src/utils/responsiveControl.ts) across `1440×900`, `768×1024`, `390×844`, and `320×640` viewports and `Light`, `Irvantri`, and `Dark` themes |
 | **Scope out** | Automated backend/worker deploy configuration, external Cloudflare runtime logs, pure utility unit logic unrelated to rendered chrome, and live external assistive-technology user testing (screen-reader spot checks remain tracked per `H01 §5.8.1`) |
 
@@ -49,13 +49,13 @@ draft_pilot: true
 * **Tools and versions:** Live multi-viewport Chromium DOM/computed-style inspection and static source inspection against commit `4bc3100`. *(Note: restructuring into `TPL-G03-01` consumed all 2026-12-07 measurements verbatim with zero re-measurement.)*
 * **Sampling strategy and limitations:** Exhaustive over `src/components/` source and key interactive states; does **not** constitute a whole-site `WCAG 2.2 AA` conformance claim (`WCAG-EM`), and no real external end users or live screen-reader assistive-technology user sessions were conducted during this inspection.
 * **Evaluator expertise:** UI/UX design-system conformance, responsive layout inspection, and WCAG 2.2 AA accessibility evaluation conducted by AI Inspector (`Antigravity`), subject to Repository Owner (`Hary Irfantri`) review and sign-off.
-* **Profile clauses marked N/A:** None — `standards-pageworks` is in the `Repository-Backed` and `Deployed-App` profiles; all `G03` inspection clauses apply upon `v1.0.0` promotion.
+* **Profile clauses marked N/A:** None — `standards-pageworks` is in the `Repository-Backed` and `Deployed-App` profiles; all `G03 (v1.0.0)` inspection clauses apply.
 
 ## 3. Criteria Catalog
 
 | Criterion source | Version | Normative status | Scope of application |
 | :--- | :--- | :--- | :--- |
-| `A04` | `v1.2.1` | `Approved` | Non-conformity severity (`§5.2.1`), closure evidence (`§5.2.3`), waivers (`§5.4`) |
+| `A04` | `v1.3.0` | `Approved` | Non-conformity severity (`§5.2.1`), closure evidence (`§5.2.3`), waivers (`§5.4`), periodic vs. newly introduced `Major` gating (`§5.4.1`) |
 | `B02` | `v2.3.0` | `Approved` | Color tokens, semantic pairings, Dark surface contrast rules (`§5.7`) |
 | `B04` | `v1.3.0` | `Approved` | `4 px` spacing grid (`§5.1.1`), control height tiers (`§5.1.4`), `12 px` compact separation (`§5.1.5`), corner radii & elevation (`§5.2.1`–`§5.2.3`) |
 | `C02` | `v1.4.0` | `Approved` | Controlled terminology and prohibited/retired UI terms (`§5.5`) |
@@ -65,13 +65,13 @@ draft_pilot: true
 | `D04` | `v2.0.0` | `Approved` | Accessibility targets, compact spacing (`§5.1.3`), solid 2 px focus indicators (`§5.2.1`–`§5.2.4`) |
 | `G01` | `v2.0.0` | `Approved` | One-concern PR workflow, Risk Classes `R0`–`R2`, branch naming (`§5.5`) |
 | `H01` | `v2.0.0` | `Approved` | PR-blocking CI checks (`§5.6.1`), manual keyboard/screen-reader spot checks (`§5.8.1`) |
-| `G03` | `v0.1.0` | `Informative (Draft Pilot)` | Cross-product inspection method, finding schema, and release matrix (`A01 §5.4.2`) |
+| `G03` | `v1.0.0` | `Approved` | Cross-product inspection method, finding schema, automation convergence (`§5.10`), and release matrix (`§5.11.4`) |
 | `DESIGN.md` | repo `4bc3100` | `Subject-local` | Pageworks sidebar parity (`§4`), monospace boundary (`§2`), popover spacing (`§4`), Finalized UI Areas (`§5`) |
 | `ARCHITECTURE.md` | repo `4bc3100` | `Subject-local` | Protected Working Areas (`§5`) |
 | `GLOSSARY.md` | repo `4bc3100` | `Subject-local` | Canonical Folio/Figure nomenclature (`§1`, `§4`, `§5`) |
 | `WCAG 2.2 AA` | `2023-10-05` | `External` | `1.4.10` Reflow (exempts content requiring 2D layout such as print sheets/tables) & `2.5.8` Target Size (Minimum `24×24 px`, exempting inline & spaced targets); Irvantri `D02`/`B04`/`D03` impose stricter zero-overflow and `30/36/44 px` rules |
 
-> Cite Standards Design rules as `[CODE] (vMAJOR.MINOR.ERRATA) §[Clause]` (`A02 §5.7.2`). `G03 (v0.1.0)` is `Draft` and is cited solely as an informative draft pilot (`A01 §5.4.2`).
+> Cite Standards Design rules as `[CODE] (vMAJOR.MINOR.ERRATA) §[Clause]` (`A02 §5.7.2`). Both `G03 (v1.0.0)` and `A04 (v1.3.0)` are `Approved`.
 
 ## 4. Summary
 
@@ -100,7 +100,7 @@ The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irv
 
 **Release / promotion recommendation:** `Blocked`
 
-> Derived from `G03 §5.11.4`: three open unwaived `Blocking` findings (`PW-INSP-20261207-F01`, `PW-INSP-20261207-F02`, and `PW-INSP-20261207-F10`) hold release status at `Blocked` until closed or waived (`A04 §5.4`).
+> Derived from `G03 §5.11.4`: one remaining open unwaived `Blocking` finding (`PW-INSP-20261207-F02`; `PW-INSP-20261207-F01` closed via `#123` and `PW-INSP-20261207-F10` closed via `#125`) holds release status at `Blocked` until closed or waived (`A04 §5.4`).
 
 ## 5. Findings
 
@@ -120,12 +120,12 @@ The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irv
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Hary Irfantri |
 | **Due Date** | `2026-12-28` |
-| **Status** | `Open` |
+| **Status** | `Closed` |
 | **Inspection ID & Scope Reference** | `PW-INSP-20261207-01` — `src/components/` & `src/index.css` spacing token audit |
 | **Protected / Finalized Area** | `No` |
-| **Remediation PR** | `R1.1` (`—`) |
-| **Closure Evidence** | `—` |
-| **Automation Gap** | `Yes — check T1 (token-aware spacing utility resolution), workflow verify` |
+| **Remediation PR** | `R1.1 (#123, merged 2026-12-07)` |
+| **Closure Evidence** | `Zero unresolved *-space-* utilities in src/ (PR #123 verified FRACTIONAL_SPACE_HITS=0 and emitted dist CSS; T1 check active at zero baseline via #130)` |
+| **Automation Gap** | `Yes — check T1 (token-aware spacing utility resolution), workflow verify (Active via #130)` |
 
 **Observed behavior.** `src/index.css` `@theme inline` defines only integer tokens `--spacing-space-{1,2,3,4,5,6,8,11,12,16}`. Fractional classes `gap-space-1.5` and `px-space-2.5` generate no Tailwind v4 utility rules, leaving Omnisearch result text flush against hover fills with zero vertical spacing between rows.
 
@@ -435,12 +435,12 @@ The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irv
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Hary Irfantri |
 | **Due Date** | `2026-12-28` |
-| **Status** | `Open` |
+| **Status** | `Closed` |
 | **Inspection ID & Scope Reference** | `PW-INSP-20261207-01` — Keyboard & ARIA accessibility audit |
 | **Protected / Finalized Area** | `No` |
-| **Remediation PR** | `R3.2` (`—`) |
-| **Closure Evidence** | `—` |
-| **Automation Gap** | `Yes — check T5 (dialog Tab focus-trap & return-focus assertion), workflow e2e` |
+| **Remediation PR** | `R3.2 (#125, merged 2026-12-07)` |
+| **Closure Evidence** | `All 8 PresentationEditor labels wired with unique htmlFor/id, AssetInspectDialog migrated to native <dialog>.showModal() (T5 active via #130: 7 Tab stops + Escape focus restore), and inline rename inputs use solid 2px FOCUS_RING (0 focus:outline-none hits)` |
+| **Automation Gap** | `Yes — check T5 (dialog Tab focus-trap & return-focus assertion), workflow e2e (Active via #130)` |
 
 **Observed behavior.** (1) All 8 inputs/textareas in `PresentationEditor` (`Title`, `Identifier`, `Owner`, `Version`, `Issue date`, `Footer attribution`, `Body`, `Speaker notes`) have `<label>` elements lacking `htmlFor` and inputs lacking `id` / `aria-label`; (2) `AssetInspectDialog` uses `<div role="dialog" aria-modal="true">` without a Tab focus trap, letting Tab focus escape behind the backdrop; (3) inline figure rename inputs apply `focus:outline-none` without a 2 px focus-ring replacement.
 
@@ -732,12 +732,12 @@ Execute changes as fourteen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), ver
 
 | Finding ID | Machine-detectable | Proposed check ID | Target workflow | Pass/fail criterion | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `PW-INSP-20261207-F01` | `Yes` | `T1` (`token-aware-spacing`) | `verify` (`scripts/check-static.mjs`) | Fails on any `gap-space-*` / `px-space-*` utility in `src/` missing a matching `--spacing-space-*` token in `src/index.css` (zero baseline) | `Proposed` |
-| `PW-INSP-20261207-F14` | `Yes (pre-existing baseline)` | `T2` (`grid-4px-ratchet`) | `verify` (`standards-pageworks/scripts/baselines/grid-spacing.json`) | Fails if off-`4 px` grid count exceeds `standards-pageworks/scripts/baselines/grid-spacing.json` (shrinking ratchet only) | `Proposed` |
-| `PW-INSP-20261207-F09` | `Yes` | `T3` (`theme-contrast-pairs`) | `verify` (`scripts/check-static.mjs`) | Fails if declared Light / Irvantri / Dark token pairs breach `B02` minimum contrast ratios (baseline only if pre-existing violations exist) | `Proposed` |
-| `PW-INSP-20261207-F02`, `F03`, `F05`, `F07` | `Yes (viewport & control sweep)` | `T4` (`compact-320-reflow`) | `e2e` (`scripts/e2e/verify-pageworks.mjs`) | Fails on `320×640` overflow or clipped primary control outside WCAG 2.2 `1.4.10` two-dimensional sheet/scroll exceptions | `Proposed` |
-| `PW-INSP-20261207-F10` | `Yes (dialog trap + axe)` | `T5` (`dialog-focus-trap`) | `e2e` (`scripts/e2e/verify-pageworks.mjs`) | Fails if `Tab` escapes open `AssetInspectDialog` or closing does not return focus to trigger (zero baseline) | `Proposed` |
-| `PW-INSP-20261207-F15` | `Yes` | `T6` (`retired-nomenclature-ext`) | `verify` (`scripts/check-static.mjs`) | Fails on `§4B` retired UI strings in non-test `src/` files | `Proposed` |
+| `PW-INSP-20261207-F01` | `Yes` | `T1` (`token-aware-spacing`) | `verify` (`scripts/check-static.mjs`) | Fails on any `*-space-*` utility in `src/` missing a matching `--spacing-space-*` token in `src/index.css` (zero baseline) | `Active (#130)` |
+| `PW-INSP-20261207-F14` | `Yes (pre-existing baseline)` | `T2` (`grid-4px-ratchet`) | `verify` (`scripts/baselines/grid-spacing.json`) | Fails if off-`4 px` grid count exceeds `scripts/baselines/grid-spacing.json` (`272`, shrinking ratchet only) | `Active (#130)` |
+| `PW-INSP-20261207-F09` | `Yes` | `T3` (`theme-contrast-pairs`) | `verify` (`scripts/check-static.mjs`) | Fails if declared Light / Irvantri / Dark token pairs breach `B02` minimum contrast ratios (`scripts/baselines/theme-contrast.json`, `2` grandfathered entries, shrinking ratchet) | `Active (#130)` |
+| `PW-INSP-20261207-F02`, `F03`, `F05`, `F07` | `Yes (viewport & control sweep)` | `T4` (`compact-320-reflow`) | `e2e` (`scripts/e2e/verify-pageworks.mjs`) | Fails on `320×640` overflow or clipped primary control outside WCAG 2.2 `1.4.10` two-dimensional sheet/scroll exceptions | `Active (#130)` |
+| `PW-INSP-20261207-F10` | `Yes (dialog trap + axe)` | `T5` (`dialog-focus-trap`) | `e2e` (`scripts/e2e/verify-pageworks.mjs`) | Fails if focus escapes open `AssetInspectDialog` onto page DOM or `Escape` does not return focus to trigger (zero baseline) | `Active (#130)` |
+| `PW-INSP-20261207-F15` | `Yes` | `T6` (`retired-nomenclature-ext`) | `verify` (`scripts/check-static.mjs`) | Fails if `§4B` retired UI strings in non-test `src/` exceed `scripts/baselines/retired-nomenclature.json` (`18`, shrinking ratchet) | `Active (#130)` |
 | `PW-INSP-20261207-F04`, `F06`, `F08`, `F11`, `F12`, `F13`, `O01`–`O09` | `No — subjective visual layout, hover probe logic, or qualitative UX polish` | `—` | `—` | Verified through one-concern PR review and `H01 §5.8.1` manual spot checks | `—` |
 
 > Under the Repository-Backed Profile, the target workflow SHALL be a `PR`-blocking workflow and never a scheduled job (`G03 §5.10.3`, `H01 §5.6.1`). Where pre-existing violations exist, new checks ship with a shrinking baseline or ratchet (`G03 §5.10.5`).
@@ -746,7 +746,7 @@ Execute changes as fourteen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), ver
 
 | Finding ID | Status | Closed on | Closure evidence | Confirmed by |
 | :--- | :--- | :--- | :--- | :--- |
-| `PW-INSP-20261207-F01` | `Open` | `—` | `—` | `—` |
+| `PW-INSP-20261207-F01` | `Closed` | `2026-12-07` | `Zero unresolved *-space-* utilities in src/ (PR #123; T1 zero-baseline gate active via #130)` | `Hary Irfantri (PR #123 merge approval)` |
 | `PW-INSP-20261207-F02` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-F03` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-F04` | `Open` | `—` | `—` | `—` |
@@ -755,7 +755,7 @@ Execute changes as fourteen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), ver
 | `PW-INSP-20261207-F07` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-F08` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-F09` | `Open` | `—` | `—` | `—` |
-| `PW-INSP-20261207-F10` | `Open` | `—` | `—` | `—` |
+| `PW-INSP-20261207-F10` | `Closed` | `2026-12-07` | `All 8 deck labels associated, AssetInspectDialog native <dialog>.showModal() focus trap (T5 active via #130), and solid 2px FOCUS_RING on inline rename inputs (PR #125)` | `Hary Irfantri (PR #125 merge approval)` |
 | `PW-INSP-20261207-F11` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-F12` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-F13` | `Open` | `—` | `—` | `—` |
@@ -775,4 +775,4 @@ Execute changes as fourteen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), ver
 
 ## 10. Review Date
 
-**Next review:** `2027-12-07` — annual scheduled cadence (or earlier upon `G03 v1.0.0` baseline flip / closure of all `Blocking` findings `F01`, `F02`, `F10`).
+**Next review:** `2027-12-07` — annual scheduled cadence (or earlier upon closure of remaining `Blocking` finding `F02`).

@@ -2,7 +2,7 @@
 
 **Standards Pageworks** is an offline-first React + TypeScript authoring workspace for controlled A4 formal documents (`Formal Document`) and 16:9 presentations (`16:9 Presentation`) with live normative preflight verification.
 
-These rules bind every AI platform and human contributor under Standards Design `G01`, `G02`, `H01`, and `H02` (`v2.0.0`, [ADR 0019](docs/adr/0019-adopt-series-g-h-v2.md)). This file stays under 150 lines (enforced by `npm run check:static`); put detail in `ARCHITECTURE.md`, `DESIGN.md`, or `docs/adr/`.
+These rules bind every AI platform and human contributor under Standards Design `G01`, `G02`, `H01`, `H02` (`v2.0.0`, [ADR 0019](docs/adr/0019-adopt-series-g-h-v2.md)), and `G03` (`v1.0.0`, [ADR 0023](docs/adr/0023-standardize-inspection-audit-review.md)). This file stays under 150 lines (enforced by `npm run check:static`); put detail in `ARCHITECTURE.md`, `DESIGN.md`, or `docs/adr/`.
 
 ## 1. Before You Edit
 1. Read the GitHub issue, any existing PR and Handoff Note comment (`TPL-G01-05`), and the ADRs it links ([index](docs/adr/README.md)). Read live state from GitHub, never from memory (`G01 §5.5.1`).
@@ -71,7 +71,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 | --- | --- | --- | --- |
 | `wrangler` | `package.json` (`devDependencies`) | `4.171.0` | Cloudflare Workers deploy tool (`G02 §5.1.3`) |
 | Cloudflare MCP | `https://mcp.cloudflare.com/mcp` | `remote` | Workers Builds & deployment diagnostics |
-| Repo skills (4) | `.agents/skills/` → `.claude/skills/` | repo HEAD | `ai-studio-pr-handoff`, `add-normative-rule`, `sync-standards-tokens`, `verify-print-and-deploy` |
+| Repo skills (5) | `.agents/skills/` → `.claude/skills/` | repo HEAD | `ai-studio-pr-handoff`, `add-normative-rule`, `inspection-report`, `sync-standards-tokens`, `verify-print-and-deploy` |
 | `modern-web-guidance` | `github.com/GoogleChrome/modern-web-guidance` (`v0.0.194`) | `b31dc0a43ff5d19bcf386a3476a216f3b39a6f55` | React 19, WCAG 2.2 AA, SVG/HTML, `@media print` |
 | `verification-before-completion` | `github.com/obra/superpowers` (`v7.0.2`) | `22f0b463e7a5e579904dd6211a520321035526f7` | Pre-completion command evidence |
 | `mattpocock/skills` (6) | `github.com/mattpocock/skills` | `72188b29f453b07d5759c56e303e1542cb1cea92` | `domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents` |
@@ -83,7 +83,8 @@ These rules bind every AI platform and human contributor under Standards Design 
 ### Conformance
 | Field | Value |
 | --- | --- |
-| Standards and versions conformed to | `G01 (v2.0.0)`, `G02 (v2.0.0)`, `H01 (v2.0.0)`, `H02 (v2.0.0)` |
+| Standards and versions conformed to | `G01 (v2.0.0)`, `G02 (v2.0.0)`, `G03 (v1.0.0)`, `H01 (v2.0.0)`, `H02 (v2.0.0)` |
+| Inspection cadence | `annually` (registered in `standards-design/tools/product-inspections.json`; baseline [`docs/audits/2026-12-07-ui-ux-inspection-report.md`](docs/audits/2026-12-07-ui-ux-inspection-report.md)) |
 | Deployed-app clauses marked `N/A` | `none` |
 | Active waivers | `none` |
 

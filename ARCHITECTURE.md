@@ -82,3 +82,23 @@ The following files are verified, stable building blocks. **Do not modify them u
 - `src/components/WorkspaceLaunchpadHeader.tsx` & `src/components/WorkspaceLaunchpadArt.tsx` — Verified full-width morphing Studio Launchpad header (`Standards Pageworks` hero → `Pageworks` 56px sticky bar) and wide-screen A4/16:9 artwork.
 - `src/components/WorkspaceLibraryTable.tsx` — Extracted file-explorer library table, mobile selection bar, empty states, and marquee overlay.
 - `src/components/PresentationOutlineRail.tsx` — Mirrored slide outline rail with drag-to-reorder and `⋮` action popover inside `WorkbenchSidebar.tsx`.
+
+---
+
+## 6. Inspection Reports & Defect Taxonomy (G03)
+
+Repository-backed **Inspections** follow `G03 (v1.0.0)` and `TPL-G03-01` using the workflow in [`.agents/skills/inspection-report/SKILL.md`](.agents/skills/inspection-report/SKILL.md):
+
+- **Report location & metadata (`G03 §5.8.2`–`§5.8.3`):** Product inspection reports live at `docs/audits/YYYY-MM-DD-<scope>-inspection-report.md`, carrying `Activity: Inspection` in YAML frontmatter and Section 1 Metadata rather than in directory names. Baseline UI & UX inspection report: [`docs/audits/2026-12-07-ui-ux-inspection-report.md`](docs/audits/2026-12-07-ui-ux-inspection-report.md).
+- **Published 10-class UI defect taxonomy (`G03 §5.5.4`):**
+  1. `Layout & Alignment Parity`
+  2. `Clipping & Overflow`
+  3. `Control Sizing & Touch Targets`
+  4. `Broken CSS & Token Resolution`
+  5. `Accessibility & Focus`
+  6. `Nomenclature & Terminology`
+  7. `Typography & Monospace Boundary`
+  8. `Dead Code & Drift`
+  9. `Performance & Build`
+  10. `Security & Supply Chain`
+- **Cadence & automation:** Declared as `annually` in [`AGENTS.md`](AGENTS.md) and mirrored in `standards-design/tools/product-inspections.json`; deterministic inspection checks (`T1`–`T6`) run in PR-blocking CI (`scripts/check-static.mjs`, `scripts/e2e/verify-pageworks.mjs`, and shrinking ratchets in `scripts/baselines/`).
