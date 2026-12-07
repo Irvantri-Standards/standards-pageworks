@@ -57,36 +57,69 @@ export function AssetInspectDialog({
   onJumpToUsage,
   onOpenDocument,
 }: AssetInspectDialogProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const suppressReturnFocusRef = useRef(false);
   const [dimensions, setDimensions] = useState<{ w: number; h: number } | null>(null);
+  const isOpen = Boolean(entry);
 
   useEffect(() => {
     setDimensions(null);
   }, [entry?.id, entry?.dataUri]);
 
   useEffect(() => {
-    if (!entry) return;
-    const raf = requestAnimationFrame(() => closeBtnRef.current?.focus());
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        e.stopPropagation();
-        onClose();
+    const dlg = dialogRef.current;
+    if (!dlg) return;
+
+    if (isOpen) {
+      suppressReturnFocusRef.current = false;
+      if (!returnFocusRef.current && document.activeElement instanceof HTMLElement) {
+        returnFocusRef.current = document.activeElement;
+      }
+      if (!dlg.open) {
+        dlg.showModal();
+      }
+      closeBtnRef.current?.focus();
+      return;
+    }
+
+    if (dlg.open) {
+      dlg.close();
+    }
+    const returnTarget = returnFocusRef.current;
+    returnFocusRef.current = null;
+    const shouldRestore = !suppressReturnFocusRef.current;
+    suppressReturnFocusRef.current = false;
+    if (shouldRestore && returnTarget && returnTarget.isConnected) {
+      returnTarget.focus();
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (dialogRef.current?.open) {
+        dialogRef.current.close();
       }
     };
-    window.addEventListener('keydown', handleKeyDown, true);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('keydown', handleKeyDown, true);
-    };
-  }, [entry, onClose]);
+  }, []);
 
-  if (!entry) return null;
+  const closeTransferringFocus = () => {
+    suppressReturnFocusRef.current = true;
+    onClose();
+  };
 
-  const previewSrc =
-    entry.format === 'svg' ? getRenderableFigureSrc(entry.dataUri) : entry.dataUri;
-  const formatLabel = entry.format === 'jpeg' ? 'JPG' : entry.format.toUpperCase();
-  const docUsages = getDocUsages(entry);
+  const previewSrc = entry
+    ? entry.format === 'svg'
+      ? getRenderableFigureSrc(entry.dataUri)
+      : entry.dataUri
+    : '';
+  const formatLabel = entry
+    ? entry.format === 'jpeg'
+      ? 'JPG'
+      : entry.format.toUpperCase()
+    : '';
+  const docUsages = entry ? getDocUsages(entry) : null;
   const otherDocUsages = docUsages
     ? currentDocId
       ? docUsages.filter((d) => d.docId !== currentDocId)
@@ -94,17 +127,21 @@ export function AssetInspectDialog({
     : [];
 
   return (
-    <div
+    <dialog
+      ref={dialogRef}
       id="pw-asset-inspect-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="pw-asset-inspect-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+      aria-labelledby={entry ? 'pw-asset-inspect-title' : undefined}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
       }}
-      className="fixed inset-0 z-50 bg-light-deep/45 dark:bg-black/65 flex items-center justify-center p-space-4"
+      onClick={(e) => {
+        if (e.target === dialogRef.current) onClose();
+      }}
+      className="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[88vh] p-0 bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-lg shadow-dialog overflow-hidden backdrop:bg-light-deep/45 dark:backdrop:bg-black/65"
     >
-      <div className="w-full max-w-2xl max-h-[88vh] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-lg shadow-dialog flex flex-col overflow-hidden">
+      {entry && (
+      <div className="w-full max-h-[88vh] flex flex-col overflow-hidden">
         {/* Header */}
         <div className="shrink-0 px-space-5 py-space-3 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-3">
           <div className="min-w-0 flex flex-col gap-0.5">
@@ -220,7 +257,7 @@ export function AssetInspectDialog({
                             key={u.sectionId}
                             type="button"
                             onClick={() => {
-                              onClose();
+                              closeTransferringFocus();
                               onJumpToUsage(u.sectionId, u.lineIdx);
                             }}
                             title={`Jump to ${u.sectionLabel} (line ${u.lineIdx + 1})`}
@@ -241,7 +278,7 @@ export function AssetInspectDialog({
                             disabled={!onOpenDocument}
                             onClick={() => {
                               if (!onOpenDocument) return;
-                              onClose();
+                              closeTransferringFocus();
                               onOpenDocument(doc.docId);
                             }}
                             title={`Open ${doc.code} · ${doc.title} (${doc.status})`}
@@ -272,7 +309,7 @@ export function AssetInspectDialog({
                       disabled={!onOpenDocument}
                       onClick={() => {
                         if (!onOpenDocument) return;
-                        onClose();
+                        closeTransferringFocus();
                         onOpenDocument(doc.docId);
                       }}
                       title={`Open ${doc.code} · ${doc.title} (${doc.status})`}
@@ -329,7 +366,7 @@ export function AssetInspectDialog({
             <button
               type="button"
               onClick={() => {
-                onClose();
+                closeTransferringFocus();
                 onStartRename(entry);
               }}
               className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[36px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
@@ -356,7 +393,7 @@ export function AssetInspectDialog({
             <button
               type="button"
               onClick={() => {
-                onClose();
+                closeTransferringFocus();
                 onRequestDelete(entry);
               }}
               className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[36px] px-space-2 rounded-sm text-label-sm text-status-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg`}
@@ -377,7 +414,7 @@ export function AssetInspectDialog({
                   : 'Switch to a chapter or appendix to insert'
               }
               onClick={() => {
-                onClose();
+                closeTransferringFocus();
                 onInsert(entry);
               }}
               className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[36px] px-space-4 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-lg hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-state-change`}
@@ -388,6 +425,7 @@ export function AssetInspectDialog({
           )}
         </div>
       </div>
-    </div>
+      )}
+    </dialog>
   );
 }
