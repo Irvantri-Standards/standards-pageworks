@@ -129,7 +129,7 @@ export function WorkbenchPreflightPanel({
           </p>
 
           {currentGroup && (
-            <div className="flex flex-col gap-space-1.5">
+            <div className="flex flex-col gap-space-1">
               <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                 Current {unitNoun}
               </span>
