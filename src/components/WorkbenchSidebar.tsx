@@ -1156,7 +1156,7 @@ export function WorkbenchSidebar({
                                   );
                                 }
                               }}
-                              className={`${FOCUS_RING} w-full text-left p-space-3 pr-8 rounded-md flex flex-col gap-1 cursor-pointer min-w-0`}
+                              className={`${FOCUS_RING} w-full text-left p-space-3 pr-14 md:pr-10 rounded-md flex flex-col gap-1 cursor-pointer min-w-0`}
                             >
                               <div className="flex items-center justify-between gap-space-2 min-w-0">
                                 <span className="font-code text-[12px] text-light-primary dark:text-dark-primary truncate">
