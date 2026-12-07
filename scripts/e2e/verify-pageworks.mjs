@@ -134,7 +134,14 @@ async function runAxe(page, label) {
 
   if (serious.length > 0) {
     const details = serious
-      .map((v) => `(${v.impact}) ${v.id}: ${v.help} [${v.nodes.length} node(s)]`)
+      .map((v) => {
+        const targets = v.nodes
+          .slice(0, 3)
+          .map((n) => n.target.join(' '))
+          .filter(Boolean)
+          .join(', ');
+        return `(${v.impact}) ${v.id}: ${v.help} [${v.nodes.length} node(s)${targets ? `: ${targets}` : ''}]`;
+      })
       .join('\n  ');
     throw new Error(`axe-core serious/critical violations on ${label}:\n  ${details}`);
   }
@@ -224,10 +231,14 @@ async function verifyKeyboardFocus(page, label, maxTabs = 60) {
   console.log(`PASS [focus] ${label}: ${checked} keyboard-focusable element(s) show a visible focus indicator`);
 }
 
+// T4 (D02 v2.1.0 §5.1.2): 320px compact reflow floor vs. WCAG 2.2 1.4.10 two-dimensional
+// exceptions (A4/.a4-sheet and 16:9/.slide-sheet print canvases and wide tables inside overflow
+// containers remain scrollable without triggering page-level horizontal overflow).
 async function verifyEditorResponsive(page, label) {
   for (const vp of [
-    { width: 768, height: 1024, tag: '768px Tablet' },
-    { width: 390, height: 844, tag: '390px Mobile' },
+    { width: 768, height: 1024, tag: '768px Tablet', minWidth: 320 },
+    { width: 390, height: 844, tag: '390px Mobile', minWidth: 320 },
+    { width: 320, height: 640, tag: '320px Compact', minWidth: 300 },
   ]) {
     await page.setViewportSize({ width: vp.width, height: vp.height });
     await page.waitForTimeout(150);
@@ -237,13 +248,93 @@ async function verifyEditorResponsive(page, label) {
       return el ? el.getBoundingClientRect().width : 0;
     });
     assert.ok(
-      surfaceWidth >= 320,
-      `${label} (${vp.tag}): #writing-surface width ${Math.round(surfaceWidth)}px must be >= 320px`
+      surfaceWidth >= vp.minWidth,
+      `${label} (${vp.tag}): #writing-surface width ${Math.round(surfaceWidth)}px must be >= ${vp.minWidth}px`
     );
     console.log(`PASS [responsive] ${label} (${vp.tag}): writing surface ${Math.round(surfaceWidth)}px`);
   }
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.waitForTimeout(120);
+}
+
+/**
+ * T5 (PW-INSP-20261207-F10 / D03 §5.6.1): AssetInspectDialog modal Tab focus containment
+ * and trigger focus restoration on Escape. Native <dialog>.showModal() includes one browser-chrome
+ * cycle stop where document.activeElement is document.body, so we verify zero non-dialog page
+ * elements outside #pw-asset-inspect-dialog ever receive focus.
+ */
+async function verifyAssetInspectDialogFocusTrap(page) {
+  await page.click('#btn-home-tab-assets');
+  const assetInput = page.locator('#workspace-assets-upload-input');
+  await assetInput.waitFor({ state: 'attached', timeout: 5000 });
+  await assetInput.setInputFiles({
+    name: 'e2e-focus-trap.svg',
+    mimeType: 'image/svg+xml',
+    buffer: Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#074C96"/></svg>'
+    ),
+  });
+
+  const trigger = page.locator('button[aria-label="Inspect e2e-focus-trap.svg"]').first();
+  await trigger.waitFor({ timeout: 5000 });
+  await trigger.focus();
+  await trigger.click();
+
+  await page.waitForSelector('#pw-asset-inspect-dialog[open]', { timeout: 5000 });
+  const initialInDialog = await page.evaluate(() => {
+    const dlg = document.getElementById('pw-asset-inspect-dialog');
+    return Boolean(dlg && dlg.contains(document.activeElement));
+  });
+  assert.ok(initialInDialog, 'T5: AssetInspectDialog must move initial focus inside #pw-asset-inspect-dialog');
+
+  const visited = new Set();
+  const checkStep = async (stepLabel) => {
+    const state = await page.evaluate(() => {
+      const dlg = document.getElementById('pw-asset-inspect-dialog');
+      const el = document.activeElement;
+      if (!dlg || !el) return { valid: false, inDialog: false, key: 'missing' };
+      const inDialog = dlg.contains(el);
+      const isBodyCycleStop = el === document.body;
+      const key = `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}:${el.getAttribute('aria-label') || el.textContent?.trim().slice(0, 30) || ''}`;
+      return { valid: inDialog || isBodyCycleStop, inDialog, key };
+    });
+    assert.ok(
+      state.valid,
+      `T5: focus escaped #pw-asset-inspect-dialog onto background element (${state.key}) on ${stepLabel}`
+    );
+    if (state.inDialog) visited.add(state.key);
+  };
+
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press('Tab');
+    await checkStep(`Tab #${i + 1}`);
+  }
+  for (let i = 0; i < 5; i++) {
+    await page.keyboard.press('Shift+Tab');
+    await checkStep(`Shift+Tab #${i + 1}`);
+  }
+  assert.ok(
+    visited.size >= 3,
+    `T5: expected >= 3 distinct focusable controls inside AssetInspectDialog, visited ${visited.size}`
+  );
+
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => {
+    const dlg = document.getElementById('pw-asset-inspect-dialog');
+    return Boolean(dlg && !dlg.hasAttribute('open'));
+  });
+  const restoredLabel = await page.evaluate(() => document.activeElement?.getAttribute('aria-label') || '');
+  assert.equal(
+    restoredLabel,
+    'Inspect e2e-focus-trap.svg',
+    `T5: Escape must restore focus to triggering control (got "${restoredLabel}")`
+  );
+
+  await page.click('#btn-home-tab-documents');
+  await page.waitForSelector('#btn-new-document-top', { timeout: 5000 });
+  console.log(
+    `PASS [dialog] AssetInspectDialog traps Tab focus (${visited.size} stops) and restores trigger focus on Escape (T5)`
+  );
 }
 
 async function verifyScopedPrintPdf(page, { variant, pageCss, sheetSelector, expectedWidthPt, expectedHeightPt, label }) {
@@ -356,11 +447,25 @@ async function runE2eChecks() {
   await page.reload({ waitUntil: 'networkidle' });
   await verifyKeyboardFocus(page, 'Workspace');
 
-  // 3. Mobile viewport reflow (375px)
+  // 3. Mobile & 320px compact viewport reflow (T4, D02 v2.1.0 §5.1.2)
   await page.setViewportSize({ width: 375, height: 812 });
   await page.waitForTimeout(150);
   await assertNoHorizontalOverflow(page, 'Workspace (375px Mobile)');
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.waitForTimeout(150);
+  await assertNoHorizontalOverflow(page, 'Workspace (320px Compact)');
+  const ctaBox = await page.locator('#btn-new-document-top').boundingBox();
+  assert.ok(
+    ctaBox && ctaBox.width > 0 && ctaBox.x >= -1 && ctaBox.x + ctaBox.width <= 321,
+    `Workspace (320px Compact): #btn-new-document-top clipped or outside viewport (${JSON.stringify(ctaBox)})`
+  );
+  console.log(
+    `PASS [reflow] Workspace (320px Compact): #btn-new-document-top within viewport (${Math.round(ctaBox.x)}..${Math.round(ctaBox.x + ctaBox.width)}px)`
+  );
   await page.setViewportSize({ width: 1280, height: 800 });
+
+  // 3b. AssetInspectDialog focus trap & return-focus verification (T5)
+  await verifyAssetInspectDialogFocusTrap(page);
 
   // 4. Markdown import round-trip (sample-formal-doc.md)
   if (fs.existsSync(FIXTURE_MD)) {
@@ -378,6 +483,11 @@ async function runE2eChecks() {
   await page.getByText('Table of Contents').first().waitFor({ timeout: 5000 });
   console.log('PASS [editor] Document Editor mounted with .a4-sheet preview and Table of Contents');
   await verifyKeyboardFocus(page, 'Document Editor');
+  // Blur active focus and let rail tooltip opacity transitions settle before running axe-core
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  });
+  await page.waitForTimeout(150);
   await auditEditorThemes(page, 'Document Editor');
   await verifyEditorResponsive(page, 'Document Editor');
 
