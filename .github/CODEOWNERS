@@ -22,7 +22,7 @@
 /package.json                      @haryirfantri
 /bun.lock                          @haryirfantri
 
-# Vendored design tokens (upstream: haryirfantri/irvantri-standards)
+# Vendored design tokens (upstream: haryirfantri/standards-design)
 /src/styles/irvantri-tokens.css    @haryirfantri
 
 # Security headers and offline caching
