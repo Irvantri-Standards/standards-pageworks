@@ -93,7 +93,7 @@ export function WorkspaceLibraryTable({
           <span className="text-label-lg text-light-deep dark:text-dark-deep tabular-nums">
             {selectedItems.length} selected
           </span>
-          <div className="flex items-center gap-space-2">
+          <div className="flex flex-wrap items-center gap-space-2">
             {selectedItems.length === 1 && (
               <button
                 type="button"
@@ -206,7 +206,7 @@ export function WorkspaceLibraryTable({
                 >
                   Updated
                 </th>
-                <th scope="col" className="w-11 pr-space-2 py-2 text-right">
+                <th scope="col" className="w-[52px] md:w-11 pr-space-2 py-2 text-right">
                   <span className="sr-only">Actions</span>
                 </th>
               </tr>
