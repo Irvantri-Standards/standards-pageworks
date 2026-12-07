@@ -28,3 +28,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0020](0020-agents-merge-on-authorization.md) | Agents merge on Owner Authorization | Accepted |
 | [0021](0021-gemini-task-and-per-platform-instructions.md) | Gemini Task replaces Gemini Web; per-platform chat instructions | Accepted |
 | [0022](0022-nomenclature-standardization.md) | Standardize product UI nomenclature around the Folio/Figure model and C03 §5.1.2 sentence case | Accepted |
+| [0023](0023-standardize-inspection-audit-review.md) | Standardize inspection, audit, and review across Irvantri Standards products (`REC-A04-044`) | Accepted |
