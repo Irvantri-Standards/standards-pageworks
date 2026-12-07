@@ -36,7 +36,7 @@ draft_pilot: false
 | **Approver** | Hary Irfantri |
 | **Inspection cadence** | `annually` (declared in `AGENTS.md` Conformance block; registered in `standards-design/tools/product-inspections.json`) |
 | **Next review** | `2027-12-07` (or event-driven upon closure of remaining `Blocking` finding `F02`) |
-| **Draft pilot** | `false — conforming baseline under G03 (v1.0.0); initial measurements preserved from 2026-12-07 commit 4bc3100 with F01 (#123), F10 (#125), and T1–T6 (#130) recorded` |
+| **Draft pilot** | `false — conforming baseline under G03 (v1.0.0); initial measurements preserved from 2026-12-07 commit 4bc3100 with F01 (#123), F10 (#125), T1–T6 (#130), F08 (#139), F06 (#138), F09 (#137), and 8619b54 re-verification observations (O10–O12) recorded` |
 | **Scope in** | All 40 files in `src/components/`, [`src/App.tsx`](../../src/App.tsx), [`index.html`](../../index.html), [`src/index.css`](../../src/index.css), [`src/styles/irvantri-tokens.css`](../../src/styles/irvantri-tokens.css), and [`src/utils/responsiveControl.ts`](../../src/utils/responsiveControl.ts) across `1440×900`, `768×1024`, `390×844`, and `320×640` viewports and `Light`, `Irvantri`, and `Dark` themes |
 | **Scope out** | Automated backend/worker deploy configuration, external Cloudflare runtime logs, pure utility unit logic unrelated to rendered chrome, and live external assistive-technology user testing (screen-reader spot checks remain tracked per `H01 §5.8.1`) |
 
@@ -50,6 +50,7 @@ draft_pilot: false
 * **Sampling strategy and limitations:** Exhaustive over `src/components/` source and key interactive states; does **not** constitute a whole-site `WCAG 2.2 AA` conformance claim (`WCAG-EM`), and no real external end users or live screen-reader assistive-technology user sessions were conducted during this inspection.
 * **Evaluator expertise:** UI/UX design-system conformance, responsive layout inspection, and WCAG 2.2 AA accessibility evaluation conducted by AI Inspector (`Antigravity`), subject to Repository Owner (`Hary Irfantri`) review and sign-off.
 * **Profile clauses marked N/A:** None — `standards-pageworks` is in the `Repository-Backed` and `Deployed-App` profiles; all `G03 (v1.0.0)` inspection clauses apply.
+* **Follow-up re-verification (`8619b54`, 2026-12-07):** Independent Playwright Chromium, `axe-core` (`wcag2a`/`wcag2aa`/`wcag21aa`/`wcag22aa`), Lighthouse (Accessibility `100`, Best Practices `100`, SEO `80`), and `npm run check:static` re-verification across `1440×900`, `1024×768`, `768×1024`, `390×844`, and `320×640` in `Light`, `Irvantri`, and `Dark` executed by `OpenCode (DeepSeek V4.1 Flash Free)` (platform not yet registered in `AGENTS.md` §7 Platforms; noted for Owner awareness) and folded after code-level verification against `8619b54`. Confirmed `F01`/`F10` remain closed, `F06` (`#138`), `F08` (`#139`), and `F09` (`#137`) remediated and closed, `F02` still open (`overflow-x-hidden` on `body`/`#root`/`<main>` masks child clipping from `documentElement.scrollWidth`), `check:static` `T1` OK (`10` tokens), `T2` `272`/`272`, `T3` `78` pairs (failing pairs shrank `2 → 1`), `T6` `18`/`18`, hard-fail `Retired UI nomenclature` `0`, and recorded net-new advisory observations `O10`–`O12` plus the `GLOSSARY.md` §4 divergence under `O07`.
 
 ## 3. Criteria Catalog
 
@@ -75,32 +76,32 @@ draft_pilot: false
 
 ## 4. Summary
 
-The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irvantri / Dark surface hierarchy provide a strong foundation, and print-faithful A4 / 16:9 sheet previews remain isolated and legible across themes. Live multi-viewport inspection and exhaustive component review across interactive chrome, however, identified **24 findings** (`3` `Blocking`, `12` `Required`, `9` `Advisory`), including **14 `Major` non-conformities** and **10 observations**.
+The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irvantri / Dark surface hierarchy provide a strong foundation, and print-faithful A4 / 16:9 sheet previews remain isolated and legible across themes. Live multi-viewport inspection, exhaustive component review across interactive chrome, and `8619b54` follow-up re-verification identified **27 findings** (`3` `Blocking`, `12` `Required`, `12` `Advisory`), including **14 `Major` non-conformities** and **13 observations** (with `5` findings closed as of `8619b54`: `F01`, `F06`, `F08`, `F09`, `F10`).
 
 | Priority | Count |
 | :--- | ---: |
 | `Blocking` | `3` |
 | `Required` | `12` |
-| `Advisory` | `9` |
+| `Advisory` | `12` |
 
 | Defect Class *(Pageworks UI Pilot Taxonomy)* | Count |
 | :--- | ---: |
-| `Layout & Alignment Parity` | `9` |
+| `Layout & Alignment Parity` | `10` |
 | `Clipping & Overflow` | `4` |
 | `Control Sizing & Touch Targets` | `4` |
 | `Broken CSS & Token Resolution` | `2` |
 | `Accessibility & Focus` | `2` |
 | `Nomenclature & Terminology` | `1` |
 | `Typography & Monospace Boundary` | `1` |
-| `Dead Code & Drift` | `1` |
-| `Performance & Build` | `0` |
+| `Dead Code & Drift` | `2` |
+| `Performance & Build` | `1` |
 | `Security & Supply Chain` | `0` |
 
-**Classification:** Non-conformities `14` (`14` `Major`, `0` `Critical`, `0` `Minor`) · Observations `10`
+**Classification:** Non-conformities `14` (`14` `Major`, `0` `Critical`, `0` `Minor`) · Observations `13`
 
 **Release / promotion recommendation:** `Blocked`
 
-> Derived from `G03 §5.11.4`: one remaining open unwaived `Blocking` finding (`PW-INSP-20261207-F02`; `PW-INSP-20261207-F01` closed via `#123` and `PW-INSP-20261207-F10` closed via `#125`) holds release status at `Blocked` until closed or waived (`A04 §5.4`).
+> Derived from `G03 §5.11.4`: one remaining open unwaived `Blocking` finding (`PW-INSP-20261207-F02`, `#136`) holds release status at `Blocked` until closed or waived (`A04 §5.4`). Five baseline findings have closed (`F01` `#123`, `F10` `#125`, `F08` `#139`, `F06` `#138`, `F09` `#137`); code inspection at `8619b54` confirmed all four `F02` sub-defects remain present (`overflow-x-hidden` on `body`/`#root`/`<main>` masks child clipping from `documentElement.scrollWidth`).
 
 ## 5. Findings
 
@@ -158,13 +159,13 @@ The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irv
 | **Status** | `Open` |
 | **Inspection ID & Scope Reference** | `PW-INSP-20261207-01` — `320×640` Compact reflow floor on Workspace Home |
 | **Protected / Finalized Area** | `Yes — Protected-Area Authorization: pending (ARCHITECTURE.md §5)` |
-| **Remediation PR** | `R6.1` (`—`) |
+| **Remediation PR** | `R6.1 (#136)` |
 | **Closure Evidence** | `—` |
 | **Automation Gap** | `Yes — check T4 (320 px compact-viewport reflow assertions), workflow e2e` |
 
 **Observed behavior.** Four controls clip or overflow at `320×640`: (1) the mobile selection action strip puts `Open`, `Duplicate`, `Delete`, and `Clear` (`281 px` total) in a non-wrapping row inside a `276 px` card, clipping `Clear` to `Cle`; (2) in the expanded hero, `Create folio` + `Import folio` protrude past both edges of `Search folios` (`278 px`); (3) in the scrolled `56 px` `Topbar`, `grid-cols-[minmax(max-content,1fr)_minmax(0,36rem)_minmax(max-content,1fr)]` compresses center search to `~65 px` (`Se`); (4) the `table-fixed` Actions `<th>` (`44 px` total, `36 px` inner width) overflows by `8 px` due to the `44 px` `⋮` button inside.
 
-**Evidence — Result.** `281 px` action strip inside `276 px` container (`Cle` clip); `~65 px` scrolled search (`Se`); `44 px` button inside `36 px` inner `<th>` (`8 px` overflow).
+**Evidence — Result.** `281 px` action strip inside `276 px` container (`Cle` clip); `~65 px` scrolled search (`Se`); `44 px` button inside `36 px` inner `<th>` (`8 px` overflow). Code inspection at `8619b54` confirmed all four defects remain untouched (`index.html` and `WorkspaceHome.tsx` apply `overflow-x-hidden`, keeping `documentElement.scrollWidth === 320` even while child controls clip).
 
 **Evidence — Method.** Live Chromium DOM bounding-box inspection at `320×640` viewport.
 
@@ -295,11 +296,11 @@ The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irv
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Hary Irfantri |
 | **Due Date** | `2026-12-28` |
-| **Status** | `Open` |
+| **Status** | `Closed` |
 | **Inspection ID & Scope Reference** | `PW-INSP-20261207-01` — `#root` viewport shell height allocation |
 | **Protected / Finalized Area** | `No` |
-| **Remediation PR** | `R1.2` (`—`) |
-| **Closure Evidence** | `—` |
+| **Remediation PR** | `R1.2 (#138, merged 2026-12-07)` |
+| **Closure Evidence** | `D02 (v2.1.0) §5.4.1 satisfied: root shells in WorkspaceHome.tsx, DocumentEditor.tsx, and PresentationEditor.tsx replaced h-screen with flex-1 min-h-0 (H_SCREEN_HITS=0 across all three views; PR #138 verified with npm run check and Playwright E2E)` |
 | **Automation Gap** | `No — covered by R1.2 regression check; optional e2e banner height assertion` |
 
 **Observed behavior.** `#root` is `h-screen overflow-hidden flex flex-col`. When `storageError` renders above a view, child shells still declare `h-screen` instead of `flex-1 min-h-0`, pushing their bottom `~36 px` (including editor sidebar footers) past `#root`'s clipped bottom edge.
@@ -365,11 +366,11 @@ The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irv
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Hary Irfantri |
 | **Due Date** | `2026-12-28` |
-| **Status** | `Open` |
+| **Status** | `Closed` |
 | **Inspection ID & Scope Reference** | `PW-INSP-20261207-01` — Editor sidebar list action overlays |
 | **Protected / Finalized Area** | `No` |
-| **Remediation PR** | `R1.3` (`—`) |
-| **Closure Evidence** | `—` |
+| **Remediation PR** | `R1.3 (#139, merged 2026-12-07)` |
+| **Closure Evidence** | `DESIGN.md §4 probe/clearance parity satisfied: DocumentAssetsPanel viewExpandedProbeRef synced to md:min-w-[30px] and list action bar moved into flex flow; WorkbenchSidebar Folios row clearance widened from pr-8 to pr-14 md:pr-10 (PR #139 verified with npm run check, T2 272/272, and Playwright E2E)` |
 | **Automation Gap** | `No — probe width and hover overlap verified in R1.3` |
 
 **Observed behavior.** (1) `DocumentAssetsPanel` list buttons reserve `pr-10 md:pr-6` (`40 px` / `24 px`) while the `absolute right-0` bar holds `Plus` + `⋮` (`88 px` `< 768 px`, `60 px` `md:`), overlapping figure IDs on hover/focus; (2) `viewExpandedProbeRef` measures `md:min-w-[26px]` instead of rendered `md:min-w-[30px]` (`8 px` under-measurement); (3) `WorkbenchSidebar` Folios list reserves `pr-8` (`32 px`) while `⋮` is `44 px` on mobile, overlapping `StatusBadge`.
@@ -400,12 +401,12 @@ The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irv
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Hary Irfantri |
 | **Due Date** | `2026-12-28` |
-| **Status** | `Open` |
+| **Status** | `Closed` |
 | **Inspection ID & Scope Reference** | `PW-INSP-20261207-01` — Dark theme (`1440×900`) Launchpad hero surface |
 | **Protected / Finalized Area** | `No` |
-| **Remediation PR** | `R1.4` (`—`) |
-| **Closure Evidence** | `—` |
-| **Automation Gap** | `Yes — check T3 (theme contrast pair check across Light, Irvantri, and Dark), workflow verify` |
+| **Remediation PR** | `R1.4 (#137, merged 2026-12-07)` |
+| **Closure Evidence** | `B02 (v2.3.0) §5.7 non-text contrast (>= 3.0:1) satisfied: .dark .pw-lp overrides --lp-outline-hero via color-mix(in oklab, var(--is-color-text-primary) 45%, transparent); T3/theme-contrast failing pairs shrank 2 -> 1 (dark:--lp-outline-hero/--lp-bg-hero passes in check:static and 8619b54 Playwright re-verification; baseline tighten tracked as O12)` |
+| **Automation Gap** | `Yes — check T3 (theme contrast pair check across Light, Irvantri, and Dark), workflow verify (Active via #130; failing pairs shrank 2 -> 1; tighten baseline via O12 / R7.1)` |
 
 **Observed behavior.** `.pw-lp` defines `--lp-outline-hero` via `--is-color-text-inverse`, which flips to `#0B1120` in `[data-theme="dark"]`. Because `.dark .pw-lp` omits a `--lp-outline-hero` override, `Import folio` renders a faint `#0B1120` border against the `#163058` hero backdrop.
 
@@ -675,18 +676,25 @@ Additional off-tier desktop heights (`B04 §5.1.4`: `30 / 36 / 44 px`): `48 px` 
 | `PW-INSP-20261207-O04` | [`WorkspaceLaunchpadHeader.tsx`](../../src/components/WorkspaceLaunchpadHeader.tsx), [`WorkspaceLaunchpadArt.tsx:152-161`](../../src/components/WorkspaceLaunchpadArt.tsx#L152-L161), [`WorkspaceHome.tsx`](../../src/components/WorkspaceHome.tsx), [`WorkspaceAssetsView.tsx`](../../src/components/WorkspaceAssetsView.tsx), [`WorkspaceLibraryToolbar.tsx`](../../src/components/WorkspaceLibraryToolbar.tsx), [`WorkspaceLibraryTable.tsx`](../../src/components/WorkspaceLibraryTable.tsx), [`WorkspacePreviewRail.tsx`](../../src/components/WorkspacePreviewRail.tsx), dialogs | `Layout & Alignment Parity` | `Measured` | Hary Irfantri | `2027-01-06` | `Open` | Six Workspace Home & dialog parity gaps (`40 px` vs `44 px` scrolled topbar; `-right-6` `16:9` art clip at `1440 px`; `Folios` vs `Figures` tab/toolbar/CTA/hover drift; `176 px` vs `160 px` filter select width + `8 px` table edge drift; `WorkspacePreviewRail` `44 px` header/`12 px` vs `16 px` padding/miniature HTML deck/toggle; dialog padding/widths) |
 | `PW-INSP-20261207-O05` | [`WorkbenchSidebar.tsx`](../../src/components/WorkbenchSidebar.tsx), [`WorkbenchRightSidebar.tsx:172`](../../src/components/WorkbenchRightSidebar.tsx#L172), [`WorkspaceLibraryToolbar.tsx:74-79`](../../src/components/WorkspaceLibraryToolbar.tsx#L74-L79), [`WorkspaceNewMenu.tsx:31-98`](../../src/components/WorkspaceNewMenu.tsx#L31-L98), [`DocumentStructuredPanels.tsx`](../../src/components/DocumentStructuredPanels.tsx), [`PresentationEditor.tsx`](../../src/components/PresentationEditor.tsx) | `Layout & Alignment Parity` | `Judgment` *(Informative)* | Hary Irfantri | `2027-01-06` | `Open` | Eight live UX polish items (floating `group-focus-visible` rail tooltips, collapsed brand button duplicating Search, stacked `100 px` mobile headers, `796 px` mobile home pre-content chrome, wrap `· 1 selected`, empty sub-row below `Figures 0`, `Create folio` icon centering, duplicate headings & missing Deck metadata close button) |
 | `PW-INSP-20261207-O06` | [`A4PreviewPane.tsx:361`](../../src/components/A4PreviewPane.tsx#L361), [`PresentationEditor.tsx:727,730,940`](../../src/components/PresentationEditor.tsx#L940), [`DocumentEditor.tsx:878`](../../src/components/DocumentEditor.tsx#L878), [`WorkbenchSidebar.tsx:812,909,918,1156`](../../src/components/WorkbenchSidebar.tsx#L909), [`AssetPickerPopover.tsx:370,374`](../../src/components/AssetPickerPopover.tsx#L370), [`WorkspaceLibraryTable.tsx:101-123`](../../src/components/WorkspaceLibraryTable.tsx#L101-L123), [`AssetInspectDialog.tsx:324-383`](../../src/components/AssetInspectDialog.tsx#L324-L383), [`CommandPaletteDialog.tsx:389`](../../src/components/CommandPaletteDialog.tsx#L389) | `Typography & Monospace Boundary` | `Measured` | Hary Irfantri | `2027-01-06` | `Open` | `font-code` misused on non-code UI counters, dates, eyebrows, and badges (`DESIGN.md §2`); off-scale `text-[10px..16px]` classes and mixed sibling button font tiers |
-| `PW-INSP-20261207-O07` | [`CommandPaletteDialog.tsx`](../../src/components/CommandPaletteDialog.tsx), [`DocumentSectionChecks.tsx`](../../src/components/DocumentSectionChecks.tsx), [`src/utils/responsiveControl.ts:163,176`](../../src/utils/responsiveControl.ts#L163) | `Dead Code & Drift` | `Measured` | Hary Irfantri | `2027-01-06` | `Open` | Two exported components never imported in `src/` (`CommandPaletteDialog.tsx`, `DocumentSectionChecks.tsx`); `responsiveControl.ts` doc comments cite stale `48px` dock |
+| `PW-INSP-20261207-O07` | [`CommandPaletteDialog.tsx`](../../src/components/CommandPaletteDialog.tsx), [`WorkbenchSidebar.tsx`](../../src/components/WorkbenchSidebar.tsx), [`GLOSSARY.md`](../../GLOSSARY.md), [`DocumentSectionChecks.tsx`](../../src/components/DocumentSectionChecks.tsx), [`src/utils/responsiveControl.ts:163,176`](../../src/utils/responsiveControl.ts#L163) | `Dead Code & Drift` | `Measured` | Hary Irfantri | `2027-01-06` | `Open` | Two exported components never imported in `src/` (`CommandPaletteDialog.tsx` Protected Working Area, `DocumentSectionChecks.tsx`); `GLOSSARY.md §4` defines `Command Palette` as a modal while live `⌘K`/`Ctrl K` opens an inline sidebar search list (decision needed: wire modal vs. amend `GLOSSARY.md §4` + ADR + remove `CommandPaletteDialog.tsx`); `responsiveControl.ts` doc comments cite stale `48px` dock |
 | `PW-INSP-20261207-O08` | [`src/components/ConfirmDialog.tsx:37`](../../src/components/ConfirmDialog.tsx#L37) | `Layout & Alignment Parity` | `Measured` | Hary Irfantri | `2027-01-06` | `Open` | `w-full max-w-md` leaves `0 px` horizontal viewport margin on `< 448 px` (`390×844` confirmed); `w-10 h-10` (`40 px`) icon box (`Finalized UI Area`, `R6.3`) |
 | `PW-INSP-20261207-O09` | [`src/components/StatusBadge.tsx:36-38`](../../src/components/StatusBadge.tsx#L36-L38) | `Control Sizing & Touch Targets` | `Measured` | Hary Irfantri | `2027-01-06` | `Open` | Finalized primitive uses `gap-1.5`, `py-0.5`, `w-1.5 h-1.5` minor half-step spacing (`Finalized UI Area`, tracked for Owner alignment decision) |
+| `PW-INSP-20261207-O10` | [`WorkspaceHome.tsx:708-726`](../../src/components/WorkspaceHome.tsx#L708-L726), [`WorkspaceAssetsView.tsx`](../../src/components/WorkspaceAssetsView.tsx) | `Layout & Alignment Parity` | `Measured` | Hary Irfantri | `2027-01-06` | `Open` | With a short folio list, the `min-h-[320px]` workspace card ends mid-page inside the full-height `#root` shell, leaving ~`200 px` of empty canvas below at `1440×900` (`8619b54` re-verification) |
+| `PW-INSP-20261207-O11` | `public/` (missing `robots.txt`) | `Performance & Build` | `Measured` | Hary Irfantri | `2027-01-06` | `Open` | No `robots.txt` ships under `public/`, so `/robots.txt` falls through to SPA HTML; Lighthouse flags invalid `robots.txt` and SEO `80` (discoverability observation, no normative clause breached; `8619b54` re-verification) |
+| `PW-INSP-20261207-O12` | [`scripts/baselines/theme-contrast.json`](../../scripts/baselines/theme-contrast.json) | `Dead Code & Drift` | `Measured` | Hary Irfantri | `2027-01-06` | `Open` | `check:static` reports `T3/theme-contrast: failing pairs shrank from 2 to 1` after PR `#137` fixed `F09`; tighten baseline `2 -> 1` (`R2` path), while pre-existing `irvantri:--lp-quiet-bar/--lp-bg-bar` remains open (`8619b54` re-verification) |
 
 <details>
-<summary>Preserved detailed breakdown for §5.2 Advisory Observations (O01–O07)</summary>
+<summary>Preserved detailed breakdown for §5.2 Advisory Observations (O01–O07, O10–O12)</summary>
 
 * **`O01` (`scrollbar-gutter: stable`):** Reserves `~10 px` on `#pages-rail` (A4 preview `20 px` left vs `30 px` right margin; Preflight/Export buttons end `x = 1358 px` vs header/footer `x = 1368 px`), `PresentationEditor` `#writing-surface` (`581.6 px` vs `592 px` in `DocumentEditor`), and `WorkspacePreviewRail` body; `DocumentAssetsPanel.tsx:865` overrides to `auto`, jumping horizontally when scrolling appears.
 * **`O02` (Sidebar & preview alignment):** In `308 px` left sidebar at `1440×900`, `#brand-pin` ends at `295.2 px` (`-mr-space-1`), Omnisearch / `+ Add section` end at `291.2 px`, active outline rows end at `288.8 px`, while left edges vary (`56 px` vs `64 px`); switching `Single` (`x = 1144–1280`) to `Scroll`/`Grid` (`x = 1117–1253`) shifts the switcher `27 px`; `PreviewZoomBar.tsx:36` uses `px-space-3` under `px-space-4`.
 * **`O03` (`DocumentEditor` vs `PresentationEditor`):** Skip link present (`DocumentEditor.tsx:742-747`) vs absent (`PresentationEditor.tsx:547`); `Editor options` (`30×30`) & `leading-[28px]` vs no `Editor options` & `leading-[1.28]` (`PresentationEditor.tsx:647,747`); 3 label styles (`text-label-lg` in `DocumentCoverPanel.tsx:55`, `text-label-sm` / `text-[12px] font-medium` in `PresentationEditor.tsx:655,755`); Slide inputs mix `rounded-sm`/`rounded-md`, `border-border-default`/`border-border-subtle`, `dark:bg-dark-surface`/`bg-light-canvas` (`PresentationEditor.tsx:793,815,836`); drawer `maxWidth` `560 px` (`DocumentEditor.tsx:984`) vs `620 px` (`PresentationEditor.tsx:850`); Preflight vs Export `Fix` button (`md:min-h-[28px]` vs `md:min-h-[30px]`); outline drag (`border-t-2` vs `ring-2`) and divider spacing (`my-space-1` vs `my-0.5`).
 * **`O04` (Workspace Home & dialogs):** Collapsed `Topbar` mixes `40 px` search and `44 px` buttons (`WorkspaceLaunchpadHeader.tsx:423-432`); decorative `16:9` art (`-right-6`) clips at `1440 px` (`WorkspaceLaunchpadArt.tsx:152-161`); `Figures` uses `14 px` icon, duplicate `Upload figures` CTA on empty state, mixed `34 px`/`36 px` toolbar heights, non-sticky table without `table-fixed`, visible `Actions` header, missing Dark hover colors on list actions (`L1116-L1164` vs `L918-L967`); `Folios` `All formats` (`176 px`) wider than `Recently updated` (`160 px`) and `⋮` extends `8 px` past toolbar (`x = 1401` vs `1393`); `WorkspacePreviewRail` `44 px` header/`px-space-3` body vs `p-space-4` footer, unshared icon on `Duplicate` vs `Export as JSON`, miniature HTML deck vs `<SlideSheetFrame>`, `#btn-toggle-workspace-preview` visible on empty state; dialogs mix `ConfirmDialog` (`p-space-6 max-w-md`), `AssetInspectDialog` (`px-space-5 max-w-2xl`), and `CommandPaletteDialog` (`w-[calc(100%-2rem)]`).
 * **`O05` (UX friction):** `group-focus-visible:opacity-100` lingers after click (`WorkbenchSidebar.tsx:428`, `WorkbenchRightSidebar.tsx:172`); collapsed brand button duplicates Search (`WorkbenchSidebar.tsx:549-555`); `100 px` stacked mobile headers (`390×844`); `796 px` pre-content chrome on mobile Workspace Home; orphan `· 1 selected` wrap (`WorkspaceLibraryToolbar.tsx:74-79`); Figures toggle on empty sub-row; `WorkspaceNewMenu.tsx:31-98` icon centering; duplicate card headers & missing Deck metadata close button.
+* **`O07` (`Command Palette` modal vs. inline divergence):** `GLOSSARY.md §4` specifies `Command Palette` as a modal, whereas live `⌘K`/`Ctrl K` activates an inline sidebar search list in `WorkbenchSidebar.tsx` without a scrim while `CommandPaletteDialog.tsx` (`Protected Working Area`) sits unimported; resolve via Owner decision before removing `CommandPaletteDialog.tsx` or replacing the inline list.
+* **`O10` (Short-list Workspace shell height):** Seeded with two folios at `1440×900`, the `min-h-[320px]` library card inside the `h-screen` shell ends mid-viewport, leaving ~`200 px` of empty canvas beneath the card.
+* **`O11` (Missing `robots.txt`):** `GET /robots.txt` returns `text/html` from the SPA fallback because no `robots.txt` exists under `public/`, causing Lighthouse SEO to report `80` and fail `robots-txt`.
+* **`O12` (`T3` baseline shrink after `#137`):** `scripts/baselines/theme-contrast.json` still lists `total: 2` (`dark:--lp-outline-hero/--lp-bg-hero` plus `irvantri:--lp-quiet-bar/--lp-bg-bar`); only the `F09` Dark outline failure was resolved by `#137`, so tightening the ratchet to `1` (not `0`) aligns the baseline while leaving the pre-existing `Irvantri` sticky-bar quiet ink issue tracked.
 
 </details>
 
@@ -702,12 +710,14 @@ Per [`DESIGN.md §5`](../../DESIGN.md#L41-L46) and [`ARCHITECTURE.md §5`](../..
 | `PW-INSP-20261207-F05`, `F12`, `F14` | [`src/components/CustomSelect.tsx`](../../src/components/CustomSelect.tsx#L164-L218) (`Finalized UI Area`) | `Yes` | `pending` | `Open` |
 | `PW-INSP-20261207-O08` | [`src/components/ConfirmDialog.tsx`](../../src/components/ConfirmDialog.tsx#L37) (`Finalized UI Area`) | `Yes` | `pending` | `Open` |
 | `PW-INSP-20261207-O09` | [`src/components/StatusBadge.tsx`](../../src/components/StatusBadge.tsx#L36-L38) (`Finalized UI Area`) | `Yes` | `pending` | `Open` |
+| `PW-INSP-20261207-O07` | [`src/components/CommandPaletteDialog.tsx`](../../src/components/CommandPaletteDialog.tsx) (`Protected Working Area`) | `Yes` | `pending` | `Open` |
+| `PW-INSP-20261207-O04` | [`src/components/WorkspaceLaunchpadArt.tsx`](../../src/components/WorkspaceLaunchpadArt.tsx) (`Protected Working Area`) | `Yes` | `pending` | `Open` |
 
 > No finding in a protected working area or finalized subject area may be remediated before the Repository Owner records written Protected-Area Authorization (`G03 §5.7.4`).
 
 ## 7. Remediation Plan
 
-Execute changes as fourteen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), verifying each PR with `npm run check` (`tsc --noEmit`, unit tests, build, `check:static -- --check-dist`) and mandatory `H01 (v2.0.0) §5.8.1` manual keyboard and screen-reader spot checks on UI changes:
+Execute changes as seventeen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), verifying each PR with `npm run check` (`tsc --noEmit`, unit tests, build, `check:static -- --check-dist`) and mandatory `H01 (v2.0.0) §5.8.1` manual keyboard and screen-reader spot checks on UI changes:
 
 | PR / Task | Closes findings | Risk Class | Protected-Area Authorization | Manual verification | Acceptance criteria |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -720,11 +730,14 @@ Execute changes as fourteen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), ver
 | `R3.1` | `PW-INSP-20261207-F07` | `R1` | `No` | `H01 §5.8.1 spot check` | `Page 4 of 7` renders untruncated and `<` / `>` chevrons meet target criteria in `390×844` drawer |
 | `R3.2` | `PW-INSP-20261207-F10` | `R1` | `No` | `H01 §5.8.1 spot check` | All 8 `PresentationEditor` fields labeled (`axe-core` clean); `AssetInspectDialog` traps Tab (`T5`); rename inputs carry solid 2 px focus ring |
 | `R3.3` | `PW-INSP-20261207-F11`, `O01`, `O02`, `O03`, `O05` | `R2` | `Yes — pending (PresentationOutlineRail.tsx)` | `H01 §5.8.1 + G01 §5.3.4 Preview` | Left/right `56 px` divided rails & `48 px` persistent footer match; sticky bottom `Add slide` CTA added; preview alignment & tooltips resolved |
-| `R4` | `PW-INSP-20261207-F12`, `F13`, `F14`, `O04`, `O09` | `R1` *(or `R2` if `StatusBadge` modified)* | `Yes — pending (StatusBadge.tsx if modified)` | `H01 §5.8.1 spot check` | Non-exempt controls meet `30/36/44 px` tiers (`44 px` mobile floor, WCAG `2.5.8` documented); `≥ 12 px` mobile separation; `T2` grid ratchet shrinks |
-| `R5` | `PW-INSP-20261207-F15`, `O06`, `O07` | `R0` / `R1` | `No` | `H01 §5.8.1 if UI text changes` | `T6` passes with zero retired UI strings; non-code UI moved out of `font-code`; `CommandPaletteDialog.tsx` & `DocumentSectionChecks.tsx` removed; `responsiveControl.ts` updated |
+| `R4` | `PW-INSP-20261207-F12`, `F13`, `F14`, `O04`, `O09` | `R1` *(or `R2` if `StatusBadge` modified)* | `Yes — pending (WorkspaceLaunchpadArt.tsx; StatusBadge.tsx if modified)` | `H01 §5.8.1 spot check` | Non-exempt controls meet `30/36/44 px` tiers (`44 px` mobile floor, WCAG `2.5.8` documented); `≥ 12 px` mobile separation; `T2` grid ratchet shrinks |
+| `R5` | `PW-INSP-20261207-F15`, `O06`, `O07` | `R0` / `R1` | `Yes — pending (CommandPaletteDialog.tsx if modified)` | `H01 §5.8.1 if UI text changes` | `T6` passes with zero retired UI strings; non-code UI moved out of `font-code`; resolve the `GLOSSARY.md §4` modal-vs-inline divergence by Owner decision before changing or removing `CommandPaletteDialog.tsx`; `DocumentSectionChecks.tsx` and `responsiveControl.ts` changes remain separately reviewed |
 | `R6.1` | `PW-INSP-20261207-F02` | `R2` | `Yes — pending (Protected Working Area)` | `H01 §5.8.1 + G01 §5.3.4 Preview` | Zero horizontal overflow or clipped primary controls at `320×640` (`T4`) |
 | `R6.2` | `PW-INSP-20261207-F05` | `R2` | `Yes — pending (Finalized UI Area)` | `H01 §5.8.1 + G01 §5.3.4 Preview` | `All statuses` dropdown renders all 7 `C02` options including `Deprecated` without vertical clipping |
 | `R6.3` | `PW-INSP-20261207-O08` | `R2` | `Yes — pending (Finalized UI Area)` | `H01 §5.8.1 + G01 §5.3.4 Preview` | `ConfirmDialog` maintains `16 px` horizontal viewport margin at `390×844` and `320×640` |
+| `R7.1` | `PW-INSP-20261207-O12` | `R2` | `No` | `H01 §5.8.1 spot check` | Tighten `theme-contrast.json` from `2` to `1` after `F09` closure; retain the open Irvantri quiet-bar pair as the sole grandfathered failure |
+| `R7.2` | `PW-INSP-20261207-O11` | `R1` | `No` | `H01 §5.8.1 spot check` | Ship a `robots.txt` response instead of SPA HTML at `/robots.txt`; Lighthouse no longer reports `robots-txt` invalid |
+| `R7.3` | `PW-INSP-20261207-O10` | `R1` | `No` | `H01 §5.8.1 + G01 §5.3.4 Preview` | At `1440×900` with a short folio list, the gap between the library card and the available shell bottom is no more than `32 px` |
 
 > One concern per pull request (`G01 §5.5`). Acceptance criteria are observable outcomes, not intentions (`G03 §5.9.2`).
 
@@ -734,10 +747,12 @@ Execute changes as fourteen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), ver
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `PW-INSP-20261207-F01` | `Yes` | `T1` (`token-aware-spacing`) | `verify` (`scripts/check-static.mjs`) | Fails on any `*-space-*` utility in `src/` missing a matching `--spacing-space-*` token in `src/index.css` (zero baseline) | `Active (#130)` |
 | `PW-INSP-20261207-F14` | `Yes (pre-existing baseline)` | `T2` (`grid-4px-ratchet`) | `verify` (`scripts/baselines/grid-spacing.json`) | Fails if off-`4 px` grid count exceeds `scripts/baselines/grid-spacing.json` (`272`, shrinking ratchet only) | `Active (#130)` |
-| `PW-INSP-20261207-F09` | `Yes` | `T3` (`theme-contrast-pairs`) | `verify` (`scripts/check-static.mjs`) | Fails if declared Light / Irvantri / Dark token pairs breach `B02` minimum contrast ratios (`scripts/baselines/theme-contrast.json`, `2` grandfathered entries, shrinking ratchet) | `Active (#130)` |
+| `PW-INSP-20261207-F09`, `O12` | `Yes` | `T3` (`theme-contrast-pairs`) | `verify` (`scripts/check-static.mjs`) | Fails if declared Light / Irvantri / Dark token pairs breach `B02` minimum contrast ratios (`scripts/baselines/theme-contrast.json`, `1` grandfathered entry after `R7.1`, shrinking ratchet) | `Active (#130)` |
 | `PW-INSP-20261207-F02`, `F03`, `F05`, `F07` | `Yes (viewport & control sweep)` | `T4` (`compact-320-reflow`) | `e2e` (`scripts/e2e/verify-pageworks.mjs`) | Fails on `320×640` overflow or clipped primary control outside WCAG 2.2 `1.4.10` two-dimensional sheet/scroll exceptions | `Active (#130)` |
 | `PW-INSP-20261207-F10` | `Yes (dialog trap + axe)` | `T5` (`dialog-focus-trap`) | `e2e` (`scripts/e2e/verify-pageworks.mjs`) | Fails if focus escapes open `AssetInspectDialog` onto page DOM or `Escape` does not return focus to trigger (zero baseline) | `Active (#130)` |
 | `PW-INSP-20261207-F15` | `Yes` | `T6` (`retired-nomenclature-ext`) | `verify` (`scripts/check-static.mjs`) | Fails if `§4B` retired UI strings in non-test `src/` exceed `scripts/baselines/retired-nomenclature.json` (`18`, shrinking ratchet) | `Active (#130)` |
+| `PW-INSP-20261207-O11` | `Yes` | `T7` (`robots-txt-response`) | `e2e` (`scripts/e2e/verify-pageworks.mjs`) | Fails if `GET /robots.txt` returns SPA HTML or an invalid/missing robots policy instead of the expected text response | `Proposed` |
+| `PW-INSP-20261207-O10` | `Yes` | `T8` (`workspace-short-list-shell`) | `e2e` (`scripts/e2e/verify-pageworks.mjs`) | With a short seeded folio list at `1440×900`, fails if the gap between the library card and available shell bottom exceeds `32 px` | `Proposed` |
 | `PW-INSP-20261207-F04`, `F06`, `F08`, `F11`, `F12`, `F13`, `O01`–`O09` | `No — subjective visual layout, hover probe logic, or qualitative UX polish` | `—` | `—` | Verified through one-concern PR review and `H01 §5.8.1` manual spot checks | `—` |
 
 > Under the Repository-Backed Profile, the target workflow SHALL be a `PR`-blocking workflow and never a scheduled job (`G03 §5.10.3`, `H01 §5.6.1`). Where pre-existing violations exist, new checks ship with a shrinking baseline or ratchet (`G03 §5.10.5`).
@@ -751,10 +766,10 @@ Execute changes as fourteen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), ver
 | `PW-INSP-20261207-F03` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-F04` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-F05` | `Open` | `—` | `—` | `—` |
-| `PW-INSP-20261207-F06` | `Open` | `—` | `—` | `—` |
+| `PW-INSP-20261207-F06` | `Closed` | `2026-12-07` | `D02 §5.4.1 satisfied: all three active view shells use `flex-1 min-h-0` (`H_SCREEN_HITS=0`); verified by PR #138 with `npm run check` and Playwright E2E | `Hary Irfantri (PR #138 merge approval)` |
 | `PW-INSP-20261207-F07` | `Open` | `—` | `—` | `—` |
-| `PW-INSP-20261207-F08` | `Open` | `—` | `—` | `—` |
-| `PW-INSP-20261207-F09` | `Open` | `—` | `—` | `—` |
+| `PW-INSP-20261207-F08` | `Closed` | `2026-12-07` | `DESIGN.md §4 probe/clearance parity satisfied: rendered probe width and flex-flow action bar match; Folios row reserves sufficient action clearance; verified by PR #139 with `npm run check`, T2 `272/272`, and Playwright E2E | `Hary Irfantri (PR #139 merge approval)` |
+| `PW-INSP-20261207-F09` | `Closed` | `2026-12-07` | `B02 §5.7` non-text contrast criterion (≥`3.0:1`) satisfied for the Dark hero outline; `T3` failing pairs reduced `2→1`, verified by PR #137 and `8619b54` re-verification | `Hary Irfantri (PR #137 merge approval)` |
 | `PW-INSP-20261207-F10` | `Closed` | `2026-12-07` | `All 8 deck labels associated, AssetInspectDialog native <dialog>.showModal() focus trap (T5 active via #130), and solid 2px FOCUS_RING on inline rename inputs (PR #125)` | `Hary Irfantri (PR #125 merge approval)` |
 | `PW-INSP-20261207-F11` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-F12` | `Open` | `—` | `—` | `—` |
@@ -770,8 +785,13 @@ Execute changes as fourteen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), ver
 | `PW-INSP-20261207-O07` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-O08` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-O09` | `Open` | `—` | `—` | `—` |
+| `PW-INSP-20261207-O10` | `Open` | `—` | `—` | `—` |
+| `PW-INSP-20261207-O11` | `Open` | `—` | `—` | `—` |
+| `PW-INSP-20261207-O12` | `Open` | `—` | `—` | `—` |
 
 > Closure evidence states the satisfied criterion and its measurement. A visual capture alone evidences a state, not a criterion (`G03 §5.6.4`).
+
+> `8619b54` follow-up re-verification is folded into this baseline report. The initial inspection measurements remain tied to `4bc3100`; `F02` remains open and Blocking because all four clipping defects persist despite the viewport-level `scrollWidth` check.
 
 ## 10. Review Date
 
