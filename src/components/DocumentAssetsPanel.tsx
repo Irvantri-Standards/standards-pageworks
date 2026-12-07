@@ -1042,7 +1042,7 @@ export function DocumentAssetsPanel({
                           setRenameError(null);
                         }
                       }}
-                      className="min-w-0 flex-1 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-primary dark:border-dark-primary font-code text-code-md text-light-on-surface dark:text-dark-on-surface focus:outline-none"
+                      className={`${FOCUS_RING} min-w-0 flex-1 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-primary dark:border-dark-primary font-code text-code-md text-light-on-surface dark:text-dark-on-surface`}
                     />
                     <span className="font-code text-[11px] text-text-muted dark:text-dark-on-surface-muted shrink-0">
                       {ext}

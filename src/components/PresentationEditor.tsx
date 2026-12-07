@@ -652,8 +652,9 @@ export function PresentationEditor({
               className="irvantri-card-blue bg-light-canvas dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-4"
             >
               <div className="sm:col-span-2 flex flex-col gap-space-1">
-                <label className="text-label-sm text-text-muted">Title</label>
+                <label htmlFor="deck-meta-title" className="text-label-sm text-text-muted">Title</label>
                 <input
+                  id="deck-meta-title"
                   type="text"
                   value={deck.title}
                   onChange={(e) =>
@@ -663,8 +664,9 @@ export function PresentationEditor({
                 />
               </div>
               <div className="flex flex-col gap-space-1">
-                <label className="text-label-sm text-text-muted">Identifier</label>
+                <label htmlFor="deck-meta-code" className="text-label-sm text-text-muted">Identifier</label>
                 <input
+                  id="deck-meta-code"
                   type="text"
                   value={deck.code}
                   onChange={(e) =>
@@ -686,8 +688,9 @@ export function PresentationEditor({
                 />
               </div>
               <div className="sm:col-span-2 flex flex-col gap-space-1">
-                <label className="text-label-sm text-text-muted">Owner</label>
+                <label htmlFor="deck-meta-owner" className="text-label-sm text-text-muted">Owner</label>
                 <input
+                  id="deck-meta-owner"
                   type="text"
                   value={deck.owner}
                   onChange={(e) =>
@@ -697,8 +700,9 @@ export function PresentationEditor({
                 />
               </div>
               <div className="flex flex-col gap-space-1">
-                <label className="text-label-sm text-text-muted">Version</label>
+                <label htmlFor="deck-meta-version" className="text-label-sm text-text-muted">Version</label>
                 <input
+                  id="deck-meta-version"
                   type="text"
                   value={deck.version}
                   onChange={(e) =>
@@ -708,8 +712,9 @@ export function PresentationEditor({
                 />
               </div>
               <div className="flex flex-col gap-space-1">
-                <label className="text-label-sm text-text-muted">Issue date</label>
+                <label htmlFor="deck-meta-date" className="text-label-sm text-text-muted">Issue date</label>
                 <input
+                  id="deck-meta-date"
                   type="text"
                   value={deck.date}
                   onChange={(e) =>
@@ -774,10 +779,11 @@ export function PresentationEditor({
               </div>
 
               <div className="flex flex-col gap-space-1">
-                <label className="text-[12px] font-medium text-text-muted dark:text-dark-on-surface-muted">
+                <label htmlFor="slide-footer-note" className="text-[12px] font-medium text-text-muted dark:text-dark-on-surface-muted">
                   Footer attribution
                 </label>
                 <input
+                  id="slide-footer-note"
                   type="text"
                   value={activeSlide.footerNote || ''}
                   placeholder="Irvantri Standards · Owner"
@@ -796,10 +802,11 @@ export function PresentationEditor({
             </div>
 
             <div className="flex flex-col gap-space-1">
-              <label className="text-[12px] font-medium text-text-muted dark:text-dark-on-surface-muted">
+              <label htmlFor="slide-body-input" className="text-[12px] font-medium text-text-muted dark:text-dark-on-surface-muted">
                 Body
               </label>
               <textarea
+                id="slide-body-input"
                 rows={9}
                 value={activeSlide.body}
                 onChange={(e) => {
@@ -817,10 +824,11 @@ export function PresentationEditor({
             </div>
 
             <div className="flex flex-col gap-space-1">
-              <label className="text-[12px] font-medium text-text-muted dark:text-dark-on-surface-muted">
+              <label htmlFor="slide-speaker-notes" className="text-[12px] font-medium text-text-muted dark:text-dark-on-surface-muted">
                 Speaker notes
               </label>
               <textarea
+                id="slide-speaker-notes"
                 rows={3}
                 value={activeSlide.speakerNotes}
                 onChange={(e) => {
