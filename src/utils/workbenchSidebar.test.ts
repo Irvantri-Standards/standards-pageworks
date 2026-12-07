@@ -7,6 +7,7 @@ import {
   isDrawerFloating,
   openOmnisearchPanel,
   pinSidebarPanel,
+  shouldAutoFocusOmnisearch,
   toggleSidebarPanel,
   toggleSidebarPin,
 } from './workbenchSidebar';
@@ -107,4 +108,52 @@ test('filterOmnisearchEntries matches multi-token queries across code, title, su
     ['FIG-01']
   );
   assert.equal(filterOmnisearchEntries(entries, 'nonexistent').length, 0);
+});
+
+test('shouldAutoFocusOmnisearch skips rAF refocus when opened by input focus or already active (#126)', () => {
+  assert.equal(
+    shouldAutoFocusOmnisearch({
+      isOpen: true,
+      activePanel: 'search',
+      openedByInputFocus: true,
+      searchInputIsActive: false,
+    }),
+    false
+  );
+  assert.equal(
+    shouldAutoFocusOmnisearch({
+      isOpen: true,
+      activePanel: 'search',
+      openedByInputFocus: false,
+      searchInputIsActive: true,
+    }),
+    false
+  );
+  assert.equal(
+    shouldAutoFocusOmnisearch({
+      isOpen: false,
+      activePanel: 'search',
+      openedByInputFocus: false,
+      searchInputIsActive: false,
+    }),
+    false
+  );
+  assert.equal(
+    shouldAutoFocusOmnisearch({
+      isOpen: true,
+      activePanel: 'outline',
+      openedByInputFocus: false,
+      searchInputIsActive: false,
+    }),
+    false
+  );
+  assert.equal(
+    shouldAutoFocusOmnisearch({
+      isOpen: true,
+      activePanel: 'search',
+      openedByInputFocus: false,
+      searchInputIsActive: false,
+    }),
+    true
+  );
 });

@@ -11,6 +11,7 @@ import {
   isDrawerFloating,
   OmnisearchEntry,
   pinSidebarPanel,
+  shouldAutoFocusOmnisearch,
   toggleSidebarPanel,
   toggleSidebarPin,
   WorkbenchSidebarPanel,
@@ -166,6 +167,7 @@ export function WorkbenchSidebar({
   const folioButtonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const searchFocusTimerRef = useRef<number | null>(null);
   const deferSearchFocusRef = useRef(false);
+  const suppressNextSearchAutoFocusRef = useRef(false);
   const lastKeyPressRef = useRef<{ key: string; at: number } | null>(null);
   const lastNonSearchPanelRef = useRef<Exclude<WorkbenchSidebarPanel, 'search'>>('outline');
   const [searchQuery, setSearchQuery] = useState('');
@@ -199,27 +201,43 @@ export function WorkbenchSidebar({
 
   // Auto-focus Omnisearch input whenever the search panel opens
   useEffect(() => {
-    if (isOpen && effectiveActivePanel === 'search') {
-      if (deferSearchFocusRef.current) {
-        deferSearchFocusRef.current = false;
-        searchFocusTimerRef.current = window.setTimeout(() => {
-          searchFocusTimerRef.current = null;
-          searchInputRef.current?.focus();
-          searchInputRef.current?.select();
-        }, 320);
-        return () => {
-          if (searchFocusTimerRef.current !== null) {
-            window.clearTimeout(searchFocusTimerRef.current);
-            searchFocusTimerRef.current = null;
-          }
-        };
-      }
-      const raf = requestAnimationFrame(() => {
+    const openedByInputFocus = suppressNextSearchAutoFocusRef.current;
+    suppressNextSearchAutoFocusRef.current = false;
+    const searchInputIsActive =
+      typeof document !== 'undefined' &&
+      searchInputRef.current !== null &&
+      document.activeElement === searchInputRef.current;
+
+    if (
+      !shouldAutoFocusOmnisearch({
+        isOpen,
+        activePanel: effectiveActivePanel,
+        openedByInputFocus,
+        searchInputIsActive,
+      })
+    ) {
+      return;
+    }
+
+    if (deferSearchFocusRef.current) {
+      deferSearchFocusRef.current = false;
+      searchFocusTimerRef.current = window.setTimeout(() => {
+        searchFocusTimerRef.current = null;
         searchInputRef.current?.focus();
         searchInputRef.current?.select();
-      });
-      return () => cancelAnimationFrame(raf);
+      }, 320);
+      return () => {
+        if (searchFocusTimerRef.current !== null) {
+          window.clearTimeout(searchFocusTimerRef.current);
+          searchFocusTimerRef.current = null;
+        }
+      };
     }
+    const raf = requestAnimationFrame(() => {
+      searchInputRef.current?.focus();
+      searchInputRef.current?.select();
+    });
+    return () => cancelAnimationFrame(raf);
   }, [isOpen, effectiveActivePanel]);
 
   // Dismiss floating unpinned drawer on outside click or Escape
@@ -699,6 +717,7 @@ export function WorkbenchSidebar({
                 value={searchQuery}
                 onFocus={() => {
                   if (effectiveActivePanel !== 'search') {
+                    suppressNextSearchAutoFocusRef.current = true;
                     onChangeState((prev) => ({ ...prev, activePanel: 'search' }));
                   }
                 }}
