@@ -733,7 +733,7 @@ export function DocumentEditor({
   ]);
 
   return (
-    <div className="pw-print-shell h-screen overflow-hidden flex flex-col bg-light-canvas text-light-on-canvas dark:bg-dark-canvas dark:text-dark-on-canvas font-body transition-colors duration-state-change ease-state-change">
+    <div className="pw-print-shell flex-1 min-h-0 overflow-hidden flex flex-col bg-light-canvas text-light-on-canvas dark:bg-dark-canvas dark:text-dark-on-canvas font-body transition-colors duration-state-change ease-state-change">
       <div
         className="irvantri-accent-bar h-0.5 w-full bg-brand-accent shrink-0"
         aria-hidden="true"
