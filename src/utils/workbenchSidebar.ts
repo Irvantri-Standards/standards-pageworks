@@ -54,6 +54,17 @@ export function openOmnisearchPanel(
   return { ...state, activePanel: 'search' };
 }
 
+export function shouldAutoFocusOmnisearch(params: {
+  isOpen: boolean;
+  activePanel: WorkbenchSidebarPanel | null;
+  openedByInputFocus: boolean;
+  searchInputIsActive: boolean;
+}): boolean {
+  if (!params.isOpen || params.activePanel !== 'search') return false;
+  if (params.openedByInputFocus || params.searchInputIsActive) return false;
+  return true;
+}
+
 export function pinSidebarPanel(
   _state: WorkbenchSidebarState,
   panel: WorkbenchSidebarPanel
