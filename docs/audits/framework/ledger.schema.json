@@ -148,6 +148,9 @@
         },
         "mandatory": {
           "type": "boolean"
+        },
+        "requiresBuild": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -163,7 +166,8 @@
         "criticality",
         "trace",
         "lifecycle",
-        "mandatory"
+        "mandatory",
+        "requiresBuild"
       ],
       "additionalProperties": false
     },
@@ -231,6 +235,10 @@
             "minLength": 1
           },
           "uniqueItems": true
+        },
+        "observedRef": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
         }
       },
       "required": [
@@ -243,7 +251,31 @@
         "rationale",
         "rowIds"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "path": {
+                "pattern": "^docs/audits/framework/"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "observedRef"
+            ],
+            "properties": {
+              "scope": {
+                "const": "excluded"
+              },
+              "rowIds": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
     },
     "evidence": {
       "type": "object",
@@ -276,7 +308,8 @@
         },
         "digest": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Exact SHA-256 bytes digest or full Git commit SHA, according to integrity mode. Retrieval and authenticity are checked separately."
         },
         "access": {
           "enum": [
@@ -320,6 +353,26 @@
             "properties": {
               "digest": {
                 "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "integrity": {
+                "const": "immutable-commit"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "digest"
+            ],
+            "properties": {
+              "digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
               }
             }
           }
@@ -480,7 +533,7 @@
         },
         "url": {
           "type": "string",
-          "minLength": 1
+          "pattern": "^https?://[^\\s/]+(?:/[^\\s]*)?$"
         },
         "tool": {
           "type": "string",
@@ -515,7 +568,33 @@
         "executor",
         "fixtureIds"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "buildSha"
+            ]
+          },
+          "then": {
+            "required": [
+              "url"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "url"
+            ]
+          },
+          "then": {
+            "required": [
+              "buildSha"
+            ]
+          }
+        }
+      ]
     },
     "result": {
       "type": "object",
@@ -824,6 +903,107 @@
               "review"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "Pending",
+                  "Blocked",
+                  "N/A"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "execution"
+                  ]
+                },
+                {
+                  "required": [
+                    "result"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "Pass",
+                  "Fail"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "properties": {
+                  "evidence": {
+                    "items": {
+                      "properties": {
+                        "integrity": {
+                          "enum": [
+                            "sha256",
+                            "immutable-commit"
+                          ]
+                        },
+                        "access": {
+                          "enum": [
+                            "public-sanitized",
+                            "restricted"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "not": {
+              "required": [
+                "blocker"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "Pass",
+                  "Fail"
+                ]
+              },
+              "definition": {
+                "properties": {
+                  "requiresBuild": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "execution": {
+                "required": [
+                  "buildSha",
+                  "url"
+                ]
+              }
+            }
+          }
         }
       ]
     },
@@ -850,11 +1030,16 @@
             "standardsDesign": {
               "type": "string",
               "pattern": "^[0-9a-f]{40}$"
+            },
+            "inventoryObservedRef": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
             }
           },
           "required": [
             "pageworks",
-            "standardsDesign"
+            "standardsDesign",
+            "inventoryObservedRef"
           ],
           "additionalProperties": false
         },
@@ -1080,14 +1265,40 @@
             },
             "buildUrl": {
               "type": "string",
-              "minLength": 1
+              "pattern": "^https?://[^\\s/]+(?:/[^\\s]*)?$"
             }
           },
           "required": [
             "subjectRef",
             "criteriaRef"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "buildSha"
+                ]
+              },
+              "then": {
+                "required": [
+                  "buildUrl"
+                ]
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "buildUrl"
+                ]
+              },
+              "then": {
+                "required": [
+                  "buildSha"
+                ]
+              }
+            }
+          ]
         },
         "roles": {
           "type": "object",
@@ -1321,6 +1532,164 @@
               "definitionDigest",
               "approvalRef"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "frozen",
+                  "finalized"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "fixturePins": {
+                "minItems": 1
+              },
+              "exampleOnly": {
+                "const": false
+              },
+              "rows": {
+                "items": {
+                  "properties": {
+                    "definition": {
+                      "properties": {
+                        "lifecycle": {
+                          "const": "active"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "frozen",
+                  "finalized"
+                ]
+              },
+              "rows": {
+                "contains": {
+                  "properties": {
+                    "definition": {
+                      "properties": {
+                        "requiresBuild": {
+                          "const": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pins": {
+                "required": [
+                  "buildSha",
+                  "buildUrl"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "frozen",
+                  "finalized"
+                ]
+              },
+              "subjectProfile": {
+                "const": "Repository-Backed"
+              },
+              "rows": {
+                "contains": {
+                  "properties": {
+                    "definition": {
+                      "properties": {
+                        "contextKind": {
+                          "const": "ui"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pins": {
+                "required": [
+                  "buildSha",
+                  "buildUrl"
+                ]
+              },
+              "rows": {
+                "items": {
+                  "if": {
+                    "properties": {
+                      "disposition": {
+                        "enum": [
+                          "Pass",
+                          "Fail"
+                        ]
+                      },
+                      "definition": {
+                        "properties": {
+                          "contextKind": {
+                            "const": "ui"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "execution": {
+                        "required": [
+                          "buildSha",
+                          "url"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "draft",
+                  "frozen"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "finalization"
+              ]
+            }
           }
         }
       ]

@@ -4,7 +4,8 @@
   "subject": "Standards Pageworks",
   "planningPins": {
     "pageworks": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d",
-    "standardsDesign": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b"
+    "standardsDesign": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+    "inventoryObservedRef": "ade2da6cc4023339b1a9478b062e9361d533692f"
   },
   "groups": [
     {
@@ -640,6 +641,22 @@
       ]
     },
     {
+      "id": "file:.github/dependabot.yml",
+      "path": ".github/dependabot.yml",
+      "blob": "f57a526bc5d517223f38b510173f2a6660eb433b",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "in",
+      "rationale": "Pinned file/module inventory; expand reachable symbols/elements and criterion-specific rows before freeze.",
+      "rowIds": [
+        "INV:.github/dependabot.yml"
+      ]
+    },
+    {
       "id": "file:.github/ISSUE_TEMPLATE/config.yml",
       "path": ".github/ISSUE_TEMPLATE/config.yml",
       "blob": "0086358db1eb971c0cfa8739c27518bbc18a5ff4",
@@ -666,22 +683,6 @@
       "scope": "excluded",
       "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
       "rowIds": []
-    },
-    {
-      "id": "file:.github/dependabot.yml",
-      "path": ".github/dependabot.yml",
-      "blob": "f57a526bc5d517223f38b510173f2a6660eb433b",
-      "group": "C05",
-      "protection": {
-        "protected": false,
-        "finalized": false,
-        "changeRisk": "R2"
-      },
-      "scope": "in",
-      "rationale": "Pinned file/module inventory; expand reachable symbols/elements and criterion-specific rows before freeze.",
-      "rowIds": [
-        "INV:.github/dependabot.yml"
-      ]
     },
     {
       "id": "file:.github/pull_request_template.md",
@@ -829,6 +830,23 @@
       ]
     },
     {
+      "id": "file:bun.lock",
+      "path": "bun.lock",
+      "blob": "567bf639fefab873b80a891c48bdfd7e36e3077e",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "in",
+      "rationale": "Pinned file/module inventory; expand reachable symbols/elements and criterion-specific rows before freeze.",
+      "rowIds": [
+        "INV:bun.lock",
+        "C05-ci"
+      ]
+    },
+    {
       "id": "file:CLAUDE.md",
       "path": "CLAUDE.md",
       "blob": "6a93f534bd6ea5d4cbf33b83f59b95478b63d756",
@@ -858,97 +876,6 @@
       "rationale": "Pinned file/module inventory; expand reachable symbols/elements and criterion-specific rows before freeze.",
       "rowIds": [
         "INV:DESIGN.md"
-      ]
-    },
-    {
-      "id": "file:GEMINI.md",
-      "path": "GEMINI.md",
-      "blob": "6a93f534bd6ea5d4cbf33b83f59b95478b63d756",
-      "group": "C05",
-      "protection": {
-        "protected": false,
-        "finalized": false,
-        "changeRisk": "R2"
-      },
-      "scope": "in",
-      "rationale": "Pinned file/module inventory; expand reachable symbols/elements and criterion-specific rows before freeze.",
-      "rowIds": [
-        "INV:GEMINI.md"
-      ]
-    },
-    {
-      "id": "file:GLOSSARY.md",
-      "path": "GLOSSARY.md",
-      "blob": "df2149ccf5187b860126e6e4e8cf9b683d5576b1",
-      "group": "C05",
-      "protection": {
-        "protected": false,
-        "finalized": false,
-        "changeRisk": "R1"
-      },
-      "scope": "in",
-      "rationale": "Pinned file/module inventory; expand reachable symbols/elements and criterion-specific rows before freeze.",
-      "rowIds": [
-        "INV:GLOSSARY.md"
-      ]
-    },
-    {
-      "id": "file:PRD.md",
-      "path": "PRD.md",
-      "blob": "ff9c4433949b44f24fd4cb47bbad232371d32404",
-      "group": "C05",
-      "protection": {
-        "protected": false,
-        "finalized": false,
-        "changeRisk": "R1"
-      },
-      "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
-      "rowIds": []
-    },
-    {
-      "id": "file:README.md",
-      "path": "README.md",
-      "blob": "3bb0a138259798060c48c3f3325c8f416874d3d3",
-      "group": "C05",
-      "protection": {
-        "protected": false,
-        "finalized": false,
-        "changeRisk": "R1"
-      },
-      "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
-      "rowIds": []
-    },
-    {
-      "id": "file:ROADMAP.md",
-      "path": "ROADMAP.md",
-      "blob": "09a10393db925b2df03283b063e604f6b6b1ae96",
-      "group": "C05",
-      "protection": {
-        "protected": false,
-        "finalized": false,
-        "changeRisk": "R1"
-      },
-      "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
-      "rowIds": []
-    },
-    {
-      "id": "file:bun.lock",
-      "path": "bun.lock",
-      "blob": "567bf639fefab873b80a891c48bdfd7e36e3077e",
-      "group": "C05",
-      "protection": {
-        "protected": false,
-        "finalized": false,
-        "changeRisk": "R2"
-      },
-      "scope": "in",
-      "rationale": "Pinned file/module inventory; expand reachable symbols/elements and criterion-specific rows before freeze.",
-      "rowIds": [
-        "INV:bun.lock",
-        "C05-ci"
       ]
     },
     {
@@ -1359,6 +1286,141 @@
       ]
     },
     {
+      "id": "file:docs/audits/framework/coverage-definitions.json",
+      "path": "docs/audits/framework/coverage-definitions.json",
+      "blob": "9304061682d55d3c1be4622fe11bccb580e1ef1b",
+      "observedRef": "ade2da6cc4023339b1a9478b062e9361d533692f",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R0"
+      },
+      "scope": "excluded",
+      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rowIds": []
+    },
+    {
+      "id": "file:docs/audits/framework/evidence-storage-study.md",
+      "path": "docs/audits/framework/evidence-storage-study.md",
+      "blob": "b209cb4eeb3f83bae178d6bb1142cc83284df550",
+      "observedRef": "ade2da6cc4023339b1a9478b062e9361d533692f",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R0"
+      },
+      "scope": "excluded",
+      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rowIds": []
+    },
+    {
+      "id": "file:docs/audits/framework/example-pageworks-ledger.json",
+      "path": "docs/audits/framework/example-pageworks-ledger.json",
+      "blob": "63685badb30d8080cbb72906521e069686b4aac4",
+      "observedRef": "ade2da6cc4023339b1a9478b062e9361d533692f",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R0"
+      },
+      "scope": "excluded",
+      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rowIds": []
+    },
+    {
+      "id": "file:docs/audits/framework/example-publication-ledger.json",
+      "path": "docs/audits/framework/example-publication-ledger.json",
+      "blob": "dd7e2fb6503c8a84a60b990fdd6d1ae7150bff26",
+      "observedRef": "ade2da6cc4023339b1a9478b062e9361d533692f",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R0"
+      },
+      "scope": "excluded",
+      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rowIds": []
+    },
+    {
+      "id": "file:docs/audits/framework/ledger.schema.json",
+      "path": "docs/audits/framework/ledger.schema.json",
+      "blob": "704dec5ae01af358d2b3386d1c309e5b441a2683",
+      "observedRef": "ade2da6cc4023339b1a9478b062e9361d533692f",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R0"
+      },
+      "scope": "excluded",
+      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rowIds": []
+    },
+    {
+      "id": "file:docs/audits/framework/plan-template.md",
+      "path": "docs/audits/framework/plan-template.md",
+      "blob": "413b8789edcc3c4762e532fd219719c1796297bc",
+      "observedRef": "ade2da6cc4023339b1a9478b062e9361d533692f",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R0"
+      },
+      "scope": "excluded",
+      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rowIds": []
+    },
+    {
+      "id": "file:docs/audits/framework/README.md",
+      "path": "docs/audits/framework/README.md",
+      "blob": "eb2116a32e66a6e66946f3ca640a5797a3c7df33",
+      "observedRef": "ade2da6cc4023339b1a9478b062e9361d533692f",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R0"
+      },
+      "scope": "excluded",
+      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rowIds": []
+    },
+    {
+      "id": "file:docs/audits/framework/validation-notes.md",
+      "path": "docs/audits/framework/validation-notes.md",
+      "blob": "ef43727a06b8b711bac286550ff0ab558b5d31d1",
+      "observedRef": "ade2da6cc4023339b1a9478b062e9361d533692f",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R0"
+      },
+      "scope": "excluded",
+      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rowIds": []
+    },
+    {
+      "id": "file:docs/audits/framework/view-spec.md",
+      "path": "docs/audits/framework/view-spec.md",
+      "blob": "25ef6611c50aea3b5f0ded490c442d7ca44cd7c8",
+      "observedRef": "ade2da6cc4023339b1a9478b062e9361d533692f",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R0"
+      },
+      "scope": "excluded",
+      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rowIds": []
+    },
+    {
       "id": "file:docs/rollback.md",
       "path": "docs/rollback.md",
       "blob": "6d3c444f016e5dc1553831e76dd37fc1c76a5ecc",
@@ -1415,6 +1477,38 @@
       "rowIds": []
     },
     {
+      "id": "file:GEMINI.md",
+      "path": "GEMINI.md",
+      "blob": "6a93f534bd6ea5d4cbf33b83f59b95478b63d756",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "in",
+      "rationale": "Pinned file/module inventory; expand reachable symbols/elements and criterion-specific rows before freeze.",
+      "rowIds": [
+        "INV:GEMINI.md"
+      ]
+    },
+    {
+      "id": "file:GLOSSARY.md",
+      "path": "GLOSSARY.md",
+      "blob": "df2149ccf5187b860126e6e4e8cf9b683d5576b1",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Pinned file/module inventory; expand reachable symbols/elements and criterion-specific rows before freeze.",
+      "rowIds": [
+        "INV:GLOSSARY.md"
+      ]
+    },
+    {
       "id": "file:index.html",
       "path": "index.html",
       "blob": "5099942bdacfb4207232dea523e445ba27fc900d",
@@ -1463,6 +1557,20 @@
         "INV:package.json",
         "C05-ci"
       ]
+    },
+    {
+      "id": "file:PRD.md",
+      "path": "PRD.md",
+      "blob": "ff9c4433949b44f24fd4cb47bbad232371d32404",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "excluded",
+      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rowIds": []
     },
     {
       "id": "file:public/_headers",
@@ -1819,6 +1927,34 @@
         "INV:public/theme-init.js",
         "S08-theme"
       ]
+    },
+    {
+      "id": "file:README.md",
+      "path": "README.md",
+      "blob": "3bb0a138259798060c48c3f3325c8f416874d3d3",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "excluded",
+      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rowIds": []
+    },
+    {
+      "id": "file:ROADMAP.md",
+      "path": "ROADMAP.md",
+      "blob": "09a10393db925b2df03283b063e604f6b6b1ae96",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "excluded",
+      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rowIds": []
     },
     {
       "id": "file:scripts/baselines/grid-spacing.json",
@@ -4034,7 +4170,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:.github/CODEOWNERS",
@@ -4061,7 +4198,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:.github/dependabot.yml",
@@ -4088,7 +4226,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:.github/workflows/ci.yml",
@@ -4115,7 +4254,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:.github/workflows/e2e.yml",
@@ -4142,7 +4282,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:.github/workflows/live-smoke.yml",
@@ -4169,7 +4310,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:.github/workflows/token-drift.yml",
@@ -4196,7 +4338,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:.gitignore",
@@ -4223,7 +4366,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:.node-version",
@@ -4250,7 +4394,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:AGENTS.md",
@@ -4277,7 +4422,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:ARCHITECTURE.md",
@@ -4304,7 +4450,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:CLAUDE.md",
@@ -4331,7 +4478,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:DESIGN.md",
@@ -4358,7 +4506,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:GEMINI.md",
@@ -4385,7 +4534,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:GLOSSARY.md",
@@ -4412,7 +4562,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:bun.lock",
@@ -4439,7 +4590,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:docs/audits/2026-12-07-ui-ux-inspection-report.md",
@@ -4466,7 +4618,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:index.html",
@@ -4493,7 +4646,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:metadata.json",
@@ -4520,7 +4674,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:package.json",
@@ -4547,7 +4702,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/_headers",
@@ -4574,7 +4730,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/favicon.ico",
@@ -4601,7 +4758,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSans-Bold.ttf",
@@ -4628,7 +4786,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSans-Italic.ttf",
@@ -4655,7 +4814,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSans-Medium.ttf",
@@ -4682,7 +4842,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSans-Regular.ttf",
@@ -4709,7 +4870,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSans-SemiBold.ttf",
@@ -4736,7 +4898,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSansDisplay-Bold.ttf",
@@ -4763,7 +4926,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSansDisplay-ExtraBold.ttf",
@@ -4790,7 +4954,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSansDisplay-Regular.ttf",
@@ -4817,7 +4982,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSansDisplay-SemiBold.ttf",
@@ -4844,7 +5010,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSansMono-Bold.ttf",
@@ -4871,7 +5038,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSansMono-Medium.ttf",
@@ -4898,7 +5066,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSansMono-Regular.ttf",
@@ -4925,7 +5094,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/NotoSansMono-SemiBold.ttf",
@@ -4952,7 +5122,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/fonts/OFL.txt",
@@ -4979,7 +5150,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/icons/app-icon-192.png",
@@ -5006,7 +5178,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/icons/app-icon-512.png",
@@ -5033,7 +5206,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/icons/app-icon.svg",
@@ -5060,7 +5234,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/icons/apple-touch-icon.png",
@@ -5087,7 +5262,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:public/manifest.webmanifest",
@@ -5114,7 +5290,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:public/theme-init.js",
@@ -5141,7 +5318,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:scripts/baselines/grid-spacing.json",
@@ -5168,7 +5346,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:scripts/baselines/retired-nomenclature.json",
@@ -5195,7 +5374,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:scripts/baselines/theme-contrast.json",
@@ -5222,7 +5402,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:scripts/check-static.mjs",
@@ -5249,7 +5430,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:scripts/e2e/verify-pageworks.mjs",
@@ -5276,7 +5458,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:scripts/report-regression.sh",
@@ -5303,7 +5486,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:scripts/sync-skills.mjs",
@@ -5330,7 +5514,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:scripts/sync-tokens.mjs",
@@ -5357,7 +5542,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:scripts/write-build-info.mjs",
@@ -5384,7 +5570,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:scripts/write-sw.mjs",
@@ -5411,7 +5598,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/App.tsx",
@@ -5438,7 +5626,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/components/A4FlowMeasurer.tsx",
@@ -5465,7 +5654,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/A4MarkdownRenderer.tsx",
@@ -5492,7 +5682,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/A4PageFrame.tsx",
@@ -5519,7 +5710,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/A4PreviewPane.tsx",
@@ -5546,7 +5738,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/A4SheetContent.tsx",
@@ -5573,7 +5766,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/AssetInspectDialog.tsx",
@@ -5600,7 +5794,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/AssetPickerPopover.tsx",
@@ -5627,7 +5822,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/CommandPaletteDialog.tsx",
@@ -5654,7 +5850,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/CompactSelectMenu.tsx",
@@ -5681,7 +5878,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/ConfirmDialog.tsx",
@@ -5708,7 +5906,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/CustomSelect.tsx",
@@ -5735,7 +5934,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/DocumentAssetsPanel.tsx",
@@ -5762,7 +5962,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/DocumentCoverPanel.tsx",
@@ -5789,7 +5990,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/DocumentEditor.tsx",
@@ -5816,7 +6018,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/DocumentEditorOptions.tsx",
@@ -5843,7 +6046,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/DocumentExportPanel.tsx",
@@ -5870,7 +6074,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/DocumentOutlineRail.tsx",
@@ -5897,7 +6102,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/DocumentSectionChecks.tsx",
@@ -5924,7 +6130,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/DocumentSectionPanels.tsx",
@@ -5951,7 +6158,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/DocumentStructuredPanels.tsx",
@@ -5978,7 +6186,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/EditorSidebarChrome.tsx",
@@ -6005,7 +6214,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/Icons.tsx",
@@ -6032,7 +6242,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/PresentationEditor.tsx",
@@ -6059,7 +6270,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/PresentationExportPanel.tsx",
@@ -6086,7 +6298,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/PresentationOutlineRail.tsx",
@@ -6113,7 +6326,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/PreviewZoomBar.tsx",
@@ -6140,7 +6354,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/SlideSheetBody.tsx",
@@ -6167,7 +6382,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/SlideSheetFrame.tsx",
@@ -6194,7 +6410,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/StatusBadge.tsx",
@@ -6221,7 +6438,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/WorkbenchPreflightPanel.tsx",
@@ -6248,7 +6466,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/WorkbenchRightSidebar.tsx",
@@ -6275,7 +6494,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/WorkbenchSidebar.tsx",
@@ -6302,7 +6522,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/WorkspaceAssetsView.tsx",
@@ -6329,7 +6550,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/WorkspaceContextMenu.tsx",
@@ -6356,7 +6578,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/WorkspaceHome.tsx",
@@ -6383,7 +6606,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/WorkspaceLaunchpadArt.tsx",
@@ -6410,7 +6634,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/WorkspaceLaunchpadHeader.tsx",
@@ -6437,7 +6662,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/WorkspaceLibraryTable.tsx",
@@ -6464,7 +6690,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/WorkspaceLibraryToolbar.tsx",
@@ -6491,7 +6718,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/WorkspaceNewMenu.tsx",
@@ -6518,7 +6746,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/components/WorkspacePreviewRail.tsx",
@@ -6545,7 +6774,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "INV:src/hooks/useCompactViewport.ts",
@@ -6572,7 +6802,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/hooks/useDocumentAssets.ts",
@@ -6599,7 +6830,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/hooks/useWorkspaceMarquee.ts",
@@ -6626,7 +6858,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/index.css",
@@ -6653,7 +6886,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/main.tsx",
@@ -6680,7 +6914,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/styles/fonts.css",
@@ -6707,7 +6942,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/styles/irvantri-tokens.css",
@@ -6734,7 +6970,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/types/pageworks.ts",
@@ -6761,7 +6998,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/assetView.test.ts",
@@ -6788,7 +7026,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/assetView.ts",
@@ -6815,7 +7054,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/coverFields.test.ts",
@@ -6842,7 +7082,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/coverFields.ts",
@@ -6869,7 +7110,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/crossReferences.test.ts",
@@ -6896,7 +7138,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/crossReferences.ts",
@@ -6923,7 +7166,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/dateRules.ts",
@@ -6950,7 +7194,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/diagramSvg.test.ts",
@@ -6977,7 +7222,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/diagramSvg.ts",
@@ -7004,7 +7250,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/documentFrame.test.ts",
@@ -7031,7 +7278,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/documentFrame.ts",
@@ -7058,7 +7306,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/documentSections.test.ts",
@@ -7085,7 +7334,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/documentSections.ts",
@@ -7112,7 +7362,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/exportFiles.test.ts",
@@ -7139,7 +7390,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/exportFiles.ts",
@@ -7166,7 +7418,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/exportScope.test.ts",
@@ -7193,7 +7446,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/exportScope.ts",
@@ -7220,7 +7474,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/figureAssets.test.ts",
@@ -7247,7 +7502,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/figureAssets.ts",
@@ -7274,7 +7530,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/figures.test.ts",
@@ -7301,7 +7558,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/figures.ts",
@@ -7328,7 +7586,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/flowLayout.test.ts",
@@ -7355,7 +7614,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/flowLayout.ts",
@@ -7382,7 +7642,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/launchpadMorph.test.ts",
@@ -7409,7 +7670,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/launchpadMorph.ts",
@@ -7436,7 +7698,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/markdownInline.test.ts",
@@ -7463,7 +7726,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/markdownInline.ts",
@@ -7490,7 +7754,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/markdownTable.test.ts",
@@ -7517,7 +7782,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/markdownTable.ts",
@@ -7544,7 +7810,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/nomenclature.test.ts",
@@ -7571,7 +7838,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/nomenclature.ts",
@@ -7598,7 +7866,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/pdfFinish.test.ts",
@@ -7625,7 +7894,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/pdfFinish.ts",
@@ -7652,7 +7922,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/popoverPosition.test.ts",
@@ -7679,7 +7950,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/popoverPosition.ts",
@@ -7706,7 +7978,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/preflight.test.ts",
@@ -7733,7 +8006,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/preflight.ts",
@@ -7760,7 +8034,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/previewZoom.test.ts",
@@ -7787,7 +8062,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/previewZoom.ts",
@@ -7814,7 +8090,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/responsiveControl.test.ts",
@@ -7841,7 +8118,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/responsiveControl.ts",
@@ -7868,7 +8146,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/snippets.test.ts",
@@ -7895,7 +8174,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/snippets.ts",
@@ -7922,7 +8202,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/statusTones.ts",
@@ -7949,7 +8230,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/storage.test.ts",
@@ -7976,7 +8258,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/storage.ts",
@@ -8003,7 +8286,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/theme.test.ts",
@@ -8030,7 +8314,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/theme.ts",
@@ -8057,7 +8342,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/urlRoute.test.ts",
@@ -8084,7 +8370,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/urlRoute.ts",
@@ -8111,7 +8398,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/workbenchRightSidebar.test.ts",
@@ -8138,7 +8426,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/workbenchRightSidebar.ts",
@@ -8165,7 +8454,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/workbenchSidebar.test.ts",
@@ -8192,7 +8482,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/workbenchSidebar.ts",
@@ -8219,7 +8510,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/workspace.test.ts",
@@ -8246,7 +8538,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/workspace.ts",
@@ -8273,7 +8566,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/workspaceAssets.test.ts",
@@ -8300,7 +8594,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/workspaceAssets.ts",
@@ -8327,7 +8622,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/workspaceDefaults.ts",
@@ -8354,7 +8650,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/workspaceImport.ts",
@@ -8381,7 +8678,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/workspaceSelection.test.ts",
@@ -8408,7 +8706,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:src/utils/workspaceSelection.ts",
@@ -8435,7 +8734,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:tests/fixtures/sample-diagram.svg",
@@ -8462,7 +8762,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:tests/fixtures/sample-formal-doc.md",
@@ -8489,7 +8790,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:tests/fixtures/sample-workspace.pageworks.json",
@@ -8516,7 +8818,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "INV:tsconfig.json",
@@ -8543,7 +8846,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:vite.config.ts",
@@ -8570,7 +8874,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "INV:wrangler.jsonc",
@@ -8597,7 +8902,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "S01-route",
@@ -8628,7 +8934,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "S01-skip",
@@ -8658,7 +8965,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S02-hero",
@@ -8691,7 +8999,8 @@
         ]
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S02-sticky",
@@ -8724,7 +9033,8 @@
         ]
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S02-tab",
@@ -8757,7 +9067,8 @@
         ]
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S02-motion",
@@ -8787,7 +9098,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S02-new",
@@ -8816,7 +9128,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S03-selection",
@@ -8850,7 +9163,8 @@
         ]
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S03-selection-target",
@@ -8883,7 +9197,8 @@
         ]
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S03-row-actions",
@@ -8916,7 +9231,8 @@
         ]
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S03-filter-empty",
@@ -8947,7 +9263,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S03-select-state",
@@ -8977,7 +9294,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S04-actions",
@@ -9007,7 +9325,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S05-figure",
@@ -9037,7 +9356,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S05-focus",
@@ -9068,7 +9388,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S06-chrome",
@@ -9101,7 +9422,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S07-primitives",
@@ -9133,7 +9455,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S07-focus",
@@ -9166,7 +9489,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S07-labels",
@@ -9197,7 +9521,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S08-theme",
@@ -9229,7 +9554,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S08-font",
@@ -9260,7 +9586,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "S08-token",
@@ -9288,7 +9615,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "S08-contrast",
@@ -9319,7 +9647,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "D01-sections",
@@ -9352,7 +9681,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "D02-cover",
@@ -9383,7 +9713,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "D02-banner",
@@ -9412,7 +9743,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "D02-revisions",
@@ -9441,7 +9773,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "D03-insert",
@@ -9473,7 +9806,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "D04-page-number",
@@ -9503,7 +9837,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "D04-table",
@@ -9534,7 +9869,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "P01-slide-order",
@@ -9564,7 +9900,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "P02-layout",
@@ -9594,7 +9931,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "P02-overflow",
@@ -9625,7 +9963,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "X01-rule",
@@ -9658,7 +9997,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "X01-blank-table",
@@ -9688,7 +10028,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "X02-digital",
@@ -9718,7 +10059,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "X02-press",
@@ -9749,7 +10091,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "X02-preview",
@@ -9779,7 +10122,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "X03-deck",
@@ -9810,7 +10154,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "X04-finish",
@@ -9839,7 +10184,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "X04-press-box",
@@ -9869,7 +10215,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "C01-storage",
@@ -9899,7 +10246,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "C02-import",
@@ -9929,7 +10277,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "C03-body",
@@ -9962,7 +10311,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "C04-provenance",
@@ -9990,7 +10340,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "C04-offline",
@@ -10021,7 +10372,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "C05-ci",
@@ -10051,7 +10403,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "C05-budget",
@@ -10079,7 +10432,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "C05-security",
@@ -10109,7 +10463,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "P02-layout-1",
@@ -10139,7 +10494,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "P02-layout-2",
@@ -10169,7 +10525,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "P02-layout-3",
@@ -10199,7 +10556,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "P02-layout-4",
@@ -10229,7 +10587,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "P02-layout-5",
@@ -10259,7 +10618,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "P02-layout-6",
@@ -10289,7 +10649,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "P02-layout-7",
@@ -10319,7 +10680,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "S07-status-1",
@@ -10351,7 +10713,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S07-status-2",
@@ -10383,7 +10746,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S07-status-3",
@@ -10415,7 +10779,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S07-status-4",
@@ -10447,7 +10812,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S07-status-5",
@@ -10479,7 +10845,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S07-status-6",
@@ -10511,7 +10878,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S08-mode-1",
@@ -10541,7 +10909,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S08-mode-2",
@@ -10571,7 +10940,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S08-mode-3",
@@ -10601,7 +10971,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S08-mode-4",
@@ -10631,7 +11002,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "S08-mode-5",
@@ -10661,7 +11033,8 @@
         "checkIds": []
       },
       "lifecycle": "active",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": true
     },
     {
       "id": "R02-T1",
@@ -10690,7 +11063,8 @@
         ]
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "R02-T2",
@@ -10720,7 +11094,8 @@
         ]
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "R02-T3",
@@ -10750,7 +11125,8 @@
         ]
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "R02-T4",
@@ -10781,7 +11157,8 @@
         ]
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "R02-T5",
@@ -10812,7 +11189,8 @@
         ]
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "R02-T6",
@@ -10842,7 +11220,8 @@
         ]
       },
       "lifecycle": "active",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "R01-F01",
@@ -10871,7 +11250,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "R01-F02",
@@ -10900,7 +11280,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": true
     },
     {
       "id": "R01-F03",
@@ -10929,7 +11310,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-F04",
@@ -10958,7 +11340,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-F05",
@@ -10987,7 +11370,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-F06",
@@ -11016,7 +11400,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-F07",
@@ -11045,7 +11430,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-F08",
@@ -11074,7 +11460,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-F09",
@@ -11103,7 +11490,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-F10",
@@ -11132,7 +11520,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": true
+      "mandatory": true,
+      "requiresBuild": false
     },
     {
       "id": "R01-F11",
@@ -11161,7 +11550,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-F12",
@@ -11190,7 +11580,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-F13",
@@ -11219,7 +11610,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-F14",
@@ -11248,7 +11640,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-F15",
@@ -11277,7 +11670,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-O01",
@@ -11306,7 +11700,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-O02",
@@ -11335,7 +11730,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-O03",
@@ -11364,7 +11760,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-O04",
@@ -11393,7 +11790,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-O05",
@@ -11422,7 +11820,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-O06",
@@ -11451,7 +11850,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-O07",
@@ -11480,7 +11880,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-O08",
@@ -11509,7 +11910,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-O09",
@@ -11538,7 +11940,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-O10",
@@ -11567,7 +11970,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-O11",
@@ -11596,7 +12000,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     },
     {
       "id": "R01-O12",
@@ -11625,7 +12030,8 @@
         "checkIds": []
       },
       "lifecycle": "needs-expansion",
-      "mandatory": false
+      "mandatory": false,
+      "requiresBuild": false
     }
   ],
   "dimensions": {
@@ -11717,6 +12123,8 @@
   },
   "limitations": [
     "File mappings and named cases are planning seeds, not complete rendered element/state inventory. Source and rendered discovery, per-symbol/element expansion, criteria/applicability and fixture hashes must be completed before run freeze.",
-    "No real runtime results, no storage backend choice, no normative amendments."
+    "No real runtime results, no storage backend choice, no normative amendments.",
+    "217 base-tree entries pinned to planningPins.pageworks; nine framework artifacts observed at planningPins.inventoryObservedRef and explicitly proposed as excluded from product execution (not yet Owner-approved). This records every path without recursively embedding a hash of the file containing its own hash. At kickoff reconcile current path set and exact blob hashes against actual subject commit, include or approve exclusion, then freeze outside this living definitions file.",
+    "requiresBuild is a proposed definition flag: UI, generated publication output and deployment/runtime cases need manifest provenance; review remaining technical and mixed cases before freeze. The schema additionally requires provenance for repository-backed UI even if the flag is incorrectly false."
   ]
 }

@@ -8,8 +8,8 @@ Complete before freeze; placeholders are not assertions. Keep inline fixtures, n
 | Activity | Inspection (judgment-bearing G03); deterministic CI steps remain Verification evidence |
 | Subject Profile | Repository-Backed / Authoring Repository / Non-Repository Deliverable; select one |
 | Scope mode and trigger | targeted / comprehensive; periodic or event-driven, reason and date |
-| Subject source pin | exact commit/version and inventory digest; compare to planning pins |
-| Build and deployed URL | actual manifest SHA, branch, builtAt, timestamp, URL; mismatch Blocked, no substituted planning pin |
+| Subject source pin | exact commit/version and inventory digest; compare base planning pin and historical branch inventory observation, then account for actual current subject paths; approve proposed exclusions |
+| Build and deployed URL | repository-backed UI and every requiresBuild row: actual manifest SHA, branch, builtAt, timestamp, URL; mismatch Blocked, no substituted planning pin; static/no-build applicability explicit and reviewed |
 | Criteria | Approved version/commit + exact clause; local criteria pinned; proposed pilot criteria explicitly agreed; G01 version discrepancy resolved |
 | Roles | named Inspector, independent Inspection Reviewer or Owner, Owner Approver; no agent Approver |
 | Methods / tools | versions, OS, browser(s), actual supported-browser policy, PDF tools, actual test commands, CI run IDs |
@@ -44,3 +44,8 @@ Sufficient: all mandatory applicable rows executed, no unverified high-criticali
 ## Report and evaluation
 
 Use existing TPL-G03-01 YAML + ten numbered sections, including protected areas, remediation plan, automation gaps, closure log and review date; ledger and plan links supplement, never replace. Baseline findings remain tracked (F02 Closed, 21 Open); no closure without independent criterion + measurement. Retain standing T1–T6 and gaps, no new ratchet for freshly fixed Blocking/Critical. Record preparation/discovery/fixture/validation/execution/review/retrieval/correction person-minutes, rows added/retired/split, schema exceptions, duplicated fields, evidence bytes/retrieval success and elapsed time, platform blockers, false positives/negative controls and review effort. Compare targeted vs comprehensive cost and PUB-05 portability in Design #107. No new normative threshold, template code or backend decision.
+
+
+## Freeze enforcement (FR-167-04)
+
+Freeze actual nonempty fixture pins (a source-only/static run pins its real inspection input corpus rather than inventing UI fixtures), active definitions, named roles, approved scope, plan/definition digests and approval ref. Repository-backed UI and all build-dependent rows require actual manifest SHA and URL; actual execution must match these pins. A blocked prerequisite does not constitute criterion execution. Pass/Fail requires reproducible evidence with a SHA-256 digest or immutable full Git commit SHA and accessible sanitized/restricted reference; unverified or unavailable references are limitations, not sufficient evidence. Preserve the three artifacts and separate G03 decision.

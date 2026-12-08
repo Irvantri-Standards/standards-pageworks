@@ -49,7 +49,8 @@
           "checkIds": []
         },
         "lifecycle": "active",
-        "mandatory": false
+        "mandatory": false,
+        "requiresBuild": false
       },
       "disposition": "Pending",
       "context": {

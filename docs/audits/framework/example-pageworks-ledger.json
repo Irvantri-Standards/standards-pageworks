@@ -49,7 +49,8 @@
           ]
         },
         "lifecycle": "active",
-        "mandatory": true
+        "mandatory": true,
+        "requiresBuild": false
       },
       "disposition": "Pending",
       "context": {
@@ -93,7 +94,8 @@
           ]
         },
         "lifecycle": "active",
-        "mandatory": true
+        "mandatory": true,
+        "requiresBuild": true
       },
       "disposition": "Pending",
       "context": {
@@ -143,7 +145,8 @@
           "checkIds": []
         },
         "lifecycle": "active",
-        "mandatory": true
+        "mandatory": true,
+        "requiresBuild": true
       },
       "disposition": "Pending",
       "context": {
@@ -192,7 +195,8 @@
           "checkIds": []
         },
         "lifecycle": "active",
-        "mandatory": true
+        "mandatory": true,
+        "requiresBuild": true
       },
       "disposition": "Pending",
       "context": {
