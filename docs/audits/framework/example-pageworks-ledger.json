@@ -1,0 +1,204 @@
+{
+  "kind": "run",
+  "schemaVersion": "0.1.0-pilot",
+  "runId": "EXAMPLE-ONLY-PAGEWORKS",
+  "revision": 1,
+  "exampleOnly": true,
+  "activity": "Inspection",
+  "subjectProfile": "Repository-Backed",
+  "scopeMode": "targeted",
+  "state": "draft",
+  "planRef": "plan-template.md (example; not approved)",
+  "definitionRef": "coverage-definitions.json at planning pin; illustrative, not frozen",
+  "pins": {
+    "subjectRef": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d",
+    "criteriaRef": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b"
+  },
+  "roles": {
+    "inspector": "TBD — execution assignment",
+    "reviewer": "TBD — independent assignment",
+    "approver": "Hary Irfantri (Repository Owner)"
+  },
+  "rows": [
+    {
+      "id": "R02-T1:a",
+      "definition": {
+        "id": "R02-T1",
+        "group": "R02",
+        "inventory": [
+          "file:scripts/check-static.mjs"
+        ],
+        "subject": "T1 token-aware-spacing",
+        "state": "Executed verify/e2e on actual audited commit",
+        "criterion": {
+          "source": "scripts/check-static.mjs",
+          "version": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d",
+          "ref": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d",
+          "clause": "named T1 check",
+          "kind": "subject-local",
+          "expectation": "Zero unresolved spacing utility tokens; actual executed output."
+        },
+        "method": "actual command and CI run logs",
+        "fixtureIds": [],
+        "contextKind": "technical",
+        "criticality": "high",
+        "trace": {
+          "findingIds": [],
+          "checkIds": [
+            "T1"
+          ]
+        },
+        "lifecycle": "active"
+      },
+      "disposition": "Pending",
+      "context": {
+        "path": "scripts/check-static.mjs",
+        "symbol": "T1",
+        "environment": "Illustrative environment; not executed",
+        "tool": "node",
+        "version": "TBD"
+      }
+    },
+    {
+      "id": "S02-sticky:a",
+      "definition": {
+        "id": "S02-sticky",
+        "group": "S02",
+        "inventory": [
+          "file:src/components/WorkspaceLaunchpadHeader.tsx"
+        ],
+        "subject": "input#library-search native text viewport",
+        "state": "Fully collapsed after scrolling; 320/479/480 px",
+        "criterion": {
+          "source": "D02",
+          "version": "v2.1.0",
+          "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+          "clause": "5.1.2",
+          "kind": "normative",
+          "expectation": "No horizontal shell overflow at 320–1440 px and no primary-content clipping at 200% text scaling; measure actual target and ancestor bounds."
+        },
+        "method": "Canvas text plus actual native editor bounds; no double-subtraction; hit-test",
+        "fixtureIds": [
+          "populated"
+        ],
+        "contextKind": "ui",
+        "criticality": "high",
+        "trace": {
+          "findingIds": [
+            "PW-INSP-20261207-F02"
+          ],
+          "checkIds": [
+            "T4"
+          ]
+        },
+        "lifecycle": "active"
+      },
+      "disposition": "Pending",
+      "context": {
+        "route": "/",
+        "locator": "#library-search",
+        "host": "Workspace",
+        "state": "collapsed",
+        "browser": "TBD at freeze",
+        "os": "TBD at freeze",
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "theme": "light",
+        "input": "keyboard",
+        "scale": "100%"
+      }
+    },
+    {
+      "id": "S05-focus:a",
+      "definition": {
+        "id": "S05-focus",
+        "group": "S05",
+        "inventory": [
+          "file:src/components/AssetInspectDialog.tsx"
+        ],
+        "subject": "AssetInspectDialog",
+        "state": "Open, Tab/Shift+Tab, Escape",
+        "criterion": {
+          "source": "D03",
+          "version": "v2.2.0",
+          "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+          "clause": "5.6.1",
+          "kind": "normative",
+          "expectation": "Modal focus containment and restoration; inspect actual keyboard transitions against full clause."
+        },
+        "method": "actual focus transitions and return",
+        "fixtureIds": [
+          "figures"
+        ],
+        "contextKind": "ui",
+        "criticality": "high",
+        "trace": {
+          "findingIds": [
+            "PW-INSP-20261207-F10"
+          ],
+          "checkIds": []
+        },
+        "lifecycle": "active"
+      },
+      "disposition": "Pending",
+      "context": {
+        "route": "/",
+        "locator": "#pw-asset-inspect-dialog",
+        "host": "Workspace",
+        "state": "open",
+        "browser": "TBD at freeze",
+        "os": "TBD at freeze",
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "theme": "light",
+        "input": "keyboard",
+        "scale": "100%"
+      }
+    },
+    {
+      "id": "X02-digital:a",
+      "definition": {
+        "id": "X02-digital",
+        "group": "X02",
+        "inventory": [
+          "file:src/components/DocumentExportPanel.tsx",
+          "file:src/components/A4PageFrame.tsx"
+        ],
+        "subject": "Digital export PDF",
+        "state": "Whole/custom range, optional sections",
+        "criterion": {
+          "source": "E01",
+          "version": "v2.7.1",
+          "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+          "clause": "5.4.5",
+          "kind": "normative",
+          "expectation": "Digital HTML-master export page dimensions within ±0.5 mm of A4, verify all pages."
+        },
+        "method": "actual PDF page boxes with units, page count and order",
+        "fixtureIds": [
+          "document"
+        ],
+        "contextKind": "publication",
+        "criticality": "high",
+        "trace": {
+          "findingIds": [],
+          "checkIds": []
+        },
+        "lifecycle": "active"
+      },
+      "disposition": "Pending",
+      "context": {
+        "artifact": "Synthetic A4 PDF example",
+        "edition": "Digital",
+        "pageOrSlide": "1",
+        "format": "PDF",
+        "measurementTool": "TBD"
+      }
+    }
+  ],
+  "exclusions": []
+}
