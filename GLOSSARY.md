@@ -6,7 +6,7 @@ Authoritative product UI nomenclature for **Standards Pageworks** ([ADR 0022](do
 
 ## 1. Governance Scope & Casing
 
-- **Scope split:** `GLOSSARY.md` governs **Standards Pageworks** product UI terminology (surfaces, navigation chrome, form labels, action controls, preflight messages, and editor copy). **Standards Design** (`haryirfantri/irvantri-standards`: `C02`, `C03`, `E01`–`E05`) governs cross-organization standards, brand marks, controlled statuses, and normative A4/16:9 output rules.
+- **Scope split:** `GLOSSARY.md` governs **Standards Pageworks** product UI terminology (surfaces, navigation chrome, form labels, action controls, preflight messages, and editor copy). **Standards Design** (`Irvantri-Standards/standards-design`: `C02`, `C03`, `E01`–`E05`) governs cross-organization standards, brand marks, controlled statuses, and normative A4/16:9 output rules.
 - **Sentence case (`C03 §5.1.2`):** All UI labels, tabs, panel headings, dialog titles, table column headers, buttons, tooltips, placeholders, `aria-label` attributes, and notifications SHALL use **sentence case**. Title Case applies ONLY to:
   - Proper nouns, proper unit names (`Distribution List`, `Table of Contents`, `List of Figures`, `List of Tables`, `Revision History`, `Back Page`, named slide layouts, `Command Palette`, `Bottom Bar`), and registered Offerings: `Standards Pageworks`, `Pageworks`, `Irvantri Standards`, `Irvantri` (theme name).
   - Controlled `C02 §5.4.1` statuses: `Planned`, `Draft`, `In Review`, `Approved`, `Sync Required`, `Deprecated`.
