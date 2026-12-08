@@ -231,6 +231,111 @@ async function verifyKeyboardFocus(page, label, maxTabs = 60) {
   console.log(`PASS [focus] ${label}: ${checked} keyboard-focusable element(s) show a visible focus indicator`);
 }
 
+function collectSearchMetrics(el) {
+  const r = el.getBoundingClientRect();
+  const cs = getComputedStyle(el);
+  const ps = getComputedStyle(el, '::placeholder');
+  const properties = [
+    'width', 'height', 'minWidth', 'maxWidth', 'boxSizing', 'display',
+    'paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth',
+    'appearance', 'overflowX', 'textIndent', 'direction', 'fontFamily',
+    'fontSize', 'fontStyle', 'fontWeight', 'fontStretch', 'fontVariant',
+    'fontKerning', 'letterSpacing', 'wordSpacing', 'lineHeight',
+  ];
+  const styles = (style) => Object.fromEntries(properties.map((name) => [name, style[name]]));
+  const parent = el.parentElement;
+  const field = parent?.getBoundingClientRect();
+  const main = document.querySelector('#main-workspace');
+  const canvas = document.createElement('canvas').getContext('2d');
+  const requestedFont = `${ps.fontStyle} ${ps.fontWeight} ${ps.fontSize} ${ps.fontFamily}`;
+  canvas.font = requestedFont;
+  const text = canvas.measureText(el.placeholder);
+  return {
+    userAgent: navigator.userAgent,
+    devicePixelRatio,
+    viewport: { innerWidth, innerHeight, clientWidth: document.documentElement.clientWidth },
+    main: main ? { clientWidth: main.clientWidth, offsetWidth: main.offsetWidth, scrollWidth: main.scrollWidth, scrollTop: main.scrollTop } : null,
+    input: {
+      rectWidth: r.width, rectHeight: r.height, clientWidth: el.clientWidth,
+      offsetWidth: el.offsetWidth, scrollWidth: el.scrollWidth, clientLeft: el.clientLeft,
+      valueLength: el.value.length, styles: styles(cs),
+      cssContentWidth: r.width - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth)
+        - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+    },
+    field: field ? { width: field.width, height: field.height, left: field.left, right: field.right } : null,
+    placeholder: styles(ps),
+    nativeDecorations: Object.fromEntries(
+      ['::-webkit-search-decoration', '::-webkit-search-cancel-button', '::-webkit-search-results-decoration']
+        .map((pseudo) => [pseudo, styles(getComputedStyle(el, pseudo))])
+    ),
+    fonts: {
+      status: document.fonts.status,
+      requestedCanvasFont: requestedFont,
+      resolvedCanvasFont: canvas.font,
+      notoSansAvailable: document.fonts.check(`${ps.fontWeight} ${ps.fontSize} "Noto Sans"`, el.placeholder),
+      textWidth: text.width, actualBoundingBoxLeft: text.actualBoundingBoxLeft,
+      actualBoundingBoxRight: text.actualBoundingBoxRight,
+    },
+  };
+}
+
+async function logSearchFailureDetails(page, context, label) {
+  // Inspect the actual native shadow tree rather than assuming clientWidth is
+  // the editable text box. These diagnostics cannot override a failed assertion.
+  let session;
+  try {
+    session = await context.newCDPSession(page);
+    await session.send('DOM.enable');
+    const { root } = await session.send('DOM.getDocument', { depth: 0 });
+    const { nodeId } = await session.send('DOM.querySelector', {
+      nodeId: root.nodeId, selector: '#library-search',
+    });
+    const { node } = await session.send('DOM.describeNode', { nodeId, depth: -1, pierce: true });
+    const nodes = [];
+    const walk = async (entry) => {
+      if (nodes.length >= 24) return;
+      const detail = {
+        nodeName: entry.nodeName, localName: entry.localName,
+        shadowRootType: entry.shadowRootType || null,
+        attributes: entry.attributes || [],
+        text: entry.nodeType === 3 ? entry.nodeValue : undefined,
+      };
+      try {
+        const { model } = await session.send('DOM.getBoxModel', { backendNodeId: entry.backendNodeId });
+        detail.box = {
+          width: model.width, height: model.height,
+          content: model.content, padding: model.padding, border: model.border,
+        };
+      } catch (error) {
+        detail.boxUnavailable = String(error);
+      }
+      nodes.push(detail);
+      for (const child of [...(entry.shadowRoots || []), ...(entry.children || []), ...(entry.pseudoElements || [])]) {
+        await walk(child);
+      }
+    };
+    await walk(node);
+    console.log(`DIAGNOSTIC [T4 F02 native search box] ${label}: ${JSON.stringify(nodes)}`);
+  } catch (error) {
+    console.log(`DIAGNOSTIC [T4 F02 native search box unavailable] ${label}: ${String(error)}`);
+  } finally {
+    if (session) await session.detach().catch(() => {});
+  }
+  // Only the synthetic, empty search input is captured. Keep the small PNG
+  // in the existing job log; no new artifact store or workflow is needed.
+  try {
+    const png = await page.locator('#library-search').screenshot({ timeout: 5000 });
+    const encoded = png.toString('base64');
+    if (encoded.length <= 24000) {
+      console.log(`DIAGNOSTIC [T4 F02 search PNG base64] ${label}: ${encoded}`);
+    } else {
+      console.log(`DIAGNOSTIC [T4 F02 search PNG omitted] ${label}: capture exceeds bounded log size`);
+    }
+  } catch (error) {
+    console.log(`DIAGNOSTIC [T4 F02 search PNG unavailable] ${label}: ${String(error)}`);
+  }
+}
+
 async function verifyPopulatedWorkspaceReflow(browser) {
   // T4 / F02: use a separate context so fixtures and selection cannot affect
   // the existing empty-workspace, import, editor, or offline checks.
@@ -340,6 +445,11 @@ async function verifyPopulatedWorkspaceReflow(browser) {
           hit: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === el,
         };
       });
+      const searchMetrics = await page.locator('#library-search').evaluate(collectSearchMetrics);
+      console.log(`DIAGNOSTIC [T4 F02 search metrics] ${label}: ${JSON.stringify(searchMetrics)}`);
+      if (!(sticky.textWidth > 0 && sticky.contentWidth >= sticky.textWidth)) {
+        await logSearchFailureDetails(page, context, label);
+      }
       assert.equal(sticky.placeholder, 'Search folios', `${label}: expected search placeholder`);
       assert.ok(sticky.textWidth > 0 && sticky.contentWidth >= sticky.textWidth,
         `${label}: search text clipped ${JSON.stringify(sticky)}`);
