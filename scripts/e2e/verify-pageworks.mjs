@@ -279,6 +279,57 @@ function collectSearchMetrics(el) {
   };
 }
 
+async function measureNativeSearchText(page, context) {
+  // Chromium search controls may report clientWidth excluding CSS padding.
+  // Measure the UA editing viewport itself, including the space reserved for
+  // native decorations. Fail closed if the browser changes its native tree.
+  const session = await context.newCDPSession(page);
+  try {
+    await session.send('DOM.enable');
+    const { root } = await session.send('DOM.getDocument', { depth: 0 });
+    const { nodeId } = await session.send('DOM.querySelector', {
+      nodeId: root.nodeId, selector: '#library-search',
+    });
+    assert.ok(nodeId, 'T4 F02: search control missing from Chromium DOM');
+    const { node } = await session.send('DOM.describeNode', { nodeId, depth: -1, pierce: true });
+    const shadow = node.shadowRoots?.find((entry) => entry.shadowRootType === 'user-agent');
+    assert.ok(shadow, 'T4 F02: native search shadow root missing');
+    const descendants = [];
+    const walk = (entry) => {
+      descendants.push(entry);
+      for (const child of entry.children || []) walk(child);
+    };
+    walk(shadow);
+    const attribute = (entry, name) => {
+      const attrs = entry.attributes || [];
+      for (let i = 0; i < attrs.length; i += 2) {
+        if (attrs[i] === name) return attrs[i + 1];
+      }
+      return undefined;
+    };
+    const editor = descendants.find((entry) => attribute(entry, 'id') === 'editing-view-port');
+    const placeholder = descendants.find((entry) => attribute(entry, 'pseudo') === '-webkit-input-placeholder');
+    assert.ok(editor && placeholder, 'T4 F02: native editor or placeholder missing; review Chromium DOM before updating this test');
+    const text = placeholder.children?.find((entry) => entry.nodeType === 3);
+    assert.equal(text?.nodeValue, 'Search folios', 'T4 F02: expected full native placeholder text');
+    const bounds = async (entry) => {
+      const { model } = await session.send('DOM.getBoxModel', { backendNodeId: entry.backendNodeId });
+      const xs = model.content.filter((_, i) => i % 2 === 0);
+      const ys = model.content.filter((_, i) => i % 2 === 1);
+      const left = Math.min(...xs);
+      const right = Math.max(...xs);
+      const top = Math.min(...ys);
+      const bottom = Math.max(...ys);
+      assert.ok([left, right, top, bottom].every(Number.isFinite) && right > left && bottom > top,
+        `T4 F02: invalid native content bounds ${JSON.stringify(model.content)}`);
+      return { left, right, top, bottom, width: right - left, height: bottom - top };
+    };
+    return { input: await bounds(node), editor: await bounds(editor), placeholder: await bounds(placeholder), text: await bounds(text) };
+  } finally {
+    await session.detach();
+  }
+}
+
 async function logSearchFailureDetails(page, context, label) {
   // Inspect the actual native shadow tree rather than assuming clientWidth is
   // the editable text box. These diagnostics cannot override a failed assertion.
@@ -427,7 +478,9 @@ async function verifyPopulatedWorkspaceReflow(browser) {
         const canvas = document.createElement('canvas').getContext('2d');
         canvas.font = `${placeholderStyle.fontStyle} ${placeholderStyle.fontWeight} ${placeholderStyle.fontSize} ${placeholderStyle.fontFamily}`;
         const textWidth = canvas.measureText(el.placeholder).width;
-        const contentWidth = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        // Use the border box, not engine-dependent clientWidth, to remove CSS padding once.
+        const contentWidth = r.width - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth)
+          - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
         const clips = [];
         for (let ancestor = el.parentElement; ancestor; ancestor = ancestor.parentElement) {
           const style = getComputedStyle(ancestor);
@@ -447,12 +500,23 @@ async function verifyPopulatedWorkspaceReflow(browser) {
       });
       const searchMetrics = await page.locator('#library-search').evaluate(collectSearchMetrics);
       console.log(`DIAGNOSTIC [T4 F02 search metrics] ${label}: ${JSON.stringify(searchMetrics)}`);
-      if (!(sticky.textWidth > 0 && sticky.contentWidth >= sticky.textWidth)) {
+      const native = await measureNativeSearchText(page, context);
+      console.log(`DIAGNOSTIC [T4 F02 native text viewport] ${label}: ${JSON.stringify(native)}`);
+      const nativeFits = sticky.textWidth > 0
+        && sticky.contentWidth >= sticky.textWidth
+        && native.editor.width >= sticky.textWidth
+        && native.text.left >= native.editor.left - 1
+        && native.text.right <= native.editor.right + 1
+        && native.text.left >= native.placeholder.left - 1
+        && native.text.right <= native.placeholder.right + 1
+        && native.editor.left >= native.input.left - 1
+        && native.editor.right <= native.input.right + 1;
+      if (!nativeFits) {
         await logSearchFailureDetails(page, context, label);
       }
       assert.equal(sticky.placeholder, 'Search folios', `${label}: expected search placeholder`);
-      assert.ok(sticky.textWidth > 0 && sticky.contentWidth >= sticky.textWidth,
-        `${label}: search text clipped ${JSON.stringify(sticky)}`);
+      assert.ok(nativeFits,
+        `${label}: search text clipped ${JSON.stringify({ ...sticky, native })}`);
       assert.equal(sticky.clips.length, 0, `${label}: search clipped by ancestor ${JSON.stringify(sticky)}`);
       assert.ok(sticky.left >= -1 && sticky.right <= width + 1 && sticky.hit,
         `${label}: sticky input outside viewport or not pointer-reachable ${JSON.stringify(sticky)}`);
@@ -476,7 +540,7 @@ async function verifyPopulatedWorkspaceReflow(browser) {
         `${label}: required header keyboard stops missing ${JSON.stringify(stops)}`);
       assert.equal(stops.includes('btn-import-file'), width >= 480,
         `${label}: unexpected sticky import keyboard reachability ${JSON.stringify(stops)}`);
-      console.log(`PASS [T4 F02 sticky search] ${width}px: ${sticky.textWidth.toFixed(2)}px text within ${sticky.contentWidth.toFixed(2)}px content, no ancestor clipping, hit-test and Tab traversal; import=${stops.includes('btn-import-file')}`);
+      console.log(`PASS [T4 F02 sticky search] ${width}px: ${sticky.textWidth.toFixed(2)}px text within ${sticky.contentWidth.toFixed(2)}px CSS content / ${native.editor.width.toFixed(2)}px native text viewport, no ancestor clipping, hit-test and Tab traversal; import=${stops.includes('btn-import-file')}`);
 
       // A real row click creates the single-selection action strip.
       const row = rows.nth(2);
