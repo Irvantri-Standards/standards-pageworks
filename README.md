@@ -32,7 +32,7 @@ npm run lint         # tsc --noEmit (strict mode)
 npm test             # Run all unit test suites in src/utils/*.test.ts
 npm run build        # Production build -> dist/ (+ dist/build-info.json & dist/sw.js)
 npm run check:static # Static checks (focus rings, Heroicons, lazy boundaries, doc parity)
-npm run sync:tokens  # Sync src/styles/irvantri-tokens.css from irvantri-standards
+npm run sync:tokens  # Sync src/styles/irvantri-tokens.css from Irvantri-Standards/standards-design
 ```
 
 ## Deployment & Automated Verification (Cloudflare Workers Static Assets)
@@ -44,12 +44,12 @@ npm run sync:tokens  # Sync src/styles/irvantri-tokens.css from irvantri-standar
   - `CI` (`.github/workflows/ci.yml`) — `bun install --frozen-lockfile`, strict `tsc`, `node:test`, `vite build`, and static/chunk-budget checks
   - `Browser E2E verification` (`.github/workflows/e2e.yml`) — Playwright Chromium + `axe-core` WCAG 2.2 AA + `@media print` A4/Press/16:9 PDF geometry
   - `Live deployment smoke test` (`.github/workflows/live-smoke.yml`) — after merges to `main`, waits for `build-info.json` on `https://standards-pageworks.haryirfantri.workers.dev/` to serve the exact merged commit SHA before running the live Playwright suite
-  - `Upstream design-token drift check` (`.github/workflows/token-drift.yml`) — verifies `irvantri-tokens.css` stays in sync with `haryirfantri/irvantri-standards` on PRs, and weekly opens or updates a sync PR when upstream changes
+  - `Upstream design-token drift check` (`.github/workflows/token-drift.yml`) — verifies `irvantri-tokens.css` stays in sync with `Irvantri-Standards/standards-design` on PRs, and weekly opens or updates a sync PR when upstream changes
 
 ## Project Governance Docs
 
 - [`AGENTS.md`](./AGENTS.md) — AI operating rules, multi-platform protocol, diff discipline, and verification commands
-- [GitHub Issues](https://github.com/haryirfantri/standards-pageworks/issues) — Backlog: one concern per issue, with risk class; handoff notes for unfinished work live on the PR or issue
+- [GitHub Issues](https://github.com/Irvantri-Standards/standards-pageworks/issues) — Backlog: one concern per issue, with risk class; handoff notes for unfinished work live on the PR or issue
 - [`docs/adr/`](./docs/adr/README.md) — Architecture Decision Records: one durable "why" per file, with status
 - [`PRD.md`](./PRD.md) — Product scope, core user flows, normative preflight rules, and Out of Scope items
 - [`ARCHITECTURE.md`](./ARCHITECTURE.md) — Tech stack, folder ownership, `localStorage` keys, and Protected Working Areas

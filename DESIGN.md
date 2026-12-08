@@ -2,9 +2,9 @@
 
 ## 1. Single Authoritative Source (`REC-A04-031`)
 
-**Standards Pageworks** is in 100% equilibrium with **`haryirfantri/irvantri-standards` (Standards Design)** as the single authoritative source of truth. Canonical CSS custom properties (`--is-*`) are vendored read-only from `AST-D01-02_Design-Tokens.css` into `src/styles/irvantri-tokens.css` and imported by `src/index.css`.
+**Standards Pageworks** is in 100% equilibrium with **`Irvantri-Standards/standards-design` (Standards Design)** as the single authoritative source of truth. Canonical CSS custom properties (`--is-*`) are vendored read-only from `AST-D01-02_Design-Tokens.css` into `src/styles/irvantri-tokens.css` and imported by `src/index.css`.
 
-| Domain | Authoritative Standard (`irvantri-standards`) | Local Implementation |
+| Domain | Authoritative Standard (`Irvantri-Standards/standards-design`) | Local Implementation |
 | :--- | :--- | :--- |
 | **Brand Attribution & App UI Lockup** | `A03 (v1.3.0) §5.1.5`–`§5.1.6`, `REC-A03-001` (`Symbol + Pageworks` in compact chrome; full `Irvantri Standards` in hero & exports) | `WorkspaceLaunchpadHeader.tsx`, `DocumentEditor.tsx`, `PresentationEditor.tsx` |
 | **Color Palettes & Themes** | `B02 (v2.2.0)` (Light, Dark `§5.7`, Irvantri `§5.8`), `D01 (v1.3.0) §5.2.3`, `AST-D01-01`/`02` | `src/styles/irvantri-tokens.css`, `src/index.css`, `src/utils/theme.ts` |
@@ -14,7 +14,7 @@
 | **Subtle Custom Scrollbars** | `D03 (v2.2.0) §5.7.1`, `AST-D03-01` (`8 px` track, `4 px` `rounded-sm` thumb, `scrollbar-gutter: stable`) | `src/index.css` |
 | **Document & Slide Outputs** | `E01`–`E05`, `D05`, `PUB-03` | `A4PreviewPane.tsx` / `A4SheetContent.tsx` / `A4MarkdownRenderer.tsx`, `SlideSheetBody.tsx`, `src/utils/preflight.ts`, `src/utils/exportFiles.ts` |
 
-Do **not** edit `src/styles/irvantri-tokens.css` manually. Update `irvantri-standards` first, rebuild `AST-D01-02_Design-Tokens.css`, and re-vendor.
+Do **not** edit `src/styles/irvantri-tokens.css` manually. Update `Irvantri-Standards/standards-design` first, rebuild `AST-D01-02_Design-Tokens.css`, and re-vendor.
 
 ## 2. Pageworks-Specific Theme & Token Mapping
 
