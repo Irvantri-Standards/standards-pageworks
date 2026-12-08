@@ -231,6 +231,389 @@ async function verifyKeyboardFocus(page, label, maxTabs = 60) {
   console.log(`PASS [focus] ${label}: ${checked} keyboard-focusable element(s) show a visible focus indicator`);
 }
 
+function collectSearchMetrics(el) {
+  const r = el.getBoundingClientRect();
+  const cs = getComputedStyle(el);
+  const ps = getComputedStyle(el, '::placeholder');
+  const properties = [
+    'width', 'height', 'minWidth', 'maxWidth', 'boxSizing', 'display',
+    'paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth',
+    'appearance', 'overflowX', 'textIndent', 'direction', 'fontFamily',
+    'fontSize', 'fontStyle', 'fontWeight', 'fontStretch', 'fontVariant',
+    'fontKerning', 'letterSpacing', 'wordSpacing', 'lineHeight',
+  ];
+  const styles = (style) => Object.fromEntries(properties.map((name) => [name, style[name]]));
+  const parent = el.parentElement;
+  const field = parent?.getBoundingClientRect();
+  const main = document.querySelector('#main-workspace');
+  const canvas = document.createElement('canvas').getContext('2d');
+  const requestedFont = `${ps.fontStyle} ${ps.fontWeight} ${ps.fontSize} ${ps.fontFamily}`;
+  canvas.font = requestedFont;
+  const text = canvas.measureText(el.placeholder);
+  return {
+    userAgent: navigator.userAgent,
+    devicePixelRatio,
+    viewport: { innerWidth, innerHeight, clientWidth: document.documentElement.clientWidth },
+    main: main ? { clientWidth: main.clientWidth, offsetWidth: main.offsetWidth, scrollWidth: main.scrollWidth, scrollTop: main.scrollTop } : null,
+    input: {
+      rectWidth: r.width, rectHeight: r.height, clientWidth: el.clientWidth,
+      offsetWidth: el.offsetWidth, scrollWidth: el.scrollWidth, clientLeft: el.clientLeft,
+      valueLength: el.value.length, styles: styles(cs),
+      cssContentWidth: r.width - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth)
+        - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+    },
+    field: field ? { width: field.width, height: field.height, left: field.left, right: field.right } : null,
+    placeholder: styles(ps),
+    nativeDecorations: Object.fromEntries(
+      ['::-webkit-search-decoration', '::-webkit-search-cancel-button', '::-webkit-search-results-decoration']
+        .map((pseudo) => [pseudo, styles(getComputedStyle(el, pseudo))])
+    ),
+    fonts: {
+      status: document.fonts.status,
+      requestedCanvasFont: requestedFont,
+      resolvedCanvasFont: canvas.font,
+      notoSansAvailable: document.fonts.check(`${ps.fontWeight} ${ps.fontSize} "Noto Sans"`, el.placeholder),
+      textWidth: text.width, actualBoundingBoxLeft: text.actualBoundingBoxLeft,
+      actualBoundingBoxRight: text.actualBoundingBoxRight,
+    },
+  };
+}
+
+async function measureNativeSearchText(page, context) {
+  // Chromium search controls may report clientWidth excluding CSS padding.
+  // Measure the UA editing viewport itself, including the space reserved for
+  // native decorations. Fail closed if the browser changes its native tree.
+  const session = await context.newCDPSession(page);
+  try {
+    await session.send('DOM.enable');
+    const { root } = await session.send('DOM.getDocument', { depth: 0 });
+    const { nodeId } = await session.send('DOM.querySelector', {
+      nodeId: root.nodeId, selector: '#library-search',
+    });
+    assert.ok(nodeId, 'T4 F02: search control missing from Chromium DOM');
+    const { node } = await session.send('DOM.describeNode', { nodeId, depth: -1, pierce: true });
+    const shadow = node.shadowRoots?.find((entry) => entry.shadowRootType === 'user-agent');
+    assert.ok(shadow, 'T4 F02: native search shadow root missing');
+    const descendants = [];
+    const walk = (entry) => {
+      descendants.push(entry);
+      for (const child of entry.children || []) walk(child);
+    };
+    walk(shadow);
+    const attribute = (entry, name) => {
+      const attrs = entry.attributes || [];
+      for (let i = 0; i < attrs.length; i += 2) {
+        if (attrs[i] === name) return attrs[i + 1];
+      }
+      return undefined;
+    };
+    const editor = descendants.find((entry) => attribute(entry, 'id') === 'editing-view-port');
+    const placeholder = descendants.find((entry) => attribute(entry, 'pseudo') === '-webkit-input-placeholder');
+    assert.ok(editor && placeholder, 'T4 F02: native editor or placeholder missing; review Chromium DOM before updating this test');
+    const text = placeholder.children?.find((entry) => entry.nodeType === 3);
+    assert.equal(text?.nodeValue, 'Search folios', 'T4 F02: expected full native placeholder text');
+    const bounds = async (entry) => {
+      const { model } = await session.send('DOM.getBoxModel', { backendNodeId: entry.backendNodeId });
+      const xs = model.content.filter((_, i) => i % 2 === 0);
+      const ys = model.content.filter((_, i) => i % 2 === 1);
+      const left = Math.min(...xs);
+      const right = Math.max(...xs);
+      const top = Math.min(...ys);
+      const bottom = Math.max(...ys);
+      assert.ok([left, right, top, bottom].every(Number.isFinite) && right > left && bottom > top,
+        `T4 F02: invalid native content bounds ${JSON.stringify(model.content)}`);
+      return { left, right, top, bottom, width: right - left, height: bottom - top };
+    };
+    return { input: await bounds(node), editor: await bounds(editor), placeholder: await bounds(placeholder), text: await bounds(text) };
+  } finally {
+    await session.detach();
+  }
+}
+
+async function logSearchFailureDetails(page, context, label) {
+  // Inspect the actual native shadow tree rather than assuming clientWidth is
+  // the editable text box. These diagnostics cannot override a failed assertion.
+  let session;
+  try {
+    session = await context.newCDPSession(page);
+    await session.send('DOM.enable');
+    const { root } = await session.send('DOM.getDocument', { depth: 0 });
+    const { nodeId } = await session.send('DOM.querySelector', {
+      nodeId: root.nodeId, selector: '#library-search',
+    });
+    const { node } = await session.send('DOM.describeNode', { nodeId, depth: -1, pierce: true });
+    const nodes = [];
+    const walk = async (entry) => {
+      if (nodes.length >= 24) return;
+      const detail = {
+        nodeName: entry.nodeName, localName: entry.localName,
+        shadowRootType: entry.shadowRootType || null,
+        attributes: entry.attributes || [],
+        text: entry.nodeType === 3 ? entry.nodeValue : undefined,
+      };
+      try {
+        const { model } = await session.send('DOM.getBoxModel', { backendNodeId: entry.backendNodeId });
+        detail.box = {
+          width: model.width, height: model.height,
+          content: model.content, padding: model.padding, border: model.border,
+        };
+      } catch (error) {
+        detail.boxUnavailable = String(error);
+      }
+      nodes.push(detail);
+      for (const child of [...(entry.shadowRoots || []), ...(entry.children || []), ...(entry.pseudoElements || [])]) {
+        await walk(child);
+      }
+    };
+    await walk(node);
+    console.log(`DIAGNOSTIC [T4 F02 native search box] ${label}: ${JSON.stringify(nodes)}`);
+  } catch (error) {
+    console.log(`DIAGNOSTIC [T4 F02 native search box unavailable] ${label}: ${String(error)}`);
+  } finally {
+    if (session) await session.detach().catch(() => {});
+  }
+  // Only the synthetic, empty search input is captured. Keep the small PNG
+  // in the existing job log; no new artifact store or workflow is needed.
+  try {
+    const png = await page.locator('#library-search').screenshot({ timeout: 5000 });
+    const encoded = png.toString('base64');
+    if (encoded.length <= 24000) {
+      console.log(`DIAGNOSTIC [T4 F02 search PNG base64] ${label}: ${encoded}`);
+    } else {
+      console.log(`DIAGNOSTIC [T4 F02 search PNG omitted] ${label}: capture exceeds bounded log size`);
+    }
+  } catch (error) {
+    console.log(`DIAGNOSTIC [T4 F02 search PNG unavailable] ${label}: ${String(error)}`);
+  }
+}
+
+async function verifyPopulatedWorkspaceReflow(browser) {
+  // T4 / F02: use a separate context so fixtures and selection cannot affect
+  // the existing empty-workspace, import, editor, or offline checks.
+  const context = await browser.newContext({ viewport: { width: 320, height: 640 } });
+  try {
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+    const response = await page.goto(BASE_URL, { waitUntil: 'networkidle' });
+    assert.ok(response?.ok(), 'T4 F02: workspace must load successfully');
+    const manifest = await context.request.get(`${BASE_URL}build-info.json`);
+    assert.ok(manifest.ok(), `T4 F02: build-info.json HTTP ${manifest.status()}`);
+    const build = await manifest.json();
+    assert.match(String(build.sha), /^[0-9a-f]{40}$/i, 'T4 F02: expected exact build SHA');
+    console.log(`T4 F02 provenance: ${BASE_URL} sha=${build.sha}, Chromium=${browser.version()}, Node=${process.version}`);
+    const fixtureTitles = Array.from({ length: 6 }, (_, i) => `T4 Synthetic Folio ${i + 1}`);
+    await page.locator('#workspace-file-input').setInputFiles(
+      fixtureTitles.map((title, i) => ({
+        name: `t4-folio-${i + 1}.md`,
+        mimeType: 'text/markdown',
+        buffer: Buffer.from(`# ${title}\n\nSynthetic regression fixture ${i + 1}.\n`),
+      }))
+    );
+    const rows = page.locator('#workspace-library-surface tr[data-row-id]');
+    await page.waitForFunction(() => document.querySelectorAll('#workspace-library-surface tr[data-row-id]').length === 6);
+    for (const title of fixtureTitles) {
+      await rows.getByText(title, { exact: true }).waitFor({ state: 'visible' });
+    }
+    console.log('PASS [T4 F02 fixture] six isolated synthetic Markdown folios imported');
+
+    const rect = (selector) => page.locator(selector).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
+    });
+    const settle = () => page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    const expectContained = (box, bounds, label) => {
+      assert.ok(box.width > 0 && box.height > 0, `${label}: missing geometry ${JSON.stringify(box)}`);
+      assert.ok(box.left >= bounds.left - 1 && box.right <= bounds.right + 1,
+        `${label}: expected horizontal containment, actual=${JSON.stringify(box)}, bounds=${JSON.stringify(bounds)}`);
+    };
+    const checkOverflow = async (label) => {
+      const actual = await page.evaluate(() => {
+        const main = document.querySelector('#main-workspace');
+        return {
+          root: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          main: main ? main.scrollWidth - main.clientWidth : Infinity,
+        };
+      });
+      assert.ok(actual.root <= 1 && actual.main <= 1, `${label}: horizontal overflow ${JSON.stringify(actual)}`);
+    };
+
+    for (const width of [320, 359, 360, 479, 480]) {
+      const label = `T4 F02 ${width}x640`;
+      await page.setViewportSize({ width, height: 640 });
+      // Reload clears selection and returns to the actual expanded header.
+      await page.reload({ waitUntil: 'networkidle' });
+      await page.locator('#workspace-launchpad[data-measured="true"]').waitFor();
+      await page.locator('#library-search').waitFor();
+      assert.equal(await rows.count(), 6, `${label}: populated fixture must survive reload`);
+      await page.locator('#main-workspace').evaluate((el) => { el.scrollTop = 0; });
+      await page.locator('#workspace-launchpad[data-collapsed="false"]').waitFor();
+      await settle();
+      await checkOverflow(`${label} expanded`);
+      const search = await rect('.pw-lp-field');
+      for (const id of ['#btn-new-document-top', '#btn-import-file']) {
+        const box = await rect(id);
+        expectContained(box, search, `${label} expanded ${id} vs search`);
+        expectContained(box, { left: 0, right: width }, `${label} expanded ${id} vs viewport`);
+      }
+      console.log(`PASS [T4 F02 hero] ${width}px: both CTAs inside search bounds ${search.left.toFixed(2)}..${search.right.toFixed(2)}px; no container overflow`);
+
+      // Drive the real scroll-linked FLIP state, not a forced CSS class.
+      const scroll = await page.locator('#main-workspace').evaluate((el) => {
+        const travel = el.scrollHeight - el.clientHeight;
+        el.scrollTop = el.scrollHeight;
+        return travel;
+      });
+      assert.ok(scroll > 0, `${label}: fixture must allow scrolling`);
+      await page.locator('#workspace-launchpad[data-collapsed="true"]').waitFor();
+      await settle();
+      await checkOverflow(`${label} collapsed`);
+      const sticky = await page.locator('#library-search').evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        const placeholderStyle = getComputedStyle(el, '::placeholder');
+        const canvas = document.createElement('canvas').getContext('2d');
+        canvas.font = `${placeholderStyle.fontStyle} ${placeholderStyle.fontWeight} ${placeholderStyle.fontSize} ${placeholderStyle.fontFamily}`;
+        const textWidth = canvas.measureText(el.placeholder).width;
+        // Use the border box, not engine-dependent clientWidth, to remove CSS padding once.
+        const contentWidth = r.width - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth)
+          - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        const clips = [];
+        for (let ancestor = el.parentElement; ancestor; ancestor = ancestor.parentElement) {
+          const style = getComputedStyle(ancestor);
+          if (!/^(hidden|clip|auto|scroll)$/.test(style.overflowX)) continue;
+          const a = ancestor.getBoundingClientRect();
+          const left = a.left + ancestor.clientLeft;
+          const right = left + ancestor.clientWidth;
+          if (r.left < left - 1 || r.right > right + 1) {
+            clips.push({ id: ancestor.id || ancestor.tagName, left, right });
+          }
+        }
+        return {
+          placeholder: el.placeholder, textWidth, contentWidth, clips,
+          left: r.left, right: r.right,
+          hit: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === el,
+        };
+      });
+      const searchMetrics = await page.locator('#library-search').evaluate(collectSearchMetrics);
+      console.log(`DIAGNOSTIC [T4 F02 search metrics] ${label}: ${JSON.stringify(searchMetrics)}`);
+      const native = await measureNativeSearchText(page, context);
+      console.log(`DIAGNOSTIC [T4 F02 native text viewport] ${label}: ${JSON.stringify(native)}`);
+      const nativeFits = sticky.textWidth > 0
+        && sticky.contentWidth >= sticky.textWidth
+        && native.editor.width >= sticky.textWidth
+        && native.text.left >= native.editor.left - 1
+        && native.text.right <= native.editor.right + 1
+        && native.text.left >= native.placeholder.left - 1
+        && native.text.right <= native.placeholder.right + 1
+        && native.editor.left >= native.input.left - 1
+        && native.editor.right <= native.input.right + 1;
+      if (!nativeFits) {
+        await logSearchFailureDetails(page, context, label);
+      }
+      assert.equal(sticky.placeholder, 'Search folios', `${label}: expected search placeholder`);
+      assert.ok(nativeFits,
+        `${label}: search text clipped ${JSON.stringify({ ...sticky, native })}`);
+      assert.equal(sticky.clips.length, 0, `${label}: search clipped by ancestor ${JSON.stringify(sticky)}`);
+      assert.ok(sticky.left >= -1 && sticky.right <= width + 1 && sticky.hit,
+        `${label}: sticky input outside viewport or not pointer-reachable ${JSON.stringify(sticky)}`);
+
+      // Start at the actual skip link, then traverse the header using Tab.
+      // Programmatic focus of the search itself would not establish keyboard reachability.
+      await page.locator('a[href="#main-workspace"]').focus();
+      const stops = [];
+      for (let i = 0; i < 12; i++) {
+        await page.keyboard.press('Tab');
+        const focus = await page.evaluate(() => {
+          const active = document.activeElement;
+          return { id: active?.id || '', inHeader: Boolean(active?.closest('#workspace-launchpad')) };
+        });
+        if (!focus.inHeader) break;
+        stops.push(focus.id);
+        assert.equal(await page.locator('#workspace-launchpad').getAttribute('data-collapsed'), 'true',
+          `${label}: header expanded during keyboard traversal`);
+      }
+      assert.ok(stops.includes('library-search') && stops.includes('btn-new-document-top') && stops.includes('btn-theme-toggle'),
+        `${label}: required header keyboard stops missing ${JSON.stringify(stops)}`);
+      assert.equal(stops.includes('btn-import-file'), width >= 480,
+        `${label}: unexpected sticky import keyboard reachability ${JSON.stringify(stops)}`);
+      console.log(`PASS [T4 F02 sticky search] ${width}px: ${sticky.textWidth.toFixed(2)}px text within ${sticky.contentWidth.toFixed(2)}px CSS content / ${native.editor.width.toFixed(2)}px native text viewport, no ancestor clipping, hit-test and Tab traversal; import=${stops.includes('btn-import-file')}`);
+
+      // A real row click creates the single-selection action strip.
+      const row = rows.nth(2);
+      await row.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await settle();
+      await row.locator('td:visible').first().click();
+      await row.waitFor();
+      assert.equal(await row.getAttribute('aria-selected'), 'true', `${label}: expected selected row`);
+      const clear = page.getByRole('button', { name: 'Clear', exact: true });
+      await clear.waitFor({ state: 'visible' });
+      const selection = await clear.evaluate((el) => {
+        const inner = el.parentElement;
+        const strip = inner?.parentElement;
+        if (!strip || !inner) throw new Error('T4 F02: selection strip missing');
+        const bounds = (node) => {
+          const r = node.getBoundingClientRect();
+          return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
+        };
+        return {
+          strip: bounds(strip), inner: bounds(inner),
+          overflow: strip.scrollWidth - strip.clientWidth,
+          buttons: [...inner.querySelectorAll('button')].map((button) => ({
+            name: button.textContent.trim(), ...bounds(button),
+          })),
+        };
+      });
+      assert.ok(selection.overflow <= 1, `${label}: selection strip overflow ${JSON.stringify(selection)}`);
+      assert.deepEqual(selection.buttons.map((b) => b.name), ['Open', 'Duplicate', 'Delete', 'Clear'],
+        `${label}: expected four selection actions`);
+      for (const button of selection.buttons) {
+        expectContained(button, selection.inner, `${label} selection ${button.name} vs inner box`);
+        expectContained(button, selection.strip, `${label} selection ${button.name} vs strip`);
+        assert.ok(button.width >= 44 && button.height >= 44 &&
+          button.top >= selection.strip.top - 1 && button.bottom <= selection.strip.bottom + 1,
+        `${label}: selection target clipped or smaller than 44x44 ${JSON.stringify(button)}`);
+      }
+      console.log(`PASS [T4 F02 selection] ${width}px: all four 44px-minimum actions contained in ${selection.strip.width.toFixed(2)}px strip`);
+
+      const action = row.locator('button[aria-label^="Actions for "]');
+      await action.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await settle();
+      const cell = await action.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const td = el.closest('td');
+        const header = td?.closest('table')?.querySelector('thead th:last-child');
+        if (!td || !header) throw new Error('T4 F02: Actions cell/header missing');
+        const contentBounds = (node) => {
+          const box = node.getBoundingClientRect();
+          const style = getComputedStyle(node);
+          return {
+            left: box.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft),
+            right: box.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight),
+          };
+        };
+        return {
+          left: r.left, right: r.right, width: r.width, height: r.height,
+          td: contentBounds(td), header: contentBounds(header),
+          hit: el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)),
+        };
+      });
+      expectContained(cell, cell.td, `${label} Actions vs cell content`);
+      expectContained(cell, cell.header, `${label} Actions vs header content`);
+      assert.ok(cell.width >= 44 && cell.height >= 44 && cell.hit,
+        `${label}: Actions target smaller than 44x44 or not pointer-reachable ${JSON.stringify(cell)}`);
+      console.log(`PASS [T4 F02 Actions] ${width}px: ${cell.width.toFixed(2)}x${cell.height.toFixed(2)}px button contained in cell/header and hit-test passed`);
+    }
+    assert.deepEqual(errors, [], `T4 F02: uncaught page errors ${JSON.stringify(errors)}`);
+    console.log('PASS [T4 F02] all four populated-workspace regressions at 320/359/360/479/480px');
+  } finally {
+    await context.close();
+  }
+}
+
 // T4 (D02 v2.1.0 §5.1.2): 320px compact reflow floor vs. WCAG 2.2 1.4.10 two-dimensional
 // exceptions (A4/.a4-sheet and 16:9/.slide-sheet print canvases and wide tables inside overflow
 // containers remain scrollable without triggering page-level horizontal overflow).
@@ -463,6 +846,8 @@ async function runE2eChecks() {
     `PASS [reflow] Workspace (320px Compact): #btn-new-document-top within viewport (${Math.round(ctaBox.x)}..${Math.round(ctaBox.x + ctaBox.width)}px)`
   );
   await page.setViewportSize({ width: 1280, height: 800 });
+
+  await verifyPopulatedWorkspaceReflow(browser);
 
   // 3b. AssetInspectDialog focus trap & return-focus verification (T5)
   await verifyAssetInspectDialogFocusTrap(page);
