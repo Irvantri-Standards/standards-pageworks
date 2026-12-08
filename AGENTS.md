@@ -64,6 +64,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 | Antigravity | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local `npm run check`, PRs, Cloudflare MCP diagnostics | Usage-limit fallback | `2026-12-05` |
 | Claude (Code / Web) | `CLAUDE.md` → `@AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local `npm run check`, PRs | Usage-limit fallback | `2026-12-08` |
 | Codex (Multica) | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — Multica local runtime; repository checks and PR workflow subject to assigned role and Owner authorization | Workspace coordination and specialist execution | `2026-12-08` |
+| ChatGPT (Codex / Work / Web) | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local/cloud `npm run check`, PRs | Standalone platform & usage-limit fallback | `2026-12-08` |
 | GitHub Copilot | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local/cloud `npm run check`, PRs | Standalone platform & usage-limit fallback | `2026-12-08` |
 | Grok | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local/cloud `npm run check`, PRs | Standalone platform & usage-limit fallback | `2026-12-08` |
 | DeepSeek Harness | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local/cloud `npm run check`, PRs | Standalone platform & usage-limit fallback | `2026-12-08` |
