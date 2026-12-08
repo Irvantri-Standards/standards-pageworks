@@ -8,7 +8,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 1. Read the GitHub issue, any existing PR and Handoff Note comment (`TPL-G01-05`), and the ADRs it links ([index](docs/adr/README.md)). Read live state from GitHub, never from memory (`G01 §5.5.1`).
 2. Read `ARCHITECTURE.md` for code tasks, `DESIGN.md` for UI tasks, `GLOSSARY.md` for UI copy/label tasks ([`GLOSSARY.md`](GLOSSARY.md)), and `PRD.md` / `ROADMAP.md` when scope is unclear.
 3. Inspect the exact target files; never assume symbols, `localStorage` keys, or CSS tokens. Leave Protected Working Areas (`ARCHITECTURE.md` §5) and Finalized UI Areas (`DESIGN.md` §5) alone unless the issue puts them in scope.
-4. **Standards first (`REC-A04-031`):** `Irvantri-Standards/standards-design` (**Standards Design**) is the single source of truth for brand marks (`A03`, `B01`), colors (`B02`), typography (`B03`), grids (`B04`), tokens (`D01`, `AST-D01-01`/`02`), chrome (`D03`, `D04`), and output (`E01`–`E05`). Change them there first, then sync into `src/styles/irvantri-tokens.css`.
+4. **Standards first (`REC-A04-031`):** `haryirfantri/standards-design` (**Standards Design**) is the single source of truth for brand marks (`A03`, `B01`), colors (`B02`), typography (`B03`), grids (`B04`), tokens (`D01`, `AST-D01-01`/`02`), chrome (`D03`, `D04`), and output (`E01`–`E05`). Change them there first, then sync into `src/styles/irvantri-tokens.css`.
 
 ## 2. Workflow, Untrusted Input & Scope Discipline
 - **One issue → one branch → one PR:** Branch `<type>/<issue#>-<slug>` from `main`; PR says `Closes #<issue>` (use `Refs #N` for non-closing references). Never commit to `main`. The Repository Owner merges, or an agent merges a PR the Owner names in an Owner Authorization (see Restricted actions).
@@ -110,7 +110,7 @@ Before editing, read AGENTS.md §1–§3, the GitHub issue you are working on, a
 **Gemini (Task)**
 ```text
 AGENTS.md is the source of truth; if this instruction and AGENTS.md disagree, AGENTS.md wins.
-Before editing, clone the repository (git clone --depth 1 https://github.com/Irvantri-Standards/standards-pageworks.git) and read AGENTS.md §1–§3, the GitHub issue and linked ADRs you are working on, and ARCHITECTURE.md (DESIGN.md for UI work; GLOSSARY.md for UI copy/label work). If you cannot read AGENTS.md, stop.
+Before editing, clone the repository (git clone --depth 1 https://github.com/haryirfantri/standards-pageworks.git) and read AGENTS.md §1–§3, the GitHub issue and linked ADRs you are working on, and ARCHITECTURE.md (DESIGN.md for UI work; GLOSSARY.md for UI copy/label work). If you cannot read AGENTS.md, stop.
 - Work on one issue and change only files in its scope; if more is needed, stop and say so. Never touch Protected Working Areas (ARCHITECTURE.md §5) or Finalized UI Areas (DESIGN.md §5) unless the issue says so.
 - Never change a path listed in .github/CODEOWNERS (R2 paths); if the issue needs one, stop and say so.
 - Follow every rule in the AGENTS.md §3 Project Rules table.
