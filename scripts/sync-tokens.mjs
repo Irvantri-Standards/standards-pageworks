@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Sync or drift-check `src/styles/irvantri-tokens.css` against the authoritative
- * `02_Assets/AST-D01-02_Design-Tokens.css` in `haryirfantri/standards-design`
+ * `02_Assets/AST-D01-02_Design-Tokens.css` in `Irvantri-Standards/standards-design`
  * (REC-A04-031 single source of truth).
  *
  * Usage:
@@ -49,7 +49,7 @@ const versionMatch = upstreamCss.match(/Pinned:\s*D01\s*\(([^)]+)\)/);
 const pinnedVersion = versionMatch ? versionMatch[1] : 'v1.3';
 
 const banner = [
-  '/* Vendored from haryirfantri/standards-design: 02_Assets/AST-D01-02_Design-Tokens.css',
+  '/* Vendored from Irvantri-Standards/standards-design: 02_Assets/AST-D01-02_Design-Tokens.css',
   ` * Governed by D01 (${pinnedVersion}) & REC-A04-031. Do not edit manually; sync from standards-design after Standards Design releases.`,
   ' */',
 ].join('\n');
