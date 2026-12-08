@@ -2,7 +2,7 @@ name: Upstream design-token drift check
 
 # Verifies that vendored `src/styles/irvantri-tokens.css` matches authoritative
 # `02_Assets/AST-D01-02_Design-Tokens.css` in public
-# `haryirfantri/standards-design` (REC-A04-031 single source of truth).
+# `Irvantri-Standards/standards-design` (REC-A04-031 single source of truth).
 #
 # - Pull requests touching the token file or sync script: check only (fails on drift).
 # - Weekly schedule / manual run: if upstream changed, open or update a sync PR on
@@ -24,7 +24,7 @@ permissions:
   contents: read
 
 env:
-  UPSTREAM_URL: "https://raw.githubusercontent.com/haryirfantri/standards-design/main/02_Assets/AST-D01-02_Design-Tokens.css"
+  UPSTREAM_URL: "https://raw.githubusercontent.com/Irvantri-Standards/standards-design/main/02_Assets/AST-D01-02_Design-Tokens.css"
   SYNC_BRANCH: chore/sync-design-tokens
 
 jobs:
@@ -74,7 +74,7 @@ jobs:
             echo "Tokens already match upstream; nothing to do."
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "upstream_sha=$(git ls-remote https://github.com/haryirfantri/standards-design.git refs/heads/main | cut -c1-7)" >> "$GITHUB_OUTPUT"
+            echo "upstream_sha=$(git ls-remote https://github.com/Irvantri-Standards/standards-design.git refs/heads/main | cut -c1-7)" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Open or update sync PR
