@@ -4033,7 +4033,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:.github/CODEOWNERS",
@@ -4059,7 +4060,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:.github/dependabot.yml",
@@ -4085,7 +4087,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:.github/workflows/ci.yml",
@@ -4111,7 +4114,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:.github/workflows/e2e.yml",
@@ -4137,7 +4141,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:.github/workflows/live-smoke.yml",
@@ -4163,7 +4168,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:.github/workflows/token-drift.yml",
@@ -4189,7 +4195,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:.gitignore",
@@ -4215,7 +4222,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:.node-version",
@@ -4241,7 +4249,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:AGENTS.md",
@@ -4267,7 +4276,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:ARCHITECTURE.md",
@@ -4293,7 +4303,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:CLAUDE.md",
@@ -4319,7 +4330,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:DESIGN.md",
@@ -4345,7 +4357,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:GEMINI.md",
@@ -4371,7 +4384,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:GLOSSARY.md",
@@ -4397,7 +4411,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:bun.lock",
@@ -4423,7 +4438,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:docs/audits/2026-12-07-ui-ux-inspection-report.md",
@@ -4449,7 +4465,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:index.html",
@@ -4475,7 +4492,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:metadata.json",
@@ -4501,7 +4519,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:package.json",
@@ -4527,7 +4546,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:public/_headers",
@@ -4553,7 +4573,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:public/favicon.ico",
@@ -4579,7 +4600,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSans-Bold.ttf",
@@ -4605,7 +4627,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSans-Italic.ttf",
@@ -4631,7 +4654,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSans-Medium.ttf",
@@ -4657,7 +4681,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSans-Regular.ttf",
@@ -4683,7 +4708,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSans-SemiBold.ttf",
@@ -4709,7 +4735,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSansDisplay-Bold.ttf",
@@ -4735,7 +4762,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSansDisplay-ExtraBold.ttf",
@@ -4761,7 +4789,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSansDisplay-Regular.ttf",
@@ -4787,7 +4816,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSansDisplay-SemiBold.ttf",
@@ -4813,7 +4843,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSansMono-Bold.ttf",
@@ -4839,7 +4870,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSansMono-Medium.ttf",
@@ -4865,7 +4897,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSansMono-Regular.ttf",
@@ -4891,7 +4924,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/NotoSansMono-SemiBold.ttf",
@@ -4917,7 +4951,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/fonts/OFL.txt",
@@ -4943,7 +4978,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/icons/app-icon-192.png",
@@ -4969,7 +5005,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/icons/app-icon-512.png",
@@ -4995,7 +5032,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/icons/app-icon.svg",
@@ -5021,7 +5059,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/icons/apple-touch-icon.png",
@@ -5047,7 +5086,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/manifest.webmanifest",
@@ -5073,7 +5113,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:public/theme-init.js",
@@ -5099,7 +5140,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:scripts/baselines/grid-spacing.json",
@@ -5125,7 +5167,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:scripts/baselines/retired-nomenclature.json",
@@ -5151,7 +5194,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:scripts/baselines/theme-contrast.json",
@@ -5177,7 +5221,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:scripts/check-static.mjs",
@@ -5203,7 +5248,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:scripts/e2e/verify-pageworks.mjs",
@@ -5229,7 +5275,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:scripts/report-regression.sh",
@@ -5255,7 +5302,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:scripts/sync-skills.mjs",
@@ -5281,7 +5329,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:scripts/sync-tokens.mjs",
@@ -5307,7 +5356,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:scripts/write-build-info.mjs",
@@ -5333,7 +5383,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:scripts/write-sw.mjs",
@@ -5359,7 +5410,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/App.tsx",
@@ -5385,7 +5437,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/A4FlowMeasurer.tsx",
@@ -5411,7 +5464,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/A4MarkdownRenderer.tsx",
@@ -5437,7 +5491,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/A4PageFrame.tsx",
@@ -5463,7 +5518,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/components/A4PreviewPane.tsx",
@@ -5489,7 +5545,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/A4SheetContent.tsx",
@@ -5515,7 +5572,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/AssetInspectDialog.tsx",
@@ -5541,7 +5599,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/AssetPickerPopover.tsx",
@@ -5567,7 +5626,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/CommandPaletteDialog.tsx",
@@ -5593,7 +5653,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/components/CompactSelectMenu.tsx",
@@ -5619,7 +5680,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/ConfirmDialog.tsx",
@@ -5645,7 +5707,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/components/CustomSelect.tsx",
@@ -5671,7 +5734,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/components/DocumentAssetsPanel.tsx",
@@ -5697,7 +5761,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/DocumentCoverPanel.tsx",
@@ -5723,7 +5788,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/DocumentEditor.tsx",
@@ -5749,7 +5815,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/DocumentEditorOptions.tsx",
@@ -5775,7 +5842,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/DocumentExportPanel.tsx",
@@ -5801,7 +5869,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/DocumentOutlineRail.tsx",
@@ -5827,7 +5896,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/DocumentSectionChecks.tsx",
@@ -5853,7 +5923,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/DocumentSectionPanels.tsx",
@@ -5879,7 +5950,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/DocumentStructuredPanels.tsx",
@@ -5905,7 +5977,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/EditorSidebarChrome.tsx",
@@ -5931,7 +6004,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/Icons.tsx",
@@ -5957,7 +6031,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/components/PresentationEditor.tsx",
@@ -5983,7 +6058,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/PresentationExportPanel.tsx",
@@ -6009,7 +6085,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/PresentationOutlineRail.tsx",
@@ -6035,7 +6112,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/components/PreviewZoomBar.tsx",
@@ -6061,7 +6139,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/SlideSheetBody.tsx",
@@ -6087,7 +6166,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/SlideSheetFrame.tsx",
@@ -6113,7 +6193,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/StatusBadge.tsx",
@@ -6139,7 +6220,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/components/WorkbenchPreflightPanel.tsx",
@@ -6165,7 +6247,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/WorkbenchRightSidebar.tsx",
@@ -6191,7 +6274,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/WorkbenchSidebar.tsx",
@@ -6217,7 +6301,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/WorkspaceAssetsView.tsx",
@@ -6243,7 +6328,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/WorkspaceContextMenu.tsx",
@@ -6269,7 +6355,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/WorkspaceHome.tsx",
@@ -6295,7 +6382,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/WorkspaceLaunchpadArt.tsx",
@@ -6321,7 +6409,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/components/WorkspaceLaunchpadHeader.tsx",
@@ -6347,7 +6436,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/components/WorkspaceLibraryTable.tsx",
@@ -6373,7 +6463,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/components/WorkspaceLibraryToolbar.tsx",
@@ -6399,7 +6490,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/WorkspaceNewMenu.tsx",
@@ -6425,7 +6517,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/components/WorkspacePreviewRail.tsx",
@@ -6451,7 +6544,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/hooks/useCompactViewport.ts",
@@ -6477,7 +6571,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/hooks/useDocumentAssets.ts",
@@ -6503,7 +6598,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/hooks/useWorkspaceMarquee.ts",
@@ -6529,7 +6625,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/index.css",
@@ -6555,7 +6652,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/main.tsx",
@@ -6581,7 +6679,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/styles/fonts.css",
@@ -6607,7 +6706,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/styles/irvantri-tokens.css",
@@ -6633,7 +6733,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/types/pageworks.ts",
@@ -6659,7 +6760,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/assetView.test.ts",
@@ -6685,7 +6787,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/assetView.ts",
@@ -6711,7 +6814,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/coverFields.test.ts",
@@ -6737,7 +6841,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/coverFields.ts",
@@ -6763,7 +6868,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/crossReferences.test.ts",
@@ -6789,7 +6895,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/crossReferences.ts",
@@ -6815,7 +6922,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/dateRules.ts",
@@ -6841,7 +6949,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/diagramSvg.test.ts",
@@ -6867,7 +6976,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/diagramSvg.ts",
@@ -6893,7 +7003,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/utils/documentFrame.test.ts",
@@ -6919,7 +7030,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/documentFrame.ts",
@@ -6945,7 +7057,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/documentSections.test.ts",
@@ -6971,7 +7084,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/documentSections.ts",
@@ -6997,7 +7111,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/exportFiles.test.ts",
@@ -7023,7 +7138,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/exportFiles.ts",
@@ -7049,7 +7165,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/exportScope.test.ts",
@@ -7075,7 +7192,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/exportScope.ts",
@@ -7101,7 +7219,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/figureAssets.test.ts",
@@ -7127,7 +7246,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/figureAssets.ts",
@@ -7153,7 +7273,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/figures.test.ts",
@@ -7179,7 +7300,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/figures.ts",
@@ -7205,7 +7327,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/flowLayout.test.ts",
@@ -7231,7 +7354,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/flowLayout.ts",
@@ -7257,7 +7381,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/launchpadMorph.test.ts",
@@ -7283,7 +7408,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/launchpadMorph.ts",
@@ -7309,7 +7435,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/utils/markdownInline.test.ts",
@@ -7335,7 +7462,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/markdownInline.ts",
@@ -7361,7 +7489,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/utils/markdownTable.test.ts",
@@ -7387,7 +7516,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/markdownTable.ts",
@@ -7413,7 +7543,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/utils/nomenclature.test.ts",
@@ -7439,7 +7570,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/nomenclature.ts",
@@ -7465,7 +7597,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/pdfFinish.test.ts",
@@ -7491,7 +7624,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/pdfFinish.ts",
@@ -7517,7 +7651,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/utils/popoverPosition.test.ts",
@@ -7543,7 +7678,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/popoverPosition.ts",
@@ -7569,7 +7705,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/preflight.test.ts",
@@ -7595,7 +7732,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/preflight.ts",
@@ -7621,7 +7759,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/utils/previewZoom.test.ts",
@@ -7647,7 +7786,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/previewZoom.ts",
@@ -7673,7 +7813,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/responsiveControl.test.ts",
@@ -7699,7 +7840,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/responsiveControl.ts",
@@ -7725,7 +7867,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/snippets.test.ts",
@@ -7751,7 +7894,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/snippets.ts",
@@ -7777,7 +7921,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/statusTones.ts",
@@ -7803,7 +7948,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/storage.test.ts",
@@ -7829,7 +7975,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/storage.ts",
@@ -7855,7 +8002,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/utils/theme.test.ts",
@@ -7881,7 +8029,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/theme.ts",
@@ -7907,7 +8056,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/utils/urlRoute.test.ts",
@@ -7933,7 +8083,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/urlRoute.ts",
@@ -7959,7 +8110,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/workbenchRightSidebar.test.ts",
@@ -7985,7 +8137,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/workbenchRightSidebar.ts",
@@ -8011,7 +8164,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/workbenchSidebar.test.ts",
@@ -8037,7 +8191,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/workbenchSidebar.ts",
@@ -8063,7 +8218,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/workspace.test.ts",
@@ -8089,7 +8245,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/workspace.ts",
@@ -8115,7 +8272,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/workspaceAssets.test.ts",
@@ -8141,7 +8299,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/workspaceAssets.ts",
@@ -8167,7 +8326,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/workspaceDefaults.ts",
@@ -8193,7 +8353,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/utils/workspaceImport.ts",
@@ -8219,7 +8380,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:src/utils/workspaceSelection.test.ts",
@@ -8245,7 +8407,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:src/utils/workspaceSelection.ts",
@@ -8271,7 +8434,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:tests/fixtures/sample-diagram.svg",
@@ -8297,7 +8461,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:tests/fixtures/sample-formal-doc.md",
@@ -8323,7 +8488,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:tests/fixtures/sample-workspace.pageworks.json",
@@ -8349,7 +8515,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "INV:tsconfig.json",
@@ -8375,7 +8542,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:vite.config.ts",
@@ -8401,7 +8569,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "INV:wrangler.jsonc",
@@ -8427,7 +8596,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "S01-route",
@@ -8457,7 +8627,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S01-skip",
@@ -8486,7 +8657,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S02-hero",
@@ -8518,7 +8690,8 @@
           "T4"
         ]
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S02-sticky",
@@ -8550,7 +8723,8 @@
           "T4"
         ]
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S02-tab",
@@ -8582,7 +8756,8 @@
           "T4"
         ]
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S02-motion",
@@ -8611,7 +8786,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S02-new",
@@ -8639,7 +8815,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S03-selection",
@@ -8672,7 +8849,8 @@
           "T4"
         ]
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S03-selection-target",
@@ -8704,7 +8882,8 @@
           "T4"
         ]
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S03-row-actions",
@@ -8736,7 +8915,8 @@
           "T4"
         ]
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S03-filter-empty",
@@ -8766,7 +8946,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S03-select-state",
@@ -8795,7 +8976,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S04-actions",
@@ -8824,7 +9006,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S05-figure",
@@ -8853,7 +9036,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S05-focus",
@@ -8883,7 +9067,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S06-chrome",
@@ -8915,7 +9100,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S07-primitives",
@@ -8946,7 +9132,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S07-focus",
@@ -8978,7 +9165,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S07-labels",
@@ -9008,7 +9196,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S08-theme",
@@ -9039,7 +9228,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S08-font",
@@ -9069,7 +9259,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S08-token",
@@ -9096,7 +9287,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S08-contrast",
@@ -9126,7 +9318,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "D01-sections",
@@ -9158,7 +9351,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "D02-cover",
@@ -9188,7 +9382,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "D02-banner",
@@ -9216,7 +9411,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "D02-revisions",
@@ -9244,7 +9440,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "D03-insert",
@@ -9275,7 +9472,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "D04-page-number",
@@ -9304,7 +9502,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "D04-table",
@@ -9334,7 +9533,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "P01-slide-order",
@@ -9363,7 +9563,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "P02-layout",
@@ -9392,7 +9593,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "P02-overflow",
@@ -9422,7 +9624,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "X01-rule",
@@ -9454,7 +9657,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "X01-blank-table",
@@ -9483,7 +9687,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "X02-digital",
@@ -9512,7 +9717,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "X02-press",
@@ -9542,7 +9748,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "X02-preview",
@@ -9571,7 +9778,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "X03-deck",
@@ -9601,7 +9809,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "X04-finish",
@@ -9629,7 +9838,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "X04-press-box",
@@ -9658,7 +9868,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "C01-storage",
@@ -9687,7 +9898,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "C02-import",
@@ -9716,7 +9928,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "C03-body",
@@ -9748,7 +9961,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "C04-provenance",
@@ -9775,7 +9989,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "C04-offline",
@@ -9805,7 +10020,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "C05-ci",
@@ -9834,7 +10050,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "C05-budget",
@@ -9861,7 +10078,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "C05-security",
@@ -9890,7 +10108,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "P02-layout-1",
@@ -9919,7 +10138,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "P02-layout-2",
@@ -9948,7 +10168,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "P02-layout-3",
@@ -9977,7 +10198,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "P02-layout-4",
@@ -10006,7 +10228,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "P02-layout-5",
@@ -10035,7 +10258,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "P02-layout-6",
@@ -10064,7 +10288,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "P02-layout-7",
@@ -10093,7 +10318,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "S07-status-1",
@@ -10124,7 +10350,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S07-status-2",
@@ -10155,7 +10382,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S07-status-3",
@@ -10186,7 +10414,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S07-status-4",
@@ -10217,7 +10446,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S07-status-5",
@@ -10248,7 +10478,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S07-status-6",
@@ -10279,7 +10510,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S08-mode-1",
@@ -10308,7 +10540,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S08-mode-2",
@@ -10337,7 +10570,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S08-mode-3",
@@ -10366,7 +10600,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S08-mode-4",
@@ -10395,7 +10630,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "S08-mode-5",
@@ -10424,7 +10660,8 @@
         "findingIds": [],
         "checkIds": []
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": false
     },
     {
       "id": "R02-T1",
@@ -10452,7 +10689,8 @@
           "T1"
         ]
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "R02-T2",
@@ -10481,7 +10719,8 @@
           "T2"
         ]
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "R02-T3",
@@ -10510,7 +10749,8 @@
           "T3"
         ]
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "R02-T4",
@@ -10540,7 +10780,8 @@
           "T4"
         ]
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "R02-T5",
@@ -10570,7 +10811,8 @@
           "T5"
         ]
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "R02-T6",
@@ -10599,7 +10841,8 @@
           "T6"
         ]
       },
-      "lifecycle": "active"
+      "lifecycle": "active",
+      "mandatory": true
     },
     {
       "id": "R01-F01",
@@ -10627,7 +10870,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "R01-F02",
@@ -10655,7 +10899,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "R01-F03",
@@ -10683,7 +10928,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-F04",
@@ -10711,7 +10957,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-F05",
@@ -10739,7 +10986,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-F06",
@@ -10767,7 +11015,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-F07",
@@ -10795,7 +11044,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-F08",
@@ -10823,7 +11073,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-F09",
@@ -10851,7 +11102,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-F10",
@@ -10879,7 +11131,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": true
     },
     {
       "id": "R01-F11",
@@ -10907,7 +11160,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-F12",
@@ -10935,7 +11189,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-F13",
@@ -10963,7 +11218,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-F14",
@@ -10991,7 +11247,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-F15",
@@ -11019,7 +11276,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-O01",
@@ -11047,7 +11305,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-O02",
@@ -11075,7 +11334,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-O03",
@@ -11103,7 +11363,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-O04",
@@ -11131,7 +11392,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-O05",
@@ -11159,7 +11421,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-O06",
@@ -11187,7 +11450,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-O07",
@@ -11215,7 +11479,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-O08",
@@ -11243,7 +11508,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-O09",
@@ -11271,7 +11537,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-O10",
@@ -11299,7 +11566,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-O11",
@@ -11327,7 +11595,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     },
     {
       "id": "R01-O12",
@@ -11355,7 +11624,8 @@
         ],
         "checkIds": []
       },
-      "lifecycle": "needs-expansion"
+      "lifecycle": "needs-expansion",
+      "mandatory": false
     }
   ],
   "dimensions": {

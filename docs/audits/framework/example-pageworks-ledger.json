@@ -48,7 +48,8 @@
             "T1"
           ]
         },
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "mandatory": true
       },
       "disposition": "Pending",
       "context": {
@@ -91,7 +92,8 @@
             "T4"
           ]
         },
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "mandatory": true
       },
       "disposition": "Pending",
       "context": {
@@ -140,7 +142,8 @@
           ],
           "checkIds": []
         },
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "mandatory": true
       },
       "disposition": "Pending",
       "context": {
@@ -188,7 +191,8 @@
           "findingIds": [],
           "checkIds": []
         },
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "mandatory": true
       },
       "disposition": "Pending",
       "context": {
@@ -200,5 +204,88 @@
       }
     }
   ],
-  "exclusions": []
+  "exclusions": [],
+  "inventory": [
+    {
+      "id": "file:scripts/check-static.mjs",
+      "subject": "scripts/check-static.mjs",
+      "reference": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d:scripts/check-static.mjs@c5b5c186d81227f43885278d8fdf14c2f8d8698b",
+      "group": "R02",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "R02-T1:a"
+      ]
+    },
+    {
+      "id": "file:src/components/WorkspaceLaunchpadHeader.tsx",
+      "subject": "src/components/WorkspaceLaunchpadHeader.tsx",
+      "reference": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d:src/components/WorkspaceLaunchpadHeader.tsx@2617b96adb5d3ab7d251ec9d4fce73bada71dabf",
+      "group": "S02",
+      "protection": {
+        "protected": true,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "S02-sticky:a"
+      ]
+    },
+    {
+      "id": "file:src/components/AssetInspectDialog.tsx",
+      "subject": "src/components/AssetInspectDialog.tsx",
+      "reference": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d:src/components/AssetInspectDialog.tsx@3c14ea061d2abb741aee8a3636af3be81b03291a",
+      "group": "S05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "S05-focus:a"
+      ]
+    },
+    {
+      "id": "file:src/components/DocumentExportPanel.tsx",
+      "subject": "src/components/DocumentExportPanel.tsx",
+      "reference": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d:src/components/DocumentExportPanel.tsx@bcd9fbc775462257c19cf65a315786c877212cd3",
+      "group": "X02",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "X02-digital:a"
+      ]
+    },
+    {
+      "id": "file:src/components/A4PageFrame.tsx",
+      "subject": "src/components/A4PageFrame.tsx",
+      "reference": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d:src/components/A4PageFrame.tsx@6436eef9c94ca8123e82182ac1594182075ce2bb",
+      "group": "D04",
+      "protection": {
+        "protected": false,
+        "finalized": true,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "X02-digital:a"
+      ]
+    }
+  ],
+  "fixturePins": []
 }

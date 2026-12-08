@@ -4,7 +4,7 @@
 
 ## Design and file map
 
-Three run artifacts only: (1) plan with inline fixture catalog, (2) unified JSON Coverage & Execution Ledger including evidence references, (3) existing ten-section TPL-G03-01 report. Living definitions are not a fourth per-run artifact. Freeze definitions/criteria/fixtures into the ledger, not just links to moving files. Publish a generated human-readable projection, not a competing editable record.
+Three run artifacts only: (1) plan with inline fixture catalog, (2) unified JSON Coverage & Execution Ledger including evidence references, (3) existing ten-section TPL-G03-01 report. Living definitions are not a fourth per-run artifact. Freeze definitions, portable inventory records (Git path/blob or artifact/version reference), criterion references and fixture pins into the ledger, not just links to moving files. Detailed fixture catalog stays in the Plan; store only its reference/digest and immutable fixture pins in the ledger. Mandatory flags are proposed from high coverage criticality and must be confirmed by Approver, not inferred from G03. Publish a generated human-readable projection, not a competing editable record.
 
 | File | Purpose |
 | --- | --- |

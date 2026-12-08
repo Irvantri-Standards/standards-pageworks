@@ -21,3 +21,17 @@
 | Revision without previous revision link | invalid | invalid |
 
 Next validator acceptance: run a standard Draft 2020-12 validator (e.g. already-installed trusted platform tool; no dependency changes), validate exact file bytes, add positive hypothetical Pass/Fail vectors with mandatory execution and evidence and rejection of missing evidence, invalid digests, context mismatch, invalid finalized revision. Keep fabricated examples clearly marked and outside executed ledger. Record command, validator version and output on PR. Test actual semantic checks from view-spec; a structurally valid record is not proof of executed inspection.
+
+## Snapshot refinement
+
+Added mandatory flag (proposed), portable frozen inventory, fixture pins, and approval plus digests at freeze. Revalidated the three exact generated JSON objects in the same ephemeral evaluator. The following additional mutations were tested; positive Pass/Fail cases below are fictional shape-only vectors, not recorded inspection results and not persisted as executed ledgers.
+
+| Vector | Expected | Actual |
+| --- | --- | --- |
+| Hypothetical Pass shape with execution and evidence | valid | valid |
+| Hypothetical Fail shape with finding/issue and evidence | valid | valid |
+| Fail lacks finding ID | invalid | invalid |
+| Pass has invalid hash | invalid | invalid |
+| Frozen without digest or approval | invalid | invalid |
+| Missing frozen inventory | invalid | invalid |
+| Missing fixture-pin array | invalid | invalid |

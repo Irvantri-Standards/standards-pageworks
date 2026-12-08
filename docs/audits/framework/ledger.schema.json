@@ -145,6 +145,9 @@
             "needs-expansion",
             "retired"
           ]
+        },
+        "mandatory": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -159,7 +162,8 @@
         "contextKind",
         "criticality",
         "trace",
-        "lifecycle"
+        "lifecycle",
+        "mandatory"
       ],
       "additionalProperties": false
     },
@@ -1192,7 +1196,8 @@
             },
             "ledgerDigest": {
               "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "SHA-256 over canonical snapshot excluding this digest field (and only that field), with deterministic serialization defined in view-spec. Full file digest also recorded externally."
             }
           },
           "required": [
@@ -1203,6 +1208,51 @@
             "ledgerDigest"
           ],
           "additionalProperties": false
+        },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/frozenInventory"
+          },
+          "minItems": 1
+        },
+        "fixturePins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "id",
+              "reference",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "planDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "definitionDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "approvalRef": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": [
@@ -1220,7 +1270,9 @@
         "pins",
         "roles",
         "rows",
-        "exclusions"
+        "exclusions",
+        "inventory",
+        "fixturePins"
       ],
       "additionalProperties": false,
       "allOf": [
@@ -1251,8 +1303,80 @@
               "correctionOf"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "frozen",
+                  "finalized"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "planDigest",
+              "definitionDigest",
+              "approvalRef"
+            ]
+          }
         }
       ]
+    },
+    "frozenInventory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protection": {
+          "$ref": "#/$defs/protection"
+        },
+        "scope": {
+          "enum": [
+            "in",
+            "excluded"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rowIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "reference",
+        "group",
+        "protection",
+        "scope",
+        "rationale",
+        "rowIds"
+      ],
+      "additionalProperties": false
     }
   }
 }

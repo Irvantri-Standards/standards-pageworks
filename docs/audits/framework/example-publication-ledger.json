@@ -48,7 +48,8 @@
           "findingIds": [],
           "checkIds": []
         },
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "mandatory": false
       },
       "disposition": "Pending",
       "context": {
@@ -60,5 +61,24 @@
       }
     }
   ],
-  "exclusions": []
+  "exclusions": [],
+  "inventory": [
+    {
+      "id": "example:publication.pdf",
+      "subject": "Illustrative publication PDF",
+      "reference": "example-publication-version (not an actual artifact)",
+      "group": "publication-example",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "unassessed"
+      },
+      "scope": "in",
+      "rationale": "Illustrative portable shape only.",
+      "rowIds": [
+        "PUB-EXAMPLE-PAGE:a"
+      ]
+    }
+  ],
+  "fixturePins": []
 }
