@@ -261,3 +261,27 @@ PW_DISCOVERY_ORIGIN=http://127.0.0.1:18673 node /tmp/pw167-stage3-tools/discover
 git diff --check
 git diff --name-status 51514a9..HEAD
 ```
+
+## Stage 3 supplement — governance reconciliation and C2 coordination
+
+2026-12-09 WITA. Platform: ChatGPT (Codex / Work / Web) (Web). Reviewed exact Stage 3 candidate `ec51eaf0a5514eff324f8077dca812e29196cad3`, current main `cf7f5430b4fbfd4378a4014ab940947248838121`, common ancestor `4551085e5c94ce68482ff4dab4ab11a4b2d6e97d`. Read main AGENTS.md, accepted ADRs 0024/0025, pinned G01/G03, C1 and D3 coordination comments. FR-167-03 governance discrepancy resolved on main by #170; no new governance decision under #158. The G01 catalog criterion already pins Approved v2.1.0 at Design 3d81f13. AGENTS subject-local catalog reference at 4551085 remains a historical branch reference until actual source/catalog refresh. Current prospective governance checks use the exact main references below and G01 §§5.1.5/5.2.5, G01-C2. G02/H01/H02 v2.0.0, G03 v1.0.0 remain unchanged.
+
+GitHub recursive trees for both exact commits returned non-truncated. Compared all path/blob pairs: 226 branch paths, 218 main paths; only nine framework additions and four governance differences. No application source or verification script drift.
+
+| Path | Historical branch blob | Effective main blob |
+| --- | --- | --- |
+| .github/pull_request_template.md | ecfcacbc4df0382b7230c540955dc7906009d952 | ee74c797c7a63a0abe53690601629367d1451601 |
+| AGENTS.md | f6449214713cc8e5c7e6b4a1a9cea9241c019fd8 | 091c33d2427a73203993873ab228ef417ba33422 |
+| docs/adr/README.md | 081a7b45e366ee47fc88d95d10aba7bdcc65d2d2 | b8e82f045f9c61944f101175452957f07d4475c1 |
+| docs/adr/0025-adopt-g01-v21-canonical-platform-naming.md | absent | 67b11af2d5fb6640fef0851aed7fc2df9535c03a |
+
+| Planning inventory | Total | Candidate in scope | Proposed exclusions |
+| --- | ---: | ---: | ---: |
+| Original base (historical) | 217 | 170 | 47 |
+| Stage 3 branch (actual) | 226 | 170 | 56 |
+| Current main (projected scope) | 218 | 170 | 48 |
+| Main plus nine framework paths (prospective) | 227 | 170 | 57 |
+
+The prospective extra exclusion is the new ADR 0025 (R2 governance input, retain criterion reference; no product execution proposed). No approval is inferred. Current catalog retains exact branch/historical inventory and all Stage 3 stable IDs (3416 total, 3047 active, 369 retired, 0 needs-expansion). Do not rewrite historical pins or represent projected counts as observed current branch scope. To import main's governance changes without authoring new R2 content, obtain recorded Owner confirmation on issue/PR under H02 §5.4.2 before the R2-touching branch sync; use non-rewriting merge/update with exact inherited main blobs, then verify the 227-path tree, refresh live catalog inventory and current applicable local criterion references, preserve historical observations, rerun independent structural and semantic checks. This supplement deliberately changes only framework prose; no Git branch merge, no governance edit, no schema/definition/example byte changes. Final execution source/build/fixture freeze remains separate.
+
+[C2 response on #171](https://github.com/Irvantri-Standards/standards-pageworks/issues/171#issuecomment-7536244954) answers C-Q01–07 (all Agree with changes), proposes explicit field/projection deltas, 16 synthetic semantic test vectors with expected outcomes and Owner decision list. It is coordination evidence, not executed test results or agreement by C. No independent schema rerun, local npm check or browser work performed in this supplement; prior Stage 3 checks remain exact-commit evidence. New docs-only PR checks, if triggered, do not prove semantic or inspection execution. #168 remains blocked. Do not merge #167.

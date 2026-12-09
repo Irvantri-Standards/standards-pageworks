@@ -10,7 +10,7 @@ Complete before freeze; placeholders are not assertions. Keep inline fixtures, n
 | Scope mode and trigger | targeted / comprehensive; periodic or event-driven, reason and date |
 | Subject source pin | exact commit/version and inventory digest; compare base planning pin and historical branch inventory observation, then account for actual current subject paths; approve proposed exclusions |
 | Build and deployed URL | repository-backed UI and every requiresBuild row: actual manifest SHA, branch, builtAt, timestamp, URL; mismatch Blocked, no substituted planning pin; static/no-build applicability explicit and reviewed |
-| Criteria | Approved version/commit + exact clause; local criteria pinned; proposed pilot criteria explicitly agreed; G01 version discrepancy resolved |
+| Criteria | Approved version/commit + exact clause; local criteria pinned; proposed pilot criteria explicitly agreed. ADR 0025 resolves the G01 version discrepancy on main: G01 v2.1.0 at Design `3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b`; current Pageworks governance at `cf7f5430b4fbfd4378a4014ab940947248838121`. Distinguish historical subject-local references from the actual selected source and refresh them at scope freeze. |
 | Roles | named Inspector, independent Inspection Reviewer or Owner, Owner Approver; no agent Approver |
 | Methods / tools | versions, OS, browser(s), actual supported-browser policy, PDF tools, actual test commands, CI run IDs |
 | Scope in/out | exact inventory IDs, routes/elements, states, criteria, dimensions; exclusions and rationale; high-risk approval reference |
@@ -487,7 +487,7 @@ The product `PreflightIssue` carries message, source-standard tag and optional f
 
 ### Proposed scope decisions for Owner review
 
-All 56 candidate path exclusions remain proposed. This table presents each R2 path individually. The historical branch inventory is still 226 paths. Main gained ADR 0025 through #169/PR #170 after the Stage 3 initial check. Its scope decision belongs to the refreshed inventory if main becomes the chosen inspection subject.
+All 56 candidate path exclusions on the historical 226-path branch remain proposed. This table presents each R2 path individually. Main at `cf7f5430b4fbfd4378a4014ab940947248838121` gained ADR 0025 through #169/PR #170. A synchronized 227-path branch would have 57 proposed exclusions (39 R2, 9 R1, 9 R0) if the new ADR is proposed outside product execution. This is a prospective count, not a scope approval or a current branch inventory change.
 
 | R2 path | Proposed reason and retained evidence |
 | --- | --- |
@@ -540,3 +540,14 @@ Additional case-level proposals need explicit disposition before freeze.
 | Deck custom-range and Press output | Deck export exposes whole-deck Digital 16:9. Document carries Full/Section/Page scope and Approved-only Commercial Press. Existing Deck checks remain in X03. |
 | Low-level repeated controls | Use one seeded repeated row per implementation, except where first/last, usage count, selection, hidden action or placement changes reachability. |
 | Additional native browser/OS/text-scaling contexts | Owner to declare the supported browser policy. An applicable context with unavailable prerequisites is a blocker at execution, not an exclusion or applicability decision. |
+
+## Stage 3 supplement — governance criterion checkpoint
+
+| Reference | Applicable criterion / proposed disposition |
+| --- | --- |
+| [G01 v2.1.0](https://github.com/Irvantri-Standards/standards-design/blob/3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b/01_Standards/G_Processes-and-Delivery/G01_Change-Workflow-and-Roles.md) | §5.1.5 exact canonical Platform prefix; §5.2.5 platform table naming; G01-C2; TPL-G01-01/03 v2.1. Existing normative catalog pin already correct. |
+| [AGENTS.md at effective main](https://github.com/Irvantri-Standards/standards-pageworks/blob/cf7f5430b4fbfd4378a4014ab940947248838121/AGENTS.md) | Current governance input; refresh applicable local criterion references and affected rows when the actual subject tree is reconciled. Historical AGENTS refs at 4551085 remain historical, not current claims. |
+| [ADR 0025](https://github.com/Irvantri-Standards/standards-pageworks/blob/cf7f5430b4fbfd4378a4014ab940947248838121/docs/adr/0025-adopt-g01-v21-canonical-platform-naming.md) | New proposed R2 inventory exclusion from product execution; retain as pinned governance criterion input. Owner approval or reinclusion required. |
+| G02/H01/H02 v2.0.0; G03 v1.0.0 | Unchanged. Preserve G03 §5.11.4 finding-based release recommendation. |
+
+C2 structured Plan facts and freeze projection are [proposed, not adopted](https://github.com/Irvantri-Standards/standards-pageworks/issues/171#issuecomment-7536244954). No Owner authorization may be inferred from prose or a self-declared approval field. Before changing the serialized contract, agree fields, canonicalization, authority verification, correction lineage and evidence/report bindings with Workstream C; preserve exactly three authoritative artifacts.
