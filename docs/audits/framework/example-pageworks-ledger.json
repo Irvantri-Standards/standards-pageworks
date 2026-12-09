@@ -9,7 +9,7 @@
   "scopeMode": "targeted",
   "state": "draft",
   "planRef": "plan-template.md (example; not approved)",
-  "definitionRef": "coverage-definitions.json at planning pin; illustrative, not frozen",
+  "definitionRef": "coverage-definitions.json, Stage 2 planning catalog; illustrative, not frozen",
   "pins": {
     "subjectRef": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d",
     "criteriaRef": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b"
@@ -28,8 +28,8 @@
         "inventory": [
           "file:scripts/check-static.mjs"
         ],
-        "subject": "T1 token-aware-spacing",
-        "state": "Executed verify/e2e on actual audited commit",
+        "subject": "check-static.mjs · SPACE_TOKEN_UTIL_RE / DEFINED_SPACE_TOKENS",
+        "state": "Run scoped static check on pinned checkout; inspect each token-aware spacing check count.",
         "criterion": {
           "source": "scripts/check-static.mjs",
           "version": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d",
@@ -62,24 +62,25 @@
       }
     },
     {
-      "id": "S02-sticky:a",
+      "id": "S02-sticky/search-479:a",
       "definition": {
-        "id": "S02-sticky",
+        "id": "S02-sticky/search-479",
         "group": "S02",
         "inventory": [
-          "file:src/components/WorkspaceLaunchpadHeader.tsx"
+          "file:src/components/WorkspaceLaunchpadHeader.tsx",
+          "file:src/utils/launchpadMorph.ts"
         ],
-        "subject": "input#library-search native text viewport",
-        "state": "Fully collapsed after scrolling; 320/479/480 px",
+        "subject": "Workspace Topbar · #library-search",
+        "state": "Scroll #main-workspace to sticky endpoint at 479×640.",
         "criterion": {
           "source": "D02",
           "version": "v2.1.0",
           "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
           "clause": "5.1.2",
           "kind": "normative",
-          "expectation": "No horizontal shell overflow at 320–1440 px and no primary-content clipping at 200% text scaling; measure actual target and ancestor bounds."
+          "expectation": "Placeholder text fits native text viewport after padding/decorations; capture actual text and ancestor bounds."
         },
-        "method": "Canvas text plus actual native editor bounds; no double-subtraction; hit-test",
+        "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
           "populated"
         ],
@@ -106,7 +107,7 @@
         "browser": "TBD at freeze",
         "os": "TBD at freeze",
         "viewport": {
-          "width": 320,
+          "width": 479,
           "height": 640
         },
         "theme": "light",
@@ -115,24 +116,25 @@
       }
     },
     {
-      "id": "S05-focus:a",
+      "id": "S05-focus/tab-workspace:a",
       "definition": {
-        "id": "S05-focus",
+        "id": "S05-focus/tab-workspace",
         "group": "S05",
         "inventory": [
+          "file:src/components/WorkspaceAssetsView.tsx",
           "file:src/components/AssetInspectDialog.tsx"
         ],
-        "subject": "AssetInspectDialog",
-        "state": "Open, Tab/Shift+Tab, Escape",
+        "subject": "Workspace · Figures Inspect",
+        "state": "open, cycle forward at 390×844 in Dark; corroborate at 1440×900 if container differs.",
         "criterion": {
           "source": "D03",
           "version": "v2.2.0",
           "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
           "clause": "5.6.1",
           "kind": "normative",
-          "expectation": "Modal focus containment and restoration; inspect actual keyboard transitions against full clause."
+          "expectation": "Tab wraps within the dialog."
         },
-        "method": "actual focus transitions and return",
+        "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
           "figures"
         ],
@@ -153,38 +155,39 @@
         "route": "/",
         "locator": "#pw-asset-inspect-dialog",
         "host": "Workspace",
-        "state": "open",
+        "state": "Open, cycle forward",
         "browser": "TBD at freeze",
         "os": "TBD at freeze",
         "viewport": {
-          "width": 320,
-          "height": 640
+          "width": 390,
+          "height": 844
         },
-        "theme": "light",
+        "theme": "dark",
         "input": "keyboard",
         "scale": "100%"
       }
     },
     {
-      "id": "X02-digital:a",
+      "id": "X02-digital/geometry:a",
       "definition": {
-        "id": "X02-digital",
+        "id": "X02-digital/geometry",
         "group": "X02",
         "inventory": [
           "file:src/components/DocumentExportPanel.tsx",
+          "file:src/utils/exportFiles.ts",
           "file:src/components/A4PageFrame.tsx"
         ],
-        "subject": "Digital export PDF",
-        "state": "Whole/custom range, optional sections",
+        "subject": "Digital A4 · #btn-print-digital-pdf",
+        "state": "Clean Approved fixture, whole output; capture printed PDF.",
         "criterion": {
           "source": "E01",
           "version": "v2.7.1",
           "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
           "clause": "5.4.5",
           "kind": "normative",
-          "expectation": "Digital HTML-master export page dimensions within ±0.5 mm of A4, verify all pages."
+          "expectation": "Every MediaBox is 210×297 mm within ±0.5 mm."
         },
-        "method": "actual PDF page boxes with units, page count and order",
+        "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
           "document"
         ],
@@ -239,7 +242,39 @@
       "scope": "in",
       "rationale": "Illustrative targeted scope; not approved/frozen.",
       "rowIds": [
-        "S02-sticky:a"
+        "S02-sticky/search-479:a"
+      ]
+    },
+    {
+      "id": "file:src/utils/launchpadMorph.ts",
+      "subject": "src/utils/launchpadMorph.ts",
+      "reference": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d:src/utils/launchpadMorph.ts@a94856d64fcf3cfa94574a8e7bcbec8f3cf7eb1b",
+      "group": "S02",
+      "protection": {
+        "protected": true,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "S02-sticky/search-479:a"
+      ]
+    },
+    {
+      "id": "file:src/components/WorkspaceAssetsView.tsx",
+      "subject": "src/components/WorkspaceAssetsView.tsx",
+      "reference": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d:src/components/WorkspaceAssetsView.tsx@2e5092f21e066cb2c56349c86cd8ac52a067bd45",
+      "group": "S05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "S05-focus/tab-workspace:a"
       ]
     },
     {
@@ -255,7 +290,7 @@
       "scope": "in",
       "rationale": "Illustrative targeted scope; not approved/frozen.",
       "rowIds": [
-        "S05-focus:a"
+        "S05-focus/tab-workspace:a"
       ]
     },
     {
@@ -271,7 +306,23 @@
       "scope": "in",
       "rationale": "Illustrative targeted scope; not approved/frozen.",
       "rowIds": [
-        "X02-digital:a"
+        "X02-digital/geometry:a"
+      ]
+    },
+    {
+      "id": "file:src/utils/exportFiles.ts",
+      "subject": "src/utils/exportFiles.ts",
+      "reference": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d:src/utils/exportFiles.ts@c0cd2049d4daa735a051d1eada7968656ebd7bc1",
+      "group": "C02",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "X02-digital/geometry:a"
       ]
     },
     {
@@ -287,7 +338,7 @@
       "scope": "in",
       "rationale": "Illustrative targeted scope; not approved/frozen.",
       "rowIds": [
-        "X02-digital:a"
+        "X02-digital/geometry:a"
       ]
     }
   ],

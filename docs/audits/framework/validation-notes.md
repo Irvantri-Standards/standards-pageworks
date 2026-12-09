@@ -74,3 +74,137 @@ Revised schema requires verified/access-capable evidence for executed results, a
 | Correction missing previous revision | invalid | invalid |
 
 Re-review FR-167-02 and FR-167-04 using full standard validator and actual inventory reconciliation. Remaining FR-167-01 granular mapping, FR-167-03 governance, FR-167-05 separate semantic implementation, FR-167-06 empirical storage study and FR-167-07 Owner exclusions are not closed by this change.
+
+## Stage 2 independent validation and coverage refinement
+
+ChatGPT (Codex / Work / Web), 2026-12-08–09 UTC. Stage 1 input `4a4864877a570eabe878ed3ce75778124d650c5e`. Source/criterion review included AGENTS, Architecture, Design, Glossary, ADRs 0001/0002/0005/0014/0023/0024, the pinned Standards Design series and Handoff Note, #158, and the [Stage 1 handoff](https://github.com/Irvantri-Standards/standards-pageworks/pull/167#issuecomment-7535054462) and [independent review](https://github.com/Irvantri-Standards/standards-pageworks/pull/167#issuecomment-7534920675). Scope is R0 pilot planning under ADR 0024.
+
+### Counts and lifecycle
+
+| Measure | Stage 1 exact | Stage 2 working |
+| --- | ---: | ---: |
+| Current tracked paths / inventory entries | 226 / 226 | 226 / 226 |
+| Candidate in scope / proposed exclusions | 170 / 56 | 170 / 56 |
+| Base blobs unchanged from the Pageworks planning pin / historical framework observation blobs | 217 / 9 | 217 / 9 |
+| Coverage groups / original finding IDs / automation IDs | 25 / 27 / 6 | 25 / 27 / 6 |
+| Total definition records | 270 | 1,031 |
+| Active candidate cases | 73 | 772 |
+| Needs expansion | 197 | 168 |
+| Retired parent seeds retained for traceability | 0 | 91 |
+| In-scope paths with at least one active candidate | See original seed mapping | 126 of 170 |
+
+Of the 197 original expansion rows, 75 became retired parents with successor cases and 122 still need refinement. All 73 named seeds were considered against their definitions, context, flags, or successor cases. Of these, 27 remain active, 30 were reclassified as needing expansion, and 16 were retired. The 16 new F13 component-level discovery rows also require expansion. The 761 newly introduced IDs use the old stable ID followed by a condition or host suffix. Retired historical rows are preserved, including references to their original inventory. An active candidate denotes a sufficiently identified starting case for review. A comprehensive or frozen denominator still requires a case-by-case review of applicable contexts and unresolved subcases.
+
+### Remaining expansion
+
+The exact machine-readable list is `rows[?lifecycle == "needs-expansion"]` in [coverage-definitions.json](coverage-definitions.json). Each remaining module or parent has a reason in its `state`. The 168 rows include 119 inventory module/asset/test/verification rows, 30 reviewed named cases, three original baseline families and 16 F13 child candidates.
+
+- **UI and configurations.** The [source index](plan-template.md#stage-2-source-index) inventories 43 TSX modules, 300 literal locator candidates, 37 utility/hook/type modules, 280 runtime export declarations or re-exports, and 119 type-only declarations or re-exports. Counts are lexical and include aliases and repeated locator literals across files. Complete dynamic IDs, list item controls, popover portals, alternate host instances, computed accessible names, per-field states and actual activation witnesses. The 44 in-scope paths without an active candidate still have explicit inventory rows. Other paths with an active candidate can still contain unresolved criteria. Dormant Command Palette and DocumentSectionChecks need an import/reachability decision before any execution exclusion. Input type, OS-specific shortcuts, native text-only scaling, assistive technology and additional browser engines remain capability work.
+- **Utility, test and rule bindings.** Resolve remaining exported behavior to exact assertions, fixtures and consumers. Tests, type-only exports, re-exports and dead call sites have different execution contexts. The 61 preflight fixture inputs include the independently emitted branches and per-field cover length variants. Each has an engine and live display candidate, with separately scoped host gates, three implemented inline fixes and the Press raster guard. The source tags some behaviors with a broader or different clause than the pinned standards. For example, blank data cells emit E05 §5.5 in source while E05 §5.4.5 governs the export block. The Deck 12-line limit is an implementation guard. Review rule-to-clause mappings and any normative gaps independently before freeze.
+- **Baseline.** All 27 original IDs have at least one candidate. F02 has 12 edge, hit-target or keyboard cases tracing back to its four original groups. F10 reuses the same modal case IDs in Workspace and Document rather than counting each twice. F12 still needs exact selectors and host splits within named sizing families, F13 needs the remaining adjacent pairs, and F14 needs individual token/exception and computed-style bindings. Advisory rows with multiple measured sites still require per-site decisions before denominator freeze. Carry forward original finding states until independently confirmed and reconcile against the baseline closure log and live issues.
+- **Output and state.** Deck print currently uses the whole deck in `PresentationExportPanel` and `PresentationPrintRoot`; Document has full, section and page-range scope. Applicability of a Deck custom range is a proposed scope decision. Native print cancel/retry, independent mode-specific clipping and output typography/contrast gaps remain. Fixture IDs in the living catalog denote input families. Reviewers must turn variants into exact synthetic bytes and pin those bytes before execution.
+
+### Equivalence, flags and Owner decisions
+
+- Viewport pairs 359/360 and 479/480 cover Launchpad layout and sticky Import/search transitions. The 1023/1024 pair covers each editor’s distinct drawer host geometry. Record 320×640 for F02 together with its adjacent breakpoint checks. Use shared evidence for host instances only when props, styles, view state, clipping ancestors and focus behavior match. Separate Document and Deck chrome, Focus in Dark and host-specific modal restoration because these can differ. Use 390×844 touch targets, 1440×900 keyboard/desktop controls and native text scaling where the criterion requires them. Baseline 768×1024 remains in the plan.
+- All seven layouts have branch-specific content, dense preview, print and typography cases. Reuse the same pinned seven-layout PDF, then judge page-indexed outputs independently. All six statuses have controlled name/tone cases and independent Document Press eligibility checks. Reuse a clean v1.0.0 fixture with one altered status. All five theme resolutions have explicit bindings. System→Light and System→Dark share actual resolved Light/Dark token assertions where the branches produce identical attributes, but preference changes and persistence have distinct cases. Use one engine fixture per distinct rule with paired conforming controls and add only the host/context combinations that alter the criterion.
+- Among 772 active candidates, 636 are marked `requiresBuild` and 366 are proposed mandatory. The four combinations of requiresBuild/mandatory are true/true 257, true/false 379, false/true 109, false/false 27. Source and deterministic unit checks use the pinned checkout and named tools. Rendered UI, generated outputs, actual edge headers, offline/manifest and dist observations use the actual build pair. Selectively propose mandatory engine/gate, provenance, print geometry and higher-risk live diagnostics while retaining broader comprehensive candidates. Owner approves final scope, browser/OS and text-scaling policy, fixture corpus, named independent roles, mandatory rows and assurance thresholds. Inspect `requiresBuild` against each finished criterion before freeze.
+- The 56 proposed path exclusions include 38 R2, nine R1 and nine R0 paths. The 38 R2 candidates are the two mirrored sets of five skills, three GitHub intake/PR templates and 25 ADR/index records. Preserve referenced decisions and policies as read-only criteria. The other groups include current framework planning records, product planning materials, logo documentation and rollback guidance. Owner must explicitly accept or reinclude all 56 and review protected/Finalized-area and R2 applicability per criterion. Verify shared component reachability before proposing scope exclusions. Deck custom range, optional platform/fixture samples and narrowed cross-browser matrices also require a recorded scope decision. The Owner still needs to resolve G01 v2.0.0 versus v2.1.0 and approve any later empirical evidence study, retention/access policy and backend choice.
+
+### Draft 2020-12 actual output
+
+The standard validator used `Draft202012Validator.check_schema` and `Draft202012Validator.iter_errors` on exact bytes read by `git show`. The 26 vectors were reconstructed as in-memory mutations of the committed Pageworks and publication examples. Each negative mutates a structurally valid control where applicable. The storage URLs, build and fixture digests, roles, approval refs and results in the vectors are fictional. Both saved snapshots are draft and Pending-only.
+
+```text
+ledger.schema.json 464a661b67dd8c192d2e86b0314e655dd9cf69e9032575a283b5d4cf30280ab6
+jsonschema 4.26.0 Draft 2020-12 metaschema PASS
+coverage-definitions.json a20fa50f085dd282a94b1275ff1b51eec2326e8ffc10a6d44ab52fdb5cf368b2
+example-pageworks-ledger.json d83b6636440850dec990a50c6eb39171ec5dae4adf46f68ec2cc024bcb32e00c
+example-publication-ledger.json 157b3817f4096a0d1a8b05b9081aa630db166b1969a3cebe26ef796990430d4d
+definitions 0 errors
+EXAMPLE-ONLY-PAGEWORKS 0 errors
+EXAMPLE-ONLY-PUBLICATION 0 errors
+Draft Pageworks example | expected valid | actual valid
+Draft portable publication example | expected valid | actual valid
+Frozen repository UI, valid build and fixtures | expected valid | actual valid
+Frozen repository UI missing build pair | expected invalid | actual invalid
+Frozen UI missing build even if flags false | expected invalid | actual invalid
+Frozen UI with SHA but no URL | expected invalid | actual invalid
+Frozen deployment-only technical row missing build | expected invalid | actual invalid
+Frozen portable publication no UI/build required | expected valid | actual valid
+Frozen portable publication empty fixture pins | expected invalid | actual invalid
+Frozen exampleOnly true | expected invalid | actual invalid
+Frozen retired row | expected invalid | actual invalid
+Valid hypothetical Pass, verified evidence | expected valid | actual valid
+Valid hypothetical Fail, verified evidence | expected valid | actual valid
+Pass unverified evidence | expected invalid | actual invalid
+Fail unavailable evidence | expected invalid | actual invalid
+Immutable commit evidence valid full SHA | expected valid | actual valid
+Immutable commit evidence missing SHA | expected invalid | actual invalid
+Pending with execution only | expected invalid | actual invalid
+Blocked with execution only | expected invalid | actual invalid
+N/A with execution only | expected invalid | actual invalid
+Valid blocked without execution | expected valid | actual valid
+Executed UI missing actual build pair | expected invalid | actual invalid
+Executed with blocker | expected invalid | actual invalid
+Draft with finalization attestation | expected invalid | actual invalid
+Finalized without attestation | expected invalid | actual invalid
+Correction missing previous revision | expected invalid | actual invalid
+26/26 matched
+```
+
+The revised local catalog and revised Pageworks draft snapshot passed the same validation and matched 26/26 again. They had zero errors. The revised Pageworks example embeds exact current definitions. The publication snapshot and schema have the same bytes as Stage 1. Validation also confirmed unique mapping IDs, reciprocal row/inventory references in definitions and both examples, valid group and fixture IDs in definitions, and complete path-set/historical-blob reconciliation for the 226-path input tree. Path reconciliation used `git ls-tree -rz` at the reviewed head and both historical pins. Each of 217 base inventory blobs matched the audited head; each of nine framework observations matched its recorded `ade2da6` tree blob.
+
+Additional controls confirmed that the same N/A vector accepts a rationale and reviewer after execution is removed. The structural validator accepts an unrelated nonempty fixture pin and an existing but different actual build SHA. Semantic validation must match exact fixture IDs/bytes and planned/actual source/build pair, verify digest retrieval and immutable permalink identity, check access by the actual reviewer and compare corrected revisions. The validator also accepted an impossible timestamp matching the regex and a revision-one record with `correctionOf`. Require an actual calendar instant and apply one-way correction lineage before pilot freeze. Fixture-free source-only freeze rejects the test shape intentionally under the current plan, which pins the real static input corpus. Portable publication with a pinned source artifact and no UI/build fields passes.
+
+| Review finding | Stage 2 recommendation |
+| --- | --- |
+| FR-167-01 | Keep open. The catalog now includes 761 new candidate or discovery rows and an indexed source inventory. The unresolved rows, unvisited conditional controls, remaining sub-defect bindings and scope decisions still block comprehensive planning acceptance. |
+| FR-167-02 | Accept the Stage 1 correction for path completeness and historical provenance. Verify the actual execution subject again at freeze and keep Owner exclusion approval open under FR-167-07. The candidate branch still treats the nine historical framework items as proposed exclusions. |
+| FR-167-04 | Accept Stage 1's documented structural corrections. Keep freeze readiness open for the semantic checks and residual timestamp/correction-lineage probes, and have a separate reviewer confirm the Stage 2 applicability flags. No schema edits were made in Stage 2. |
+
+### Capability, effort and verification
+
+- Local Node v24.22.2 built the pinned checkout. `npm run check` exited successfully with 207 tests, production build and static checks. The normal sandbox first blocked the test runner's Unix IPC socket; the approved isolated invocation passed. The static diagnostic retained one failing theme-contrast pair within the checked ratchet, with 272 off-grid and 18 extended nomenclature matches. Use the T2/T3/T6 records and baselines for any later judgments.
+- Chromium 159.0.8154.6, Linux, new temporary browser profile, local build at `http://127.0.0.1:18673/`. The manifest returned the full Stage 1 SHA and branch, built at 2026-12-08 23:56:14 UTC. Discovery observed Workspace Folios and Figures, the Create folio menu, and fresh synthetic Document and Deck routes. At 1023×768 each editor exposed five `btn-compact-*` controls. At 1024×768 those controls were absent and desktop controls were present. Launchpad discovery traversed expanded/scrolled states at 359/360 and 479/480 and observed the layout change at 360 and compact 44 px scrolled Import at 480. Bounding width or DOM presence alone did not establish tabbability, hit-testing or clipping conformance. No PDF generation, native screen-reader/text-scaling evaluation, E2E execution or deployed-browser smoke in this stage. Stage 1 CI and the previous review's dry run remain separate evidence.
+- Approximate elapsed Stage 2 planning effort through the catalog and notes: 25 minutes UTC. The estimate includes live review, validation, source mapping, temporary local/browser setup and edits. Active time by activity was not instrumented. Bun frozen-install parity, non-Chromium engines and actual pilot fixture/evidence collection remain capability prerequisites. No task under #168 was executed.
+- Changed files under `docs/audits/framework/` only. `coverage-definitions.json` binds successor cases and retains legacy IDs. `example-pageworks-ledger.json` points to current, still Pending cases. `plan-template.md` adds the source index. `README.md` summarizes active planning scope. `validation-notes.md` records the independent evidence and recommendations.
+
+Commands used from the isolated checkout (validation and CDP harnesses were temporary and were not added to the repository).
+
+```sh
+git ls-tree -rz 4a4864877a570eabe878ed3ce75778124d650c5e
+git ls-tree -rz 4551085e5c94ce68482ff4dab4ab11a4b2d6e97d
+git ls-tree -rz ade2da6cc4023339b1a9478b062e9361d533692f
+python /tmp/pw167-validate.py
+python /tmp/pw167-validate.py --working
+npm run check
+npm run build
+python -m http.server 18673 --bind 127.0.0.1 --directory dist
+node /tmp/pw167-discover.cjs
+git diff --check
+git diff --name-status
+```
+
+To independently repeat the exact-byte metaschema and three input checks from any clone with Python jsonschema 4.26.0, run the following. To reproduce the shape vectors, copy one example per case, apply the indicated mutation in the output above and call `validator.is_valid`; use one valid nonempty fixture pin, 40 hex digits for immutable Git and build SHA, 64 for SHA-256, and an `example.invalid` URL in fabricated positive controls.
+
+```python
+from importlib.metadata import version
+import hashlib, json, subprocess
+from jsonschema import Draft202012Validator
+
+head = "4a4864877a570eabe878ed3ce75778124d650c5e"
+def committed(name):
+    data = subprocess.check_output(["git", "show", f"{head}:docs/audits/framework/{name}"])
+    print(name, hashlib.sha256(data).hexdigest())
+    return json.loads(data)
+
+schema = committed("ledger.schema.json")
+Draft202012Validator.check_schema(schema)
+print("jsonschema", version("jsonschema"), "Draft 2020-12 metaschema PASS")
+validator = Draft202012Validator(schema)
+for name in ("coverage-definitions.json", "example-pageworks-ledger.json", "example-publication-ledger.json"):
+    errors = list(validator.iter_errors(committed(name)))
+    print(name, len(errors), "errors")
+    assert not errors
+```
