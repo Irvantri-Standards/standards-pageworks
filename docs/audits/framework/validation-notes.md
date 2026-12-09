@@ -208,3 +208,56 @@ for name in ("coverage-definitions.json", "example-pageworks-ledger.json", "exam
     print(name, len(errors), "errors")
     assert not errors
 ```
+
+## Stage 3 granular refinement and lineage
+
+PR #167 started at `51514a9f15d86ca51679f457cee72b75f9b466b9`. Main initially matched the source pin `4551085e5c94ce68482ff4dab4ab11a4b2d6e97d`, then advanced to `cf7f5430b4fbfd4378a4014ab940947248838121` through PR #170. The four changed paths are `.github/pull_request_template.md`, `AGENTS.md`, `docs/adr/README.md` and the new `docs/adr/0025-adopt-g01-v21-canonical-platform-naming.md` (blob `67b11af2d5fb6640fef0851aed7fc2df9535c03a`). Main now has 218 tracked paths, and the PR branch still has 226. The merge base remains `4551085`. Product source and verification scripts have no main-side drift in this interval. Stage 3 keeps the existing branch and criterion pins. Reconcile governance and the selected subject at freeze. [ADR 0025 and PR #170](https://github.com/Irvantri-Standards/standards-pageworks/pull/170)
+
+| Catalog measure | Stage 2 | Stage 3 |
+| --- | ---: | ---: |
+| Tracked paths reconciled on branch | 226 | 226 |
+| Candidate in scope / proposed excluded | 170 / 56 | 170 / 56 |
+| All definition records | 1,031 | 3,416 |
+| Active candidates | 772 | 3,047 |
+| Needs expansion | 168 | 0 |
+| Retired records | 91 | 369 |
+| Candidate in-scope paths with at least one active case | 126 | 170 |
+| Groups, findings and automation checks | 25 / 27 / 6 | 25 / 27 / 6 |
+
+All 168 starting unresolved records point to active candidate replacements. The 278 newly retired records include those 168 and 110 overlapping control/family records with more specific successors. All 1,031 starting IDs are preserved. Retirement preserves the original inventory and criterion references, and the [Stage 3 map](plan-template.md#stage-3-replacement-and-applicability-map) records each resolution. The two dormant components retain source-only reachability cases and proposed runtime omissions. Planning acceptance depends on independent review of the mappings, grouped sub-defects, fixture variants and Owner applicability decisions.
+
+### Source and rendered discovery
+
+- Parsed the pinned TypeScript and TSX to identify export declarations, public import aliases, JSX positions, named node:test callbacks and exact assertions. The plan has 990 assertion bindings, including individually traceable assertions inside multi-assertion tests. One test run can supply evidence for multiple assertions when each source line is reached. Source-only invariants, consuming controls and reviewed re-exports share contract evidence where applicable.
+- Used Chromium 159.0.8154.6 and Node v24.22.2, isolated browser profiles, and synthetic imports and sample folios. The Vite discovery server attached source coordinates to markup in memory. It recorded 196 unique host/state/width discovery entries and 231 distinct host/source control locations. A separate run on the ordinary Stage 2 production build recorded 56 host/state/width entries. The temporary tags were used to locate source declarations and are absent from the normal build.
+- Discovery included empty and populated Folios, expanded and sticky Launchpad, Create folio, Figure List/Grid and Inspect, both editor sidebars, search, Document Cover and structured sections, Figure insertion, Preview modes/Zoom, Preflight and Export scope. Some attempts reached an intermediate state. A 1024 px sample navigation timed out in the Stage 3 sweep. The exact 1023/1024 bindings use pinned source plus Stage 2 discovery in both hosts. Stage 3 independently observed the 390 and 1440 px chrome. Native text-only scaling, assistive technology, additional engines and some conditional branches still need capability or applicability review.
+- F12 added 351 selector/host/context proposals for desktop tiers, Compact targets and WCAG. F13 added 147 pair or applicability proposals and mapped each historical citation to current source. F14 added 209 declaration and host bindings across grid spacing, popovers, radii and elevation. The catalog keeps Dark focus, System preference changes, layout density, boundary states, scoped exports and independently judged accessibility criteria as distinct cases. The browser session gathered reachability information. No inspection dispositions were recorded and #168 was not initiated.
+
+### Applicability and flags
+
+Of 3,047 active cases, 1,671 are UI, 57 publication and 1,319 technical. Proposed build/mandatory counts are 377 both, 1,398 build only, 159 mandatory without a build, and 1,113 neither. UI, generated publication and deployed/derived cases require the actual build pair. Source, compile-time, pure assertion, and mutually exclusive-branch applicability cases use immutable source or fixture identity. Review F12 role classifications, F13 conditional pairs and F14 exceptions before freeze. The Owner still decides scope, supported contexts, fixture variants, exclusions and thresholds. The [semantic interface](view-spec.md#stage-3-interface-for-workstream-c) covers duplicate context and denominator controls for cases sharing evidence.
+
+### Verification and scope
+
+- Python jsonschema 4.26.0, Draft 2020-12. The schema and both example ledgers retain their Stage 2 bytes. Both examples are draft and Pending-only. Metaschema and three exact JSON inputs passed with zero errors, and all 26 existing vectors matched. Four added shape vectors rejected unresolved freeze, missing build classifier, missing approval and malformed digest. Four shape-valid controls demonstrated duplicate run ID, broken inventory backlink, wrong-run correction pointer and unknown pinned fixture ID remain semantic checks. Timestamp and planned/actual fixture/build probes from Stage 2 still apply.
+- Local `npm run check` passed with 207/207 tests, build and static verification under Node v24.22.2. Docs-only CI E2E execution status is recorded on the PR handoff.
+- Changed only `README.md`, `coverage-definitions.json`, `plan-template.md`, `validation-notes.md` and `view-spec.md` under `docs/audits/framework/`. Temporary harnesses are outside the repository. Reconciliation checked unique IDs, all initial IDs and criterion refs, 168 active replacement chains, both example back-link maps, 226 paths and historical blobs, 25 groups, 27 findings, six automation IDs and active cases for all 170 in-scope paths.
+
+Commands used from the branch checkout. The reproducible structural check above also applies to the Stage 3 commit. Temporary harnesses read the exact Git blobs or local build.
+
+```sh
+git ls-remote origin refs/heads/main refs/heads/docs/158-inspection-framework
+git diff --name-status 4551085..origin/main
+git merge-base HEAD origin/main
+git ls-tree -rz HEAD
+python /tmp/pw167-stage3-tools/verify.py
+python /tmp/pw167-stage3-tools/verify.py <Stage-3-commit>
+npm run check
+npm run build
+node /tmp/pw167-stage3-tools/dev.mjs
+PW_DISCOVERY_LOG=/tmp/pw167-stage3-browser4.ndjson node /tmp/pw167-stage3-tools/discover-more.cjs
+python -m http.server 18673 --bind 127.0.0.1 --directory dist
+PW_DISCOVERY_ORIGIN=http://127.0.0.1:18673 node /tmp/pw167-stage3-tools/discover-more.cjs
+git diff --check
+git diff --name-status 51514a9..HEAD
+```

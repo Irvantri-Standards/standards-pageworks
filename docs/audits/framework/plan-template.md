@@ -151,3 +151,392 @@ Executable and compile-time declarations are both listed. A type-only export con
 ### Configurations and verification assets
 
 Root HTML, metadata, package manager, TypeScript, Vite, Wrangler, edge headers, theme initialization, manifest, service-worker generation, framework governance inputs and workflow files have dedicated `INV:<path>/<criterion>` rows. The pinned fixture paths and individual unit-test modules remain visible under their `INV:` IDs. T1–T6 are anchored by the six `R02-T*` rows. A machine check’s success and a residual normative deviation can coexist.
+
+## Stage 3 replacement and applicability map
+
+Each Stage 2 `needs-expansion` ID below has a planning disposition. A prefix denotes all **active** descendants under that exact prefix in the catalog. Named exceptions refer to an already active row with equivalent evidence. Re-run the semantic review before restricting or freezing a candidate scope. Group levels organize work, while a frozen case always identifies its own assertion, host, state, fixture and method.
+
+| Stage 2 ID | Stage 3 disposition | Active successor IDs or query |
+| --- | --- | --- |
+| `INV:docs/audits/2026-12-07-ui-ux-inspection-report.md` | Retired · 854 active successors | active `R01` cases with baseline finding trace |
+| `INV:scripts/baselines/grid-spacing.json` | Retired · 2 active successors | `INV:scripts/baselines/grid-spacing.json/*` (1), `R02-T2` |
+| `INV:scripts/baselines/retired-nomenclature.json` | Retired · 2 active successors | `INV:scripts/baselines/retired-nomenclature.json/*` (1), `R02-T6` |
+| `INV:scripts/baselines/theme-contrast.json` | Retired · 2 active successors | `INV:scripts/baselines/theme-contrast.json/*` (1), `R02-T3` |
+| `INV:scripts/check-static.mjs` | Retired · 5 active successors | `INV:scripts/check-static.mjs/*` (1), `R02-T1`, `R02-T2`, `R02-T3`, `R02-T6` |
+| `INV:scripts/e2e/verify-pageworks.mjs` | Retired · 3 active successors | `INV:scripts/e2e/verify-pageworks.mjs/*` (1), `R02-T4`, `R02-T5` |
+| `INV:src/App.tsx` | Retired · 1 active successors | `INV:src/App.tsx/*` (1) |
+| `INV:src/components/A4FlowMeasurer.tsx` | Retired · 5 active successors | `X01-rule/page-overflow-engine`, `X01-rule/page-overflow-panel`, `D04-table/header`, `D04-table/rows`, `D04-table/landscape` |
+| `INV:src/components/A4MarkdownRenderer.tsx` | Retired · 12 active successors | `INV:src/components/A4MarkdownRenderer.tsx/*` (2), 10 linked active cases in `D04-page-number`, `D04-table`, `X01-rule`; verify using the named subject and reciprocal source inventory |
+| `INV:src/components/A4PageFrame.tsx` | Retired · 17 active successors | 17 linked active cases in `D02-banner`, `D02-cover`, `D04-page-number`, `X02-digital`, `X04-press-box`; verify using the named subject and reciprocal source inventory |
+| `INV:src/components/A4PreviewPane.tsx` | Retired · 14 active successors | `INV:src/components/A4PreviewPane.tsx/*` (14) |
+| `INV:src/components/A4SheetContent.tsx` | Retired · 11 active successors | 11 linked active cases in `D02-revisions`, `D04-page-number`, `D04-table`; verify using the named subject and reciprocal source inventory |
+| `INV:src/components/AssetInspectDialog.tsx` | Retired · 12 active successors | `INV:src/components/AssetInspectDialog.tsx/*` (12) |
+| `INV:src/components/AssetPickerPopover.tsx` | Retired · 13 active successors | `INV:src/components/AssetPickerPopover.tsx/*` (13) |
+| `INV:src/components/CommandPaletteDialog.tsx` | Retired · 2 active successors | `INV:src/components/CommandPaletteDialog.tsx/*` (1), `R01-O07/palette-import` |
+| `INV:src/components/CompactSelectMenu.tsx` | Retired · 3 active successors | `INV:src/components/CompactSelectMenu.tsx/*` (3) |
+| `INV:src/components/ConfirmDialog.tsx` | Retired · 3 active successors | `INV:src/components/ConfirmDialog.tsx/*` (3) |
+| `INV:src/components/CustomSelect.tsx` | Retired · 9 active successors | `INV:src/components/CustomSelect.tsx/*` (9) |
+| `INV:src/components/DocumentAssetsPanel.tsx` | Retired · 39 active successors | `INV:src/components/DocumentAssetsPanel.tsx/*` (39) |
+| `INV:src/components/DocumentCoverPanel.tsx` | Retired · 11 active successors | `INV:src/components/DocumentCoverPanel.tsx/*` (11) |
+| `INV:src/components/DocumentEditor.tsx` | Retired · 2 active successors | `INV:src/components/DocumentEditor.tsx/*` (2) |
+| `INV:src/components/DocumentEditorOptions.tsx` | Retired · 4 active successors | `INV:src/components/DocumentEditorOptions.tsx/*` (4) |
+| `INV:src/components/DocumentExportPanel.tsx` | Retired · 12 active successors | `INV:src/components/DocumentExportPanel.tsx/*` (12) |
+| `INV:src/components/DocumentOutlineRail.tsx` | Retired · 12 active successors | `INV:src/components/DocumentOutlineRail.tsx/*` (12) |
+| `INV:src/components/DocumentSectionChecks.tsx` | Retired · 2 active successors | `INV:src/components/DocumentSectionChecks.tsx/*` (1), `R01-O07/section-checks-import` |
+| `INV:src/components/DocumentSectionPanels.tsx` | Retired · 13 active successors | `INV:src/components/DocumentSectionPanels.tsx/*` (13) |
+| `INV:src/components/DocumentStructuredPanels.tsx` | Retired · 20 active successors | `INV:src/components/DocumentStructuredPanels.tsx/*` (20) |
+| `INV:src/components/EditorSidebarChrome.tsx` | Retired · 10 active successors | `INV:src/components/EditorSidebarChrome.tsx/*` (10) |
+| `INV:src/components/Icons.tsx` | Retired · 42 active successors | `INV:src/components/Icons.tsx/*` (42) |
+| `INV:src/components/PresentationEditor.tsx` | Retired · 18 active successors | `INV:src/components/PresentationEditor.tsx/*` (18) |
+| `INV:src/components/PresentationExportPanel.tsx` | Retired · 6 active successors | `INV:src/components/PresentationExportPanel.tsx/*` (6) |
+| `INV:src/components/PresentationOutlineRail.tsx` | Retired · 8 active successors | `INV:src/components/PresentationOutlineRail.tsx/*` (8) |
+| `INV:src/components/PreviewZoomBar.tsx` | Retired · 8 active successors | `INV:src/components/PreviewZoomBar.tsx/*` (8) |
+| `INV:src/components/SlideSheetBody.tsx` | Retired · 53 active successors | 53 linked active cases in `P02-layout-1`, `P02-layout-2`, `P02-layout-3`, `P02-layout-4`, `P02-layout-5`, `P02-layout-6`, `P02-layout-7`; verify using the named subject and reciprocal source inventory |
+| `INV:src/components/SlideSheetFrame.tsx` | Retired · 55 active successors | 55 linked active cases in `P02-layout-1`, `P02-layout-2`, `P02-layout-3`, `P02-layout-4`, `P02-layout-5`, `P02-layout-6`, `P02-layout-7`, `X03-deck`; verify using the named subject and reciprocal source inventory |
+| `INV:src/components/StatusBadge.tsx` | Retired · 36 active successors | 36 linked active cases in `S07-status-1`, `S07-status-2`, `S07-status-3`, `S07-status-4`, `S07-status-5`, `S07-status-6`; verify using the named subject and reciprocal source inventory |
+| `INV:src/components/WorkbenchPreflightPanel.tsx` | Retired · 3 active successors | `INV:src/components/WorkbenchPreflightPanel.tsx/*` (3) |
+| `INV:src/components/WorkbenchRightSidebar.tsx` | Retired · 14 active successors | `INV:src/components/WorkbenchRightSidebar.tsx/*` (14) |
+| `INV:src/components/WorkbenchSidebar.tsx` | Retired · 68 active successors | `INV:src/components/WorkbenchSidebar.tsx/*` (68) |
+| `INV:src/components/WorkspaceAssetsView.tsx` | Retired · 35 active successors | `INV:src/components/WorkspaceAssetsView.tsx/*` (35) |
+| `INV:src/components/WorkspaceContextMenu.tsx` | Retired · 4 active successors | `INV:src/components/WorkspaceContextMenu.tsx/*` (4) |
+| `INV:src/components/WorkspaceHome.tsx` | Retired · 4 active successors | `INV:src/components/WorkspaceHome.tsx/*` (4) |
+| `INV:src/components/WorkspaceLaunchpadArt.tsx` | Retired · 3 active successors | `S02-hero/create-359`, `S02-hero/import-360`, `R01-O04/art` |
+| `INV:src/components/WorkspaceLaunchpadHeader.tsx` | Retired · 6 active successors | `INV:src/components/WorkspaceLaunchpadHeader.tsx/*` (6) |
+| `INV:src/components/WorkspaceLibraryTable.tsx` | Retired · 10 active successors | `INV:src/components/WorkspaceLibraryTable.tsx/*` (10) |
+| `INV:src/components/WorkspaceLibraryToolbar.tsx` | Retired · 4 active successors | `INV:src/components/WorkspaceLibraryToolbar.tsx/*` (4) |
+| `INV:src/components/WorkspaceNewMenu.tsx` | Retired · 4 active successors | `INV:src/components/WorkspaceNewMenu.tsx/*` (4) |
+| `INV:src/components/WorkspacePreviewRail.tsx` | Retired · 12 active successors | `INV:src/components/WorkspacePreviewRail.tsx/*` (12) |
+| `INV:src/hooks/useCompactViewport.ts` | Retired · 1 active successors | `INV:src/hooks/useCompactViewport.ts/*` (1) |
+| `INV:src/hooks/useDocumentAssets.ts` | Retired · 1 active successors | `INV:src/hooks/useDocumentAssets.ts/*` (1) |
+| `INV:src/hooks/useWorkspaceMarquee.ts` | Retired · 1 active successors | `INV:src/hooks/useWorkspaceMarquee.ts/*` (1) |
+| `INV:src/index.css` | Retired · 211 active successors | `INV:src/index.css/*` (4), 207 linked active cases in `R01-F14`, `R02-T1`, `R02-T3`; verify using the named subject and reciprocal source inventory |
+| `INV:src/styles/fonts.css` | Retired · 14 active successors | `INV:src/styles/fonts.css/*` (1), 13 linked active cases in `INV:public`; verify using the named subject and reciprocal source inventory |
+| `INV:src/styles/irvantri-tokens.css` | Retired · 3 active successors | `INV:src/styles/irvantri-tokens.css/*` (1), `S08-token`, `R02-T3` |
+| `INV:src/types/pageworks.ts` | Retired · 19 active successors | `INV:src/types/pageworks.ts/*` (19) |
+| `INV:src/utils/assetView.test.ts` | Retired · 29 active successors | `INV:src/utils/assetView.test.ts/*` (29) |
+| `INV:src/utils/assetView.ts` | Retired · 31 active successors | `INV:src/utils/assetView.ts/*` (2), 29 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/coverFields.test.ts` | Retired · 21 active successors | `INV:src/utils/coverFields.test.ts/*` (21) |
+| `INV:src/utils/coverFields.ts` | Retired · 23 active successors | `INV:src/utils/coverFields.ts/*` (2), 21 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/crossReferences.test.ts` | Retired · 57 active successors | `INV:src/utils/crossReferences.test.ts/*` (57) |
+| `INV:src/utils/crossReferences.ts` | Retired · 59 active successors | `INV:src/utils/crossReferences.ts/*` (2), 57 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/diagramSvg.test.ts` | Retired · 84 active successors | `INV:src/utils/diagramSvg.test.ts/*` (84) |
+| `INV:src/utils/diagramSvg.ts` | Retired · 112 active successors | `INV:src/utils/diagramSvg.ts/*` (1), 111 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/documentFrame.test.ts` | Retired · 29 active successors | `INV:src/utils/documentFrame.test.ts/*` (29) |
+| `INV:src/utils/documentFrame.ts` | Retired · 31 active successors | `INV:src/utils/documentFrame.ts/*` (5), 26 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/documentSections.test.ts` | Retired · 46 active successors | `INV:src/utils/documentSections.test.ts/*` (46) |
+| `INV:src/utils/documentSections.ts` | Retired · 44 active successors | 44 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/exportFiles.test.ts` | Retired · 59 active successors | `INV:src/utils/exportFiles.test.ts/*` (59) |
+| `INV:src/utils/exportFiles.ts` | Retired · 40 active successors | `INV:src/utils/exportFiles.ts/*` (3), 37 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/exportScope.test.ts` | Retired · 17 active successors | `INV:src/utils/exportScope.test.ts/*` (17) |
+| `INV:src/utils/exportScope.ts` | Retired · 17 active successors | 17 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/figureAssets.test.ts` | Retired · 68 active successors | `INV:src/utils/figureAssets.test.ts/*` (68) |
+| `INV:src/utils/figureAssets.ts` | Retired · 70 active successors | `INV:src/utils/figureAssets.ts/*` (2), 68 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/figures.test.ts` | Retired · 76 active successors | `INV:src/utils/figures.test.ts/*` (76) |
+| `INV:src/utils/figures.ts` | Retired · 89 active successors | `INV:src/utils/figures.ts/*` (13), 76 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/flowLayout.test.ts` | Retired · 12 active successors | `INV:src/utils/flowLayout.test.ts/*` (12) |
+| `INV:src/utils/flowLayout.ts` | Retired · 13 active successors | `INV:src/utils/flowLayout.ts/*` (1), 12 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/launchpadMorph.test.ts` | Retired · 16 active successors | `INV:src/utils/launchpadMorph.test.ts/*` (16) |
+| `INV:src/utils/launchpadMorph.ts` | Retired · 16 active successors | 16 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/markdownInline.test.ts` | Retired · 6 active successors | `INV:src/utils/markdownInline.test.ts/*` (6) |
+| `INV:src/utils/markdownInline.ts` | Retired · 6 active successors | 6 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/markdownTable.test.ts` | Retired · 41 active successors | `INV:src/utils/markdownTable.test.ts/*` (41) |
+| `INV:src/utils/markdownTable.ts` | Retired · 85 active successors | `INV:src/utils/markdownTable.ts/*` (5), 80 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/nomenclature.test.ts` | Retired · 22 active successors | `INV:src/utils/nomenclature.test.ts/*` (22) |
+| `INV:src/utils/nomenclature.ts` | Retired · 22 active successors | 22 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/pdfFinish.test.ts` | Retired · 34 active successors | `INV:src/utils/pdfFinish.test.ts/*` (34) |
+| `INV:src/utils/pdfFinish.ts` | Retired · 42 active successors | `INV:src/utils/pdfFinish.ts/*` (2), 40 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/popoverPosition.test.ts` | Retired · 20 active successors | `INV:src/utils/popoverPosition.test.ts/*` (20) |
+| `INV:src/utils/popoverPosition.ts` | Retired · 20 active successors | 20 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/preflight.test.ts` | Retired · 48 active successors | `INV:src/utils/preflight.test.ts/*` (48) |
+| `INV:src/utils/preflight.ts` | Retired · 51 active successors | `INV:src/utils/preflight.ts/*` (3), 48 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/previewZoom.test.ts` | Retired · 43 active successors | `INV:src/utils/previewZoom.test.ts/*` (43) |
+| `INV:src/utils/previewZoom.ts` | Retired · 48 active successors | `INV:src/utils/previewZoom.ts/*` (5), 43 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/responsiveControl.test.ts` | Retired · 16 active successors | `INV:src/utils/responsiveControl.test.ts/*` (16) |
+| `INV:src/utils/responsiveControl.ts` | Retired · 16 active successors | 16 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/snippets.test.ts` | Retired · 8 active successors | `INV:src/utils/snippets.test.ts/*` (8) |
+| `INV:src/utils/snippets.ts` | Retired · 8 active successors | 8 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/statusTones.ts` | Retired · 2 active successors | `INV:src/utils/statusTones.ts/*` (2) |
+| `INV:src/utils/storage.test.ts` | Retired · 40 active successors | `INV:src/utils/storage.test.ts/*` (40) |
+| `INV:src/utils/storage.ts` | Retired · 156 active successors | `INV:src/utils/storage.ts/*` (17), 139 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/theme.test.ts` | Retired · 31 active successors | `INV:src/utils/theme.test.ts/*` (31) |
+| `INV:src/utils/theme.ts` | Retired · 28 active successors | 28 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/urlRoute.test.ts` | Retired · 9 active successors | `INV:src/utils/urlRoute.test.ts/*` (9) |
+| `INV:src/utils/urlRoute.ts` | Retired · 9 active successors | 9 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/workbenchRightSidebar.test.ts` | Retired · 18 active successors | `INV:src/utils/workbenchRightSidebar.test.ts/*` (18) |
+| `INV:src/utils/workbenchRightSidebar.ts` | Retired · 18 active successors | 18 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/workbenchSidebar.test.ts` | Retired · 27 active successors | `INV:src/utils/workbenchSidebar.test.ts/*` (27) |
+| `INV:src/utils/workbenchSidebar.ts` | Retired · 27 active successors | 27 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/workspace.test.ts` | Retired · 48 active successors | `INV:src/utils/workspace.test.ts/*` (48) |
+| `INV:src/utils/workspace.ts` | Retired · 20 active successors | 20 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/workspaceAssets.test.ts` | Retired · 37 active successors | `INV:src/utils/workspaceAssets.test.ts/*` (37) |
+| `INV:src/utils/workspaceAssets.ts` | Retired · 38 active successors | `INV:src/utils/workspaceAssets.ts/*` (1), 37 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/workspaceDefaults.ts` | Retired · 38 active successors | `INV:src/utils/workspaceDefaults.ts/*` (10), 28 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/workspaceImport.ts` | Retired · 38 active successors | 38 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:src/utils/workspaceSelection.test.ts` | Retired · 28 active successors | `INV:src/utils/workspaceSelection.test.ts/*` (28) |
+| `INV:src/utils/workspaceSelection.ts` | Retired · 36 active successors | 36 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `INV:tests/fixtures/sample-diagram.svg` | Retired · 1 active successors | `INV:tests/fixtures/sample-diagram.svg/*` (1) |
+| `INV:tests/fixtures/sample-formal-doc.md` | Retired · 1 active successors | `INV:tests/fixtures/sample-formal-doc.md/*` (1) |
+| `INV:tests/fixtures/sample-workspace.pageworks.json` | Retired · 1 active successors | `INV:tests/fixtures/sample-workspace.pageworks.json/*` (1) |
+| `S01-route` | Retired · 6 active successors | `S01-route/*` (6) |
+| `S02-hero` | Retired · 10 active successors | `S02-hero/*` (10) |
+| `S02-sticky` | Retired · 10 active successors | `S02-sticky/*` (10) |
+| `S02-tab` | Retired · 2 active successors | `S02-tab/*` (2) |
+| `S02-motion` | Retired · 2 active successors | `S02-motion/*` (2) |
+| `S02-new` | Retired · 9 active successors | `S02-new/*` (9) |
+| `S03-selection` | Retired · 1 active successors | `S03-selection/*` (1) |
+| `S03-selection-target` | Retired · 7 active successors | `S03-selection-target/*` (7) |
+| `S03-row-actions` | Retired · 3 active successors | `S03-row-actions/*` (3) |
+| `S03-filter-empty` | Retired · 4 active successors | `S03-filter-empty/*` (4) |
+| `S03-select-state` | Retired · 6 active successors | `S03-select-state/*` (6) |
+| `S04-actions` | Retired · 10 active successors | `S04-actions/*` (10) |
+| `S05-figure` | Retired · 22 active successors | `S05-figure/*` (22) |
+| `S06-chrome` | Retired · 30 active successors | `S06-chrome/*` (30) |
+| `S07-primitives` | Retired · 36 active successors | `S07-primitives/*` (36) |
+| `S07-focus` | Retired · 9 active successors | `S07-focus/*` (7), `R01-F10/rename-workspace`, `R01-F10/rename-document` |
+| `S07-labels` | Retired · 37 active successors | `S07-labels/*` (29), 8 linked active cases in `R01-F10`; verify using the named subject and reciprocal source inventory |
+| `S08-font` | Retired · 4 active successors | `S08-font/*` (4) |
+| `S08-contrast` | Retired · 8 active successors | `S08-contrast/*` (5), `R02-T3`, `R01-F09/dark-border`, `R01-O12/irvantri` |
+| `D01-sections` | Retired · 10 active successors | `D01-sections/*` (10) |
+| `D02-cover` | Retired · 7 active successors | `D02-cover/*` (7) |
+| `D03-insert` | Retired · 5 active successors | `D03-insert/*` (5) |
+| `P01-slide-order` | Retired · 6 active successors | `P01-slide-order/*` (6) |
+| `P02-overflow` | Retired · 9 active successors | `P02-overflow/*` (2), 7 linked active cases in `P02-layout-1`, `P02-layout-2`, `P02-layout-3`, `P02-layout-4`, `P02-layout-5`, `P02-layout-6`, `P02-layout-7`; verify using the named subject and reciprocal source inventory |
+| `C01-storage` | Retired · 9 active successors | `C01-storage/*` (3), 6 linked active cases in `INV:src`; verify using the named subject and reciprocal source inventory |
+| `C02-import` | Retired · 9 active successors | `C02-import/*` (4), `INV:src/utils/workspaceImport.ts/wrapped`, `INV:src/utils/workspaceImport.ts/raw-doc`, `INV:src/utils/workspaceImport.ts/raw-deck`, `INV:src/utils/workspaceImport.ts/wrapped-item`, `INV:src/utils/workspaceImport.ts/mixed` |
+| `C03-body` | Retired · 9 active successors | `C03-body/*` (5), `X01-rule/summary-position-panel`, `X01-rule/figure-alt-panel`, `X01-rule/footnote-panel`, `X01-rule/xref-missing-panel` |
+| `C04-offline` | Retired · 5 active successors | `C04-offline/*` (5) |
+| `C05-ci` | Retired · 7 active successors | 7 linked active cases in `INV:.github`, `INV:bun.lock`, `R02-T4`, `R02-T5`; verify using the named subject and reciprocal source inventory |
+| `C05-security` | Retired · 4 active successors | `C05-security/*` (1), `INV:metadata.json/permissions`, `INV:public/_headers/nosniff`, `INV:public/_headers/csp` |
+| `R01-F12` | Retired · 352 active successors | `R01-F12/*` (352) |
+| `R01-F13` | Retired · 152 active successors | `R01-F13/*` (152) |
+| `R01-F14` | Retired · 209 active successors | `R01-F14/*` (209) |
+| `R01-F13/EditorSidebarChrome` | Retired · 10 active successors | `R01-F13/EditorSidebarChrome/*` (10) |
+| `R01-F13/WorkspaceLaunchpadHeader` | Retired · 9 active successors | `R01-F13/WorkspaceLaunchpadHeader/*` (9) |
+| `R01-F13/WorkspaceHome` | Retired · 2 active successors | `R01-F13/WorkspaceHome/*` (2) |
+| `R01-F13/WorkspaceLibraryToolbar` | Retired · 4 active successors | `R01-F13/WorkspaceLibraryToolbar/*` (4) |
+| `R01-F13/WorkspaceLibraryTable` | Retired · 6 active successors | `R01-F13/WorkspaceLibraryTable/*` (6) |
+| `R01-F13/WorkspaceAssetsView` | Retired · 20 active successors | `R01-F13/WorkspaceAssetsView/*` (20) |
+| `R01-F13/DocumentAssetsPanel` | Retired · 10 active successors | `R01-F13/DocumentAssetsPanel/*` (10) |
+| `R01-F13/WorkbenchSidebar` | Retired · 24 active successors | `R01-F13/WorkbenchSidebar/*` (24) |
+| `R01-F13/WorkbenchRightSidebar` | Retired · 6 active successors | `R01-F13/WorkbenchRightSidebar/*` (6) |
+| `R01-F13/DocumentOutlineRail` | Retired · 4 active successors | `R01-F13/DocumentOutlineRail/*` (4) |
+| `R01-F13/PresentationOutlineRail` | Retired · 5 active successors | `R01-F13/PresentationOutlineRail/*` (5) |
+| `R01-F13/DocumentSectionPanels` | Retired · 9 active successors | `R01-F13/DocumentSectionPanels/*` (9) |
+| `R01-F13/DocumentExportPanel` | Retired · 6 active successors | `R01-F13/DocumentExportPanel/*` (6) |
+| `R01-F13/AssetInspectDialog` | Retired · 12 active successors | `R01-F13/AssetInspectDialog/*` (12) |
+| `R01-F13/AssetPickerPopover` | Retired · 6 active successors | `R01-F13/AssetPickerPopover/*` (6) |
+| `R01-F13/PreviewZoomBar` | Retired · 14 active successors | `R01-F13/PreviewZoomBar/*` (14) |
+
+### Baseline F12–F14 bindings
+
+F12 successors retain the original family plus the exact TSX location, current source/accessible locator, fixture, host and independently judged Compact, Desktop Density or WCAG criterion. The default desktop tier is a role-based planning choice. Adopt only the tier applicable to the role after review. A compact-only control has a source applicability case when the corresponding desktop host is absent. Both recorded prose dismissal branches and host-specific storage notices have their own source-bound cases.
+
+F13 maps each historical affected line to the current declaration and adjacent pair cases. Geometry comparisons require both named targets to be enabled and rendered in the same host/state. Invisible Launchpad FLIP mirrors map to their visible counterparts. The right-side Close/Pin branch is a source applicability case because compact Close and desktop Pin cannot render together.
+
+| Original cited path and line | Current source anchor | Adjacent pair cases |
+| --- | --- | --- |
+| `EditorSidebarChrome.tsx:42` | [42](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/EditorSidebarChrome.tsx#L42) | `R01-F13/EditorSidebarChrome/baseline-42-document-1`, `R01-F13/EditorSidebarChrome/baseline-42-deck-1` |
+| `EditorSidebarChrome.tsx:83` | [83](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/EditorSidebarChrome.tsx#L83) | `R01-F13/EditorSidebarChrome/baseline-83-document-1`, `R01-F13/EditorSidebarChrome/baseline-83-deck-1` |
+| `WorkspaceLaunchpadHeader.tsx:313` | [313](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceLaunchpadHeader.tsx#L313) | `R01-F13/WorkspaceLaunchpadHeader/baseline-313-workspace-1` |
+| `WorkspaceLaunchpadHeader.tsx:355` | [355](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceLaunchpadHeader.tsx#L355) | `R01-F13/WorkspaceLaunchpadHeader/baseline-355-workspace-1` |
+| `WorkspaceLaunchpadHeader.tsx:428` | [428](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceLaunchpadHeader.tsx#L428) | `R01-F13/WorkspaceLaunchpadHeader/baseline-428-workspace-1`, `R01-F13/WorkspaceLaunchpadHeader/baseline-428-workspace-2` |
+| `WorkspaceHome.tsx:732` | [732](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceHome.tsx#L732) | `R01-F13/WorkspaceHome/baseline-732-workspace-1` |
+| `WorkspaceLibraryToolbar.tsx:85` | [85](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceLibraryToolbar.tsx#L85) | `R01-F13/WorkspaceLibraryToolbar/baseline-85-workspace-1`, `R01-F13/WorkspaceLibraryToolbar/baseline-85-workspace-2` |
+| `WorkspaceLibraryTable.tsx:96` | [96](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceLibraryTable.tsx#L96) | `R01-F13/WorkspaceLibraryTable/baseline-96-workspace-1`, `R01-F13/WorkspaceLibraryTable/baseline-96-workspace-2`, `R01-F13/WorkspaceLibraryTable/baseline-96-workspace-3` |
+| `WorkspaceAssetsView.tsx:549` | [549](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceAssetsView.tsx#L549) | `R01-F13/WorkspaceAssetsView/baseline-549-workspace-1` |
+| `WorkspaceAssetsView.tsx:624` | [624](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceAssetsView.tsx#L624) | `R01-F13/WorkspaceAssetsView/baseline-624-workspace-1` |
+| `WorkspaceAssetsView.tsx:629` | [629](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceAssetsView.tsx#L629) | `R01-F13/WorkspaceAssetsView/baseline-629-workspace-1` |
+| `WorkspaceAssetsView.tsx:667` | [667](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceAssetsView.tsx#L667) | `R01-F13/WorkspaceAssetsView/baseline-667-workspace-1` |
+| `WorkspaceAssetsView.tsx:732` | [732](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceAssetsView.tsx#L732) | `R01-F13/WorkspaceAssetsView/baseline-732-workspace-1` |
+| `WorkspaceAssetsView.tsx:912` | [912](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceAssetsView.tsx#L912) | `R01-F13/WorkspaceAssetsView/baseline-912-workspace-1` |
+| `WorkspaceAssetsView.tsx:1110` | [1110](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceAssetsView.tsx#L1110) | `R01-F13/WorkspaceAssetsView/baseline-1110-workspace-1` |
+| `DocumentAssetsPanel.tsx:677` | [677](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentAssetsPanel.tsx#L677) | `R01-F13/DocumentAssetsPanel/baseline-677-document-1` |
+| `DocumentAssetsPanel.tsx:756` | [756](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentAssetsPanel.tsx#L756) | `R01-F13/DocumentAssetsPanel/baseline-756-document-1` |
+| `DocumentAssetsPanel.tsx:938` | [938](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentAssetsPanel.tsx#L938) | `R01-F13/DocumentAssetsPanel/baseline-938-document-1` |
+| `DocumentAssetsPanel.tsx:1056` | [1056](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentAssetsPanel.tsx#L1056) | `R01-F13/DocumentAssetsPanel/baseline-1056-document-1` |
+| `DocumentAssetsPanel.tsx:1224` | [1224](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentAssetsPanel.tsx#L1224) | `R01-F13/DocumentAssetsPanel/baseline-1224-document-1` |
+| `DocumentAssetsPanel.tsx:1407` | [1407](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentAssetsPanel.tsx#L1407) | `R01-F13/DocumentAssetsPanel/baseline-1407-document-1` |
+| `WorkbenchSidebar.tsx:434` | [452](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchSidebar.tsx#L452) | `R01-F13/WorkbenchSidebar/baseline-434-document-1`, `R01-F13/WorkbenchSidebar/baseline-434-deck-1` |
+| `WorkbenchSidebar.tsx:649` | [667](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchSidebar.tsx#L667) | `R01-F13/WorkbenchSidebar/baseline-649-document-1`, `R01-F13/WorkbenchSidebar/baseline-649-deck-1` |
+| `WorkbenchSidebar.tsx:994` | [1013](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchSidebar.tsx#L1013) | `R01-F13/WorkbenchSidebar/baseline-994-document-1`, `R01-F13/WorkbenchSidebar/baseline-994-deck-1` |
+| `WorkbenchRightSidebar.tsx:219` | [219](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchRightSidebar.tsx#L219) | `R01-F13/WorkbenchRightSidebar/baseline-219-document-1`, `R01-F13/WorkbenchRightSidebar/baseline-219-deck-2` |
+| `WorkbenchRightSidebar.tsx:353` | [353](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchRightSidebar.tsx#L353) | `R01-F13/WorkbenchRightSidebar/baseline-353-document-1`, `R01-F13/WorkbenchRightSidebar/baseline-353-deck-1` |
+| `DocumentOutlineRail.tsx:120` | [120](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentOutlineRail.tsx#L120) | `R01-F13/DocumentOutlineRail/baseline-120-document-1` |
+| `DocumentOutlineRail.tsx:145` | [145](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentOutlineRail.tsx#L145) | `R01-F13/DocumentOutlineRail/baseline-145-document-1` |
+| `DocumentOutlineRail.tsx:253` | [253](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentOutlineRail.tsx#L253) | `R01-F13/DocumentOutlineRail/baseline-253-document-1` |
+| `PresentationOutlineRail.tsx:125` | [125](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/PresentationOutlineRail.tsx#L125) | `R01-F13/PresentationOutlineRail/baseline-125-deck-1` |
+| `DocumentSectionPanels.tsx:919` | [919](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentSectionPanels.tsx#L919) | `R01-F13/DocumentSectionPanels/baseline-919-document-1`, `R01-F13/DocumentSectionPanels/baseline-919-document-2`, `R01-F13/DocumentSectionPanels/baseline-919-document-3`, `R01-F13/DocumentSectionPanels/baseline-919-document-4` |
+| `DocumentExportPanel.tsx:458` | [458](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentExportPanel.tsx#L458) | `R01-F13/DocumentExportPanel/baseline-458-document-1` |
+| `DocumentExportPanel.tsx:635` | [635](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentExportPanel.tsx#L635) | `R01-F13/DocumentExportPanel/baseline-635-document-1` |
+| `DocumentExportPanel.tsx:679` | [679](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentExportPanel.tsx#L679) | `R01-F13/DocumentExportPanel/baseline-679-document-1` |
+| `DocumentExportPanel.tsx:751` | [751](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentExportPanel.tsx#L751) | `R01-F13/DocumentExportPanel/baseline-751-document-1` |
+| `AssetInspectDialog.tsx:217` | [254](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/AssetInspectDialog.tsx#L254) | `R01-F13/AssetInspectDialog/baseline-217-document-1` |
+| `AssetInspectDialog.tsx:320` | [357](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/AssetInspectDialog.tsx#L357) | `R01-F13/AssetInspectDialog/baseline-320-workspace-1`, `R01-F13/AssetInspectDialog/baseline-320-document-1`, `R01-F13/AssetInspectDialog/baseline-320-workspace-2`, `R01-F13/AssetInspectDialog/baseline-320-document-2`, `R01-F13/AssetInspectDialog/baseline-320-workspace-3`, `R01-F13/AssetInspectDialog/baseline-320-document-3` |
+| `AssetPickerPopover.tsx:177` | [177](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/AssetPickerPopover.tsx#L177) | `R01-F13/AssetPickerPopover/baseline-177-document-1` |
+| `AssetPickerPopover.tsx:248` | [248](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/AssetPickerPopover.tsx#L248) | `R01-F13/AssetPickerPopover/baseline-248-document-1` |
+| `AssetPickerPopover.tsx:305` | [305](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/AssetPickerPopover.tsx#L305) | `R01-F13/AssetPickerPopover/baseline-305-document-1` |
+| `PreviewZoomBar.tsx:36` | [36](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/PreviewZoomBar.tsx#L36) | `R01-F13/PreviewZoomBar/baseline-36-document-1`, `R01-F13/PreviewZoomBar/baseline-36-deck-1`, `R01-F13/PreviewZoomBar/baseline-36-document-2`, `R01-F13/PreviewZoomBar/baseline-36-deck-2`, `R01-F13/PreviewZoomBar/baseline-36-document-3`, `R01-F13/PreviewZoomBar/baseline-36-deck-3` |
+
+F14 uses the current TSX class declaration and computing host for each distinct spacing, popover, corner-radius or elevation outcome. Nearby declarations are retained where the baseline cited a multi-line JSX expression. The CSS bindings for `.pw-lp-new`, `.pw-lp-outline`, `.pw-lp-quiet-btn` and the source `BAR_EDGE_GAP` are explicit. An inset boundary effect is judged by its boundary/contrast case.
+
+| Original F14 citation | Current source anchor |
+| --- | --- |
+| `DocumentOutlineRail.tsx:86` | [86](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentOutlineRail.tsx#L86) |
+| `DocumentOutlineRail.tsx:107` | [107](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentOutlineRail.tsx#L107) |
+| `DocumentOutlineRail.tsx:202` | [202](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentOutlineRail.tsx#L202) |
+| `PresentationOutlineRail.tsx:96` | [96](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/PresentationOutlineRail.tsx#L96) |
+| `PresentationOutlineRail.tsx:183` | [183](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/PresentationOutlineRail.tsx#L183) |
+| `WorkbenchSidebar.tsx:528` | [546](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchSidebar.tsx#L546) |
+| `WorkbenchSidebar.tsx:621` | [639](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchSidebar.tsx#L639) |
+| `WorkbenchSidebar.tsx:758` | [777](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchSidebar.tsx#L777) |
+| `WorkbenchSidebar.tsx:1075` | [1094](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchSidebar.tsx#L1094) |
+| `WorkbenchSidebar.tsx:1140` | [1159](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchSidebar.tsx#L1159) |
+| `WorkbenchSidebar.tsx:1223` | [1242](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchSidebar.tsx#L1242) |
+| `A4PreviewPane.tsx:235` | [235](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/A4PreviewPane.tsx#L235) |
+| `A4PreviewPane.tsx:331` | [331](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/A4PreviewPane.tsx#L331) |
+| `A4PreviewPane.tsx:342` | [342](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/A4PreviewPane.tsx#L342) |
+| `PresentationEditor.tsx:908` | [916](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/PresentationEditor.tsx#L916) |
+| `PresentationEditor.tsx:921` | [929](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/PresentationEditor.tsx#L929) |
+| `PresentationEditor.tsx:999` | [1007](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/PresentationEditor.tsx#L1007) |
+| `WorkspaceLaunchpadHeader.tsx:33` | [33](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspaceLaunchpadHeader.tsx#L33) |
+| `CompactSelectMenu.tsx:202` | [202](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/CompactSelectMenu.tsx#L202) |
+| `CompactSelectMenu.tsx:220` | [220](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/CompactSelectMenu.tsx#L220) |
+| `DocumentSectionPanels.tsx:1257` | [1257](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentSectionPanels.tsx#L1257) |
+| `WorkbenchRightSidebar.tsx:233` | [233](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchRightSidebar.tsx#L233) |
+| `WorkbenchRightSidebar.tsx:255` | [255](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchRightSidebar.tsx#L255) |
+| `WorkbenchRightSidebar.tsx:292` | [292](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchRightSidebar.tsx#L292) |
+| `WorkbenchRightSidebar.tsx:340` | [340](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchRightSidebar.tsx#L340) |
+| `WorkbenchRightSidebar.tsx:387-391` | [387](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkbenchRightSidebar.tsx#L387) |
+| `DocumentAssetsPanel.tsx:1508-1510` | [1508](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentAssetsPanel.tsx#L1508) |
+| `DocumentEditorOptions.tsx:92-141` | [92](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentEditorOptions.tsx#L92) |
+| `PreviewZoomBar.tsx:60` | [60](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/PreviewZoomBar.tsx#L60) |
+| `WorkspacePreviewRail.tsx:328` | [328](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspacePreviewRail.tsx#L328) |
+| `WorkspacePreviewRail.tsx:370` | [370](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/WorkspacePreviewRail.tsx#L370) |
+| `DocumentExportPanel.tsx:711` | [711](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/components/DocumentExportPanel.tsx#L711) |
+| `index.css:921` | [922](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/index.css#L922) |
+| `index.css:934` | [935](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/index.css#L935) |
+| `index.css:947` | [948](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/index.css#L948) |
+
+### Actual preflight emitter identity
+
+The product `PreflightIssue` carries message, source-standard tag and optional field, line and fix metadata. The engine has no independent persistent rule-ID field. Each `X01-rule/<case>-engine` planning ID binds to the immutable source emitter, tag and fixture target below. Distinguish separate branches sharing a tag, and distinguish the actual emitted tag from the governing clause. Cover length uses a single emitter with 12 independently defined field limits. The Document and Deck export gates and Press raster restriction remain separate cases.
+
+| X01 engine case suffix | Source emitter | Emitted standard | Target or fix branch |
+| --- | --- | --- | --- |
+| `cover-fit-title-engine` | [addCoverOverflowIssues L93](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L93) | E01 §5.5.5 | cov-title |
+| `cover-fit-panel-engine` | [addCoverOverflowIssues L100](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L100) | E01 §5.5.5 | cov-owner |
+| `page-overflow-engine` | [addPageOverflowIssues L122](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L122) | E01 §5.2 | body overflow page |
+| `title-engine` | [runDocumentPreflight L184](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L184) | E01 §5.1.3 | cov-title |
+| `identifier-engine` | [runDocumentPreflight L190](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L190) | E01 §5.1.3 | cov-id |
+| `version-engine` | [runDocumentPreflight L196](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L196) | E02 §5.1 | cov-version |
+| `status-engine` | [runDocumentPreflight L203](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L203) | C02 §5.4.1 | cov-status-trigger |
+| `approved-version-engine` | [runDocumentPreflight L213](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L213) | C02 §5.4.1 | cov-version |
+| `category-engine` | [runDocumentPreflight L220](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L220) | E01 §5.1.3 | cov-category |
+| `issue-date-engine` | [runDocumentPreflight L226](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L226) | C04 §5.2 | cov-date |
+| `review-date-engine` | [runDocumentPreflight L234](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L234) | C04 §5.2 | cov-next-review |
+| `review-order-engine` | [runDocumentPreflight L240](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L240) | C04 §5.2 | cov-next-review |
+| `classification-engine` | [runDocumentPreflight L248](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L248) | E01 §5.1.3 | cov-classification |
+| `owner-engine` | [runDocumentPreflight L254](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L254) | E01 §5.1.3 | cov-owner |
+| `approver-engine` | [runDocumentPreflight L260](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L260) | E01 §5.1.3 | cov-approver |
+| `empty-chapter-engine` | [runDocumentPreflight L267](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L267) | E01 §5.1.3 | Cover check |
+| `recipient-field-engine` | [runDocumentPreflight L276](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L276) | E01 §5.1.4 | Distribution List check |
+| `missing-revision-engine` | [runDocumentPreflight L286](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L286) | E01 §5.1.4 / E05 §5.8 | Revision History check |
+| `revision-field-engine` | [runDocumentPreflight L300](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L300) | E01 §5.1.4 | Revision History check |
+| `revision-version-engine` | [runDocumentPreflight L306](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L306) | E01 §5.1.4 | Revision History check |
+| `revision-top-version-engine` | [runDocumentPreflight L312](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L312) | E01 §5.1.4 | Revision History check |
+| `revision-date-engine` | [runDocumentPreflight L318](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L318) | C04 §5.2 | Revision History check |
+| `revision-type-engine` | [runDocumentPreflight L324](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L324) | E01 §5.1.4 | Revision History check |
+| `table-source-engine` | [runDocumentPreflight / finalizeTableCheck L356](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L356) | E05 §5.5 | Fix · insert-table-source · insert-table-source |
+| `table-portrait-engine` | [runDocumentPreflight / finalizeTableCheck L373](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L373) | E05 §5.4.8 | table line |
+| `table-landscape-engine` | [runDocumentPreflight / finalizeTableCheck L381](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L381) | E05 §5.4.8 | table line |
+| `chapter-h1-engine` | [runDocumentPreflight L407](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L407) | E05 §5.2.2 | Fix · demote-h1 · demote-h1 |
+| `summary-position-engine` | [runDocumentPreflight L416](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L416) | E05 §5.8 | prose line |
+| `table-empty-header-engine` | [runDocumentPreflight L449](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L449) | E05 §5.5 | header line/column |
+| `table-empty-cell-engine` | [runDocumentPreflight L458](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L458) | E05 §5.5 | data line/row/column |
+| `figure-count-engine` | [runDocumentPreflight L471](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L471) | E05 §5.6.3 | figure line |
+| `figure-alt-engine` | [runDocumentPreflight L482](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L482) | E05 §5.6.1 | figure line |
+| `figure-missing-engine` | [runDocumentPreflight L489](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L489) | E05 §5.6.2 | figure line |
+| `figure-remote-engine` | [runDocumentPreflight L495](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L495) | E05 §5.6.2 | figure line |
+| `figure-format-engine` | [runDocumentPreflight L501](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L501) | E05 §5.6.2 | figure line |
+| `figure-uri-engine` | [runDocumentPreflight L507](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L507) | E05 §5.6.2 | figure line |
+| `figure-svg-engine` | [runDocumentPreflight L519](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L519) | E05 §5.6.4 | Fix · sanitize-svg when repairable · sanitize-svg (repairable branch) |
+| `footnote-engine` | [runDocumentPreflight L532](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L532) | E05 §5.7.1 | footnote line |
+| `xref-missing-engine` | [runDocumentPreflight L546](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L546) | E05 §5.7.2 | reference line |
+| `xref-duplicate-engine` | [runDocumentPreflight L556](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L556) | E05 §5.7.2 | duplicate line |
+| `xref-reserved-engine` | [runDocumentPreflight L566](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L566) | E05 §5.7.2 | reserved line |
+| `signoff-engine` | [runDocumentPreflight L579](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L579) | E05 §5.8 | sign-off line |
+| `deck-headline-engine` | [runPresentationPreflight L610](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L610) | E04 §5.2.1 | Headline |
+| `deck-lines-engine` | [runPresentationPreflight L617](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L617) | E04 §5.2.3 | Body |
+| `deck-attribution-engine` | [runPresentationPreflight L623](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L623) | E04 §5.2.4 | Footer attribution |
+| `deck-fit-engine` | [addSlideOverflowIssues L655](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/preflight.ts#L655) | E04 §5.2.3 | overflow slide |
+| `waiver-id-engine` | [getWaiverIssues L131](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L131) | E02 §5.3.5 | cov-waiver-id |
+| `waiver-date-engine` | [getWaiverIssues L138](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L138) | E02 §5.3.5 | cov-waiver-expiry |
+| `waiver-expired-engine` | [getWaiverIssues L144](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L144) | E02 §5.3.5 | cov-waiver-expiry |
+| `length-title-engine` | [getCoverLengthIssues L108](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L108) | E01 §5.5.4 | cov-title |
+| `length-subtitle-engine` | [getCoverLengthIssues L108](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L108) | E01 §5.5.4 | cov-subtitle |
+| `length-id-engine` | [getCoverLengthIssues L108](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L108) | E01 §5.5.4 | cov-id |
+| `length-version-engine` | [getCoverLengthIssues L108](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L108) | E01 §5.5.4 | cov-version |
+| `length-category-engine` | [getCoverLengthIssues L108](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L108) | E01 §5.5.4 | cov-category |
+| `length-date-engine` | [getCoverLengthIssues L108](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L108) | E01 §5.5.4 | cov-date |
+| `length-next-review-engine` | [getCoverLengthIssues L108](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L108) | E01 §5.5.4 | cov-next-review |
+| `length-owner-engine` | [getCoverLengthIssues L108](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L108) | E01 §5.5.4 | cov-owner |
+| `length-approver-engine` | [getCoverLengthIssues L108](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L108) | E01 §5.5.4 | cov-approver |
+| `length-classification-engine` | [getCoverLengthIssues L108](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L108) | E01 §5.5.4 | cov-classification |
+| `length-waiver-id-engine` | [getCoverLengthIssues L108](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L108) | E01 §5.5.4 | cov-waiver-id |
+| `length-waiver-expiry-engine` | [getCoverLengthIssues L108](https://github.com/Irvantri-Standards/standards-pageworks/blob/4551085e5c94ce68482ff4dab4ab11a4b2d6e97d/src/utils/coverFields.ts#L108) | E01 §5.5.4 | cov-waiver-expiry |
+
+### Proposed scope decisions for Owner review
+
+All 56 candidate path exclusions remain proposed. This table presents each R2 path individually. The historical branch inventory is still 226 paths. Main gained ADR 0025 through #169/PR #170 after the Stage 3 initial check. Its scope decision belongs to the refreshed inventory if main becomes the chosen inspection subject.
+
+| R2 path | Proposed reason and retained evidence |
+| --- | --- |
+| `.agents/skills/add-normative-rule/SKILL.md` | Authoring skill procedure. Keep the applicable procedure as a policy input; product runtime scope is separate. |
+| `.agents/skills/ai-studio-pr-handoff/SKILL.md` | Authoring skill procedure. Keep the applicable procedure as a policy input; product runtime scope is separate. |
+| `.agents/skills/inspection-report/SKILL.md` | Authoring skill procedure. Keep the applicable procedure as a policy input; product runtime scope is separate. |
+| `.agents/skills/sync-standards-tokens/SKILL.md` | Authoring skill procedure. Keep the applicable procedure as a policy input; product runtime scope is separate. |
+| `.agents/skills/verify-print-and-deploy/SKILL.md` | Authoring skill procedure. Keep the applicable procedure as a policy input; product runtime scope is separate. |
+| `.claude/skills/add-normative-rule/SKILL.md` | Mirror of the corresponding authoring skill. Keep source/mirror consistency under the sync-skills case. |
+| `.claude/skills/ai-studio-pr-handoff/SKILL.md` | Mirror of the corresponding authoring skill. Keep source/mirror consistency under the sync-skills case. |
+| `.claude/skills/inspection-report/SKILL.md` | Mirror of the corresponding authoring skill. Keep source/mirror consistency under the sync-skills case. |
+| `.claude/skills/sync-standards-tokens/SKILL.md` | Mirror of the corresponding authoring skill. Keep source/mirror consistency under the sync-skills case. |
+| `.claude/skills/verify-print-and-deploy/SKILL.md` | Mirror of the corresponding authoring skill. Keep source/mirror consistency under the sync-skills case. |
+| `.github/ISSUE_TEMPLATE/config.yml` | PR/issue intake template, outside product runtime. Retain template requirements in governance review. |
+| `.github/ISSUE_TEMPLATE/task.md` | PR/issue intake template, outside product runtime. Retain template requirements in governance review. |
+| `.github/pull_request_template.md` | PR/issue intake template, outside product runtime. Retain template requirements in governance review. |
+| `docs/adr/0001-upstream-first-token-vendoring.md` | Governance decision '0001. Upstream-First Design Token Vendoring (`REC-A04-031`)'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0002-build-info-deploy-gate.md` | Governance decision '0002. Zero-Secret Cloudflare Deploy-Ready Gate via `dist/build-info.json`'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0003-single-playbook-shims-symlinked-skills.md` | Governance decision '0003. Single Canonical Playbook (`AGENTS.md`) + Thin Platform Shims & Symlinked Repo Skills'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0004-strict-ts-static-gate-pure-utils.md` | Governance decision '0004. Strict TypeScript, Deterministic Static Gate & Pure `src/utils/` Separation'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0005-print-dom-invariant-lazy-modules.md` | Governance decision '0005. Scoped Print DOM Invariant & Lazy-Loaded Heavy Modules'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0006-diagram-svg-reserialization.md` | Governance decision '0006. Diagram SVG Safety by Re-Serialization; Styling Preset Stays Optional'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0007-tpl-e01-06-master-in-house-pagination.md` | Governance decision '0007. Formal Document Output Follows the TPL-E01-06 Master; In-House Pagination'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0008-measured-flowing-pagination.md` | Governance decision '0008. Measured Flowing Pagination for Formal Documents'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0009-offline-pwa-fonts-tokens-press-geometry.md` | Governance decision '0009. Offline-First PWA, Self-Hosted Noto Fonts, Single-Source Tokens & Press Proof Geometry'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0010-asset-id-figure-references.md` | Governance decision '0010. Compact `asset:<id>` Figure References Backed by `FormalDocumentDraft.assets`'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0011-adopt-development-standard-v2.md` | Governance decision '0011. Adopt the Multi-Platform AI-Assisted Development Standard v2'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0012-allow-window-open.md` | Governance decision '0012. Allow `window.open`'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0013-mirror-skills-without-symlink.md` | Governance decision '0013. Mirror repo skills into `.claude/skills/` instead of a symlink'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0014-committed-wrangler-config-and-previews.md` | Governance decision '0014. Committed Wrangler config and PR Previews'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0015-manual-rollback.md` | Governance decision '0015. Manual rollback, automatic regression issue'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0016-single-owner-identity.md` | Governance decision '0016. Stay on Tier 1: one owner identity for agents and the Owner'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0017-keep-existing-platform-credentials.md` | Governance decision '0017. Keep existing platform credentials'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0018-adopt-series-g-h-standards.md` | Governance decision '0018. Adopt Standards Design Series G and H (v1.0.0)'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0019-adopt-series-g-h-v2.md` | Governance decision '0019. Adopt Standards Design Series G and H v2.0.0; agents still never merge or roll back'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0020-agents-merge-on-authorization.md` | Governance decision '0020. Agents merge on Owner Authorization'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0021-gemini-task-and-per-platform-instructions.md` | Governance decision '0021. Gemini Task replaces Gemini Web; per-platform instructions for chat platforms'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0022-nomenclature-standardization.md` | Governance decision '0022. Standardize product UI nomenclature around the Folio/Figure model and C03 §5.1.2 sentence case'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0023-standardize-inspection-audit-review.md` | Governance decision '0023. Standardize inspection, audit, and review across Irvantri Standards products'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/0024-reusable-inspection-framework-pilots.md` | Governance decision '0024. Pilot a reusable inspection planning and coverage framework before upstream standardisation'. Retain applicable decision as a pinned input; proposed product-execution omission. |
+| `docs/adr/README.md` | ADR index serves decision discovery; linked decisions remain available as criteria and scope sources. |
+
+Additional case-level proposals need explicit disposition before freeze.
+
+| Candidate omission | Binding and reason |
+| --- | --- |
+| Standalone CommandPaletteDialog runtime traversal | `INV:src/components/CommandPaletteDialog.tsx/runtime-reachability` and `R01-O07/palette-import`. No mounted instance was found in the pinned App graph. Execute the source binding and the actual inline Omnisearch cases. Protected source remains in inventory. |
+| Standalone DocumentSectionChecks runtime traversal | `INV:src/components/DocumentSectionChecks.tsx/runtime-reachability` and `R01-O07/section-checks-import`. Check the live WorkbenchPreflightPanel and editor inline notices instead of an unmounted component. |
+| Compact joint right sidebar Close/Pin touch pair | `R01-F13/WorkbenchRightSidebar/baseline-353-*`. Both editor hosts share a mutually exclusive JSX branch. The source-only predicate and separate 1023/1024 cases remain applicable. |
+| Deck custom-range and Press output | Deck export exposes whole-deck Digital 16:9. Document carries Full/Section/Page scope and Approved-only Commercial Press. Existing Deck checks remain in X03. |
+| Low-level repeated controls | Use one seeded repeated row per implementation, except where first/last, usage count, selection, hidden action or placement changes reachability. |
+| Additional native browser/OS/text-scaling contexts | Owner to declare the supported browser policy. An applicable context with unavailable prerequisites is a blocker at execution, not an exclusion or applicability decision. |

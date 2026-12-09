@@ -4,10 +4,10 @@ Input: frozen JSON ledger + plan; exact schema revision and digest. Output is a 
 
 | Run row | Subject | Context | Disposition |
 | --- | --- | --- | --- |
-| R02-T1:a | T1 token-aware-spacing | technical | Pending (not executed) |
-| S02-sticky:a | input#library-search native text viewport | ui | Pending (not executed) |
-| S05-focus:a | AssetInspectDialog | ui | Pending (not executed) |
-| X02-digital:a | Digital export PDF | publication | Pending (not executed) |
+| R02-T1:a | check-static.mjs · SPACE_TOKEN_UTIL_RE / DEFINED_SPACE_TOKENS | technical | Pending (not executed) |
+| S02-sticky/search-479:a | Workspace Topbar · #library-search | ui | Pending (not executed) |
+| S05-focus/tab-workspace:a | Workspace · Figures Inspect | ui | Pending (not executed) |
+| X02-digital/geometry:a | Digital A4 · #btn-print-digital-pdf | publication | Pending (not executed) |
 
 ## Metrics
 
@@ -29,3 +29,25 @@ Planning definitions identify the base tree and a historical branch observation 
 ### Remaining semantic gates (FR-167-05 / FR-167-07)
 
 Verify actual build dependency flags against criterion/method (including technical deployment and generated outputs); a source-only classification must not suppress required provenance. Validate exact manifest SHA/URL parity and executed fixture IDs/bytes against frozen pins, immutable-commit permalink and actual SHA, SHA-256 retrieval, and access/authorization; a syntactically valid digest is not authenticated evidence. Reject example-only or placeholder roles, tool values, approvals and references at freeze; enforce independent roles, approved high-criticality exclusions and reviewed exclusions, no unresolved definitions, and frozen applicability. Check correction linkage and actual previous revision digest. Semantic checker and renderer implementation require separately scoped tooling work; no executable tooling is committed here.
+
+### Stage 3 interface for Workstream C
+
+The following are proposed semantic acceptance tests against the existing serialized fields. The schema version and JSON Schema are unchanged. Coordinate any future field for structured lineage, context identity, approval lookup or claim tracking with Workstream C before implementation. The planning map documents retired-to-active relationships. Only the resolved active definition and its pinned execution context belong in the frozen denominator.
+
+| Semantic check | Positive control | Negative control and expected result |
+| --- | --- | --- |
+| Unique identity and reciprocity | Two records with distinct row IDs and reciprocal links | Duplicate run-row, group or fixture ID, unknown definition, broken inventory reverse link, or excluded inventory linked as in-scope. Reject with offending paths and IDs. |
+| Exact definitions and lineage | Retired seed remains in the catalog, with one or more active replacements | Reject deleted or reused stable IDs, unresolved or retired definitions in a frozen run, successor cycles, absent active leaf and embedded definition digest mismatch. |
+| Fixture identity | Fixture ID, resolved reference and actual SHA-256 match the frozen variant and method | Reject duplicate or unknown ID, wrong variant, unequal content digest or false fixture claim. Source-only inputs use an immutable source corpus. |
+| Source and build binding | Manifest resolves to the inspected source, approved URL and pinned SHA | Reject mismatch even if SHA syntax is valid. Reject an unpinned URL or evidence tied to another build. Source-only tests do not require a browser URL. |
+| Rule binding | Case resolves source emitter, expected target/context and actual emitted tag | Reject a tag-only mapping when multiple emitters share it, such as blank header and blank data cells. Report normative clause separately. |
+| Real timestamps | Parse an actual ISO/RFC 3339 instant with a valid offset and compare it to the frozen/attested sequence | Reject calendar-invalid timestamps even if the pattern matches, or execution that predates its pinned build or falls outside the approved scope revision when chronology applies. |
+| Correction lineage | Revision 2 points to the immediately preceding immutable digest in the same run with required approval | Reject revision 1 with a predecessor, missing/wrong run, future revision, cycle, fork as current predecessor or mismatched digest. |
+| Approval and evidence | Named independent roles, exact scope/exclusion approval and reviewer retrieval of an immutable sanitized artifact | Reject placeholder, unrelated or superseded approval, unauthorized exclusion, inaccessible reference, mismatched digest or unverified evidence used for Pass/Fail. |
+| Applicability | Immutable scope lists each host/criterion tuple once, plus owner-approved limitations | Reject duplicate semantic contexts under fresh row IDs and N/A used for Pending/Blocked. For exclusive Close/Pin branches, source applicability needs no joint target measurement. |
+| Denominator and projection | For P=2, F=1, B=1, U=2 and N=1, applicable denominator 6, completeness 3/6 and executed pass rate 2/3 | Reject counting retired parents, fixture-only controls, discovery snapshots, or excluded inventory as executed coverage. Report N/A for zero denominators and preserve raw counts. |
+| Deterministic view | Same frozen input produces byte-identical sorted and escaped Markdown | Reject order from arbitrary map iteration. Keep criterion pins and never convert CI browser skip or discovery into an inspection Pass. |
+
+Fixture families remain in the plan. Each execution pin needs exact bytes or an immutable source plus declared variant and context, including matching synthetic asset IDs. If an existing deterministic test executes several independent assertions, retain one run log with source-line attribution for each case. If a failure aborts later assertions, later cases remain unexecuted until separately exercised. A single artifact can support several distinct assertions when each is traceable. Freeze a single context where parallel source, baseline and rendered paths identify the same assertion.
+
+Stage 3 checked Git path and backlink integrity and demonstrated structural validation on selected invalid and structurally valid negative controls. Workstream C owns the implementation and tests of these semantic requirements.
