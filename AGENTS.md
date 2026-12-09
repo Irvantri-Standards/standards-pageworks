@@ -64,6 +64,7 @@ Canonical names: `Product` or `Product (Surface)` only (`G01 §5.2.5`); no model
 | --- | --- | --- | --- | --- |
 | Antigravity | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local `npm run check`, PRs, Cloudflare MCP diagnostics | Usage-limit fallback | `2026-12-05` |
 | Claude (Code / Web) | `CLAUDE.md` → `@AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local `npm run check`, PRs | Usage-limit fallback | `2026-12-08` |
+| Codex | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — T3 Code harness; local `npm run check` (Node 26; pinned `bun@1.4.5` unavailable) and GitHub PRs | Standalone implementation and review fallback | `2026-12-09` |
 | Codex (Multica) | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — Multica local runtime; repository checks and PR workflow subject to assigned role and Owner authorization | Workspace coordination and specialist execution | `2026-12-08` |
 | ChatGPT (Codex / Work / Web) | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local/cloud `npm run check`, PRs | Standalone platform & usage-limit fallback | `2026-12-08` |
 | GitHub Copilot | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local/cloud `npm run check`, PRs | Standalone platform & usage-limit fallback | `2026-12-08` |
