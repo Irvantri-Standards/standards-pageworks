@@ -1,0 +1,346 @@
+{
+  "kind": "run",
+  "schemaVersion": "0.1.0-pilot",
+  "runId": "EXAMPLE-ONLY-PAGEWORKS",
+  "revision": 1,
+  "exampleOnly": true,
+  "activity": "Inspection",
+  "subjectProfile": "Repository-Backed",
+  "scopeMode": "targeted",
+  "state": "draft",
+  "planRef": "plan-template.md (example; not approved)",
+  "definitionRef": "coverage-definitions.json, post-sync planning catalog; illustrative, not frozen",
+  "pins": {
+    "subjectRef": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+    "criteriaRef": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b"
+  },
+  "roles": {
+    "inspector": "TBD — execution assignment",
+    "reviewer": "TBD — independent assignment",
+    "approver": "Hary Irfantri (Repository Owner)"
+  },
+  "rows": [
+    {
+      "id": "R02-T1:a",
+      "definition": {
+        "id": "R02-T1",
+        "group": "R02",
+        "inventory": [
+          "file:scripts/check-static.mjs"
+        ],
+        "subject": "check-static.mjs · SPACE_TOKEN_UTIL_RE / DEFINED_SPACE_TOKENS",
+        "state": "Run scoped static check on pinned checkout; inspect each token-aware spacing check count.",
+        "criterion": {
+          "source": "scripts/check-static.mjs",
+          "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+          "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+          "clause": "named T1 check",
+          "kind": "subject-local",
+          "expectation": "Zero unresolved spacing utility tokens; actual executed output."
+        },
+        "method": "actual command and CI run logs",
+        "fixtureIds": [],
+        "contextKind": "technical",
+        "criticality": "high",
+        "trace": {
+          "findingIds": [],
+          "checkIds": [
+            "T1"
+          ]
+        },
+        "lifecycle": "active",
+        "mandatory": true,
+        "requiresBuild": false
+      },
+      "disposition": "Pending",
+      "context": {
+        "path": "scripts/check-static.mjs",
+        "symbol": "T1",
+        "environment": "Illustrative environment; not executed",
+        "tool": "node",
+        "version": "TBD"
+      }
+    },
+    {
+      "id": "S02-sticky/search-479:a",
+      "definition": {
+        "id": "S02-sticky/search-479",
+        "group": "S02",
+        "inventory": [
+          "file:src/components/WorkspaceLaunchpadHeader.tsx",
+          "file:src/utils/launchpadMorph.ts"
+        ],
+        "subject": "Workspace Topbar · #library-search",
+        "state": "Scroll #main-workspace to sticky endpoint at 479×640.",
+        "criterion": {
+          "source": "D02",
+          "version": "v2.1.0",
+          "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+          "clause": "5.1.2",
+          "kind": "normative",
+          "expectation": "Placeholder text fits native text viewport after padding/decorations; capture actual text and ancestor bounds."
+        },
+        "method": "Browser DOM and interaction trace on manifest-pinned build",
+        "fixtureIds": [
+          "populated"
+        ],
+        "contextKind": "ui",
+        "criticality": "high",
+        "trace": {
+          "findingIds": [
+            "PW-INSP-20261207-F02"
+          ],
+          "checkIds": [
+            "T4"
+          ]
+        },
+        "lifecycle": "active",
+        "mandatory": true,
+        "requiresBuild": true
+      },
+      "disposition": "Pending",
+      "context": {
+        "route": "/",
+        "locator": "#library-search",
+        "host": "Workspace",
+        "state": "collapsed",
+        "browser": "TBD at freeze",
+        "os": "TBD at freeze",
+        "viewport": {
+          "width": 479,
+          "height": 640
+        },
+        "theme": "light",
+        "input": "keyboard",
+        "scale": "100%"
+      }
+    },
+    {
+      "id": "S05-focus/tab-workspace:a",
+      "definition": {
+        "id": "S05-focus/tab-workspace",
+        "group": "S05",
+        "inventory": [
+          "file:src/components/WorkspaceAssetsView.tsx",
+          "file:src/components/AssetInspectDialog.tsx"
+        ],
+        "subject": "Workspace · Figures Inspect",
+        "state": "open, cycle forward at 390×844 in Dark; corroborate at 1440×900 if container differs.",
+        "criterion": {
+          "source": "D03",
+          "version": "v2.2.0",
+          "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+          "clause": "5.6.1",
+          "kind": "normative",
+          "expectation": "Tab wraps within the dialog."
+        },
+        "method": "Browser DOM and interaction trace on manifest-pinned build",
+        "fixtureIds": [
+          "figures"
+        ],
+        "contextKind": "ui",
+        "criticality": "high",
+        "trace": {
+          "findingIds": [
+            "PW-INSP-20261207-F10"
+          ],
+          "checkIds": []
+        },
+        "lifecycle": "active",
+        "mandatory": true,
+        "requiresBuild": true
+      },
+      "disposition": "Pending",
+      "context": {
+        "route": "/",
+        "locator": "#pw-asset-inspect-dialog",
+        "host": "Workspace",
+        "state": "Open, cycle forward",
+        "browser": "TBD at freeze",
+        "os": "TBD at freeze",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "dark",
+        "input": "keyboard",
+        "scale": "100%"
+      }
+    },
+    {
+      "id": "X02-digital/geometry:a",
+      "definition": {
+        "id": "X02-digital/geometry",
+        "group": "X02",
+        "inventory": [
+          "file:src/components/DocumentExportPanel.tsx",
+          "file:src/utils/exportFiles.ts",
+          "file:src/components/A4PageFrame.tsx"
+        ],
+        "subject": "Digital A4 · #btn-print-digital-pdf",
+        "state": "Clean Approved fixture, whole output; capture printed PDF.",
+        "criterion": {
+          "source": "E01",
+          "version": "v2.7.1",
+          "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+          "clause": "5.4.5",
+          "kind": "normative",
+          "expectation": "Every MediaBox is 210×297 mm within ±0.5 mm."
+        },
+        "method": "Measure the named preview or captured output, record artifact and tool version",
+        "fixtureIds": [
+          "document"
+        ],
+        "contextKind": "publication",
+        "criticality": "high",
+        "trace": {
+          "findingIds": [],
+          "checkIds": []
+        },
+        "lifecycle": "active",
+        "mandatory": true,
+        "requiresBuild": true
+      },
+      "disposition": "Pending",
+      "context": {
+        "artifact": "Synthetic A4 PDF example",
+        "edition": "Digital",
+        "pageOrSlide": "1",
+        "format": "PDF",
+        "measurementTool": "TBD"
+      }
+    }
+  ],
+  "exclusions": [],
+  "inventory": [
+    {
+      "id": "file:scripts/check-static.mjs",
+      "subject": "scripts/check-static.mjs",
+      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:scripts/check-static.mjs@c5b5c186d81227f43885278d8fdf14c2f8d8698b",
+      "group": "R02",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "R02-T1:a"
+      ]
+    },
+    {
+      "id": "file:src/components/WorkspaceLaunchpadHeader.tsx",
+      "subject": "src/components/WorkspaceLaunchpadHeader.tsx",
+      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/components/WorkspaceLaunchpadHeader.tsx@2617b96adb5d3ab7d251ec9d4fce73bada71dabf",
+      "group": "S02",
+      "protection": {
+        "protected": true,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "S02-sticky/search-479:a"
+      ]
+    },
+    {
+      "id": "file:src/utils/launchpadMorph.ts",
+      "subject": "src/utils/launchpadMorph.ts",
+      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/utils/launchpadMorph.ts@a94856d64fcf3cfa94574a8e7bcbec8f3cf7eb1b",
+      "group": "S02",
+      "protection": {
+        "protected": true,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "S02-sticky/search-479:a"
+      ]
+    },
+    {
+      "id": "file:src/components/WorkspaceAssetsView.tsx",
+      "subject": "src/components/WorkspaceAssetsView.tsx",
+      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/components/WorkspaceAssetsView.tsx@2e5092f21e066cb2c56349c86cd8ac52a067bd45",
+      "group": "S05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "S05-focus/tab-workspace:a"
+      ]
+    },
+    {
+      "id": "file:src/components/AssetInspectDialog.tsx",
+      "subject": "src/components/AssetInspectDialog.tsx",
+      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/components/AssetInspectDialog.tsx@3c14ea061d2abb741aee8a3636af3be81b03291a",
+      "group": "S05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "S05-focus/tab-workspace:a"
+      ]
+    },
+    {
+      "id": "file:src/components/DocumentExportPanel.tsx",
+      "subject": "src/components/DocumentExportPanel.tsx",
+      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/components/DocumentExportPanel.tsx@bcd9fbc775462257c19cf65a315786c877212cd3",
+      "group": "X02",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "X02-digital/geometry:a"
+      ]
+    },
+    {
+      "id": "file:src/utils/exportFiles.ts",
+      "subject": "src/utils/exportFiles.ts",
+      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/utils/exportFiles.ts@c0cd2049d4daa735a051d1eada7968656ebd7bc1",
+      "group": "C02",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "X02-digital/geometry:a"
+      ]
+    },
+    {
+      "id": "file:src/components/A4PageFrame.tsx",
+      "subject": "src/components/A4PageFrame.tsx",
+      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/components/A4PageFrame.tsx@6436eef9c94ca8123e82182ac1594182075ce2bb",
+      "group": "D04",
+      "protection": {
+        "protected": false,
+        "finalized": true,
+        "changeRisk": "R1"
+      },
+      "scope": "in",
+      "rationale": "Illustrative targeted scope; not approved/frozen.",
+      "rowIds": [
+        "X02-digital/geometry:a"
+      ]
+    }
+  ],
+  "fixturePins": []
+}
