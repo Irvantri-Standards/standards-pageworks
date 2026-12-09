@@ -1,11 +1,12 @@
 import subprocess
 import unittest
 
+from test_structural import frozen
+
 from inspection_core import (
     MAX_BYTES, Failure, canonical, check_local_refs, digest, ledger_digest, runtime, strict_json,
     time_key,
 )
-from test_structural import frozen
 
 
 NODE = r"""
