@@ -12,7 +12,19 @@
 - Acyclic graph, deliberate report/final, scope/approval and result/candidate cycles, domain separation, scope isolation and final self-field exclusion: 10/10. This is a contract dependency control, not proof of real material authenticity or an implemented resolver.
 - npm run check: exit 0, typecheck, 207/207 tests, production build and static checks PASS on existing dependencies. No package installation/pin change. Required remote verify/e2e are not run until an authorized PR push; docs-only E2E early exit is not browser/PDF inspection.
 
-Schema SHA-256 for this candidate file: 9a517463fc9932e792019d48926e03ada3a891d79c33973ea271c20cc88d055d (exact file bytes, not a canonical JSON hash). Pageworks example exact bytes SHA-256 4bf91fa0fa6699eb6a432047d94108f418d4a952e09c975d8a3ba974d8253de3; publication f25fdde48f1256e2c875e639fa02e9d4afa56351002281aed9288f8fcf281ac0. Independent review must confirm final Git blob identities and hashes at exact submitted head; never hash this note into itself.
+Schema SHA-256 for this candidate file: 192139a8128d24fa2e4e5fddf428eb84a75f198f4b6cac6ee3e06fa309558c45 (exact file bytes, not a canonical JSON hash). Pageworks example exact bytes SHA-256 4bf91fa0fa6699eb6a432047d94108f418d4a952e09c975d8a3ba974d8253de3; publication f25fdde48f1256e2c875e639fa02e9d4afa56351002281aed9288f8fcf281ac0. Independent review must confirm final Git blob identities and hashes at exact submitted head; never hash this note into itself.
+
+## PR 177 independent review corrections
+
+The [Gemini (Task) independent review](https://github.com/Irvantri-Standards/standards-pageworks/pull/177#issuecomment-7542048962) at f29dfc9aea34f477ab457b7f100fb57b77874f38 recommended Changes Required. Its independent reproduction confirmed historical/successor 26+4, 32 extra structural controls, portable support, six lifecycle/correction shapes, seven canonical vectors and ten digest controls; exact-head verify/e2e/Workers Builds succeeded. That review is not acceptance of this revised head.
+
+FR-177-02: Draft now structurally forbids scopeDigest, approvalRef, frozenRef and correctionOf, execution attempts and Pass/Fail/Blocked. Ordinary drafts allow proposed Pending/N/A with zero attempts; exampleOnly=true requires draft, Pending-only, zero attempts. Existing revision rules mean draft is revision 1; corrective working snapshots use frozen mode with verified history. The saved examples remain unchanged.
+
+FR-177-03: Removed result-v1 from attestation targetType and added explicit schema bindings for every decision: freeze/scope-change/override/exclusion/applicability -> freeze-v1; attempt-selection/attempt-correction/finding-closure/waiver/accepted-risk/protected-authorization -> decision-v1; candidate-review/candidate-approval/report-review -> candidate-v1. No digest projection algorithm or trust rule changed.
+
+Actual author rerun: 71/71 review regression controls PASS; historical/successor 26+4, 32 additional structure controls, portable support, six lifecycle shapes, seven cross-runtime canonical vectors and ten dependency controls still PASS. npm run check exit 0 (207 tests, typecheck/build/static).
+
+The corpus reproduces reviewer probes A/B/C as structurally accepted at f29dfc9, then asserts rejection on the revised schema; it also tests ordinary draft Pending/N/A positives, example N/A and executed draft negatives, each forbidden baseline field, non-draft example negatives and all 14 decisions against all four old target types (14 valid/42 invalid matrix cases). This is author-side remediation evidence; targeted independent re-review at the new exact head remains required. FR-177-01 platform registration/attribution remains open and is handled separately from #176; no AGENTS/ADR edits here. Nonblocking semantic observations remain #171 acceptance requirements.
 
 ## Execution environment and dependency provenance
 
@@ -295,6 +307,51 @@ changed=frozen(True,True);changed['scopeRevision']=2;changed['scopeChange']={'pr
 for pointer in ['/reportRef','/correctionOf/changes']:
  bad=clone(second);bad['correctionOf']['changes'][0]['pointer']=pointer;assert not V.is_valid(bad)
 print('Finalized/correction/scope-change shape controls=6/6 (not semantic approval)')
+
+# FR-177-02/03: reproduce the exact reviewed-head gaps, then reject them.
+reviewed_head='f29dfc9aea34f477ab457b7f100fb57b77874f38'
+reviewed_schema=json.loads(subprocess.check_output(['git','show',reviewed_head+':docs/audits/framework/ledger.schema.json']))
+RV=Draft202012Validator(reviewed_schema,registry=Registry())
+reviewchecks=[]
+def reviewcheck(name,x,expected,fragment=None):
+ v=V if fragment is None else Draft202012Validator({'$defs':schema['$defs'],'$ref':'#/$defs/'+fragment},registry=Registry())
+ assert v.is_valid(x)==expected,name
+ reviewchecks.append(name)
+probe_a=executed(True);probe_a.update(state='draft',exampleOnly=True)
+probe_b=read('example-publication-ledger.json');probe_b.update(scopeDigest=H,approvalRef=att())
+probe_c=clone(decision);probe_c['targetType']='result-v1'
+assert RV.is_valid(probe_a) and RV.is_valid(probe_b)
+RD=Draft202012Validator({'$defs':reviewed_schema['$defs'],'$ref':'#/$defs/v2AttestationFacts'},registry=Registry())
+assert RD.is_valid(probe_c)
+reviewcheck('FR02-A draft example execution',probe_a,False)
+reviewcheck('FR02-B draft freeze claims',probe_b,False)
+reviewcheck('FR03-C unused result target',probe_c,False,'v2AttestationFacts')
+draft=read('example-publication-ledger.json');draft['exampleOnly']=False
+reviewcheck('ordinary draft Pending',draft,True)
+na=clone(draft);na['rows'][0]['applicability']['status']='not-applicable';na['rows'][0]['disposition']='N/A'
+reviewcheck('ordinary draft proposed N/A',na,True)
+na['exampleOnly']=True;reviewcheck('example cannot propose N/A',na,False)
+for state in ['Pass','Fail','Blocked']:
+ x=blocked(True) if state=='Blocked' else executed(True,fail=state=='Fail');x['state']='draft'
+ reviewcheck('ordinary draft cannot execute '+state,x,False)
+for field,value in [('scopeDigest',H),('approvalRef',att()),('frozenRef',art('baseline')),('correctionOf',second['correctionOf'])]:
+ x=clone(draft);x[field]=value
+ if field=='correctionOf':x['revision']=2
+ reviewcheck('draft excludes '+field,x,False)
+for state in ['frozen','finalized']:
+ x=clone(final if state=='finalized' else frozen(True,True));x['exampleOnly']=True
+ reviewcheck('example cannot be '+state,x,False)
+targets={
+ 'freeze-v1':['freeze','scope-change','override','exclusion','applicability'],
+ 'decision-v1':['attempt-selection','attempt-correction','finding-closure','waiver','accepted-risk','protected-authorization'],
+ 'candidate-v1':['candidate-review','candidate-approval','report-review'],
+}
+for expected,decisions in targets.items():
+ for name in decisions:
+  for target in ['freeze-v1','decision-v1','candidate-v1','result-v1']:
+   x=clone(decision);x.update(decision=name,targetType=target)
+   reviewcheck('decision target '+name+'/'+target,x,target==expected,'v2AttestationFacts')
+print('FR-177-02/03 review regressions='+str(len(reviewchecks))+'/'+str(len(reviewchecks))+' (including 14x4 target matrix)')
 
 # Cross-runtime emission only; this is not a strict parser or a production canonicalizer.
 vectors=[{'z':[3,2,1],'a':{'b':2,'a':1}},{'\ue000':1,'\U0001f600':2,'10':3,'2':4,'01':5},{'a':[1,2]},{'a':[2,1]},{'a':'\b\f\n\r\t\0\x1f/\\"','é':'e\u0301','😀':'😃'},{'n':9007199254740991,'m':-9007199254740991},{'runId':'SYNTHETIC','revision':1,'finalization':{'assurance':'Qualified'}}]

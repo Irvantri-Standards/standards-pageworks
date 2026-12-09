@@ -1055,6 +1055,92 @@
               "frozenRef"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "draft"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rows": {
+                "items": {
+                  "properties": {
+                    "attempts": {
+                      "maxItems": 0
+                    },
+                    "disposition": {
+                      "enum": [
+                        "Pending",
+                        "N/A"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "scopeDigest"
+                  ]
+                },
+                {
+                  "required": [
+                    "approvalRef"
+                  ]
+                },
+                {
+                  "required": [
+                    "frozenRef"
+                  ]
+                },
+                {
+                  "required": [
+                    "correctionOf"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "exampleOnly": {
+                "const": true
+              }
+            },
+            "required": [
+              "exampleOnly"
+            ]
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "const": "draft"
+              },
+              "rows": {
+                "items": {
+                  "properties": {
+                    "attempts": {
+                      "maxItems": 0
+                    },
+                    "disposition": {
+                      "const": "Pending"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -3152,7 +3238,6 @@
         "targetType": {
           "enum": [
             "freeze-v1",
-            "result-v1",
             "candidate-v1",
             "decision-v1"
           ]
@@ -3201,7 +3286,83 @@
         "evidenceRefs",
         "statement"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "enum": [
+                  "freeze",
+                  "scope-change",
+                  "override",
+                  "exclusion",
+                  "applicability"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "targetType": {
+                "const": "freeze-v1"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "enum": [
+                  "attempt-selection",
+                  "attempt-correction",
+                  "finding-closure",
+                  "waiver",
+                  "accepted-risk",
+                  "protected-authorization"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "targetType": {
+                "const": "decision-v1"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "enum": [
+                  "candidate-review",
+                  "candidate-approval",
+                  "report-review"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "targetType": {
+                "const": "candidate-v1"
+              }
+            }
+          }
+        }
+      ]
     },
     "v2Catalog": {
       "type": "object",
