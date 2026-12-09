@@ -1,6 +1,5 @@
 {
   "kind": "run",
-  "schemaVersion": "0.1.0-pilot",
   "runId": "EXAMPLE-ONLY-PAGEWORKS",
   "revision": 1,
   "exampleOnly": true,
@@ -8,17 +7,145 @@
   "subjectProfile": "Repository-Backed",
   "scopeMode": "targeted",
   "state": "draft",
-  "planRef": "plan-template.md (example; not approved)",
-  "definitionRef": "coverage-definitions.json, post-sync planning catalog; illustrative, not frozen",
+  "schemaVersion": "0.2.0-pilot",
+  "scopeRevision": 1,
+  "catalogFormatVersion": "0.1.0-pilot",
+  "schemaRef": {
+    "kind": "artifact",
+    "namespace": "synthetic-example",
+    "revision": "illustrative-only",
+    "objectId": "candidate-schema",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "label": "Illustrative unresolved identity; never execution evidence"
+  },
+  "definitionRef": {
+    "kind": "git-file",
+    "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+    "revision": "3ea7d16f75232de855d2ae8b23ecfb95093f7fcd",
+    "commit": "3ea7d16f75232de855d2ae8b23ecfb95093f7fcd",
+    "path": "docs/audits/framework/coverage-definitions.json",
+    "sha256": "78c9c08f6a70ec49f8059535c0d15da30da77e8ebcb408733e2bd9922651c3d5"
+  },
+  "planRef": {
+    "kind": "artifact",
+    "namespace": "synthetic-example",
+    "revision": "illustrative-only",
+    "objectId": "unapproved-plan",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "label": "Illustrative unresolved identity; never execution evidence"
+  },
   "pins": {
-    "subjectRef": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-    "criteriaRef": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b"
+    "subjectRef": {
+      "kind": "artifact",
+      "namespace": "synthetic-example",
+      "revision": "illustrative-only",
+      "objectId": "subject",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "label": "Illustrative unresolved identity; never execution evidence"
+    },
+    "criteriaRefs": [
+      {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "criterion",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      }
+    ]
   },
   "roles": {
-    "inspector": "TBD — execution assignment",
-    "reviewer": "TBD — independent assignment",
-    "approver": "Hary Irfantri (Repository Owner)"
+    "inspector": {
+      "principalId": "UNASSIGNED",
+      "authorityRef": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "authority",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
+      "capabilityRefs": [
+        {
+          "kind": "artifact",
+          "namespace": "synthetic-example",
+          "revision": "illustrative-only",
+          "objectId": "capability",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "label": "Illustrative unresolved identity; never execution evidence"
+        }
+      ]
+    },
+    "reviewer": {
+      "principalId": "UNASSIGNED",
+      "authorityRef": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "authority",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
+      "capabilityRefs": [
+        {
+          "kind": "artifact",
+          "namespace": "synthetic-example",
+          "revision": "illustrative-only",
+          "objectId": "capability",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "label": "Illustrative unresolved identity; never execution evidence"
+        }
+      ]
+    },
+    "approver": {
+      "principalId": "UNASSIGNED",
+      "authorityRef": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "authority",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
+      "capabilityRefs": [
+        {
+          "kind": "artifact",
+          "namespace": "synthetic-example",
+          "revision": "illustrative-only",
+          "objectId": "capability",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "label": "Illustrative unresolved identity; never execution evidence"
+        }
+      ]
+    }
   },
+  "policy": {
+    "policyRefs": [
+      {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "adr-0026",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      }
+    ],
+    "assessmentTime": "2026-12-09T00:00:00Z",
+    "methods": [
+      "Illustrative; choose and approve before freeze"
+    ],
+    "allowedContextDigests": [
+      "0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "evidenceRequirements": "Resolve actual sanitized bytes and relevant trace before execution.",
+    "accessRequirements": "Independent reviewer retrieval unverified.",
+    "retentionRequirements": "ADR 0026 E7; no backend adopted.",
+    "sanitizationRequirements": "Synthetic only; no private locators.",
+    "qualifiedGapPolicy": "ADR 0026 E3; no gap acceptance in this example.",
+    "samplingLimitations": "Planning illustration; no approved scope."
+  },
+  "fixturePins": [],
+  "exclusions": [],
   "rows": [
     {
       "id": "R02-T1:a",
@@ -52,14 +179,26 @@
         "mandatory": true,
         "requiresBuild": false
       },
-      "disposition": "Pending",
+      "overrides": [],
       "context": {
         "path": "scripts/check-static.mjs",
         "symbol": "T1",
         "environment": "Illustrative environment; not executed",
         "tool": "node",
         "version": "TBD"
-      }
+      },
+      "applicability": {
+        "status": "applicable",
+        "rationale": "Illustrative candidate only; not approved applicability."
+      },
+      "fixtureVariant": {
+        "id": "illustrative",
+        "fixtureIds": [
+          "unresolved-corpus"
+        ]
+      },
+      "disposition": "Pending",
+      "attempts": []
     },
     {
       "id": "S02-sticky/search-479:a",
@@ -98,7 +237,7 @@
         "mandatory": true,
         "requiresBuild": true
       },
-      "disposition": "Pending",
+      "overrides": [],
       "context": {
         "route": "/",
         "locator": "#library-search",
@@ -113,7 +252,19 @@
         "theme": "light",
         "input": "keyboard",
         "scale": "100%"
-      }
+      },
+      "applicability": {
+        "status": "applicable",
+        "rationale": "Illustrative candidate only; not approved applicability."
+      },
+      "fixtureVariant": {
+        "id": "illustrative",
+        "fixtureIds": [
+          "populated"
+        ]
+      },
+      "disposition": "Pending",
+      "attempts": []
     },
     {
       "id": "S05-focus/tab-workspace:a",
@@ -150,7 +301,7 @@
         "mandatory": true,
         "requiresBuild": true
       },
-      "disposition": "Pending",
+      "overrides": [],
       "context": {
         "route": "/",
         "locator": "#pw-asset-inspect-dialog",
@@ -165,7 +316,19 @@
         "theme": "dark",
         "input": "keyboard",
         "scale": "100%"
-      }
+      },
+      "applicability": {
+        "status": "applicable",
+        "rationale": "Illustrative candidate only; not approved applicability."
+      },
+      "fixtureVariant": {
+        "id": "illustrative",
+        "fixtureIds": [
+          "figures"
+        ]
+      },
+      "disposition": "Pending",
+      "attempts": []
     },
     {
       "id": "X02-digital/geometry:a",
@@ -201,22 +364,40 @@
         "mandatory": true,
         "requiresBuild": true
       },
-      "disposition": "Pending",
+      "overrides": [],
       "context": {
         "artifact": "Synthetic A4 PDF example",
         "edition": "Digital",
         "pageOrSlide": "1",
         "format": "PDF",
         "measurementTool": "TBD"
-      }
+      },
+      "applicability": {
+        "status": "applicable",
+        "rationale": "Illustrative candidate only; not approved applicability."
+      },
+      "fixtureVariant": {
+        "id": "illustrative",
+        "fixtureIds": [
+          "document"
+        ]
+      },
+      "disposition": "Pending",
+      "attempts": []
     }
   ],
-  "exclusions": [],
   "inventory": [
     {
       "id": "file:scripts/check-static.mjs",
       "subject": "scripts/check-static.mjs",
-      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:scripts/check-static.mjs@c5b5c186d81227f43885278d8fdf14c2f8d8698b",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "inventory-0",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
       "group": "R02",
       "protection": {
         "protected": false,
@@ -232,7 +413,14 @@
     {
       "id": "file:src/components/WorkspaceLaunchpadHeader.tsx",
       "subject": "src/components/WorkspaceLaunchpadHeader.tsx",
-      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/components/WorkspaceLaunchpadHeader.tsx@2617b96adb5d3ab7d251ec9d4fce73bada71dabf",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "inventory-1",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
       "group": "S02",
       "protection": {
         "protected": true,
@@ -248,7 +436,14 @@
     {
       "id": "file:src/utils/launchpadMorph.ts",
       "subject": "src/utils/launchpadMorph.ts",
-      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/utils/launchpadMorph.ts@a94856d64fcf3cfa94574a8e7bcbec8f3cf7eb1b",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "inventory-2",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
       "group": "S02",
       "protection": {
         "protected": true,
@@ -264,7 +459,14 @@
     {
       "id": "file:src/components/WorkspaceAssetsView.tsx",
       "subject": "src/components/WorkspaceAssetsView.tsx",
-      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/components/WorkspaceAssetsView.tsx@2e5092f21e066cb2c56349c86cd8ac52a067bd45",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "inventory-3",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
       "group": "S05",
       "protection": {
         "protected": false,
@@ -280,7 +482,14 @@
     {
       "id": "file:src/components/AssetInspectDialog.tsx",
       "subject": "src/components/AssetInspectDialog.tsx",
-      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/components/AssetInspectDialog.tsx@3c14ea061d2abb741aee8a3636af3be81b03291a",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "inventory-4",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
       "group": "S05",
       "protection": {
         "protected": false,
@@ -296,7 +505,14 @@
     {
       "id": "file:src/components/DocumentExportPanel.tsx",
       "subject": "src/components/DocumentExportPanel.tsx",
-      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/components/DocumentExportPanel.tsx@bcd9fbc775462257c19cf65a315786c877212cd3",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "inventory-5",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
       "group": "X02",
       "protection": {
         "protected": false,
@@ -312,7 +528,14 @@
     {
       "id": "file:src/utils/exportFiles.ts",
       "subject": "src/utils/exportFiles.ts",
-      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/utils/exportFiles.ts@c0cd2049d4daa735a051d1eada7968656ebd7bc1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "inventory-6",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
       "group": "C02",
       "protection": {
         "protected": false,
@@ -328,7 +551,14 @@
     {
       "id": "file:src/components/A4PageFrame.tsx",
       "subject": "src/components/A4PageFrame.tsx",
-      "reference": "3ceb4ba3391fc8a498c305738962a6823b21d855:src/components/A4PageFrame.tsx@6436eef9c94ca8123e82182ac1594182075ce2bb",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "inventory-7",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
       "group": "D04",
       "protection": {
         "protected": false,
@@ -341,6 +571,5 @@
         "X02-digital/geometry:a"
       ]
     }
-  ],
-  "fixturePins": []
+  ]
 }
