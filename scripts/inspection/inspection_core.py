@@ -239,8 +239,10 @@ def candidate_digest(run):
                                            "resultContentDigest reportRef"))
 
 
-def decision_digest(run, decision, covered, content):
+def decision_digest(run, decision, covered, content, revision=None):
     payload = only(run, "runId scopeRevision revision")
+    if revision is not None:
+        payload["revision"] = revision
     payload.update(decision=decision, coveredIds=covered, content=content)
     return projection("decision-v1", payload)
 

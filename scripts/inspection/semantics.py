@@ -346,10 +346,11 @@ class Inspection:
             return None
         run = self.run
         entries = facts["coveredIds"]
+        revision = facts["revision"]
+        expected_revision = 1 <= revision <= run["revision"] if prior else revision == run["revision"]
         if content is not None:
-            target_digest = decision_digest(run, decision, entries, content)
+            target_digest = decision_digest(run, decision, entries, content, revision)
         actual_role = facts["role"]
-        expected_revision = facts["revision"] <= run["revision"] if prior else facts["revision"] == run["revision"]
         valid = (expected_revision and facts["decision"] == decision and facts["targetType"] == target
                  and facts["targetDigest"] == target_digest and same_set(entries, covered)
                  and facts["runId"] == run["runId"] and facts["scopeRevision"] == run["scopeRevision"]
@@ -389,7 +390,8 @@ class Inspection:
                     self.attest(ref, base + "/selectionReviewRef", "attempt-selection", "decision-v1",
                                 None, {row["id"], selected["id"]}, "reviewer",
                                 content={"rowId": row["id"], "currentAttemptId": selected["id"],
-                                         "attempts": [without(a, "reviewRef") for a in attempts]})
+                                         "attempts": [without(a, "reviewRef") for a in attempts]},
+                                prior=True)
             earlier = set()
             previous = None
             for j, attempt in enumerate(attempts):
@@ -404,7 +406,8 @@ class Inspection:
                     self.need(attempt["supersedes"] in earlier, "ATTEMPT", pointer + "/supersedes")
                     self.attest(attempt["reviewRef"], pointer + "/reviewRef", "attempt-correction",
                                 "decision-v1", None, {row["id"], key}, "reviewer",
-                                content={"rowId": row["id"], "attempt": without(attempt, "reviewRef")})
+                                content={"rowId": row["id"], "attempt": without(attempt, "reviewRef")},
+                                prior=True)
                 earlier.add(key)
                 if attempt["kind"] == "execution":
                     self.check_execution(row, attempt, pointer, evidence)
@@ -486,6 +489,9 @@ class Inspection:
             self.need(bool(gaps) and qualified and same_set(final["qualifiedGapRowIds"], gaps)
                       and same_set([entry["rowId"] for entry in final["qualifiedGaps"]], gaps),
                       "REPORT", "/finalization/qualifiedGaps")
+        else:
+            self.need(not final["qualifiedGapRowIds"] and not final["qualifiedGaps"],
+                      "REPORT", "/finalization/qualifiedGaps")
 
     def check_findings(self, report):
         findings = by_id(self.d, report["findings"], "id", "/reportRef")
@@ -526,7 +532,7 @@ class Inspection:
                     role = "reviewer" if decision == "finding-closure" else "approver"
                     self.need(decision in {needed, "protected-authorization"}, "REPORT", "/reportRef")
                     self.attest(ref, "/reportRef", decision, "decision-v1", None, {key}, role,
-                                content=without(finding, "decisionRefs"))
+                                content=without(finding, "decisionRefs"), prior=True)
                     verified.add(decision)
             if needed is not None:
                 self.need(needed in verified, "AUTHORITY", "/reportRef", 3)

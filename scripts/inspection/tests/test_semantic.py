@@ -6,9 +6,11 @@ import unittest
 import zlib
 from pathlib import Path
 
-from fixtures import Synthetic
+from fixtures import TIME, Synthetic
 from history import all_changes_listed, compare_attempts, value_digest, ABSENT
-from inspection_core import Diagnostics, canonical, digest, marked_facts, runtime, sha
+from inspection_core import (
+    Diagnostics, canonical, decision_digest, digest, ledger_digest, marked_facts, runtime, sha, without,
+)
 from local_trust import identity
 from local_git import Objects
 from validate import check
@@ -146,6 +148,106 @@ class Semantics(unittest.TestCase):
         self.assert_mode(3)
         run["scopeChange"]["changes"][0]["priorAttemptIds"] = []
         self.assert_mode(2)
+
+    def test_fr180_01_corrective_snapshot_carries_prior_attempt_decisions(self):
+        fixture = self.fixture
+        run = fixture.run
+        fixture.execute()
+        row = run["rows"][0]
+        criterion = run["pins"]["criteriaRefs"][0]
+        evidence = {
+            "id": "E2", "reference": fixture.add("evidence-2"), "classification": "restricted",
+            "sanitization": "Synthetic", "retention": "Synthetic",
+            "trace": {"rowId": row["id"], "attemptId": "A2", "criterionRef": criterion,
+                      "fixtureIds": row["fixtureVariant"]["fixtureIds"]},
+        }
+        fixture.proof(evidence["reference"],
+                      {"integrity", "access", "retention", "sanitization", "relevance",
+                       "actual-execution"},
+                      digest([row["id"], "A2", evidence]))
+        attempt = {
+            "id": "A2", "kind": "execution", "recordedAt": TIME, "outcome": "Pass",
+            "execution": {"subjectRef": run["pins"]["subjectRef"],
+                          "executorId": "synthetic-inspector",
+                          "fixturePins": run["fixturePins"], "timestamp": TIME,
+                          "tool": "synthetic", "toolVersion": "1"},
+            "result": {"expected": row["definition"]["criterion"]["expectation"],
+                       "actual": "Synthetic correction", "measurement": "Synthetic",
+                       "grade": "Measured", "reproduction": "Synthetic",
+                       "evidence": [evidence], "findingIds": [], "issueRefs": []},
+            "supersedes": "A1", "correctionReason": "Synthetic correction",
+        }
+        covered = [row["id"], "A2"]
+        content = {"rowId": row["id"], "attempt": attempt}
+        attempt["reviewRef"] = fixture.attest(
+            "attempt-correction", "decision-v1",
+            decision_digest(run, "attempt-correction", covered, content), covered, "reviewer")
+        row["attempts"].append(attempt)
+        selection = {"rowId": row["id"], "currentAttemptId": "A1",
+                     "attempts": [without(item, "reviewRef") for item in row["attempts"]]}
+        row["currentAttemptId"] = "A1"
+        row["selectionReviewRef"] = fixture.attest(
+            "attempt-selection", "decision-v1",
+            decision_digest(run, "attempt-selection", [row["id"], "A1"], selection),
+            [row["id"], "A1"], "reviewer")
+        fixture.finalize()
+        self.assert_mode(0, "finalized")
+        prior_report = run["reportRef"]
+        previous = fixture.add("fr18001-finalized-one", canonical(run))
+        fixture.proof(previous, {"snapshot", "history"})
+        fixture.history[0].update(workingHead=previous, finalizedHead=previous)
+        rationale = "Synthetic corrected rationale"
+        reason = "Synthetic correction trace"
+        run["correctionOf"] = {
+            "snapshotRef": previous, "runId": run["runId"], "revision": run["revision"],
+            "ledgerDigest": run["finalization"]["ledgerDigest"], "reason": reason,
+            "changes": [{"pointer": "/finalization/rationale", "reason": reason,
+                         "beforeDigest": value_digest(run["finalization"]["rationale"]),
+                         "afterDigest": value_digest(rationale)}],
+        }
+        run["revision"] += 1
+        fixture.finalize(rationale=rationale)
+        fixture.proof(prior_report, {"prior-report-comparison"},
+                      digest([prior_report, run["reportRef"], reason]))
+        self.assert_mode(0, "finalized")
+
+    def test_fr180_02_future_predecessor_rejected(self):
+        fixture = self.fixture
+        fixture.execute()
+        fixture.finalize()
+        run = fixture.run
+        run["finalization"]["decidedAt"] = "2026-12-31T00:00:00Z"
+        run["finalization"]["ledgerDigest"] = ledger_digest(run)
+        prior_report = run["reportRef"]
+        previous = fixture.add("fr18002-finalized", canonical(run))
+        fixture.proof(previous, {"snapshot", "history"})
+        fixture.history[0].update(workingHead=previous, finalizedHead=previous)
+        rationale = "Synthetic corrected rationale"
+        reason = "Synthetic correction trace"
+        run["correctionOf"] = {
+            "snapshotRef": previous, "runId": run["runId"], "revision": run["revision"],
+            "ledgerDigest": run["finalization"]["ledgerDigest"], "reason": reason,
+            "changes": [{"pointer": "/finalization/rationale", "reason": reason,
+                         "beforeDigest": value_digest(run["finalization"]["rationale"]),
+                         "afterDigest": value_digest(rationale)}],
+        }
+        run["revision"] += 1
+        fixture.finalize(rationale=rationale)
+        fixture.proof(prior_report, {"prior-report-comparison"},
+                      digest([prior_report, run["reportRef"], reason]))
+        self.assert_mode(2, "finalized")
+
+    def test_fr180_03_non_qualified_rejects_qualified_gaps(self):
+        self.fixture.execute()
+        gap = {"rowId": "NONEXISTENT-ROW", "impact": "Synthetic",
+               "ownerId": "synthetic-owner", "retryCondition": "Synthetic"}
+        self.fixture.finalize(assurance="Insufficient", gaps=[gap])
+        self.assert_mode(2, "finalized")
+
+    def test_fr180_03_non_qualified_without_gaps_accepted(self):
+        self.fixture.execute()
+        self.fixture.finalize(assurance="Insufficient")
+        self.assert_mode(0, "finalized")
 
     def test_c207_corrective_snapshot_uses_registered_predecessor(self):
         self.fixture.execute()

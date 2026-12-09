@@ -171,26 +171,32 @@ class Synthetic:
             "result": result,
         }])
 
-    def finalize(self, recommendation="Proceed", findings=None, rationale="Synthetic only"):
+    def finalize(self, recommendation="Proceed", findings=None, rationale="Synthetic only",
+                 assurance="Sufficient", gaps=None):
         from inspection_core import candidate_digest, ledger_digest, result_digest
 
         run = self.run
+        gaps = list(gaps or [])
         run["state"] = "finalized"
-        final = {"assurance": "Sufficient", "rationale": rationale,
-                 "qualifiedGapRowIds": [], "qualifiedGaps": [], "decidedAt": TIME}
+        final = {"assurance": assurance, "rationale": rationale,
+                 "qualifiedGapRowIds": [gap["rowId"] for gap in gaps],
+                 "qualifiedGaps": gaps, "decidedAt": TIME}
         run["finalization"] = final
         run["resultContentDigest"] = result_digest(run)
         report = only(run, "runId scopeRevision revision scopeDigest resultContentDigest")
         report.update(factsVersion=VERSION, assessmentTime=TIME, assurance=final["assurance"],
-                      assuranceRationale=final["rationale"], qualifiedGapRowIds=[], qualifiedGaps=[],
+                      assuranceRationale=final["rationale"],
+                      qualifiedGapRowIds=final["qualifiedGapRowIds"],
+                      qualifiedGaps=final["qualifiedGaps"],
                       releaseRecommendation=recommendation, findings=findings or [],
                       limitations=["Synthetic test only"])
         run["reportRef"] = self.add("report", markdown("report", report))
         run["candidateDigest"] = candidate_digest(run)
+        approved = [run["runId"], *final["qualifiedGapRowIds"]]
         self.proof(run["reportRef"], {"narrative", "ten-sections", "finding-trace"}, run["candidateDigest"])
         for decision, field, role in (("candidate-review", "reviewerRef", "reviewer"),
                                       ("candidate-approval", "approverRef", "approver")):
-            final[field] = self.attest(decision, "candidate-v1", run["candidateDigest"], [run["runId"]], role)
+            final[field] = self.attest(decision, "candidate-v1", run["candidateDigest"], approved, role)
         final["ledgerDigest"] = ledger_digest(run)
 
     def write(self, mode="freeze"):

@@ -3,7 +3,7 @@
 import re
 
 from inspection_core import (
-    Failure, digest, freeze_payload, ledger_digest, projection, scope_row, strict_json,
+    Failure, digest, freeze_payload, ledger_digest, projection, scope_row, strict_json, time_key,
 )
 from local_trust import identity
 
@@ -209,6 +209,10 @@ def verify_correction(inspection, registered):
                     and (prior["scopeRevision"] == run["scopeRevision"]
                          or prior["scopeRevision"] == run["scopeRevision"] - 1 and "scopeChange" in run),
                     "HISTORY", "/correctionOf")
+    if "finalization" in run and "finalization" in prior:
+        inspection.need(time_key(prior["finalization"]["decidedAt"])
+                        <= time_key(run["finalization"]["decidedAt"]),
+                        "HISTORY", "/correctionOf")
     if prior["scopeRevision"] == run["scopeRevision"]:
         compare_attempts(inspection, prior, run, "/correctionOf")
     before, after = correction_domains(prior), correction_domains(run)
