@@ -1,3 +1,21 @@
+# Successor inspection contract candidate - 0.2.0-pilot
+
+Workstream C / #176 prepares the successor contract; independent exact-head acceptance and separate Owner merge authorization are outstanding. #171 tooling begins only after #176 is accepted and merged. #168 remains blocked; Workstream D (#172) follows C. No execution, exclusion approval, release, backend, upload or expenditure is authorized.
+
+- [Schema](ledger.schema.json): closed 0.2.0-pilot run shapes, typed immutable refs, Plan/Report/decision fragments; portable 0.2.0-pilot catalogs plus explicit compatibility with unchanged 0.1.0-pilot catalog format.
+- [Plan](plan-template.md): one versioned inline facts block, inline fixtures, fixed applicability and scope revision; historical individual exclusion schedule preserved.
+- [View contract](view-spec.md): local-only resolution/trust boundary, exact acyclic scope/result/candidate/final digests, append-only attempts/corrections, canonical bytes, modes, diagnostics, metrics and safe projection.
+- [Validation notes](validation-notes.md): reproducible standard-validator structural corpus, migration mapping, canonical/dependency controls and #171 semantic specifications.
+- Both saved examples are illustrative Pending-only drafts with unresolved synthetic refs, no attempts, no real approvals/results, and cannot freeze. The portable publication has no mandatory UI/build fields. A real publication supplies its own exact catalog, artifact and actual input fixture corpus.
+
+The catalog is preserved byte-for-byte in Git: SHA-256 78c9c08f6a70ec49f8059535c0d15da30da77e8ebcb408733e2bd9922651c3d5. Stable 3,416 definitions (3,047 active/369 retired), 228 planning paths (170 candidate in/58 proposed exclusions) are planning figures only. No silent repin, ID reuse or lineage rewrite. Schema/contract version and catalog format are separate.
+
+Historical 0.1.0-pilot schema/examples remain immutable at [accepted baseline 3ea7d16](https://github.com/Irvantri-Standards/standards-pageworks/tree/3ea7d16f75232de855d2ae8b23ecfb95093f7fcd/docs/audits/framework). Validate them using that exact historical schema; never use an old record as new executable assurance. No fourth authoritative run artifact: Plan, Ledger, TPL-G03-01 Report only. Approval/evidence receipts and generated views are supporting material.
+
+## Historical planning narrative
+
+The following records prior Workstream A preparation and reviews. Statements about current candidate/schema/tooling below apply to their historical stage, not this successor contract. The view-spec and successor validation section define the proposed 0.2.0 interface. Accepted ADRs/G03 remain authoritative; this change creates no normative governance decision.
+
 # Reusable inspection framework — Pageworks pilot planning (0.1.0-pilot)
 
 **Status:** planning draft, not a normative standard, not an inspection or approved execution plan. Governed by [ADR 0024](../../adr/0024-reusable-inspection-framework-pilots.md), [#158](https://github.com/Irvantri-Standards/standards-pageworks/issues/158), G03 v1.0.0 and TPL-G03-01. D1 is complete (#161/#165). D2–D6 remain pilot decisions, not upstream requirements.

@@ -1,3 +1,237 @@
+# 0.2.0-pilot Plan facts and approval boundary
+
+Candidate contract under #176; independent acceptance is outstanding. Complete a real Plan using the exact schema and [view contract](view-spec.md), then obtain actual individual scope/role/override/exclusion approval. This template and all illustrative zero digests/UNASSIGNED identities are draft-only and cannot freeze. No inspection execution authorized. Historical planning schedule below is preserved, including all individual exclusion rationales; its historical pins/counts do not replace current subject reconciliation or approve scope.
+
+One Plan contains exactly one marked JSON block. This illustrative portable block validates against v2PlanFacts; replace it completely with actual freeze facts, including inline fixture pins and all selected scope rows. Do not add another block. Plan facts contain no planRef/self-digest. The Ledger freeze projection equals these facts minus factsVersion plus exact immutable planRef; full Plan bytes are approved externally. Schema/catalog are framework assets, not extra run artifacts.
+
+<!-- inspection-plan-facts:0.2.0-pilot -->
+```json
+{
+  "factsVersion": "0.2.0-pilot",
+  "runId": "EXAMPLE-ONLY-PUBLICATION",
+  "scopeRevision": 1,
+  "activity": "Inspection",
+  "subjectProfile": "Non-Repository Deliverable",
+  "scopeMode": "targeted",
+  "catalogFormatVersion": "0.2.0-pilot",
+  "schemaRef": {
+    "kind": "artifact",
+    "namespace": "synthetic-example",
+    "revision": "illustrative-only",
+    "objectId": "candidate-schema",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "label": "Illustrative unresolved identity; never execution evidence"
+  },
+  "definitionRef": {
+    "kind": "artifact",
+    "namespace": "synthetic-example",
+    "revision": "illustrative-only",
+    "objectId": "catalog",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "label": "Illustrative unresolved identity; never execution evidence"
+  },
+  "pins": {
+    "subjectRef": {
+      "kind": "artifact",
+      "namespace": "synthetic-example",
+      "revision": "illustrative-only",
+      "objectId": "subject",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "label": "Illustrative unresolved identity; never execution evidence"
+    },
+    "criteriaRefs": [
+      {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "criterion",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      }
+    ]
+  },
+  "roles": {
+    "inspector": {
+      "principalId": "UNASSIGNED",
+      "authorityRef": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "authority",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
+      "capabilityRefs": [
+        {
+          "kind": "artifact",
+          "namespace": "synthetic-example",
+          "revision": "illustrative-only",
+          "objectId": "capability",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "label": "Illustrative unresolved identity; never execution evidence"
+        }
+      ]
+    },
+    "reviewer": {
+      "principalId": "UNASSIGNED",
+      "authorityRef": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "authority",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
+      "capabilityRefs": [
+        {
+          "kind": "artifact",
+          "namespace": "synthetic-example",
+          "revision": "illustrative-only",
+          "objectId": "capability",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "label": "Illustrative unresolved identity; never execution evidence"
+        }
+      ]
+    },
+    "approver": {
+      "principalId": "UNASSIGNED",
+      "authorityRef": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "authority",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
+      "capabilityRefs": [
+        {
+          "kind": "artifact",
+          "namespace": "synthetic-example",
+          "revision": "illustrative-only",
+          "objectId": "capability",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "label": "Illustrative unresolved identity; never execution evidence"
+        }
+      ]
+    }
+  },
+  "policy": {
+    "policyRefs": [
+      {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "adr-0026",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      }
+    ],
+    "assessmentTime": "2026-12-09T00:00:00Z",
+    "methods": [
+      "Illustrative; choose and approve before freeze"
+    ],
+    "allowedContextDigests": [
+      "0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "evidenceRequirements": "Resolve actual sanitized bytes and relevant trace before execution.",
+    "accessRequirements": "Independent reviewer retrieval unverified.",
+    "retentionRequirements": "ADR 0026 E7; no backend adopted.",
+    "sanitizationRequirements": "Synthetic only; no private locators.",
+    "qualifiedGapPolicy": "ADR 0026 E3; no gap acceptance in this example.",
+    "samplingLimitations": "Planning illustration; no approved scope."
+  },
+  "inventory": [
+    {
+      "id": "example:publication.pdf",
+      "subject": "Illustrative publication PDF",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "synthetic-example",
+        "revision": "illustrative-only",
+        "objectId": "inventory-0",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "label": "Illustrative unresolved identity; never execution evidence"
+      },
+      "group": "publication-example",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "unassessed"
+      },
+      "scope": "in",
+      "rationale": "Illustrative portable shape only.",
+      "rowIds": [
+        "PUB-EXAMPLE-PAGE:a"
+      ]
+    }
+  ],
+  "exclusions": [],
+  "fixturePins": [],
+  "rows": [
+    {
+      "id": "PUB-EXAMPLE-PAGE:a",
+      "definition": {
+        "id": "PUB-EXAMPLE-PAGE",
+        "group": "publication-example",
+        "inventory": [
+          "example:publication.pdf"
+        ],
+        "subject": "Illustrative publication PDF page",
+        "state": "Digital edition, page 1",
+        "criterion": {
+          "source": "E01",
+          "version": "v2.7.1",
+          "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+          "clause": "5.4.1",
+          "kind": "normative",
+          "expectation": "A4 digital trim dimensions, measure actual page."
+        },
+        "method": "PDF box measurement",
+        "fixtureIds": [
+          "example-publication"
+        ],
+        "contextKind": "publication",
+        "criticality": "normal",
+        "trace": {
+          "findingIds": [],
+          "checkIds": []
+        },
+        "lifecycle": "active",
+        "mandatory": false,
+        "requiresBuild": false
+      },
+      "overrides": [],
+      "context": {
+        "artifact": "example-publication.pdf",
+        "edition": "Digital",
+        "pageOrSlide": "1",
+        "format": "PDF",
+        "measurementTool": "TBD"
+      },
+      "applicability": {
+        "status": "applicable",
+        "rationale": "Illustrative candidate only; not approved applicability."
+      },
+      "fixtureVariant": {
+        "id": "illustrative",
+        "fixtureIds": [
+          "example-publication"
+        ]
+      }
+    }
+  ]
+}
+```
+<!-- /inspection-plan-facts -->
+
+Before freeze: replace all synthetic refs and resolve exact schema/catalog/subject/Approved criteria/build/fixture bytes; reconcile current inventory and each excluded/reference-only item; select fixed applicability and effective mandatory/build flags; record method/allowed-context digests, sampling, E3 qualified-gap conditions and E6/E7 evidence/access/retention/sanitization requirements. Name actual Inspector, independent Reviewer and Owner Approver with separately verified capability and authority. Include fixture creation, variant and cleanup instructions in this Plan, never a separate authoritative fixture register. Policy/ADR approval does not approve this run. Review narrative/facts consistency on exact bytes.
+
+Freeze without self-reference: compute freeze-v1, obtain decision bound to Plan bytes/scope and individually covered IDs, write initial frozen Ledger without frozenRef/attempts, then capture its external immutable exact-byte identity. Working execution ledgers bind that baseline. Scope changes increment scopeRevision and preserve prior baseline/execution snapshots with reviewed re-execution trace. Finalized result corrections independently increment revision and bind immediate registered prior finalized head.
+
+The Report remains TPL-G03-01 with all ten sections. Include exactly one analogous inspection-report-facts:0.2.0-pilot block conforming to v2ReportFacts. It cites scopeDigest/resultContentDigest, never candidate/final ledger digests. Resolve finding/closure/waiver/Accepted Risk/protected authorization evidence before report binding; compare G03 recommendations using approved assessmentTime, not the clock. Independent review and Owner approval bind the same candidate-v1 digest. See view-spec for exact projections, trust inputs, diagnostics and fail-closed modes.
+
+## Preserved planning schedule (historical 0.1.0-pilot basis)
+
 # Run plan template — non-normative pilot
 
 Complete before freeze; placeholders are not assertions. Keep inline fixtures, not a fourth register.

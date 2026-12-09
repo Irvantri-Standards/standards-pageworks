@@ -1,3 +1,345 @@
+# #176 successor contract validation - 0.2.0-pilot candidate
+
+2026-12-09 WITA. Implementation preparation, Risk R2. Base main 3ea7d16f75232de855d2ae8b23ecfb95093f7fcd; branch docs/176-inspection-contract-v02. This section describes actual author-side contract checks, not independent acceptance, #171 implementation or an inspection. Historical notes below remain dated provenance and do not define the successor interface. #168 remains blocked.
+
+## Executed checks and boundaries
+
+- Real Python jsonschema 4.26.0 Draft202012Validator.check_schema on historical and successor schemas: PASS. No substitute evaluator. Empty referencing.Registry; schema permits local fragment refs only.
+- Exact historical Git catalog bytes (git show at base) plus current schema and both Pending-only examples: zero structural errors. Catalog Git SHA-256 remains 78c9c08f6a70ec49f8059535c0d15da30da77e8ebcb408733e2bd9922651c3d5, with no catalog diff. Checkout JSON also validates. Catalog IDs/retired lineage and all original example definition snapshots/inventory rationales retained.
+- Reconstructed historical 26+4 controls: 30/30 expectations matched. Explicitly migrated successor controls: 30/30 expectations matched, including intentionally tightened revision-one predecessor rejection.
+- Additional C2 structural controls: 32/32; actual Plan inline facts, Report and decision fragments tested. Synthetic portable catalog/publication without Pageworks planning/UI/build fields: PASS. Additional finalized/correction/scope-change shapes: 6/6. These fictional approval/result shapes are only in this reproducible in-memory corpus, never saved as actual execution records; the two committed examples remain entirely Pending.
+- Python/Node canonical exact bytes and SHA-256: 7/7 matches, including scalar ordering, numeric-looking keys, escapes, decomposed Unicode, array order and safe integer limits. Exact vector bytes/hashes print from the corpus below. This tests emission for prevalidated objects, not a production strict parser.
+- Acyclic graph, deliberate report/final, scope/approval and result/candidate cycles, domain separation, scope isolation and final self-field exclusion: 10/10. This is a contract dependency control, not proof of real material authenticity or an implemented resolver.
+- npm run check: exit 0, typecheck, 207/207 tests, production build and static checks PASS on existing dependencies. No package installation/pin change. Required remote verify/e2e are not run until an authorized PR push; docs-only E2E early exit is not browser/PDF inspection.
+
+Schema SHA-256 for this candidate file: 9a517463fc9932e792019d48926e03ada3a891d79c33973ea271c20cc88d055d (exact file bytes, not a canonical JSON hash). Pageworks example exact bytes SHA-256 4bf91fa0fa6699eb6a432047d94108f418d4a952e09c975d8a3ba974d8253de3; publication f25fdde48f1256e2c875e639fa02e9d4afa56351002281aed9288f8fcf281ac0. Independent review must confirm final Git blob identities and hashes at exact submitted head; never hash this note into itself.
+
+## Execution environment and dependency provenance
+
+Actual pre-provisioned runtime: Windows, Python 3.13.17 (64e080d), Node v26.14.0, npm 11.21.3; repository pin bun@1.4.5 unavailable. Installed Python set: jsonschema==4.26.0, attrs==26.1.0, jsonschema-specifications==2025.9.1, referencing==0.37.0, rpds-py==2026.9.1. pip 26.2.2 reports no broken requirements. No installation, downloaded package, dependency lock or repository runtime pin was added. Local Node differs from CI Node 22; CI uses pinned Bun frozen install and remains required.
+
+Installed distributions say installer=pip with no direct_url.json. Installed RECORD SHA-256 entries checked with zero mismatches: jsonschema 45, attrs 35, jsonschema-specifications 28, referencing 19, rpds-py 9. This proves local metadata consistency only; it does not authenticate publisher, original wheel, provisioning chain or supply a portable lock. Source/wheel provenance and reproducible reinstall are not established. These are observed exact versions, not Owner-approved tooling pins. For #171, separately approve the complete runtime/dependency provenance and reproducible supply approach before implementation; installation or repository pin changes require separate authorization. #176 can run its documented contract checks with these existing tools, with this limitation explicit.
+
+## Historical 26+4 migration map
+
+Controls 1-26 preserve their accepted structural intent. Byte refs replace strings; scopeDigest/approvalRef replace separate planDigest/definitionDigest (the latter now live in exact typed refs). Execution/result/blocker move into stable attempts with explicit selection and baseline. Evidence sha256/immutable-commit modes become typed byte references; unavailable/unverified evidence is not an executed-evidence representation, while actual trust/access remains semantic. Legacy evidence commit references migrate to git-file with full commit AND exact bytes, rather than pretending a commit ID hashes a log.
+
+| Control | Successor representation / expected structural result |
+| --- | --- |
+| 01 Draft Pageworks / 02 portable publication | 0.2 draft examples, Pending-only / valid. |
+| 03 Frozen repository UI | Actual build object and fixture pins / valid shape. |
+| 04 UI missing build / 05 UI flags false missing build | Missing build still invalid. |
+| 06 SHA without URL | Incomplete build object invalid. |
+| 07 Deployment-only technical requiresBuild | Missing build invalid. |
+| 08 Portable publication | No UI/build fields required / valid shape. |
+| 09 Empty fixture pins | Real source corpus still required at freeze / invalid. |
+| 10 exampleOnly freeze / 11 retired row | Invalid. |
+| 12 Pass / 13 Fail | Selected execution attempt with evidence; Fail has finding/issue / valid shape only. |
+| 14 Unverified / 15 unavailable evidence | Invalid byte-identity/classification representation; actual missing verification also returns 3 semantically. |
+| 16 Immutable Git evidence / 17 absent full commit | git-file with commit/path/bytes valid; missing commit invalid. |
+| 18 Pending / 19 Blocked / 20 N/A with execution | Invalid execution/disposition shape. Blocked uses prerequisite attempt. |
+| 21 Valid Blocked | Selected prerequisite with owner/retry, no execution/result / valid. |
+| 22 Executed UI missing actual build / 23 execution with blocker | Invalid. |
+| 24 Draft finalization / 25 finalized missing attestations | Invalid. |
+| 26 revision2 missing predecessor | Invalid. |
+| 27 Unrelated nonempty fixture / 28 different actual build | Still structurally valid; #171 semantic matching must reject (2). |
+| 29 Calendar-impossible timestamp | Regex-only structural pass retained; #171 real-instant parser must reject (2). No FormatChecker assertion is claimed. |
+| 30 revision1 with predecessor | Historical accepts; successor explicitly rejects structurally. |
+
+Additional C2 structural controls cover unknown versions/catalog format/tag/field; untyped/absent refs/digest; applicability/fixture variant; invalid attempt kind/outcome/selection/baseline; correction reason/review; integer bound; unapproved override shape; scope change requirements; N/A contradiction; context mismatch; grade (G03 Measured/Judgment only); Fail trace; prerequisite owner; Plan self-ref prohibition; Report result binding/cycle fields; decision actor. Shape-valid receipt is still not authenticated approval.
+
+## #171 semantic acceptance specification (not executed tooling)
+
+Use synthetic clearly labelled material and independently established test trust configuration; each positive must genuinely supply verified facts for its declared mode, not placeholders. Negative proof contradictions return 2, unavailable proof 3, configuration failure 4. No production data/credentials or network evidence retrieval. Renderer repeats validation itself. Test every SV and C2 pair; this contract does not require a #171 implementation to merge.
+
+| ID | Required positive and negative controls |
+| --- | --- |
+| SV-01 identity | Distinct IDs, exact catalog refs and reciprocal inventory links; duplicate group/definition/inventory/run/fixture/attempt IDs, duplicate context under fresh ID, broken backlinks reject. |
+| SV-02 definitions | Exact full base snapshot and retired-to-active lineage; deleted/reused IDs, cycles/missing active leaves, retired/needs-expansion run rows, altered expectation/method and suppressed build provenance reject. |
+| SV-03 scope | Actual approved Plan facts and all individual scope/override/N/A/exclusion decisions, fixed denominator; changed context/fixture/role/applicability/unsupported omission reject, new verified scope revision/reset trace accepts. |
+| SV-04 provenance | Approved actual criteria, exact subject/manifest/build/fixture identities and calendar instants; unequal bytes/SHA/URL/fixture set, wrong provenance/time/criteria status reject. Publication/source-only corpus works without UI/build. |
+| SV-05 authorization | Actual independent reviewer and Owner authority at decision time, exact decision target; unknown trust root/authority 3, contradictory roles/unauthorized actor 2; shared login alone proves nothing. |
+| SV-06 execution/evidence | Matching actual synthetic bytes and row/attempt/criterion trace; tamper 2, absent access/material 3, path traversal/symlink escape 2, unexecuted assertion never Pass; Judgment cannot solely support Blocking. |
+| SV-07 history | Immutable baseline, append-only working history, immediate finalized predecessor and reviewed correction; mutation/deletion/reuse/reorder, wrong run/skipped revision/cycle/fork/wrong prior digest reject; unavailable authoritative head 3. |
+| SV-08 canonical | Cross-runtime exact bytes/hashes, insertion order invariance/array sensitivity, scalar ordering/numeric keys/escaping/normalization, safe integer limits, self-field exclusion distinct from full-file SHA. Reject duplicate/escape-equivalent keys, BOM/invalid UTF-8/surrogate/-0/fraction/exponent/nonfinite; bound nested size/depth. |
+| SV-09 metrics | P=2 F=1 B=1 U=2 N=2 -> A=6 R=8, completeness 3/6=50.0%, pass 2/3=66.7%, unverified 3/6=50.0%, N/A 2/8=25.0%; all Pending, all N/A, empty strata, exact half-up ties and zero denominators. Inventory/criticality/effective mandatory separate; no excluded/retired seeds counted executed. |
+| SV-10 render | Exact columns/sort/LF/hash; repeated identical input byte-identical across clock/locale, hostile Markdown/HTML/URL/control content safely encoded/redacted, no input mutation/overwrite. Failed 2/3 finalized inputs produce no successful view. |
+| SV-11 portability | Actual source-only technical corpus and publication-specific catalog/artifact without UI/build/Pageworks pins; illustrative-only example freeze reject. |
+| SV-12 report | Exact Report bytes/facts/narrative consistency review and actual findings/decisions, E3 assurance and G03 recommendation comparison; wrong finding/closure/status/recommendation reject; missing proof 3. No inferred release/waiver/closure. |
+
+| ID | Required control and expected outcome |
+| --- | --- |
+| C2-01 | Verified Plan/scope/actor exact binding 0; one Plan byte changed 2. |
+| C2-02 | Same text/login/URL without authenticated authority 3. |
+| C2-03 | Exactly one facts block 0; duplicate/malformed/contradictory selected scope 2. |
+| C2-04 | Append matching real execution with unchanged freeze projection 0; changed context 2. |
+| C2-05 | New prerequisite-to-execution attempt valid; Blocked-to-N/A or duplicate host/context under new row ID 2. |
+| C2-06 | New approved scopeRevision/baseline with prior history and affected resets 0; missing authorization 3; erased prior attempts 2. |
+| C2-07 | Exact immediate registered finalized predecessor 0; rev1 pointer/wrong run/skip/cycle/fork 2; unavailable history 3. |
+| C2-08 | U+E000/U+1F600/numeric keys scalar-order equality; reversed array changes digest; wrong declared digest 2. |
+| C2-09 | Reject duplicate/escape-equivalent key, -0, 1e0, 1.0, 9007199254740992, lone surrogate, NaN, BOM, invalid UTF-8 and bounded nested malformed values with 2. |
+| C2-10 | Exact active base + individually approved flag override 0; unauthorized/retired/suppressed required provenance 2, absent proof 3. |
+| C2-11 | Actual portable catalog/artifact/fixture corpus 0 without UI/build; illustrative-only freeze 2. |
+| C2-12 | Correct bytes but missing independently verified access 3; byte tamper 2; remote reference without local material 3. |
+| C2-13 | Exact SV-09 fractions, rounding and separate strata/inventory; no percentage release threshold. |
+| C2-14 | Report Proceed with open Critical finding 2; valid report binding does not authorize release. |
+| C2-15 | Identical validated input twice gives identical safe output; no secret/error echo; unsafe public refs 2. |
+| C2-16 | Historical blob at actual old pin verifies; frozen inventory silently substituted for new subject 2, actual subject unavailable 3. |
+
+Additional semantic controls: reject correction change pointers to Report/post-result/self fields and overlapping/incomplete before-after traces; indirect digest/reference cycles; fake self-verified receipt or trust config; same-owner retrieval mislabelled independent; authority expired at decision time; finding waiver/closure/Accepted Risk without actual authorized evidence; unapproved Qualified gaps; aborted assertions in shared evidence; pending failure hidden by later selection; retention prerequisites unavailable; correction addition/deletion vs null. Run positive/negative calendar leap-day/offset chronology and approved assessmentTime comparisons. Parser/resource/diagnostic-redaction/atomic-output tests belong to #171, not this structural harness.
+
+## Reproducing contract checks without new repository scripts
+
+From repository root in an already provisioned environment with the observed Python/jsonschema set and Node, extract the single marked corpus below to an external temporary .py file and run it. For example in PowerShell (no install):
+
+```powershell
+$notes = Get-Content -Raw -Encoding utf8 docs/audits/framework/validation-notes.md
+$corpus = [regex]::Match($notes, '(?s)<!-- contract176-corpus -->\s*```python\s*(.*?)\s*```\s*<!-- /contract176-corpus -->').Groups[1].Value
+if (-not $corpus) { throw 'Missing contract corpus' }
+$probeFile = Join-Path ([System.IO.Path]::GetTempPath()) 'verify-contract176.py'
+[System.IO.File]::WriteAllText($probeFile, $corpus, [System.Text.UTF8Encoding]::new($false))
+python $probeFile
+```
+
+The harness imports the real standard validator; it never substitutes an evaluator. It retrieves historical inputs from the local Git object database, reads the exact current candidate files, performs no network request/install and writes no run results. Its simple canonical emission functions test prevalidated vectors only; production strict parsing/semantics/resolution/rendering remain separately gated #171 work.
+
+<!-- contract176-corpus -->
+```python
+"""Ephemeral #176 contract controls; not the #171 semantic validator."""
+import copy, hashlib, json, pathlib, re, subprocess, importlib.metadata as metadata
+from jsonschema import Draft202012Validator
+from referencing import Registry
+
+P=pathlib.Path('docs/audits/framework'); BASE='3ea7d16f75232de855d2ae8b23ecfb95093f7fcd'
+def gitfile(name): return subprocess.check_output(['git','show',f'{BASE}:docs/audits/framework/{name}'])
+def read(name): return json.loads((P/name).read_bytes())
+def clone(x): return copy.deepcopy(x)
+def put(x,path,value):
+ for k in path[:-1]: x=x[k]
+ x[path[-1]]=value
+def drop(x,path):
+ for k in path[:-1]: x=x[k]
+ del x[path[-1]]
+def canon(x): return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8')
+def digest(x): return hashlib.sha256(canon(x)).hexdigest()
+def envelope(t,p): return {'profile':'pilot-canonical-v1','projectionType':t,'payload':p}
+H='a'*64; G='b'*40
+def art(name='synthetic'): return {'kind':'artifact','namespace':'synthetic','revision':'immutable-v1','objectId':name,'sha256':H}
+def att(name='decision'): return {'kind':'attestation','namespace':'synthetic','revision':'immutable-v1','objectId':name,'sha256':H}
+BUILD={'sourceRef':art('subject'),'manifestRef':art('manifest'),'buildSha':G,'url':'https://example.invalid/synthetic'}
+FIX={'id':'synthetic-corpus','variant':'v1','reference':art('corpus')}
+
+schema=read('ledger.schema.json');old=json.loads(gitfile('ledger.schema.json'))
+for s in [schema,old]: Draft202012Validator.check_schema(s)
+# Empty registry prevents automatic retrieval. Only local fragment references are used.
+V=Draft202012Validator(schema,registry=Registry()); O=Draft202012Validator(old,registry=Registry())
+assert all(not list(V.iter_errors(read(n))) for n in ['coverage-definitions.json','example-pageworks-ledger.json','example-publication-ledger.json'])
+catalog_bytes=gitfile('coverage-definitions.json');catalog=json.loads(catalog_bytes)
+assert not list(V.iter_errors(catalog))
+assert hashlib.sha256(catalog_bytes).hexdigest()=='78c9c08f6a70ec49f8059535c0d15da30da77e8ebcb408733e2bd9922651c3d5'
+assert subprocess.check_output(['git','diff','--','docs/audits/framework/coverage-definitions.json'])==b''
+for name in ['example-pageworks-ledger.json','example-publication-ledger.json']:
+ x=read(name);assert x['exampleOnly'] and x['state']=='draft'
+ assert all(r['disposition']=='Pending' and r['attempts']==[] for r in x['rows'])
+ oldx=json.loads(gitfile(name)); assert [r['definition'] for r in x['rows']]==[r['definition'] for r in oldx['rows']]
+ assert [i['rationale'] for i in x['inventory']]==[i['rationale'] for i in oldx['inventory']]
+print('Metaschemas=2; exact Git catalog/current checkout examples=3; preserved catalog/definitions/rationales=PASS')
+
+def frozen(v2,publication=False):
+ x=clone(read('example-publication-ledger.json' if publication else 'example-pageworks-ledger.json') if v2 else json.loads(gitfile('example-publication-ledger.json' if publication else 'example-pageworks-ledger.json')))
+ x.update(state='frozen',exampleOnly=False)
+ if v2:
+  x.update(scopeDigest=H,approvalRef=att(),fixturePins=[clone(FIX)])
+  if not publication:x['pins']['build']=clone(BUILD)
+ else:
+  x.update(planDigest=H,definitionDigest=H,approvalRef='synthetic-approval',fixturePins=[{'id':'synthetic-corpus','reference':'synthetic','sha256':H}])
+  if not publication:x['pins'].update(buildSha=G,buildUrl=BUILD['url'])
+ return x
+
+def executed(v2,fail=False):
+ x=frozen(v2);i=next(i for i,r in enumerate(x['rows']) if r['definition']['contextKind']=='ui');x['rows'].insert(0,x['rows'].pop(i));r=x['rows'][0];r['disposition']='Fail' if fail else 'Pass'
+ if v2:
+  x['frozenRef']=art('baseline')
+  ev={'id':'EV1','reference':art('evidence'),'classification':'public-sanitized','sanitization':'synthetic','retention':'synthetic','trace':{'rowId':r['id'],'attemptId':'A1','criterionRef':art('criterion'),'fixtureIds':[FIX['id']]}}
+  result={'expected':'synthetic','actual':'synthetic','measurement':'synthetic','grade':'Measured','reproduction':'synthetic','evidence':[ev],'findingIds':['F1'] if fail else [],'issueRefs':[art('issue')] if fail else []}
+  execution={'subjectRef':art('subject'),'executorId':'synthetic','tool':'synthetic','toolVersion':'1','timestamp':'2026-12-09T01:00:00Z','fixturePins':[clone(FIX)],'build':clone(BUILD)}
+  r.update(attempts=[{'id':'A1','kind':'execution','recordedAt':'2026-12-09T01:00:00Z','outcome':r['disposition'],'execution':execution,'result':result}],currentAttemptId='A1')
+ else:
+  ev={'id':'EV1','kind':'log','reference':'synthetic','integrity':'sha256','digest':H,'access':'public-sanitized','retention':'synthetic','sanitization':'synthetic'}
+  r['execution']={'subjectRef':'synthetic','tool':'synthetic','toolVersion':'1','timestamp':'2026-12-09T01:00:00Z','executor':'synthetic','fixtureIds':[FIX['id']],'buildSha':G,'url':BUILD['url']}
+  r['result']={'expected':'synthetic','actual':'synthetic','measurement':'synthetic','grade':'Measured','reproduction':'synthetic','evidence':[ev]}
+  if fail:r['result']['findingId']='F1';r['issueId']='synthetic'
+ return x
+
+def blocked(v2):
+ x=frozen(v2);r=x['rows'][0];r['disposition']='Blocked'
+ b={'prerequisite':'synthetic','retryCondition':'synthetic'}
+ if v2:
+  x['frozenRef']=art('baseline');b['ownerId']='synthetic';r.update(currentAttemptId='B1',attempts=[{'id':'B1','kind':'prerequisite','recordedAt':'2026-12-09T01:00:00Z','outcome':'Blocked','blocker':b}])
+ else:b['owner']='synthetic';r.update(blocker=b,rationale='synthetic')
+ return x
+
+def structural_vectors(v2):
+ tests=[]
+ def add(n,x,expected):tests.append((n,x,expected))
+ def mutation(n,x,path,value=None,remove=False,expected=False):
+  x=clone(x);(drop(x,path) if remove else put(x,path,value));add(n,x,expected)
+ f=frozen(v2);pub=frozen(v2,True);e=executed(v2);fail=executed(v2,True);b=blocked(v2)
+ buildpath=['pins','build'] if v2 else ['pins','buildSha']
+ def nobuild(x):
+  x=clone(x)
+  if v2:del x['pins']['build']
+  else:x['pins'].pop('buildSha',None);x['pins'].pop('buildUrl',None)
+  return x
+ for n in ['example-pageworks-ledger.json','example-publication-ledger.json']:add(n,read(n) if v2 else json.loads(gitfile(n)),True)
+ add('frozen UI valid',f,True);add('UI missing build',nobuild(f),False)
+ x=nobuild(f)
+ for r in x['rows']:r['definition']['requiresBuild']=False
+ add('UI flags false missing build',x,False)
+ mutation('SHA without URL',f,['pins','build','url'] if v2 else ['pins','buildUrl'],remove=True)
+ x=clone(pub);r=x['rows'][0];r['definition']['requiresBuild']=True;r['definition']['contextKind']='technical';r['context']={'path':'synthetic','symbol':'synthetic','environment':'synthetic','tool':'synthetic','version':'1'}
+ add('technical build dependent missing build',x,False)
+ add('portable publication no build',pub,True);mutation('empty fixtures',pub,['fixturePins'],[])
+ mutation('exampleOnly freeze',f,['exampleOnly'],True);mutation('retired freeze',f,['rows',0,'definition','lifecycle'],'retired')
+ add('Pass',e,True);add('Fail',fail,True)
+ evpath=['rows',0,'attempts',0,'result','evidence',0] if v2 else ['rows',0,'result','evidence',0]
+ mutation('unverified evidence representation',e,evpath+(['reference','sha256'] if v2 else ['integrity']),'unverified')
+ mutation('unavailable evidence representation',fail,evpath+(['classification'] if v2 else ['access']),'unavailable')
+ x=clone(e)
+ if v2:x['rows'][0]['attempts'][0]['result']['evidence'][0]['reference']={'kind':'git-file','namespace':'synthetic','revision':G,'commit':G,'path':'synthetic.log','sha256':H}
+ else:x['rows'][0]['result']['evidence'][0].update(integrity='immutable-commit',digest=G)
+ add('immutable Git evidence',x,True)
+ mutation('Git evidence missing full commit',x,evpath+(['reference','commit'] if v2 else ['digest']),remove=True)
+ for disposition in ['Pending','Blocked','N/A']:
+  x=clone(e);x['rows'][0]['disposition']=disposition
+  if v2:
+   if disposition=='N/A':x['rows'][0]['applicability']['status']='not-applicable'
+  else:
+   x['rows'][0].pop('result');x['rows'][0].update(rationale='synthetic',review={'reviewer':'synthetic','reference':'synthetic'},blocker={'owner':'synthetic','prerequisite':'synthetic','retryCondition':'synthetic'})
+  add(disposition+' with execution',x,False)
+ add('valid prerequisite Blocked',b,True)
+ mutation('executed UI without build',e,['rows',0,'attempts',0,'execution','build'] if v2 else ['rows',0,'execution','buildSha'],remove=True)
+ mutation('execution with blocker',e,['rows',0,'attempts',0,'blocker'] if v2 else ['rows',0,'blocker'],{'ownerId' if v2 else 'owner':'synthetic','prerequisite':'synthetic','retryCondition':'synthetic'})
+ mutation('draft finalization forbidden',read('example-publication-ledger.json') if v2 else json.loads(gitfile('example-publication-ledger.json')),['finalization'],{})
+ mutation('finalized missing attestation',pub,['state'],'finalized')
+ mutation('revision2 missing predecessor',pub,['revision'],2)
+ # Four historical accepted residual shapes; v2 intentionally rejects revision-one pointer.
+ mutation('residual unrelated nonempty fixture',pub,['fixturePins',0,'id'],'unrelated',expected=True)
+ mutation('residual different actual build',e,['rows',0,'attempts',0,'execution','build','buildSha'] if v2 else ['rows',0,'execution','buildSha'],'c'*40,expected=True)
+ mutation('residual impossible calendar instant',e,['rows',0,'attempts',0,'execution','timestamp'] if v2 else ['rows',0,'execution','timestamp'],'2026-02-31T01:00:00Z',expected=True)
+ pointer={'snapshotRef':art('previous'),'runId':pub['runId'],'revision':1,'ledgerDigest':H,'reason':'synthetic','changes':[{'pointer':'/rows','beforeDigest':H,'afterDigest':H,'reason':'synthetic'}]} if v2 else 'synthetic-previous'
+ mutation('residual revision1 predecessor',pub,['correctionOf'],pointer,expected=not v2)
+ assert len(tests)==30
+ validator=V if v2 else O
+ for i,(n,x,expected) in enumerate(tests,1):
+  errors=list(validator.iter_errors(x));actual=not errors
+  assert actual==expected,(v2,i,n,expected,[z.message[:200] for z in errors[:2]])
+ print(('successor' if v2 else 'historical')+' 26+4 controls=30/30')
+ return tests
+
+legacy=structural_vectors(False);current=structural_vectors(True)
+# Additional closed-shape C2 controls; no semantic implementation is claimed.
+tests=[]
+def check(n,x,expected,fragment=None):
+ v=V if fragment is None else Draft202012Validator({'$schema':schema['$schema'],'$defs':schema['$defs'],'$ref':'#/$defs/'+fragment},registry=Registry())
+ actual=v.is_valid(x);assert actual==expected,(n,actual,expected);tests.append(n)
+def mutate(n,path,value=None,remove=False,base=None):
+ x=clone(base or frozen(True,True));drop(x,path) if remove else put(x,path,value);check(n,x,False)
+mutate('unknown run version',['schemaVersion'],'0.9.0')
+mutate('unknown catalog format',['catalogFormatVersion'],'0.9.0-pilot')
+mutate('missing schemaRef',['schemaRef'],remove=True)
+mutate('untyped Plan',['planRef'],'mutable-string')
+mutate('unknown reference tag',['planRef','kind'],'url')
+mutate('extra ref field',['planRef','url'],'https://example.invalid')
+mutate('missing byte digest',['planRef','sha256'],remove=True)
+mutate('unknown applicability',['rows',0,'applicability','status'],'unknown')
+mutate('no fixture variant',['rows',0,'fixtureVariant'],remove=True)
+mutate('attempt N/A outcome',['rows',0,'attempts',0,'outcome'],'N/A',base=executed(True))
+mutate('no current attempt',['rows',0,'currentAttemptId'],remove=True,base=executed(True))
+mutate('no frozenRef with attempt',['frozenRef'],remove=True,base=executed(True))
+mutate('missing correction reason',['rows',0,'attempts',0,'supersedes'],'OLD',base=executed(True))
+mutate('unsafe numeric width',['rows',0,'context','viewport','width'],9007199254740992,base=executed(True))
+mutate('unknown override field',['rows',0,'overrides'],[{'field':'expectation','original':False,'effective':True,'rationale':'synthetic'}])
+mutate('scope2 no scopeChange',['scopeRevision'],2)
+mutate('applicable N/A contradiction',['rows',0,'disposition'],'N/A')
+mutate('unknown top field',['surprise'],True)
+mutate('unknown execution field',['rows',0,'attempts',0,'execution','extra'],True,base=executed(True))
+mutate('invalid execution grade',['rows',0,'attempts',0,'result','grade'],'Verified',base=executed(True))
+mutate('Fail missing finding',['rows',0,'attempts',0,'result','findingIds'],[],base=executed(True,True))
+mutate('Fail missing issue',['rows',0,'attempts',0,'result','issueRefs'],[],base=executed(True,True))
+mutate('prerequisite missing owner',['rows',0,'attempts',0,'blocker','ownerId'],remove=True,base=blocked(True))
+mutate('unknown context property',['rows',0,'context','uiOnly'],'unexpected')
+pub=read('example-publication-ledger.json')
+assert 'build' not in pub['pins'] and pub['rows'][0]['definition']['contextKind']=='publication'
+plan=(P/'plan-template.md').read_text(encoding='utf-8')
+facts=json.loads(re.search(r'<!-- inspection-plan-facts:0.2.0-pilot -->\s*```json\s*(.*?)\s*```\s*<!-- /inspection-plan-facts -->',plan,re.S).group(1))
+check('Plan facts',facts,True,'v2PlanFacts');f=clone(facts);f['planRef']=art();check('Plan self ref forbidden',f,False,'v2PlanFacts')
+f=clone(facts);f['schemaRef']='string';check('Plan typed ref',f,False,'v2PlanFacts')
+report={'factsVersion':'0.2.0-pilot','runId':'SYNTHETIC','scopeRevision':1,'revision':1,'scopeDigest':H,'resultContentDigest':H,'assessmentTime':'2026-12-09T01:00:00Z','assurance':'Insufficient','assuranceRationale':'synthetic','qualifiedGapRowIds':[],'qualifiedGaps':[],'releaseRecommendation':'Blocked','findings':[],'limitations':['synthetic']}
+check('Report facts',report,True,'v2ReportFacts');f=clone(report);f['candidateDigest']=H;check('Report cycle field forbidden',f,False,'v2ReportFacts')
+f=clone(report);f.pop('resultContentDigest');check('Report result binding required',f,False,'v2ReportFacts')
+decision={'factsVersion':'0.2.0-pilot','decision':'freeze','runId':'SYNTHETIC','scopeRevision':1,'revision':1,'actorId':'synthetic','role':'approver','decidedAt':'2026-12-09T01:00:00Z','subjectRef':art(),'planRef':art(),'schemaRef':art(),'definitionRef':art(),'scopeDigest':H,'targetType':'freeze-v1','targetDigest':H,'coveredIds':['SYNTHETIC'],'evidenceRefs':[],'statement':'synthetic'}
+check('Decision shape',decision,True,'v2AttestationFacts');f=clone(decision);f.pop('actorId');check('Decision actor required',f,False,'v2AttestationFacts')
+print('Additional C2 structural controls='+str(len(tests))+'/'+str(len(tests)))
+
+portable={'kind':'definitions','schemaVersion':'0.2.0-pilot','subjectRef':art('publication'),'groups':[{'id':'publication-example','title':'Synthetic publication'}],'criteriaSources':[{'id':'E01','version':'v2.7.1','status':'Approved','reference':art('criterion')}],'fixtures':[{'id':'example-publication','description':'Synthetic corpus','state':'definition-only','pinRequired':'Actual bytes before freeze'}],'inventory':clone(pub['inventory']),'rows':[clone(pub['rows'][0]['definition'])],'lineage':[],'limitations':['Synthetic shape only, no actual Approved criteria claim.']}
+assert V.is_valid(portable)
+assert 'planningPins' not in portable and 'build' not in pub['pins']
+print('Portable catalog/publication without Pageworks/UI/build fields=PASS')
+
+final=frozen(True,True);final.update(state='finalized',frozenRef=art('baseline'),resultContentDigest=H,reportRef=art('report'),candidateDigest=H,finalization={'assurance':'Insufficient','rationale':'Synthetic shape, never execution approval','qualifiedGapRowIds':[],'qualifiedGaps':[],'reviewerRef':att('review'),'approverRef':att('approval'),'decidedAt':'2026-12-09T01:00:00Z','ledgerDigest':H})
+assert V.is_valid(final)
+bad=clone(final);bad['finalization'].pop('reviewerRef');assert not V.is_valid(bad)
+second=clone(final);second['revision']=2;second['correctionOf']={'snapshotRef':art('prior'),'runId':second['runId'],'revision':1,'ledgerDigest':H,'reason':'synthetic','changes':[{'pointer':'/rows','beforeDigest':H,'afterDigest':H,'reason':'synthetic'}]};assert V.is_valid(second)
+changed=frozen(True,True);changed['scopeRevision']=2;changed['scopeChange']={'previousFrozenRef':art('old-baseline'),'previousLedgerRef':art('old-working'),'previousScopeRevision':1,'previousScopeDigest':H,'reason':'synthetic','changes':[{'rowId':changed['rows'][0]['id'],'action':'reset','reason':'synthetic','priorAttemptIds':[]}],'reviewRef':att('scope-review')};assert V.is_valid(changed)
+for pointer in ['/reportRef','/correctionOf/changes']:
+ bad=clone(second);bad['correctionOf']['changes'][0]['pointer']=pointer;assert not V.is_valid(bad)
+print('Finalized/correction/scope-change shape controls=6/6 (not semantic approval)')
+
+# Cross-runtime emission only; this is not a strict parser or a production canonicalizer.
+vectors=[{'z':[3,2,1],'a':{'b':2,'a':1}},{'\ue000':1,'\U0001f600':2,'10':3,'2':4,'01':5},{'a':[1,2]},{'a':[2,1]},{'a':'\b\f\n\r\t\0\x1f/\\"','é':'e\u0301','😀':'😃'},{'n':9007199254740991,'m':-9007199254740991},{'runId':'SYNTHETIC','revision':1,'finalization':{'assurance':'Qualified'}}]
+node=r'''const fs=require('fs'),crypto=require('crypto');const v=JSON.parse(fs.readFileSync(0,'utf8'));function cmp(a,b){a=Array.from(a,c=>c.codePointAt(0));b=Array.from(b,c=>c.codePointAt(0));for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]!==b[i])return a[i]-b[i];return a.length-b.length}function c(x){if(Array.isArray(x))return '['+x.map(c).join(',')+']';if(x!==null&&typeof x==='object')return '{'+Object.keys(x).sort(cmp).map(k=>JSON.stringify(k)+':'+c(x[k])).join(',')+'}';return JSON.stringify(x)}process.stdout.write(JSON.stringify(v.map(x=>{let s=c(x);return {hex:Buffer.from(s).toString('hex'),sha256:crypto.createHash('sha256').update(s).digest('hex')}})));'''
+out=json.loads(subprocess.check_output(['node','-e',node],input=json.dumps(vectors,ensure_ascii=False).encode()))
+for x,y in zip(vectors,out):assert canon(x).hex()==y['hex'] and digest(x)==y['sha256']
+assert digest(vectors[0])=='1091dc174dc6c07ac67ef2d72bdb0c7e0ed77ee2179b638970c8ed6a2bc2ed1b'
+assert digest(vectors[1])=='7c2828a828538a1bdfeaa534723c4b699d1bce3a4bcd2abc52a4d43a84401e03'
+assert digest(vectors[2])!=digest(vectors[3])
+assert digest({'b':2,'a':1})==digest({'a':1,'b':2})
+print('Python/Node canonical exact-byte and hash matches=7/7')
+for i,y in enumerate(out,1):print('CANON',i,y['hex'],y['sha256'])
+
+# Explicit graph and projection isolation controls, not evidence/authority validation.
+deps={'inputs':[],'plan':['inputs'],'scope':['plan'],'freezeDecision':['scope'],'baseline':['freezeDecision'],'attempts':['baseline'],'result':['attempts'],'report':['result'],'candidate':['report'],'review':['candidate'],'approval':['candidate'],'final':['review','approval'],'external':['final']}
+def acyclic(graph):
+ active=set();done=set()
+ def visit(n):
+  if n in active:return False
+  if n in done:return True
+  active.add(n)
+  if not all(visit(x) for x in graph[n]):return False
+  active.remove(n);done.add(n);return True
+ return all(visit(n) for n in graph)
+assert acyclic(deps)
+for a,b in [('report','final'),('scope','freezeDecision'),('result','candidate')]:
+ g=clone(deps);g[a].append(b);assert not acyclic(g)
+scopekeys='runId scopeRevision activity subjectProfile scopeMode catalogFormatVersion schemaRef definitionRef planRef pins roles policy inventory exclusions fixturePins rows'.split()
+rowkeys='id definition overrides context applicability fixtureVariant'.split()
+def scope(x):
+ q={k:clone(x[k]) for k in scopekeys};q['rows']=[{k:clone(r[k]) for k in rowkeys} for r in x['rows']];return envelope('freeze-v1',q)
+x=frozen(True);a=digest(scope(x));x['rows'][0]['disposition']='Blocked';x['rows'][0]['attempts']=[{'synthetic':'ignored only in scope'}];assert digest(scope(x))==a
+x['approvalRef']=att('different');assert digest(scope(x))==a
+x['rows'][0]['context']['state']='changed';assert digest(scope(x))!=a
+assert digest(envelope('freeze-v1',{}))!=digest(envelope('result-v1',{}))
+f={'finalization':{'assurance':'Insufficient','ledgerDigest':H}};c=clone(f);del c['finalization']['ledgerDigest'];a=digest(c);f['finalization']['ledgerDigest']='b'*64;del f['finalization']['ledgerDigest'];assert digest(f)==a
+f['finalization']['assurance']='Qualified';assert digest(f)!=a
+print('Acyclic dependency/negative cycle and projection isolation controls=10/10')
+print('Contract preparation controls PASS; semantic/trust/parser/renderer acceptance remains #171, not executed here.')
+
+```
+<!-- /contract176-corpus -->
+
+## Historical Workstream A validation notes
+
 # Planning validation notes
 
 2026-12-09 WITA. Authoring host ChatGPT (Codex / Work / Web) (Web). Validated generated JSON objects against the authored schema's keyword subset using an ephemeral in-memory evaluator (type/required/properties/additionalProperties/items/enum/const/pattern/minimum/minLength/minItems/uniqueItems/ref/oneOf/allOf/if/then/not); **not** an independent full Draft 2020-12 validator and no executable code committed. Standard-validator check and detailed inventory refinement remain required before closing planning.
