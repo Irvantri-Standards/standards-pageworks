@@ -3,7 +3,7 @@
   "schemaVersion": "0.1.0-pilot",
   "subject": "Standards Pageworks",
   "planningPins": {
-    "pageworks": "4551085e5c94ce68482ff4dab4ab11a4b2d6e97d",
+    "pageworks": "3ceb4ba3391fc8a498c305738962a6823b21d855",
     "standardsDesign": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
     "inventoryObservedRef": "ade2da6cc4023339b1a9478b062e9361d533692f"
   },
@@ -841,7 +841,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Canonical add-normative-rule; Rule-authoring procedure, not runtime code; retain X01 preflight rule/emitter coverage and the skill mirror check. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -855,7 +855,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Canonical ai-studio-pr-handoff; AI Studio handoff procedure, not product behavior; retain AGENTS constraints and CI verification checks plus mirror check. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -869,7 +869,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Canonical inspection-report; Inspection-report authoring procedure; retain G03 report/independent-review checks under #158 and mirror check. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -883,7 +883,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Canonical sync-standards-tokens; Token synchronization procedure; retain S08 token, sync-tokens drift, token-drift workflow and mirror checks. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -897,7 +897,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Canonical verify-print-and-deploy; Print/deploy verification procedure; retain X02–X04 export, C04 manifest/live-smoke and mirror checks. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -911,7 +911,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Mirror of add-normative-rule; retain INV:scripts/sync-skills.mjs/mirror and corresponding source-skill review. Rule-authoring procedure, not runtime code; retain X01 preflight rule/emitter coverage and the skill mirror check. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -925,7 +925,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Mirror of ai-studio-pr-handoff; retain INV:scripts/sync-skills.mjs/mirror and corresponding source-skill review. AI Studio handoff procedure, not product behavior; retain AGENTS constraints and CI verification checks plus mirror check. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -939,7 +939,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Mirror of inspection-report; retain INV:scripts/sync-skills.mjs/mirror and corresponding source-skill review. Inspection-report authoring procedure; retain G03 report/independent-review checks under #158 and mirror check. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -953,7 +953,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Mirror of sync-standards-tokens; retain INV:scripts/sync-skills.mjs/mirror and corresponding source-skill review. Token synchronization procedure; retain S08 token, sync-tokens drift, token-drift workflow and mirror checks. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -967,7 +967,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Mirror of verify-print-and-deploy; retain INV:scripts/sync-skills.mjs/mirror and corresponding source-skill review. Print/deploy verification procedure; retain X02–X04 export, C04 manifest/live-smoke and mirror checks. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -981,7 +981,7 @@
         "changeRisk": "R1"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Source formatting configuration, not product-runtime behavior; retain C05 static/build checks and read-only formatting review if a relevant criterion applies. At planning review, compare the actual glob-specific indentation, charset and line-ending rules with representative tracked files; C05 alone does not evaluate EditorConfig. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1033,7 +1033,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Issue intake routing; retain read-only governance review of actual issue channels and G01 compliance. Read the pinned config directly and verify its contact links and blank-issue setting against current intake policy; reviewing a resulting issue alone misses these settings. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1047,7 +1047,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Task intake structure; retain actual #158 issue scope/risk/capability review against G01. Read the pinned template directly for required prompts and defaults, including risk, capability and verification, as well as reviewing the actual issue. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1078,7 +1078,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; PR intake structure; retain actual PR Platform/risk/verification/authorization review against G01/H02. Read the pinned template directly for required Platform, risk, verification and authorization prompts as well as reviewing the actual PR. Individual Owner approval or reinclusion required.",
       "rowIds": [],
       "observedRef": "3ceb4ba3391fc8a498c305738962a6823b21d855"
     },
@@ -1305,7 +1305,7 @@
         "changeRisk": "R1"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Product requirements reference; retain read-only truthfulness comparison of applicable claims with S/D/P/X/C groups, reinclude unsupported claim checks. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1319,7 +1319,7 @@
         "changeRisk": "R1"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Public project description; retain read-only truthfulness comparison of documented capabilities, commands and deployment with AGENTS and S01/C04/C05; reinclude unverified applicable claims. Resolve the actual README image reference and review the documentation lockup under B01 alongside the documented feature and command claims. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1333,7 +1333,7 @@
         "changeRisk": "R1"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Planned feature reference, not evidence of implemented behavior; distinguish planned from shipped against actual inventory and PRD; retain applicable truthfulness checks. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1365,7 +1365,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Token-vendoring decision; retain S08 and INV:scripts/sync-tokens.mjs/drift. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1379,7 +1379,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Build manifest and deploy gate decision; retain C04 and INV:scripts/write-build-info.mjs/sha plus live-smoke manifest. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1393,7 +1393,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Canonical rules and historical shim design; retain AGENTS constraints, CLAUDE/GEMINI shims and skill mirror check; account for superseding ADR 0013. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1407,7 +1407,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Strict typing, static gate and utility separation decision; retain C05 package/tsconfig/CI checks and C03 utility tests. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1421,7 +1421,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Print DOM isolation and lazy-loading decision; retain X02–X03 print isolation and S01 lazy-load/C05 static checks. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1435,7 +1435,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; SVG safety decision; retain C02 import sanitization and C03 diagramSvg checks. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1449,7 +1449,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Formal-document master and pagination decision; retain D04 and X02 output geometry/flow criteria. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1463,7 +1463,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Measured flowing pagination decision; retain D04 flow layout and X02 PDF checks. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1477,7 +1477,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Offline, fonts, tokens and press geometry decision; retain C04, S08, X02 and X04. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1491,7 +1491,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Asset-reference architecture decision; retain D03, S05, C01 and C03 figure/asset checks. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1505,7 +1505,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Historical v2 development governance decision; retain current AGENTS constraints and C05 CI checks, applying superseding standards. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1519,7 +1519,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Window-open exception decision; retain C05 permission/security and applicable X02/X03 export interactions. Read the currently reachable window.open call sites directly for the allowed targets and opener safeguards; a general C05 pass alone does not exercise this exception. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1533,7 +1533,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Skill mirroring decision; retain INV:scripts/sync-skills.mjs/mirror and actual file-pair comparison. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1547,7 +1547,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Wrangler config and preview decision; retain INV:wrangler.jsonc/worker, C04 manifest and preview/deploy checks. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1561,7 +1561,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Manual rollback decision; retain INV:scripts/report-regression.sh/route, live-smoke failure check and separate read-only rollback readiness review; no actual rollback. Review the current runbook alongside the live-smoke workflow to verify Owner-only responsibility, available manifest/version identifiers and failure handoff. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1575,7 +1575,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Single-owner identity decision; retain AGENTS constraints and actual independent role/approval verification, without assuming distinct accounts. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1589,7 +1589,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Existing sign-in decision; retain C05 credential-policy and actual authorized access review; no credential disclosure or changes. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1603,7 +1603,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Historical G/H v1 adoption; retain current AGENTS conformance pins and effective G/H checks, including superseding ADR 0019/0025. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1617,7 +1617,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; G/H v2 adoption and historical restrictions; retain AGENTS constraints and current authorization review, including ADR 0020/0025. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1631,7 +1631,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Merge-on-authorization decision; retain actual PR authorization/required-check review under AGENTS and H02; no merge by inspection. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1645,7 +1645,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Gemini Task platform boundary decision; retain AGENTS platform/capability and actual author/reviewer capability review. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1659,7 +1659,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Folio/Figure nomenclature decision; retain R02 T6 and S03/S05 relevant labels. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1673,7 +1673,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; G03 adoption decision; retain the baseline finding mappings, T1–T6 and G03 report review. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1687,7 +1687,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Two-pilot architecture decision; retain #158 plan/ledger/report review and #171 semantic-contract review. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1702,7 +1702,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Reference-only proposal for product execution: inspect G01 v2.1.0 adoption and canonical platform naming through the active AGENTS/G01 governance checks and accepted ADR decision record; retain this exact decision as a criterion input. Individual Owner approval or reinclusion required.",
+      "rationale": "Reference-only proposed product-execution omission; G01 v2.1.0 naming decision; retain AGENTS constraints and G01 canonical Platform-prefix/table verification. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1717,7 +1717,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Reference-only proposal for product execution: E1–E8 govern planning, applicability, assurance, evidence and authority checks; evaluate through #158/#171/#172 and actual plan review rather than duplicating a product runtime case. Individual Owner approval or reinclusion required.",
+      "rationale": "Reference-only proposed product-execution omission; E1–E8 pilot policy decision; retain #158 plan, #171 semantic controls, #172 evidence feasibility and actual scope/role/freeze review. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -1731,7 +1731,7 @@
         "changeRisk": "R2"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Decision index; retain read-only index/link/effective-status reconciliation of ADRs 0024–0026 and AGENTS constraints. Individual Owner approval or reinclusion required.",
       "rowIds": [],
       "observedRef": "3ceb4ba3391fc8a498c305738962a6823b21d855"
     },
@@ -1746,7 +1746,7 @@
         "changeRisk": "R1"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Documentation lockup asset; retain R01-O02/brand and actual S02 branding checks plus comparison with upstream B01 asset; reinclude if documentation branding is an applicable criterion. The pinned README embeds this local SVG. Compare that exact asset and its rendered README use with the pinned upstream B01 asset and applicable usage rules in read-only planning review; product artwork checks alone cannot establish documentation branding. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2784,7 +2784,7 @@
         "changeRisk": "R0"
       },
       "scope": "excluded",
-      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rationale": "Reference-only proposed product-execution omission; Framework orientation; validate currency and policy consistency during #158 independent planning review rather than duplicate product execution. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2799,7 +2799,7 @@
         "changeRisk": "R0"
       },
       "scope": "excluded",
-      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rationale": "Reference-only proposed product-execution omission; Living definitions; validate stable IDs, exact inventory, reciprocal references and registry with #158/#171; no recursive self-hash. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2814,7 +2814,7 @@
         "changeRisk": "R0"
       },
       "scope": "excluded",
-      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rationale": "Reference-only proposed product-execution omission; Storage research; retain #172 empirical feasibility and E6/E7 policy review. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2829,7 +2829,7 @@
         "changeRisk": "R0"
       },
       "scope": "excluded",
-      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rationale": "Reference-only proposed product-execution omission; Pending-only illustration; retain full schema validation and exact catalog snapshot comparison in #158, not inspection evidence. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2844,7 +2844,7 @@
         "changeRisk": "R0"
       },
       "scope": "excluded",
-      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rationale": "Reference-only proposed product-execution omission; Pending-only portable illustration; retain schema and publication portability checks in #158 and separate PUB-05 pilot. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2859,7 +2859,7 @@
         "changeRisk": "R0"
       },
       "scope": "excluded",
-      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rationale": "Reference-only proposed product-execution omission; Pilot schema; retain independent Draft 2020-12 metaschema, shape vectors and #171 semantic validation. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2874,7 +2874,7 @@
         "changeRisk": "R0"
       },
       "scope": "excluded",
-      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rationale": "Reference-only proposed product-execution omission; Planning template; retain E1–E8, fixture, scope and independent plan acceptance checks in #158. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2889,7 +2889,7 @@
         "changeRisk": "R0"
       },
       "scope": "excluded",
-      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rationale": "Reference-only proposed product-execution omission; Historical planning evidence; retain exact-head command/digest/provenance review, no reuse as current execution results. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2904,7 +2904,7 @@
         "changeRisk": "R0"
       },
       "scope": "excluded",
-      "rationale": "Proposed out-of-product planning artifact; validated by the framework planning review, not an executed Pageworks product criterion. Owner review required before run freeze. Blob identifies the observed pre-correction branch, not the self-containing current file; reconcile exact run subject tree at kickoff.",
+      "rationale": "Reference-only proposed product-execution omission; Projection specification; retain #171 deterministic escaping, metrics and semantic-control review. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2918,7 +2918,7 @@
         "changeRisk": "R1"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Operator rollback procedure, no destructive execution; retain read-only procedure/manifest/recovery readiness review and live-smoke failure routing. Walk through the pinned instructions read-only against the current Worker/version identifiers, operator authority, manifest verification and regression issue links; escalate any unresolved readiness gap for reinclusion. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2932,7 +2932,7 @@
         "changeRisk": "R1"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Historical PUB-05 draft pilot material, not Pageworks runtime; retain comparison in Design #107 and separate PUB-05 pilot without claiming current approval. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2946,7 +2946,7 @@
         "changeRisk": "R1"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Historical implementation plan; retain governance decision/actual G03 adoption checks and compare completed versus proposed milestones. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -2960,7 +2960,7 @@
         "changeRisk": "R1"
       },
       "scope": "excluded",
-      "rationale": "Pilot proposes excluding historical governance/planning records, mirrored skill implementation and authoring-support templates from product execution; referenced governance remains read-only criteria. Owner must agree, and high-risk exclusions reviewed before freeze.",
+      "rationale": "Reference-only proposed product-execution omission; Historical design rationale; retain effective G03 and ADR 0023–0026 as controlling sources; compare any still-applicable claims read-only. Individual Owner approval or reinclusion required.",
       "rowIds": []
     },
     {
@@ -119600,9 +119600,9 @@
     ]
   },
   "limitations": [
-    "Stage 2 source and Chromium discovery refine boundary, preflight, baseline, layouts, status, theme, publication and configuration cases. Rows marked needs-expansion and the Stage 2 source index identify remaining host/symbol/criteria mappings. Fixture and build pins require a separate execution freeze.",
+    "Stage 2 source and Chromium discovery refine boundary, preflight, baseline, layouts, status, theme, publication and configuration cases. The Stage 2 source index is historical; the Stage 3 candidate has no needs-expansion rows. Independently review host, symbol and criterion applicability before freeze. Fixture and build pins require a separate execution freeze.",
     "No real runtime results, no storage backend choice, no normative amendments.",
-    "217 base-tree entries pinned to planningPins.pageworks; nine framework artifacts observed at planningPins.inventoryObservedRef and explicitly proposed as excluded from product execution (not yet Owner-approved). This records every path without recursively embedding a hash of the file containing its own hash. At kickoff reconcile current path set and exact blob hashes against actual subject commit, include or approve exclusion, then freeze outside this living definitions file.",
+    "The original planning subject was Pageworks 4551085e5c94ce68482ff4dab4ab11a4b2d6e97d (217 base-tree paths). planningPins.pageworks now identifies synchronized main and the 219 current non-framework blobs. Preserve per-path historical observedRef values and the nine framework blob observations at planningPins.inventoryObservedRef to avoid recursive self-hashing. At kickoff reconcile the actual subject tree and blob hashes, then record reviewed scope and immutable freeze pins outside this living catalog.",
     "requiresBuild is a proposed definition flag: UI, generated publication output and deployment/runtime cases need manifest provenance; review remaining technical and mixed cases before freeze. The schema additionally requires provenance for repository-backed UI even if the flag is incorrectly false.",
     "Stage 3 lineage and discovery are planning inputs. Freeze remains subject to independent review, applicable fixture and actual build pins, Owner approval and the Workstream C semantic contract.",
     "Post-sync planning reconciliation: main 3ceb4ba3391fc8a498c305738962a6823b21d855 and synchronized branch 302743288cf23dc61f298e17bc9d507950a2dccb account for 228 paths (170 candidate in, 58 proposed exclusions, 40 R2 exclusions). Three changed and two added governance files carry exact main observedRef; other base observations and nine historical framework observations remain unchanged. Active subject-local criterion references use exact main; retired rows retain historical criterion refs. Criteria registry enumerates all active subject-local sources plus the two reference-only ADRs. ADR 0026 E1–E8 control pilot decisions; existing mandatory/build classifications remain candidates requiring case-specific review, exclusions require individual approval, and no execution scope is frozen."
