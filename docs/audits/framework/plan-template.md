@@ -551,3 +551,12 @@ Additional case-level proposals need explicit disposition before freeze.
 | G02/H01/H02 v2.0.0; G03 v1.0.0 | Unchanged. Preserve G03 §5.11.4 finding-based release recommendation. |
 
 C2 structured Plan facts and freeze projection are [proposed, not adopted](https://github.com/Irvantri-Standards/standards-pageworks/issues/171#issuecomment-7536244954). No Owner authorization may be inferred from prose or a self-declared approval field. Before changing the serialized contract, agree fields, canonicalization, authority verification, correction lineage and evidence/report bindings with Workstream C; preserve exactly three authoritative artifacts.
+
+## Post-synchronization policy checkpoint (planning only)
+
+| New governance input | Individual proposed treatment |
+| --- | --- |
+| [ADR 0025](../../adr/0025-adopt-g01-v21-canonical-platform-naming.md) | Reference-only for product execution; evaluate G01 v2.1.0 adoption, canonical naming and applicable governance checks. Owner approval or reinclusion required. |
+| [ADR 0026](../../adr/0026-pilot-inspection-scope-assurance-and-evidence-policy.md) | Reference-only for product execution; evaluate E1–E8 through actual Plan, scope, assurance and evidence reviews under #158/#171/#172. Owner approval or reinclusion required. |
+
+ADR 0026 establishes a comprehensive initial pilot, criterion-driven mandatory flags, separate assurance and release recommendation, individual exclusions, Chromium-first applicability, public/restricted evidence, retention until the latest of the three E7 dates, and independent role review. Exact context, flag, exclusion, role and freeze decisions remain pending. Missing capability is Blocked. The catalog remains stale pending the R0 machine reconciliation described in README; these proposals do not authorize execution.
