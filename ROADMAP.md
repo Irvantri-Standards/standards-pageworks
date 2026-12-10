@@ -29,6 +29,15 @@
 
 ---
 
+## Planned — Milestone 8: Flowing-Pagination Completion & Chrome Options
+
+- [ ] **M8-01 — Line-Level Paragraph Splitting (`orphans`/`widows: 2`)** (#183): Split a paragraph taller than the remaining body box at the rendered-text-line level instead of moving it whole to the next page, enforcing a 2-line minimum on both sides of the split (`ADR 0008` Consequence).
+- [ ] **M8-02 — Page-Foot Footnotes** (#184): Move `[^id]:` footnote text out of its Markdown source position into the footer of the page its `[^id]` reference lands on after pagination, reserving footnote height against the page's body-box capacity (`ADR 0008` Consequence, `E05 §5.7.1`–`§5.7.2`).
+- [ ] **M8-03 — `E02 §5.3.3` Review Watermark** (#185): Optional, status-gated diagonal Border Default watermark for Non-Approved documents, with a contrast-floor preflight check and automatic removal at `Approved` (`E02 §5.3.4`).
+- [ ] **M8-04 — Running-Header Section-Name Toggle** (#186): Per-document toggle (default on) for the running header's current-section label, already supported by `A4PageFrame`'s optional `sectionName` prop.
+
+---
+
 ## Maintenance & Modularization Backlog
 
 - [x] **Modularize oversized modules (dedicated handoffs per `AGENTS.md §2`)**: Split `src/components/A4PreviewPane.tsx`, `src/components/WorkspaceHome.tsx`, `src/components/DocumentEditor.tsx`, and `src/utils/storage.ts` into focused sub-modules when next touched in a dedicated refactor handoff.
