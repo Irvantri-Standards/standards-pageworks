@@ -31,4 +31,5 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0023](0023-standardize-inspection-audit-review.md) | Standardize inspection, audit, and review across Irvantri Standards products (`REC-A04-044`) | Accepted |
 | [0024](0024-reusable-inspection-framework-pilots.md) | Pilot a reusable inspection planning and coverage framework before upstream standardisation | Accepted |
 | [0025](0025-adopt-g01-v21-canonical-platform-naming.md) | Adopt G01 v2.1.0 and canonical platform naming | Accepted |
-| [0026](0026-pilot-inspection-scope-assurance-and-evidence-policy.md) | Pilot inspection scope, assurance and evidence policy | Accepted |
+| [0026](0026-pilot-inspection-scope-assurance-and-evidence-policy.md) | Pilot inspection scope, assurance and evidence policy | Accepted, amended by 0027 |
+| [0027](0027-self-re-review-default-upstream-activation.md) | Self-re-review default takes effect on the adopted upstream clauses | Accepted |
