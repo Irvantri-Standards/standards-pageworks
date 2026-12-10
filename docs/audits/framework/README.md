@@ -31,6 +31,7 @@ Three run artifacts only: (1) plan with inline fixture catalog, (2) unified JSON
 | plan-template.md | Required run planning fields and kickoff gates, inline fixture catalog |
 | view-spec.md | Reproducible human-readable projection, metrics and semantic validation |
 | evidence-storage-study.md | D6 comparative study; no backend selected |
+| [recovery-exercise.md](recovery-exercise.md) | D3 disposable trash/restore protocol (preparation only; execution needs separate Owner authorization) |
 | example-pageworks-ledger.json | Draft, targeted, Pending-only illustrative snapshot |
 | example-publication-ledger.json | Pending-only non-repository shape demonstration; not PUB-05 pilot |
 | validation-notes.md | Authoring validation results and remaining validation gaps |

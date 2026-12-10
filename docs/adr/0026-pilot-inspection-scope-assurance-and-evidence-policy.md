@@ -1,6 +1,6 @@
 # 0026. Pilot inspection scope, assurance and evidence policy
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [0027](0027-self-re-review-default-upstream-activation.md)
 - **Date:** 2026-12-09
 - **Supplements:** [0024](0024-reusable-inspection-framework-pilots.md); preserves [0023](0023-standardize-inspection-audit-review.md) and [0025](0025-adopt-g01-v21-canonical-platform-naming.md).
 - **Owner approval:** [E1–E8 policy decision in #173](https://github.com/Irvantri-Standards/standards-pageworks/issues/173#issuecomment-7536213124); [scoped R2 implementation confirmation in #174](https://github.com/Irvantri-Standards/standards-pageworks/issues/174#issuecomment-7536245833), 2026-12-09T00:46:45Z (08:46:45 WITA).
