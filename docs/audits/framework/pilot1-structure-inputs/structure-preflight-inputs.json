@@ -1,0 +1,59 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "baseFixture": "workspace-roundtrip",
+  "documentId": "pilot1-roundtrip-document",
+  "controlOverrides": {
+    "cover": { "cov-approver": "Synthetic approver", "cov-version": "v0.3.0" }
+  },
+  "distIncludePdf": true,
+  "revIncludePdf": true,
+  "applyMutation": "For each case, copy the Document draft with the control overrides, then set only the listed draft paths to the listed value and compare with the unmodified control. A path 'distributionRows.0.name' addresses the first Distribution row; 'revisionRows' replaces the array.",
+  "controlNote": "The cover version override makes the first revision row version v0.3.0 match, so the control carries no Distribution or Revision History issue.",
+  "cases": {
+    "recipient-field": {
+      "paths": ["distributionRows.0.name", "distributionRows.0.role", "distributionRows.0.org"],
+      "values": [""],
+      "message": "Distribution row 1 needs a name, role, and organization.",
+      "rule": "E01 §5.1.4"
+    },
+    "missing-revision": {
+      "paths": ["revisionRows"],
+      "values": [[]],
+      "message": "Add at least one revision history row.",
+      "rule": "E01 §5.1.4 / E05 §5.8"
+    },
+    "revision-field": {
+      "paths": ["revisionRows.0.version", "revisionRows.0.date", "revisionRows.0.type", "revisionRows.0.summary", "revisionRows.0.approver"],
+      "values": [""],
+      "message": "Revision history row 1 needs a version, date, type, summary, and approver.",
+      "rule": "E01 §5.1.4"
+    },
+    "revision-version": {
+      "paths": ["revisionRows.0.version"],
+      "values": ["1.2", "v0.0.0"],
+      "message": "has invalid version",
+      "rule": "E01 §5.1.4"
+    },
+    "revision-top-version": {
+      "paths": ["revisionRows.0.version"],
+      "values": ["v0.4.0"],
+      "message": "must match document version",
+      "rule": "E01 §5.1.4"
+    },
+    "revision-date": {
+      "paths": ["revisionRows.0.date"],
+      "values": ["2026-02-30"],
+      "message": "has invalid ISO 8601 date",
+      "rule": "C04 §5.2"
+    },
+    "revision-type": {
+      "paths": ["revisionRows.0.type"],
+      "values": ["Draft"],
+      "message": "must be Major, Minor, Errata, or Pre-Release",
+      "rule": "E01 §5.1.4"
+    }
+  },
+  "rowMapping": "X01-rule/{case}-engine and X01-rule/{case}-panel",
+  "panel": { "route": "/#doc/pilot1-roundtrip-document", "openPreflightControl": "#btn-pages-tab-preflight", "locator": "#pw-doc-preflight-panel", "theme": "light", "browserSetup": "browser-runtime-inputs" },
+  "engine": { "tool": "node --import tsx", "call": "runDocumentPreflight with the draft's cover, sections, distributionRows, revisionRows and the two export flags" }
+}

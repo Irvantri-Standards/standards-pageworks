@@ -27,6 +27,8 @@ Draft keyboard, offline, download-helper and cover preflight contexts reduce it 
 The cover length and waiver input batch reduces it to 222.
 The [cover Preflight panel inputs](../pilot1-cover-panel-inputs/cover-panel-inputs.json) bind 25 panel rows to the
 existing cover recipes, the route, locator and theme, reducing it to 197.
+The [Distribution and Revision History inputs](../pilot1-structure-inputs/structure-preflight-inputs.json) bind 14 rows
+(7 rules, each with an engine and a panel row), reducing it to 183.
 
 The effective criterion and fixture pins for `exportFiles.test.ts` and `preflight.test.ts`
 now point to the approved subject. The readiness record preserves the historical line crosswalk.
