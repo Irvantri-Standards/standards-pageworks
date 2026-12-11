@@ -480,7 +480,7 @@
   {
     "op": "replace",
     "path": "/rows/402/state",
-    "value": "Compare the settled expanded and sticky Launchpad at 479×640. The 480 px Import boundary is a Pageworks source expectation."
+    "value": "At 479×640 traverse the expanded Launchpad, then scroll to the settled sticky endpoint and traverse it separately. The 480 px Import boundary is a Pageworks source expectation."
   },
   {
     "op": "test",
@@ -503,7 +503,7 @@
       "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
       "clause": "5.2.1",
       "kind": "normative",
-      "expectation": "At 479 CSS px Tab skips the hidden sticky Import and reaches the expanded Import action."
+      "expectation": "At the 479 CSS px sticky endpoint Tab skips the hidden Import. After returning to the expanded endpoint Tab reaches Import and keyboard activation opens the file picker."
     }
   },
   {
@@ -519,7 +519,7 @@
   {
     "op": "replace",
     "path": "/rows/404/state",
-    "value": "Compare the settled expanded and sticky Launchpad at 480×640. The 480 px Import boundary is a Pageworks source expectation."
+    "value": "At 480×640 traverse the expanded Launchpad, then scroll to the settled sticky endpoint and traverse it separately. The 480 px Import boundary is a Pageworks source expectation."
   },
   {
     "op": "test",
@@ -1865,7 +1865,7 @@
   {
     "op": "replace",
     "path": "/rows/762/method",
-    "value": "Inspect imports, JSX mounts and the replacement host in the pinned source. Record the source and runtime paths separately."
+    "value": "Inspect imports and JSX mounts in the pinned source. Report whether the retained export has a mount and identify the actual editor wiring through the mapped live components."
   },
   {
     "op": "test",
@@ -1923,7 +1923,7 @@
   {
     "op": "replace",
     "path": "/rows/763/method",
-    "value": "Inspect imports, JSX mounts and the replacement host in the pinned source. Record the source and runtime paths separately."
+    "value": "Inspect imports and JSX mounts in the pinned source. Report whether the retained export has a mount and identify the actual editor wiring through the mapped live components."
   },
   {
     "op": "test",
@@ -1975,7 +1975,7 @@
       "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
       "clause": "5.2 / O07",
       "kind": "subject-local",
-      "expectation": "The shortcut focuses inline Omnisearch in each editor. Record any variation in the resolved host."
+      "expectation": "The shortcut focuses inline Omnisearch in each editor. Record the resolved host and separately record whether a dialog was mounted."
     }
   },
   {
@@ -2474,7 +2474,7 @@
   {
     "op": "replace",
     "path": "/rows/3337/method",
-    "value": "Compare both profiles and inspect the round-trip download. Open the Document and Deck and verify the named Figure resolves without network access."
+    "value": "Compare both profiles and inspect the round-trip download. Open the Document and Deck, then verify that the named SVG resolves from the imported Workspace assets without requesting an external image."
   },
   {
     "op": "test",

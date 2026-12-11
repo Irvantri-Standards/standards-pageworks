@@ -45,6 +45,21 @@ definitions against the selected subject before carrying their applicability dec
   rules without the named property retain their original no-target decisions. The Chapter Actions
   divider has a revised criterion and needs renewed applicability review.
 
+## Carrying decisions into the executable catalog
+
+Use the reviewed patch against its bound catalog, then compare the selected subject tree
+with the proposed inventory. Preserve definition IDs, retired-to-successor links, and all
+baseline finding references. Carry forward an applicability decision only where the reviewed
+definition, subject, and fixture still support its rationale. The 77 revised definitions
+need a fresh applicability check against the selected subject. Preserve the earlier
+not-applicable decision for the divider resize case in the merged history and review the
+replacement static-divider criterion separately.
+
+The executable catalog and Plan must agree on the subject reference. The Plan also needs
+the approved build, fixture pins, scope and mandatory cases, named principals, and evidence
+rules from issue #200 and the policy record in #173. Until those inputs are approved, the
+replayed catalog can be checked for structure and traceability.
+
 ## Workspace round-trip fixture
 
 [workspace-roundtrip.pageworks.json](workspace-roundtrip.pageworks.json) contains two synthetic
