@@ -1,5 +1,6 @@
 import type { DocumentSection } from '../types/pageworks';
 import type { FlowBreak } from './flowLayout';
+import { splitParagraphSource } from './paragraphSplit';
 
 export type TableColumnAlign = 'left' | 'center' | 'right';
 
@@ -436,6 +437,11 @@ const PIPE_ROW_RE = /^\|.+\|/;
 /**
  * Splits one prose slice at measured page breaks. A break inside a table carries
  * the table's header and delimiter rows onto the next page so the header repeats.
+ * A `paragraphSplit` break carries a head fragment onto the end of this part and a
+ * tail fragment onto the start of the next, as its own one-line Markdown paragraph
+ * (issue #183) — reconstructed from the paragraph's own joined source lines, never
+ * from the original raw lines directly, since those also hold the lines now on the
+ * other side of the split.
  * Breaks that no longer match the Markdown (stale while the author types) are dropped.
  */
 export function splitProseSliceAtBreaks(
@@ -450,25 +456,56 @@ export function splitProseSliceAtBreaks(
   }
   if (valid.length === 0) return [slice];
 
-  return [0, ...valid.map((b) => b.line)].map((from, k) => {
-    const to = k < valid.length ? valid[k].line : lines.length;
-    const body = lines.slice(from, to);
-    const tbl = k > 0 ? valid[k - 1].table : undefined;
+  const parts: Extract<ProsePageSlice, { kind: 'prose' }>[] = [];
+  let cursor = 0;
+  let leadText: string | null = null;
+
+  for (let k = 0; k <= valid.length; k++) {
+    const brk: FlowBreak | undefined = valid[k];
+    const partFrom = cursor;
+    const prevBrk = k > 0 ? valid[k - 1] : undefined;
+
+    const tbl = prevBrk?.table;
     const repeatHeader =
       !!tbl &&
-      tbl.delimiterLine < from &&
+      tbl.delimiterLine < partFrom &&
       PIPE_ROW_RE.test((lines[tbl.headerLine] || '').trim()) &&
       PIPE_ROW_RE.test((lines[tbl.delimiterLine] || '').trim()) &&
-      PIPE_ROW_RE.test((lines[from] || '').trim());
-    return {
-      kind: 'prose' as const,
-      markdown: (repeatHeader ? [lines[tbl!.headerLine], lines[tbl!.delimiterLine], ...body] : body).join('\n'),
+      PIPE_ROW_RE.test((lines[partFrom] || '').trim());
+    const headerLines = repeatHeader ? [lines[tbl!.headerLine], lines[tbl!.delimiterLine]] : [];
+
+    const to = brk ? brk.line : lines.length;
+    const body = lines.slice(partFrom, to);
+    const leadLines = leadText !== null ? [leadText, ...(body.length ? [''] : [])] : [];
+
+    const trailing: string[] = [];
+    let nextLeadText: string | null = null;
+    if (brk?.paragraphSplit) {
+      const paraText = lines
+        .slice(brk.line, brk.paragraphSplit.endLine)
+        .map((l) => l.trim())
+        .join(' ');
+      const { head, tail } = splitParagraphSource(paraText, brk.paragraphSplit.sourceOffset);
+      if (head) trailing.push('', head);
+      nextLeadText = tail || null;
+      cursor = brk.paragraphSplit.endLine;
+    } else if (brk) {
+      cursor = brk.line;
+    }
+
+    parts.push({
+      kind: 'prose',
+      markdown: [...headerLines, ...leadLines, ...body, ...trailing].join('\n'),
       showSectionHeading: k === 0 ? slice.showSectionHeading : false,
       tableStartIndex: slice.tableStartIndex,
-      startLine: slice.startLine + from,
+      startLine: slice.startLine + partFrom,
       ...(repeatHeader ? { continuesTable: true } : {}),
-    };
-  });
+    });
+
+    leadText = nextLeadText;
+  }
+
+  return parts;
 }
 
 /**

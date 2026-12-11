@@ -7,6 +7,9 @@
 // - table rows never split; a page that starts mid-table repeats the header
 // - `\pagebreak` forces the next unit onto a new page
 // - a unit taller than the body box sits alone and flags that page as overflowing
+// - a paragraph taller than the body box splits at a rendered line, never leaving
+//   fewer than 2 lines (`orphans`/`widows: 2`) on either side; otherwise it moves
+//   whole, same as any other unit (issue #183)
 
 export interface FlowTableRow {
   /** Slice-relative line of the table's header row. */
@@ -30,6 +33,18 @@ export interface FlowUnit {
   breakAfter?: boolean;
   /** Set on table body rows, so a continuation page can repeat the header. */
   table?: FlowTableRow;
+  /**
+   * Height (mm) of each rendered line of a splittable paragraph, in order. Present only
+   * on a plain paragraph unit; `breakOffsets` and `endLine` must also be set.
+   */
+  lineHeights?: number[];
+  /**
+   * Parallel to `lineHeights` minus one: `breakOffsets[i]` is the raw Markdown offset
+   * (within this paragraph's own joined source text) where rendered line `i + 2` begins.
+   */
+  breakOffsets?: number[];
+  /** Slice-relative Markdown line (exclusive) where this paragraph's source ends. */
+  endLine?: number;
 }
 
 export interface FlowBreak {
@@ -37,6 +52,45 @@ export interface FlowBreak {
   line: number;
   /** Present when the new page starts inside a table. */
   table?: { headerLine: number; delimiterLine: number };
+  /** Present when this break splits a paragraph instead of starting at a block boundary. */
+  paragraphSplit?: {
+    /** Raw Markdown offset (within the paragraph's own joined source text) where the tail fragment begins. */
+    sourceOffset: number;
+    /** Slice-relative Markdown line (exclusive) where the paragraph's source ends. */
+    endLine: number;
+  };
+}
+
+/**
+ * Given a splittable paragraph's rendered line heights and the mm still available on
+ * the current page, finds the largest head fragment that both fits and leaves at least
+ * 2 lines on each side (`orphans`/`widows: 2`). Returns null when no such split exists
+ * (fewer than 4 lines total, or not enough room for 2 lines), so the caller falls back
+ * to moving the whole paragraph to the next page.
+ */
+function findParagraphSplit(
+  lineHeights: readonly number[],
+  availableMm: number
+): { headCount: number; headHeightMm: number } | null {
+  const n = lineHeights.length;
+  if (n < 4 || availableMm <= 0) return null;
+
+  let headCount = 0;
+  let headHeightMm = 0;
+  while (headCount < n && headHeightMm + lineHeights[headCount] <= availableMm) {
+    headHeightMm += lineHeights[headCount];
+    headCount += 1;
+  }
+  if (headCount >= n) return null; // the whole paragraph fits; nothing to split.
+
+  if (n - headCount < 2) {
+    // Widow: too few lines left for the next page. Give it back some head lines.
+    headCount = n - 2;
+    headHeightMm = lineHeights.slice(0, headCount).reduce((sum, h) => sum + h, 0);
+  }
+  if (headCount < 2) return null; // Orphan: not enough room for 2 lines on this page.
+
+  return { headCount, headHeightMm };
 }
 
 export interface FlowLayoutResult {
@@ -49,6 +103,7 @@ export interface FlowLayoutResult {
 export const FLOW_TOLERANCE_MM = 0.5;
 
 export function layoutFlow(units: FlowUnit[], capacityMm: number): FlowLayoutResult {
+  const work = units.slice();
   const breaks: FlowBreak[] = [];
   const overflow = new Set<number>();
   const limit = capacityMm + FLOW_TOLERANCE_MM;
@@ -58,7 +113,7 @@ export function layoutFlow(units: FlowUnit[], capacityMm: number): FlowLayoutRes
   let extra = 0;
 
   const startPage = (idx: number) => {
-    const unit = units[idx];
+    const unit = work[idx];
     pageStart = idx;
     pageTop = unit.top;
     extra = unit.table ? unit.table.headerHeight : 0;
@@ -71,16 +126,38 @@ export function layoutFlow(units: FlowUnit[], capacityMm: number): FlowLayoutRes
   };
 
   let idx = 0;
-  while (idx < units.length) {
-    const unit = units[idx];
+  while (idx < work.length) {
+    const unit = work[idx];
 
-    if (idx > pageStart && units[idx - 1].breakAfter) {
+    if (idx > pageStart && work[idx - 1].breakAfter) {
       startPage(idx);
     }
 
     if (unit.bottom - pageTop + extra <= limit) {
       idx += 1;
       continue;
+    }
+
+    if (unit.lineHeights && unit.breakOffsets && unit.endLine !== undefined) {
+      const availableMm = limit - (unit.top - pageTop) - extra;
+      const split = findParagraphSplit(unit.lineHeights, availableMm);
+      if (split) {
+        breaks.push({
+          line: unit.line,
+          paragraphSplit: {
+            sourceOffset: unit.breakOffsets[split.headCount - 1],
+            endLine: unit.endLine,
+          },
+        });
+        // The tail becomes a fresh (and no longer splittable) unit at the top of the
+        // next page; re-check it against the new page in the next iteration.
+        const tailTop = unit.top + split.headHeightMm;
+        pageStart = idx;
+        pageTop = tailTop;
+        extra = 0;
+        work[idx] = { line: unit.line, top: tailTop, bottom: unit.bottom };
+        continue;
+      }
     }
 
     if (idx === pageStart) {
@@ -92,8 +169,8 @@ export function layoutFlow(units: FlowUnit[], capacityMm: number): FlowLayoutRes
 
     // Back up over a keep-with-next chain so a heading or caption moves with its content.
     let b = idx;
-    while (b - 1 > pageStart && units[b - 1].keepWithNext) b -= 1;
-    if (b - 1 === pageStart && units[pageStart].keepWithNext) {
+    while (b - 1 > pageStart && work[b - 1].keepWithNext) b -= 1;
+    if (b - 1 === pageStart && work[pageStart].keepWithNext) {
       // The whole page is one keep chain; break where it overflows instead.
       b = idx;
     }

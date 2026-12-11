@@ -680,13 +680,24 @@ export function renderMarkdownToA4Nodes(
       continue;
     }
 
+    // A plain paragraph is the only unit the flow measurer may split mid-block
+    // (`orphans`/`widows: 2`, issue #183): tag it with its exclusive end line and its
+    // own joined source text, so `A4FlowMeasurer` can map a rendered line break back
+    // to a place in this text to slice it, without re-deriving it from `lines`.
     nodes.push(
       <p
         key={`blk-${blockKey++}`}
         id={inlineCtx.isPrintMode && trailingAnchorId ? trailingAnchorId : undefined}
         data-anchor-id={trailingAnchorId || undefined}
         className="pw-doc-p"
-        {...track()}
+        {...(trackLines
+          ? {
+              'data-pw-line': blockStart,
+              'data-pw-unit': 'para',
+              'data-pw-line-end': i,
+              'data-pw-raw': paraText,
+            }
+          : {})}
       >
         {renderInlineMarkdown(paraText, inlineCtx)}
       </p>

@@ -19,13 +19,21 @@ export interface ParsedSlideComparisonTable {
 
 const INLINE_TOKEN_RE =
   /`([^`\n]+)`|\*\*([^*]+)\*\*|\*([^*\n]+)\*|\[([^\]]*)\]\(#([A-Za-z0-9_-]+)(?:\s+"([^"]*)")?\)|\[\^([^\]\s]+)\]/g;
+const ANCHOR_RE = /\{#[A-Za-z0-9_-]+\}/g;
+
+export type InlineMarkdownTokenWithOffsets = InlineMarkdownToken & {
+  /** Offset into the original (un-stripped) raw text where this token starts. */
+  start: number;
+  /** Offset into the original raw text, exclusive, where this token ends. */
+  end: number;
+};
 
 /**
  * Tokenizes inline Markdown syntax (code, bold, italic, internal cross-references, footnotes)
  * while stripping normative element ID anchors ({#id}).
  */
 export function tokenizeInlineMarkdown(text: string): InlineMarkdownToken[] {
-  const cleaned = String(text || '').replace(/\{#[A-Za-z0-9_-]+\}/g, '');
+  const cleaned = String(text || '').replace(ANCHOR_RE, '');
   const tokens: InlineMarkdownToken[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -59,6 +67,88 @@ export function tokenizeInlineMarkdown(text: string): InlineMarkdownToken[] {
 
   if (lastIndex < cleaned.length) {
     tokens.push({ kind: 'text', text: cleaned.slice(lastIndex) });
+  }
+  return tokens;
+}
+
+/**
+ * Same tokenization as `tokenizeInlineMarkdown`, but every token also carries its
+ * `start`/`end` offsets into the original raw `text` (before `{#id}` anchors are
+ * stripped). Used by `paragraphSplit.ts` to turn a rendered line-break point back
+ * into a place to split the paragraph's own Markdown source (ADR 0008 / issue #183).
+ */
+export function tokenizeInlineMarkdownWithOffsets(text: string): InlineMarkdownTokenWithOffsets[] {
+  const raw = String(text || '');
+
+  // Cleaned text with `{#id}` anchors stripped, plus a cleaned-index -> raw-index map
+  // (one entry per character copied, with a trailing sentinel at `cleaned.length`).
+  let cleaned = '';
+  const toRaw: number[] = [];
+  {
+    let last = 0;
+    ANCHOR_RE.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = ANCHOR_RE.exec(raw)) !== null) {
+      for (let r = last; r < m.index; r++) {
+        toRaw.push(r);
+        cleaned += raw[r];
+      }
+      last = ANCHOR_RE.lastIndex;
+    }
+    for (let r = last; r < raw.length; r++) {
+      toRaw.push(r);
+      cleaned += raw[r];
+    }
+    toRaw.push(raw.length);
+  }
+
+  const tokens: InlineMarkdownTokenWithOffsets[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  INLINE_TOKEN_RE.lastIndex = 0;
+  while ((match = INLINE_TOKEN_RE.exec(cleaned)) !== null) {
+    if (match.index > lastIndex) {
+      tokens.push({
+        kind: 'text',
+        text: cleaned.slice(lastIndex, match.index),
+        start: toRaw[lastIndex],
+        end: toRaw[match.index],
+      });
+    }
+    const start = toRaw[match.index];
+    const end = toRaw[match.index + match[0].length];
+    if (match[1] !== undefined) {
+      tokens.push({ kind: 'code', text: match[1], start, end });
+    } else if (match[2] !== undefined) {
+      tokens.push({ kind: 'strong', text: match[2], start, end });
+    } else if (match[3] !== undefined) {
+      tokens.push({ kind: 'em', text: match[3], start, end });
+    } else if (match[5] !== undefined) {
+      const rawLabel = match[4] || '';
+      const refHint = (match[6] || '').trim().toLowerCase();
+      tokens.push({
+        kind: 'xref',
+        label: rawLabel ? rawLabel : `[${match[5]}]`,
+        rawLabel,
+        targetId: match[5],
+        isPageRef: refHint === 'page',
+        start,
+        end,
+      });
+    } else if (match[7] !== undefined) {
+      tokens.push({ kind: 'footnote', id: match[7], start, end });
+    }
+    lastIndex = INLINE_TOKEN_RE.lastIndex;
+  }
+
+  if (lastIndex < cleaned.length) {
+    tokens.push({
+      kind: 'text',
+      text: cleaned.slice(lastIndex),
+      start: toRaw[lastIndex],
+      end: toRaw[cleaned.length],
+    });
   }
   return tokens;
 }

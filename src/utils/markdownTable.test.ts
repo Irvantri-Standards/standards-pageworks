@@ -9,6 +9,7 @@ import {
   parseMarkdownTableLines,
   parseTableCaptionLine,
   splitProseForLandscapeTables,
+  splitProseSliceAtBreaks,
 } from './markdownTable';
 
 test('parseMarkdownTableLines extracts headers, alignments, and multi-column rows', () => {
@@ -246,4 +247,58 @@ test('stale breaks past the end of the Markdown are ignored', () => {
   const flow = new Map([[getFlowKey('ch', 0), { breaks: [{ line: 40 }], overflowPages: [] }]]);
   const pages = expandSectionsToA4Pages([flowSec('Short.')], flow);
   assert.deepEqual(pages.map((p) => p.pageKey), ['ch']);
+});
+
+test('a paragraphSplit break carries the paragraph head onto this part and the tail onto the next', () => {
+  const paraLines = ['Line one of a long paragraph that', 'continues onto line two and', 'then a third line here.'];
+  const fullPara = paraLines.join(' ');
+  const splitAt = fullPara.indexOf('line two'); // a word boundary partway through the paragraph
+
+  const slice = {
+    kind: 'prose' as const,
+    markdown: ['First.', '', ...paraLines, '', 'After.'].join('\n'),
+    showSectionHeading: true,
+    tableStartIndex: 0,
+    startLine: 0,
+  };
+  const breaks = [{ line: 2, paragraphSplit: { sourceOffset: splitAt, endLine: 5 } }];
+  const parts = splitProseSliceAtBreaks(slice, breaks);
+
+  assert.equal(parts.length, 2);
+  const nonBlank = (md: string) => md.split('\n').filter((l) => l.trim() !== '');
+  assert.deepEqual(nonBlank(parts[0].markdown), ['First.', fullPara.slice(0, splitAt).trimEnd()]);
+  assert.deepEqual(nonBlank(parts[1].markdown), [fullPara.slice(splitAt).trimStart(), 'After.']);
+  assert.equal(parts[0].showSectionHeading, true);
+  assert.equal(parts[1].showSectionHeading, false);
+  assert.equal(parts[0].startLine, 0);
+  // The next part starts after the whole original paragraph span, not mid-paragraph,
+  // so later cross-reference/Contents line lookups stay on the original raw lines.
+  assert.equal(parts[1].startLine, 5);
+});
+
+test('a paragraphSplit break followed by a normal break keeps the tail and later content separate', () => {
+  const paraLines = ['Line one of a long paragraph that', 'wraps across the page boundary.'];
+  const fullPara = paraLines.join(' ');
+  const splitAt = fullPara.indexOf('wraps');
+
+  const slice = {
+    kind: 'prose' as const,
+    markdown: ['Intro.', '', ...paraLines, '', '## Next {#sec-next}', '', 'Tail body.'].join('\n'),
+    showSectionHeading: true,
+    tableStartIndex: 0,
+    startLine: 0,
+  };
+  const breaks = [
+    { line: 2, paragraphSplit: { sourceOffset: splitAt, endLine: 4 } },
+    { line: 5 },
+  ];
+  const parts = splitProseSliceAtBreaks(slice, breaks);
+
+  assert.equal(parts.length, 3);
+  const nonBlank = (md: string) => md.split('\n').filter((l) => l.trim() !== '');
+  assert.deepEqual(nonBlank(parts[0].markdown), ['Intro.', fullPara.slice(0, splitAt).trimEnd()]);
+  assert.deepEqual(nonBlank(parts[1].markdown), [fullPara.slice(splitAt).trimStart()]);
+  assert.deepEqual(nonBlank(parts[2].markdown), ['## Next {#sec-next}', 'Tail body.']);
+  assert.equal(parts[1].startLine, 4);
+  assert.equal(parts[2].startLine, 5);
 });
