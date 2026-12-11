@@ -20,6 +20,9 @@ readiness record. Fourteen selected fixture bindings use exact variants from the
 fixture catalog in place of broad planning families. The readiness record preserves both
 sets of IDs.
 
+The [technical fixture bindings](../pilot1-technical-inputs/README.md) record 49 additional
+case bindings. The readiness record now lists 303 rows with remaining fixture or context gaps.
+
 ## Verify the draft
 
 From the checkout root, use the repository’s pinned inspection runtime and run:
