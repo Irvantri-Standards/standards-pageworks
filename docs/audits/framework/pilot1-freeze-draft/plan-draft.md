@@ -29,7 +29,7 @@ context and authority work. Validate this package in draft mode.
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "70af2a9b7e52e4df7c2e26ff46cf13eaa186a0eae47dc2d1981d61c165f068bb"
+    "sha256": "a5ab682bd2d8e12f2df2fcbd42d62cb76d199a34398e41cf93c3e7ded6a61bf0"
   },
   "pins": {
     "subjectRef": {
@@ -4351,6 +4351,28 @@ context and authority work. Validate this package in draft mode.
         "revision": "approved-document-r1",
         "objectId": "approved-document.json",
         "sha256": "882f1ac042ab86db1f750cfdcb85ee48030adabceb111b34f738f50ee926ab12"
+      }
+    },
+    {
+      "id": "pdf-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "pdf-inputs-r1",
+        "objectId": "pdf-inputs.json",
+        "sha256": "adf0b9db5656a90d7a827644089103f0c69195c9787e4de85206261a678ce97d"
+      }
+    },
+    {
+      "id": "approved-deck",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "approved-deck-r1",
+        "objectId": "approved-deck.json",
+        "sha256": "828324f61afbe20ffab2760c0110ab5a8ef26dec6a868d82f56e1a41bc85032e"
       }
     }
   ],
@@ -12866,7 +12888,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "document"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -12882,9 +12906,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "Digital A4 · #btn-print-digital-pdf",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Every page of the printed Document PDF, pages 1 to 10",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -12893,7 +12917,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -12919,7 +12945,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "document"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -12935,9 +12963,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "Digital A4 · #btn-print-digital-pdf",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Print layout of the Document PDF capture: the direct children of .pw-print-shell and the text of every page",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -12946,7 +12974,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -12972,7 +13002,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "deck"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -12988,9 +13020,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "16:9 deck · #btn-print-deck-pdf",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Every slide page of the printed Deck PDF, slides 1 to 3",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -12999,7 +13031,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13025,7 +13059,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "deck"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -13041,9 +13077,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "16:9 deck · #btn-print-deck-pdf",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Every slide page of the printed Deck PDF, slides 1 to 3, headlines in extracted text",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -13052,7 +13088,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13078,7 +13116,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "deck"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -13094,9 +13134,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "16:9 deck · #btn-print-deck-pdf",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Print layout of the Deck PDF capture: the direct children of .pw-print-shell and the text of every page",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -13105,7 +13145,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13131,8 +13173,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -13148,9 +13191,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "Commercial Press A4 · #btn-print-press-pdf",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Every page of the finished Press PDF (MediaBox), pages 1 to 10",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -13159,8 +13202,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13186,8 +13230,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -13203,9 +13248,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "Commercial Press A4 · #btn-print-press-pdf",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Every page of the finished Press PDF (TrimBox), pages 1 to 10",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -13214,8 +13259,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13241,8 +13287,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -13258,9 +13305,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "Commercial Press A4 · #btn-print-press-pdf",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Every page of the finished Press PDF (BleedBox), pages 1 to 10",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -13269,8 +13316,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13296,8 +13344,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -13313,9 +13362,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "Commercial Press A4 · #btn-print-press-pdf",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Page 1 of the printed Press PDF, rasterised at 254 dpi",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -13324,8 +13373,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13728,8 +13778,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -13745,9 +13796,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "DocumentExportPanel · a4 finish action",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Document information dictionary of the finished Document PDF",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -13756,8 +13807,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13782,8 +13834,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -13799,9 +13852,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "DocumentExportPanel · a4 finish action",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Catalog /Lang of the finished Document PDF",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -13810,8 +13863,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13836,8 +13890,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -13853,9 +13908,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "DocumentExportPanel · a4 finish action",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Every outline entry of the finished Document PDF",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -13864,8 +13919,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13890,8 +13946,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -13905,8 +13962,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-approved-document",
+        "locator": "#btn-finish-pdf",
         "host": "DocumentExportPanel",
         "state": "Choose a4 browser-saved PDF via Finish; use malformed input variant.",
         "browser": "Chromium 156.0.8078.79",
@@ -13915,7 +13972,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -13925,8 +13982,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13951,8 +14009,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -13968,9 +14027,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "DocumentExportPanel · press finish action",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Document information dictionary of the finished Document (Press) PDF",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -13979,8 +14038,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14005,8 +14065,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -14022,9 +14083,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "DocumentExportPanel · press finish action",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Catalog /Lang of the finished Document (Press) PDF",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -14033,8 +14094,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14059,8 +14121,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -14076,9 +14139,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "DocumentExportPanel · press finish action",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Every outline entry of the finished Document (Press) PDF",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -14087,8 +14150,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14113,8 +14177,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -14128,8 +14193,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-approved-document",
+        "locator": "#btn-finish-pdf",
         "host": "DocumentExportPanel",
         "state": "Choose press browser-saved PDF via Finish; use malformed input variant.",
         "browser": "Chromium 156.0.8078.79",
@@ -14138,7 +14203,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -14148,8 +14213,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "pdf"
+          "pdf-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14174,8 +14240,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "deck",
-          "pdf"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -14191,9 +14258,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "PresentationExportPanel · deck finish action",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Document information dictionary of the finished Deck PDF",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -14202,8 +14269,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck",
-          "pdf"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14228,8 +14296,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "deck",
-          "pdf"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -14245,9 +14314,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "PresentationExportPanel · deck finish action",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Catalog /Lang of the finished Deck PDF",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -14256,8 +14325,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck",
-          "pdf"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14282,8 +14352,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Measure the named preview or captured output, record artifact and tool version",
         "fixtureIds": [
-          "deck",
-          "pdf"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "publication",
         "criticality": "high",
@@ -14299,9 +14370,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "artifact": "PresentationExportPanel · deck finish action",
         "edition": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
-        "pageOrSlide": "TBD",
+        "pageOrSlide": "Every outline entry of the finished Deck PDF",
         "format": "PDF",
-        "measurementTool": "TBD"
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
       },
       "applicability": {
         "status": "applicable",
@@ -14310,8 +14381,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck",
-          "pdf"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14336,8 +14408,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck",
-          "pdf"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -14351,8 +14424,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#deck/pilot1-approved-deck",
+        "locator": "#btn-finish-deck-pdf",
         "host": "PresentationExportPanel",
         "state": "Choose deck browser-saved PDF via Finish; use malformed input variant.",
         "browser": "Chromium 156.0.8078.79",
@@ -14361,7 +14434,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -14371,8 +14444,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck",
-          "pdf"
+          "pdf-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },

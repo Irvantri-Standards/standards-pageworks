@@ -40,6 +40,9 @@ with open, select and escape cases), reducing it to 107.
 The [Approved-document inputs](../pilot1-approved-document-inputs/approved-document-inputs.json) bind 17 rows (press
 status ×6, digital and press ranges, section scope and Press Preview geometry) to a second pinned fixture, the clean
 Approved document, reducing it to 90.
+The [PDF inputs](../pilot1-approved-document-inputs/pdf-inputs.json) bind 21 rows (digital, deck and press geometry,
+isolation, Press boxes and crop marks, and Finish metadata, language, outlines and malformed input) to a pinned Approved
+Deck and a measuring recipe, reducing it to 69.
 The [handoff note](HANDOFF.md) records the batch method, the helper scripts and the remaining families.
 The [freeze checklist](FREEZE-CHECKLIST.md) lists what the Owner must supply before a freeze.
 

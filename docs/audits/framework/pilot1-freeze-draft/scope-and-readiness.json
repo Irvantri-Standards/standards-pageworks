@@ -6460,6 +6460,232 @@
         "approved-document",
         "browser-runtime-inputs"
       ]
+    },
+    "X02-digital/geometry": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-digital/isolation": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X03-deck/geometry": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X03-deck/order": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X03-deck/isolation": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-press-box/media": {
+      "planningFamilies": [
+        "document",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-press-box/trim": {
+      "planningFamilies": [
+        "document",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-press-box/bleed": {
+      "planningFamilies": [
+        "document",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-press-box/crop": {
+      "planningFamilies": [
+        "document",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-finish/a4-metadata": {
+      "planningFamilies": [
+        "document",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-finish/a4-language": {
+      "planningFamilies": [
+        "document",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-finish/a4-outlines": {
+      "planningFamilies": [
+        "document",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-finish/a4-invalid": {
+      "planningFamilies": [
+        "document",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-finish/press-metadata": {
+      "planningFamilies": [
+        "document",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-finish/press-language": {
+      "planningFamilies": [
+        "document",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-finish/press-outlines": {
+      "planningFamilies": [
+        "document",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-finish/press-invalid": {
+      "planningFamilies": [
+        "document",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-finish/deck-metadata": {
+      "planningFamilies": [
+        "deck",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-finish/deck-language": {
+      "planningFamilies": [
+        "deck",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-finish/deck-outlines": {
+      "planningFamilies": [
+        "deck",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X04-finish/deck-invalid": {
+      "planningFamilies": [
+        "deck",
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -6569,214 +6795,6 @@
         "invalid"
       ],
       "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X02-digital/geometry": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X02-digital/isolation": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X03-deck/geometry": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X03-deck/order": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X03-deck/isolation": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-press-box/media": {
-      "unboundFixtureIds": [
-        "document",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-press-box/trim": {
-      "unboundFixtureIds": [
-        "document",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-press-box/bleed": {
-      "unboundFixtureIds": [
-        "document",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-press-box/crop": {
-      "unboundFixtureIds": [
-        "document",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-finish/a4-metadata": {
-      "unboundFixtureIds": [
-        "document",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-finish/a4-language": {
-      "unboundFixtureIds": [
-        "document",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-finish/a4-outlines": {
-      "unboundFixtureIds": [
-        "document",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-finish/a4-invalid": {
-      "unboundFixtureIds": [
-        "document",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "X04-finish/press-metadata": {
-      "unboundFixtureIds": [
-        "document",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-finish/press-language": {
-      "unboundFixtureIds": [
-        "document",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-finish/press-outlines": {
-      "unboundFixtureIds": [
-        "document",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-finish/press-invalid": {
-      "unboundFixtureIds": [
-        "document",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "X04-finish/deck-metadata": {
-      "unboundFixtureIds": [
-        "deck",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-finish/deck-language": {
-      "unboundFixtureIds": [
-        "deck",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-finish/deck-outlines": {
-      "unboundFixtureIds": [
-        "deck",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "pageOrSlide",
-        "measurementTool"
-      ]
-    },
-    "X04-finish/deck-invalid": {
-      "unboundFixtureIds": [
-        "deck",
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "route",
         "locator",
         "theme"
       ]

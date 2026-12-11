@@ -928,6 +928,18 @@
       "state": "definition-only",
       "description": "Clean synthetic Approved Document (status Approved, v1.0.0, one Revision History row, 10 pages, clean preflight) as a Pageworks bundle.",
       "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "pdf-inputs",
+      "state": "definition-only",
+      "description": "Inputs for the PDF geometry, isolation and Finish rows: capture and Finish procedure, expected boxes, metadata, language and outlines, and the measuring tools.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "approved-deck",
+      "state": "definition-only",
+      "description": "Clean synthetic Approved Deck (status Approved, v1.0.0, three slides, clean preflight) as a Pageworks bundle.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
     }
   ],
   "inventory": [
@@ -8251,7 +8263,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "document"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8283,7 +8297,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "document"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8315,7 +8331,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "deck"
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8347,7 +8365,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "deck"
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8379,7 +8399,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "deck"
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8411,8 +8433,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "document",
-        "pdf"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8444,8 +8467,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "document",
-        "pdf"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8477,8 +8501,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "document",
-        "pdf"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8510,8 +8535,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "document",
-        "pdf"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8740,8 +8766,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "document",
-        "pdf"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8772,8 +8799,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "document",
-        "pdf"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8804,8 +8832,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "document",
-        "pdf"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8836,8 +8865,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "pdf"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8868,8 +8898,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "document",
-        "pdf"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8900,8 +8931,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "document",
-        "pdf"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8932,8 +8964,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "document",
-        "pdf"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -8964,8 +8997,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "pdf"
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8996,8 +9030,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "deck",
-        "pdf"
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -9028,8 +9063,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "deck",
-        "pdf"
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -9060,8 +9096,9 @@
       },
       "method": "Measure the named preview or captured output, record artifact and tool version",
       "fixtureIds": [
-        "deck",
-        "pdf"
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "publication",
       "criticality": "high",
@@ -9092,8 +9129,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck",
-        "pdf"
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",

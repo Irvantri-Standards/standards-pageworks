@@ -34,7 +34,7 @@ fails the same way on `main`.
 
 ## Remaining unbound rows
 
-The table below was written when 131 rows remained; `S07-primitives` select rows (24) and the 17 `X02` press, digital-range and preview rows have since been bound. Recount from `scope-and-readiness.json`.
+The table below was written when 131 rows remained; `S07-primitives` select rows (24) the 17 `X02` press, digital-range and preview rows, and the 21 PDF rows (`X02` geometry and isolation, `X03`, `X04`) have since been bound. Recount from `scope-and-readiness.json`.
 
 Each row lists its unresolved context fields in `scope-and-readiness.json` under `pendingRowInputs`.
 
