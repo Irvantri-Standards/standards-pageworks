@@ -5961,6 +5961,95 @@
         "workspace-roundtrip",
         "browser-runtime-inputs"
       ]
+    },
+    "INV:src/utils/exportScope.ts/full": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "technical-util-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "INV:src/utils/exportScope.ts/section": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "technical-util-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "INV:src/utils/exportScope.ts/pages": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "technical-util-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "INV:src/utils/exportScope.ts/invalid": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "technical-util-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "INV:src/utils/pdfFinish.ts/contract-press-sheet-width-pt": {
+      "planningFamilies": [
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "technical-util-inputs"
+      ]
+    },
+    "INV:src/utils/pdfFinish.ts/contract-press-sheet-height-pt": {
+      "planningFamilies": [
+        "pdf"
+      ],
+      "exactFixtureIds": [
+        "technical-util-inputs"
+      ]
+    },
+    "INV:src/utils/preflight.ts/contract-countwordsintext": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "technical-util-inputs"
+      ]
+    },
+    "INV:src/utils/preflight.ts/contract-stripmarkdownsyntaxforwords": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "technical-util-inputs"
+      ]
+    },
+    "INV:src/utils/preflight.ts/contract-countrealiseddocumentwords": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "technical-util-inputs"
+      ]
+    },
+    "INV:scripts/write-sw.mjs/cache": {
+      "planningFamilies": [
+        "empty"
+      ],
+      "exactFixtureIds": [
+        "technical-util-inputs",
+        "observed-build-manifest"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -6847,55 +6936,6 @@
         "theme"
       ]
     },
-    "INV:scripts/write-sw.mjs/cache": {
-      "unboundFixtureIds": [
-        "empty"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/exportScope.ts/full": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/exportScope.ts/section": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/exportScope.ts/pages": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/exportScope.ts/invalid": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/press-raster": {
       "unboundFixtureIds": [
         "document",
@@ -6912,51 +6952,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "INV:src/utils/pdfFinish.ts/contract-press-sheet-width-pt": {
-      "unboundFixtureIds": [
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/pdfFinish.ts/contract-press-sheet-height-pt": {
-      "unboundFixtureIds": [
-        "pdf"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/preflight.ts/contract-countwordsintext": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/preflight.ts/contract-stripmarkdownsyntaxforwords": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/preflight.ts/contract-countrealiseddocumentwords": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "INV:src/components/DocumentExportPanel.tsx/print-again-l357c11-document-source": {
