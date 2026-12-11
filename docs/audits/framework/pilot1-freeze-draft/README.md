@@ -35,6 +35,7 @@ The [Deck rule inputs](../pilot1-deck-rule-inputs/deck-rule-inputs.json) bind 8 
 and a panel row), reducing it to 141.
 The [technical utility inputs](../pilot1-technical-util-inputs/technical-util-inputs.json) bind 10 rows (export scope,
 press sheet constants, word counts and the service-worker cache name), reducing it to 131.
+The [handoff note](HANDOFF.md) records the batch method, the helper scripts and the remaining families.
 
 The effective criterion and fixture pins for `exportFiles.test.ts` and `preflight.test.ts`
 now point to the approved subject. The readiness record preserves the historical line crosswalk.
