@@ -4893,6 +4893,171 @@
         "generated-worker",
         "workspace-roundtrip"
       ]
+    },
+    "X01-rule/waiver-id-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/waiver-date-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/waiver-expired-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/length-title-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/length-subtitle-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/length-id-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/length-version-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/length-category-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/length-date-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/length-next-review-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/length-owner-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/length-approver-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/length-classification-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/length-waiver-id-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/length-waiver-expiry-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -5616,16 +5781,6 @@
         "theme"
       ]
     },
-    "X01-rule/waiver-id-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/waiver-id-panel": {
       "unboundFixtureIds": [
         "document",
@@ -5634,16 +5789,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "X01-rule/waiver-date-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "X01-rule/waiver-date-panel": {
@@ -5656,16 +5801,6 @@
         "theme"
       ]
     },
-    "X01-rule/waiver-expired-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/waiver-expired-panel": {
       "unboundFixtureIds": [
         "document",
@@ -5674,16 +5809,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "X01-rule/length-title-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "X01-rule/length-title-panel": {
@@ -5696,16 +5821,6 @@
         "theme"
       ]
     },
-    "X01-rule/length-subtitle-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/length-subtitle-panel": {
       "unboundFixtureIds": [
         "document",
@@ -5714,16 +5829,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "X01-rule/length-id-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "X01-rule/length-id-panel": {
@@ -5736,16 +5841,6 @@
         "theme"
       ]
     },
-    "X01-rule/length-version-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/length-version-panel": {
       "unboundFixtureIds": [
         "document",
@@ -5754,16 +5849,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "X01-rule/length-category-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "X01-rule/length-category-panel": {
@@ -5776,16 +5861,6 @@
         "theme"
       ]
     },
-    "X01-rule/length-date-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/length-date-panel": {
       "unboundFixtureIds": [
         "document",
@@ -5794,16 +5869,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "X01-rule/length-next-review-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "X01-rule/length-next-review-panel": {
@@ -5816,16 +5881,6 @@
         "theme"
       ]
     },
-    "X01-rule/length-owner-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/length-owner-panel": {
       "unboundFixtureIds": [
         "document",
@@ -5834,16 +5889,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "X01-rule/length-approver-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "X01-rule/length-approver-panel": {
@@ -5856,16 +5901,6 @@
         "theme"
       ]
     },
-    "X01-rule/length-classification-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/length-classification-panel": {
       "unboundFixtureIds": [
         "document",
@@ -5876,16 +5911,6 @@
         "theme"
       ]
     },
-    "X01-rule/length-waiver-id-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/length-waiver-id-panel": {
       "unboundFixtureIds": [
         "document",
@@ -5894,16 +5919,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "X01-rule/length-waiver-expiry-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "X01-rule/length-waiver-expiry-panel": {
@@ -8144,5 +8159,16 @@
     "Independent authority and capability references",
     "Independent trust anchor and accessible resolver material",
     "Acceptance of the companion harness and its pinned assets for the three direct download helper contexts"
-  ]
+  ],
+  "assertionReferenceReconciliation": {
+    "historicalCommit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+    "effectiveCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "verifiedAssertions": 107,
+    "byteIdenticalCallbacks": 22,
+    "effectiveCriterionPaths": [
+      "src/utils/exportFiles.test.ts",
+      "src/utils/preflight.test.ts"
+    ],
+    "check": "Compared complete top-level test calls and the mapped assertion lines as Git object bytes."
+  }
 }

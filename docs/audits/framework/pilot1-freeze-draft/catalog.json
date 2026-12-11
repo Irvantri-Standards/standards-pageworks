@@ -316,15 +316,15 @@
     },
     {
       "id": "src/utils/exportFiles.test.ts",
-      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
       "status": "subject-local",
       "reference": {
         "kind": "git-file",
         "namespace": "github.com/Irvantri-Standards/standards-pageworks",
-        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
         "path": "src/utils/exportFiles.test.ts",
-        "sha256": "70b7fc5f077de730589dd33c800986f8b8e9e32595a737c8d4cb21399a609f57"
+        "sha256": "6d68093bfa24ae3657c96bd9c2d8507467589bbc39b4fe065a6a7463fedeaa30"
       }
     },
     {
@@ -355,15 +355,15 @@
     },
     {
       "id": "src/utils/preflight.test.ts",
-      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
       "status": "subject-local",
       "reference": {
         "kind": "git-file",
         "namespace": "github.com/Irvantri-Standards/standards-pageworks",
-        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
         "path": "src/utils/preflight.test.ts",
-        "sha256": "ab5fcabf06366b1c3883a37846d4f6b4b37c35ae0142c91082a71622d7d60132"
+        "sha256": "a8d31135c1963857240538373de8df08ad1de0d21f6016c85bc696e94a5ccce4"
       }
     },
     {
@@ -874,6 +874,12 @@
       "state": "definition-only",
       "description": "Document cover baseline overrides and one-field trigger inputs for the pure preflight rules.",
       "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "cover-boundary-inputs",
+      "state": "definition-only",
+      "description": "Synthetic document cover length boundaries and waiver field trigger values.",
+      "pinRequired": "Verify the bytes of the paired source recipe and base fixtures before freeze."
     }
   ],
   "inventory": [
@@ -6656,8 +6662,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:131; compare actual tag E02 §5.3.5 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -6722,8 +6729,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:138; compare actual tag E02 §5.3.5 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -6788,8 +6796,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:144; compare actual tag E02 §5.3.5 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -6854,8 +6863,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:108; compare actual tag E01 §5.5.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -6920,8 +6930,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:108; compare actual tag E01 §5.5.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -6986,8 +6997,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:108; compare actual tag E01 §5.5.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -7052,8 +7064,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:108; compare actual tag E01 §5.5.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -7118,8 +7131,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:108; compare actual tag E01 §5.5.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -7184,8 +7198,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:108; compare actual tag E01 §5.5.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -7250,8 +7265,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:108; compare actual tag E01 §5.5.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -7316,8 +7332,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:108; compare actual tag E01 §5.5.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -7382,8 +7399,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:108; compare actual tag E01 §5.5.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -7448,8 +7466,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:108; compare actual tag E01 §5.5.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -7514,8 +7533,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:108; compare actual tag E01 §5.5.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -7580,8 +7600,9 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/coverFields.ts:108; compare actual tag E01 §5.5.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11849,14 +11870,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:27 · sanitizeFilenamePart produces safe cross-platform filename stems",
-      "state": "Use the exact input and setup of the named node:test callback at L26; examine assertion at L27. Associated utility inputs: sanitizeFilenamePart.",
+      "subject": "src/utils/exportFiles.test.ts:28 · sanitizeFilenamePart produces safe cross-platform filename stems",
+      "state": "Use the exact input and setup of the named node:test callback at L27; examine assertion at L28. Associated utility inputs: sanitizeFilenamePart.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L26, assertion at L27",
-        "expectation": "The assertion on L27 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L27, assertion at L28",
+        "expectation": "The assertion on L28 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -11878,14 +11899,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:28 · sanitizeFilenamePart produces safe cross-platform filename stems",
-      "state": "Use the exact input and setup of the named node:test callback at L26; examine assertion at L28. Associated utility inputs: sanitizeFilenamePart.",
+      "subject": "src/utils/exportFiles.test.ts:29 · sanitizeFilenamePart produces safe cross-platform filename stems",
+      "state": "Use the exact input and setup of the named node:test callback at L27; examine assertion at L29. Associated utility inputs: sanitizeFilenamePart.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L26, assertion at L28",
-        "expectation": "The assertion on L28 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L27, assertion at L29",
+        "expectation": "The assertion on L29 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -11907,14 +11928,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:29 · sanitizeFilenamePart produces safe cross-platform filename stems",
-      "state": "Use the exact input and setup of the named node:test callback at L26; examine assertion at L29. Associated utility inputs: sanitizeFilenamePart.",
+      "subject": "src/utils/exportFiles.test.ts:30 · sanitizeFilenamePart produces safe cross-platform filename stems",
+      "state": "Use the exact input and setup of the named node:test callback at L27; examine assertion at L30. Associated utility inputs: sanitizeFilenamePart.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L26, assertion at L29",
-        "expectation": "The assertion on L29 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L27, assertion at L30",
+        "expectation": "The assertion on L30 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -11937,14 +11958,14 @@
         "file:src/utils/exportFiles.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:39 · getPrintableSections filters out sections disabled via draft/backpage flags",
-      "state": "Use the exact input and setup of the named node:test callback at L32; examine assertion at L39. Associated utility inputs: createSampleFormalDocument, getPrintableSections.",
+      "subject": "src/utils/exportFiles.test.ts:40 · getPrintableSections filters out sections disabled via draft/backpage flags",
+      "state": "Use the exact input and setup of the named node:test callback at L33; examine assertion at L40. Associated utility inputs: createSampleFormalDocument, getPrintableSections.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L32, assertion at L39",
-        "expectation": "The assertion on L39 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L33, assertion at L40",
+        "expectation": "The assertion on L40 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -11967,14 +11988,14 @@
         "file:src/utils/exportFiles.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:40 · getPrintableSections filters out sections disabled via draft/backpage flags",
-      "state": "Use the exact input and setup of the named node:test callback at L32; examine assertion at L40. Associated utility inputs: createSampleFormalDocument, getPrintableSections.",
+      "subject": "src/utils/exportFiles.test.ts:41 · getPrintableSections filters out sections disabled via draft/backpage flags",
+      "state": "Use the exact input and setup of the named node:test callback at L33; examine assertion at L41. Associated utility inputs: createSampleFormalDocument, getPrintableSections.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L32, assertion at L40",
-        "expectation": "The assertion on L40 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L33, assertion at L41",
+        "expectation": "The assertion on L41 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -11997,14 +12018,14 @@
         "file:src/utils/exportFiles.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:41 · getPrintableSections filters out sections disabled via draft/backpage flags",
-      "state": "Use the exact input and setup of the named node:test callback at L32; examine assertion at L41. Associated utility inputs: createSampleFormalDocument, getPrintableSections.",
+      "subject": "src/utils/exportFiles.test.ts:42 · getPrintableSections filters out sections disabled via draft/backpage flags",
+      "state": "Use the exact input and setup of the named node:test callback at L33; examine assertion at L42. Associated utility inputs: createSampleFormalDocument, getPrintableSections.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L32, assertion at L41",
-        "expectation": "The assertion on L41 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L33, assertion at L42",
+        "expectation": "The assertion on L42 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12027,14 +12048,14 @@
         "file:src/utils/exportFiles.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:56 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
-      "state": "Use the exact input and setup of the named node:test callback at L44; examine assertion at L56. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
+      "subject": "src/utils/exportFiles.test.ts:57 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
+      "state": "Use the exact input and setup of the named node:test callback at L45; examine assertion at L57. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L44, assertion at L56",
-        "expectation": "The assertion on L56 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L45, assertion at L57",
+        "expectation": "The assertion on L57 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12057,14 +12078,14 @@
         "file:src/utils/exportFiles.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:57 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
-      "state": "Use the exact input and setup of the named node:test callback at L44; examine assertion at L57. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
+      "subject": "src/utils/exportFiles.test.ts:58 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
+      "state": "Use the exact input and setup of the named node:test callback at L45; examine assertion at L58. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L44, assertion at L57",
-        "expectation": "The assertion on L57 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L45, assertion at L58",
+        "expectation": "The assertion on L58 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12087,14 +12108,14 @@
         "file:src/utils/exportFiles.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:58 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
-      "state": "Use the exact input and setup of the named node:test callback at L44; examine assertion at L58. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
+      "subject": "src/utils/exportFiles.test.ts:59 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
+      "state": "Use the exact input and setup of the named node:test callback at L45; examine assertion at L59. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L44, assertion at L58",
-        "expectation": "The assertion on L58 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L45, assertion at L59",
+        "expectation": "The assertion on L59 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12117,14 +12138,14 @@
         "file:src/utils/exportFiles.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:59 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
-      "state": "Use the exact input and setup of the named node:test callback at L44; examine assertion at L59. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
+      "subject": "src/utils/exportFiles.test.ts:60 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
+      "state": "Use the exact input and setup of the named node:test callback at L45; examine assertion at L60. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L44, assertion at L59",
-        "expectation": "The assertion on L59 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L45, assertion at L60",
+        "expectation": "The assertion on L60 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12147,14 +12168,14 @@
         "file:src/utils/exportFiles.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:60 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
-      "state": "Use the exact input and setup of the named node:test callback at L44; examine assertion at L60. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
+      "subject": "src/utils/exportFiles.test.ts:61 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
+      "state": "Use the exact input and setup of the named node:test callback at L45; examine assertion at L61. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L44, assertion at L60",
-        "expectation": "The assertion on L60 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L45, assertion at L61",
+        "expectation": "The assertion on L61 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12177,14 +12198,14 @@
         "file:src/utils/exportFiles.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:61 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
-      "state": "Use the exact input and setup of the named node:test callback at L44; examine assertion at L61. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
+      "subject": "src/utils/exportFiles.test.ts:62 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
+      "state": "Use the exact input and setup of the named node:test callback at L45; examine assertion at L62. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L44, assertion at L61",
-        "expectation": "The assertion on L61 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L45, assertion at L62",
+        "expectation": "The assertion on L62 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12207,14 +12228,14 @@
         "file:src/utils/exportFiles.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:62 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
-      "state": "Use the exact input and setup of the named node:test callback at L44; examine assertion at L62. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
+      "subject": "src/utils/exportFiles.test.ts:63 · buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections",
+      "state": "Use the exact input and setup of the named node:test callback at L45; examine assertion at L63. Associated utility inputs: buildFormalDocumentMarkdown, createSampleFormalDocument.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L44, assertion at L62",
-        "expectation": "The assertion on L62 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L45, assertion at L63",
+        "expectation": "The assertion on L63 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12236,14 +12257,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:66 · getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck",
-      "state": "Use the exact input and setup of the named node:test callback at L65; examine assertion at L66. Associated utility inputs: getDynamicPageCss.",
+      "subject": "src/utils/exportFiles.test.ts:67 · getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck",
+      "state": "Use the exact input and setup of the named node:test callback at L66; examine assertion at L67. Associated utility inputs: getDynamicPageCss.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L65, assertion at L66",
-        "expectation": "The assertion on L66 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L66, assertion at L67",
+        "expectation": "The assertion on L67 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12265,14 +12286,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:67 · getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck",
-      "state": "Use the exact input and setup of the named node:test callback at L65; examine assertion at L67. Associated utility inputs: getDynamicPageCss.",
+      "subject": "src/utils/exportFiles.test.ts:68 · getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck",
+      "state": "Use the exact input and setup of the named node:test callback at L66; examine assertion at L68. Associated utility inputs: getDynamicPageCss.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L65, assertion at L67",
-        "expectation": "The assertion on L67 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L66, assertion at L68",
+        "expectation": "The assertion on L68 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12294,14 +12315,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:68 · getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck",
-      "state": "Use the exact input and setup of the named node:test callback at L65; examine assertion at L68. Associated utility inputs: getDynamicPageCss.",
+      "subject": "src/utils/exportFiles.test.ts:69 · getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck",
+      "state": "Use the exact input and setup of the named node:test callback at L66; examine assertion at L69. Associated utility inputs: getDynamicPageCss.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L65, assertion at L68",
-        "expectation": "The assertion on L68 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L66, assertion at L69",
+        "expectation": "The assertion on L69 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12324,14 +12345,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:79 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
-      "state": "Use the exact input and setup of the named node:test callback at L71; examine assertion at L79. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:80 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
+      "state": "Use the exact input and setup of the named node:test callback at L72; examine assertion at L80. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L71, assertion at L79",
-        "expectation": "The assertion on L79 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L72, assertion at L80",
+        "expectation": "The assertion on L80 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12354,14 +12375,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:80 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
-      "state": "Use the exact input and setup of the named node:test callback at L71; examine assertion at L80. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:81 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
+      "state": "Use the exact input and setup of the named node:test callback at L72; examine assertion at L81. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L71, assertion at L80",
-        "expectation": "The assertion on L80 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L72, assertion at L81",
+        "expectation": "The assertion on L81 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12384,14 +12405,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:81 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
-      "state": "Use the exact input and setup of the named node:test callback at L71; examine assertion at L81. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:82 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
+      "state": "Use the exact input and setup of the named node:test callback at L72; examine assertion at L82. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L71, assertion at L81",
-        "expectation": "The assertion on L81 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L72, assertion at L82",
+        "expectation": "The assertion on L82 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12414,14 +12435,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:82 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
-      "state": "Use the exact input and setup of the named node:test callback at L71; examine assertion at L82. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:83 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
+      "state": "Use the exact input and setup of the named node:test callback at L72; examine assertion at L83. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L71, assertion at L82",
-        "expectation": "The assertion on L82 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L72, assertion at L83",
+        "expectation": "The assertion on L83 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12444,14 +12465,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:83 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
-      "state": "Use the exact input and setup of the named node:test callback at L71; examine assertion at L83. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:84 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
+      "state": "Use the exact input and setup of the named node:test callback at L72; examine assertion at L84. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L71, assertion at L83",
-        "expectation": "The assertion on L83 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L72, assertion at L84",
+        "expectation": "The assertion on L84 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12474,14 +12495,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:84 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
-      "state": "Use the exact input and setup of the named node:test callback at L71; examine assertion at L84. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:85 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
+      "state": "Use the exact input and setup of the named node:test callback at L72; examine assertion at L85. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L71, assertion at L84",
-        "expectation": "The assertion on L84 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L72, assertion at L85",
+        "expectation": "The assertion on L85 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12504,14 +12525,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:85 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
-      "state": "Use the exact input and setup of the named node:test callback at L71; examine assertion at L85. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:86 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
+      "state": "Use the exact input and setup of the named node:test callback at L72; examine assertion at L86. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L71, assertion at L85",
-        "expectation": "The assertion on L85 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L72, assertion at L86",
+        "expectation": "The assertion on L86 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12534,14 +12555,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:86 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
-      "state": "Use the exact input and setup of the named node:test callback at L71; examine assertion at L86. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:87 · parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact",
+      "state": "Use the exact input and setup of the named node:test callback at L72; examine assertion at L87. Associated utility inputs: createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L71, assertion at L86",
-        "expectation": "The assertion on L86 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L72, assertion at L87",
+        "expectation": "The assertion on L87 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12564,14 +12585,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:97 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
-      "state": "Use the exact input and setup of the named node:test callback at L89; examine assertion at L97. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:98 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
+      "state": "Use the exact input and setup of the named node:test callback at L90; examine assertion at L98. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L89, assertion at L97",
-        "expectation": "The assertion on L97 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L90, assertion at L98",
+        "expectation": "The assertion on L98 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12594,14 +12615,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:98 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
-      "state": "Use the exact input and setup of the named node:test callback at L89; examine assertion at L98. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:99 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
+      "state": "Use the exact input and setup of the named node:test callback at L90; examine assertion at L99. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L89, assertion at L98",
-        "expectation": "The assertion on L98 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L90, assertion at L99",
+        "expectation": "The assertion on L99 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12624,14 +12645,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:99 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
-      "state": "Use the exact input and setup of the named node:test callback at L89; examine assertion at L99. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:100 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
+      "state": "Use the exact input and setup of the named node:test callback at L90; examine assertion at L100. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L89, assertion at L99",
-        "expectation": "The assertion on L99 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L90, assertion at L100",
+        "expectation": "The assertion on L100 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12654,14 +12675,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:100 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
-      "state": "Use the exact input and setup of the named node:test callback at L89; examine assertion at L100. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:101 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
+      "state": "Use the exact input and setup of the named node:test callback at L90; examine assertion at L101. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L89, assertion at L100",
-        "expectation": "The assertion on L100 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L90, assertion at L101",
+        "expectation": "The assertion on L101 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12684,14 +12705,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:111 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
-      "state": "Use the exact input and setup of the named node:test callback at L89; examine assertion at L111. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:112 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
+      "state": "Use the exact input and setup of the named node:test callback at L90; examine assertion at L112. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L89, assertion at L111",
-        "expectation": "The assertion on L111 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L90, assertion at L112",
+        "expectation": "The assertion on L112 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12714,14 +12735,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:112 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
-      "state": "Use the exact input and setup of the named node:test callback at L89; examine assertion at L112. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:113 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
+      "state": "Use the exact input and setup of the named node:test callback at L90; examine assertion at L113. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L89, assertion at L112",
-        "expectation": "The assertion on L112 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L90, assertion at L113",
+        "expectation": "The assertion on L113 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12744,14 +12765,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:113 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
-      "state": "Use the exact input and setup of the named node:test callback at L89; examine assertion at L113. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:114 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
+      "state": "Use the exact input and setup of the named node:test callback at L90; examine assertion at L114. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L89, assertion at L113",
-        "expectation": "The assertion on L113 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L90, assertion at L114",
+        "expectation": "The assertion on L114 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12774,14 +12795,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:114 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
-      "state": "Use the exact input and setup of the named node:test callback at L89; examine assertion at L114. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:115 · parseImportedFiles restores exported single Formal Document JSON and workspace bundles",
+      "state": "Use the exact input and setup of the named node:test callback at L90; examine assertion at L115. Associated utility inputs: createSampleFormalDocument, createSamplePresentation, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L89, assertion at L114",
-        "expectation": "The assertion on L114 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L90, assertion at L115",
+        "expectation": "The assertion on L115 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12803,14 +12824,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/pdfFinish.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:135 · finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks",
-      "state": "Use the exact input and setup of the named node:test callback at L117; examine assertion at L135. Associated utility inputs: finishPdfBytes.",
+      "subject": "src/utils/exportFiles.test.ts:136 · finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks",
+      "state": "Use the exact input and setup of the named node:test callback at L118; examine assertion at L136. Associated utility inputs: finishPdfBytes.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L117, assertion at L135",
-        "expectation": "The assertion on L135 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L118, assertion at L136",
+        "expectation": "The assertion on L136 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12832,14 +12853,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/pdfFinish.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:136 · finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks",
-      "state": "Use the exact input and setup of the named node:test callback at L117; examine assertion at L136. Associated utility inputs: finishPdfBytes.",
+      "subject": "src/utils/exportFiles.test.ts:137 · finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks",
+      "state": "Use the exact input and setup of the named node:test callback at L118; examine assertion at L137. Associated utility inputs: finishPdfBytes.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L117, assertion at L136",
-        "expectation": "The assertion on L136 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L118, assertion at L137",
+        "expectation": "The assertion on L137 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12861,14 +12882,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/pdfFinish.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:137 · finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks",
-      "state": "Use the exact input and setup of the named node:test callback at L117; examine assertion at L137. Associated utility inputs: finishPdfBytes.",
+      "subject": "src/utils/exportFiles.test.ts:138 · finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks",
+      "state": "Use the exact input and setup of the named node:test callback at L118; examine assertion at L138. Associated utility inputs: finishPdfBytes.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L117, assertion at L137",
-        "expectation": "The assertion on L137 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L118, assertion at L138",
+        "expectation": "The assertion on L138 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12890,14 +12911,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/pdfFinish.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:138 · finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks",
-      "state": "Use the exact input and setup of the named node:test callback at L117; examine assertion at L138. Associated utility inputs: finishPdfBytes.",
+      "subject": "src/utils/exportFiles.test.ts:139 · finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks",
+      "state": "Use the exact input and setup of the named node:test callback at L118; examine assertion at L139. Associated utility inputs: finishPdfBytes.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L117, assertion at L138",
-        "expectation": "The assertion on L138 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L118, assertion at L139",
+        "expectation": "The assertion on L139 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12919,14 +12940,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/pdfFinish.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:139 · finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks",
-      "state": "Use the exact input and setup of the named node:test callback at L117; examine assertion at L139. Associated utility inputs: finishPdfBytes.",
+      "subject": "src/utils/exportFiles.test.ts:140 · finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks",
+      "state": "Use the exact input and setup of the named node:test callback at L118; examine assertion at L140. Associated utility inputs: finishPdfBytes.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L117, assertion at L139",
-        "expectation": "The assertion on L139 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L118, assertion at L140",
+        "expectation": "The assertion on L140 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12948,14 +12969,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/pdfFinish.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:140 · finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks",
-      "state": "Use the exact input and setup of the named node:test callback at L117; examine assertion at L140. Associated utility inputs: finishPdfBytes.",
+      "subject": "src/utils/exportFiles.test.ts:141 · finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks",
+      "state": "Use the exact input and setup of the named node:test callback at L118; examine assertion at L141. Associated utility inputs: finishPdfBytes.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L117, assertion at L140",
-        "expectation": "The assertion on L140 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L118, assertion at L141",
+        "expectation": "The assertion on L141 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -12977,14 +12998,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:225 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
-      "state": "Use the exact input and setup of the named node:test callback at L143; examine assertion at L225. Associated utility inputs: triggerScopedPrint.",
+      "subject": "src/utils/exportFiles.test.ts:226 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
+      "state": "Use the exact input and setup of the named node:test callback at L144; examine assertion at L226. Associated utility inputs: triggerScopedPrint.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L143, assertion at L225",
-        "expectation": "The assertion on L225 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L144, assertion at L226",
+        "expectation": "The assertion on L226 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13006,14 +13027,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:227 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
-      "state": "Use the exact input and setup of the named node:test callback at L143; examine assertion at L227. Associated utility inputs: triggerScopedPrint.",
+      "subject": "src/utils/exportFiles.test.ts:228 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
+      "state": "Use the exact input and setup of the named node:test callback at L144; examine assertion at L228. Associated utility inputs: triggerScopedPrint.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L143, assertion at L227",
-        "expectation": "The assertion on L227 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L144, assertion at L228",
+        "expectation": "The assertion on L228 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13035,14 +13056,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:228 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
-      "state": "Use the exact input and setup of the named node:test callback at L143; examine assertion at L228. Associated utility inputs: triggerScopedPrint.",
+      "subject": "src/utils/exportFiles.test.ts:229 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
+      "state": "Use the exact input and setup of the named node:test callback at L144; examine assertion at L229. Associated utility inputs: triggerScopedPrint.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L143, assertion at L228",
-        "expectation": "The assertion on L228 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L144, assertion at L229",
+        "expectation": "The assertion on L229 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13064,14 +13085,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:229 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
-      "state": "Use the exact input and setup of the named node:test callback at L143; examine assertion at L229. Associated utility inputs: triggerScopedPrint.",
+      "subject": "src/utils/exportFiles.test.ts:230 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
+      "state": "Use the exact input and setup of the named node:test callback at L144; examine assertion at L230. Associated utility inputs: triggerScopedPrint.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L143, assertion at L229",
-        "expectation": "The assertion on L229 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L144, assertion at L230",
+        "expectation": "The assertion on L230 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13093,14 +13114,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:237 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
-      "state": "Use the exact input and setup of the named node:test callback at L143; examine assertion at L237. Associated utility inputs: triggerScopedPrint.",
+      "subject": "src/utils/exportFiles.test.ts:238 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
+      "state": "Use the exact input and setup of the named node:test callback at L144; examine assertion at L238. Associated utility inputs: triggerScopedPrint.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L143, assertion at L237",
-        "expectation": "The assertion on L237 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L144, assertion at L238",
+        "expectation": "The assertion on L238 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13122,14 +13143,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:238 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
-      "state": "Use the exact input and setup of the named node:test callback at L143; examine assertion at L238. Associated utility inputs: triggerScopedPrint.",
+      "subject": "src/utils/exportFiles.test.ts:239 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
+      "state": "Use the exact input and setup of the named node:test callback at L144; examine assertion at L239. Associated utility inputs: triggerScopedPrint.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L143, assertion at L238",
-        "expectation": "The assertion on L238 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L144, assertion at L239",
+        "expectation": "The assertion on L239 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13151,14 +13172,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:240 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
-      "state": "Use the exact input and setup of the named node:test callback at L143; examine assertion at L240. Associated utility inputs: triggerScopedPrint.",
+      "subject": "src/utils/exportFiles.test.ts:241 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
+      "state": "Use the exact input and setup of the named node:test callback at L144; examine assertion at L241. Associated utility inputs: triggerScopedPrint.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L143, assertion at L240",
-        "expectation": "The assertion on L240 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L144, assertion at L241",
+        "expectation": "The assertion on L241 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13180,14 +13201,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:241 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
-      "state": "Use the exact input and setup of the named node:test callback at L143; examine assertion at L241. Associated utility inputs: triggerScopedPrint.",
+      "subject": "src/utils/exportFiles.test.ts:242 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
+      "state": "Use the exact input and setup of the named node:test callback at L144; examine assertion at L242. Associated utility inputs: triggerScopedPrint.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L143, assertion at L241",
-        "expectation": "The assertion on L241 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L144, assertion at L242",
+        "expectation": "The assertion on L242 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13209,14 +13230,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:248 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
-      "state": "Use the exact input and setup of the named node:test callback at L143; examine assertion at L248. Associated utility inputs: triggerScopedPrint.",
+      "subject": "src/utils/exportFiles.test.ts:249 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
+      "state": "Use the exact input and setup of the named node:test callback at L144; examine assertion at L249. Associated utility inputs: triggerScopedPrint.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L143, assertion at L248",
-        "expectation": "The assertion on L248 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L144, assertion at L249",
+        "expectation": "The assertion on L249 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13238,14 +13259,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:249 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
-      "state": "Use the exact input and setup of the named node:test callback at L143; examine assertion at L249. Associated utility inputs: triggerScopedPrint.",
+      "subject": "src/utils/exportFiles.test.ts:250 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
+      "state": "Use the exact input and setup of the named node:test callback at L144; examine assertion at L250. Associated utility inputs: triggerScopedPrint.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L143, assertion at L249",
-        "expectation": "The assertion on L249 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L144, assertion at L250",
+        "expectation": "The assertion on L250 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13267,14 +13288,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:250 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
-      "state": "Use the exact input and setup of the named node:test callback at L143; examine assertion at L250. Associated utility inputs: triggerScopedPrint.",
+      "subject": "src/utils/exportFiles.test.ts:251 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
+      "state": "Use the exact input and setup of the named node:test callback at L144; examine assertion at L251. Associated utility inputs: triggerScopedPrint.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L143, assertion at L250",
-        "expectation": "The assertion on L250 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L144, assertion at L251",
+        "expectation": "The assertion on L251 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13296,14 +13317,14 @@
         "file:src/utils/exportFiles.test.ts",
         "file:src/utils/exportFiles.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:251 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
-      "state": "Use the exact input and setup of the named node:test callback at L143; examine assertion at L251. Associated utility inputs: triggerScopedPrint.",
+      "subject": "src/utils/exportFiles.test.ts:252 · triggerScopedPrint retains print class and style until afterprint fires, then cleans up",
+      "state": "Use the exact input and setup of the named node:test callback at L144; examine assertion at L252. Associated utility inputs: triggerScopedPrint.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L143, assertion at L251",
-        "expectation": "The assertion on L251 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L144, assertion at L252",
+        "expectation": "The assertion on L252 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13327,14 +13348,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:279 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
-      "state": "Use the exact input and setup of the named node:test callback at L266; examine assertion at L279. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:280 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
+      "state": "Use the exact input and setup of the named node:test callback at L267; examine assertion at L280. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L266, assertion at L279",
-        "expectation": "The assertion on L279 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L267, assertion at L280",
+        "expectation": "The assertion on L280 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13358,14 +13379,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:287 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
-      "state": "Use the exact input and setup of the named node:test callback at L266; examine assertion at L287. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:288 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
+      "state": "Use the exact input and setup of the named node:test callback at L267; examine assertion at L288. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L266, assertion at L287",
-        "expectation": "The assertion on L287 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L267, assertion at L288",
+        "expectation": "The assertion on L288 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13389,14 +13410,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:301 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
-      "state": "Use the exact input and setup of the named node:test callback at L266; examine assertion at L301. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:302 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
+      "state": "Use the exact input and setup of the named node:test callback at L267; examine assertion at L302. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L266, assertion at L301",
-        "expectation": "The assertion on L301 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L267, assertion at L302",
+        "expectation": "The assertion on L302 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13420,14 +13441,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:302 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
-      "state": "Use the exact input and setup of the named node:test callback at L266; examine assertion at L302. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:303 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
+      "state": "Use the exact input and setup of the named node:test callback at L267; examine assertion at L303. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L266, assertion at L302",
-        "expectation": "The assertion on L302 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L267, assertion at L303",
+        "expectation": "The assertion on L303 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13451,14 +13472,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:303 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
-      "state": "Use the exact input and setup of the named node:test callback at L266; examine assertion at L303. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:304 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
+      "state": "Use the exact input and setup of the named node:test callback at L267; examine assertion at L304. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L266, assertion at L303",
-        "expectation": "The assertion on L303 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L267, assertion at L304",
+        "expectation": "The assertion on L304 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13482,14 +13503,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:310 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
-      "state": "Use the exact input and setup of the named node:test callback at L266; examine assertion at L310. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:311 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
+      "state": "Use the exact input and setup of the named node:test callback at L267; examine assertion at L311. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L266, assertion at L310",
-        "expectation": "The assertion on L310 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L267, assertion at L311",
+        "expectation": "The assertion on L311 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13513,14 +13534,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:311 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
-      "state": "Use the exact input and setup of the named node:test callback at L266; examine assertion at L311. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:312 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
+      "state": "Use the exact input and setup of the named node:test callback at L267; examine assertion at L312. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L266, assertion at L311",
-        "expectation": "The assertion on L311 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L267, assertion at L312",
+        "expectation": "The assertion on L312 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13544,14 +13565,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:312 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
-      "state": "Use the exact input and setup of the named node:test callback at L266; examine assertion at L312. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:313 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
+      "state": "Use the exact input and setup of the named node:test callback at L267; examine assertion at L313. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L266, assertion at L312",
-        "expectation": "The assertion on L312 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L267, assertion at L313",
+        "expectation": "The assertion on L313 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -13575,14 +13596,14 @@
         "file:src/utils/storage.ts",
         "file:src/utils/workspaceImport.ts"
       ],
-      "subject": "src/utils/exportFiles.test.ts:313 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
-      "state": "Use the exact input and setup of the named node:test callback at L266; examine assertion at L313. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
+      "subject": "src/utils/exportFiles.test.ts:314 · Markdown and JSON exports round-trip embedded figure assets without base64 clutter",
+      "state": "Use the exact input and setup of the named node:test callback at L267; examine assertion at L314. Associated utility inputs: buildDraftExportPayload, buildFormalDocumentMarkdown, createSampleFormalDocument, parseImportedFiles.",
       "criterion": {
         "source": "src/utils/exportFiles.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L266, assertion at L313",
-        "expectation": "The assertion on L313 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L267, assertion at L314",
+        "expectation": "The assertion on L314 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15083,14 +15104,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:18 · isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days",
-      "state": "Use the exact input and setup of the named node:test callback at L17; examine assertion at L18. Associated utility inputs: isValidCalendarIsoDate.",
+      "subject": "src/utils/preflight.test.ts:28 · isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days",
+      "state": "Use the exact input and setup of the named node:test callback at L27; examine assertion at L28. Associated utility inputs: isValidCalendarIsoDate.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L17, assertion at L18",
-        "expectation": "The assertion on L18 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L27, assertion at L28",
+        "expectation": "The assertion on L28 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15112,14 +15133,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:19 · isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days",
-      "state": "Use the exact input and setup of the named node:test callback at L17; examine assertion at L19. Associated utility inputs: isValidCalendarIsoDate.",
+      "subject": "src/utils/preflight.test.ts:29 · isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days",
+      "state": "Use the exact input and setup of the named node:test callback at L27; examine assertion at L29. Associated utility inputs: isValidCalendarIsoDate.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L17, assertion at L19",
-        "expectation": "The assertion on L19 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L27, assertion at L29",
+        "expectation": "The assertion on L29 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15141,14 +15162,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:20 · isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days",
-      "state": "Use the exact input and setup of the named node:test callback at L17; examine assertion at L20. Associated utility inputs: isValidCalendarIsoDate.",
+      "subject": "src/utils/preflight.test.ts:30 · isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days",
+      "state": "Use the exact input and setup of the named node:test callback at L27; examine assertion at L30. Associated utility inputs: isValidCalendarIsoDate.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L17, assertion at L20",
-        "expectation": "The assertion on L20 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L27, assertion at L30",
+        "expectation": "The assertion on L30 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15170,14 +15191,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:21 · isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days",
-      "state": "Use the exact input and setup of the named node:test callback at L17; examine assertion at L21. Associated utility inputs: isValidCalendarIsoDate.",
+      "subject": "src/utils/preflight.test.ts:31 · isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days",
+      "state": "Use the exact input and setup of the named node:test callback at L27; examine assertion at L31. Associated utility inputs: isValidCalendarIsoDate.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L17, assertion at L21",
-        "expectation": "The assertion on L21 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L27, assertion at L31",
+        "expectation": "The assertion on L31 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15199,14 +15220,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:22 · isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days",
-      "state": "Use the exact input and setup of the named node:test callback at L17; examine assertion at L22. Associated utility inputs: isValidCalendarIsoDate.",
+      "subject": "src/utils/preflight.test.ts:32 · isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days",
+      "state": "Use the exact input and setup of the named node:test callback at L27; examine assertion at L32. Associated utility inputs: isValidCalendarIsoDate.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L17, assertion at L22",
-        "expectation": "The assertion on L22 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L27, assertion at L32",
+        "expectation": "The assertion on L32 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15229,14 +15250,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:47 · runDocumentPreflight rejects impossible calendar dates in revision history rows (BUG-04)",
-      "state": "Use the exact input and setup of the named node:test callback at L25; examine assertion at L47. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:57 · runDocumentPreflight rejects impossible calendar dates in revision history rows (BUG-04)",
+      "state": "Use the exact input and setup of the named node:test callback at L35; examine assertion at L57. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L25, assertion at L47",
-        "expectation": "The assertion on L47 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L35, assertion at L57",
+        "expectation": "The assertion on L57 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15259,14 +15280,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:78 · runDocumentPreflight flags # Heading inside additional app* appendices under E05 §5.2.2",
-      "state": "Use the exact input and setup of the named node:test callback at L55; examine assertion at L78. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:88 · runDocumentPreflight flags # Heading inside additional app* appendices under E05 §5.2.2",
+      "state": "Use the exact input and setup of the named node:test callback at L65; examine assertion at L88. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L55, assertion at L78",
-        "expectation": "The assertion on L78 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L65, assertion at L88",
+        "expectation": "The assertion on L88 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15289,14 +15310,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:114 · runDocumentPreflight enforces E05 §5.4.8 for wide portrait tables and {landscape} overflow",
-      "state": "Use the exact input and setup of the named node:test callback at L89; examine assertion at L114. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:124 · runDocumentPreflight enforces E05 §5.4.8 for wide portrait tables and {landscape} overflow",
+      "state": "Use the exact input and setup of the named node:test callback at L99; examine assertion at L124. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L89, assertion at L114",
-        "expectation": "The assertion on L114 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L99, assertion at L124",
+        "expectation": "The assertion on L124 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15319,14 +15340,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:136 · runDocumentPreflight enforces E05 §5.4.8 for wide portrait tables and {landscape} overflow",
-      "state": "Use the exact input and setup of the named node:test callback at L89; examine assertion at L136. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:146 · runDocumentPreflight enforces E05 §5.4.8 for wide portrait tables and {landscape} overflow",
+      "state": "Use the exact input and setup of the named node:test callback at L99; examine assertion at L146. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L89, assertion at L136",
-        "expectation": "The assertion on L136 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L99, assertion at L146",
+        "expectation": "The assertion on L146 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15349,14 +15370,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:161 · runDocumentPreflight enforces E05 §5.4.8 for wide portrait tables and {landscape} overflow",
-      "state": "Use the exact input and setup of the named node:test callback at L89; examine assertion at L161. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:171 · runDocumentPreflight enforces E05 §5.4.8 for wide portrait tables and {landscape} overflow",
+      "state": "Use the exact input and setup of the named node:test callback at L99; examine assertion at L171. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L89, assertion at L161",
-        "expectation": "The assertion on L161 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L99, assertion at L171",
+        "expectation": "The assertion on L171 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15379,14 +15400,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:194 · runDocumentPreflight enforces E05 §5.7.2 for missing targets, duplicate IDs, and reserved DOM IDs",
-      "state": "Use the exact input and setup of the named node:test callback at L169; examine assertion at L194. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:204 · runDocumentPreflight enforces E05 §5.7.2 for missing targets, duplicate IDs, and reserved DOM IDs",
+      "state": "Use the exact input and setup of the named node:test callback at L179; examine assertion at L204. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L169, assertion at L194",
-        "expectation": "The assertion on L194 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L179, assertion at L204",
+        "expectation": "The assertion on L204 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15409,14 +15430,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:198 · runDocumentPreflight enforces E05 §5.7.2 for missing targets, duplicate IDs, and reserved DOM IDs",
-      "state": "Use the exact input and setup of the named node:test callback at L169; examine assertion at L198. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:208 · runDocumentPreflight enforces E05 §5.7.2 for missing targets, duplicate IDs, and reserved DOM IDs",
+      "state": "Use the exact input and setup of the named node:test callback at L179; examine assertion at L208. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L169, assertion at L198",
-        "expectation": "The assertion on L198 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L179, assertion at L208",
+        "expectation": "The assertion on L208 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15439,14 +15460,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:202 · runDocumentPreflight enforces E05 §5.7.2 for missing targets, duplicate IDs, and reserved DOM IDs",
-      "state": "Use the exact input and setup of the named node:test callback at L169; examine assertion at L202. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:212 · runDocumentPreflight enforces E05 §5.7.2 for missing targets, duplicate IDs, and reserved DOM IDs",
+      "state": "Use the exact input and setup of the named node:test callback at L179; examine assertion at L212. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L169, assertion at L202",
-        "expectation": "The assertion on L202 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L179, assertion at L212",
+        "expectation": "The assertion on L212 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15469,14 +15490,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:206 · runDocumentPreflight enforces E05 §5.7.2 for missing targets, duplicate IDs, and reserved DOM IDs",
-      "state": "Use the exact input and setup of the named node:test callback at L169; examine assertion at L206. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:216 · runDocumentPreflight enforces E05 §5.7.2 for missing targets, duplicate IDs, and reserved DOM IDs",
+      "state": "Use the exact input and setup of the named node:test callback at L179; examine assertion at L216. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L169, assertion at L206",
-        "expectation": "The assertion on L206 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L179, assertion at L216",
+        "expectation": "The assertion on L216 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15500,14 +15521,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:236 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
-      "state": "Use the exact input and setup of the named node:test callback at L214; examine assertion at L236. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:246 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
+      "state": "Use the exact input and setup of the named node:test callback at L224; examine assertion at L246. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L214, assertion at L236",
-        "expectation": "The assertion on L236 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L224, assertion at L246",
+        "expectation": "The assertion on L246 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15531,14 +15552,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:244 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
-      "state": "Use the exact input and setup of the named node:test callback at L214; examine assertion at L244. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:254 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
+      "state": "Use the exact input and setup of the named node:test callback at L224; examine assertion at L254. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L214, assertion at L244",
-        "expectation": "The assertion on L244 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L224, assertion at L254",
+        "expectation": "The assertion on L254 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15562,14 +15583,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:245 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
-      "state": "Use the exact input and setup of the named node:test callback at L214; examine assertion at L245. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:255 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
+      "state": "Use the exact input and setup of the named node:test callback at L224; examine assertion at L255. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L214, assertion at L245",
-        "expectation": "The assertion on L245 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L224, assertion at L255",
+        "expectation": "The assertion on L255 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15593,14 +15614,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:246 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
-      "state": "Use the exact input and setup of the named node:test callback at L214; examine assertion at L246. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:256 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
+      "state": "Use the exact input and setup of the named node:test callback at L224; examine assertion at L256. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L214, assertion at L246",
-        "expectation": "The assertion on L246 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L224, assertion at L256",
+        "expectation": "The assertion on L256 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15624,14 +15645,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:247 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
-      "state": "Use the exact input and setup of the named node:test callback at L214; examine assertion at L247. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:257 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
+      "state": "Use the exact input and setup of the named node:test callback at L224; examine assertion at L257. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L214, assertion at L247",
-        "expectation": "The assertion on L247 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L224, assertion at L257",
+        "expectation": "The assertion on L257 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15655,14 +15676,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:251 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
-      "state": "Use the exact input and setup of the named node:test callback at L214; examine assertion at L251. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:261 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
+      "state": "Use the exact input and setup of the named node:test callback at L224; examine assertion at L261. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L214, assertion at L251",
-        "expectation": "The assertion on L251 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L224, assertion at L261",
+        "expectation": "The assertion on L261 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15686,14 +15707,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:252 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
-      "state": "Use the exact input and setup of the named node:test callback at L214; examine assertion at L252. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:262 · runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 §5.6.4)",
+      "state": "Use the exact input and setup of the named node:test callback at L224; examine assertion at L262. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L214, assertion at L252",
-        "expectation": "The assertion on L252 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L224, assertion at L262",
+        "expectation": "The assertion on L262 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15717,14 +15738,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:271 · a flowed page that still overflows becomes a blocking E01 §5.2 check on its section",
-      "state": "Use the exact input and setup of the named node:test callback at L255; examine assertion at L271. Associated utility inputs: addPageOverflowIssues, createSampleFormalDocument, expandSectionsToA4Pages, getFlowKey, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:281 · a flowed page that still overflows becomes a blocking E01 §5.2 check on its section",
+      "state": "Use the exact input and setup of the named node:test callback at L265; examine assertion at L281. Associated utility inputs: addPageOverflowIssues, createSampleFormalDocument, expandSectionsToA4Pages, getFlowKey, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L255, assertion at L271",
-        "expectation": "The assertion on L271 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L265, assertion at L281",
+        "expectation": "The assertion on L281 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15748,14 +15769,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:272 · a flowed page that still overflows becomes a blocking E01 §5.2 check on its section",
-      "state": "Use the exact input and setup of the named node:test callback at L255; examine assertion at L272. Associated utility inputs: addPageOverflowIssues, createSampleFormalDocument, expandSectionsToA4Pages, getFlowKey, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:282 · a flowed page that still overflows becomes a blocking E01 §5.2 check on its section",
+      "state": "Use the exact input and setup of the named node:test callback at L265; examine assertion at L282. Associated utility inputs: addPageOverflowIssues, createSampleFormalDocument, expandSectionsToA4Pages, getFlowKey, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L255, assertion at L272",
-        "expectation": "The assertion on L272 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L265, assertion at L282",
+        "expectation": "The assertion on L282 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15779,14 +15800,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:273 · a flowed page that still overflows becomes a blocking E01 §5.2 check on its section",
-      "state": "Use the exact input and setup of the named node:test callback at L255; examine assertion at L273. Associated utility inputs: addPageOverflowIssues, createSampleFormalDocument, expandSectionsToA4Pages, getFlowKey, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:283 · a flowed page that still overflows becomes a blocking E01 §5.2 check on its section",
+      "state": "Use the exact input and setup of the named node:test callback at L265; examine assertion at L283. Associated utility inputs: addPageOverflowIssues, createSampleFormalDocument, expandSectionsToA4Pages, getFlowKey, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L255, assertion at L273",
-        "expectation": "The assertion on L273 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L265, assertion at L283",
+        "expectation": "The assertion on L283 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15810,14 +15831,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:274 · a flowed page that still overflows becomes a blocking E01 §5.2 check on its section",
-      "state": "Use the exact input and setup of the named node:test callback at L255; examine assertion at L274. Associated utility inputs: addPageOverflowIssues, createSampleFormalDocument, expandSectionsToA4Pages, getFlowKey, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:284 · a flowed page that still overflows becomes a blocking E01 §5.2 check on its section",
+      "state": "Use the exact input and setup of the named node:test callback at L265; examine assertion at L284. Associated utility inputs: addPageOverflowIssues, createSampleFormalDocument, expandSectionsToA4Pages, getFlowKey, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L255, assertion at L274",
-        "expectation": "The assertion on L274 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L265, assertion at L284",
+        "expectation": "The assertion on L284 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15840,14 +15861,14 @@
         "file:src/utils/markdownTable.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:275 · a flowed page that still overflows becomes a blocking E01 §5.2 check on its section",
-      "state": "Use the exact input and setup of the named node:test callback at L255; examine assertion at L275. Associated utility inputs: addPageOverflowIssues, expandSectionsToA4Pages.",
+      "subject": "src/utils/preflight.test.ts:285 · a flowed page that still overflows becomes a blocking E01 §5.2 check on its section",
+      "state": "Use the exact input and setup of the named node:test callback at L265; examine assertion at L285. Associated utility inputs: addPageOverflowIssues, expandSectionsToA4Pages.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L255, assertion at L275",
-        "expectation": "The assertion on L275 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L265, assertion at L285",
+        "expectation": "The assertion on L285 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15870,14 +15891,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:294 · identical checks in one section are listed once (defect audit L10)",
-      "state": "Use the exact input and setup of the named node:test callback at L278; examine assertion at L294. Associated utility inputs: createSampleFormalDocument, dedupeIssues, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:304 · identical checks in one section are listed once (defect audit L10)",
+      "state": "Use the exact input and setup of the named node:test callback at L288; examine assertion at L304. Associated utility inputs: createSampleFormalDocument, dedupeIssues, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L278, assertion at L294",
-        "expectation": "The assertion on L294 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L288, assertion at L304",
+        "expectation": "The assertion on L304 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15899,14 +15920,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:295 · identical checks in one section are listed once (defect audit L10)",
-      "state": "Use the exact input and setup of the named node:test callback at L278; examine assertion at L295. Associated utility inputs: dedupeIssues.",
+      "subject": "src/utils/preflight.test.ts:305 · identical checks in one section are listed once (defect audit L10)",
+      "state": "Use the exact input and setup of the named node:test callback at L288; examine assertion at L305. Associated utility inputs: dedupeIssues.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L278, assertion at L295",
-        "expectation": "The assertion on L295 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L288, assertion at L305",
+        "expectation": "The assertion on L305 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15928,14 +15949,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:308 · cover overflow measured on the rendered cover blocks export and names the field (E01 §5.5.5)",
-      "state": "Use the exact input and setup of the named node:test callback at L298; examine assertion at L308. Associated utility inputs: addCoverOverflowIssues.",
+      "subject": "src/utils/preflight.test.ts:318 · cover overflow measured on the rendered cover blocks export and names the field (E01 §5.5.5)",
+      "state": "Use the exact input and setup of the named node:test callback at L308; examine assertion at L318. Associated utility inputs: addCoverOverflowIssues.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L298, assertion at L308",
-        "expectation": "The assertion on L308 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L308, assertion at L318",
+        "expectation": "The assertion on L318 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15957,14 +15978,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:309 · cover overflow measured on the rendered cover blocks export and names the field (E01 §5.5.5)",
-      "state": "Use the exact input and setup of the named node:test callback at L298; examine assertion at L309. Associated utility inputs: addCoverOverflowIssues.",
+      "subject": "src/utils/preflight.test.ts:319 · cover overflow measured on the rendered cover blocks export and names the field (E01 §5.5.5)",
+      "state": "Use the exact input and setup of the named node:test callback at L308; examine assertion at L319. Associated utility inputs: addCoverOverflowIssues.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L298, assertion at L309",
-        "expectation": "The assertion on L309 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L308, assertion at L319",
+        "expectation": "The assertion on L319 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -15987,14 +16008,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:312 · cover overflow measured on the rendered cover blocks export and names the field (E01 §5.5.5)",
-      "state": "Use the exact input and setup of the named node:test callback at L298; examine assertion at L312. Associated utility inputs: addCoverOverflowIssues, createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:322 · cover overflow measured on the rendered cover blocks export and names the field (E01 §5.5.5)",
+      "state": "Use the exact input and setup of the named node:test callback at L308; examine assertion at L322. Associated utility inputs: addCoverOverflowIssues, createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L298, assertion at L312",
-        "expectation": "The assertion on L312 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L308, assertion at L322",
+        "expectation": "The assertion on L322 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16017,14 +16038,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:313 · cover overflow measured on the rendered cover blocks export and names the field (E01 §5.5.5)",
-      "state": "Use the exact input and setup of the named node:test callback at L298; examine assertion at L313. Associated utility inputs: addCoverOverflowIssues, createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:323 · cover overflow measured on the rendered cover blocks export and names the field (E01 §5.5.5)",
+      "state": "Use the exact input and setup of the named node:test callback at L308; examine assertion at L323. Associated utility inputs: addCoverOverflowIssues, createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L298, assertion at L313",
-        "expectation": "The assertion on L313 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L308, assertion at L323",
+        "expectation": "The assertion on L323 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16047,14 +16068,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:327 · cover checks include the waiver disclosure and field limits",
-      "state": "Use the exact input and setup of the named node:test callback at L316; examine assertion at L327. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:337 · cover checks include the waiver disclosure and field limits",
+      "state": "Use the exact input and setup of the named node:test callback at L326; examine assertion at L337. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L316, assertion at L327",
-        "expectation": "The assertion on L327 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L326, assertion at L337",
+        "expectation": "The assertion on L337 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16077,14 +16098,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:328 · cover checks include the waiver disclosure and field limits",
-      "state": "Use the exact input and setup of the named node:test callback at L316; examine assertion at L328. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:338 · cover checks include the waiver disclosure and field limits",
+      "state": "Use the exact input and setup of the named node:test callback at L326; examine assertion at L338. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L316, assertion at L328",
-        "expectation": "The assertion on L328 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L326, assertion at L338",
+        "expectation": "The assertion on L338 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16107,14 +16128,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:329 · cover checks include the waiver disclosure and field limits",
-      "state": "Use the exact input and setup of the named node:test callback at L316; examine assertion at L329. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:339 · cover checks include the waiver disclosure and field limits",
+      "state": "Use the exact input and setup of the named node:test callback at L326; examine assertion at L339. Associated utility inputs: createSampleFormalDocument, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L316, assertion at L329",
-        "expectation": "The assertion on L329 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L326, assertion at L339",
+        "expectation": "The assertion on L339 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16136,14 +16157,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:333 · export page ranges accept single pages, ranges and comma lists (defect audit L10)",
-      "state": "Use the exact input and setup of the named node:test callback at L332; examine assertion at L333. Associated utility inputs: parseExportPageRange.",
+      "subject": "src/utils/preflight.test.ts:343 · export page ranges accept single pages, ranges and comma lists (defect audit L10)",
+      "state": "Use the exact input and setup of the named node:test callback at L342; examine assertion at L343. Associated utility inputs: parseExportPageRange.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L332, assertion at L333",
-        "expectation": "The assertion on L333 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L342, assertion at L343",
+        "expectation": "The assertion on L343 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16165,14 +16186,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:334 · export page ranges accept single pages, ranges and comma lists (defect audit L10)",
-      "state": "Use the exact input and setup of the named node:test callback at L332; examine assertion at L334. Associated utility inputs: parseExportPageRange.",
+      "subject": "src/utils/preflight.test.ts:344 · export page ranges accept single pages, ranges and comma lists (defect audit L10)",
+      "state": "Use the exact input and setup of the named node:test callback at L342; examine assertion at L344. Associated utility inputs: parseExportPageRange.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L332, assertion at L334",
-        "expectation": "The assertion on L334 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L342, assertion at L344",
+        "expectation": "The assertion on L344 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16194,14 +16215,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:335 · export page ranges accept single pages, ranges and comma lists (defect audit L10)",
-      "state": "Use the exact input and setup of the named node:test callback at L332; examine assertion at L335. Associated utility inputs: parseExportPageRange.",
+      "subject": "src/utils/preflight.test.ts:345 · export page ranges accept single pages, ranges and comma lists (defect audit L10)",
+      "state": "Use the exact input and setup of the named node:test callback at L342; examine assertion at L345. Associated utility inputs: parseExportPageRange.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L332, assertion at L335",
-        "expectation": "The assertion on L335 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L342, assertion at L345",
+        "expectation": "The assertion on L345 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16223,14 +16244,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:336 · export page ranges accept single pages, ranges and comma lists (defect audit L10)",
-      "state": "Use the exact input and setup of the named node:test callback at L332; examine assertion at L336. Associated utility inputs: parseExportPageRange.",
+      "subject": "src/utils/preflight.test.ts:346 · export page ranges accept single pages, ranges and comma lists (defect audit L10)",
+      "state": "Use the exact input and setup of the named node:test callback at L342; examine assertion at L346. Associated utility inputs: parseExportPageRange.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L332, assertion at L336",
-        "expectation": "The assertion on L336 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L342, assertion at L346",
+        "expectation": "The assertion on L346 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16252,14 +16273,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:338 · export page ranges accept single pages, ranges and comma lists (defect audit L10)",
-      "state": "Use the exact input and setup of the named node:test callback at L332; examine assertion at L338. Associated utility inputs: parseExportPageRange.",
+      "subject": "src/utils/preflight.test.ts:348 · export page ranges accept single pages, ranges and comma lists (defect audit L10)",
+      "state": "Use the exact input and setup of the named node:test callback at L342; examine assertion at L348. Associated utility inputs: parseExportPageRange.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L332, assertion at L338",
-        "expectation": "The assertion on L338 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L342, assertion at L348",
+        "expectation": "The assertion on L348 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16281,14 +16302,14 @@
         "file:src/utils/preflight.test.ts",
         "file:src/utils/preflight.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:345 · measured 16:9 slide overflow adds a blocking E04 §5.2.3 issue even under 12 lines (defect audit H4)",
-      "state": "Use the exact input and setup of the named node:test callback at L342; examine assertion at L345. Associated utility inputs: addSlideOverflowIssues.",
+      "subject": "src/utils/preflight.test.ts:355 · measured 16:9 slide overflow adds a blocking E04 §5.2.3 issue even under 12 lines (defect audit H4)",
+      "state": "Use the exact input and setup of the named node:test callback at L352; examine assertion at L355. Associated utility inputs: addSlideOverflowIssues.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L342, assertion at L345",
-        "expectation": "The assertion on L345 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L352, assertion at L355",
+        "expectation": "The assertion on L355 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16311,14 +16332,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:349 · measured 16:9 slide overflow adds a blocking E04 §5.2.3 issue even under 12 lines (defect audit H4)",
-      "state": "Use the exact input and setup of the named node:test callback at L342; examine assertion at L349. Associated utility inputs: addSlideOverflowIssues, createSamplePresentation, runPresentationPreflight.",
+      "subject": "src/utils/preflight.test.ts:359 · measured 16:9 slide overflow adds a blocking E04 §5.2.3 issue even under 12 lines (defect audit H4)",
+      "state": "Use the exact input and setup of the named node:test callback at L352; examine assertion at L359. Associated utility inputs: addSlideOverflowIssues, createSamplePresentation, runPresentationPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L342, assertion at L349",
-        "expectation": "The assertion on L349 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L352, assertion at L359",
+        "expectation": "The assertion on L359 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16341,14 +16362,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:353 · measured 16:9 slide overflow adds a blocking E04 §5.2.3 issue even under 12 lines (defect audit H4)",
-      "state": "Use the exact input and setup of the named node:test callback at L342; examine assertion at L353. Associated utility inputs: addSlideOverflowIssues, createSamplePresentation, runPresentationPreflight.",
+      "subject": "src/utils/preflight.test.ts:363 · measured 16:9 slide overflow adds a blocking E04 §5.2.3 issue even under 12 lines (defect audit H4)",
+      "state": "Use the exact input and setup of the named node:test callback at L352; examine assertion at L363. Associated utility inputs: addSlideOverflowIssues, createSamplePresentation, runPresentationPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L342, assertion at L353",
-        "expectation": "The assertion on L353 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L352, assertion at L363",
+        "expectation": "The assertion on L363 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16372,14 +16393,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:389 · runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 §5.6.2 / §5.6.4)",
-      "state": "Use the exact input and setup of the named node:test callback at L356; examine assertion at L389. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:399 · runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 §5.6.2 / §5.6.4)",
+      "state": "Use the exact input and setup of the named node:test callback at L366; examine assertion at L399. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L356, assertion at L389",
-        "expectation": "The assertion on L389 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L366, assertion at L399",
+        "expectation": "The assertion on L399 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16403,14 +16424,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:390 · runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 §5.6.2 / §5.6.4)",
-      "state": "Use the exact input and setup of the named node:test callback at L356; examine assertion at L390. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:400 · runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 §5.6.2 / §5.6.4)",
+      "state": "Use the exact input and setup of the named node:test callback at L366; examine assertion at L400. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L356, assertion at L390",
-        "expectation": "The assertion on L390 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L366, assertion at L400",
+        "expectation": "The assertion on L400 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16434,14 +16455,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:395 · runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 §5.6.2 / §5.6.4)",
-      "state": "Use the exact input and setup of the named node:test callback at L356; examine assertion at L395. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:405 · runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 §5.6.2 / §5.6.4)",
+      "state": "Use the exact input and setup of the named node:test callback at L366; examine assertion at L405. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L356, assertion at L395",
-        "expectation": "The assertion on L395 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L366, assertion at L405",
+        "expectation": "The assertion on L405 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16465,14 +16486,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:396 · runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 §5.6.2 / §5.6.4)",
-      "state": "Use the exact input and setup of the named node:test callback at L356; examine assertion at L396. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:406 · runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 §5.6.2 / §5.6.4)",
+      "state": "Use the exact input and setup of the named node:test callback at L366; examine assertion at L406. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L356, assertion at L396",
-        "expectation": "The assertion on L396 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L366, assertion at L406",
+        "expectation": "The assertion on L406 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",
@@ -16496,14 +16517,14 @@
         "file:src/utils/preflight.ts",
         "file:src/utils/storage.ts"
       ],
-      "subject": "src/utils/preflight.test.ts:399 · runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 §5.6.2 / §5.6.4)",
-      "state": "Use the exact input and setup of the named node:test callback at L356; examine assertion at L399. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
+      "subject": "src/utils/preflight.test.ts:409 · runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 §5.6.2 / §5.6.4)",
+      "state": "Use the exact input and setup of the named node:test callback at L366; examine assertion at L409. Associated utility inputs: createSampleFormalDocument, encodeSvgDataUri, runDocumentPreflight.",
       "criterion": {
         "source": "src/utils/preflight.test.ts",
-        "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
-        "clause": "test at L356, assertion at L399",
-        "expectation": "The assertion on L399 succeeds for the named fixture and expected value shown in pinned source.",
+        "version": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "ref": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "clause": "test at L366, assertion at L409",
+        "expectation": "The assertion on L409 succeeds for the named fixture and expected value shown in pinned source.",
         "kind": "subject-local"
       },
       "method": "Run the named test with node --import tsx --test --test-name-pattern from the pinned checkout. Record the exact assertion output; isolate the assertion if an earlier failure prevented evaluation.",

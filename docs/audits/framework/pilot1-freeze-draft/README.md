@@ -24,6 +24,11 @@ The [technical fixture bindings](../pilot1-technical-inputs/README.md) record 49
 case bindings. The readiness record initially listed 303 rows with remaining fixture or context gaps. The
 [storage and import inputs](../pilot1-storage-import-inputs/README.md) reduce that count to 260.
 Draft keyboard, offline, download-helper and cover preflight contexts reduce it to 237.
+The cover length and waiver input batch reduces it to 222.
+
+The effective criterion and fixture pins for `exportFiles.test.ts` and `preflight.test.ts`
+now point to the approved subject. The readiness record preserves the historical line crosswalk.
+For all 107 assertions, the mapped line and its full test callback match the historical bytes.
 
 ## Verify the draft
 
@@ -50,9 +55,8 @@ for the formal inspection.
 - Resolve the fixture and context gaps listed by exact row ID. Any default viewport in
   this draft is a proposed baseline. Confirm the breakpoint, theme, input method and
   required browser or PDF tooling case by case before signing the scope.
-- Reconcile historical criterion bytes with the selected subject. The readiness record
-  carries the exact locations for 107 unchanged assertion and callback lines whose source
-  files moved since the original criterion pin. Agree on the final effective references.
+- Reconcile the four remaining historical criterion sources with the selected subject.
+  Use the readiness record for provenance and preserve the approved normative references.
 - Under [#172](https://github.com/Irvantri-Standards/standards-pageworks/issues/172),
   distinguish the verified restricted retrieval of the 16 input fixtures from access
   and retention for inspection outputs. Record reviewer retrieval of representative
