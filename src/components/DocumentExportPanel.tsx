@@ -11,7 +11,11 @@ import {
 } from '../types/pageworks';
 import { coverText } from '../utils/coverFields';
 import { CrossReferenceIndex } from '../utils/crossReferences';
-import { getPageRole, getRunningHeaderSectionName } from '../utils/documentFrame';
+import {
+  getPageRole,
+  getReviewWatermarkText,
+  getRunningHeaderSectionName,
+} from '../utils/documentFrame';
 import {
   buildDraftExportPayload,
   buildFormalDocumentMarkdown,
@@ -49,6 +53,8 @@ interface DocumentExportPanelProps {
   backpageSettings: BackpageSettings;
   /** Show the section name in body-page running headers (#186). */
   showRunningHeaderSection: boolean;
+  /** Show the E02 §5.3.3 review watermark on body pages (#185). */
+  showReviewWatermark: boolean;
   assets?: FigureAssetMap;
   scopeMode: ExportScopeMode;
   onChangeScopeMode: (mode: ExportScopeMode) => void;
@@ -81,6 +87,7 @@ export function DocumentExportPanel({
   revisionRows,
   backpageSettings,
   showRunningHeaderSection,
+  showReviewWatermark,
   assets,
   scopeMode,
   onChangeScopeMode,
@@ -720,6 +727,7 @@ export function DocumentExportPanel({
                     version={ver}
                     title={title}
                     sectionName={getRunningHeaderSectionName(previewPage.sec, showRunningHeaderSection)}
+                    watermarkText={showReviewWatermark ? getReviewWatermarkText(status) : null}
                     pageNum={previewPage.pageNum}
                     totalPages={totalPages}
                     style={{ transform: `scale(${pressScale})`, transformOrigin: 'top left' }}
@@ -797,6 +805,8 @@ interface DocumentPrintRootProps {
   backpageSettings: BackpageSettings;
   /** Show the section name in body-page running headers (#186). */
   showRunningHeaderSection: boolean;
+  /** Show the E02 §5.3.3 review watermark on body pages (#185). */
+  showReviewWatermark: boolean;
   assets?: FormalDocumentDraft['assets'];
   xrefIndex: CrossReferenceIndex;
 }
@@ -814,6 +824,7 @@ export function DocumentPrintRoot({
   revisionRows,
   backpageSettings,
   showRunningHeaderSection,
+  showReviewWatermark,
   assets,
   xrefIndex,
 }: DocumentPrintRootProps) {
@@ -832,6 +843,7 @@ export function DocumentPrintRoot({
           version={ver}
           title={title}
           sectionName={getRunningHeaderSectionName(page.sec, showRunningHeaderSection)}
+          watermarkText={showReviewWatermark ? getReviewWatermarkText(status) : null}
           pageNum={page.pageNum}
           totalPages={totalPages}
           className="pw-print-page pw-print-a4"

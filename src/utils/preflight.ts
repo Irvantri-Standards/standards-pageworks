@@ -2,6 +2,12 @@ import { getCoverLengthIssues, getWaiverIssues } from './coverFields';
 import { buildCrossReferenceIndex } from './crossReferences';
 import { isValidCalendarIsoDate } from './dateRules';
 import { auditSvgFigureSrc, summarizeDiagramSvgIssues } from './diagramSvg';
+import {
+  DOC_BODY_TEXT_HEX,
+  DOC_PAGE_BACKGROUND_HEX,
+  REVIEW_WATERMARK_OPACITY,
+  REVIEW_WATERMARK_TEXT_COLOR_HEX,
+} from './documentFrame';
 import { classifyFigureSrc, parseFigureLine, resolveFigureSrc } from './figures';
 import {
   evaluateTableFit,
@@ -40,6 +46,89 @@ const VALID_STATUSES = new Set([
 ]);
 
 export { isValidCalendarIsoDate };
+
+/** E02 §5.3.4 / B02 §5.5.1: WCAG 2.2 AA minimum contrast for normal body text. */
+export const MIN_BODY_TEXT_CONTRAST_RATIO = 4.5;
+
+/**
+ * Minimal WCAG 2.2 relative-luminance contrast calculation, scoped to the review
+ * watermark check below. `#RRGGBB` only (no alpha; the watermark's own opacity is
+ * applied by `blendHexOverBackground` before this runs).
+ */
+function hexToRgb8(hex: string): [number, number, number] {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+  if (!m) throw new Error(`computeWatermarkBodyTextContrast: invalid hex color "${hex}"`);
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function srgb8ToLinear(c8: number): number {
+  const c = c8 / 255;
+  return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+}
+
+function relativeLuminance(rgb: [number, number, number]): number {
+  const [r, g, b] = rgb.map(srgb8ToLinear);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** WCAG 2.2 contrast ratio (1 to 21) between two opaque `#RRGGBB` colors. */
+export function contrastRatioHex(hexA: string, hexB: string): number {
+  const lA = relativeLuminance(hexToRgb8(hexA));
+  const lB = relativeLuminance(hexToRgb8(hexB));
+  const lighter = Math.max(lA, lB);
+  const darker = Math.min(lA, lB);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+/** Alpha-composites an `#RRGGBB` foreground over an opaque `#RRGGBB` background. */
+function blendHexOverBackground(foregroundHex: string, alpha: number, backgroundHex: string): string {
+  const [fr, fg, fb] = hexToRgb8(foregroundHex);
+  const [br, bg, bb] = hexToRgb8(backgroundHex);
+  const clampedAlpha = Math.min(1, Math.max(0, alpha));
+  const blend = (f: number, b: number) => Math.round(f * clampedAlpha + b * (1 - clampedAlpha));
+  const toHex = (c: number) => c.toString(16).padStart(2, '0');
+  return `#${toHex(blend(fr, br))}${toHex(blend(fg, bg))}${toHex(blend(fb, bb))}`;
+}
+
+export interface WatermarkContrastParams {
+  /** Page paper colour the watermark and body text both sit on. */
+  pageBackgroundHex: string;
+  watermarkHex: string;
+  /** 0 to 1 (E02 §5.3.3: 10%-15%, implementation choice 12%). */
+  watermarkOpacity: number;
+  bodyTextHex: string;
+}
+
+/**
+ * Contrast ratio between the document's body text colour and the watermark blended
+ * over the page background at its fixed opacity — the worst case where the watermark
+ * sits directly behind a line of body text.
+ */
+export function computeWatermarkBodyTextContrast(params: WatermarkContrastParams): number {
+  const blendedBackground = blendHexOverBackground(
+    params.watermarkHex,
+    params.watermarkOpacity,
+    params.pageBackgroundHex
+  );
+  return contrastRatioHex(blendedBackground, params.bodyTextHex);
+}
+
+/**
+ * E02 §5.3.4 (SHALL): the review watermark must not drop body text contrast below the
+ * 4.5:1 WCAG 2.2 AA minimum (B02 §5.5.1). Blocks export (returns a `PreflightIssue`)
+ * when it would.
+ */
+export function getReviewWatermarkContrastIssue(
+  params: WatermarkContrastParams
+): PreflightIssue | null {
+  const ratio = computeWatermarkBodyTextContrast(params);
+  if (ratio >= MIN_BODY_TEXT_CONTRAST_RATIO) return null;
+  return {
+    msg: `Review watermark at ${Math.round(params.watermarkOpacity * 100)}% opacity would drop body text contrast to ${ratio.toFixed(2)}:1, below the 4.5:1 WCAG 2.2 AA minimum. Turn off the review watermark before export.`,
+    standard: 'E02 §5.3.4',
+  };
+}
 
 /**
  * Drops repeats of the same check in one section (same message, rule, field and
@@ -135,13 +224,23 @@ export function runDocumentPreflight(params: {
   distIncludePdf: boolean;
   revIncludePdf: boolean;
   assets?: FigureAssetMap;
+  /** The resolved per-document review-watermark option (#185, E02 §5.3.3). */
+  reviewWatermarkEnabled?: boolean;
 }): {
   sectionsWithChecks: DocumentSection[];
   allIssues: GlobalPreflightIssue[];
   missingApprover: boolean;
 } {
-  const { cover, sections, distributionRows, revisionRows, distIncludePdf, revIncludePdf, assets } =
-    params;
+  const {
+    cover,
+    sections,
+    distributionRows,
+    revisionRows,
+    distIncludePdf,
+    revIncludePdf,
+    assets,
+    reviewWatermarkEnabled = false,
+  } = params;
 
   const covTitle = (cover['cov-title'] || '').trim();
   const covId = (cover['cov-id'] || '').trim();
@@ -261,6 +360,15 @@ export function runDocumentPreflight(params: {
           fieldId: 'cov-approver',
         });
       items.push(...getWaiverIssues(cover), ...getCoverLengthIssues(cover));
+      if (reviewWatermarkEnabled) {
+        const contrastIssue = getReviewWatermarkContrastIssue({
+          pageBackgroundHex: DOC_PAGE_BACKGROUND_HEX,
+          watermarkHex: REVIEW_WATERMARK_TEXT_COLOR_HEX,
+          watermarkOpacity: REVIEW_WATERMARK_OPACITY,
+          bodyTextHex: DOC_BODY_TEXT_HEX,
+        });
+        if (contrastIssue) items.push(contrastIssue);
+      }
       if (!hasAnyProseBody)
         items.push({
           msg: 'Write the text of at least one chapter before export.',

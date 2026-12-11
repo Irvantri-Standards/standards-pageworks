@@ -78,6 +78,49 @@ export function getRunningHeaderSectionName(
   return showRunningHeaderSection ? getRunningSectionName(sec) : null;
 }
 
+/**
+ * E02 §5.3.3 review watermark: diagonal, Display Typeface (B03 §5.1.1), Border Default
+ * `#CBD5E1` (B02 §5.2.1) at a fixed opacity in the 10%-15% range (C04 §5.2.3); 12% chosen
+ * as the implementation value. Angle matches the retired TPL-E01-06 master.
+ */
+export const REVIEW_WATERMARK_TEXT_COLOR_HEX = '#CBD5E1';
+export const REVIEW_WATERMARK_OPACITY = 0.12;
+export const REVIEW_WATERMARK_ANGLE_DEG = 45;
+
+/**
+ * Document-page paper colours the watermark sits on, always the light AST-D01-02 tier set
+ * in `.pw-doc-page` (src/index.css) whatever the UI theme; used by the E02 §5.3.4 contrast
+ * check in src/utils/preflight.ts.
+ */
+export const DOC_PAGE_BACKGROUND_HEX = '#FFFFFF';
+export const DOC_BODY_TEXT_HEX = '#0F172A';
+
+/**
+ * E02 §5.3.3 statuses the watermark MAY appear on: every status except Approved and
+ * Deprecated. E02 §5.3.4 (SHALL) removes the watermark before an Approved release.
+ */
+export function isReviewWatermarkEligibleStatus(status: string | null | undefined): boolean {
+  const st = String(status ?? '').trim();
+  return st !== 'Approved' && st !== 'Deprecated';
+}
+
+/**
+ * Per-document review-watermark option (#185). Explicit opt-in only (absent or `false`
+ * is off, unlike the running-header toggle), and forced off once the status is Approved
+ * or Deprecated so an earlier opt-in can never carry the watermark into release.
+ */
+export function resolveShowReviewWatermark(
+  draft: Pick<FormalDocumentDraft, 'showReviewWatermark'> | null | undefined,
+  status: string | null | undefined
+): boolean {
+  return draft?.showReviewWatermark === true && isReviewWatermarkEligibleStatus(status);
+}
+
+/** Watermark text is the document's current status (E02 §5.3.3). */
+export function getReviewWatermarkText(status: string | null | undefined): string {
+  return String(status ?? '').trim() || 'Draft';
+}
+
 export interface CoverMetaField {
   label: string;
   value: string;

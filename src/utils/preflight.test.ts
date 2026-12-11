@@ -4,12 +4,22 @@ import {
   addCoverOverflowIssues,
   addPageOverflowIssues,
   addSlideOverflowIssues,
+  computeWatermarkBodyTextContrast,
+  contrastRatioHex,
   dedupeIssues,
+  getReviewWatermarkContrastIssue,
   isValidCalendarIsoDate,
+  MIN_BODY_TEXT_CONTRAST_RATIO,
   parseExportPageRange,
   runDocumentPreflight,
   runPresentationPreflight,
 } from './preflight';
+import {
+  DOC_BODY_TEXT_HEX,
+  DOC_PAGE_BACKGROUND_HEX,
+  REVIEW_WATERMARK_OPACITY,
+  REVIEW_WATERMARK_TEXT_COLOR_HEX,
+} from './documentFrame';
 import { expandSectionsToA4Pages, getFlowKey } from './markdownTable';
 import { encodeSvgDataUri } from './diagramSvg';
 import { createSampleFormalDocument, createSamplePresentation } from './storage';
@@ -402,3 +412,95 @@ test('runDocumentPreflight validates asset:<id> figures for missing refs and uns
   );
 });
 
+
+test('contrastRatioHex matches the WCAG 2.2 formula for black on white and white on white (E02 §5.3.4)', () => {
+  assert.ok(Math.abs(contrastRatioHex('#000000', '#FFFFFF') - 21) < 0.01);
+  assert.equal(contrastRatioHex('#FFFFFF', '#FFFFFF'), 1);
+});
+
+test('computeWatermarkBodyTextContrast blends the watermark over the page background before comparing to body text', () => {
+  // A watermark colour identical to the body text, at 100% opacity, fully replaces the
+  // background with the text colour, so contrast collapses to 1:1 (no distinguishable text).
+  const fullyOpaqueSameColor = computeWatermarkBodyTextContrast({
+    pageBackgroundHex: '#FFFFFF',
+    watermarkHex: '#0F172A',
+    watermarkOpacity: 1,
+    bodyTextHex: '#0F172A',
+  });
+  assert.equal(fullyOpaqueSameColor, 1);
+
+  // At 0% opacity the watermark has no effect: contrast is just background vs text.
+  const zeroOpacity = computeWatermarkBodyTextContrast({
+    pageBackgroundHex: DOC_PAGE_BACKGROUND_HEX,
+    watermarkHex: REVIEW_WATERMARK_TEXT_COLOR_HEX,
+    watermarkOpacity: 0,
+    bodyTextHex: DOC_BODY_TEXT_HEX,
+  });
+  assert.equal(zeroOpacity, contrastRatioHex(DOC_PAGE_BACKGROUND_HEX, DOC_BODY_TEXT_HEX));
+});
+
+test('getReviewWatermarkContrastIssue passes at the implementation 12% opacity and fails at an unsafe opacity (E02 §5.3.4)', () => {
+  assert.equal(
+    getReviewWatermarkContrastIssue({
+      pageBackgroundHex: DOC_PAGE_BACKGROUND_HEX,
+      watermarkHex: REVIEW_WATERMARK_TEXT_COLOR_HEX,
+      watermarkOpacity: REVIEW_WATERMARK_OPACITY,
+      bodyTextHex: DOC_BODY_TEXT_HEX,
+    }),
+    null
+  );
+
+  // A watermark close to the body text colour at a much higher opacity drops contrast
+  // below the 4.5:1 minimum and must be flagged, citing E02 §5.3.4.
+  const unsafe = getReviewWatermarkContrastIssue({
+    pageBackgroundHex: '#FFFFFF',
+    watermarkHex: '#334155',
+    watermarkOpacity: 0.9,
+    bodyTextHex: '#0F172A',
+  });
+  assert.ok(unsafe);
+  assert.equal(unsafe?.standard, 'E02 §5.3.4');
+  assert.ok(unsafe!.msg.includes('4.5:1'));
+  assert.ok(
+    computeWatermarkBodyTextContrast({
+      pageBackgroundHex: '#FFFFFF',
+      watermarkHex: '#334155',
+      watermarkOpacity: 0.9,
+      bodyTextHex: '#0F172A',
+    }) < MIN_BODY_TEXT_CONTRAST_RATIO
+  );
+});
+
+test('runDocumentPreflight only raises the E02 §5.3.4 watermark contrast check when the watermark is enabled', () => {
+  const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const draft = sample.draft!;
+
+  const withoutWatermark = runDocumentPreflight({
+    cover: draft.cover,
+    sections: draft.sections,
+    distributionRows: draft.distributionRows,
+    revisionRows: draft.revisionRows,
+    distIncludePdf: true,
+    revIncludePdf: true,
+  });
+  assert.equal(
+    withoutWatermark.allIssues.some(({ item }) => item.standard === 'E02 §5.3.4'),
+    false
+  );
+
+  // The fixed implementation colours/opacity never fail the check in practice, so this
+  // only exercises that the flag wires through to the cover's checks without raising one.
+  const withWatermark = runDocumentPreflight({
+    cover: draft.cover,
+    sections: draft.sections,
+    distributionRows: draft.distributionRows,
+    revisionRows: draft.revisionRows,
+    distIncludePdf: true,
+    revIncludePdf: true,
+    reviewWatermarkEnabled: true,
+  });
+  assert.equal(
+    withWatermark.allIssues.some(({ item }) => item.standard === 'E02 §5.3.4'),
+    false
+  );
+});

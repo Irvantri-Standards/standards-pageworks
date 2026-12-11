@@ -5,16 +5,23 @@ import path from 'node:path';
 import {
   A4_HEIGHT_PX,
   A4_WIDTH_PX,
+  DOC_BODY_TEXT_HEX,
+  DOC_PAGE_BACKGROUND_HEX,
   MAIN_BODY_HEIGHT_MM,
   MAIN_BODY_WIDTH_MM,
+  REVIEW_WATERMARK_OPACITY,
+  REVIEW_WATERMARK_TEXT_COLOR_HEX,
   getContentsRows,
   getCopyrightLine,
   getCoverMetaFields,
   getPageRole,
+  getReviewWatermarkText,
   getRunningHeaderSectionName,
   getRunningSectionName,
   getStatusBannerText,
   getStatusTone,
+  isReviewWatermarkEligibleStatus,
+  resolveShowReviewWatermark,
   resolveShowRunningHeaderSection,
 } from './documentFrame';
 import type { DocumentCover, DocumentSection } from '../types/pageworks';
@@ -100,6 +107,52 @@ test('running-header section name is unchanged when shown and omitted on every p
     assert.equal(getRunningHeaderSectionName(page, true), getRunningSectionName(page));
     assert.equal(getRunningHeaderSectionName(page, false), null);
   }
+});
+
+test('review watermark is eligible on every status except Approved and Deprecated (E02 §5.3.3, §5.3.4)', () => {
+  for (const status of ['Planned', 'Draft', 'In Review', 'Sync Required']) {
+    assert.equal(isReviewWatermarkEligibleStatus(status), true);
+  }
+  assert.equal(isReviewWatermarkEligibleStatus('Approved'), false);
+  assert.equal(isReviewWatermarkEligibleStatus('Deprecated'), false);
+  // Trimmed, and an unknown/empty status is treated as non-Approved (still eligible).
+  assert.equal(isReviewWatermarkEligibleStatus('  Approved  '), false);
+  assert.equal(isReviewWatermarkEligibleStatus(''), true);
+  assert.equal(isReviewWatermarkEligibleStatus(undefined), true);
+});
+
+test('review watermark option is explicit opt-in and is forced off for Approved/Deprecated (#185)', () => {
+  // Unlike the running-header toggle, absence or `false` means off, not on.
+  assert.equal(resolveShowReviewWatermark({}, 'Draft'), false);
+  assert.equal(resolveShowReviewWatermark(undefined, 'Draft'), false);
+  assert.equal(resolveShowReviewWatermark({ showReviewWatermark: false }, 'Draft'), false);
+  assert.equal(resolveShowReviewWatermark({ showReviewWatermark: true }, 'Draft'), true);
+  assert.equal(resolveShowReviewWatermark({ showReviewWatermark: true }, 'In Review'), true);
+
+  // E02 §5.3.4: forced off at render even if the stored field is still true.
+  assert.equal(resolveShowReviewWatermark({ showReviewWatermark: true }, 'Approved'), false);
+  assert.equal(resolveShowReviewWatermark({ showReviewWatermark: true }, 'Deprecated'), false);
+
+  // Malformed imported values are not the literal `true`, so they stay off.
+  assert.equal(
+    resolveShowReviewWatermark({ showReviewWatermark: 'true' as unknown as boolean }, 'Draft'),
+    false
+  );
+});
+
+test('review watermark text is the trimmed document status, defaulting to Draft (E02 §5.3.3)', () => {
+  assert.equal(getReviewWatermarkText('Planned'), 'Planned');
+  assert.equal(getReviewWatermarkText(' In Review '), 'In Review');
+  assert.equal(getReviewWatermarkText(''), 'Draft');
+  assert.equal(getReviewWatermarkText(undefined), 'Draft');
+});
+
+test('review watermark colour, opacity and page colours are the recorded implementation choice (E02 §5.3.3)', () => {
+  assert.equal(REVIEW_WATERMARK_TEXT_COLOR_HEX, '#CBD5E1');
+  assert.equal(REVIEW_WATERMARK_OPACITY, 0.12);
+  assert.ok(REVIEW_WATERMARK_OPACITY >= 0.1 && REVIEW_WATERMARK_OPACITY <= 0.15);
+  assert.equal(DOC_PAGE_BACKGROUND_HEX, '#FFFFFF');
+  assert.equal(DOC_BODY_TEXT_HEX, '#0F172A');
 });
 
 test('cover panel lists the six master fields in order, with blanks shown as a dash', () => {

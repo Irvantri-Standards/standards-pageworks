@@ -17,6 +17,8 @@ export interface A4PageFrameProps {
   version: string;
   title: string;
   sectionName?: string | null;
+  /** E02 §5.3.3 review watermark text (the document status); `null`/absent renders none. */
+  watermarkText?: string | null;
   pageNum: number;
   totalPages: number;
   children: ReactNode;
@@ -61,6 +63,7 @@ export function A4PageFrame({
   version,
   title,
   sectionName,
+  watermarkText,
   pageNum,
   totalPages,
   children,
@@ -108,6 +111,11 @@ export function A4PageFrame({
               {sectionName && <span className="pw-doc-secname">{sectionName}</span>}
             </div>
           </header>
+        )}
+        {role === 'main' && watermarkText && (
+          <div className="pw-doc-watermark" aria-hidden="true">
+            <span className="pw-doc-watermark-text">{watermarkText}</span>
+          </div>
         )}
         <div className="pw-doc-body">{children}</div>
         {role === 'main' && (

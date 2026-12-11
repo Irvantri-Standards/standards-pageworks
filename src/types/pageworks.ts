@@ -103,6 +103,12 @@ export interface FormalDocumentDraft {
   backpageSettings?: BackpageSettings;
   /** Running-header section name on body pages; absent or non-`false` means shown (#186). */
   showRunningHeaderSection?: boolean;
+  /**
+   * E02 §5.3.3 review watermark opt-in; absent or non-`true` means off (#185). Forced off
+   * at render and cleared on status change whenever the status is Approved or Deprecated
+   * (E02 §5.3.4), so it never carries into an Approved release.
+   */
+  showReviewWatermark?: boolean;
   assets?: FigureAssetMap;
 }
 
