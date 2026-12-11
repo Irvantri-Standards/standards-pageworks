@@ -1,0 +1,19 @@
+{
+  "baseFixture": "workspace-roundtrip",
+  "documentId": "pilot1-roundtrip-document",
+  "controlOverrides": { "cov-approver": "Synthetic approver" },
+  "distIncludePdf": true,
+  "revIncludePdf": true,
+  "cases": {
+    "title": { "field": "cov-title", "values": [""], "rule": "E01 §5.1.3", "message": "Title is required before export." },
+    "identifier": { "field": "cov-id", "values": [""], "rule": "E01 §5.1.3", "message": "Identifier is required before export." },
+    "version": { "field": "cov-version", "values": ["", "1.2", "v0.0.0"], "rule": "E02 §5.1", "message": "must follow vMAJOR.MINOR.ERRATA" },
+    "category": { "field": "cov-category", "values": [""], "rule": "E01 §5.1.3", "message": "Category is required before export." },
+    "issue-date": { "field": "cov-date", "values": ["", "2026-02-30"], "rule": "C04 §5.2", "message": "must be a valid ISO 8601 date" },
+    "review-date": { "field": "cov-next-review", "values": ["2027-02-30"], "rule": "C04 §5.2", "message": "must be a valid ISO 8601 date" },
+    "review-order": { "field": "cov-next-review", "values": ["2026-11-29"], "rule": "C04 §5.2", "message": "cannot be earlier than the issue date" },
+    "classification": { "field": "cov-classification", "values": [""], "rule": "E01 §5.1.3", "message": "Classification is required before export." },
+    "owner": { "field": "cov-owner", "values": [""], "rule": "E01 §5.1.3", "message": "Owner is required before export." },
+    "approver": { "field": "cov-approver", "values": [""], "rule": "E01 §5.1.3", "message": "Approver is required before export." }
+  }
+}

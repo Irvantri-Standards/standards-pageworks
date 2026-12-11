@@ -4457,7 +4457,8 @@
       ],
       "exactFixtureIds": [
         "c01c02-blob",
-        "c01c02-storage"
+        "c01c02-storage",
+        "download-helper-harness"
       ]
     },
     "INV:src/utils/exportFiles.ts/contract-downloadjsonfile": {
@@ -4466,6 +4467,7 @@
       ],
       "exactFixtureIds": [
         "c01c02-storage",
+        "download-helper-harness",
         "workspace-roundtrip"
       ]
     },
@@ -4475,7 +4477,8 @@
       ],
       "exactFixtureIds": [
         "c01c02-storage",
-        "c01c02-unicode"
+        "c01c02-unicode",
+        "download-helper-harness"
       ]
     },
     "INV:src/utils/storage.ts/contract-workspace-assets-key": {
@@ -4698,6 +4701,198 @@
         "c01c02-assetmd",
         "workspace-roundtrip"
       ]
+    },
+    "X01-rule/title-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/identifier-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/version-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/category-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/issue-date-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/review-date-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/review-order-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/classification-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/owner-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/approver-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "S01-skip/workspace-visible": {
+      "planningFamilies": [
+        "empty"
+      ],
+      "exactFixtureIds": [
+        "browser-runtime-inputs"
+      ]
+    },
+    "S01-skip/workspace-activate": {
+      "planningFamilies": [
+        "empty"
+      ],
+      "exactFixtureIds": [
+        "browser-runtime-inputs"
+      ]
+    },
+    "S01-skip/document-visible": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "browser-runtime-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "S01-skip/document-activate": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "browser-runtime-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "S01-skip/deck-visible": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "browser-runtime-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "S01-skip/deck-activate": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "browser-runtime-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "C04-offline/register": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "browser-runtime-inputs",
+        "generated-worker",
+        "workspace-roundtrip"
+      ]
+    },
+    "C04-offline/reload": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "browser-runtime-inputs",
+        "generated-worker",
+        "workspace-roundtrip"
+      ]
+    },
+    "C04-offline/edit": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "browser-runtime-inputs",
+        "generated-worker",
+        "workspace-roundtrip"
+      ]
+    },
+    "C04-offline/reconnect": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "browser-runtime-inputs",
+        "generated-worker",
+        "workspace-roundtrip"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -4761,16 +4956,6 @@
         "theme"
       ]
     },
-    "X01-rule/title-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/title-panel": {
       "unboundFixtureIds": [
         "document",
@@ -4779,16 +4964,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "X01-rule/identifier-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "X01-rule/identifier-panel": {
@@ -4801,16 +4976,6 @@
         "theme"
       ]
     },
-    "X01-rule/version-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/version-panel": {
       "unboundFixtureIds": [
         "document",
@@ -4819,16 +4984,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "X01-rule/category-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "X01-rule/category-panel": {
@@ -4841,16 +4996,6 @@
         "theme"
       ]
     },
-    "X01-rule/issue-date-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/issue-date-panel": {
       "unboundFixtureIds": [
         "document",
@@ -4859,16 +5004,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "X01-rule/review-date-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "X01-rule/review-date-panel": {
@@ -4881,16 +5016,6 @@
         "theme"
       ]
     },
-    "X01-rule/review-order-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/review-order-panel": {
       "unboundFixtureIds": [
         "document",
@@ -4899,16 +5024,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "X01-rule/classification-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "X01-rule/classification-panel": {
@@ -4921,16 +5036,6 @@
         "theme"
       ]
     },
-    "X01-rule/owner-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/owner-panel": {
       "unboundFixtureIds": [
         "document",
@@ -4939,16 +5044,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "X01-rule/approver-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
       ]
     },
     "X01-rule/approver-panel": {
@@ -6318,54 +6413,6 @@
         "theme"
       ]
     },
-    "S01-skip/workspace-visible": {
-      "unboundFixtureIds": [
-        "empty"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S01-skip/workspace-activate": {
-      "unboundFixtureIds": [
-        "empty"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S01-skip/document-visible": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S01-skip/document-activate": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S01-skip/deck-visible": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S01-skip/deck-activate": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
     "S07-primitives/workspace-status-open": {
       "unboundFixtureIds": [
         "populated"
@@ -6757,63 +6804,6 @@
       "unresolvedContextFields": [
         "locator",
         "theme"
-      ]
-    },
-    "C04-offline/register": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "C04-offline/reload": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "C04-offline/edit": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "C04-offline/reconnect": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/exportFiles.ts/contract-downloadblobfile": {
-      "unboundFixtureIds": [],
-      "unresolvedContextFields": [
-        "route",
-        "locator"
-      ]
-    },
-    "INV:src/utils/exportFiles.ts/contract-downloadjsonfile": {
-      "unboundFixtureIds": [],
-      "unresolvedContextFields": [
-        "route",
-        "locator"
-      ]
-    },
-    "INV:src/utils/exportFiles.ts/contract-downloadtextfile": {
-      "unboundFixtureIds": [],
-      "unresolvedContextFields": [
-        "route",
-        "locator"
       ]
     },
     "INV:src/utils/pdfFinish.ts/contract-press-sheet-width-pt": {
@@ -8152,6 +8142,7 @@
   "pendingAuthority": [
     "Exact scope digest and Owner freeze attestation",
     "Independent authority and capability references",
-    "Independent trust anchor and accessible resolver material"
+    "Independent trust anchor and accessible resolver material",
+    "Acceptance of the companion harness and its pinned assets for the three direct download helper contexts"
   ]
 }

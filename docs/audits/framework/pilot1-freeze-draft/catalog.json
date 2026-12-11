@@ -856,6 +856,24 @@
       "state": "definition-only",
       "description": "Exact repository import input tests/fixtures/sample-workspace.pageworks.json",
       "pinRequired": "Resolve the exact commit and compare bytes to the catalog digest."
+    },
+    {
+      "id": "browser-runtime-inputs",
+      "state": "definition-only",
+      "description": "Synthetic Pageworks setup for keyboard and offline browser cases.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "download-helper-harness",
+      "state": "definition-only",
+      "description": "Companion download driver built from the pinned Pageworks source and synthetic fixtures.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "cover-preflight-inputs",
+      "state": "definition-only",
+      "description": "Document cover baseline overrides and one-field trigger inputs for the pure preflight rules.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
     }
   ],
   "inventory": [
@@ -3885,8 +3903,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:184; compare actual tag E01 §5.1.3 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -3949,8 +3967,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:190; compare actual tag E01 §5.1.3 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -4013,8 +4031,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:196; compare actual tag E02 §5.1 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -4205,8 +4223,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:220; compare actual tag E01 §5.1.3 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -4269,8 +4287,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:226; compare actual tag C04 §5.2 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -4333,8 +4351,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:234; compare actual tag C04 §5.2 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -4397,8 +4415,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:240; compare actual tag C04 §5.2 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -4461,8 +4479,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:248; compare actual tag E01 §5.1.3 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -4525,8 +4543,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:254; compare actual tag E01 §5.1.3 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -4589,8 +4607,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:260; compare actual tag E01 §5.1.3 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -9428,7 +9446,7 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "empty"
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -9458,7 +9476,7 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "empty"
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -9488,7 +9506,8 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "browser-runtime-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -9518,7 +9537,8 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "browser-runtime-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -9548,7 +9568,8 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "browser-runtime-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -9578,7 +9599,8 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "browser-runtime-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -11701,7 +11723,9 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "browser-runtime-inputs",
+        "generated-worker",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11734,7 +11758,9 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "browser-runtime-inputs",
+        "generated-worker",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11767,7 +11793,9 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "browser-runtime-inputs",
+        "generated-worker",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11800,7 +11828,9 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "browser-runtime-inputs",
+        "generated-worker",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -17855,7 +17885,8 @@
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
         "c01c02-blob",
-        "c01c02-storage"
+        "c01c02-storage",
+        "download-helper-harness"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -17886,6 +17917,7 @@
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
         "c01c02-storage",
+        "download-helper-harness",
         "workspace-roundtrip"
       ],
       "contextKind": "ui",
@@ -17917,7 +17949,8 @@
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
         "c01c02-storage",
-        "c01c02-unicode"
+        "c01c02-unicode",
+        "download-helper-harness"
       ],
       "contextKind": "ui",
       "criticality": "normal",
