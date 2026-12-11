@@ -1,0 +1,702 @@
+[
+  {
+    "rowId": "INV:src/components/EditorSidebarChrome.tsx/btn-compact-left-drawer-l43c9-document-btn-compact-left-drawer:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at EditorSidebarChrome.tsx:43: the compact drawer trigger invokes onToggleLeftDrawer and exposes the expanded state for Outline.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/EditorSidebarChrome.tsx/btn-compact-left-drawer-l43c9-deck-btn-compact-left-drawer:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at EditorSidebarChrome.tsx:43: the compact drawer trigger invokes onToggleLeftDrawer and exposes the expanded state for Slides.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/EditorSidebarChrome.tsx/btn-compact-back-l55c9-document-btn-compact-back:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at EditorSidebarChrome.tsx:55: the compact back button returns from the active document to Workspace through onBackHome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/EditorSidebarChrome.tsx/btn-compact-back-l55c9-deck-btn-compact-back:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at EditorSidebarChrome.tsx:55: the compact back button returns from the active deck to Workspace through onBackHome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/EditorSidebarChrome.tsx/btn-compact-identity-l66c9-document-btn-compact-identity:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at EditorSidebarChrome.tsx:66: the compact folio title invokes onOpenIdentity for Cover metadata.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/EditorSidebarChrome.tsx/btn-compact-identity-l66c9-deck-btn-compact-identity:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at EditorSidebarChrome.tsx:66: the compact folio title invokes onOpenIdentity for Deck settings.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/EditorSidebarChrome.tsx/btn-compact-preview-l84c9-document-btn-compact-preview:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at EditorSidebarChrome.tsx:84: the compact Preview button calls onOpenPreview and exposes the expanded state for page preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/EditorSidebarChrome.tsx/btn-compact-preview-l84c9-deck-btn-compact-preview:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at EditorSidebarChrome.tsx:84: the compact Preview button calls onOpenPreview and exposes the expanded state for slide preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/EditorSidebarChrome.tsx/btn-compact-export-l96c9-document-btn-compact-export:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at EditorSidebarChrome.tsx:96: the compact Export button opens document export through onOpenExport, including when the check-count badge is present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/EditorSidebarChrome.tsx/btn-compact-export-l96c9-deck-btn-compact-export:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at EditorSidebarChrome.tsx:96: the compact Export button opens deck export through onOpenExport, including when the check-count badge is present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/PreviewZoomBar.tsx/idprefix-zoom-out-l37c7-document-preview-zoom-out:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at PreviewZoomBar.tsx:37: the Zoom out button changes page preview to the previous canonical stop. Start above 50% so the button is enabled.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/PreviewZoomBar.tsx/idprefix-zoom-out-l37c7-deck-deck-preview-zoom-out:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at PreviewZoomBar.tsx:37: the Zoom out button changes slide preview to the previous canonical stop. Start above 50% so the button is enabled.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/PreviewZoomBar.tsx/idprefix-zoom-slider-l49c7-document-preview-zoom-slider:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at PreviewZoomBar.tsx:49: the native range input changes page preview with the documented slider step and exposes a spoken zoom value.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/PreviewZoomBar.tsx/idprefix-zoom-slider-l49c7-deck-deck-preview-zoom-slider:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at PreviewZoomBar.tsx:49: the native range input changes slide preview with the documented slider step and exposes a spoken zoom value.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/PreviewZoomBar.tsx/idprefix-zoom-in-l63c7-document-preview-zoom-in:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at PreviewZoomBar.tsx:63: the Zoom in button changes page preview to the next canonical stop. Start below 150% so the button is enabled.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/PreviewZoomBar.tsx/idprefix-zoom-in-l63c7-deck-deck-preview-zoom-in:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at PreviewZoomBar.tsx:63: the Zoom in button changes slide preview to the next canonical stop. Start below 150% so the button is enabled.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/PreviewZoomBar.tsx/idprefix-zoom-reset-l75c7-document-preview-zoom-reset:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at PreviewZoomBar.tsx:75: the reset button returns page preview to Fit. Start from a non-default manual zoom value.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/PreviewZoomBar.tsx/idprefix-zoom-reset-l75c7-deck-deck-preview-zoom-reset:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at PreviewZoomBar.tsx:75: the reset button returns slide preview to Fit. Start from a non-default manual zoom value.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/kind-document-btn-pages-tab-preview-btn--l195c5-document-btn-pages-tab-preview:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchRightSidebar.tsx:195: the Preview rail button switches to page preview and reflects the active state with aria-pressed.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/kind-document-btn-pages-tab-preview-btn--l195c5-deck-btn-deck-tab-preview:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchRightSidebar.tsx:195: the Preview rail button switches to slide preview and reflects the active state with aria-pressed.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/kind-document-btn-pages-tab-preflight-bt-l220c7-document-btn-pages-tab-preflight:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchRightSidebar.tsx:220: the Preflight rail button switches to document preflight and may expose a nonzero check count.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/kind-document-btn-pages-tab-preflight-bt-l220c7-deck-btn-deck-tab-preflight:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchRightSidebar.tsx:220: the Preflight rail button switches to deck preflight and may expose a nonzero check count.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/kind-document-btn-pages-tab-export-btn-d-l242c7-document-btn-pages-tab-export:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchRightSidebar.tsx:242: the Export rail button activates the document export view, independently of Preflight.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/kind-document-btn-pages-tab-export-btn-d-l242c7-deck-btn-deck-tab-export:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchRightSidebar.tsx:242: the Export rail button activates the deck export view, independently of Preflight.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/kind-document-pages-resizer-deck-right-r-l317c13-document-pages-resizer:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchRightSidebar.tsx:317: the pinned-desktop right separator exposes ArrowLeft to widen and ArrowRight to narrow, within the document drawer's width limits.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/kind-document-pages-resizer-deck-right-r-l317c13-deck-deck-right-resizer:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchRightSidebar.tsx:317: the pinned-desktop right separator exposes ArrowLeft to widen and ArrowRight to narrow, within the deck drawer's width limits.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/close-right-sidebar-l355c19-document-close-right-sidebar:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchRightSidebar.tsx:355: Close right sidebar invokes onCloseCompact when the document drawer is open in compact mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/close-right-sidebar-l355c19-deck-close-right-sidebar:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchRightSidebar.tsx:355: Close right sidebar invokes onCloseCompact when the deck drawer is open in compact mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/kind-document-btn-toggle-pages-btn-toggl-l365c19-document-btn-toggle-pages:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchRightSidebar.tsx:365: the expanded desktop right pin control calls handlePinToggle and changes the document drawer's pinned state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/kind-document-btn-toggle-pages-btn-toggl-l365c19-deck-btn-toggle-slide-preview:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchRightSidebar.tsx:365: the expanded desktop right pin control calls handlePinToggle and changes the deck drawer's pinned state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/btn-right-folio-status-l443c15-document-btn-right-folio-status:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchRightSidebar.tsx:443: the right footer opens Cover metadata from the displayed folio identity and closes a floating or compact drawer when appropriate.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchRightSidebar.tsx/btn-right-folio-status-l443c15-deck-btn-right-folio-status:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchRightSidebar.tsx:443: the right footer opens Deck settings from the displayed folio identity and closes a floating or compact drawer when appropriate.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/search-workspace-k-l454c9-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document, Deck at WorkbenchSidebar.tsx:454: the visible Search workspace rail icon opens Omnisearch through handleRailClick in a collapsed desktop rail. The separate shortcut is another path.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/kind-document-document-properties-deck-p-l470c7-document-document-properties:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:470: the properties rail button opens the panel for Cover metadata with its host-specific label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/kind-document-document-properties-deck-p-l470c7-deck-deck-properties:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:470: the properties rail button opens the panel for Deck settings with its host-specific label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/kind-document-outlines-slides-l489c7-document-outlines:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:489: the outline rail branch opens Outline with its host-specific accessible name.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/kind-document-outlines-slides-l489c7-deck-slides:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:489: the outline rail branch opens Slides with its host-specific accessible name.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/folio-manager-l504c7-document-folio-manager:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:504: the Folio manager button exposes the library switcher while the document editor is active.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/folio-manager-l504c7-deck-folio-manager:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:504: the Folio manager button exposes the library switcher while the deck editor is active.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/figure-manager-l520c9-document-figure-manager:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:520: the Document host sets showFigures so this native rail button can open Figure manager.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/btn-brand-logo-l562c13-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document, Deck at WorkbenchSidebar.tsx:562: the brand button in the collapsed desktop rail opens Search. The back-to-Workspace action belongs to the expanded brand control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/btn-theme-toggle-l584c15-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document, Deck at WorkbenchSidebar.tsx:584: the theme button in the collapsed desktop rail cycles the shared app theme without expanding the sidebar.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/kind-document-outline-resizer-deck-left--l616c13-document-outline-resizer:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:616: the pinned left separator adjusts the document drawer width with Left and Right arrows and clamps it between 240 and 380 px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/kind-document-outline-resizer-deck-left--l616c13-deck-deck-left-resizer:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:616: the pinned left separator adjusts the deck drawer width with Left and Right arrows and clamps it between 240 and 380 px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/btn-brand-home-l650c13-document-btn-brand-home:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:650: the expanded brand button navigates back to Workspace via onBackHome from the document editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/btn-brand-home-l650c13-deck-btn-brand-home:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:650: the expanded brand button navigates back to Workspace via onBackHome from the deck editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/btn-theme-toggle-l668c15-document-btn-theme-toggle:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:668: the expanded header's theme button cycles the app theme inside the open document sidebar.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/btn-theme-toggle-l668c15-deck-btn-theme-toggle:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:668: the expanded header's theme button cycles the app theme inside the open deck sidebar.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/close-sidebar-l680c17-document-close-sidebar:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:680: Close sidebar invokes onCloseCompact when the left document drawer is open on a compact viewport.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/close-sidebar-l680c17-deck-close-sidebar:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:680: Close sidebar invokes onCloseCompact when the left deck drawer is open on a compact viewport.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/brand-pin-l690c17-document-brand-pin:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:690: the expanded desktop left pin button toggles pinned state for the document sidebar and reports it with aria-pressed.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/brand-pin-l690c17-deck-brand-pin:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:690: the expanded desktop left pin button toggles pinned state for the deck sidebar and reports it with aria-pressed.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/omnisearch-input-l713c15-document-omnisearch-input:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:713: keyboard focus and typing in the expanded Omnisearch input update the query and activate Search for the document host.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/omnisearch-input-l713c15-deck-omnisearch-input:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:713: keyboard focus and typing in the expanded Omnisearch input update the query and activate Search for the deck host.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/clear-search-l753c17-document-clear-search:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:753: the clear button is present for a nonempty document Omnisearch query and exits search through handleExitSearch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/clear-search-l753c17-deck-clear-search:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:753: the clear button is present for a nonempty deck Omnisearch query and exits search through handleExitSearch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-001-draft-stage-3-folio-1-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:800: keyboard activation of Omnisearch result 'IMP-001 Draft Stage 3 Folio 1 A4 Document' clears the query and calls that result's bound folio callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-002-draft-stage-3-folio-2-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:800: keyboard activation of Omnisearch result 'IMP-002 Draft Stage 3 Folio 2 A4 Document' clears the query and calls that result's bound folio callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-003-draft-stage-3-folio-3-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:800: keyboard activation of Omnisearch result 'IMP-003 Draft Stage 3 Folio 3 A4 Document' clears the query and calls that result's bound folio callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-004-draft-stage-3-folio-4-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:800: keyboard activation of Omnisearch result 'IMP-004 Draft Stage 3 Folio 4 A4 Document' clears the query and calls that result's bound folio callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-005-draft-stage-3-folio-5-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:800: keyboard activation of Omnisearch result 'IMP-005 Draft Stage 3 Folio 5 A4 Document' clears the query and calls that result's bound folio callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-006-draft-stage-3-folio-6-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:800: keyboard activation of Omnisearch result 'IMP-006 Draft Stage 3 Folio 6 A4 Document' clears the query and calls that result's bound folio callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-stage-3-figure-svg-svg-unused-worksp:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:800: the named Figure search result invokes its registered Figure action. Use the Document-only workspace-figure search fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-001-draft-stage-3-folio-1-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:800: keyboard activation of Omnisearch result 'IMP-001 Draft Stage 3 Folio 1 A4 Document' clears the query and calls that result's bound folio callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-002-draft-stage-3-folio-2-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:800: keyboard activation of Omnisearch result 'IMP-002 Draft Stage 3 Folio 2 A4 Document' clears the query and calls that result's bound folio callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-003-draft-stage-3-folio-3-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:800: keyboard activation of Omnisearch result 'IMP-003 Draft Stage 3 Folio 3 A4 Document' clears the query and calls that result's bound folio callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-004-draft-stage-3-folio-4-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:800: keyboard activation of Omnisearch result 'IMP-004 Draft Stage 3 Folio 4 A4 Document' clears the query and calls that result's bound folio callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-005-draft-stage-3-folio-5-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:800: keyboard activation of Omnisearch result 'IMP-005 Draft Stage 3 Folio 5 A4 Document' clears the query and calls that result's bound folio callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-006-draft-stage-3-folio-6-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:800: keyboard activation of Omnisearch result 'IMP-006 Draft Stage 3 Folio 6 A4 Document' clears the query and calls that result's bound folio callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/metadata-oneditmetadata-if-state-ispinne-l954c21-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document, Deck at WorkbenchSidebar.tsx:954: the properties panel edit button calls the host metadata editor and dismisses the drawer only in floating or compact state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/btn-folios-open-selected-l1016c31-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document, Deck at WorkbenchSidebar.tsx:1016: the selected-folio Open button appears for exactly one different folio and opens that identity in its corresponding editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/btn-folios-duplicate-selected-l1026c29-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document, Deck at WorkbenchSidebar.tsx:1026: the sidebar Duplicate button dispatches the selected folio set when the host supplies the copy callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/btn-folios-delete-selected-l1036c29-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document, Deck at WorkbenchSidebar.tsx:1036: the sidebar Delete button sends the selected synthetic folios to confirmation and clears selection after deletion.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/clear-l1049c27-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document, Deck at WorkbenchSidebar.tsx:1049: the sidebar Clear button resets the selected identities without changing workspace folios.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-is-std-001-approved-authoring-govern:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:1102: 'IS-STD-001 Approved Authoring Governance Guide A4 Document · v1.0.0 Open' is the current folio, with aria-current and a keyboard focus stop. Check current identity as well as Space selection in the list.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-001-draft-stage-3-folio-1-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:1102: 'IMP-001 Draft Stage 3 Folio 1 A4 Document · v0.3.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-002-draft-stage-3-folio-2-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:1102: 'IMP-002 Draft Stage 3 Folio 2 A4 Document · v0.3.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-003-draft-stage-3-folio-3-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:1102: 'IMP-003 Draft Stage 3 Folio 3 A4 Document · v0.3.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-004-draft-stage-3-folio-4-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:1102: 'IMP-004 Draft Stage 3 Folio 4 A4 Document · v0.3.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-005-draft-stage-3-folio-5-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:1102: 'IMP-005 Draft Stage 3 Folio 5 A4 Document · v0.3.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-006-draft-stage-3-folio-6-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:1102: 'IMP-006 Draft Stage 3 Folio 6 A4 Document · v0.3.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-dck-004-in-review-q4-standards-gover:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1102: 'DCK-004 In Review Q4 Standards Governance Briefing 16:9 Deck · v0.9.0 Open' is the current folio, with aria-current and a keyboard focus stop. Check current identity as well as Space selection in the list.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-is-std-001-approved-authoring-govern:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1102: 'IS-STD-001 Approved Authoring Governance Guide A4 Document · v1.0.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-001-draft-stage-3-folio-1-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1102: 'IMP-001 Draft Stage 3 Folio 1 A4 Document · v0.3.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-002-draft-stage-3-folio-2-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1102: 'IMP-002 Draft Stage 3 Folio 2 A4 Document · v0.3.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-003-draft-stage-3-folio-3-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1102: 'IMP-003 Draft Stage 3 Folio 3 A4 Document · v0.3.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-004-draft-stage-3-folio-4-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1102: 'IMP-004 Draft Stage 3 Folio 4 A4 Document · v0.3.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-005-draft-stage-3-folio-5-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1102: 'IMP-005 Draft Stage 3 Folio 5 A4 Document · v0.3.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-006-draft-stage-3-folio-6-a4-doc:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1102: 'IMP-006 Draft Stage 3 Folio 6 A4 Document · v0.3.0' is an individually selectable library row. Use roving focus to reach it, then check Space selection or Enter opening of the named folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-document-actions-for-authoring-governance-gui:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:1182: 'Actions for Authoring Governance Guide' opens the correct row-specific menu from the native button and exposes aria-expanded.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-document-actions-for-stage-3-folio-1:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:1182: 'Actions for Stage 3 Folio 1' opens the correct row-specific menu from the native button and exposes aria-expanded.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-deck-actions-for-q4-standards-governance-:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1182: 'Actions for Q4 Standards Governance Briefing' opens the correct row-specific menu from the native button and exposes aria-expanded.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-deck-actions-for-authoring-governance-gui:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1182: 'Actions for Authoring Governance Guide' opens the correct row-specific menu from the native button and exposes aria-expanded.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-deck-actions-for-stage-3-folio-1:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1182: 'Actions for Stage 3 Folio 1' opens the correct row-specific menu from the native button and exposes aria-expanded.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/btn-create-folio-sidebar-l1216c21-document-btn-create-folio-sidebar:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:1216: the Folio manager's Create folio button opens the type chooser from the document editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/btn-create-folio-sidebar-l1216c21-deck-btn-create-folio-sidebar:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1216: the Folio manager's Create folio button opens the type chooser from the deck editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setnewfoliomenuopen-false-oncreatefolio--l1234c25-document-document:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:1234: the Create folio menu's Document choice starts a new Formal Document from the document host.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setnewfoliomenuopen-false-oncreatefolio--l1234c25-deck-document:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1234: the Create folio menu's Document choice starts a new Formal Document from the deck host.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setnewfoliomenuopen-false-oncreatefolio--l1247c25-document-deck:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Document at WorkbenchSidebar.tsx:1247: the Create folio menu's Deck choice starts a new 16:9 Presentation from the document host.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchSidebar.tsx/setnewfoliomenuopen-false-oncreatefolio--l1247c25-deck-deck:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies in Deck at WorkbenchSidebar.tsx:1247: the Create folio menu's Deck choice starts a new 16:9 Presentation from the deck host.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:04:30Z"
+  }
+]
