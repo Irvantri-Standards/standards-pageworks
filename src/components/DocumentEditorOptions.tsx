@@ -3,8 +3,8 @@ import { AdjustmentsHorizontalIcon } from './Icons';
 
 // Section-header `Editor options` popover: paper width, line numbers and
 // auto-wrap toggles (prose sections only), the per-document running-header
-// section-name toggle (#186), plus section / document word count.
-// Closes on outside click or Escape.
+// section-name toggle (#186) and review watermark toggle (#185), plus
+// section / document word count. Closes on outside click or Escape.
 
 interface DocumentEditorOptionsProps {
   isProse: boolean;
@@ -17,6 +17,11 @@ interface DocumentEditorOptionsProps {
   /** Document setting (saved with the draft), unlike the editor-view toggles above. */
   showRunningHeaderSection: boolean;
   onToggleRunningHeaderSection: () => void;
+  /** Document setting (saved with the draft). Off by default (E02 §5.3.3 is MAY). */
+  showReviewWatermark: boolean;
+  onToggleReviewWatermark: () => void;
+  /** True when the status is Approved or Deprecated (E02 §5.3.4); the toggle is disabled. */
+  reviewWatermarkDisabled: boolean;
   sectionWordCount: number;
   sectionLineCount: number;
   totalRealisedWords: number;
@@ -32,6 +37,9 @@ export function DocumentEditorOptions({
   onToggleAutoWrap,
   showRunningHeaderSection,
   onToggleRunningHeaderSection,
+  showReviewWatermark,
+  onToggleReviewWatermark,
+  reviewWatermarkDisabled,
   sectionWordCount,
   sectionLineCount,
   totalRealisedWords,
@@ -173,6 +181,37 @@ export function DocumentEditorOptions({
                 <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
               </span>
             </button>
+
+            <button
+              id="toggle-review-watermark"
+              type="button"
+              aria-pressed={showReviewWatermark}
+              disabled={reviewWatermarkDisabled}
+              title={
+                reviewWatermarkDisabled
+                  ? 'Review watermark is unavailable: Approved and Deprecated documents never carry one (E02 §5.3.4)'
+                  : 'Show a diagonal status watermark on every body page (E02 §5.3.3)'
+              }
+              onClick={onToggleReviewWatermark}
+              className="w-full min-h-space-11 md:min-h-[30px] px-2 border-x-2 border-transparent py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
+            >
+              <span>Review watermark</span>
+              <span
+                aria-hidden="true"
+                className={`inline-flex items-center w-7 h-4 border-2 border-transparent rounded-full transition-colors duration-state-change shrink-0 ${
+                  showReviewWatermark
+                    ? 'bg-light-primary dark:bg-dark-primary justify-end'
+                    : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
+                }`}
+              >
+                <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+              </span>
+            </button>
+            {reviewWatermarkDisabled && (
+              <p className="px-2 pb-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+                Removed automatically for Approved and Deprecated status (E02 §5.3.4).
+              </p>
+            )}
           </div>
 
           <div

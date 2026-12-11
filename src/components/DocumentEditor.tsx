@@ -47,7 +47,11 @@ import {
 import { formatTimestamp, saveActiveFormalDraft } from '../utils/storage';
 import { getPrintableSections } from '../utils/exportFiles';
 import { buildCrossReferenceIndex } from '../utils/crossReferences';
-import { resolveShowRunningHeaderSection } from '../utils/documentFrame';
+import {
+  isReviewWatermarkEligibleStatus,
+  resolveShowReviewWatermark,
+  resolveShowRunningHeaderSection,
+} from '../utils/documentFrame';
 import { computeDocumentExportScope, ExportScopeMode } from '../utils/exportScope';
 import {
   INITIAL_WORKBENCH_SIDEBAR_STATE,
@@ -228,6 +232,9 @@ export function DocumentEditor({
   const contentsSettings = draft.contentsSettings ?? DEFAULT_CONTENTS;
   const backpageSettings = draft.backpageSettings ?? DEFAULT_BACKPAGE;
   const showRunningHeaderSection = resolveShowRunningHeaderSection(draft);
+  const docStatus = (draft.cover['cov-status'] || 'Draft').trim();
+  const reviewWatermarkDisabled = !isReviewWatermarkEligibleStatus(docStatus);
+  const showReviewWatermark = resolveShowReviewWatermark(draft, docStatus);
 
   // Measured page breaks (A4FlowMeasurer) shared by the preview, the export and the checks.
   const [flow, setFlow] = useState<DocumentFlow>(() => new Map());
@@ -261,6 +268,7 @@ export function DocumentEditor({
         distIncludePdf,
         revIncludePdf,
         assets: effectiveAssets,
+        reviewWatermarkEnabled: showReviewWatermark,
       }),
     [
       draft.cover,
@@ -270,6 +278,7 @@ export function DocumentEditor({
       effectiveAssets,
       distIncludePdf,
       revIncludePdf,
+      showReviewWatermark,
     ]
   );
   const preflight = useMemo(
@@ -558,7 +567,6 @@ export function DocumentEditor({
   const docTitle = coverText(draft.cover, 'cov-title') || getUntitledFolioTitle('Formal Document');
   const docCode = coverText(draft.cover, 'cov-id');
   const docVersion = coverText(draft.cover, 'cov-version') || 'v0.1.0';
-  const docStatus = (draft.cover['cov-status'] || 'Draft').trim();
   const sectionGroupText =
     activeSec.group === 'chapters'
       ? `Chapter ${activeSec.num}`
@@ -903,6 +911,17 @@ export function DocumentEditor({
                         showRunningHeaderSection: !resolveShowRunningHeaderSection(prev),
                       }))
                     }
+                    showReviewWatermark={showReviewWatermark}
+                    onToggleReviewWatermark={() =>
+                      updateDraft((prev) => ({
+                        ...prev,
+                        showReviewWatermark: !resolveShowReviewWatermark(
+                          prev,
+                          (prev.cover['cov-status'] || 'Draft').trim()
+                        ),
+                      }))
+                    }
+                    reviewWatermarkDisabled={reviewWatermarkDisabled}
                     sectionWordCount={sectionWordCount}
                     sectionLineCount={sectionLineCount}
                     totalRealisedWords={totalRealisedWords}
@@ -933,7 +952,19 @@ export function DocumentEditor({
               xrefTargets={xrefTargets}
               cover={draft.cover}
               onChangeCover={(nextCover) =>
-                updateDraft((prev) => ({ ...prev, cover: nextCover }))
+                updateDraft((prev) => {
+                  const nextStatus = (nextCover['cov-status'] || '').trim();
+                  // E02 §5.3.4: the watermark never carries into an Approved or
+                  // Deprecated release, even if it was switched on earlier (#185).
+                  const clearWatermark =
+                    prev.showReviewWatermark === true &&
+                    !isReviewWatermarkEligibleStatus(nextStatus);
+                  return {
+                    ...prev,
+                    cover: nextCover,
+                    ...(clearWatermark ? { showReviewWatermark: false } : {}),
+                  };
+                })
               }
               missingApprover={preflight.missingApprover}
               distributionRows={draft.distributionRows}
@@ -1012,6 +1043,7 @@ export function DocumentEditor({
               revIncludePdf={revIncludePdf}
               backpageSettings={backpageSettings}
               showRunningHeaderSection={showRunningHeaderSection}
+              showReviewWatermark={showReviewWatermark}
               assets={effectiveAssets}
               previewZoom={previewZoom}
               onChangePreviewZoom={setPreviewZoom}
@@ -1044,6 +1076,7 @@ export function DocumentEditor({
               revisionRows={draft.revisionRows}
               backpageSettings={backpageSettings}
               showRunningHeaderSection={showRunningHeaderSection}
+              showReviewWatermark={showReviewWatermark}
               assets={effectiveAssets}
               scopeMode={exportScopeMode}
               onChangeScopeMode={setExportScopeMode}
@@ -1082,6 +1115,7 @@ export function DocumentEditor({
         revisionRows={draft.revisionRows}
         backpageSettings={backpageSettings}
         showRunningHeaderSection={showRunningHeaderSection}
+        showReviewWatermark={showReviewWatermark}
         assets={effectiveAssets}
         xrefIndex={exportXrefIndex}
       />

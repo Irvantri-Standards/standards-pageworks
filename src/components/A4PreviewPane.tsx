@@ -23,6 +23,7 @@ import {
   A4_HEIGHT_PX,
   A4_WIDTH_PX,
   getPageRole,
+  getReviewWatermarkText,
   getRunningHeaderSectionName,
 } from '../utils/documentFrame';
 
@@ -38,6 +39,8 @@ interface A4PreviewPaneProps {
   backpageSettings: BackpageSettings;
   /** Show the section name in body-page running headers (#186). */
   showRunningHeaderSection: boolean;
+  /** Show the E02 §5.3.3 review watermark on body pages (#185). */
+  showReviewWatermark: boolean;
   assets?: FigureAssetMap;
   previewZoom: number;
   onChangePreviewZoom: (zoom: number) => void;
@@ -65,6 +68,7 @@ export function A4PreviewPane({
   revIncludePdf,
   backpageSettings,
   showRunningHeaderSection,
+  showReviewWatermark,
   assets,
   previewZoom,
   onChangePreviewZoom,
@@ -249,6 +253,7 @@ export function A4PreviewPane({
           version={covVer}
           title={covTitle}
           sectionName={getRunningHeaderSectionName(sec, showRunningHeaderSection)}
+          watermarkText={showReviewWatermark ? getReviewWatermarkText(covStatus) : null}
           pageNum={pageNum}
           totalPages={totalCount}
           ariaLabel={`Page ${pageNum} preview`}

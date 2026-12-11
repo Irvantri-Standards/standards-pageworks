@@ -337,6 +337,13 @@ dialog::backdrop {
 .pw-doc-page--main .pw-doc-body { inset: auto; top: 40mm; left: 20mm; width: 170mm; height: 225mm; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
 .pw-doc-page--cover .pw-doc-body { padding: 16mm 20mm 0 24mm; }
 
+/* E02 §5.3.3 review watermark (#185): diagonal, Display Typeface, Border Default at a
+   fixed 12% opacity, spanning the same 170 × 225 mm body box. Sits behind the body text
+   (declared before .pw-doc-body so default stacking order keeps it underneath); removed
+   before Approved release (E02 §5.3.4), checked in src/utils/preflight.ts. */
+.pw-doc-page--main .pw-doc-watermark { position: absolute; top: 40mm; left: 20mm; width: 170mm; height: 225mm; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; }
+.pw-doc-watermark-text { transform: rotate(-45deg); font: 700 46pt/1 var(--is-font-family-display); color: var(--is-color-border-default); opacity: 0.12; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.06em; }
+
 /* Cover (16 mm top, 20 mm outer, 24 mm inner to clear the spine) */
 .pw-doc-chead { display: flex; justify-content: space-between; align-items: flex-start; gap: 6mm; }
 .pw-doc-cover-lockup { width: 80mm; height: auto; display: block; flex: none; }
