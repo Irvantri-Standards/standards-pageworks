@@ -11,9 +11,11 @@ import {
   getCopyrightLine,
   getCoverMetaFields,
   getPageRole,
+  getRunningHeaderSectionName,
   getRunningSectionName,
   getStatusBannerText,
   getStatusTone,
+  resolveShowRunningHeaderSection,
 } from './documentFrame';
 import type { DocumentCover, DocumentSection } from '../types/pageworks';
 
@@ -73,6 +75,31 @@ test('running section name shows on chapter, appendix and history pages only', (
   assert.equal(getRunningSectionName(sec({ type: 'revisions', group: 'back', label: 'Revision History' })), 'Revision History');
   assert.equal(getRunningSectionName(sec({ group: 'front', label: 'Summary' })), null);
   assert.equal(getRunningSectionName(sec({ type: 'auto', group: 'front', label: 'Table of Contents' })), null);
+});
+
+test('running-header section option defaults to shown and only an explicit false hides it (#186)', () => {
+  assert.equal(resolveShowRunningHeaderSection({}), true);
+  assert.equal(resolveShowRunningHeaderSection(undefined), true);
+  assert.equal(resolveShowRunningHeaderSection({ showRunningHeaderSection: true }), true);
+  assert.equal(resolveShowRunningHeaderSection({ showRunningHeaderSection: false }), false);
+  // Malformed imported values fall back to the pre-#186 always-on behaviour.
+  assert.equal(
+    resolveShowRunningHeaderSection({ showRunningHeaderSection: 'false' as unknown as boolean }),
+    true
+  );
+});
+
+test('running-header section name is unchanged when shown and omitted on every page when off (#186)', () => {
+  const pages = [
+    sec({}),
+    sec({ group: 'back', label: 'Appendix A — Data' }),
+    sec({ type: 'revisions', group: 'back', label: 'Revision History' }),
+    sec({ group: 'front', label: 'Summary' }),
+  ];
+  for (const page of pages) {
+    assert.equal(getRunningHeaderSectionName(page, true), getRunningSectionName(page));
+    assert.equal(getRunningHeaderSectionName(page, false), null);
+  }
 });
 
 test('cover panel lists the six master fields in order, with blanks shown as a dash', () => {

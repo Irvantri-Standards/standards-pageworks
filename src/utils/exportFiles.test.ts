@@ -15,6 +15,7 @@ import {
   createSamplePresentation,
 } from './storage';
 import { parseImportedFiles } from './workspaceImport';
+import { resolveShowRunningHeaderSection } from './documentFrame';
 
 function makeMockFile(name: string, content: string): File {
   return {
@@ -311,4 +312,25 @@ test('Markdown and JSON exports round-trip embedded figure assets without base64
   assert.match(reimportedChapter.body, /!\[Code Generated Image \(1\)\]\(asset:code-generated-image-1\.png\)/);
   assert.doesNotMatch(reimportedChapter.body, /data:image\/png;base64/);
   assert.equal(reimportedMd.draft?.assets?.['code-generated-image-1.png'], pngUri);
+});
+
+test('running-header section option survives .pageworks.json export/import and defaults to shown (#186)', async () => {
+  const sampleDoc = createSampleFormalDocument('2026-12-01T00:00:00.000Z');
+  const legacyDraft = { ...sampleDoc.draft! };
+  delete legacyDraft.showRunningHeaderSection;
+
+  const [legacy] = await parseImportedFiles(
+    [makeMockFile('legacy.pageworks.json', JSON.stringify(legacyDraft))],
+    0
+  );
+  assert.equal(legacy.draft?.showRunningHeaderSection, undefined);
+  assert.equal(resolveShowRunningHeaderSection(legacy.draft), true);
+
+  const offPayload = buildDraftExportPayload({ ...sampleDoc.draft!, showRunningHeaderSection: false });
+  assert.equal(offPayload.showRunningHeaderSection, false);
+  const [off] = await parseImportedFiles(
+    [makeMockFile('off.pageworks.json', JSON.stringify(offPayload))],
+    0
+  );
+  assert.equal(resolveShowRunningHeaderSection(off.draft), false);
 });

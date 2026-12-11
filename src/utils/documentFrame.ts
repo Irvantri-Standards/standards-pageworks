@@ -2,7 +2,7 @@
 // Geometry follows E01 §5.1–§5.2 and B04 §5.1.2; status marking follows
 // E02 §5.2.2 and §5.3.2. Kept free of React so it stays testable with node:test.
 
-import type { DocumentCover, DocumentSection } from '../types/pageworks';
+import type { DocumentCover, DocumentSection, FormalDocumentDraft } from '../types/pageworks';
 import { extractHeadingAnchor, getAppendixLetter } from './crossReferences';
 
 /** CSS pixels per millimetre (96 px per inch). */
@@ -57,6 +57,25 @@ export function getRunningSectionName(sec: DocumentSection): string | null {
   if (sec.type !== 'prose' || sec.group === 'front') return null;
   const label = sec.label.trim();
   return label || null;
+}
+
+/**
+ * Per-document running-header section-name option (#186). Only an explicit
+ * `false` turns it off, so drafts saved or imported without the field keep the
+ * section name exactly as before.
+ */
+export function resolveShowRunningHeaderSection(
+  draft: Pick<FormalDocumentDraft, 'showRunningHeaderSection'> | null | undefined
+): boolean {
+  return draft?.showRunningHeaderSection !== false;
+}
+
+/** Section name the page frame receives: `null` omits it from the running header. */
+export function getRunningHeaderSectionName(
+  sec: DocumentSection,
+  showRunningHeaderSection: boolean
+): string | null {
+  return showRunningHeaderSection ? getRunningSectionName(sec) : null;
 }
 
 export interface CoverMetaField {
