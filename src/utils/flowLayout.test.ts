@@ -75,3 +75,129 @@ test('a unit taller than the body box sits alone and flags its page', () => {
 test('an oversized first unit overflows page 0 without an empty page before it', () => {
   assert.deepEqual(layoutFlow(stack([{ h: 260 }]), 225), { breaks: [], overflowPages: [0] });
 });
+
+// A splittable paragraph carries one rendered-line height per entry in `lineHeights`
+// plus `breakOffsets` (one shorter: the raw-text offset where each later line begins)
+// and `endLine` (where its Markdown source ends). `top`/`bottom` must still span the
+// whole paragraph, as the real measurer reports them (issue #183).
+const paragraph = (over: {
+  line: number;
+  top: number;
+  lineHeights: number[];
+  breakOffsets: number[];
+  endLine: number;
+}): FlowUnit => ({
+  line: over.line,
+  top: over.top,
+  bottom: over.top + over.lineHeights.reduce((sum, h) => sum + h, 0),
+  lineHeights: over.lineHeights,
+  breakOffsets: over.breakOffsets,
+  endLine: over.endLine,
+});
+
+test('a long paragraph splits across the page boundary, leaving 2+ lines on each side', () => {
+  const units = [
+    ...stack([{ h: 170 }]), // fills most of the page; next unit starts at 174 mm
+    paragraph({
+      line: 2,
+      top: 174,
+      lineHeights: [10, 10, 10, 10, 10, 10], // 60 mm; only 51.5 mm remain on this page
+      breakOffsets: [101, 102, 103, 104, 105],
+      endLine: 9,
+    }),
+  ];
+  const { breaks, overflowPages } = layoutFlow(units, 225);
+  // Greedy fit allows 5 lines (50 mm <= 51.5 mm), leaving 1 orphan line for the next
+  // page; the widow rule gives one line back so both sides keep at least 2.
+  assert.deepEqual(breaks, [{ line: 2, paragraphSplit: { sourceOffset: 104, endLine: 9 } }]);
+  assert.deepEqual(overflowPages, []);
+});
+
+test('a paragraph of exactly 4 lines splits evenly 2+2 when only 2 lines fit', () => {
+  const units = [
+    ...stack([{ h: 170 }]), // next unit starts at 174 mm; 51.5 mm remain
+    paragraph({
+      line: 3,
+      top: 174,
+      lineHeights: [20, 20, 20, 20], // 2 lines (40 mm) fit; a 3rd (60 mm) would not
+      breakOffsets: [11, 22, 33],
+      endLine: 8,
+    }),
+  ];
+  assert.deepEqual(layoutFlow(units, 225).breaks, [{ line: 3, paragraphSplit: { sourceOffset: 22, endLine: 8 } }]);
+});
+
+test('a paragraph of exactly 4 lines never leaves a single widow line at the bottom of a page', () => {
+  const units = [
+    ...stack([{ h: 186 }]), // next unit starts at 190 mm; 35.5 mm remain
+    paragraph({
+      line: 4,
+      top: 190,
+      lineHeights: [10, 10, 10, 10], // 3 lines (30 mm) fit, leaving a single orphan line
+      breakOffsets: [7, 14, 21],
+      endLine: 6,
+    }),
+  ];
+  // Without the widow rule this would split 3+1; the rule gives one line back for 2+2.
+  assert.deepEqual(layoutFlow(units, 225).breaks, [{ line: 4, paragraphSplit: { sourceOffset: 14, endLine: 6 } }]);
+});
+
+test('a paragraph of exactly 3 lines still moves whole: no split leaves 2 lines on both sides', () => {
+  const units = [
+    ...stack([{ h: 170 }]), // next unit starts at 174 mm; 51.5 mm remain
+    paragraph({
+      line: 2,
+      top: 174,
+      lineHeights: [20, 20, 20], // 60 mm total: 3 lines is below the 4-line minimum to split
+      breakOffsets: [50, 100],
+      endLine: 9,
+    }),
+  ];
+  assert.deepEqual(layoutFlow(units, 225).breaks, [{ line: 2 }]);
+});
+
+test('a paragraph of exactly 2 lines still moves whole: no split leaves 2 lines on both sides', () => {
+  const units = [
+    ...stack([{ h: 170 }]),
+    paragraph({
+      line: 2,
+      top: 174,
+      lineHeights: [40, 40],
+      breakOffsets: [40],
+      endLine: 5,
+    }),
+  ];
+  assert.deepEqual(layoutFlow(units, 225).breaks, [{ line: 2 }]);
+});
+
+test('a paragraph moves whole when fewer than 2 lines would fit at the top of the next page', () => {
+  const units = [
+    ...stack([{ h: 206 }]), // next unit starts at 210 mm; only 15.5 mm remain
+    paragraph({
+      line: 5,
+      top: 210,
+      lineHeights: [10, 10, 10, 10], // only 1 line (10 mm) fits in 15.5 mm: an orphan
+      breakOffsets: [7, 14, 21],
+      endLine: 9,
+    }),
+  ];
+  // The orphan rule refuses the split; the whole paragraph moves to the next page.
+  assert.deepEqual(layoutFlow(units, 225).breaks, [{ line: 5 }]);
+});
+
+test('a paragraph needing more than one more page splits once; the still-oversized tail is flagged, not re-split', () => {
+  const units = [
+    paragraph({
+      line: 1,
+      top: 0,
+      lineHeights: Array.from({ length: 20 }, () => 30), // 600 mm: far more than 2 pages
+      breakOffsets: Array.from({ length: 19 }, (_, k) => k + 1),
+      endLine: 21,
+    }),
+  ];
+  const { breaks, overflowPages } = layoutFlow(units, 225);
+  assert.deepEqual(breaks, [{ line: 1, paragraphSplit: { sourceOffset: 7, endLine: 21 } }]);
+  // The tail (390 mm of the original 600 mm) still does not fit a fresh page alone;
+  // it is flagged as overflowing rather than split a second time (issue #183 scope).
+  assert.deepEqual(overflowPages, [1]);
+});
