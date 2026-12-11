@@ -880,6 +880,12 @@
       "state": "definition-only",
       "description": "Synthetic document cover length boundaries and waiver field trigger values.",
       "pinRequired": "Verify the bytes of the paired source recipe and base fixtures before freeze."
+    },
+    {
+      "id": "cover-panel-inputs",
+      "state": "definition-only",
+      "description": "Synthetic Document cover Preflight panel recipe: route, tab control, locator, theme and the source recipes for 25 panel cases.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
     }
   ],
   "inventory": [
@@ -3942,8 +3948,10 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -4006,8 +4014,10 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -4070,8 +4080,10 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -4262,8 +4274,10 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -4326,8 +4340,10 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -4390,8 +4406,10 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -4454,8 +4472,10 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -4518,8 +4538,10 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -4582,8 +4604,10 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -4646,8 +4670,10 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -6697,8 +6723,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -6764,8 +6793,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -6831,8 +6863,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -6898,8 +6933,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -6965,8 +7003,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -7032,8 +7073,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -7099,8 +7143,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -7166,8 +7213,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -7233,8 +7283,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -7300,8 +7353,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -7367,8 +7423,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -7434,8 +7493,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -7501,8 +7563,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -7568,8 +7633,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -7635,8 +7703,11 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",

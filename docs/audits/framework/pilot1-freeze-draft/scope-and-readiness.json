@@ -5058,6 +5058,321 @@
         "cover-preflight-inputs",
         "workspace-roundtrip"
       ]
+    },
+    "X01-rule/title-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/identifier-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/version-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/category-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/issue-date-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/review-date-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/review-order-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/classification-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/owner-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/approver-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/length-title-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/length-subtitle-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/length-id-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/length-version-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/length-category-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/length-date-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/length-next-review-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/length-owner-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/length-approver-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/length-classification-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/length-waiver-id-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/length-waiver-expiry-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/waiver-id-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/waiver-date-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/waiver-expired-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "cover-panel-inputs",
+        "cover-boundary-inputs",
+        "cover-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -5112,106 +5427,6 @@
       ]
     },
     "X01-rule/page-overflow-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/title-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/identifier-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/version-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/category-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/issue-date-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/review-date-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/review-order-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/classification-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/owner-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/approver-panel": {
       "unboundFixtureIds": [
         "document",
         "invalid"
@@ -5774,156 +5989,6 @@
     "X01-rule/deck-fit-panel": {
       "unboundFixtureIds": [
         "deck",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/waiver-id-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/waiver-date-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/waiver-expired-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/length-title-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/length-subtitle-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/length-id-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/length-version-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/length-category-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/length-date-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/length-next-review-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/length-owner-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/length-approver-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/length-classification-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/length-waiver-id-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/length-waiver-expiry-panel": {
-      "unboundFixtureIds": [
-        "document",
         "invalid"
       ],
       "unresolvedContextFields": [
