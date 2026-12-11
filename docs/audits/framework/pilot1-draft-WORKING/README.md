@@ -10,10 +10,15 @@ decision.
 
 ## What this is
 
-- `plan-draft.md` — the mechanical `v2PlanFacts` block the generator produced, verbatim.
-- `plan-manifest.json` — the review-tracking manifest: one entry per catalog row (3,047 rows),
-  recording the tool's default applicability guess plus empty `confirmed*` fields for a reviewer to
-  fill in.
+- `plan-draft.md` — the mechanical `v2PlanFacts` block, reflecting every applied amendment.
+- `plan-manifest.json` — the review-tracking manifest: one entry per catalog row (3,047 rows).
+- `amendments-chatgpt-*.json` — amendment batches as received from the reviewer, kept verbatim
+  alongside the manifest they were applied to, for an audit trail of who confirmed what and when.
+
+**Current review state:** 15 of 3,047 rows reviewer-confirmed (batch `amendments-chatgpt-01.json`,
+by ChatGPT (Codex / Work / Web) (Web), applied via `apply-review` in the pinned Claude environment
+described below); 3,032 still at the mechanical default. See PR history for this folder for each
+batch as it lands.
 
 ## Exact inputs (verify before trusting the digests below)
 

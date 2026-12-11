@@ -1,0 +1,107 @@
+[
+  {
+    "rowId": "S08-token:a",
+    "status": "applicable",
+    "rationale": "D01 5.3.1 governs downstream generated CSS. Pageworks vendors src/styles/irvantri-tokens.css and scripts/sync-tokens.mjs implements --check; comparing actual upstream bytes is relevant to this repository. Pin the actual upstream ref at freeze; no byte-match outcome is claimed.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "C05-budget:a",
+    "status": "applicable",
+    "rationale": "H01 5.5.2 applies to deployed browser scripts; scripts/check-static.mjs:39-40 and 775-804 enforce the recorded 150 KiB entry/200 KiB lazy limits against gzipped build bytes. The exact frozen build must be measured; this is not a budget pass.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "P02-layout-1:a",
+    "status": "applicable",
+    "rationale": "Title Cover is a reachable stored layout (pageworks.ts:116-122; explicit Title Cover branch at SlideSheetBody.tsx:17). SlideSheetFrame.tsx:41 uses the shared slide-sheet for all layouts. E04 5.2.1 requires 16:9, so the deck fixture's slide 1 preview geometry and corresponding PDF measurement are applicable; freeze the fixture and actual zoom before execution.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "P02-layout-2:a",
+    "status": "applicable",
+    "rationale": "Executive Summary is a reachable stored layout (pageworks.ts:116-122; default Executive Summary branch at SlideSheetBody.tsx:196). SlideSheetFrame.tsx:41 uses the shared slide-sheet for all layouts. E04 5.2.1 requires 16:9, so the deck fixture's slide 2 preview geometry and corresponding PDF measurement are applicable; freeze the fixture and actual zoom before execution.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "P02-layout-3:a",
+    "status": "applicable",
+    "rationale": "Two-Column Split is a reachable stored layout (pageworks.ts:116-122; explicit Two-Column Split branch at SlideSheetBody.tsx:68). SlideSheetFrame.tsx:41 uses the shared slide-sheet for all layouts. E04 5.2.1 requires 16:9, so the deck fixture's slide 3 preview geometry and corresponding PDF measurement are applicable; freeze the fixture and actual zoom before execution.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "P02-layout-4:a",
+    "status": "applicable",
+    "rationale": "Metric Grid is a reachable stored layout (pageworks.ts:116-122; explicit Metric Grid branch at SlideSheetBody.tsx:40). SlideSheetFrame.tsx:41 uses the shared slide-sheet for all layouts. E04 5.2.1 requires 16:9, so the deck fixture's slide 4 preview geometry and corresponding PDF measurement are applicable; freeze the fixture and actual zoom before execution.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "P02-layout-5:a",
+    "status": "applicable",
+    "rationale": "Comparison Table is a reachable stored layout (pageworks.ts:116-122; explicit Comparison Table branch at SlideSheetBody.tsx:95). SlideSheetFrame.tsx:41 uses the shared slide-sheet for all layouts. E04 5.2.1 requires 16:9, so the deck fixture's slide 5 preview geometry and corresponding PDF measurement are applicable; freeze the fixture and actual zoom before execution.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "P02-layout-6:a",
+    "status": "applicable",
+    "rationale": "Process Timeline is a reachable stored layout (pageworks.ts:116-122; explicit Process Timeline branch at SlideSheetBody.tsx:144). SlideSheetFrame.tsx:41 uses the shared slide-sheet for all layouts. E04 5.2.1 requires 16:9, so the deck fixture's slide 6 preview geometry and corresponding PDF measurement are applicable; freeze the fixture and actual zoom before execution.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "P02-layout-7:a",
+    "status": "applicable",
+    "rationale": "Closing Sign-off is a reachable stored layout (pageworks.ts:116-122; explicit Closing Sign-off branch at SlideSheetBody.tsx:167 and closing footer in SlideSheetFrame.tsx:32). SlideSheetFrame.tsx:41 uses the shared slide-sheet for all layouts. E04 5.2.1 requires 16:9, so the deck fixture's slide 7 preview geometry and corresponding PDF measurement are applicable; freeze the fixture and actual zoom before execution.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "S07-status-1:a",
+    "status": "applicable",
+    "rationale": "Planned is explicitly in DocumentStatus (pageworks.ts:6); WorkspaceLibraryTable.tsx:304,323 renders item.status through StatusBadge, whose role=status contains the trimmed literal. Exact controlled vocabulary therefore merits inspection in the populated synthetic folio fixture. C02 5.4.1 is class-specific; reconcile the applicable E02/local folio status rule at freeze rather than treating the union of library classes as a universal rule. No rendered or accessibility outcome claimed.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "S07-status-2:a",
+    "status": "applicable",
+    "rationale": "Draft is explicitly in DocumentStatus (pageworks.ts:7); WorkspaceLibraryTable.tsx:304,323 renders item.status through StatusBadge, whose role=status contains the trimmed literal. Exact controlled vocabulary therefore merits inspection in the populated synthetic folio fixture. C02 5.4.1 is class-specific; reconcile the applicable E02/local folio status rule at freeze rather than treating the union of library classes as a universal rule. No rendered or accessibility outcome claimed.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "S07-status-3:a",
+    "status": "applicable",
+    "rationale": "In Review is explicitly in DocumentStatus (pageworks.ts:8); WorkspaceLibraryTable.tsx:304,323 renders item.status through StatusBadge, whose role=status contains the trimmed literal. Exact controlled vocabulary therefore merits inspection in the populated synthetic folio fixture. C02 5.4.1 is class-specific; reconcile the applicable E02/local folio status rule at freeze rather than treating the union of library classes as a universal rule. No rendered or accessibility outcome claimed.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "S07-status-4:a",
+    "status": "applicable",
+    "rationale": "Approved is explicitly in DocumentStatus (pageworks.ts:9); WorkspaceLibraryTable.tsx:304,323 renders item.status through StatusBadge, whose role=status contains the trimmed literal. Exact controlled vocabulary therefore merits inspection in the populated synthetic folio fixture. C02 5.4.1 is class-specific; reconcile the applicable E02/local folio status rule at freeze rather than treating the union of library classes as a universal rule. No rendered or accessibility outcome claimed.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "S07-status-5:a",
+    "status": "applicable",
+    "rationale": "Sync Required is explicitly in DocumentStatus (pageworks.ts:10); WorkspaceLibraryTable.tsx:304,323 renders item.status through StatusBadge, whose role=status contains the trimmed literal. Exact controlled vocabulary therefore merits inspection in the populated synthetic folio fixture. C02 5.4.1 is class-specific; reconcile the applicable E02/local folio status rule at freeze rather than treating the union of library classes as a universal rule. No rendered or accessibility outcome claimed.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  },
+  {
+    "rowId": "S07-status-6:a",
+    "status": "applicable",
+    "rationale": "Deprecated is explicitly in DocumentStatus (pageworks.ts:11); WorkspaceLibraryTable.tsx:304,323 renders item.status through StatusBadge, whose role=status contains the trimmed literal. Exact controlled vocabulary therefore merits inspection in the populated synthetic folio fixture. C02 5.4.1 is class-specific; reconcile the applicable E02/local folio status rule at freeze rather than treating the union of library classes as a universal rule. No rendered or accessibility outcome claimed.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Web)",
+    "confirmedAt": "2026-12-11T04:39:46Z"
+  }
+]
