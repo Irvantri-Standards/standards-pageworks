@@ -1,0 +1,1066 @@
+[
+  {
+    "rowId": "R01-F13/compact-left-back:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-compact-left-drawer and #btn-compact-back is a Compact separation case anchored to EditorSidebarChrome.tsx:42, the compact header's left action group. Render both neighboring enabled controls at 390×844. For sticky Topbar use 480×640 where both controls remain visible. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/compact-preview-export:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-compact-preview and #btn-compact-export is a Compact separation case anchored to EditorSidebarChrome.tsx:83, the compact header's right action group. Render both neighboring enabled controls at 390×844. For sticky Topbar use 480×640 where both controls remain visible. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/workspace-view-tabs:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-home-tab-documents and #btn-home-tab-assets is a Compact separation case anchored to WorkspaceHome.tsx:729, the Folios and Figures tablist. Render both neighboring enabled controls at 390×844. For sticky Topbar use 480×640 where both controls remain visible. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/sticky-new-import:a",
+    "status": "applicable",
+    "rationale": "Workspace sticky Topbar · #btn-new-document-top and #btn-import-file is a Compact separation case anchored to WorkspaceLaunchpadHeader.tsx:428, the sticky real action arrangement at 480 px. Render both neighboring enabled controls at 390×844. For sticky Topbar use 480×640 where both controls remain visible. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/press-preview-print:a",
+    "status": "applicable",
+    "rationale": "Document export · #btn-press-preview and #btn-print-press-pdf is a Compact separation case anchored to DocumentExportPanel.tsx:635, the enabled Press action group. Render both neighboring enabled controls at 390×844. For sticky Topbar use 480×640 where both controls remain visible. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/EditorSidebarChrome/document-43-55-btn-compact-left-draw-btn-compact-back:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-compact-left-drawer ↔ #btn-compact-back is a Compact separation case anchored to EditorSidebarChrome.tsx:43:9 and EditorSidebarChrome.tsx:55:9 within the declared group at EditorSidebarChrome.tsx:42. 390 CSS px, Document Editor entry. Expose both enabled endpoints in the same root group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/EditorSidebarChrome/document-55-66-btn-compact-back-btn-compact-identity:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-compact-back ↔ #btn-compact-identity is a Compact separation case anchored to EditorSidebarChrome.tsx:55:9 and EditorSidebarChrome.tsx:66:9 within the declared group at EditorSidebarChrome.tsx:42. 390 CSS px, Document Editor entry. Expose both enabled endpoints in the same root group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/EditorSidebarChrome/document-84-96-btn-compact-preview-btn-compact-export:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-compact-preview ↔ #btn-compact-export is a Compact separation case anchored to EditorSidebarChrome.tsx:84:9 and EditorSidebarChrome.tsx:96:9 within the declared group at EditorSidebarChrome.tsx:83. 390 CSS px, Document Editor entry. Expose both enabled endpoints in the same root group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/EditorSidebarChrome/deck-43-55-btn-compact-left-draw-btn-compact-back:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-compact-left-drawer ↔ #btn-compact-back is a Compact separation case anchored to EditorSidebarChrome.tsx:43:9 and EditorSidebarChrome.tsx:55:9 within the declared group at EditorSidebarChrome.tsx:42. 390 CSS px, Deck Editor entry. Expose both enabled endpoints in the same root group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/EditorSidebarChrome/deck-55-66-btn-compact-back-btn-compact-identity:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-compact-back ↔ #btn-compact-identity is a Compact separation case anchored to EditorSidebarChrome.tsx:55:9 and EditorSidebarChrome.tsx:66:9 within the declared group at EditorSidebarChrome.tsx:42. 390 CSS px, Deck Editor entry. Expose both enabled endpoints in the same root group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/EditorSidebarChrome/deck-84-96-btn-compact-preview-btn-compact-export:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-compact-preview ↔ #btn-compact-export is a Compact separation case anchored to EditorSidebarChrome.tsx:84:9 and EditorSidebarChrome.tsx:96:9 within the declared group at EditorSidebarChrome.tsx:83. 390 CSS px, Deck Editor entry. Expose both enabled endpoints in the same root group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLaunchpadHeader/workspace-438-533-button-aria-label-irv-btn-import-file:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Irvantri Standards, back to top\"] ↔ #btn-import-file is a Compact separation case anchored to WorkspaceLaunchpadHeader.tsx:438:9 and WorkspaceLaunchpadHeader.tsx:533:9 within the declared group at WorkspaceLaunchpadHeader.tsx:437. 390 CSS px, Workspace Empty Folios. Expose both enabled endpoints in the same workspace-launchpad group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLaunchpadHeader/workspace-533-546-btn-import-file-btn-backup-json:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-import-file ↔ #btn-backup-json is a Compact separation case anchored to WorkspaceLaunchpadHeader.tsx:533:9 and WorkspaceLaunchpadHeader.tsx:546:9 within the declared group at WorkspaceLaunchpadHeader.tsx:437. 390 CSS px, Workspace Empty Folios. Expose both enabled endpoints in the same workspace-launchpad group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLaunchpadHeader/workspace-546-559-btn-backup-json-btn-theme-toggle:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-backup-json ↔ #btn-theme-toggle is a Compact separation case anchored to WorkspaceLaunchpadHeader.tsx:546:9 and WorkspaceLaunchpadHeader.tsx:559:9 within the declared group at WorkspaceLaunchpadHeader.tsx:437. 390 CSS px, Workspace Empty Folios. Expose both enabled endpoints in the same workspace-launchpad group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLaunchpadHeader/workspace-438-559-button-aria-label-irv-btn-theme-toggle:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Irvantri Standards, back to top\"] ↔ #btn-theme-toggle is a Compact separation case anchored to WorkspaceLaunchpadHeader.tsx:438:9 and WorkspaceLaunchpadHeader.tsx:559:9 within the declared group at WorkspaceLaunchpadHeader.tsx:437. 390 CSS px, Workspace Sticky Topbar. Expose both enabled endpoints in the same workspace-launchpad group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLaunchpadHeader/workspace-533-559-btn-import-file-btn-theme-toggle:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-import-file ↔ #btn-theme-toggle is a Compact separation case anchored to WorkspaceLaunchpadHeader.tsx:533:9 and WorkspaceLaunchpadHeader.tsx:559:9 within the declared group at WorkspaceLaunchpadHeader.tsx:437. 480 CSS px, Workspace Sticky Topbar. Expose both enabled endpoints in the same workspace-launchpad group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceHome/workspace-734-749-btn-home-tab-document-btn-home-tab-assets:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-home-tab-documents ↔ #btn-home-tab-assets is a Compact separation case anchored to WorkspaceHome.tsx:734:19 and WorkspaceHome.tsx:749:19 within the declared group at WorkspaceHome.tsx:729. 390 CSS px, Workspace Empty Folios. Expose both enabled endpoints in the same workspace-library group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLibraryToolbar/source-pair-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · Filter by format ↔ Filter by status is a Compact separation case anchored to WorkspaceLibraryToolbar.tsx. At 390×844 use toolbar with six populated folios. Source host src/components/WorkspaceLibraryToolbar.tsx. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLibraryToolbar/source-pair-2:a",
+    "status": "applicable",
+    "rationale": "Workspace · Filter by status ↔ Sort folios is a Compact separation case anchored to WorkspaceLibraryToolbar.tsx. At 390×844 use toolbar with six populated folios. Source host src/components/WorkspaceLibraryToolbar.tsx. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLibraryTable/workspace-148-161-button-with-name-load-button-with-name-load:a",
+    "status": "applicable",
+    "rationale": "Workspace · button with name \"Load Governance guide (document)\" ↔ button with name \"Load Governance briefing (deck)\" is a Compact separation case anchored to WorkspaceLibraryTable.tsx:148:15 and WorkspaceLibraryTable.tsx:161:15 within the declared group at WorkspaceLibraryTable.tsx:147. 390 CSS px, Workspace Empty Folios. Expose both enabled endpoints in the same workspace-library group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLibraryTable/workspace-106-113-button-with-name-dupl-button-with-name-dele:a",
+    "status": "applicable",
+    "rationale": "Workspace · button with name \"Duplicate\" ↔ button with name \"Delete\" is a Compact separation case anchored to WorkspaceLibraryTable.tsx:106:13 and WorkspaceLibraryTable.tsx:113:13 within the declared group at WorkspaceLibraryTable.tsx:96. 390 CSS px, Workspace Populated Folios. Expose both enabled endpoints in the same workspace-library group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLibraryTable/workspace-113-120-button-with-name-dele-button-with-name-clea:a",
+    "status": "applicable",
+    "rationale": "Workspace · button with name \"Delete\" ↔ button with name \"Clear\" is a Compact separation case anchored to WorkspaceLibraryTable.tsx:113:13 and WorkspaceLibraryTable.tsx:120:13 within the declared group at WorkspaceLibraryTable.tsx:96. 390 CSS px, Workspace Populated Folios. Expose both enabled endpoints in the same workspace-library group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-642-642-btn-home-assets-filte-btn-home-assets-filte:a",
+    "status": "not-applicable",
+    "rationale": "Workspace Figures renders Used between All and Unused in the pinned WorkspaceAssetsView.tsx:642 filter loop. The named All and Unused pair is outside the adjacent-target criterion in the same strip.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-669-684-btn-home-assets-view--btn-home-assets-view-:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-home-assets-view-list ↔ #btn-home-assets-view-grid is a Compact separation case anchored to WorkspaceAssetsView.tsx:669:15 and WorkspaceAssetsView.tsx:684:15 within the declared group at WorkspaceAssetsView.tsx:664. 390 CSS px, Workspace Figures List. Expose both enabled endpoints in the same workspace-assets-manager group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-703-714-btn-home-assets-clean-btn-workspace-assets-:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-home-assets-clean-unused ↔ #btn-workspace-assets-upload is a Compact separation case anchored to WorkspaceAssetsView.tsx:703:13 and WorkspaceAssetsView.tsx:714:11 within the declared group at WorkspaceAssetsView.tsx:624. 390 CSS px, Workspace Figures List. Expose both enabled endpoints in the same workspace-assets-manager group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-1035-1051-button-aria-label-ins-button-with-name-stag:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] ↔ button with name \"stage-3-figure.svg\" is a Compact separation case anchored to WorkspaceAssetsView.tsx:1035:27 and WorkspaceAssetsView.tsx:1051:27 within the declared group at WorkspaceAssetsView.tsx:1034. 390 CSS px, Workspace Figures List. Expose both enabled endpoints in the same workspace-assets-manager group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-1111-1120-button-aria-label-ins-button-aria-label-ren:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] ↔ button[aria-label=\"Rename stage-3-figure.svg\"] is a Compact separation case anchored to WorkspaceAssetsView.tsx:1111:25 and WorkspaceAssetsView.tsx:1120:25 within the declared group at WorkspaceAssetsView.tsx:1110. 390 CSS px, Workspace Figures List. Expose both enabled endpoints in the same workspace-assets-manager group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-1120-1129-button-aria-label-ren-button-aria-label-rep:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Rename stage-3-figure.svg\"] ↔ button[aria-label=\"Replace stage-3-figure.svg\"] is a Compact separation case anchored to WorkspaceAssetsView.tsx:1120:25 and WorkspaceAssetsView.tsx:1129:25 within the declared group at WorkspaceAssetsView.tsx:1110. 390 CSS px, Workspace Figures List. Expose both enabled endpoints in the same workspace-assets-manager group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-1129-1141-button-aria-label-rep-button-aria-label-dow:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Replace stage-3-figure.svg\"] ↔ button[aria-label=\"Download stage-3-figure.svg\"] is a Compact separation case anchored to WorkspaceAssetsView.tsx:1129:25 and WorkspaceAssetsView.tsx:1141:25 within the declared group at WorkspaceAssetsView.tsx:1110. 390 CSS px, Workspace Figures List. Expose both enabled endpoints in the same workspace-assets-manager group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-1141-1150-button-aria-label-dow-button-aria-label-cop:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Download stage-3-figure.svg\"] ↔ button[aria-label=\"Copy Markdown for stage-3-figure.svg\"] is a Compact separation case anchored to WorkspaceAssetsView.tsx:1141:25 and WorkspaceAssetsView.tsx:1150:25 within the declared group at WorkspaceAssetsView.tsx:1110. 390 CSS px, Workspace Figures List. Expose both enabled endpoints in the same workspace-assets-manager group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-1150-1159-button-aria-label-cop-button-aria-label-del:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Copy Markdown for stage-3-figure.svg\"] ↔ button[aria-label=\"Delete stage-3-figure.svg\"] is a Compact separation case anchored to WorkspaceAssetsView.tsx:1150:25 and WorkspaceAssetsView.tsx:1159:25 within the declared group at WorkspaceAssetsView.tsx:1110. 390 CSS px, Workspace Figures List. Expose both enabled endpoints in the same workspace-assets-manager group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-913-922-button-aria-label-ins-button-aria-label-ren:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] ↔ button[aria-label=\"Rename stage-3-figure.svg\"] is a Compact separation case anchored to WorkspaceAssetsView.tsx:913:25 and WorkspaceAssetsView.tsx:922:25 within the declared group at WorkspaceAssetsView.tsx:912. 390 CSS px, Workspace Figures Grid. Expose both enabled endpoints in the same workspace-assets-manager group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-922-931-button-aria-label-ren-button-aria-label-rep:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Rename stage-3-figure.svg\"] ↔ button[aria-label=\"Replace stage-3-figure.svg\"] is a Compact separation case anchored to WorkspaceAssetsView.tsx:922:25 and WorkspaceAssetsView.tsx:931:25 within the declared group at WorkspaceAssetsView.tsx:912. 390 CSS px, Workspace Figures Grid. Expose both enabled endpoints in the same workspace-assets-manager group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-931-943-button-aria-label-rep-button-aria-label-dow:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Replace stage-3-figure.svg\"] ↔ button[aria-label=\"Download stage-3-figure.svg\"] is a Compact separation case anchored to WorkspaceAssetsView.tsx:931:25 and WorkspaceAssetsView.tsx:943:25 within the declared group at WorkspaceAssetsView.tsx:912. 390 CSS px, Workspace Figures Grid. Expose both enabled endpoints in the same workspace-assets-manager group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/workspace-943-952-button-aria-label-dow-button-aria-label-cop:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Download stage-3-figure.svg\"] ↔ button[aria-label=\"Copy Markdown for stage-3-figure.svg\"] is a Compact separation case anchored to WorkspaceAssetsView.tsx:943:25 and WorkspaceAssetsView.tsx:952:25 within the declared group at WorkspaceAssetsView.tsx:912. 390 CSS px, Workspace Figures Grid. Expose both enabled endpoints in the same workspace-assets-manager group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentAssetsPanel/document-758-773-btn-assets-view-list-btn-assets-view-grid:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-assets-view-list ↔ #btn-assets-view-grid is a Compact separation case anchored to DocumentAssetsPanel.tsx:758:13 and DocumentAssetsPanel.tsx:773:13 within the declared group at DocumentAssetsPanel.tsx:752. 390 CSS px, Document Document Figures empty. Expose both enabled endpoints in the same pw-assets-panel group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentAssetsPanel/document-1344-1373-button-aria-label-sel-button-with-name-stag:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Select stage-3-figure.svg\"] ↔ button with name \"stage-3-figure.svg Vector · SVG · 111 B\" is a Compact separation case anchored to DocumentAssetsPanel.tsx:1344:25 and DocumentAssetsPanel.tsx:1373:25 within the declared group at DocumentAssetsPanel.tsx:1343. 390 CSS px, Document Document Figures empty. Expose both enabled endpoints in the same pw-assets-panel group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentAssetsPanel/document-1475-1486-btn-assets-upload-btn-assets-clean-unus:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-assets-upload ↔ #btn-assets-clean-unused is a Compact separation case anchored to DocumentAssetsPanel.tsx:1475:9 and DocumentAssetsPanel.tsx:1486:11 within the declared group at DocumentAssetsPanel.tsx:1474. 390 CSS px, Document Document Figures empty. Expose both enabled endpoints in the same pw-assets-panel group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentAssetsPanel/document-1230-1247-button-aria-label-ins-button-aria-label-act:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Insert stage-3-figure.svg at cursor\"] ↔ button[aria-label=\"Actions for stage-3-figure.svg\"] is a Compact separation case anchored to DocumentAssetsPanel.tsx:1230:27 and DocumentAssetsPanel.tsx:1247:27 within the declared group at DocumentAssetsPanel.tsx:1223. 390 CSS px, Document Document Figures grid. Expose both enabled endpoints in the same pw-assets-panel group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/document-668-680-btn-theme-toggle-button-aria-label-clo:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-theme-toggle ↔ button[aria-label=\"Close sidebar\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:668:15 and WorkbenchSidebar.tsx:680:17 within the declared group at WorkbenchSidebar.tsx:667. 390 CSS px, Document Compact left drawer. Expose both enabled endpoints in the same brand-actions group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/document-470-489-button-aria-label-doc-button-aria-label-out:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Document properties\"] ↔ button[aria-label=\"Outlines\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:470:7 and WorkbenchSidebar.tsx:489:7 within the declared group at WorkbenchSidebar.tsx:452. 390 CSS px, Document Compact left drawer. Expose both enabled endpoints in the same workbench-rail group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/document-489-504-button-aria-label-out-button-aria-label-fol:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Outlines\"] ↔ button[aria-label=\"Folio manager\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:489:7 and WorkbenchSidebar.tsx:504:7 within the declared group at WorkbenchSidebar.tsx:452. 390 CSS px, Document Compact left drawer. Expose both enabled endpoints in the same workbench-rail group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/document-504-520-button-aria-label-fol-button-aria-label-fig:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Folio manager\"] ↔ button[aria-label=\"Figure manager\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:504:7 and WorkbenchSidebar.tsx:520:9 within the declared group at WorkbenchSidebar.tsx:452. 390 CSS px, Document Compact left drawer. Expose both enabled endpoints in the same workbench-rail group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/document-713-753-omnisearch-input-button-aria-label-cle:a",
+    "status": "applicable",
+    "rationale": "Document · #omnisearch-input ↔ button[aria-label=\"Clear search\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:713:15 and WorkbenchSidebar.tsx:753:17 within the declared group at WorkbenchSidebar.tsx:711. 390 CSS px, Document Omnisearch results. Expose both enabled endpoints in the same rail-drawer group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/document-800-800-button-with-name-imp--button-with-name-imp-:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"IMP-001 Draft Stage 3 Folio 1 A4 Document\" ↔ button with name \"IMP-002 Draft Stage 3 Folio 2 A4 Document\" is a Compact separation case anchored to WorkbenchSidebar.tsx:800:27 and WorkbenchSidebar.tsx:791:23. 390 CSS px, Document Omnisearch results. Expose both enabled endpoints in the same rail-drawer group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/deck-668-680-btn-theme-toggle-button-aria-label-clo:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-theme-toggle ↔ button[aria-label=\"Close sidebar\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:668:15 and WorkbenchSidebar.tsx:680:17 within the declared group at WorkbenchSidebar.tsx:667. 390 CSS px, Deck Compact left drawer. Expose both enabled endpoints in the same brand-actions group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/deck-470-489-button-aria-label-dec-button-aria-label-sli:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Deck properties\"] ↔ button[aria-label=\"Slides\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:470:7 and WorkbenchSidebar.tsx:489:7 within the declared group at WorkbenchSidebar.tsx:452. 390 CSS px, Deck Compact left drawer. Expose both enabled endpoints in the same workbench-rail group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/deck-489-504-button-aria-label-sli-button-aria-label-fol:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Slides\"] ↔ button[aria-label=\"Folio manager\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:489:7 and WorkbenchSidebar.tsx:504:7 within the declared group at WorkbenchSidebar.tsx:452. 390 CSS px, Deck Compact left drawer. Expose both enabled endpoints in the same workbench-rail group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/deck-713-753-omnisearch-input-button-aria-label-cle:a",
+    "status": "applicable",
+    "rationale": "Deck · #omnisearch-input ↔ button[aria-label=\"Clear search\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:713:15 and WorkbenchSidebar.tsx:753:17 within the declared group at WorkbenchSidebar.tsx:711. 390 CSS px, Deck Omnisearch results. Expose both enabled endpoints in the same rail-drawer group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/deck-800-800-button-with-name-imp--button-with-name-imp-:a",
+    "status": "applicable",
+    "rationale": "Deck · button with name \"IMP-001 Draft Stage 3 Folio 1 A4 Document\" ↔ button with name \"IMP-002 Draft Stage 3 Folio 2 A4 Document\" is a Compact separation case anchored to WorkbenchSidebar.tsx:800:27 and WorkbenchSidebar.tsx:791:23. 390 CSS px, Deck Omnisearch results. Expose both enabled endpoints in the same rail-drawer group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/document-1102-1182-button-with-name-is-s-button-aria-label-act:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"IS-STD-001 Approved Authoring Governance Guide A4 Document · v1.0.0 Open\" ↔ button[aria-label=\"Actions for Authoring Governance Guide\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:1102:29 and WorkbenchSidebar.tsx:1182:29 within the declared group at WorkbenchSidebar.tsx:1082. 390 CSS px, Document Left Folio manager. Expose both enabled endpoints in the same rail-drawer group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/document-1102-1182-button-with-name-imp--button-aria-label-act:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"IMP-001 Draft Stage 3 Folio 1 A4 Document · v0.3.0\" ↔ button[aria-label=\"Actions for Stage 3 Folio 1\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:1102:29 and WorkbenchSidebar.tsx:1182:29 within the declared group at WorkbenchSidebar.tsx:1082. 390 CSS px, Document Left Folio manager. Expose both enabled endpoints in the same rail-drawer group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/document-1234-1247-role-menuitem-with-na-role-menuitem-with-na:a",
+    "status": "applicable",
+    "rationale": "Document · role=menuitem with name \"Document\" ↔ role=menuitem with name \"Deck\" is a Compact separation case anchored to WorkbenchSidebar.tsx:1234:25 and WorkbenchSidebar.tsx:1247:25 within the declared group at WorkbenchSidebar.tsx:1229. 390 CSS px, Document Sidebar Create folio menu. Expose both enabled endpoints in the same rail-drawer group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/deck-1102-1182-button-with-name-dck--button-aria-label-act:a",
+    "status": "applicable",
+    "rationale": "Deck · button with name \"DCK-004 In Review Q4 Standards Governance Briefing 16:9 Deck · v0.9.0 Open\" ↔ button[aria-label=\"Actions for Q4 Standards Governance Briefing\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:1102:29 and WorkbenchSidebar.tsx:1182:29 within the declared group at WorkbenchSidebar.tsx:1082. 390 CSS px, Deck Left Folio manager. Expose both enabled endpoints in the same rail-drawer group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/deck-1102-1182-button-with-name-is-s-button-aria-label-act:a",
+    "status": "applicable",
+    "rationale": "Deck · button with name \"IS-STD-001 Approved Authoring Governance Guide A4 Document · v1.0.0\" ↔ button[aria-label=\"Actions for Authoring Governance Guide\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:1102:29 and WorkbenchSidebar.tsx:1182:29 within the declared group at WorkbenchSidebar.tsx:1082. 390 CSS px, Deck Left Folio manager. Expose both enabled endpoints in the same rail-drawer group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/deck-1102-1182-button-with-name-imp--button-aria-label-act:a",
+    "status": "applicable",
+    "rationale": "Deck · button with name \"IMP-001 Draft Stage 3 Folio 1 A4 Document · v0.3.0\" ↔ button[aria-label=\"Actions for Stage 3 Folio 1\"] is a Compact separation case anchored to WorkbenchSidebar.tsx:1102:29 and WorkbenchSidebar.tsx:1182:29 within the declared group at WorkbenchSidebar.tsx:1082. 390 CSS px, Deck Left Folio manager. Expose both enabled endpoints in the same rail-drawer group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/deck-1234-1247-role-menuitem-with-na-role-menuitem-with-na:a",
+    "status": "applicable",
+    "rationale": "Deck · role=menuitem with name \"Document\" ↔ role=menuitem with name \"Deck\" is a Compact separation case anchored to WorkbenchSidebar.tsx:1234:25 and WorkbenchSidebar.tsx:1247:25 within the declared group at WorkbenchSidebar.tsx:1229. 390 CSS px, Deck Sidebar Create folio menu. Expose both enabled endpoints in the same rail-drawer group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchRightSidebar/document-220-242-btn-pages-tab-preflig-btn-pages-tab-export:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-pages-tab-preflight ↔ #btn-pages-tab-export is a Compact separation case anchored to WorkbenchRightSidebar.tsx:220:7 and WorkbenchRightSidebar.tsx:242:7 within the declared group at WorkbenchRightSidebar.tsx:219. 390 CSS px, Document Right preview. Expose both enabled endpoints in the same right-workbench-rail group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchRightSidebar/deck-220-242-btn-deck-tab-prefligh-btn-deck-tab-export:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-tab-preflight ↔ #btn-deck-tab-export is a Compact separation case anchored to WorkbenchRightSidebar.tsx:220:7 and WorkbenchRightSidebar.tsx:242:7 within the declared group at WorkbenchRightSidebar.tsx:219. 390 CSS px, Deck Right preview. Expose both enabled endpoints in the same right-workbench-rail group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentOutlineRail/document-198-215-button-with-name-1-sc-button-aria-label-cha:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"1. Scope and Purpose\" ↔ button[aria-label=\"Chapter 1 actions\"] is a Compact separation case anchored to DocumentOutlineRail.tsx:198:19 and DocumentOutlineRail.tsx:215:19 within the declared group at DocumentOutlineRail.tsx:152. 390 CSS px, Document Compact left drawer. Expose both enabled endpoints in the same outline-rail group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PresentationOutlineRail/deck-179-195-button-with-name-1-q4-button-aria-label-sli:a",
+    "status": "applicable",
+    "rationale": "Deck · button with name \"1. Q4 Standards Governance Briefing\" ↔ button[aria-label=\"Slide 1 actions\"] is a Compact separation case anchored to PresentationOutlineRail.tsx:179:21 and PresentationOutlineRail.tsx:195:21 within the declared group at PresentationOutlineRail.tsx:131. 390 CSS px, Deck Compact left drawer. Expose both enabled endpoints in the same slide-outline-rail group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PresentationOutlineRail/deck-179-195-button-with-name-2-pr-button-aria-label-sli:a",
+    "status": "applicable",
+    "rationale": "Deck · button with name \"2. Preflight Compliance Overview\" ↔ button[aria-label=\"Slide 2 actions\"] is a Compact separation case anchored to PresentationOutlineRail.tsx:179:21 and PresentationOutlineRail.tsx:195:21 within the declared group at PresentationOutlineRail.tsx:131. 390 CSS px, Deck Compact left drawer. Expose both enabled endpoints in the same slide-outline-rail group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PresentationOutlineRail/deck-179-195-button-with-name-3-q1-button-aria-label-sli:a",
+    "status": "applicable",
+    "rationale": "Deck · button with name \"3. Q1 Rollout Milestones\" ↔ button[aria-label=\"Slide 3 actions\"] is a Compact separation case anchored to PresentationOutlineRail.tsx:179:21 and PresentationOutlineRail.tsx:195:21 within the declared group at PresentationOutlineRail.tsx:131. 390 CSS px, Deck Compact left drawer. Expose both enabled endpoints in the same slide-outline-rail group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PresentationOutlineRail/source-pair-1:a",
+    "status": "applicable",
+    "rationale": "Deck · current slide row ↔ current slide Actions is a Compact separation case anchored to PresentationOutlineRail.tsx. At 390×844 use populated Slides drawer with row interaction visible. Source host src/components/PresentationOutlineRail.tsx. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentSectionPanels/document-924-931-button-with-name-tabl-button-with-name-figu:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Table\" ↔ button with name \"Figure\" is a Compact separation case anchored to DocumentSectionPanels.tsx:924:9 and DocumentSectionPanels.tsx:931:9 within the declared group at DocumentSectionPanels.tsx:916. 390 CSS px, Document Editor entry. Expose both enabled endpoints in the same prose-editor-panel group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentSectionPanels/document-931-939-button-with-name-figu-button-with-name-call:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Figure\" ↔ button with name \"Callout\" is a Compact separation case anchored to DocumentSectionPanels.tsx:931:9 and DocumentSectionPanels.tsx:939:9 within the declared group at DocumentSectionPanels.tsx:916. 390 CSS px, Document Editor entry. Expose both enabled endpoints in the same prose-editor-panel group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentSectionPanels/document-939-946-button-with-name-call-button-with-name-inse:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Callout\" ↔ button with name \"Insert cross-reference\" is a Compact separation case anchored to DocumentSectionPanels.tsx:939:9 and DocumentSectionPanels.tsx:946:9 within the declared group at DocumentSectionPanels.tsx:916. 390 CSS px, Document Editor entry. Expose both enabled endpoints in the same prose-editor-panel group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentSectionPanels/document-946-960-button-with-name-inse-button-with-name-sign:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Insert cross-reference\" ↔ button with name \"Sign-off\" is a Compact separation case anchored to DocumentSectionPanels.tsx:946:9 and DocumentSectionPanels.tsx:960:9 within the declared group at DocumentSectionPanels.tsx:916. 390 CSS px, Document Editor entry. Expose both enabled endpoints in the same prose-editor-panel group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentSectionPanels/document-1037-1117-btn-slash-trigger-section-textarea:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-slash-trigger ↔ #section-textarea is a Compact separation case anchored to DocumentSectionPanels.tsx:1037:11 and DocumentSectionPanels.tsx:1117:11 within the declared group at DocumentSectionPanels.tsx:970. 390 CSS px, Document Insert Figure options. Expose both enabled endpoints in the same editor-body-wrap group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentExportPanel/document-636-646-btn-press-preview-btn-print-press-pdf:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-press-preview ↔ #btn-print-press-pdf is a Compact separation case anchored to DocumentExportPanel.tsx:636:11 and DocumentExportPanel.tsx:646:11 within the declared group at DocumentExportPanel.tsx:635. 390 CSS px, Document Right export. Expose both enabled endpoints in the same pw-doc-export-panel group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentExportPanel/document-752-760-btn-export-doc-json-btn-export-doc-md:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-export-doc-json ↔ #btn-export-doc-md is a Compact separation case anchored to DocumentExportPanel.tsx:752:11 and DocumentExportPanel.tsx:760:11 within the declared group at DocumentExportPanel.tsx:751. 390 CSS px, Document Right export. Expose both enabled endpoints in the same pw-doc-export-panel group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetInspectDialog/workspace-358-366-button-with-name-copy-button-with-name-rena:a",
+    "status": "applicable",
+    "rationale": "Workspace · button with name \"Copy Markdown\" ↔ button with name \"Rename\" is a Compact separation case anchored to AssetInspectDialog.tsx:358:13 and AssetInspectDialog.tsx:366:13 within the declared group at AssetInspectDialog.tsx:357. 390 CSS px, Workspace Figure Inspect dialog. Expose both enabled endpoints in the same pw-asset-inspect-dialog group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetInspectDialog/workspace-366-377-button-with-name-rena-button-with-name-repl:a",
+    "status": "applicable",
+    "rationale": "Workspace · button with name \"Rename\" ↔ button with name \"Replace figure\" is a Compact separation case anchored to AssetInspectDialog.tsx:366:13 and AssetInspectDialog.tsx:377:13 within the declared group at AssetInspectDialog.tsx:357. 390 CSS px, Workspace Figure Inspect dialog. Expose both enabled endpoints in the same pw-asset-inspect-dialog group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetInspectDialog/workspace-377-385-button-with-name-repl-button-with-name-down:a",
+    "status": "applicable",
+    "rationale": "Workspace · button with name \"Replace figure\" ↔ button with name \"Download figure\" is a Compact separation case anchored to AssetInspectDialog.tsx:377:13 and AssetInspectDialog.tsx:385:13 within the declared group at AssetInspectDialog.tsx:357. 390 CSS px, Workspace Figure Inspect dialog. Expose both enabled endpoints in the same pw-asset-inspect-dialog group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetInspectDialog/workspace-385-393-button-with-name-down-button-with-name-dele:a",
+    "status": "applicable",
+    "rationale": "Workspace · button with name \"Download figure\" ↔ button with name \"Delete\" is a Compact separation case anchored to AssetInspectDialog.tsx:385:13 and AssetInspectDialog.tsx:393:13 within the declared group at AssetInspectDialog.tsx:357. 390 CSS px, Workspace Figure Inspect dialog. Expose both enabled endpoints in the same pw-asset-inspect-dialog group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetInspectDialog/source-pair-1:a",
+    "status": "not-applicable",
+    "rationale": "Document Inspect always places Rename and Replace figure between Copy Markdown and Download figure in the pinned action group at AssetInspectDialog.tsx:357. The catalog has separate rows for the immediate neighbors.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetPickerPopover/document-188-188-btn-asset-picker-kind-btn-asset-picker-kind:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-asset-picker-kind-all ↔ #btn-asset-picker-kind-image is a Compact separation case anchored to AssetPickerPopover.tsx:188:15 and AssetPickerPopover.tsx:174:9. 390 CSS px, Document Insert Figure options. Expose both enabled endpoints in the same pw-asset-picker-popover group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetPickerPopover/document-250-265-btn-asset-picker-view-btn-asset-picker-view:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-asset-picker-view-list ↔ #btn-asset-picker-view-grid is a Compact separation case anchored to AssetPickerPopover.tsx:250:15 and AssetPickerPopover.tsx:265:15 within the declared group at AssetPickerPopover.tsx:245. 390 CSS px, Document Insert Figure options. Expose both enabled endpoints in the same pw-asset-picker-popover group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetPickerPopover/source-pair-1:a",
+    "status": "applicable",
+    "rationale": "Document · List view ↔ Grid view is a Compact separation case anchored to AssetPickerPopover.tsx. At 390×844 use populated Figure picker. Source host src/components/AssetPickerPopover.tsx. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/document-37-49-preview-zoom-out-preview-zoom-slider:a",
+    "status": "applicable",
+    "rationale": "Document · #preview-zoom-out ↔ #preview-zoom-slider is a Compact separation case anchored to PreviewZoomBar.tsx:37:7 and PreviewZoomBar.tsx:49:7 within the declared group at PreviewZoomBar.tsx:36. 390 CSS px, Document Zoom controls open. Expose both enabled endpoints in the same pw-pages-panel-preview group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/document-49-63-preview-zoom-slider-preview-zoom-in:a",
+    "status": "applicable",
+    "rationale": "Document · #preview-zoom-slider ↔ #preview-zoom-in is a Compact separation case anchored to PreviewZoomBar.tsx:49:7 and PreviewZoomBar.tsx:63:7 within the declared group at PreviewZoomBar.tsx:36. 390 CSS px, Document Zoom controls open. Expose both enabled endpoints in the same pw-pages-panel-preview group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/document-63-75-preview-zoom-in-preview-zoom-reset:a",
+    "status": "applicable",
+    "rationale": "Document · #preview-zoom-in ↔ #preview-zoom-reset is a Compact separation case anchored to PreviewZoomBar.tsx:63:7 and PreviewZoomBar.tsx:75:7 within the declared group at PreviewZoomBar.tsx:36. 390 CSS px, Document Zoom controls open. Expose both enabled endpoints in the same pw-pages-panel-preview group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/deck-37-49-deck-preview-zoom-out-deck-preview-zoom-sli:a",
+    "status": "applicable",
+    "rationale": "Deck · #deck-preview-zoom-out ↔ #deck-preview-zoom-slider is a Compact separation case anchored to PreviewZoomBar.tsx:37:7 and PreviewZoomBar.tsx:49:7 within the declared group at PreviewZoomBar.tsx:36. 390 CSS px, Deck Zoom controls open. Expose both enabled endpoints in the same pw-deck-panel-preview group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/deck-49-63-deck-preview-zoom-sli-deck-preview-zoom-in:a",
+    "status": "applicable",
+    "rationale": "Deck · #deck-preview-zoom-slider ↔ #deck-preview-zoom-in is a Compact separation case anchored to PreviewZoomBar.tsx:49:7 and PreviewZoomBar.tsx:63:7 within the declared group at PreviewZoomBar.tsx:36. 390 CSS px, Deck Zoom controls open. Expose both enabled endpoints in the same pw-deck-panel-preview group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/deck-63-75-deck-preview-zoom-in-deck-preview-zoom-res:a",
+    "status": "applicable",
+    "rationale": "Deck · #deck-preview-zoom-in ↔ #deck-preview-zoom-reset is a Compact separation case anchored to PreviewZoomBar.tsx:63:7 and PreviewZoomBar.tsx:75:7 within the declared group at PreviewZoomBar.tsx:36. 390 CSS px, Deck Zoom controls open. Expose both enabled endpoints in the same pw-deck-panel-preview group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/source-pair-1:a",
+    "status": "applicable",
+    "rationale": "Document · Zoom out preview ↔ Preview zoom slider is a Compact separation case anchored to PreviewZoomBar.tsx. At 390×844 use Preview zoom row expanded. Source host src/components/PreviewZoomBar.tsx. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/source-pair-2:a",
+    "status": "applicable",
+    "rationale": "Deck · Preview zoom slider ↔ Zoom in preview is a Compact separation case anchored to PreviewZoomBar.tsx. At 390×844 use Preview zoom row expanded. Source host src/components/PreviewZoomBar.tsx. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/EditorSidebarChrome/baseline-42-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-compact-left-drawer ↔ #btn-compact-back is a Compact separation case anchored to EditorSidebarChrome.tsx:42. Compact Document at 390×844 unless a named boundary overrides it. Expose compact editor header, active drawer trigger and Back. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/EditorSidebarChrome/baseline-42-deck-1:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-compact-left-drawer ↔ #btn-compact-back is a Compact separation case anchored to EditorSidebarChrome.tsx:42. Compact Deck at 390×844 unless a named boundary overrides it. Expose compact editor header, active drawer trigger and Back. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/EditorSidebarChrome/baseline-83-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-compact-preview ↔ #btn-compact-export is a Compact separation case anchored to EditorSidebarChrome.tsx:83. Compact Document at 390×844 unless a named boundary overrides it. Expose compact editor header, actual Preview and Export actions. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/EditorSidebarChrome/baseline-83-deck-1:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-compact-preview ↔ #btn-compact-export is a Compact separation case anchored to EditorSidebarChrome.tsx:83. Compact Deck at 390×844 unless a named boundary overrides it. Expose compact editor header, actual Preview and Export actions. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLaunchpadHeader/baseline-313-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-backup-json ↔ #btn-theme-toggle is a Compact separation case anchored to WorkspaceLaunchpadHeader.tsx:313. Compact Workspace at 390×844 unless a named boundary overrides it. Expose expanded Launchpad, real positioned actions at the backup/theme mirror sites. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLaunchpadHeader/baseline-355-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-new-document-top ↔ #btn-import-file is a Compact separation case anchored to WorkspaceLaunchpadHeader.tsx:355. Compact Workspace at 390×844 unless a named boundary overrides it. Expose expanded Launchpad at 359/360 px, real CTA targets rather than invisible FLIP replicas. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLaunchpadHeader/baseline-428-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-new-document-top ↔ #btn-import-file is a Compact separation case anchored to WorkspaceLaunchpadHeader.tsx:428. Compact Workspace at 390×844 unless a named boundary overrides it. Expose sticky Topbar at 480 CSS px where both real actions are exposed. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLaunchpadHeader/baseline-428-workspace-2:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-new-document-top ↔ #btn-theme-toggle is a Compact separation case anchored to WorkspaceLaunchpadHeader.tsx:428. Compact Workspace at 390×844 unless a named boundary overrides it. Expose sticky Topbar at 479 CSS px after Import leaves the compact action path. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceHome/baseline-732-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-home-tab-documents ↔ #btn-home-tab-assets is a Compact separation case anchored to WorkspaceHome.tsx:732. Compact Workspace at 390×844 unless a named boundary overrides it. Expose Workspace Tabs above the populated library. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLibraryToolbar/baseline-85-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · #filter-format-trigger ↔ #filter-status-trigger is a Compact separation case anchored to WorkspaceLibraryToolbar.tsx:85. Compact Workspace at 390×844 unless a named boundary overrides it. Expose Folios Filters with populated library. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLibraryToolbar/baseline-85-workspace-2:a",
+    "status": "applicable",
+    "rationale": "Workspace · #filter-status-trigger ↔ #sort-library-trigger is a Compact separation case anchored to WorkspaceLibraryToolbar.tsx:85. Compact Workspace at 390×844 unless a named boundary overrides it. Expose Folios Filters with populated library. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLibraryTable/baseline-96-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · Open ↔ Duplicate is a Compact separation case anchored to WorkspaceLibraryTable.tsx:96. Compact Workspace at 390×844 unless a named boundary overrides it. Expose single selection action strip. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLibraryTable/baseline-96-workspace-2:a",
+    "status": "applicable",
+    "rationale": "Workspace · Duplicate ↔ Delete is a Compact separation case anchored to WorkspaceLibraryTable.tsx:96. Compact Workspace at 390×844 unless a named boundary overrides it. Expose two selected folios. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceLibraryTable/baseline-96-workspace-3:a",
+    "status": "applicable",
+    "rationale": "Workspace · Delete ↔ Clear is a Compact separation case anchored to WorkspaceLibraryTable.tsx:96. Compact Workspace at 390×844 unless a named boundary overrides it. Expose single selection, use 320 CSS px to expose potential wrap. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/baseline-549-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · Save ↔ Cancel is a Compact separation case anchored to WorkspaceAssetsView.tsx:549. Compact Workspace at 390×844 unless a named boundary overrides it. Expose inline Rename for synthetic Figure in List. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/baseline-624-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-home-assets-filter-all ↔ #btn-home-assets-filter-used is a Compact separation case anchored to WorkspaceAssetsView.tsx:624. Compact Workspace at 390×844 unless a named boundary overrides it. Expose Figures filter strip. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/baseline-629-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-home-assets-filter-unused ↔ #btn-home-assets-filter-issues is a Compact separation case anchored to WorkspaceAssetsView.tsx:629. Compact Workspace at 390×844 unless a named boundary overrides it. Expose Figures filter strip with mixed usage. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/baseline-667-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-home-assets-view-list ↔ #btn-home-assets-view-grid is a Compact separation case anchored to WorkspaceAssetsView.tsx:667. Compact Workspace at 390×844 unless a named boundary overrides it. Expose Figures toolbar with populated assets. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/baseline-732-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-home-assets-delete-selected ↔ Clear is a Compact separation case anchored to WorkspaceAssetsView.tsx:732. Compact Workspace at 390×844 unless a named boundary overrides it. Expose selected synthetic Figure action strip. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/baseline-912-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · Inspect <fixture Figure> ↔ Rename <fixture Figure> is a Compact separation case anchored to WorkspaceAssetsView.tsx:912. Compact Workspace at 390×844 unless a named boundary overrides it. Expose Grid card hover/focus actions. Bind both names to the same synthetic Figure. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkspaceAssetsView/baseline-1110-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · Inspect <fixture Figure> ↔ Rename <fixture Figure> is a Compact separation case anchored to WorkspaceAssetsView.tsx:1110. Compact Workspace at 390×844 unless a named boundary overrides it. Expose List row hover/focus actions. Bind both names to the same synthetic Figure. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentAssetsPanel/baseline-677-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-assets-filter-all ↔ #btn-assets-filter-unused is a Compact separation case anchored to DocumentAssetsPanel.tsx:677. Compact Document at 390×844 unless a named boundary overrides it. Expose inline filter mode where both buttons are present; map CompactSelect option adjacency separately if the container collapses. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentAssetsPanel/baseline-756-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-assets-view-list ↔ #btn-assets-view-grid is a Compact separation case anchored to DocumentAssetsPanel.tsx:756. Compact Document at 390×844 unless a named boundary overrides it. Expose inline Figures view toggle where both buttons are exposed. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentAssetsPanel/baseline-938-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-assets-delete-selected ↔ Clear is a Compact separation case anchored to DocumentAssetsPanel.tsx:938. Compact Document at 390×844 unless a named boundary overrides it. Expose selected Figure strip with two assets. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentAssetsPanel/baseline-1056-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · Save ↔ Cancel is a Compact separation case anchored to DocumentAssetsPanel.tsx:1056. Compact Document at 390×844 unless a named boundary overrides it. Expose inline Figure Rename. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentAssetsPanel/baseline-1224-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · Insert <fixture Figure> at cursor ↔ Actions for <fixture Figure> is a Compact separation case anchored to DocumentAssetsPanel.tsx:1224. Compact Document at 390×844 unless a named boundary overrides it. Expose grid Figure action strip. Bind both names to the same synthetic Figure. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentAssetsPanel/baseline-1407-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · Insert <fixture Figure> at cursor ↔ Actions for <fixture Figure> is a Compact separation case anchored to DocumentAssetsPanel.tsx:1407. Compact Document at 390×844 unless a named boundary overrides it. Expose list Figure row action strip. Bind both names to the same synthetic Figure. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/baseline-434-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · Search workspace ↔ Document properties or Deck properties is a Compact separation case anchored to WorkbenchSidebar.tsx:452. Compact Document at 390×844 unless a named boundary overrides it. Expose compact side rail. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/baseline-434-deck-1:a",
+    "status": "applicable",
+    "rationale": "Deck · Search workspace ↔ Document properties or Deck properties is a Compact separation case anchored to WorkbenchSidebar.tsx:452. Compact Deck at 390×844 unless a named boundary overrides it. Expose compact side rail. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/baseline-649-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-theme-toggle ↔ Close sidebar is a Compact separation case anchored to WorkbenchSidebar.tsx:667. Compact Document at 390×844 unless a named boundary overrides it. Expose compact brand actions; use Close rather than desktop-only pin affordance. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/baseline-649-deck-1:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-theme-toggle ↔ Close sidebar is a Compact separation case anchored to WorkbenchSidebar.tsx:667. Compact Deck at 390×844 unless a named boundary overrides it. Expose compact brand actions; use Close rather than desktop-only pin affordance. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/baseline-994-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-folios-duplicate-selected ↔ #btn-folios-delete-selected is a Compact separation case anchored to WorkbenchSidebar.tsx:1013. Compact Document at 390×844 unless a named boundary overrides it. Expose Folio manager with two selected folios. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchSidebar/baseline-994-deck-1:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-folios-duplicate-selected ↔ #btn-folios-delete-selected is a Compact separation case anchored to WorkbenchSidebar.tsx:1013. Compact Deck at 390×844 unless a named boundary overrides it. Expose Folio manager with two selected folios. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchRightSidebar/baseline-219-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-pages-tab-preflight ↔ #btn-pages-tab-export is a Compact separation case anchored to WorkbenchRightSidebar.tsx:219. Compact Document at 390×844 unless a named boundary overrides it. Expose right compact drawer footer. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchRightSidebar/baseline-219-deck-2:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-tab-preflight ↔ #btn-deck-tab-export is a Compact separation case anchored to WorkbenchRightSidebar.tsx:219. Compact Deck at 390×844 unless a named boundary overrides it. Expose right compact drawer footer. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchRightSidebar/baseline-353-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #right-panel-actions · compact Close versus desktop Pin applies as a source branch check. The compact branch mounts Close and its alternate mounts Pin. Use the 1023/1024 host boundary to confirm reachability per branch and carry the omitted simultaneous pair to Owner review.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/WorkbenchRightSidebar/baseline-353-deck-1:a",
+    "status": "applicable",
+    "rationale": "Deck · #right-panel-actions · compact Close versus desktop Pin applies as a source branch check. The compact branch mounts Close and its alternate mounts Pin. Use the 1023/1024 host boundary to confirm reachability per branch and carry the omitted simultaneous pair to Owner review.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentOutlineRail/baseline-120-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · Cover ↔ Distribution List is a Compact separation case anchored to DocumentOutlineRail.tsx:120. Compact Document at 390×844 unless a named boundary overrides it. Expose Front sections list. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentOutlineRail/baseline-145-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · Chapter 1 ↔ Chapter 2 is a Compact separation case anchored to DocumentOutlineRail.tsx:145. Compact Document at 390×844 unless a named boundary overrides it. Expose populated Chapters section. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentOutlineRail/baseline-253-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · Revision History ↔ Back Page is a Compact separation case anchored to DocumentOutlineRail.tsx:253. Compact Document at 390×844 unless a named boundary overrides it. Expose Back sections list with both entries. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PresentationOutlineRail/baseline-125-deck-1:a",
+    "status": "applicable",
+    "rationale": "Deck · Slide 1 row ↔ Slide 2 row is a Compact separation case anchored to PresentationOutlineRail.tsx:125. Compact Deck at 390×844 unless a named boundary overrides it. Expose Slides drawer, two slides in the same layout group. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentSectionPanels/baseline-919-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · Table ↔ Figure is a Compact separation case anchored to DocumentSectionPanels.tsx:919. Compact Document at 390×844 unless a named boundary overrides it. Expose prose canvas Insert document blocks. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentSectionPanels/baseline-919-document-2:a",
+    "status": "applicable",
+    "rationale": "Document · Figure ↔ Callout is a Compact separation case anchored to DocumentSectionPanels.tsx:919. Compact Document at 390×844 unless a named boundary overrides it. Expose prose canvas Insert document blocks. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentSectionPanels/baseline-919-document-3:a",
+    "status": "applicable",
+    "rationale": "Document · Callout ↔ Cross-ref is a Compact separation case anchored to DocumentSectionPanels.tsx:919. Compact Document at 390×844 unless a named boundary overrides it. Expose prose canvas with at least one labeled cross-reference target. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentSectionPanels/baseline-919-document-4:a",
+    "status": "applicable",
+    "rationale": "Document · Cross-ref ↔ Sign-off is a Compact separation case anchored to DocumentSectionPanels.tsx:919. Compact Document at 390×844 unless a named boundary overrides it. Expose prose canvas with an enabled cross-reference target. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentExportPanel/baseline-458-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · All sections ↔ Section only is a Compact separation case anchored to DocumentExportPanel.tsx:458. Compact Document at 390×844 unless a named boundary overrides it. Expose open compact Export scope listbox. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentExportPanel/baseline-635-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-press-preview ↔ #btn-print-press-pdf is a Compact separation case anchored to DocumentExportPanel.tsx:635. Compact Document at 390×844 unless a named boundary overrides it. Expose Approved-only clean scope with both actions enabled. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentExportPanel/baseline-679-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · Prev ↔ Next is a Compact separation case anchored to DocumentExportPanel.tsx:679. Compact Document at 390×844 unless a named boundary overrides it. Expose Press preview with at least three pages and page 2 selected. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/DocumentExportPanel/baseline-751-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-export-doc-json ↔ #btn-export-doc-md is a Compact separation case anchored to DocumentExportPanel.tsx:751. Compact Document at 390×844 unless a named boundary overrides it. Expose Export footer with both download controls. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetInspectDialog/baseline-217-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · Jump to first fixture usage ↔ Jump to second fixture usage is a Compact separation case anchored to AssetInspectDialog.tsx:254. Compact Document at 390×844 unless a named boundary overrides it. Expose Inspect on asset used in two document sections. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetInspectDialog/baseline-320-workspace-1:a",
+    "status": "applicable",
+    "rationale": "Workspace · Copy Markdown ↔ Rename is a Compact separation case anchored to AssetInspectDialog.tsx:357. Compact Workspace at 390×844 unless a named boundary overrides it. Expose Inspect action footer. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetInspectDialog/baseline-320-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · Copy Markdown ↔ Rename is a Compact separation case anchored to AssetInspectDialog.tsx:357. Compact Document at 390×844 unless a named boundary overrides it. Expose Inspect action footer. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetInspectDialog/baseline-320-workspace-2:a",
+    "status": "applicable",
+    "rationale": "Workspace · Rename ↔ Replace figure is a Compact separation case anchored to AssetInspectDialog.tsx:357. Compact Workspace at 390×844 unless a named boundary overrides it. Expose Inspect action footer. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetInspectDialog/baseline-320-document-2:a",
+    "status": "applicable",
+    "rationale": "Document · Rename ↔ Replace figure is a Compact separation case anchored to AssetInspectDialog.tsx:357. Compact Document at 390×844 unless a named boundary overrides it. Expose Inspect action footer. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetInspectDialog/baseline-320-workspace-3:a",
+    "status": "applicable",
+    "rationale": "Workspace · Replace figure ↔ Download figure is a Compact separation case anchored to AssetInspectDialog.tsx:357. Compact Workspace at 390×844 unless a named boundary overrides it. Expose Inspect action footer. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetInspectDialog/baseline-320-document-3:a",
+    "status": "applicable",
+    "rationale": "Document · Replace figure ↔ Download figure is a Compact separation case anchored to AssetInspectDialog.tsx:357. Compact Document at 390×844 unless a named boundary overrides it. Expose Inspect action footer. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetPickerPopover/baseline-177-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-asset-picker-kind-image ↔ #btn-asset-picker-kind-vector is a Compact separation case anchored to AssetPickerPopover.tsx:177. Compact Document at 390×844 unless a named boundary overrides it. Expose Figure picker kind controls. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetPickerPopover/baseline-248-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-asset-picker-view-list ↔ #btn-asset-picker-view-grid is a Compact separation case anchored to AssetPickerPopover.tsx:248. Compact Document at 390×844 unless a named boundary overrides it. Expose populated Figure picker toolbar. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/AssetPickerPopover/baseline-305-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · First fixture Figure option ↔ Second fixture Figure option is a Compact separation case anchored to AssetPickerPopover.tsx:305. Compact Document at 390×844 unless a named boundary overrides it. Expose List and Grid with two matched figures; layout changes orientation. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/baseline-36-document-1:a",
+    "status": "applicable",
+    "rationale": "Document · Zoom out preview ↔ Preview zoom slider is a Compact separation case anchored to PreviewZoomBar.tsx:36. Compact Document at 390×844 unless a named boundary overrides it. Expose expanded zoom row, intermediate zoom. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/baseline-36-deck-1:a",
+    "status": "applicable",
+    "rationale": "Deck · Zoom out preview ↔ Preview zoom slider is a Compact separation case anchored to PreviewZoomBar.tsx:36. Compact Deck at 390×844 unless a named boundary overrides it. Expose expanded zoom row, intermediate zoom. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/baseline-36-document-2:a",
+    "status": "applicable",
+    "rationale": "Document · Preview zoom slider ↔ Zoom in preview is a Compact separation case anchored to PreviewZoomBar.tsx:36. Compact Document at 390×844 unless a named boundary overrides it. Expose expanded zoom row, intermediate zoom. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/baseline-36-deck-2:a",
+    "status": "applicable",
+    "rationale": "Deck · Preview zoom slider ↔ Zoom in preview is a Compact separation case anchored to PreviewZoomBar.tsx:36. Compact Deck at 390×844 unless a named boundary overrides it. Expose expanded zoom row, intermediate zoom. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/baseline-36-document-3:a",
+    "status": "applicable",
+    "rationale": "Document · Zoom in preview ↔ Reset zoom to Fit is a Compact separation case anchored to PreviewZoomBar.tsx:36. Compact Document at 390×844 unless a named boundary overrides it. Expose expanded zoom row, intermediate zoom. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  },
+  {
+    "rowId": "R01-F13/PreviewZoomBar/baseline-36-deck-3:a",
+    "status": "applicable",
+    "rationale": "Deck · Zoom in preview ↔ Reset zoom to Fit is a Compact separation case anchored to PreviewZoomBar.tsx:36. Compact Deck at 390×844 unless a named boundary overrides it. Expose expanded zoom row, intermediate zoom. Compare the two enabled hit bounds on their displayed axis against 12 CSS px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:11Z"
+  }
+]

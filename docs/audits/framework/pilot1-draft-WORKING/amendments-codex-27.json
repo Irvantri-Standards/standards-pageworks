@@ -1,0 +1,989 @@
+[
+  {
+    "rowId": "R01-F01/gap:a",
+    "status": "applicable",
+    "rationale": "WorkbenchSidebar renders the Omnisearch result list in both editors. Its row gap needs computed CSS because the historical spacing utilities could be present in JSX with no generated effect.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F01/padding:a",
+    "status": "applicable",
+    "rationale": "WorkbenchPreflightPanel and WorkbenchSidebar render separate populated lists. Check each host's padding independently so a working result row cannot conceal missing insets in the other list.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F02/hero-create:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLaunchpadHeader positions Create folio against the measured search span. Capture the settled expanded endpoint and compare the left and right bounds at the compact reflow floor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F02/hero-import:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLaunchpadHeader positions Import separately from Create. Compare its real hit bounds with the search span after the expanded hero settles.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F02/hero-overflow:a",
+    "status": "applicable",
+    "rationale": "The expanded Launchpad spans the Workspace shell. Compare scrollWidth and clientWidth for the document and #main-workspace at 320 px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F02/sticky-native-text:a",
+    "status": "applicable",
+    "rationale": "The sticky FLIP layer places the real #library-search input in a narrower field. Inspect the input text viewport and clipping ancestors with the actual placeholder.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F02/sticky-pointer:a",
+    "status": "applicable",
+    "rationale": "The sticky field crosses the positioned Launchpad layer. Check elementFromPoint and pointer focus on the live search input at the compact width.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F02/sticky-tab:a",
+    "status": "applicable",
+    "rationale": "Keyboard entry uses the same real search input as the sticky field, but another topbar control may precede it. Trace actual Tab focus and verify a synthetic query can be entered.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F02/selection-open:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryTable shows Open for a single selection. Seed one selected folio and compare its button bounds to the wrapping strip.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F02/selection-duplicate:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryTable exposes Duplicate on selected targets. Load synthetic selections and compare the full hit bounds after the strip wraps.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F02/selection-delete:a",
+    "status": "applicable",
+    "rationale": "The Workspace selection strip offers Delete alongside Duplicate and Clear. Inspect its bounds without invoking the destructive action.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F02/selection-clear:a",
+    "status": "applicable",
+    "rationale": "The Workspace strip's Clear action follows Delete. At 320 px also check the wrapped-line branch and compare the control to its own row bounds.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F02/row-containment:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryTable has a separate Actions column. Compare the Actions hit box with the body cell and the matching header's content width. The catalog's D03 5.1.2 citation covers size; use the retained F02 baseline for containment.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F02/row-target:a",
+    "status": "applicable",
+    "rationale": "The table row's Actions trigger is a separate compact target from the selection strip. Check actual hit bounds and pointer target at the narrow width.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F03/gutter:a",
+    "status": "applicable",
+    "rationale": "DocumentSectionPanels mounts #btn-slash-trigger in the prose editor body. Compare the actual pointer target with #writing-surface and clipping ancestors below 640 px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F04/cover-inset:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel and the writing canvas produce separate horizontal insets. Preserve the F04 local inset comparison; D03 5.3.3 specifically addresses Compact table reflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F04/revision-summary:a",
+    "status": "applicable",
+    "rationale": "DocumentStructuredPanels renders the Revision History summary header and representative row text. Preserve the F04 desktop readability check and use D03 5.3.3 for the separate Compact reflow case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F04/revision-approver:a",
+    "status": "applicable",
+    "rationale": "The Approver column carries different content from Summary of changes. Compare its heading and populated value; source the desktop readability comparison to the historical F04 baseline.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F04/revision-add:a",
+    "status": "applicable",
+    "rationale": "The revision action follows the Revision History rows. Measure last-row-to-action gap using the F04 panel-spacing baseline; D03 5.3.3 covers the distinct Compact reflow case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F04/distribution-add:a",
+    "status": "applicable",
+    "rationale": "Distribution List exposes Add recipient below populated rows. Measure that last-row gap using the F04 panel-spacing baseline; keep table reflow evidence separate.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F04/revision-reflow:a",
+    "status": "applicable",
+    "rationale": "Revision History's compact representation must keep its labels and actions available. Compare complete entries across 767/768 px using the same synthetic revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F04/distribution-reflow:a",
+    "status": "applicable",
+    "rationale": "Distribution List has its own compact recipient-card state. Use one populated recipient and compare the reading and action order across the breakpoint.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F05/deprecated:a",
+    "status": "applicable",
+    "rationale": "Workspace uses CustomSelect for the status filter. Exercise the final Deprecated option at the end of its scroll range using D03 5.2.5 for listbox selection; 5.2.6 is a text-input clause.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F06/workspace:a",
+    "status": "applicable",
+    "rationale": "The App storage banner and Workspace share a viewport flex layout. In the low-storage fixture, check reachability of the last Workspace content and bottom status.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F06/document:a",
+    "status": "applicable",
+    "rationale": "The same App alert changes the Document shell height. Check both workbench footers in the same profile and synthetic storage failure state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F06/deck:a",
+    "status": "applicable",
+    "rationale": "The Deck editor has separate center and rail content under the same App alert. Check reachability of its own bottom controls and persistent status.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F07/document-previous:a",
+    "status": "applicable",
+    "rationale": "A4PreviewPane mounts Previous page in compact Preview. Use a middle page to enable the control during measurement.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F07/document-next:a",
+    "status": "applicable",
+    "rationale": "A4PreviewPane mounts Next page separately. Use a middle page and record its hit box independently of Previous.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F07/document-counter:a",
+    "status": "applicable",
+    "rationale": "A4PreviewPane shows current and total page count inline. Retain the F07 clipping regression for complete text; B04 5.1.4 governs the neighboring interactive targets.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F07/deck-previous:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor mounts Previous slide in its compact Preview. Seed multiple slides and use a middle slide so Previous is active.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F07/deck-next:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor has its own Next slide control. Use a middle slide and record its hit box against the compact floor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F07/deck-counter:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor exposes current and total slide count. Retain the F07 text clipping check; B04 5.1.4 applies to interactive targets beside it.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F08/figure-overlap:a",
+    "status": "applicable",
+    "rationale": "DocumentAssetsPanel overlays Figure row actions over the label area. Expose hover and keyboard focus separately and compare the ID and action rectangles.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F08/figure-probe:a",
+    "status": "applicable",
+    "rationale": "DocumentAssetsPanel uses a width probe for the expanded action group. Compare the measured probe with the live buttons and menu minimum widths.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F08/folio-overlap:a",
+    "status": "applicable",
+    "rationale": "WorkbenchSidebar renders per-Folio Actions beside StatusBadge. Check both editor hosts because action placement and badge visibility need simultaneous evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F09/dark-border:a",
+    "status": "applicable",
+    "rationale": "The expanded Launchpad uses a themed outline on Import folio. Sample its actual Dark border and immediate backdrop after the expanded transition settles.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F10/label-title:a",
+    "status": "applicable",
+    "rationale": "Deck metadata Title is rendered in PresentationEditor. Compare its visible label with the associated field and computed accessible name.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F10/label-identifier:a",
+    "status": "applicable",
+    "rationale": "Deck metadata Identifier is a distinct field with an internal code value. Check its own association and visible wording.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F10/label-owner:a",
+    "status": "applicable",
+    "rationale": "Deck metadata Owner is independently editable. Verify the visible owner label names the correct control in the accessibility tree.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F10/label-version:a",
+    "status": "applicable",
+    "rationale": "Deck metadata Version is independently editable. Verify the label names the version field even when a placeholder is present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F10/label-date:a",
+    "status": "applicable",
+    "rationale": "Deck settings shows Issue date as a separate date input. Inspect the label association for the native field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F10/label-attribution:a",
+    "status": "applicable",
+    "rationale": "The selected slide edit surface contains Footer attribution. Check its own label association after opening a supported slide layout.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F10/label-body:a",
+    "status": "applicable",
+    "rationale": "The selected slide edit surface contains Body. Check its visible label and associated textarea independently of headline and notes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F10/label-notes:a",
+    "status": "applicable",
+    "rationale": "The selected slide edit surface contains Speaker notes. Open the notes field and verify the exact label relationship.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F10/rename-workspace:a",
+    "status": "applicable",
+    "rationale": "The Workspace Figures list has an inline Rename input. Start rename with a local synthetic figure and inspect the focused input indicator.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F10/rename-document:a",
+    "status": "applicable",
+    "rationale": "DocumentAssetsPanel has its own inline Rename input. Capture the focus indicator through that panel's action rather than borrowing Workspace evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/document-left-width:a",
+    "status": "applicable",
+    "rationale": "Document mounts WorkbenchSidebar for outline and Figures. Compare expanded and collapsed rail widths using the same Document and viewport.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/document-left-divider:a",
+    "status": "applicable",
+    "rationale": "Document workbench left chrome owns its own divider. Follow outline and Figures tab switches to check its continuity.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/document-right-width:a",
+    "status": "applicable",
+    "rationale": "Document mounts WorkbenchRightSidebar for Preview, Preflight and Export. Compare both widths in the Document host.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/document-right-divider:a",
+    "status": "applicable",
+    "rationale": "The Document right divider lies at the canvas-panel edge. Compare it across visible right-rail tab states.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/document-left-footer:a",
+    "status": "applicable",
+    "rationale": "DocumentOutlineRail renders Updated beneath the outline. Start there, then check the other live left tabs for equivalent footer presence and position with the body scrolled.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/document-right-footer:a",
+    "status": "applicable",
+    "rationale": "The Document right shell owns persistent status. Swap Preview, Preflight and Export and record each placement.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/document-primary-cta:a",
+    "status": "applicable",
+    "rationale": "DocumentOutlineRail owns Add section in the Outline. Use enough synthetic sections to scroll the list independently of the action.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/deck-left-width:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor mounts WorkbenchSidebar with Slides. Compare both widths while holding the Deck host and viewport constant.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/deck-left-divider:a",
+    "status": "applicable",
+    "rationale": "The Deck left workbench uses its own panel configuration. Compare divider continuity between Slides and other reachable left states.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/deck-right-width:a",
+    "status": "applicable",
+    "rationale": "Deck WorkbenchRightSidebar holds the 16:9 Preview, Preflight and Export. Measure its open and collapsed widths with the same slide.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/deck-right-divider:a",
+    "status": "applicable",
+    "rationale": "The Deck right divider is at the boundary of the slide workbench. Trace visibility and alignment as the active tab changes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/deck-left-footer:a",
+    "status": "applicable",
+    "rationale": "PresentationOutlineRail renders Updated beneath the slide list. Start there, then check other left tabs for equivalent footer presence and position.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/deck-right-footer:a",
+    "status": "applicable",
+    "rationale": "The Deck right sidebar owns folio status independent of the active slide. Check position in Preview, Preflight and Export.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F11/deck-primary-cta:a",
+    "status": "applicable",
+    "rationale": "PresentationOutlineRail owns Add slide. Use a populated Deck that requires scrolling to verify whether the action stays at the intended edge.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F15/shortcut:a",
+    "status": "applicable",
+    "rationale": "WorkbenchSidebar exposes Omnisearch through a keyboard shortcut. Compare macOS and Windows/Linux hints using actual host keyboard mapping.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F15/format:a",
+    "status": "applicable",
+    "rationale": "Workspace and editor UI expose Document and Deck as compact labels. Compare visible terms without treating legacy persisted format values as UI copy.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F15/section-groups:a",
+    "status": "applicable",
+    "rationale": "DocumentOutlineRail renders front and back section group headers. Inspect their compact labels with both groups populated.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F15/compact-metadata:a",
+    "status": "applicable",
+    "rationale": "EditorSidebarChrome displays the identity action for each format. Check the visible Cover and Deck settings wording on their respective hosts.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F15/clauses:a",
+    "status": "applicable",
+    "rationale": "Document insertion controls expose Clauses & tables. Inspect the reachable surfaced label for sentence case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F15/insert-table:a",
+    "status": "applicable",
+    "rationale": "The prose insert flow exposes the Table action and its insertion label. Inspect the actual rendered entry under the sentence-case glossary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F15/open-export:a",
+    "status": "applicable",
+    "rationale": "Export is reachable in compact editor chrome. Check the action label or accessible name in the branch that opens the right drawer.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F15/xref:a",
+    "status": "applicable",
+    "rationale": "The Document insert flow exposes cross-reference insertion both in toolbar and prose actions. Compare the expanded named branch to the Glossary term.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F15/landscape:a",
+    "status": "applicable",
+    "rationale": "The table insert flow offers the landscape type. Inspect the displayed label separately from the Markdown syntax written into the section.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-F15/import-tooltip:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLaunchpadHeader defines the Import action's title independently from its button text. Capture the rendered tooltip or title and compare with the Glossary's controlled wording.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O01/preview-margin:a",
+    "status": "applicable",
+    "rationale": "A4PreviewPane places the #pages-rail content inside a scroll region. Preserve the original left/right margin comparison for the same sheet layout with and without a scrollbar.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O01/right-edges:a",
+    "status": "applicable",
+    "rationale": "The right sidebar header, tab strip and persistent footer align across a body with its own scrolling edge. Measure the visible edges in the same open host.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O01/canvas-width:a",
+    "status": "applicable",
+    "rationale": "Document and Deck each mount #writing-surface. Match viewport and rail expansion before comparing the two usable widths.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O01/figures-jump:a",
+    "status": "applicable",
+    "rationale": "DocumentAssetsPanel includes a scrollable body with overlay controls. Add safe figures until scroll starts and track the same control's x-coordinate.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O01/workspace-preview:a",
+    "status": "applicable",
+    "rationale": "WorkspacePreviewRail has an independent inset and scrollbar host. Measure both content edges under a selected folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O02/brand:a",
+    "status": "applicable",
+    "rationale": "WorkbenchSidebar renders #brand-pin in its noncompact branch. Use the open desktop panel for the right-edge comparison.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O02/search:a",
+    "status": "applicable",
+    "rationale": "The Omnisearch field spans the sidebar header while outline rows are in a separate body. Compare the two edges in the same rail width.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O02/add:a",
+    "status": "applicable",
+    "rationale": "The Add section action and outline rows share the Document rail but occupy different layout containers. Compare their matching outer bounds.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O02/outline:a",
+    "status": "applicable",
+    "rationale": "The selected Outline row and its Actions control have different hit boxes. Compare their right edges during the active row state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O02/doc-mode:a",
+    "status": "applicable",
+    "rationale": "A4PreviewPane renders the Document view-mode selector. Compare the same control group across Single, Scroll and Grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O02/deck-mode:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor renders the Deck view-mode selector independently. Track the same control group across the three modes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O02/zoom:a",
+    "status": "applicable",
+    "rationale": "PreviewZoomBar is shared by Document and Deck and expands into its own row. Compare both hosts to their surrounding chrome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O03/skip:a",
+    "status": "applicable",
+    "rationale": "Both editor shells expose a skip action and #writing-surface. Trace real Tab and activation to verify the writing surface receives focus.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O03/rhythm:a",
+    "status": "applicable",
+    "rationale": "Both editors render title context and options at the canvas top. Match the compact or desktop state before comparing the spacing and affordance.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O03/label:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel and Deck metadata use independent field patterns. Compare the reported label variants using populated fields.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O03/input-radius:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor renders headline, attribution, body and notes through distinct inputs. Record their computed radii for the same slide.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O03/input-border:a",
+    "status": "applicable",
+    "rationale": "The four named Deck controls use distinct JSX and may vary by focus. Compare their unfocused and focused border family under the same theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O03/input-fill:a",
+    "status": "applicable",
+    "rationale": "The named Deck fields use theme-dependent fills. Compare computed backgrounds at matched interaction state in Light and Dark.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O03/drawer:a",
+    "status": "applicable",
+    "rationale": "Both editors mount the compact drawer using their right sidebar host. Record actual and maximum width at both named viewports.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O03/fix:a",
+    "status": "applicable",
+    "rationale": "Document Preflight and Export render Fix in separate hosts. Use the same fixable synthetic issue in both for the geometry and focus comparison.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O03/drag:a",
+    "status": "applicable",
+    "rationale": "Document and Deck outline rails each implement drag feedback. Use matching multi-row fixtures and compare the active marker and landing state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O03/divider:a",
+    "status": "applicable",
+    "rationale": "Document and Deck have separate Outline action menus. Activate the same row state and compare each divider and adjacent items.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/topbar:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLaunchpadHeader positions sticky Search and real icon actions separately. Compare resulting heights after the sticky endpoint settles.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/art:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLaunchpadArt renders decorative Slide art inside a clipped Launchpad. Capture the desktop edge and trace its clipping container.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/figures-icon:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome defines a distinct icon for each library tab. Measure both in the same active theme and viewport.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/figures-upload:a",
+    "status": "applicable",
+    "rationale": "WorkspaceAssetsView has toolbar and empty-state upload affordances. Count actionable targets in an empty synthetic Workspace and identify their roles.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/figures-toolbar:a",
+    "status": "applicable",
+    "rationale": "Workspace switches between separate Folios and Figures toolbar components. Compare both with equal viewport, fixture presence and sticky state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/figures-table:a",
+    "status": "applicable",
+    "rationale": "Figures and Folios have independent column components. Compare sticky behavior and Actions labeling at the same scroll depth.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/figures-hover:a",
+    "status": "applicable",
+    "rationale": "Figures list and grid use their own hover layers. Record the effective background and foreground in both Dark branches.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/filter:a",
+    "status": "applicable",
+    "rationale": "Folios toolbar renders format and sort filters with different controls. Measure their rendered bounds in the same desktop state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/table:a",
+    "status": "applicable",
+    "rationale": "The Workspace row Actions anchor and toolbar edge live in different containers. Compare their right bounds with the same populated table.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/preview-header:a",
+    "status": "applicable",
+    "rationale": "WorkspacePreviewRail renders its own header. Measure its height against the equivalent adjacent panel chrome in the selected folio state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/preview-insets:a",
+    "status": "applicable",
+    "rationale": "Workspace Preview text and actions occupy separate body and footer containers. Compare the horizontal insets with a visible footer.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/preview-icons:a",
+    "status": "applicable",
+    "rationale": "WorkspacePreviewRail surfaces duplicate and export as separate actions. Capture their actual glyphs and computed sizes under one selected folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/preview-deck:a",
+    "status": "applicable",
+    "rationale": "WorkspacePreviewRail renders Deck thumbnails through a preview renderer. Compare the same Deck with editor preview and identify the actual renderer paths.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/empty-toggle:a",
+    "status": "applicable",
+    "rationale": "An empty Workspace has no selected previewable folio. Inspect the toggle's label, enabled state and owning container to resolve the baseline observation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O04/dialog:a",
+    "status": "applicable",
+    "rationale": "ConfirmDialog and AssetInspectDialog are reachable Workspace surfaces. Measure them with synthetic data and use source only for any legacy unmounted candidate.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O05/left-tooltip:a",
+    "status": "applicable",
+    "rationale": "WorkbenchSidebar defines tooltip state for left rail actions. Compare keyboard focus and post-activation behavior for the same target.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O05/right-tooltip:a",
+    "status": "applicable",
+    "rationale": "WorkbenchRightSidebar defines its own tooltip state. Compare a focused right rail action before and after activating its panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O05/brand-search:a",
+    "status": "applicable",
+    "rationale": "The collapsed sidebar brand and Omnisearch action may both navigate to search. Trace each click handler and resulting state in the noncompact collapsed rail.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O05/editor-header:a",
+    "status": "applicable",
+    "rationale": "Document and Deck mount compact chrome above their writing canvas. Measure the combined visible header region for both at 390×844.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O05/workspace-header:a",
+    "status": "applicable",
+    "rationale": "Workspace Launchpad, navigation and toolbar contribute to pre-content height. Measure from the viewport edge to the first Folios content at 390×844.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O05/count-wrap:a",
+    "status": "applicable",
+    "rationale": "The Workspace selection strip adds a selected count. Select one synthetic folio at 390 px and inspect wrapping with other actions visible.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O05/figures-empty:a",
+    "status": "applicable",
+    "rationale": "Workspace Figures has a dedicated empty surface with view controls. Observe where the count and controls land when the fixture contains no figures.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O05/new-icon:a",
+    "status": "applicable",
+    "rationale": "WorkspaceNewMenu places an icon beside each Create folio option. Compare its centerline with the label group after opening the menu.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O05/deck-heading:a",
+    "status": "applicable",
+    "rationale": "Deck metadata is a distinct panel with its own heading. Open it in the named layout and list all visible heading instances.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O05/deck-close:a",
+    "status": "applicable",
+    "rationale": "Deck metadata is reachable from editor chrome. Trace keyboard exit and focus destination through the actual metadata host.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O06/doc-preview:a",
+    "status": "applicable",
+    "rationale": "A4PreviewPane renders the page counter as interface text. Record its computed font and compare with DESIGN 2.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O06/deck-preview:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor renders the slide counter independently. Inspect its actual font family and numerical styling in Preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O06/deck-editor:a",
+    "status": "applicable",
+    "rationale": "Slide editor labels and Deck metadata headings are distinct typography roles. Check computed family and tier for each on a populated Deck.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O06/doc-editor:a",
+    "status": "applicable",
+    "rationale": "DocumentEditor displays the canvas eyebrow outside the prose content. Check its font family and tier against the interface type ramp.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O06/sidebar:a",
+    "status": "applicable",
+    "rationale": "WorkbenchSidebar shows folio metadata and counters with different class combinations. Compare those non-code elements in both editor hosts.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O06/picker:a",
+    "status": "applicable",
+    "rationale": "AssetPickerPopover shows file-name and kind metadata. Capture their independent font tiers for a local safe fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O06/table:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryTable renders dates and StatusBadge labels. Compare the two computed font assignments in a populated row.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O06/inspect:a",
+    "status": "applicable",
+    "rationale": "AssetInspectDialog exposes metadata labels and values in a distinct typography hierarchy. Use a known local figure and record both.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O06/palette:a",
+    "status": "applicable",
+    "rationale": "CommandPaletteDialog still has a source contract for hint typography. Inspect its declared classes in source and link reachability to the separate O07 import case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O07/palette-import:a",
+    "status": "applicable",
+    "rationale": "The repository retains the CommandPaletteDialog definition. The applicability question is the presence of a reachable import and mount; use the application component graph as evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O07/section-checks-import:a",
+    "status": "applicable",
+    "rationale": "DocumentSectionChecks is present as source. Compare its import graph with the actual Document editor checks path so the runtime plan targets the mounted implementation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O07/shortcut:a",
+    "status": "applicable",
+    "rationale": "WorkbenchSidebar handles the editor search shortcut. Record its actual focus and branch to determine whether keyboard users get inline Omnisearch or a modal.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O07/doc-comment:a",
+    "status": "applicable",
+    "rationale": "The editor chrome chooser documents a dock state. Compare the pinned comment with the live header and drawer selectors and dimensions.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O08/margin:a",
+    "status": "applicable",
+    "rationale": "ConfirmDialog wraps its dialog box in a viewport-size constraint. Measure both margins at 390 and on opposite sides of the named 447/448 px boundary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O08/icon:a",
+    "status": "applicable",
+    "rationale": "ConfirmDialog renders a separate icon target region. Compare its computed dimensions and inset independently from the dialog box.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O09/gap:a",
+    "status": "applicable",
+    "rationale": "The StatusBadge layout declares a gap between icon and label. Record their measured separation for a populated badge.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O09/padding:a",
+    "status": "applicable",
+    "rationale": "The StatusBadge label container has its own vertical inset. Record the computed padding with the same populated badge.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O09/dot:a",
+    "status": "applicable",
+    "rationale": "The StatusBadge indicator has independent width and height. Capture both dimensions in its rendered status variant.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O10/folios:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome can show only two synthetic Folios. Measure remaining canvas below this short library at 1440×900.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O10/figures:a",
+    "status": "applicable",
+    "rationale": "WorkspaceAssetsView has a separate short Figures content layout. Measure remaining canvas with two safe figures at the same viewport.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O11/response:a",
+    "status": "applicable",
+    "rationale": "The Worker public assets and SPA fallback both affect /robots.txt. Inspect status, media type and response content for the pinned Preview origin.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O11/lighthouse:a",
+    "status": "applicable",
+    "rationale": "The historical observation includes Lighthouse's robots-txt audit. Collect its own result and tool version on the same Preview independently of the HTTP case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O12/ratchet:a",
+    "status": "applicable",
+    "rationale": "The static checker carries a T3 baseline. Compare the recorded count with distinct failing theme pairs from the same checked-in revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  },
+  {
+    "rowId": "R01-O12/irvantri:a",
+    "status": "applicable",
+    "rationale": "The Irvantri Launchpad quiet foreground and background are separate CSS variables. Measure that pair independently from the overall T3 count and Dark Import border.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:34Z"
+  }
+]

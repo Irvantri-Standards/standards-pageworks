@@ -1,0 +1,177 @@
+[
+  {
+    "rowId": "S04-actions/row-open:a",
+    "status": "applicable",
+    "rationale": "The table routes Enter and double-click to the current item (WorkspaceLibraryTable.tsx:235,275–278 and WorkspaceHome.tsx:329–336). The local editor-routing check applies to the saved folio ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S04-actions/preview-open:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome.tsx:312–316 drives Preview visibility from row selection and passes selectedItems to the rail (lines 860–864). Verify that the chosen ID remains selected as its Preview opens.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S04-actions/duplicate:a",
+    "status": "applicable",
+    "rationale": "WorkspaceContextMenu.tsx:77–88 forwards the resolved target to duplication. WorkspaceHome.tsx:533–567 uses the clone factory, so both the new identity and copied content are part of this local check.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S04-actions/export:a",
+    "status": "applicable",
+    "rationale": "WorkspaceContextMenu.tsx:90–101 dispatches the target IDs as resolved items. WorkspaceHome.tsx:519–530,571–592 writes single or grouped JSON, making the selected backup contents applicable.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S04-actions/delete-cancel:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome.tsx:595–619 requests confirmation and changes the library inside onConfirm. Cancel is a distinct synthetic fixture for retaining both selected and unselected items.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S04-actions/delete-confirm:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome.tsx:595–619 captures the target IDs and filters them only in onConfirm. Confirm with two synthetic folios applies to removal of the selected ID while its control folio remains.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S04-actions/menu-dismiss:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome.tsx:240–249 handles an open Actions menu before selection-clearing or Preview handling. The local Escape fixture can observe closing that menu while keeping the current folio and Preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceContextMenu.tsx/onclose-onopenitem-targetitems-0-l63c15-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the single-target Open in editor menuitem sends the resolved folio to onOpenItem (WorkspaceContextMenu.tsx:63).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceContextMenu.tsx/onclose-onduplicateitems-targetitems-l77c13-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the Duplicate menuitem sends the resolved single or bulk target set to the copy handler (WorkspaceContextMenu.tsx:77).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceContextMenu.tsx/onclose-onexportitemsjson-targetitems-l90c13-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the Export as JSON menuitem sends the resolved target set to the download handler (WorkspaceContextMenu.tsx:90).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceContextMenu.tsx/onclose-ondeleteitems-targetitems-l105c13-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the Delete menuitem sends the resolved target set into the confirmation workflow (WorkspaceContextMenu.tsx:105).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspacePreviewRail.tsx/btn-close-inspector-l102c11-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the empty Preview branch exposes Close preview panel when the rail stays open after selection is cleared. Start open, then clear selection (WorkspacePreviewRail.tsx:102).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspacePreviewRail.tsx/btn-close-inspector-l139c11-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the multi-Preview header exposes Close preview panel independently of the selected folios. Select two folios for this branch (WorkspacePreviewRail.tsx:139).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspacePreviewRail.tsx/onselectonly-doc-id-l208c19-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the multi-Preview list item selects only the activated folio ID. Use two selected folios so the list appears (WorkspacePreviewRail.tsx:208).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspacePreviewRail.tsx/remove-doc-title-getuntitledfoliotitle-d-l220c19-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the multi-Preview removal button deselects its folio ID without deleting it. Use two selected folios (WorkspacePreviewRail.tsx:220).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspacePreviewRail.tsx/onexportselectedjson-l238c13-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the multi-Preview Export action passes the selected set to the grouped JSON handler. Seed a multi-selection (WorkspacePreviewRail.tsx:238).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspacePreviewRail.tsx/onduplicateselected-l245c13-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the multi-Preview Duplicate action invokes the bulk copy path. Seed a multi-selection (WorkspacePreviewRail.tsx:245).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspacePreviewRail.tsx/btn-bulk-delete-selected-l255c11-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the bulk Delete button requests confirmation for selected folios. Use a multi-selection of disposable synthetic folios (WorkspacePreviewRail.tsx:255).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspacePreviewRail.tsx/clear-selection-esc-l265c11-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the multi-Preview Clear selection button invokes onClearSelection. Use a multi-selection, then check that stored folios remain (WorkspacePreviewRail.tsx:265).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspacePreviewRail.tsx/btn-close-inspector-l310c9-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the single-Preview Close button invokes onClosePanel for the selected folio's rail (WorkspacePreviewRail.tsx:310).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspacePreviewRail.tsx/onopenitem-singleitem-l472c9-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the single-Preview Open button passes the displayed folio identity to its editor (WorkspacePreviewRail.tsx:472).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspacePreviewRail.tsx/onduplicateitem-singleitem-l483c11-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the single-Preview Duplicate button copies the displayed folio via its identity (WorkspacePreviewRail.tsx:483).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspacePreviewRail.tsx/onexportitemjson-singleitem-l491c11-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the single-Preview Export button dispatches the displayed folio to its JSON handler (WorkspacePreviewRail.tsx:491).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S04-actions/preview-close:a",
+    "status": "applicable",
+    "rationale": "The single-Preview close button (WorkspacePreviewRail.tsx:310–319) uses onClosePanel. WorkspaceHome.tsx:860–864 changes visibility through that callback and keeps selectedItems isolated from it.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S04-actions/stale:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome.tsx:279–292,339–350 stores explicit target IDs and closes Actions on outside interaction. WorkspaceContextMenu.tsx:36–40 resolves IDs against current items; a filtered-out target case still checks that the action never switches to the wrong visible item.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  }
+]

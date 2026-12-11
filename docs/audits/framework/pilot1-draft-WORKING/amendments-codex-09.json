@@ -1,0 +1,296 @@
+[
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/formatfolioformatlabel-maps-stored-authoringmode-values-to-document-and-de-l14:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:14 applies to the labels and legacy normalization used by editor and Workspace components: the stored Formal Document mode maps to the visible Document format label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/formatfolioformatlabel-maps-stored-authoringmode-values-to-document-and-de-l15:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:15 applies to the labels and legacy normalization used by editor and Workspace components: the stored 16:9 Presentation mode maps to the visible Deck format label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/formatfolioplurallabel-maps-stored-authoringmode-values-to-lowercase-plura-l19:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:19 applies to the labels and legacy normalization used by editor and Workspace components: formal-document collection copy uses lowercase documents.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/formatfolioplurallabel-maps-stored-authoringmode-values-to-lowercase-plura-l20:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:20 applies to the labels and legacy normalization used by editor and Workspace components: presentation collection copy uses lowercase decks.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/getuntitledfoliotitle-returns-canonical-sentence-case-fallback-titles-l24:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:24 applies to the labels and legacy normalization used by editor and Workspace components: a missing formal document title falls back to sentence-case Untitled document.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/getuntitledfoliotitle-returns-canonical-sentence-case-fallback-titles-l25:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:25 applies to the labels and legacy normalization used by editor and Workspace components: a missing presentation title falls back to sentence-case Untitled deck.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/formatslidelayoutlabel-maps-all-7-slidelayoutkind-values-to-canonical-ui-l-l39:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:39 applies to the labels and legacy normalization used by editor and Workspace components: the format helper maps every one of the seven supported slide layouts to its designated UI name.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/formatslidelayoutlabel-formats-slide-sheet-headers-with-opening-and-title--l44:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:44 applies to the labels and legacy normalization used by editor and Workspace components: the slide sheet header pairs DCK-004 with the canonical Opening label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/formatslidelayoutlabel-formats-slide-sheet-headers-with-opening-and-title--l45:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:45 applies to the labels and legacy normalization used by editor and Workspace components: the slide sheet header retains the canonical Closing Sign-off capitalization.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/formatslidelayoutlabel-formats-slide-sheet-headers-with-opening-and-title--l46:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:46 applies to the labels and legacy normalization used by editor and Workspace components: an unrecognized saved layout value remains readable through the helper fallback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/normalizedocumentsections-maps-legacy-auto-and-sentence-case-structural-se-l60:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:60 applies to the labels and legacy normalization used by editor and Workspace components: section normalization preserves the existing Cover label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/normalizedocumentsections-maps-legacy-auto-and-sentence-case-structural-se-l61:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:61 applies to the labels and legacy normalization used by editor and Workspace components: legacy Distribution list normalizes to the controlled Distribution List label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/normalizedocumentsections-maps-legacy-auto-and-sentence-case-structural-se-l62:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:62 applies to the labels and legacy normalization used by editor and Workspace components: legacy automatic Contents normalizes to Table of Contents.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/normalizedocumentsections-maps-legacy-auto-and-sentence-case-structural-se-l63:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:63 applies to the labels and legacy normalization used by editor and Workspace components: legacy sentence-case Table of contents normalizes to Table of Contents.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/normalizedocumentsections-maps-legacy-auto-and-sentence-case-structural-se-l64:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:64 applies to the labels and legacy normalization used by editor and Workspace components: a user-authored prose chapter named Contents keeps its user-supplied name.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/normalizedocumentsections-maps-legacy-auto-and-sentence-case-structural-se-l65:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:65 applies to the labels and legacy normalization used by editor and Workspace components: legacy revision section casing normalizes to Revision History.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/normalizedocumentsections-maps-legacy-auto-and-sentence-case-structural-se-l66:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:66 applies to the labels and legacy normalization used by editor and Workspace components: the legacy Back page label normalizes to Back Page.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/normalizedocumentsections-maps-legacy-auto-and-sentence-case-structural-se-l67:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:67 applies to the labels and legacy normalization used by editor and Workspace components: normalizing structural labels returns a separate array for updated consumers.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/normalizedocumentsections-maps-legacy-auto-and-sentence-case-structural-se-l68:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:68 applies to the labels and legacy normalization used by editor and Workspace components: normalization leaves the legacy source label unchanged in the original array.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/formatdeletefolioconfirm-returns-exact-folio-type-for-single-items-and-fol-l72:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:72 applies to the labels and legacy normalization used by editor and Workspace components: the single-document destructive confirmation uses Delete document in both title and action.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/formatdeletefolioconfirm-returns-exact-folio-type-for-single-items-and-fol-l76:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:76 applies to the labels and legacy normalization used by editor and Workspace components: the single-deck destructive confirmation uses Delete deck in both title and action.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/nomenclature.test.ts/formatdeletefolioconfirm-returns-exact-folio-type-for-single-items-and-fol-l80:a",
+    "status": "applicable",
+    "rationale": "The local assertion at nomenclature.test.ts:80 applies to the labels and legacy normalization used by editor and Workspace components: the mixed two-item confirmation uses Delete 2 folios in both title and action.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/computeanchoredpopoverposition-opens-below-anchor-and-clamps-horizontally-l20:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:20 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: the anchored popover opens below its control when bottom space fits.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/computeanchoredpopoverposition-opens-below-anchor-and-clamps-horizontally-l21:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:21 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: the popover preserves the left anchor edge when no horizontal clamp is required.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/computeanchoredpopoverposition-opens-below-anchor-and-clamps-horizontally-l22:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:22 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: bottom placement begins at the anchor's bottom plus the configured 4 px gap.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/computeanchoredpopoverposition-opens-below-anchor-and-clamps-horizontally-l23:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:23 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: unconstrained bottom placement supplies at least the requested 400 px height.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/computeanchoredpopoverposition-flips-above-when-bottom-space-overflows-and-l38:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:38 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: the popover flips above the trigger when lower space is insufficient and upper space fits.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/computeanchoredpopoverposition-flips-above-when-bottom-space-overflows-and-l39:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:39 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: flipping vertically preserves the matching left edge.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/computeanchoredpopoverposition-flips-above-when-bottom-space-overflows-and-l40:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:40 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: the upper position reserves both the actual measured 454 px popover height and the 4 px gap.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/computeanchoredpopoverposition-flips-above-when-bottom-space-overflows-and-l41:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:41 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: the upper placement respects the supplied 460 px maximum-height cap.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/computeanchoredpopoverposition-clamps-maxheight-and-top-on-constrained-vie-l56:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:56 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: end alignment subtracts the popover width from the right anchor edge.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/computeanchoredpopoverposition-clamps-maxheight-and-top-on-constrained-vie-l57:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:57 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: the constrained end-aligned example chooses the side with more available room.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/computeanchoredpopoverposition-clamps-maxheight-and-top-on-constrained-vie-l58:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:58 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: available upper height subtracts the 4 px gap and 8 px viewport margin.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/computeanchoredpopoverposition-clamps-maxheight-and-top-on-constrained-vie-l59:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:59 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: an oversized upper popover stops at the 8 px top viewport margin.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/extractactiveslashquery-matches-and-query-at-line-start-or-after-whitespac-l63:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:63 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: typing a lone leading slash yields an empty command query.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/extractactiveslashquery-matches-and-query-at-line-start-or-after-whitespac-l64:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:64 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: a slash query at the start of a later line resolves to the correct source index.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/extractactiveslashquery-matches-and-query-at-line-start-or-after-whitespac-l65:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:65 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: a slash after whitespace inside prose opens the tab command query.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/extractactiveslashquery-matches-and-query-at-line-start-or-after-whitespac-l66:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:66 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: slashes in an embedded URL do not activate the prose command menu.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/extractactiveslashquery-matches-and-query-at-line-start-or-after-whitespac-l67:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:67 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: a trailing space ends command-query detection.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/extractactiveslashquery-matches-and-query-at-line-start-or-after-whitespac-l68:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:68 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: ordinary prose without a command slash does not open the menu.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/filterslashmenuitems-filters-case-insensitively-across-keywords-l78:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:78 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: an uppercase FIG query matches the figure command through case-insensitive keywords.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  },
+  {
+    "rowId": "INV:src/utils/popoverPosition.test.ts/filterslashmenuitems-filters-case-insensitively-across-keywords-l82:a",
+    "status": "applicable",
+    "rationale": "The local assertion at popoverPosition.test.ts:82 applies to positioning and command-query behavior used by DocumentSectionPanels and DocumentAssetsPanel: an empty command query returns figure, table, and callout actions in fixture order.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:05:16Z"
+  }
+]

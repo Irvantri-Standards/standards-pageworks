@@ -1,0 +1,366 @@
+[
+  {
+    "rowId": "X02-press/status-1:a",
+    "status": "applicable",
+    "rationale": "AGENTS.md §3 restricts Commercial Press to Approved documents, enforced by isApproved and pressBlocked in DocumentExportPanel.tsx. The Planned fixture can otherwise be made ready, so its non-Approved status isolates the Locked behavior.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-press/status-2:a",
+    "status": "applicable",
+    "rationale": "AGENTS.md §3 restricts Commercial Press to Approved documents, enforced by isApproved and pressBlocked in DocumentExportPanel.tsx. The Draft fixture can otherwise be made ready, so its non-Approved status isolates the Locked behavior.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-press/status-3:a",
+    "status": "applicable",
+    "rationale": "AGENTS.md §3 restricts Commercial Press to Approved documents, enforced by isApproved and pressBlocked in DocumentExportPanel.tsx. The In Review fixture can otherwise be made ready, so its non-Approved status isolates the Locked behavior.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-press/status-4:a",
+    "status": "applicable",
+    "rationale": "AGENTS.md §3 restricts Commercial Press to Approved documents, enforced by isApproved and pressBlocked in DocumentExportPanel.tsx. Use clean preflight and vector-only content so the Approved status makes Press Print available.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-press/status-5:a",
+    "status": "applicable",
+    "rationale": "AGENTS.md §3 restricts Commercial Press to Approved documents, enforced by isApproved and pressBlocked in DocumentExportPanel.tsx. The Sync Required fixture can otherwise be made ready, so its non-Approved status isolates the Locked behavior.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-press/status-6:a",
+    "status": "applicable",
+    "rationale": "AGENTS.md §3 restricts Commercial Press to Approved documents, enforced by isApproved and pressBlocked in DocumentExportPanel.tsx. The Deprecated fixture can otherwise be made ready, so its non-Approved status isolates the Locked behavior.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-digital/geometry:a",
+    "status": "applicable",
+    "rationale": "E01 §5.4.5 applies to the browser-saved Digital edition. getDynamicPageCss('doc') requests A4 portrait with zero margins. Measure the actual page boxes with the allowed ±0.5 mm tolerance.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-digital/isolation:a",
+    "status": "applicable",
+    "rationale": "AGENTS.md §3 requires #print-export-root to be a direct child of .pw-print-shell. The Document print root and index.css print rules implement this relationship; inspect printed contents and verify editor chrome is excluded.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-digital/digital-whole:a",
+    "status": "applicable",
+    "rationale": "DocumentExportPanel sends the Digital variant to triggerScopedPrint. computeDocumentExportScope returns all included expanded pages for the default Whole scope. Check emitted page order and exclusion of disabled sections.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-digital/digital-custom:a",
+    "status": "applicable",
+    "rationale": "The valid discrete page scope is parsed and mapped to the expanded Document page array before Digital printing. Verify that only the requested printed A4 pages are present and keep their original page labels.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-digital/digital-invalid:a",
+    "status": "applicable",
+    "rationale": "DocumentExportPanel includes invalidRange and an empty scope in digitalBlocked. Test malformed and out-of-bounds inputs on the Pages scope and verify no Digital print action becomes available.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-preview/press-whole:a",
+    "status": "applicable",
+    "rationale": "With a valid Approved vector-only fixture, the Press printing branch receives the same whole-document expanded page scope as the preview. Verify the sequence on the 230×317 mm sheets.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-preview/press-custom:a",
+    "status": "applicable",
+    "rationale": "The Press action consumes computeDocumentExportScope and separately enforces Approved, valid preflight and no raster. Seed an otherwise eligible subset and verify exactly those pages are printed and previewed.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-preview/press-invalid:a",
+    "status": "applicable",
+    "rationale": "The Press print gate includes digitalBlocked, which covers invalid or empty custom page scope. Keep status Approved and use vector content so the diagnostic can be attributed to the bad range.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-preview/preview-scope:a",
+    "status": "applicable",
+    "rationale": "E01 §5.5.7 applies to the Press Preview control adjacent to Press Print. DocumentExportPanel enables preview whenever scoped pages exist, independently of Press Print approval. Check the required adjacent control and preview navigation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-preview/preview-trim:a",
+    "status": "applicable",
+    "rationale": "DocumentExportPanel renders the A4PageFrame in a scaled 230×317 mm Press preview. E03 §5.1 and E01 §5.5.7 apply to the normalized 210×297 mm trim guide, measured after undoing the preview scale.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-preview/preview-bleed:a",
+    "status": "applicable",
+    "rationale": "E03 §5.1.4 and E01 §5.5.7 apply to Press preview bleed geometry. Measure the depicted 3 mm on each side from the independently identified trim rectangle, normalized for scale.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-preview/preview-crop:a",
+    "status": "applicable",
+    "rationale": "E03 §5.1.4 applies to the crop marks in the same preview geometry as the press proof. Compare actual mark positions with the trim corners and the declared offset after normalization.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.ts/full:a",
+    "status": "applicable",
+    "rationale": "computeDocumentExportScope's full branch maps the printable section IDs to scoped checks and returns all printable expanded pages without including excluded sections.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.ts/section:a",
+    "status": "applicable",
+    "rationale": "computeDocumentExportScope's section branch selects pages and issues by the selected section identity. A multipage section makes the filtered result observable.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.ts/pages:a",
+    "status": "applicable",
+    "rationale": "The Pages branch of computeDocumentExportScope uses parseExportPageRange and maps the resulting ordinal positions to existing expanded pages. Check a mixed valid subset and the corresponding section IDs.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.ts/invalid:a",
+    "status": "applicable",
+    "rationale": "computeDocumentExportScope returns an invalid-range sentinel and an empty print list for out-of-bounds or malformed page input. Both the warning and disabled export use that output.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X02-digital/section-scope:a",
+    "status": "applicable",
+    "rationale": "computeDocumentExportScope selects expanded pages by section ID and preserves their original numbering. Exercise the Digital Section only variant with a section that spans more than one page.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-returns-full-printable-pages-and-filters-out-ex-l59:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:59 applies to the export pipeline because whole-document export is not treated as a custom-range failure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-returns-full-printable-pages-and-filters-out-ex-l60:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:60 applies to the export pipeline because whole-document scope passes exactly four printable expanded pages.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-returns-full-printable-pages-and-filters-out-ex-l61:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:61 applies to the export pipeline because whole-document checks retain issues bound to included sections.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-returns-full-printable-pages-and-filters-out-ex-l62:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:62 applies to the export pipeline because the scope summary discloses one excluded section alongside four printed pages.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-returns-full-printable-pages-and-filters-out-ex-l63:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:63 applies to the export pipeline because the valid whole-document fixture produces the Digital PDF readiness text.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-narrows-to-selected-section-pages-and-issues-l77:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:77 applies to the export pipeline because section-only selection does not trigger the invalid custom-range sentinel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-narrows-to-selected-section-pages-and-issues-l78:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:78 applies to the export pipeline because section-only selection retains both expanded pages of the selected chapter.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-narrows-to-selected-section-pages-and-issues-l79:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:79 applies to the export pipeline because section-only scope keeps the displayed original document page labels 2–3.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-narrows-to-selected-section-pages-and-issues-l80:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:80 applies to the export pipeline because section-only preflight keeps only one scoped issue.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-narrows-to-selected-section-pages-and-issues-l81:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:81 applies to the export pipeline because the retained issue belongs to the selected chapter, ch1.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l94:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:94 applies to the export pipeline because a syntactically and numerically valid page subset permits processing.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l95:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:95 applies to the export pipeline because the valid single-page selection yields one print page.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l96:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:96 applies to the export pipeline because the retained expanded page preserves its original document page number.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l97:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:97 applies to the export pipeline because the valid subset does not inherit issues on out-of-scope sections.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l108:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:108 applies to the export pipeline because an invalid subset raises the scope's invalid-range state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l109:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:109 applies to the export pipeline because an invalid subset yields no pages for the print root.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l110:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in exportScope.test.ts:110 applies to the export pipeline because the invalid range is labeled as such in the export summary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentExportPanel.tsx/print-again-l357c11-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentExportPanel.tsx:357 because Print again reuses the last Document print variant in the confirmation state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentExportPanel.tsx/preflight-l390c15-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentExportPanel.tsx:390 because the Preflight button switches from Document Export to its associated checks.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentExportPanel.tsx/fix-l411c17-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentExportPanel.tsx:411 because the issue Fix button sends the selected scoped section and issue to the Document fix callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentExportPanel.tsx/onchangescopemode-opt-id-l463c17-document-all-sections:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentExportPanel.tsx:463 because the All sections radio chooses the corresponding scope in the inline scope-control layout.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentExportPanel.tsx/export-page-range-l538c13-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentExportPanel.tsx:538 because the page-range input uses actual keyboard text for the chosen Pages scope.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentExportPanel.tsx/btn-print-digital-pdf-l584c9-document-btn-print-digital-pdf:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentExportPanel.tsx:584 because the Digital Print button calls the A4 print branch while the scoped gate is clear.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentExportPanel.tsx/btn-finish-pdf-l609c9-document-btn-finish-pdf:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentExportPanel.tsx:609 because Choose saved PDF opens the Document finishing file picker with a nonblocked export scope.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentExportPanel.tsx/btn-press-preview-l636c11-document-btn-press-preview:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentExportPanel.tsx:636 because Press preview is a native button and toggles its expanded panel with a nonempty scope.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentExportPanel.tsx/btn-print-press-pdf-l646c11-document-btn-print-press-pdf:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentExportPanel.tsx:646 because the enabled Press Print button calls the Commercial Press print branch with its own status and raster guards.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentExportPanel.tsx/next-l691c21-document-next:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentExportPanel.tsx:691 because Next advances the Press preview index when the current scope contains another page.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentExportPanel.tsx/btn-export-doc-json-l752c11-document-btn-export-doc-json:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentExportPanel.tsx:752 because Export document as JSON calls the editable Document backup path.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentExportPanel.tsx/btn-export-doc-md-l760c11-document-btn-export-doc-md:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentExportPanel.tsx:760 because the Markdown export button invokes the portable Markdown download path.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  }
+]

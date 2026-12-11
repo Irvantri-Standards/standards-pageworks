@@ -1,0 +1,982 @@
+[
+  {
+    "rowId": "S06-chrome/document-left-1023:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.1 governs responsive shells. At the Pageworks-specific 1023 px side of the editor boundary, Document reaches Outline through the compact overlay (DocumentEditor.tsx:761–831; useCompactViewport.ts). The 1024 px switch is a local design threshold.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-right-1023:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.1 governs responsive shells. At the Pageworks-specific 1023 px side of the editor boundary, Document reaches Preview through the compact overlay (DocumentEditor.tsx:1017–1089; useCompactViewport.ts). The 1024 px switch is a local design threshold.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-left-1024:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.1 governs responsive shells. At the Pageworks-specific 1024 px side of the editor boundary, Document reaches Outline through the desktop sidebar (DocumentEditor.tsx:761–831; useCompactViewport.ts). The 1024 px switch is a local design threshold.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-right-1024:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.1 governs responsive shells. At the Pageworks-specific 1024 px side of the editor boundary, Document reaches Preview through the desktop sidebar (DocumentEditor.tsx:1017–1089; useCompactViewport.ts). The 1024 px switch is a local design threshold.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-preview-tab:a",
+    "status": "applicable",
+    "rationale": "D02 §5.2.3 applies to the Document right sidebar because Preview activates the page or slide preview (DocumentEditor.tsx:1017–1089). The shared rail and compact drawer both need an observable non-color active state; capture the actual accessibility state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-preflight-tab:a",
+    "status": "applicable",
+    "rationale": "D02 §5.2.3 applies to the Document right sidebar because Preflight activates the host's preflight checks (DocumentEditor.tsx:1017–1089). The shared rail and compact drawer both need an observable non-color active state; capture the actual accessibility state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-export-tab:a",
+    "status": "applicable",
+    "rationale": "D02 §5.2.3 applies to the Document right sidebar because Export activates the host's export options (DocumentEditor.tsx:1017–1089). The shared rail and compact drawer both need an observable non-color active state; capture the actual accessibility state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-left-drawer:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §4 describes shared drawer behavior. The Document host routes Outline state through its left rail (DocumentEditor.tsx:761–831; WorkbenchSidebar.tsx:243–258,392–416). At 390 px exercise the compact open and dismiss path, and exercise pinning only where the control is available.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-right-drawer:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §4 describes shared drawer behavior. The Document host routes Preview state through its right rail (DocumentEditor.tsx:1017–1089; WorkbenchRightSidebar.tsx:75–98). At 390 px exercise the compact open and dismiss path, and exercise pinning only where the control is available.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-left-1023:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.1 governs responsive shells. At the Pageworks-specific 1023 px side of the editor boundary, Deck reaches Slides through the compact overlay (PresentationEditor.tsx:555–626; useCompactViewport.ts). The 1024 px switch is a local design threshold.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-right-1023:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.1 governs responsive shells. At the Pageworks-specific 1023 px side of the editor boundary, Deck reaches Preview through the compact overlay (PresentationEditor.tsx:851–1044; useCompactViewport.ts). The 1024 px switch is a local design threshold.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-left-1024:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.1 governs responsive shells. At the Pageworks-specific 1024 px side of the editor boundary, Deck reaches Slides through the desktop sidebar (PresentationEditor.tsx:555–626; useCompactViewport.ts). The 1024 px switch is a local design threshold.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-right-1024:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.1 governs responsive shells. At the Pageworks-specific 1024 px side of the editor boundary, Deck reaches Preview through the desktop sidebar (PresentationEditor.tsx:851–1044; useCompactViewport.ts). The 1024 px switch is a local design threshold.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-preview-tab:a",
+    "status": "applicable",
+    "rationale": "D02 §5.2.3 applies to the Deck right sidebar because Preview activates the page or slide preview (PresentationEditor.tsx:851–1044). The shared rail and compact drawer both need an observable non-color active state; capture the actual accessibility state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-preflight-tab:a",
+    "status": "applicable",
+    "rationale": "D02 §5.2.3 applies to the Deck right sidebar because Preflight activates the host's preflight checks (PresentationEditor.tsx:851–1044). The shared rail and compact drawer both need an observable non-color active state; capture the actual accessibility state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-export-tab:a",
+    "status": "applicable",
+    "rationale": "D02 §5.2.3 applies to the Deck right sidebar because Export activates the host's export options (PresentationEditor.tsx:851–1044). The shared rail and compact drawer both need an observable non-color active state; capture the actual accessibility state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-left-drawer:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §4 describes shared drawer behavior. The Deck host routes Slides state through its left rail (PresentationEditor.tsx:555–626; WorkbenchSidebar.tsx:243–258,392–416). At 390 px exercise the compact open and dismiss path, and exercise pinning only where the control is available.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-right-drawer:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §4 describes shared drawer behavior. The Deck host routes Preview state through its right rail (PresentationEditor.tsx:851–1044; WorkbenchRightSidebar.tsx:75–98). At 390 px exercise the compact open and dismiss path, and exercise pinning only where the control is available.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/clamppreviewzoom-bounds-zoom-cleanly-between-50-and-150-l12:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:12 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: an undersized custom zoom clamps to the 50% lower bound.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/clamppreviewzoom-bounds-zoom-cleanly-between-50-and-150-l13:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:13 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: an oversized custom zoom clamps to the 150% upper bound.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/clamppreviewzoom-bounds-zoom-cleanly-between-50-and-150-l14:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:14 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: a nonfinite zoom falls back to 100%.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/clamppreviewzoom-bounds-zoom-cleanly-between-50-and-150-l15:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:15 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: a small floating-point tail is normalized to the expected 75% zoom.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/isspreadzoom-enables-2-up-grid-at-50-and-stays-1-column-above-50-l19:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:19 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the minimum 50% zoom selects the spread geometry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/isspreadzoom-enables-2-up-grid-at-50-and-stays-1-column-above-50-l20:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:20 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: below-minimum input resolves to the same spread state after clamping.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/isspreadzoom-enables-2-up-grid-at-50-and-stays-1-column-above-50-l21:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:21 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: 55% is above the spread boundary and keeps one column.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/isspreadzoom-enables-2-up-grid-at-50-and-stays-1-column-above-50-l22:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:22 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: Fit at 100% is not the spread state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/isspreadzoom-enables-2-up-grid-at-50-and-stays-1-column-above-50-l23:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:23 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: 150% at the upper bound still uses a single column.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/formatpreviewzoomlabel-shows-grid-at-50-fit-at-100-and-percentages-otherwi-l27:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:27 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the minimum zoom label reads Grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/formatpreviewzoomlabel-shows-grid-at-50-fit-at-100-and-percentages-otherwi-l28:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:28 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: a 75% middle stop displays its percentage.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/formatpreviewzoomlabel-shows-grid-at-50-fit-at-100-and-percentages-otherwi-l29:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:29 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: 100% displays Fit rather than a raw percentage.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/formatpreviewzoomlabel-shows-grid-at-50-fit-at-100-and-percentages-otherwi-l30:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:30 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: 125% displays its actual zoom percentage.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/formatpreviewzoomlabel-shows-grid-at-50-fit-at-100-and-percentages-otherwi-l31:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:31 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the upper stop displays 150%.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/steppreviewzoom-steps-cleanly-across-canonical-zoom-stops-in-both-directio-l35:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:35 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: zooming down from Fit lands on 75%.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/steppreviewzoom-steps-cleanly-across-canonical-zoom-stops-in-both-directio-l36:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:36 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: zooming down from 75% reaches the 50% minimum.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/steppreviewzoom-steps-cleanly-across-canonical-zoom-stops-in-both-directio-l37:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:37 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: zooming down at 50% stays at the minimum.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/steppreviewzoom-steps-cleanly-across-canonical-zoom-stops-in-both-directio-l38:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:38 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: zooming up from Grid reaches the next 75% stop.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/steppreviewzoom-steps-cleanly-across-canonical-zoom-stops-in-both-directio-l39:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:39 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: zooming up from 75% reaches Fit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/steppreviewzoom-steps-cleanly-across-canonical-zoom-stops-in-both-directio-l40:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:40 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: zooming up from Fit reaches 125%.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/steppreviewzoom-steps-cleanly-across-canonical-zoom-stops-in-both-directio-l41:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:41 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: zooming up from 125% reaches 150%.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/steppreviewzoom-steps-cleanly-across-canonical-zoom-stops-in-both-directio-l42:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:42 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: zooming up at 150% stays at the maximum.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/steppreviewzoom-steps-cleanly-across-canonical-zoom-stops-in-both-directio-l44:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:44 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: a downward step from a slider-set 85% selects the prior 75% stop.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/steppreviewzoom-steps-cleanly-across-canonical-zoom-stops-in-both-directio-l45:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:45 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: an upward step from a slider-set 85% selects the next 100% stop.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-fits-two-columns-without-overflow-at-50-and-scal-l55:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:55 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the 50% stage is flagged as a spread.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-fits-two-columns-without-overflow-at-50-and-scal-l56:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:56 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the 50% spread has exactly two columns.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-fits-two-columns-without-overflow-at-50-and-scal-l57:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:57 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the stage label reflects the Grid mode at 50%.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-fits-two-columns-without-overflow-at-50-and-scal-l58:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:58 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: two scaled sheets and their 12 px gap fit in the 300 px stage.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-fits-two-columns-without-overflow-at-50-and-scal-l66:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:66 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the Fit geometry is not a spread.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-fits-two-columns-without-overflow-at-50-and-scal-l67:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:67 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the Fit geometry has a single column.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-fits-two-columns-without-overflow-at-50-and-scal-l68:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:68 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the Fit layout reports the Fit label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-fits-two-columns-without-overflow-at-50-and-scal-l69:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:69 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: a fitted single sheet spans the available 300 px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-fits-two-columns-without-overflow-at-50-and-scal-l77:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:77 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the 150% result does not enable a spread.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-fits-two-columns-without-overflow-at-50-and-scal-l78:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:78 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: 150% increases the 300 px base sheet width to 450 px.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-fits-two-columns-without-overflow-at-50-and-scal-l79:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:79 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the scaled stage reports the 150% label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-honors-explicit-single-scroll-and-grid-modes-and-l91:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:91 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the stage retains explicitly requested single-page mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-honors-explicit-single-scroll-and-grid-modes-and-l92:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:92 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: single-page mode does not activate spread geometry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-honors-explicit-single-scroll-and-grid-modes-and-l93:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:93 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: single-page mode returns one column.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-honors-explicit-single-scroll-and-grid-modes-and-l94:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:94 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: the absolute scale reports the fitted 412 px width relative to the 794 px page.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-honors-explicit-single-scroll-and-grid-modes-and-l104:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:104 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: explicit Grid stays Grid even at the Fit zoom setting.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-honors-explicit-single-scroll-and-grid-modes-and-l105:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:105 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: explicit Grid enables spread geometry independently of the Fit stop.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-honors-explicit-single-scroll-and-grid-modes-and-l106:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:106 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: explicit Grid lays out two columns.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.test.ts/computepreviewstagelayout-honors-explicit-single-scroll-and-grid-modes-and-l107:a",
+    "status": "applicable",
+    "rationale": "The local assertion at previewZoom.test.ts:107 applies to the zoom and geometry used by PreviewZoomBar, A4PreviewPane and PresentationEditor: both Grid sheets and the 12 px gap fit in the 412 px stage.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/resolvesinglecontrolmode-stays-inline-when-control-sibling-and-tidy-gap-fi-l11:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:11 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: 204 px fits the control, sibling, and 12 px gap, keeping the inline control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/resolvesinglecontrolmode-collapses-to-dropdown-when-space-is-tighter-than--l24:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:24 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: 170 px is less than the combined control and sibling plus gap, so the control collapses.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/resolvesinglecontrolmode-applies-hysteresis-before-expanding-back-to-inlin-l38:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:38 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: a collapsed control remains collapsed at 184 px within the 6 px hysteresis band.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/resolvesinglecontrolmode-applies-hysteresis-before-expanding-back-to-inlin-l49:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:49 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: a collapsed control expands at the 188 px hysteresis threshold.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/resolvedualcontrolmodes-progressively-collapses-primary-first-then-seconda-l73:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:73 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: both controls stay inline when the measured 204 px exceeds their required width.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/resolvedualcontrolmodes-progressively-collapses-primary-first-then-seconda-l83:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:83 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: the 176 px fixture collapses only the primary control when the smaller secondary still fits.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/resolvedualcontrolmodes-progressively-collapses-primary-first-then-seconda-l93:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:93 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: with a 94 px touch-width secondary at 176 px both controls need dropdowns.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/resolvedualcontrolmodes-collapses-secondary-alone-when-primary-is-absent-a-l105:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:105 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: at 80 px without a primary control the secondary alone collapses.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/shouldshowtopbarexport-hides-trigger-when-desktop-right-rail-is-pinned-and-l119:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:119 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: a pinned desktop right rail keeps the redundant top-bar Export trigger hidden.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/shouldshowtopbarexport-hides-trigger-when-desktop-right-rail-is-pinned-and-l120:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:120 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: an auto-hidden desktop right rail exposes the top-bar Export trigger.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/shouldshowtopbarexport-hides-trigger-when-desktop-right-rail-is-pinned-and-l121:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:121 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: compact chrome retains top-bar Export with a non-auto-hidden right preference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/shouldshowtopbarexport-hides-trigger-when-desktop-right-rail-is-pinned-and-l122:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:122 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: compact chrome retains top-bar Export with an auto-hidden right preference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/resolveeditorchromestate-keeps-zero-top-chrome-on-pinned-desktop-and-enabl-l126:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:126 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: desktop with both rails pinned has no compact header, collapsed dock, quick export, or edge badge.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/resolveeditorchromestate-keeps-zero-top-chrome-on-pinned-desktop-and-enabl-l136:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:136 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: a desktop left auto-hide preference exposes only the collapsed left dock when the right rail remains pinned.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/resolveeditorchromestate-keeps-zero-top-chrome-on-pinned-desktop-and-enabl-l146:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:146 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: desktop with both rails auto-hidden exposes the collapsed left dock, quick export and right-edge badge.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/responsiveControl.test.ts/resolveeditorchromestate-keeps-zero-top-chrome-on-pinned-desktop-and-enabl-l156:a",
+    "status": "applicable",
+    "rationale": "The local assertion at responsiveControl.test.ts:156 applies to the width and chrome decisions consumed by DocumentAssetsPanel and DocumentExportPanel: compact hosts use the compact header independently of both auto-hide preferences.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/togglerightsidebarpanel-opens-a-closed-panel-switches-panels-and-collapses-l15:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:15 applies to the shared WorkbenchRightSidebar panel state: clicking the active Preview item collapses the right panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/togglerightsidebarpanel-opens-a-closed-panel-switches-panels-and-collapses-l16:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:16 applies to the shared WorkbenchRightSidebar panel state: collapsing Preview preserves the pinned state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/togglerightsidebarpanel-opens-a-closed-panel-switches-panels-and-collapses-l19:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:19 applies to the shared WorkbenchRightSidebar panel state: Preflight opens from a collapsed sidebar.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/togglerightsidebarpanel-opens-a-closed-panel-switches-panels-and-collapses-l22:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:22 applies to the shared WorkbenchRightSidebar panel state: Export replaces the right panel's active Preflight view.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/togglerightsidebarpin-collapses-when-unpinning-and-restores-preview-when-p-l27:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:27 applies to the shared WorkbenchRightSidebar panel state: unpinning an open Preview closes it and clears the pin.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/togglerightsidebarpin-collapses-when-unpinning-and-restores-preview-when-p-l30:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:30 applies to the shared WorkbenchRightSidebar panel state: repinning from the collapsed state activates Preview as the fallback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/togglerightsidebarpin-collapses-when-unpinning-and-restores-preview-when-p-l33:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:33 applies to the shared WorkbenchRightSidebar panel state: pinning a floating Export panel keeps Export active.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/dismissfloatingrightsidebar-only-dismisses-when-unpinned-and-a-panel-is-op-l38:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:38 applies to the shared WorkbenchRightSidebar panel state: outside dismissal preserves a pinned Preflight panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/dismissfloatingrightsidebar-only-dismisses-when-unpinned-and-a-panel-is-op-l41:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:41 applies to the shared WorkbenchRightSidebar panel state: outside dismissal closes floating Export.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/openrightsidebarpanel-activates-requested-panel-while-preserving-pin-state-l45:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:45 applies to the shared WorkbenchRightSidebar panel state: opening Export from the closed unpinned state preserves floating behavior.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/openrightsidebarpanel-activates-requested-panel-while-preserving-pin-state-l49:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:49 applies to the shared WorkbenchRightSidebar panel state: opening Preflight from pinned Preview preserves the pin.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/pinrightsidebarpanel-pins-the-requested-panel-from-collapsed-floating-or-a-l56:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:56 applies to the shared WorkbenchRightSidebar panel state: pinning Preflight opens that requested panel from the collapsed state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/pinrightsidebarpanel-pins-the-requested-panel-from-collapsed-floating-or-a-l60:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:60 applies to the shared WorkbenchRightSidebar panel state: pinning a floating Export panel retains its current panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/pinrightsidebarpanel-pins-the-requested-panel-from-collapsed-floating-or-a-l64:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:64 applies to the shared WorkbenchRightSidebar panel state: pinning Export switches panels while retaining a pinned state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/isrightdrawerfloating-reflects-floating-mode-when-unpinned-or-compact-and--l71:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:71 applies to the shared WorkbenchRightSidebar panel state: a pinned desktop Preview is not floating.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/isrightdrawerfloating-reflects-floating-mode-when-unpinned-or-compact-and--l72:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:72 applies to the shared WorkbenchRightSidebar panel state: an unpinned desktop Preview is floating.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/isrightdrawerfloating-reflects-floating-mode-when-unpinned-or-compact-and--l73:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:73 applies to the shared WorkbenchRightSidebar panel state: compact Preview floats even when the desktop preference is pinned.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchRightSidebar.test.ts/isrightdrawerfloating-reflects-floating-mode-when-unpinned-or-compact-and--l74:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchRightSidebar.test.ts:74 applies to the shared WorkbenchRightSidebar panel state: a collapsed right sidebar has no floating drawer.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/togglesidebarpanel-opens-a-closed-panel-switches-panels-and-collapses-when-l17:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:17 applies to the shared WorkbenchSidebar panel and search state: clicking the already active Outline rail item collapses the left panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/togglesidebarpanel-opens-a-closed-panel-switches-panels-and-collapses-when-l18:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:18 applies to the shared WorkbenchSidebar panel and search state: collapsing Outline preserves its pinned flag.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/togglesidebarpanel-opens-a-closed-panel-switches-panels-and-collapses-when-l21:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:21 applies to the shared WorkbenchSidebar panel and search state: Folios can become active from a closed left panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/togglesidebarpanel-opens-a-closed-panel-switches-panels-and-collapses-when-l24:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:24 applies to the shared WorkbenchSidebar panel and search state: Figures replaces the active Folios panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/togglesidebarpin-collapses-the-drawer-when-unpinning-and-restores-outline--l29:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:29 applies to the shared WorkbenchSidebar panel and search state: unpinning an open Outline collapses it and clears the pinned state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/togglesidebarpin-collapses-the-drawer-when-unpinning-and-restores-outline--l32:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:32 applies to the shared WorkbenchSidebar panel and search state: pinning a collapsed left sidebar opens the Outline fallback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/togglesidebarpin-collapses-the-drawer-when-unpinning-and-restores-outline--l35:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:35 applies to the shared WorkbenchSidebar panel and search state: pinning an open floating Figures panel preserves Figures.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/dismissfloatingsidebar-only-dismisses-when-unpinned-and-a-panel-is-open-l40:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:40 applies to the shared WorkbenchSidebar panel and search state: outside dismissal preserves the pinned Outline.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/dismissfloatingsidebar-only-dismisses-when-unpinned-and-a-panel-is-open-l43:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:43 applies to the shared WorkbenchSidebar panel and search state: outside dismissal closes an unpinned Search panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/openomnisearchpanel-activates-search-while-preserving-pin-state-l47:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:47 applies to the shared WorkbenchSidebar panel and search state: Omnisearch opens Search from the closed unpinned state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/openomnisearchpanel-activates-search-while-preserving-pin-state-l51:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:51 applies to the shared WorkbenchSidebar panel and search state: opening Search from pinned Outline preserves the pinned state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/pinsidebarpanel-pins-the-requested-panel-from-collapsed-floating-or-anothe-l58:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:58 applies to the shared WorkbenchSidebar panel and search state: an explicit pin operation opens and pins Search from a collapsed drawer.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/pinsidebarpanel-pins-the-requested-panel-from-collapsed-floating-or-anothe-l62:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:62 applies to the shared WorkbenchSidebar panel and search state: an explicit pin operation keeps the floating Folios panel active.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/pinsidebarpanel-pins-the-requested-panel-from-collapsed-floating-or-anothe-l66:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:66 applies to the shared WorkbenchSidebar panel and search state: pinning Document switches from Outline to Document and stays pinned.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/isdrawerfloating-reflects-floating-mode-when-unpinned-or-compact-and-false-l73:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:73 applies to the shared WorkbenchSidebar panel and search state: a pinned desktop Outline is not a floating drawer.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/isdrawerfloating-reflects-floating-mode-when-unpinned-or-compact-and-false-l74:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:74 applies to the shared WorkbenchSidebar panel and search state: an unpinned desktop Outline is floating.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/isdrawerfloating-reflects-floating-mode-when-unpinned-or-compact-and-false-l75:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:75 applies to the shared WorkbenchSidebar panel and search state: a visible compact Outline is floating even with the stored pinned preference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/isdrawerfloating-reflects-floating-mode-when-unpinned-or-compact-and-false-l76:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:76 applies to the shared WorkbenchSidebar panel and search state: a collapsed panel is not a floating drawer.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/filteromnisearchentries-matches-multi-token-queries-across-code-title-subt-l101:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:101 applies to the shared WorkbenchSidebar panel and search state: an empty Omnisearch query returns all three entries.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/filteromnisearchentries-matches-multi-token-queries-across-code-title-subt-l102:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:102 applies to the shared WorkbenchSidebar panel and search state: tokens distributed across the table check's metadata match its anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/filteromnisearchentries-matches-multi-token-queries-across-code-title-subt-l106:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:106 applies to the shared WorkbenchSidebar panel and search state: a figure code and vector-format query matches only FIG-01.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/filteromnisearchentries-matches-multi-token-queries-across-code-title-subt-l110:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:110 applies to the shared WorkbenchSidebar panel and search state: an unknown Omnisearch term yields no entries.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/shouldautofocusomnisearch-skips-raf-refocus-when-opened-by-input-focus-or--l114:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:114 applies to the shared WorkbenchSidebar panel and search state: opening Search by input focus suppresses the extra scheduled refocus.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/shouldautofocusomnisearch-skips-raf-refocus-when-opened-by-input-focus-or--l123:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:123 applies to the shared WorkbenchSidebar panel and search state: an already active input suppresses scheduled Search refocus.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/shouldautofocusomnisearch-skips-raf-refocus-when-opened-by-input-focus-or--l132:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:132 applies to the shared WorkbenchSidebar panel and search state: a closed Search panel has no autofocus.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/shouldautofocusomnisearch-skips-raf-refocus-when-opened-by-input-focus-or--l141:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:141 applies to the shared WorkbenchSidebar panel and search state: an open non-Search panel does not move focus into Omnisearch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/workbenchSidebar.test.ts/shouldautofocusomnisearch-skips-raf-refocus-when-opened-by-input-focus-or--l150:a",
+    "status": "applicable",
+    "rationale": "The local assertion at workbenchSidebar.test.ts:150 applies to the shared WorkbenchSidebar panel and search state: a visible Search panel opened without an already active input can request autofocus.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.ts/contract-preview-zoom-min:a",
+    "status": "applicable",
+    "rationale": "The subject-local previewZoom.ts contract applies because clampPreviewZoom applies PREVIEW_ZOOM_MIN to protect the 50% lower bound used by both editor previews.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.ts/contract-preview-zoom-max:a",
+    "status": "applicable",
+    "rationale": "The subject-local previewZoom.ts contract applies because clampPreviewZoom applies PREVIEW_ZOOM_MAX to limit manual zoom to 150%.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.ts/contract-preview-zoom-default:a",
+    "status": "applicable",
+    "rationale": "The subject-local previewZoom.ts contract applies because PREVIEW_ZOOM_DEFAULT supplies the manual fallback before the measured Fit layout and initializes Deck preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.ts/contract-preview-zoom-slider-step:a",
+    "status": "applicable",
+    "rationale": "The subject-local previewZoom.ts contract applies because the range control in PreviewZoomBar uses PREVIEW_ZOOM_SLIDER_STEP as its input step, so keyboard nudges belong to this local contract.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/utils/previewZoom.ts/contract-preview-zoom-stops:a",
+    "status": "applicable",
+    "rationale": "The subject-local previewZoom.ts contract applies because stepPreviewZoom uses PREVIEW_ZOOM_STOPS for previous and next stops, distinct from the finer slider increment.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "INV:src/hooks/useCompactViewport.ts/runtime:a",
+    "status": "applicable",
+    "rationale": "useCompactViewport subscribes to the viewport media query used by both editors. Resizing across 1023 and 1024 in the same host exercises the active subscription, beyond testing initial render.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-390-left:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to the Document left rail at 390 px because the phone-width drawer overlays a narrow editor. Open and dismiss Outline via the host wiring (DocumentEditor.tsx:761–831) and compare canvas access and shell overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-390-right:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to the Document right rail at 390 px because the phone-width drawer overlays a narrow editor. Open and dismiss Preview via the host wiring (DocumentEditor.tsx:1017–1089) and compare canvas access and shell overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-768-left:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to the Document left rail at 768 px because the standard's Medium viewport still uses Pageworks' compact drawer below 1024 px. Open and dismiss Outline via the host wiring (DocumentEditor.tsx:761–831) and compare canvas access and shell overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-768-right:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to the Document right rail at 768 px because the standard's Medium viewport still uses Pageworks' compact drawer below 1024 px. Open and dismiss Preview via the host wiring (DocumentEditor.tsx:1017–1089) and compare canvas access and shell overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-1440-left:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to the Document left rail at 1440 px because the desktop rail operates at the upper width of the overflow requirement. Open and dismiss Outline via the host wiring (DocumentEditor.tsx:761–831) and compare canvas access and shell overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/document-1440-right:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to the Document right rail at 1440 px because the desktop rail operates at the upper width of the overflow requirement. Open and dismiss Preview via the host wiring (DocumentEditor.tsx:1017–1089) and compare canvas access and shell overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-390-left:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to the Deck left rail at 390 px because the phone-width drawer overlays a narrow editor. Open and dismiss Slides via the host wiring (PresentationEditor.tsx:555–626) and compare canvas access and shell overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-390-right:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to the Deck right rail at 390 px because the phone-width drawer overlays a narrow editor. Open and dismiss Preview via the host wiring (PresentationEditor.tsx:851–1044) and compare canvas access and shell overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-768-left:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to the Deck left rail at 768 px because the standard's Medium viewport still uses Pageworks' compact drawer below 1024 px. Open and dismiss Slides via the host wiring (PresentationEditor.tsx:555–626) and compare canvas access and shell overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-768-right:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to the Deck right rail at 768 px because the standard's Medium viewport still uses Pageworks' compact drawer below 1024 px. Open and dismiss Preview via the host wiring (PresentationEditor.tsx:851–1044) and compare canvas access and shell overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-1440-left:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to the Deck left rail at 1440 px because the desktop rail operates at the upper width of the overflow requirement. Open and dismiss Slides via the host wiring (PresentationEditor.tsx:555–626) and compare canvas access and shell overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  },
+  {
+    "rowId": "S06-chrome/deck-1440-right:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to the Deck right rail at 1440 px because the desktop rail operates at the upper width of the overflow requirement. Open and dismiss Preview via the host wiring (PresentationEditor.tsx:851–1044) and compare canvas access and shell overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:03:21Z"
+  }
+]

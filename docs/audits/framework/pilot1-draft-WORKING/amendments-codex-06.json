@@ -1,0 +1,1024 @@
+[
+  {
+    "rowId": "S05-figure/workspace-list-inspect:a",
+    "status": "applicable",
+    "rationale": "The workspace Figures · list · inspect case applies because the list thumbnail and filename buttons open Inspect with that row ID (WorkspaceAssetsView.tsx:1035–1055).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/workspace-list-rename:a",
+    "status": "applicable",
+    "rationale": "The workspace Figures · list · rename case applies because the list Rename button feeds the inline editor and commitRename (WorkspaceAssetsView.tsx:246–276,1120–1127).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/workspace-list-replace:a",
+    "status": "applicable",
+    "rationale": "The workspace Figures · list · replace case applies because the list Replace button binds the figure ID before file selection (WorkspaceAssetsView.tsx:1129–1139).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/workspace-list-delete:a",
+    "status": "applicable",
+    "rationale": "The workspace Figures · list · delete case applies because the list Delete action passes the row's figure to confirmation (WorkspaceAssetsView.tsx:1159–1167).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/workspace-grid-inspect:a",
+    "status": "applicable",
+    "rationale": "The workspace Figures · grid · inspect case applies because the grid thumbnail and card Inspect controls open the figure by ID (WorkspaceAssetsView.tsx:820–826,913–920).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/workspace-grid-rename:a",
+    "status": "applicable",
+    "rationale": "The workspace Figures · grid · rename case applies because the grid Rename control enters the inline editor for the selected card (WorkspaceAssetsView.tsx:246–276,922–929).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/workspace-grid-replace:a",
+    "status": "applicable",
+    "rationale": "The workspace Figures · grid · replace case applies because the grid Replace control captures the card ID before choosing bytes (WorkspaceAssetsView.tsx:931–940).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/workspace-grid-delete:a",
+    "status": "applicable",
+    "rationale": "The workspace Figures · grid · delete case applies because the grid Delete control targets the card and invokes its confirmation path (WorkspaceAssetsView.tsx:962–970).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/document-list-inspect:a",
+    "status": "applicable",
+    "rationale": "The document Figures · list · inspect case applies because the list row Actions menu supplies a concrete asset to Inspect (DocumentAssetsPanel.tsx:1358,1609–1620).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/document-list-rename:a",
+    "status": "applicable",
+    "rationale": "The document Figures · list · rename case applies because a list row opens its Actions menu, whose Rename choice passes activeMenuEntry into the shared editor (DocumentAssetsPanel.tsx:1358–1386,1632–1640).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/document-list-replace:a",
+    "status": "applicable",
+    "rationale": "The document Figures · list · replace case applies because the list row's Actions menu dispatches Replace for activeMenuEntry.id (DocumentAssetsPanel.tsx:1642–1649). Exercise it from List with a valid synthetic file.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/document-list-delete:a",
+    "status": "applicable",
+    "rationale": "The document Figures · list · delete case applies because List selection and the shared row menu resolve the target before the Document delete confirmation (DocumentAssetsPanel.tsx:1375–1386,1686–1701).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/document-grid-inspect:a",
+    "status": "applicable",
+    "rationale": "The document Figures · grid · inspect case applies because the grid thumbnail and supported Actions menu open Inspect by card ID (DocumentAssetsPanel.tsx:1178–1208,1609–1620).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/document-grid-rename:a",
+    "status": "applicable",
+    "rationale": "The document Figures · grid · rename case applies because the grid card's Actions menu reaches the shared Rename choice (DocumentAssetsPanel.tsx:1178–1283,1632–1640). Confirm the resulting card ID after accepted input.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/document-grid-replace:a",
+    "status": "applicable",
+    "rationale": "The document Figures · grid · replace case applies because the grid card's Actions menu uses the same ID-bound Replace path (DocumentAssetsPanel.tsx:1178–1283,1642–1649). Inspect the target card's resulting bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/document-grid-delete:a",
+    "status": "applicable",
+    "rationale": "The document Figures · grid · delete case applies because the grid card context uses activeMenuEntry to request deletion (DocumentAssetsPanel.tsx:1178–1283,1686–1701), so verify identity after synthetic confirmation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-focus/entry-workspace:a",
+    "status": "applicable",
+    "rationale": "D03 §5.6.1 applies to the Workspace Figures Inspect instance (WorkspaceAssetsView.tsx:1179–1184): the native modal calls showModal and explicitly focuses the Close control after saving the opener (AssetInspectDialog.tsx:75–84).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-focus/tab-workspace:a",
+    "status": "applicable",
+    "rationale": "D03 §5.6.1 applies to the Workspace Figures Inspect instance (WorkspaceAssetsView.tsx:1179–1184): showModal creates the focus-contained modal, so test forward traversal across the last currently enabled control (AssetInspectDialog.tsx:75–84).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-focus/shift-tab-workspace:a",
+    "status": "applicable",
+    "rationale": "D03 §5.6.1 applies to the Workspace Figures Inspect instance (WorkspaceAssetsView.tsx:1179–1184): the same native modal must reverse-wrap from the first focusable control without sending focus to the host behind it (AssetInspectDialog.tsx:75–84).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-focus/escape-workspace:a",
+    "status": "applicable",
+    "rationale": "D03 §5.6.1 applies to the Workspace Figures Inspect instance (WorkspaceAssetsView.tsx:1179–1184): closing the modal restores focus to the saved, still-connected opener on the ordinary close path (AssetInspectDialog.tsx:87–96).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-focus/entry-document:a",
+    "status": "applicable",
+    "rationale": "D03 §5.6.1 applies to the Document Figures Inspect instance (DocumentAssetsPanel.tsx:1710–1718): the native modal calls showModal and explicitly focuses the Close control after saving the opener (AssetInspectDialog.tsx:75–84).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-focus/tab-document:a",
+    "status": "applicable",
+    "rationale": "D03 §5.6.1 applies to the Document Figures Inspect instance (DocumentAssetsPanel.tsx:1710–1718): showModal creates the focus-contained modal, so test forward traversal across the last currently enabled control (AssetInspectDialog.tsx:75–84).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-focus/shift-tab-document:a",
+    "status": "applicable",
+    "rationale": "D03 §5.6.1 applies to the Document Figures Inspect instance (DocumentAssetsPanel.tsx:1710–1718): the same native modal must reverse-wrap from the first focusable control without sending focus to the host behind it (AssetInspectDialog.tsx:75–84).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-focus/escape-document:a",
+    "status": "applicable",
+    "rationale": "D03 §5.6.1 applies to the Document Figures Inspect instance (DocumentAssetsPanel.tsx:1710–1718): closing the modal restores focus to the saved, still-connected opener on the ordinary close path (AssetInspectDialog.tsx:87–96).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/applyassetselection-supports-uncapped-click-ctrl-click-and-shift-click-in--l32:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:32 applies because uncapped plain selection picks the requested single figure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/applyassetselection-supports-uncapped-click-ctrl-click-and-shift-click-in--l35:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:35 applies because Shift extends uncapped selection across the visible b through d range.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/applyassetselection-supports-uncapped-click-ctrl-click-and-shift-click-in--l38:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:38 applies because Ctrl adds a fourth figure without discarding the existing range.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/applyassetselection-supports-uncapped-click-ctrl-click-and-shift-click-in--l41:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:41 applies because Ctrl toggles an already selected figure off while preserving the other IDs.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/applyassetselection-enforces-maxcount-2-for-figure-picker-and-maxcount-1-f-l48:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:48 applies because the Figure picker accepts two selected figures at its configured cap.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/applyassetselection-enforces-maxcount-2-for-figure-picker-and-maxcount-1-f-l52:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:52 applies because a third Ctrl selection is ignored at the two-Figure cap.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/applyassetselection-enforces-maxcount-2-for-figure-picker-and-maxcount-1-f-l62:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:62 applies because a Shift range beyond the Figure picker cap is truncated to its first two entries.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/applyassetselection-enforces-maxcount-2-for-figure-picker-and-maxcount-1-f-l72:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:72 applies because the one-Diagram picker replaces the prior selection even for a Ctrl click.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/filterassetentries-and-countassetissues-filter-by-status-filename-format-a-l98:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:98 applies because a used clean SVG without warning flags does not populate Issues.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/filterassetentries-and-countassetissues-filter-by-status-filename-format-a-l99:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:99 applies because a raster PNG receives a warning even with recorded usages.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/filterassetentries-and-countassetissues-filter-by-status-filename-format-a-l100:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:100 applies because an SVG flagged for sanitization receives a warning even when unused.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/filterassetentries-and-countassetissues-filter-by-status-filename-format-a-l101:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:101 applies because the issue count includes the raster and flagged SVG and excludes the clean SVG.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/filterassetentries-and-countassetissues-filter-by-status-filename-format-a-l103:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:103 applies because the unused filter retains the only asset with zero uses.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/filterassetentries-and-countassetissues-filter-by-status-filename-format-a-l107:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:107 applies because the issue filter shows the raster and flagged SVG together.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/filterassetentries-and-countassetissues-filter-by-status-filename-format-a-l111:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:111 applies because a section label query returns the figure used in that section.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/filterassetentries-and-countassetissues-filter-by-status-filename-format-a-l115:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:115 applies because filename search intersects with the Issues filter instead of bypassing it.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/nextassetfocusindex-handles-arrowdown-arrowup-home-end-and-empty-lists-l122:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:122 applies because ArrowDown on an empty list has no focusable index.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/nextassetfocusindex-handles-arrowdown-arrowup-home-end-and-empty-lists-l123:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:123 applies because ArrowDown from outside a populated list enters at the first item.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/nextassetfocusindex-handles-arrowdown-arrowup-home-end-and-empty-lists-l124:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:124 applies because ArrowUp from outside the list enters at the last item.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/nextassetfocusindex-handles-arrowdown-arrowup-home-end-and-empty-lists-l125:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:125 applies because ArrowDown from the first item advances exactly one index.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/nextassetfocusindex-handles-arrowdown-arrowup-home-end-and-empty-lists-l126:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:126 applies because ArrowDown at the last item stays within the list.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/nextassetfocusindex-handles-arrowdown-arrowup-home-end-and-empty-lists-l127:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:127 applies because ArrowUp from the second item returns to the first.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/nextassetfocusindex-handles-arrowdown-arrowup-home-end-and-empty-lists-l128:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:128 applies because ArrowUp at the first item stays within the list.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/nextassetfocusindex-handles-arrowdown-arrowup-home-end-and-empty-lists-l129:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:129 applies because Home moves focus to the first available figure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/nextassetfocusindex-handles-arrowdown-arrowup-home-end-and-empty-lists-l130:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:130 applies because End moves focus to the last available figure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/getsavedassetviewmode-and-saveassetviewmode-round-trip-with-safe-fallback-l146:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:146 applies because an unset Figures view preference falls back to List.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/getsavedassetviewmode-and-saveassetviewmode-round-trip-with-safe-fallback-l148:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:148 applies because saving Grid writes the shared Figures view key.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/getsavedassetviewmode-and-saveassetviewmode-round-trip-with-safe-fallback-l149:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:149 applies because reading the saved Figures preference restores Grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.test.ts/getsavedassetviewmode-and-saveassetviewmode-round-trip-with-safe-fallback-l151:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in assetView.test.ts:151 applies because saving List after Grid restores List on read-back.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/migratelegacylibraryassets-deduplicates-identical-assets-and-remaps-collid-l86:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:86 applies because migration accounts for all three legacy documents in the collision fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/migratelegacylibraryassets-deduplicates-identical-assets-and-remaps-collid-l87:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:87 applies because migration removes the first document's legacy map after moving its figure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/migratelegacylibraryassets-deduplicates-identical-assets-and-remaps-collid-l88:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:88 applies because migration removes the second document's legacy map after sharing and adding figures.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/migratelegacylibraryassets-deduplicates-identical-assets-and-remaps-collid-l89:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:89 applies because migration removes the third document's legacy map after rewriting its colliding reference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/migratelegacylibraryassets-deduplicates-identical-assets-and-remaps-collid-l90:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:90 applies because the first payload remains assigned to the original diagram.png ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/migratelegacylibraryassets-deduplicates-identical-assets-and-remaps-collid-l91:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:91 applies because the other payload retains the existing chart.png workspace ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/migratelegacylibraryassets-deduplicates-identical-assets-and-remaps-collid-l93:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:93 applies because the colliding diagram reference follows the identical bytes already held under chart.png.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/mergeassetsintoworkspace-suffixes-colliding-ids-with-unique-bytes-and-rewr-l111:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:111 applies because merging a same-ID different-payload figure preserves the original asset.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/mergeassetsintoworkspace-suffixes-colliding-ids-with-unique-bytes-and-rewr-l112:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:112 applies because the incoming payload receives the fresh flow-2.png ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/mergeassetsintoworkspace-suffixes-colliding-ids-with-unique-bytes-and-rewr-l113:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:113 applies because the merge reports the precise remapped ID for incoming prose.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/mergeassetsintoworkspace-suffixes-colliding-ids-with-unique-bytes-and-rewr-l114:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:114 applies because the incoming section body points at the new collision-safe ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/indexworkspaceassets-tracks-cross-document-usages-and-approved-baseline-co-l137:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:137 applies because the Figures index totals both used and unused workspace assets.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/indexworkspaceassets-tracks-cross-document-usages-and-approved-baseline-co-l138:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:138 applies because the index counts the single cross-document figure as used.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/indexworkspaceassets-tracks-cross-document-usages-and-approved-baseline-co-l139:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:139 applies because the index counts the unreferenced PNG as unused.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/indexworkspaceassets-tracks-cross-document-usages-and-approved-baseline-co-l142:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:142 applies because the shared SVG is present as an inspectable index entry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/indexworkspaceassets-tracks-cross-document-usages-and-approved-baseline-co-l143:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:143 applies because the shared SVG's index records both referencing folio identities.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/indexworkspaceassets-tracks-cross-document-usages-and-approved-baseline-co-l144:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:144 applies because the index distinguishes one Approved reference from the Draft reference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/indexworkspaceassets-tracks-cross-document-usages-and-approved-baseline-co-l145:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:145 applies because the shared SVG's usage total aggregates both documents.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/renameworkspaceasset-and-replaceworkspaceasset-update-references-across-al-l168:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:168 applies because a valid rename reports successful application for both referencing folios.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/renameworkspaceasset-and-replaceworkspaceasset-update-references-across-al-l170:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:170 applies because renaming a PNG preserves its extension in the accepted new ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/renameworkspaceasset-and-replaceworkspaceasset-update-references-across-al-l171:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:171 applies because the rename reports both affected documents.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/renameworkspaceasset-and-replaceworkspaceasset-update-references-across-al-l172:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:172 applies because the rename reports both rewritten references.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/renameworkspaceasset-and-replaceworkspaceasset-update-references-across-al-l173:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:173 applies because the first document gets the new figure ID and retains its alt text.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/renameworkspaceasset-and-replaceworkspaceasset-update-references-across-al-l174:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:174 applies because the second document gets the same new ID with its own alt text preserved.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/renameworkspaceasset-and-replaceworkspaceasset-update-references-across-al-l183:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:183 applies because the selected figure replacement produces a valid result with SVG bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/renameworkspaceasset-and-replaceworkspaceasset-update-references-across-al-l184:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:184 applies because cross-format replacement changes the ID to the SVG extension.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/renameworkspaceasset-and-replaceworkspaceasset-update-references-across-al-l185:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:185 applies because the replacement reports an extension change for the UI's follow-up state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/renameworkspaceasset-and-replaceworkspaceasset-update-references-across-al-l186:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:186 applies because the replacement identifies both affected documents after the extension migration.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/renameworkspaceasset-and-replaceworkspaceasset-update-references-across-al-l187:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:187 applies because the first document now points to campus-map.svg.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/renameworkspaceasset-and-replaceworkspaceasset-update-references-across-al-l188:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:188 applies because the second document points to the replacement SVG independently of the first.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/removeunusedworkspaceassets-never-deletes-assets-referenced-by-other-works-l210:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:210 applies because the cleanup removal list contains the true orphan only.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/removeunusedworkspaceassets-never-deletes-assets-referenced-by-other-works-l211:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:211 applies because the asset map retains the figure referenced by another document.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/bundlereferencedassetsfordraft-exports-only-assets-referenced-by-that-docu-l225:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:225 applies because the document export includes the referenced SVG and omits the other asset.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/deleteworkspaceassets-and-filterworkspaceassets-handle-bulk-deletion-and-d-l240:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:240 applies because the Figures query matches a referencing document's code.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/deleteworkspaceassets-and-filterworkspaceassets-handle-bulk-deletion-and-d-l241:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:241 applies because the Unused filter returns the asset without document references.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/deleteworkspaceassets-and-filterworkspaceassets-handle-bulk-deletion-and-d-l242:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:242 applies because the Issues filter includes the raster warning case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.test.ts/deleteworkspaceassets-and-filterworkspaceassets-handle-bulk-deletion-and-d-l248:a",
+    "status": "applicable",
+    "rationale": "The subject-local Figures assertion in workspaceAssets.test.ts:248 applies because bulk deletion removes the requested raster while preserving the unrelated SVG.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.ts/contract-asset-drag-mime:a",
+    "status": "applicable",
+    "rationale": "assetView.ts declares ASSET_DRAG_MIME as the app's Figure drag payload type. The Document insertion target must read the same declared type emitted by the figures source.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/assetView.ts/contract-saveassetviewmode:a",
+    "status": "applicable",
+    "rationale": "saveAssetViewMode in assetView.ts writes the pageworks-assets-view-v1 preference used by the shared figures surfaces. The save/read case is relevant across both List and Grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceAssets.ts/contract-resolveeffectiveassets:a",
+    "status": "applicable",
+    "rationale": "resolveEffectiveAssets combines legacy document assets with the workspace map. Collision precedence and preservation of legacy-only entries matter to the figure resolver.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetInspectDialog.tsx/btn-asset-inspect-close-l165c11-workspace-btn-asset-inspect-close:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at AssetInspectDialog.tsx:165: activating Close dismisses the current asset dialog through its shared close path.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetInspectDialog.tsx/jump-to-u-sectionlabel-line-u-lineidx-1-l256c27-workspace-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at AssetInspectDialog.tsx:256: Jump to usage transfers focus to a section and line. Use the Document host with onJumpToUsage and a current-document usage; the Workspace host lacks this callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetInspectDialog.tsx/open-doc-code-doc-title-doc-status-l275c27-workspace-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at AssetInspectDialog.tsx:275: the current-document usage branch opens a different referencing folio. Use Document with currentDocId, onJumpToUsage and an externally referenced fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetInspectDialog.tsx/open-doc-code-doc-title-doc-status-l306c21-workspace-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at AssetInspectDialog.tsx:306: the alternate usage branch opens the referenced folio by docId. Use Workspace without a current-document jump context.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetInspectDialog.tsx/btn-asset-inspect-sanitize-l332c17-workspace-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at AssetInspectDialog.tsx:332: Sanitize SVG sends the chosen figure ID to the SVG action handler. Seed an SVG with a sanitize warning to show the button.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetInspectDialog.tsx/btn-asset-inspect-preset-l342c15-workspace-btn-asset-inspect-preset:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at AssetInspectDialog.tsx:342: the vector preset button sends the inspected SVG ID to the preset handler.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetInspectDialog.tsx/oncopymarkdown-entry-l358c13-workspace-copy-markdown:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at AssetInspectDialog.tsx:358: Copy Markdown uses the inspected entry rather than the wider selection.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetInspectDialog.tsx/closetransferringfocus-onstartrename-ent-l366c13-workspace-rename:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at AssetInspectDialog.tsx:366: Rename dismisses Inspect with focus transfer and opens the entry-specific editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetInspectDialog.tsx/ontriggerreplace-entry-id-l377c13-workspace-replace-figure:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at AssetInspectDialog.tsx:377: Replace figure presents the file choice for the inspected ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetInspectDialog.tsx/ondownload-entry-l385c13-workspace-download-figure:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at AssetInspectDialog.tsx:385: Download figure passes the inspected entry to the download handler.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetInspectDialog.tsx/closetransferringfocus-onrequestdelete-e-l393c13-workspace-delete:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at AssetInspectDialog.tsx:393: Delete dismisses Inspect with focus transfer and requests confirmation for that figure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetInspectDialog.tsx/btn-asset-inspect-insert-l407c13-workspace-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at AssetInspectDialog.tsx:407: Insert at cursor exists when the host supplies onInsert and is enabled in a prose section. DocumentAssetsPanel.tsx:1712–1716 binds this path; Workspace Inspect has no insertion callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/new-figure-name-l519c11-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:519: the open rename editor accepts text for its selected figure ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/save-l550c11-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:550: Save submits the inline figure-name draft through commitRename.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/cancel-l557c11-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:557: Cancel exits the inline editor without invoking the rename commit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/btn-home-assets-filter-tab-id-l642c19-workspace-btn-home-assets-filter-all:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:642: the All button shows the complete fixture including both referenced and unreferenced figures.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/btn-home-assets-filter-tab-id-l642c19-workspace-btn-home-assets-filter-used:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:642: the Used button restricts the view to figures referenced in a folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/btn-home-assets-filter-tab-id-l642c19-workspace-btn-home-assets-filter-unused:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:642: the Unused button restricts the view to figures without workspace references.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/btn-home-assets-filter-tab-id-l642c19-workspace-btn-home-assets-filter-issues:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:642: the Issues button restricts the view to warning-bearing figures.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/btn-home-assets-view-list-l669c15-workspace-btn-home-assets-view-list:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:669: the List view button selects the shared list preference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/btn-home-assets-view-grid-l684c15-workspace-btn-home-assets-view-grid:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:684: the Grid view button selects the shared grid preference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/btn-home-assets-clean-unused-l703c13-workspace-btn-home-assets-clean-unused:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:703: Clean unused invokes the cleanup confirmation path in a populated workspace.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/btn-workspace-assets-upload-l714c11-workspace-btn-workspace-assets-upload:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:714: the toolbar Upload figures button opens the file picker.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/btn-home-assets-delete-selected-l733c13-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:733: the selected-figures Delete button requests deletion for the checked IDs.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/clear-l745c13-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:745: Clear resets the figure selection while preserving stored figures.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/uploadinputref-current-click-l770c11-workspace-upload-figures:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:770: the initial-empty Upload figures action supplies a keyboard recovery route.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/reset-filters-l784c11-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:784: Reset filters restores the filtered-empty view without deleting figures.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/inspect-entry-id-l820c19-workspace-inspect-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:820: the grid thumbnail button opens Inspect for its own asset ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/select-entry-id-l837c21-workspace-select-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:837: the grid checkbox changes selection of its own figure ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/open-doc-code-doc-title-doc-status-l886c29-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:886: the grid usage chip opens the referencing folio rather than the figure dialog.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/more-l898c29-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:898: the grid + more control opens the full usage view. Seed enough referencing folios to expose the overflow control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/inspect-entry-id-l913c25-workspace-inspect-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:913: the grid action-bar Inspect button opens the selected card's metadata.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/rename-entry-id-l922c25-workspace-rename-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:922: the grid action-bar Rename control enters that card's inline editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/replace-entry-id-l931c25-workspace-replace-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:931: the grid action-bar Replace control captures that card ID before file selection.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/download-entry-id-l943c25-workspace-download-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:943: the grid action-bar Download control dispatches the correct figure payload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/copy-markdown-for-entry-id-l952c25-workspace-copy-markdown-for-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:952: the grid action-bar Copy Markdown produces the reference for that card ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/delete-entry-id-l962c23-workspace-delete-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:962: the grid action-bar Delete control transfers that card's ID to confirmation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/select-entry-id-l1022c23-workspace-select-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:1022: the list checkbox toggles the row's figure ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/inspect-entry-id-l1035c27-workspace-inspect-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:1035: the list thumbnail opens Inspect for its own row rather than the bulk selection.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/entry-id-l1051c27-workspace-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:1051: the list filename button opens Inspect for the named figure as a distinct keyboard entry point.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/open-doc-code-doc-title-doc-status-l1095c29-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:1095: the list usage chip opens the referencing folio by its own ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/inspect-entry-id-l1111c25-workspace-inspect-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:1111: the list action-bar Inspect button opens metadata for that row.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/rename-entry-id-l1120c25-workspace-rename-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:1120: the list action-bar Rename control enters the editor for that row.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/replace-entry-id-l1129c25-workspace-replace-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:1129: the list action-bar Replace control targets the row before opening the file picker.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/download-entry-id-l1141c25-workspace-download-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:1141: the list action-bar Download control uses the row's payload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/copy-markdown-for-entry-id-l1150c25-workspace-copy-markdown-for-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:1150: the list action-bar Copy Markdown uses the row's asset reference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceAssetsView.tsx/delete-entry-id-l1159c25-workspace-delete-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to this control at WorkspaceAssetsView.tsx:1159: the list action-bar Delete control requests confirmation for the row's figure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/workspace-rejected-replace:a",
+    "status": "applicable",
+    "rationale": "The Workspace Figures · Replace figure case applies because WorkspaceAssetsView.tsx:286–347 validates the picked file before applying replacement and reports a rejection. Compare the selected entry with its original snapshot for the invalid choice.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/workspace-clean-unused:a",
+    "status": "applicable",
+    "rationale": "The Workspace Figures · Clean unused case applies because WorkspaceAssetsView.tsx:481–508 delegates to removeUnusedWorkspaceAssets with the workspace library. Use a shared reference and a separate orphan to exercise the protection.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/workspace-asset-renamed:a",
+    "status": "applicable",
+    "rationale": "The Workspace Figures · reference-preserving Rename case applies because WorkspaceAssetsView.tsx:253–277 passes all items to renameWorkspaceAsset and persists the rewritten records. Verify references in two distinct folios after the new asset ID is committed.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/document-rejected-replace:a",
+    "status": "applicable",
+    "rationale": "The Document Figures · Replace figure case applies because DocumentAssetsPanel.tsx:463–508 routes a chosen file through onReplaceAsset, and useDocumentAssets.ts:233–261 validates and previews before commit. Compare original storage with the rejected result.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/document-clean-unused:a",
+    "status": "applicable",
+    "rationale": "The Document Figures · Clean unused case applies because useDocumentAssets.ts:433–452 invokes workspace-aware cleanup with the current draft and library. An asset referenced by another document is a meaningful retained control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  },
+  {
+    "rowId": "S05-figure/document-asset-renamed:a",
+    "status": "applicable",
+    "rationale": "The Document Figures · reference-preserving Rename case applies because DocumentAssetsPanel.tsx:429–445 passes the chosen ID and name to the Document rename handler, which rewrites the workspace references and current draft (useDocumentAssets.ts:187–230).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:01:22Z"
+  }
+]

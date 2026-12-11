@@ -1,0 +1,366 @@
+[
+  {
+    "rowId": "C04-provenance:a",
+    "status": "applicable",
+    "rationale": "The live smoke workflow waits for build-info.json to identify the audited commit. Capture the full SHA, branch and build timestamp from the exact origin used for later evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.github/workflows/live-smoke.yml/manifest:a",
+    "status": "applicable",
+    "rationale": "The workflow passes github.sha as --wait-for-sha for a push. Inspect the poller's comparison and retain the matching manifest before attributing live smoke results to the audited source.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.github/workflows/live-smoke.yml/failure:a",
+    "status": "applicable",
+    "rationale": "The workflow calls report-regression.sh from its failure branch. Trace the failed outcome and required inputs in source using a hypothetical record.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.github/workflows/live-smoke.yml/timeout:a",
+    "status": "applicable",
+    "rationale": "The live smoke job has a 15-minute limit and gives the SHA poll 300 seconds. Record each timer at its own level and inspect the timeout exit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:public/manifest.webmanifest/install:a",
+    "status": "applicable",
+    "rationale": "The manifest defines root startup and standalone display. Those values apply to the installable offline Workspace; trace the index link to the manifest and its start URL to the shell.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:public/manifest.webmanifest/icons:a",
+    "status": "applicable",
+    "rationale": "The install manifest supplies icon URLs, types and sizes. Compare the dimensions in the built assets and the manifest declarations.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:scripts/report-regression.sh/route:a",
+    "status": "applicable",
+    "rationale": "The script is wired from live smoke to the regression issue reporting route. Inspect its request assembly and issue destination in source using synthetic failure metadata.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:scripts/write-build-info.mjs/sha:a",
+    "status": "applicable",
+    "rationale": "The post-build script writes the full SHA from Workers, Pages, Actions or Git in priority order. Compare the full emitted field to the audited commit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:scripts/write-build-info.mjs/branch:a",
+    "status": "applicable",
+    "rationale": "The post-build script records the provider branch or Git fallback. Use the known build branch and check the field from that build context.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:scripts/write-build-info.mjs/built-at:a",
+    "status": "applicable",
+    "rationale": "The post-build script populates builtAt with an ISO timestamp. Check parseability and relate the timestamp to the build that produced the manifest.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:scripts/write-sw.mjs/precache:a",
+    "status": "applicable",
+    "rationale": "The service worker install opens its cache and adds the root plus the dist walk. Compare the generated list against shell, hashed assets and other offline dependencies.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:scripts/write-sw.mjs/cache:a",
+    "status": "applicable",
+    "rationale": "The cache name contains shortSha plus a hash of the precache URLs. Use two controlled builds with distinct names and check the activation cleanup path.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:scripts/write-sw.mjs/manifest:a",
+    "status": "applicable",
+    "rationale": "The generator excludes build-info.json from precache and the worker bypasses it in fetch handling. The deployed SHA poll depends on fresh manifest fetches.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "C04-offline/register:a",
+    "status": "applicable",
+    "rationale": "src/main.tsx registers sw.js in production on supported browsers. Use a served production bundle and record registration, activation and the generated cache key.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "C04-offline/reload:a",
+    "status": "applicable",
+    "rationale": "The generated worker handles document navigation using a cached index fallback. Establish that an online visit activated and warmed the worker before taking the same origin offline.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "C04-offline/edit:a",
+    "status": "applicable",
+    "rationale": "Workspace draft storage uses the browser profile and the offline shell permits editing. Edit a synthetic folio under a warmed worker and reload within the same isolated profile.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "C04-offline/reconnect:a",
+    "status": "applicable",
+    "rationale": "The draft remains on the same origin and the worker excludes build-info.json. Verify both draft retention and a fresh manifest fetch after enabling the network.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "C04-offline/cache-update:a",
+    "status": "applicable",
+    "rationale": "The generated cache name depends on shortSha and the URL list, and activation deletes stale Pageworks caches. Change deployed worker bytes through a controlled second build and retain the same origin for the saved folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.env.example/credentials:a",
+    "status": "applicable",
+    "rationale": "The environment example describes the client-only app and documents an optional local E2E port. Inspect tracked declarations for usable credential literals.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.github/CODEOWNERS/paths:a",
+    "status": "applicable",
+    "rationale": "CODEOWNERS lists review owners on repository-sensitive paths. Compare it to the Project Profile paths at the same revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.github/dependabot.yml/update-scope:a",
+    "status": "applicable",
+    "rationale": "Dependabot declares GitHub Actions and Bun ecosystems with separate update entries. Check each against the matching pinned tooling and review route.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.github/workflows/ci.yml/verify:a",
+    "status": "applicable",
+    "rationale": "The verify job independently invokes the type check, tests, build and static checks. Save the completed step results for the selected SHA.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.github/workflows/ci.yml/install:a",
+    "status": "applicable",
+    "rationale": "CI reads the Bun version from package.json and installs frozen. Compare the setup output and lockfile step to the pinned packageManager field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.github/workflows/e2e.yml/filter:a",
+    "status": "applicable",
+    "rationale": "The job computes browser relevance from the PR diff and guards the browser steps with that result. A green summary needs the browser step conclusions to establish execution.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.github/workflows/e2e.yml/runner:a",
+    "status": "applicable",
+    "rationale": "The browser path sets up Playwright, axe-core and Chromium before running the configured browser suite. Inspect the browser-relevant path and runner invocation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.github/workflows/token-drift.yml/drift:a",
+    "status": "applicable",
+    "rationale": "The scheduled drift workflow generates the token artifact, checks its diff and uses the configured sync branch only on change. Trace the workflow and compare the declared cron and branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.gitignore/lock:a",
+    "status": "applicable",
+    "rationale": "The ignore policy marks package-lock.json as foreign to the Bun workflow. Inspect the checked-in ignore rule and whether the file is tracked.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:.node-version/node:a",
+    "status": "applicable",
+    "rationale": "The dotfile is the local Node major declaration used to compare with setup-node and actual runner outputs.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:AGENTS.md/constraints:a",
+    "status": "applicable",
+    "rationale": "The project rules and profile specify pins, required checks, promotion environment and Owner authority. Record each against its named config or review gate.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:ARCHITECTURE.md/protected:a",
+    "status": "applicable",
+    "rationale": "Architecture section 5 gives the working boundaries relevant to Pilot 1 evidence and changes. Match those paths to row inventory and protection scope.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:DESIGN.md/finalized:a",
+    "status": "applicable",
+    "rationale": "The Design finalized area table names surfaces with constraint and owner status. Compare each named host to the relevant source path and protected inspection scope.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:GLOSSARY.md/copy:a",
+    "status": "applicable",
+    "rationale": "The Glossary supplies the current labels and retired alternatives used to judge visible copy and T6 matches. Trace both types of terms to reachable surfaces.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:CLAUDE.md/shim:a",
+    "status": "applicable",
+    "rationale": "The Claude entry file directs that platform to AGENTS.md. Check the actual referenced rules and any shim-specific language.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:GEMINI.md/shim:a",
+    "status": "applicable",
+    "rationale": "The Gemini entry file directs that platform to AGENTS.md. Check the actual referenced rules and any shim-specific language.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:metadata.json/permissions:a",
+    "status": "applicable",
+    "rationale": "The host metadata controls requested frame permissions. Inspect the exact array and compare it with the empty permission set required by the project.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:package.json/bun:a",
+    "status": "applicable",
+    "rationale": "The packageManager field controls the Bun version installed in CI and documented for local verification. Compare the literal pin to the gate and rules.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:package.json/wrangler:a",
+    "status": "applicable",
+    "rationale": "Wrangler is declared as an exact development dependency and drives the Worker deployment toolchain. Match its literal version to the project profile.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:package.json/check:a",
+    "status": "applicable",
+    "rationale": "The check command chains lint, unit tests, build and dist checks. Confirm both the component scripts and their ordering.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:bun.lock/frozen:a",
+    "status": "applicable",
+    "rationale": "The checked-in Bun lockfile feeds frozen CI installation. Record the package manager version and absence of lockfile changes after the pinned install.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:tsconfig.json/strict:a",
+    "status": "applicable",
+    "rationale": "The compiler enables strict mode for the TypeScript project. Check the include/exclude configuration with the same tsc invocation as the lint script.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:tsconfig.json/emit:a",
+    "status": "applicable",
+    "rationale": "The TypeScript configuration and npm lint command both request noEmit. Verify that type checking leaves no generated tracked output.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:vite.config.ts/assets:a",
+    "status": "applicable",
+    "rationale": "The Vite build plugin copies unbundled src/assets content into the production output when present. Compare the source paths and resulting dist files.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:vite.config.ts/hmr:a",
+    "status": "applicable",
+    "rationale": "The dev configuration reads DISABLE_HMR for HMR and watcher control. Compare dev server settings with the flag true and absent.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:vite.config.ts/chunks:a",
+    "status": "applicable",
+    "rationale": "The build budget relies on lazy editor entry points and dynamic PDF finishing and workspace import. Trace their runtime import sites and the built entry graph.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:wrangler.jsonc/spa:a",
+    "status": "applicable",
+    "rationale": "The Worker serves assets from dist and declares single-page-application fallback. Check the active Worker configuration and the built shell route.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:wrangler.jsonc/worker:a",
+    "status": "applicable",
+    "rationale": "The configuration identifies the deployment Worker and compatibility profile. Match the committed values to the build used for evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:public/_headers/nosniff:a",
+    "status": "applicable",
+    "rationale": "The static headers file declares nosniff for the applicable path. Check that the edge response delivers the declared header.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:public/_headers/csp:a",
+    "status": "applicable",
+    "rationale": "The static headers file carries the SPA CSP. Match the edge response policy to the committed rule and check normal boot with local synthetic inputs.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:scripts/sync-skills.mjs/mirror:a",
+    "status": "applicable",
+    "rationale": "The diffSkillTrees helper checks both locations by relative path and bytes. Its read-only check can distinguish missing, extra and changed mirrored entries.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "INV:scripts/sync-tokens.mjs/drift:a",
+    "status": "applicable",
+    "rationale": "The sync script constructs expectedCss from the supplied upstream bytes and banner. Use the pinned artifact in check mode and record the comparison exit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "C05-security/credential-policy:a",
+    "status": "applicable",
+    "rationale": "The client-only environment example and checked-in deployment configuration fall within the credential policy. Inspect declarations and bindings in source for actual credential values.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  },
+  {
+    "rowId": "S04-actions/rename:a",
+    "status": "not-applicable",
+    "rationale": "WorkspaceContextMenu exposes Open, Duplicate, Export as JSON and Delete. Its WorkspaceHome and App wiring contains no Rename action. Editor metadata changes have their own existing applicability rows, so the named Folios Actions path has no matching target in this catalog revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:58:58Z"
+  }
+]
