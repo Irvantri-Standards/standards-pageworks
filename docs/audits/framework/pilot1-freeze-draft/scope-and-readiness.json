@@ -3976,15 +3976,22 @@
     },
     "R01-F02/sticky-tab": {
       "planningFamilies": [
-        "populated"
-      ],
-      "exactFixtureIds": [
         "t4-synthetic-folio-1",
         "t4-synthetic-folio-2",
         "t4-synthetic-folio-3",
         "t4-synthetic-folio-4",
         "t4-synthetic-folio-5",
         "t4-synthetic-folio-6"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "t4-synthetic-folio-1",
+        "t4-synthetic-folio-2",
+        "t4-synthetic-folio-3",
+        "t4-synthetic-folio-4",
+        "t4-synthetic-folio-5",
+        "t4-synthetic-folio-6",
+        "browser-runtime-inputs"
       ]
     },
     "C04-provenance": {
@@ -6898,6 +6905,152 @@
         "approved-deck",
         "browser-runtime-inputs"
       ]
+    },
+    "R01-F03/gutter": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-F05/deprecated": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-F10/label-title": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-F10/label-identifier": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-F10/label-owner": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-F10/label-version": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-F10/label-date": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-F10/label-attribution": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-F10/label-body": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-F10/label-notes": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-F10/rename-workspace": {
+      "planningFamilies": [
+        "figures"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-F10/rename-document": {
+      "planningFamilies": [
+        "figures"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-O03/skip": {
+      "planningFamilies": [
+        "document",
+        "deck",
+        "figures"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "approved-document",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "R01-O07/shortcut": {
+      "planningFamilies": [
+        "document",
+        "deck",
+        "figures"
+      ],
+      "exactFixtureIds": [
+        "r01-inputs",
+        "approved-document",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -7007,143 +7160,6 @@
         "invalid"
       ],
       "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-F02/sticky-tab": {
-      "unboundFixtureIds": [],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "R01-F03/gutter": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "R01-F05/deprecated": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-F10/label-title": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-F10/label-identifier": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-F10/label-owner": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-F10/label-version": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-F10/label-date": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-F10/label-attribution": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-F10/label-body": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-F10/label-notes": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-F10/rename-workspace": {
-      "unboundFixtureIds": [
-        "figures"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-F10/rename-document": {
-      "unboundFixtureIds": [
-        "figures"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-O03/skip": {
-      "unboundFixtureIds": [
-        "deck",
-        "document",
-        "figures"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "R01-O07/shortcut": {
-      "unboundFixtureIds": [
-        "deck",
-        "document",
-        "figures"
-      ],
-      "unresolvedContextFields": [
-        "route",
         "locator",
         "theme"
       ]

@@ -45,6 +45,8 @@ isolation, Press boxes and crop marks, and Finish metadata, language, outlines a
 Deck and a measuring recipe, reducing it to 69.
 The [component inputs](../pilot1-approved-document-inputs/component-inputs.json) bind 21 rows (export and Preflight panel
 buttons, one radio and one input, activated from the keyboard), reducing it to 48.
+The [R01 inputs](../pilot1-approved-document-inputs/r01-inputs.json) bind 15 rows (sticky search, gutter, status-filter End
+key, Deck labels, inline rename, skip link and the Cmd/Ctrl+K shortcut), reducing it to 33.
 The [handoff note](HANDOFF.md) records the batch method, the helper scripts and the remaining families.
 The [freeze checklist](FREEZE-CHECKLIST.md) lists what the Owner must supply before a freeze.
 
