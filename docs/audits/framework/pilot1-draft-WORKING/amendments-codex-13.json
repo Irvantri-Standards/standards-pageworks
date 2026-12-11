@@ -1,0 +1,674 @@
+[
+  {
+    "rowId": "D01-sections/distribution:a",
+    "status": "applicable",
+    "rationale": "DocumentStructuredPanels.tsx:84–117 binds Name, Role and Organization to the indexed recipient fields and writes the changed distribution-row array. Verify each value after save and reload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "D01-sections/revision:a",
+    "status": "applicable",
+    "rationale": "DocumentStructuredPanels.tsx:358–422 updates only the edited indexed revision entry for its five named fields. The local structured-data persistence check applies.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "D01-sections/contents:a",
+    "status": "applicable",
+    "rationale": "DocumentStructuredPanels.tsx:181–281 routes inclusion, depth and list choices into ContentsSettings. The output consumers need the matching setting verified in preview and PDF scope.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "D01-sections/back:a",
+    "status": "applicable",
+    "rationale": "DocumentStructuredPanels.tsx:504–564 binds the Back Page inclusion, Notice and colophon settings independently. Verify the corresponding Back Page output against those exact booleans and text.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/renumberchapters-numbers-only-chapters-in-order-without-mutating-input-l39:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:39 applies to the Document canvas or outline workflow because chapter numbering follows current chapter order independently of fixed sections.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/renumberchapters-numbers-only-chapters-in-order-without-mutating-input-l40:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:40 applies to the Document canvas or outline workflow because renumbering does not change the original input's chapter number before commit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/renumberchapters-numbers-only-chapters-in-order-without-mutating-input-l41:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:41 applies to the Document canvas or outline workflow because renumbering leaves the nonchapter Cover object unchanged.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/getchapterindices-returns-list-positions-of-chapter-sections-l45:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:45 applies to the Document canvas or outline workflow because the chapter index finder returns only the three movable positions.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/movesection-and-reordersections-move-a-chapter-and-renumber-l50:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:50 applies to the Document canvas or outline workflow because moving ch3 to the front reorders the chapter ID sequence before saving.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/movesection-and-reordersections-move-a-chapter-and-renumber-l51:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:51 applies to the Document canvas or outline workflow because moving a chapter recalculates visible numbering for all shifted chapters.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/movesection-and-reordersections-move-a-chapter-and-renumber-l54:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:54 applies to the Document canvas or outline workflow because reordering two distinct valid chapter IDs returns a usable order.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/movesection-and-reordersections-move-a-chapter-and-renumber-l55:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:55 applies to the Document canvas or outline workflow because reordering by identity renumbers ch2, ch3 and ch1 in the resulting sequence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/reordersections-returns-null-for-unknown-or-identical-ids-l59:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:59 applies to the Document canvas or outline workflow because dropping a chapter on its own ID produces no move to persist.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/reordersections-returns-null-for-unknown-or-identical-ids-l60:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:60 applies to the Document canvas or outline workflow because a missing source ID produces no ordering mutation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/reordersections-returns-null-for-unknown-or-identical-ids-l61:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:61 applies to the Document canvas or outline workflow because a missing target ID produces no ordering mutation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/duplicatechapterat-inserts-a-renumbered-copy-after-the-original-l67:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:67 applies to the Document canvas or outline workflow because a copied chapter is inserted immediately after the source chapter.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/duplicatechapterat-inserts-a-renumbered-copy-after-the-original-l69:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:69 applies to the Document canvas or outline workflow because the copied chapter label uses the Copy suffix.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/duplicatechapterat-inserts-a-renumbered-copy-after-the-original-l70:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:70 applies to the Document canvas or outline workflow because the new chapter preserves the copied prose body.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/duplicatechapterat-inserts-a-renumbered-copy-after-the-original-l71:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:71 applies to the Document canvas or outline workflow because the copy remains a prose chapter that the canvas can edit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/duplicatechapterat-inserts-a-renumbered-copy-after-the-original-l72:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:72 applies to the Document canvas or outline workflow because creating a copy renumbers the inserted and trailing chapters.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/removesection-renumbers-and-moves-the-active-section-forward-when-it-is-re-l77:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:77 applies to the Document canvas or outline workflow because removing the selected chapter returns a valid edited document result.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/removesection-renumbers-and-moves-the-active-section-forward-when-it-is-re-l78:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:78 applies to the Document canvas or outline workflow because removing active ch2 moves the canvas to the following surviving ch3.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/removesection-renumbers-and-moves-the-active-section-forward-when-it-is-re-l79:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:79 applies to the Document canvas or outline workflow because deletion renumbers the surviving chapter sequence without gaps.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/removesection-renumbers-and-moves-the-active-section-forward-when-it-is-re-l82:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:82 applies to the Document canvas or outline workflow because deleting a different chapter preserves the current Cover selection.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/removesection-renumbers-and-moves-the-active-section-forward-when-it-is-re-l85:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:85 applies to the Document canvas or outline workflow because deleting the final active chapter advances selection to available Revision History.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/removesection-renumbers-and-moves-the-active-section-forward-when-it-is-re-l87:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:87 applies to the Document canvas or outline workflow because a nonexistent deletion ID returns no mutation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/insertnewchapter-adds-a-numbered-chapter-before-back-matter-l92:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:92 applies to the Document canvas or outline workflow because a new chapter is inserted before the first back-matter section.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/insertnewchapter-adds-a-numbered-chapter-before-back-matter-l94:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:94 applies to the Document canvas or outline workflow because the created chapter uses the next number after the existing three.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/insertnewchapter-adds-a-numbered-chapter-before-back-matter-l95:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:95 applies to the Document canvas or outline workflow because the new chapter is initialized with its default editable label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/insertnewchapter-adds-a-numbered-chapter-before-back-matter-l96:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:96 applies to the Document canvas or outline workflow because the new numbered chapter seeds matching example clause numbering.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/insertnewchapter-adds-a-numbered-chapter-before-back-matter-l99:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:99 applies to the Document canvas or outline workflow because when no back matter exists, the new chapter is appended at the end.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/nextappendixletter-and-insertappendix-place-appendices-before-revision-his-l104:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:104 applies to the Document canvas or outline workflow because the first added appendix receives A in the base document fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/nextappendixletter-and-insertappendix-place-appendices-before-revision-his-l106:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:106 applies to the Document canvas or outline workflow because Appendix A is inserted ahead of Revision History.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/nextappendixletter-and-insertappendix-place-appendices-before-revision-his-l107:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:107 applies to the Document canvas or outline workflow because the first appendix receives the expected letter-and-title label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/nextappendixletter-and-insertappendix-place-appendices-before-revision-his-l108:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:108 applies to the Document canvas or outline workflow because the added appendix is grouped with back matter.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/nextappendixletter-and-insertappendix-place-appendices-before-revision-his-l109:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:109 applies to the Document canvas or outline workflow because after Appendix A exists the next generated appendix letter is B.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/nextappendixletter-and-insertappendix-place-appendices-before-revision-his-l112:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:112 applies to the Document canvas or outline workflow because without Revision History the added appendix lands at the end.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applybodylinefix-inserts-a-table-source-line-after-the-table-l118:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:118 applies to the Document canvas or outline workflow because the table-source quick fix inserts the source after the table and preserves subsequent prose.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applybodylinefix-demotes-an-h1-to-h2-on-the-flagged-line-only-l123:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:123 applies to the Document canvas or outline workflow because the heading quick fix demotes only the flagged H1.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applybodylinefix-demotes-an-h1-to-h2-on-the-flagged-line-only-l124:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:124 applies to the Document canvas or outline workflow because a flagged line index outside the prose leaves the body unchanged.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applybodylinefix-re-serializes-embedded-svg-figures-on-the-flagged-line-e0-l134:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:134 applies to the Document canvas or outline workflow because the SVG quick fix transforms the selected figure line while retaining the introductory line.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applybodylinefix-re-serializes-embedded-svg-figures-on-the-flagged-line-e0-l135:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:135 applies to the Document canvas or outline workflow because a valid SVG remediation changes the target body rather than being a no-op.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applybodylinefix-leaves-bodies-unchanged-for-non-line-fixes-l140:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:140 applies to the Document canvas or outline workflow because a Cover metadata hint does not modify the prose body.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applybodylinefix-leaves-bodies-unchanged-for-non-line-fixes-l141:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:141 applies to the Document canvas or outline workflow because a prose fix without a concrete line index leaves the source intact.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applybodylinefix-leaves-bodies-unchanged-for-non-line-fixes-l142:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:142 applies to the Document canvas or outline workflow because a line index alone does not qualify as a body-line repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applybodylinefix-leaves-bodies-unchanged-for-non-line-fixes-l143:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:143 applies to the Document canvas or outline workflow because a recognized SVG fix with a zero-based line index qualifies as a body-line repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applydraftlinefix-sanitizes-asset-id-svg-figures-inside-draft-assets-while-l159:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:159 applies to the Document canvas or outline workflow because the asset-backed quick fix leaves the compact prose reference stable.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applydraftlinefix-sanitizes-asset-id-svg-figures-inside-draft-assets-while-l160:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:160 applies to the Document canvas or outline workflow because the asset-backed fix returns the updated asset map needed by the draft.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applydraftlinefix-sanitizes-asset-id-svg-figures-inside-draft-assets-while-l161:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:161 applies to the Document canvas or outline workflow because the repaired figure payload differs from the original asset.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentSections.test.ts/applydraftlinefix-sanitizes-asset-id-svg-figures-inside-draft-assets-while-l162:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at documentSections.test.ts:162 applies to the Document canvas or outline workflow because the returned asset passes the figure audit postcondition.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/snippets.test.ts/clause-numbers-continue-the-current-chapter-or-appendix-l13:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at snippets.test.ts:13 applies to the Document canvas or outline workflow because the empty Chapter 2 fixture starts clause numbering at 2.1.1.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/snippets.test.ts/clause-numbers-continue-the-current-chapter-or-appendix-l14:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at snippets.test.ts:14 applies to the Document canvas or outline workflow because a populated chapter finds the greatest existing clause and continues from 2.3.4 to 2.3.5.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/snippets.test.ts/clause-numbers-continue-the-current-chapter-or-appendix-l18:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at snippets.test.ts:18 applies to the Document canvas or outline workflow because Appendix A continues its own A-prefixed clause sequence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/snippets.test.ts/clause-numbers-continue-the-current-chapter-or-appendix-l19:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at snippets.test.ts:19 applies to the Document canvas or outline workflow because the inserted starter snippet combines the generated chapter clause number and editable text.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/snippets.test.ts/sign-off-is-dated-with-the-date-given-not-a-fixed-sample-date-l23:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at snippets.test.ts:23 applies to the Document canvas or outline workflow because the Sign-off workflow uses the supplied date in its generated text.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/snippets.test.ts/cross-reference-targets-come-from-the-document-so-the-snippet-resolves-l29:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at snippets.test.ts:29 applies to the Document canvas or outline workflow because a document with referenceable content yields targets for the insertion picker.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/snippets.test.ts/cross-reference-targets-come-from-the-document-so-the-snippet-resolves-l31:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at snippets.test.ts:31 applies to the Document canvas or outline workflow because the cross-reference picker presents unique reference IDs.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/utils/snippets.test.ts/cross-reference-targets-come-from-the-document-so-the-snippet-resolves-l32:a",
+    "status": "applicable",
+    "rationale": "The subject-local assertion at snippets.test.ts:32 applies to the Document canvas or outline workflow because the generated reference points to the same table anchor for its label and page-number placeholder.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:tests/fixtures/sample-formal-doc.md/pinned-input:a",
+    "status": "applicable",
+    "rationale": "The checked-in sample-formal-doc.md exercises Document import as a stable synthetic fixture. Verify the imported metadata and reconstructed heading and body content against its pinned bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentEditor.tsx/skip-to-writing-surface-l742c7-document-skip-to-writing-surface:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentEditor.tsx:742 because the skip link targets the Document writing surface and must be reachable from the keyboard.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentEditor.tsx/section-title-input-l904c15-document-section-title-input:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentEditor.tsx:904 because the section title input updates the selected section label rather than the whole folio title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentEditorOptions.tsx/btn-editor-options-l57c7-document-btn-editor-options:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentEditorOptions.tsx:57 because the native options button opens keyboard access to the editor switches.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentEditorOptions.tsx/toggle-paper-width-l81c11-document-toggle-paper-width:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentEditorOptions.tsx:81 because the paper-width switch changes the canvas-width preference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentEditorOptions.tsx/toggle-line-numbers-l104c15-document-toggle-line-numbers:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentEditorOptions.tsx:104 because the line-number toggle changes the visible gutter in a prose section.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentEditorOptions.tsx/toggle-auto-wrap-l124c15-document-toggle-auto-wrap:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentEditorOptions.tsx:124 because the wrap toggle changes text wrapping for the current editing surface.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentOutlineRail.tsx/onselectsection-sec-id-l125c19-document-cover:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentOutlineRail.tsx:125 because the fixed Cover button selects its own section and opens the Cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentOutlineRail.tsx/onselectsection-sec-id-l198c19-document-1-scope-and-purpose:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentOutlineRail.tsx:198 because the named chapter row selects the seeded Scope and Purpose section.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentOutlineRail.tsx/chapter-sec-num-sec-num-actions-l215c19-document-chapter-1-actions:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentOutlineRail.tsx:215 because the Chapter 1 Actions trigger binds its chapter identity to the menu.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentOutlineRail.tsx/onselectsection-sec-id-l258c19-document-appendix-a-supporting-material:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentOutlineRail.tsx:258 because the named Appendix A button opens its corresponding prose section.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentOutlineRail.tsx/btn-add-section-l276c9-document-btn-add-section:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentOutlineRail.tsx:276 because the Add section button opens the menu from which Chapter and Appendix are selected.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentOutlineRail.tsx/setaddmenuopen-false-onaddsection-chapte-l294c13-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentOutlineRail.tsx:294 because the Chapter menu item calls onAddSection with the chapter type.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentOutlineRail.tsx/setaddmenuopen-false-onaddsection-append-l306c13-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentOutlineRail.tsx:306 because the Appendix menu item calls onAddSection with the appendix type.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentOutlineRail.tsx/const-target-chaptermenu-id-setchapterme-l345c11-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentOutlineRail.tsx:345 because Move to top dispatches the selected nonfirst chapter to the first chapter position.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentOutlineRail.tsx/const-target-chaptermenu-id-setchapterme-l359c11-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentOutlineRail.tsx:359 because Move to bottom dispatches the selected nonlast chapter to the last chapter position.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentOutlineRail.tsx/const-target-chaptermenu-id-setchapterme-l373c11-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentOutlineRail.tsx:373 because the Duplicate chapter item dispatches the target ID to its copy action.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentOutlineRail.tsx/separator-l386c11-document-source:a",
+    "status": "not-applicable",
+    "rationale": "DocumentOutlineRail.tsx:386–389 contains a static Chapter Actions menu divider with role=separator. It has no focus stop, resize handler or panel geometry role. The named resize check belongs to the actual focusable workbench separator; keep the divider in source inventory.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentOutlineRail.tsx/const-target-chaptermenu-id-setchapterme-l390c11-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentOutlineRail.tsx:390 because Delete chapter requests the selected chapter deletion in a fixture where removal is enabled.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/dismiss-l875c11-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:875 because the figure-error Dismiss button is a separate keyboard action that closes the error alert.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/dismiss-l890c11-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:890 because the diagram-notice Dismiss button clears the status notice instead of the error state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/table-l924c9-document-table:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:924 because the toolbar Table button exposes table insertion in the prose canvas.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/figure-l931c9-document-figure:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:931 because the toolbar Figure button opens the figure insertion workflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/callout-l939c9-document-callout:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:939 because the toolbar Callout button inserts or opens the configured callout choice.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/xreftargets-length-0-add-a-captioned-tab-l946c9-document-insert-cross-reference:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:946 because the cross-reference toolbar button opens the target selection when a seeded target exists.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/sign-off-l960c9-document-sign-off:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:960 because the Sign-off toolbar button changes the current prose by inserting the sign-off block.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/btn-slash-trigger-l1037c11-document-btn-slash-trigger:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:1037 because the named slash trigger makes the same insertion menu reachable without typing a slash.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/section-textarea-l1117c11-document-section-textarea:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:1117 because the prose textarea is the editable keyboard target for the selected section's Markdown.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/item-onselect-l1301c29-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:1301 because the slash menu's Blocks branch dispatches the selected insertion action.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/item-onselect-l1337c31-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:1337 because the References branch can enter the cross-reference submenu when a valid target exists.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/back-l1365c31-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:1365 because the cross-reference submenu's Back button restores the root choice and pending focus.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionPanels.tsx/insertslashsnippet-xref-t-id-l1377c33-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentSectionPanels.tsx:1377 because the selected target menu item inserts a cross-reference using its own ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "D01-sections/fixed:a",
+    "status": "applicable",
+    "rationale": "DocumentOutlineRail.tsx renders fixed front sections separately from chapter actions, and documentSections.ts renumbers only chapter sections. The fixed identity and order case applies to the real outline.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "D01-sections/add-chapter:a",
+    "status": "applicable",
+    "rationale": "The Chapter menu calls DocumentEditor.handleAddSection, which uses insertNewChapter for the numbered prose section. Check the newly selected ID and chapter ordering.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "D01-sections/add-appendix:a",
+    "status": "applicable",
+    "rationale": "The Appendix menu uses the DocumentEditor add-section path and documentSections.ts appendix lettering. The new appendix must appear separately in back matter with the next letter.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "D01-sections/duplicate:a",
+    "status": "applicable",
+    "rationale": "DocumentOutlineRail.tsx:373–385 passes the target chapter ID to DocumentEditor.handleChapterAction. The duplicate path uses duplicateChapterAt, so check copied prose and a distinct ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "D01-sections/move:a",
+    "status": "applicable",
+    "rationale": "DocumentOutlineRail.tsx:345–372 and DocumentEditor.tsx:423–450 provide Move to top and Move to bottom and persist the renumbered order. The movement case is applicable; reconcile the catalog's Move up/down wording to the actual Chapter menu.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "D01-sections/delete:a",
+    "status": "applicable",
+    "rationale": "DocumentOutlineRail.tsx:390–403 passes the target to DocumentEditor.handleChapterAction, which confirms deletion and invokes removeSection. The selected synthetic ID and surviving active section are both in scope.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  }
+]

@@ -14,7 +14,7 @@ from the committed schema and catalog, then apply the saved amendment batches in
 - `amendments-codex-*.json` — amendment batches as received from the reviewer, kept verbatim
   alongside the manifest they were applied to, for an audit trail of who confirmed what and when.
 
-**Current review state:** 934 of 3,047 rows are reviewer-confirmed, with 2,113 at the
+**Current review state:** 1,313 of 3,047 rows are reviewer-confirmed, with 1,734 at the
 mechanical default. Batch 01 confirmed 15 rows, batch 02 completed the 34 active S01 shell
 and routing rows, batch 03 completed the 64 active S02 Launchpad and Topbar rows, and batch
 04 completed the 117 active S03 Folios library rows. Batch 05 confirmed 25 S04 Folio actions
@@ -22,13 +22,20 @@ and Preview rows. Batch 06 completed all 146 S05 Figures and Inspect dialog rows
 Batches 07 and 08 completed the 240 active S06 editor shell, sidebar, and preview zoom
 rows. Batches 09 and 10 completed the remaining shared-control cases in S07 (204 rows).
 Batch 11 confirmed 78 more S08 theme, font, and token cases, completing S08. Batch 12
-completed the 11 R02 automated verification gate applicability cases.
+completed the 11 R02 automated verification gate applicability cases. Batches 13–18
+completed the remaining Document editor, A4 output and Deck editor and preview cases
+(D01–D04, P01–P02). The manifest contains 1,312 applicable decisions and one
+not-applicable decision. The review continues with preflight and export.
 
 Batches 04 and 05 record fixture corrections for the empty Folios actions, Reset filters,
 and the empty and multi-selection Preview branches. The selection count is a local behavior
 and needs a citation other than D03 §5.2.5. The S04 Actions → Rename row remains unconfirmed.
 The current Folio menu exposes Open, Duplicate, Export and Delete, so the named rename
 route needs catalog reconciliation before freeze.
+
+Batches 13–18 record the Chapter menu wording mismatch, the prior source line pins for
+document-frame and flow assertions, and the static Chapter Actions divider. The divider
+stays in source inventory. The catalog's keyboard resize check does not apply to it.
 
 Batch 10 records the C02 controlled-class citation issue, the compact header badge's
 640 px visibility threshold, and the retained CommandPaletteDialog export. Source search only

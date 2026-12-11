@@ -1,0 +1,226 @@
+[
+  {
+    "rowId": "P01-slide-order/add:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:310–337 allocates the slide, updates ordering and sets activeSlideId. The local case compares saved IDs after adding a slide through the Slides panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "P01-slide-order/reorder:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:368–379 moves slides by source and destination IDs and renumbers the result. This local case verifies the resulting order and preserved surviving identities.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "P01-slide-order/delete:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:344–367 filters the confirmed synthetic slide and renumbers survivors. Check against the saved original set with only the intended slide removed.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/deck-meta-title-l656c17-deck-deck-meta-title:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:656 because the Title input changes the deck's metadata title rather than an individual slide headline.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/deck-meta-code-l668c17-deck-deck-meta-code:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:668 because the Identifier field edits the deck-wide code used in preview headers.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/deck-meta-owner-l692c17-deck-deck-meta-owner:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:692 because the Owner input updates the metadata referenced by the cover and slide footers.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/deck-meta-version-l704c17-deck-deck-meta-version:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:704 because the Version field updates the saved deck version printed on the cover.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/deck-meta-date-l716c17-deck-deck-meta-date:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:716 because the Issue date field edits the deck-wide date used in cover and closing output.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/headline-l739c13-deck-headline:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:739 because the Headline field updates only the active slide title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/slide-footer-note-l785c17-deck-slide-footer-note:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:785 because the Footer attribution field updates the selected slide's footer note.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/slide-body-input-l808c15-deck-slide-body-input:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:808 because the Body textarea changes the selected slide's layout input.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/slide-speaker-notes-l830c15-deck-slide-speaker-notes:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:830 because the Speaker notes textarea updates that slide's notes separately from rendered body copy.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/next-slide-l897c21-deck-next-slide:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:897 because Next slide is available in Single mode before the final slide and activates the next saved identity.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/btn-deck-preview-mode-mode-l923c23-deck-btn-deck-preview-mode-single:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:923 because the Single preview control shows only the active slide and supports discrete previous/next navigation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/btn-deck-preview-mode-mode-l923c23-deck-btn-deck-preview-mode-scroll:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:923 because the Scroll preview control lays out the full deck in a vertical sequence that follows the active slide.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/btn-deck-preview-mode-mode-l923c23-deck-btn-deck-preview-mode-grid:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:923 because the Grid preview control shows all slides in the spread layout and still allows selecting a specific slide.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/btn-deck-preview-zoom-toggle-l941c17-deck-btn-deck-preview-zoom-toggle:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:941 because the Preview zoom toggle exposes the zoom bar from the Deck panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/deck-preview-viewport-l966c15-deck-deck-preview-viewport:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:966 because the labeled, focusable Slide preview scroll region can be entered from the keyboard.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/setdeck-prev-prev-activeslideid-slide-id-l986c23-deck-dck-004-opening-dck-004-v0-9-0-q4-st:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:986 because the Opening tile in the synthetic DCK-004 fixture responds to Enter or Space and sets its own slide ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/setdeck-prev-prev-activeslideid-slide-id-l986c23-deck-dck-004-metric-grid-preflight-compli:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:986 because the Metric Grid tile in the synthetic DCK-004 fixture responds to Enter or Space and sets its own slide ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationEditor.tsx/setdeck-prev-prev-activeslideid-slide-id-l986c23-deck-dck-004-process-timeline-q1-rollout-:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationEditor.tsx:986 because the Process Timeline tile in the synthetic DCK-004 fixture responds to Enter or Space and sets its own slide ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationOutlineRail.tsx/btn-add-slide-l115c17-deck-btn-add-slide:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationOutlineRail.tsx:115 because Add slide creates and activates a new slide through the panel callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationOutlineRail.tsx/onselectslide-slide-id-l179c21-deck-1-q4-standards-governance-briefing:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationOutlineRail.tsx:179 because the named opening slide button activates the synthetic opening slide independently of preview mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationOutlineRail.tsx/slide-slide-num-actions-l195c21-deck-slide-1-actions:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationOutlineRail.tsx:195 because Slide 1 actions opens the menu for that slide ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationOutlineRail.tsx/const-target-slidemenu-id-setslidemenu-n-l249c11-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationOutlineRail.tsx:249 because Move to top acts on a selected slide below first position.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationOutlineRail.tsx/const-target-slidemenu-id-setslidemenu-n-l263c11-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationOutlineRail.tsx:263 because Move up acts on a nonfirst selected slide and changes its relative order.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationOutlineRail.tsx/const-target-slidemenu-id-setslidemenu-n-l277c11-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationOutlineRail.tsx:277 because Move down acts on a nonlast slide and changes its relative order.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationOutlineRail.tsx/const-target-slidemenu-id-setslidemenu-n-l291c11-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationOutlineRail.tsx:291 because Duplicate uses the menu's selected slide ID as the copy source.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationOutlineRail.tsx/const-target-slidemenu-id-setslidemenu-n-l305c11-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationOutlineRail.tsx:305 because Delete requests removal of the selected synthetic slide via confirmation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "P01-slide-order/duplicate:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:381–395 copies the selected slide with a new ID and inserts it beside the original. Check that content persists after reload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "P01-slide-order/move-command:a",
+    "status": "applicable",
+    "rationale": "PresentationOutlineRail.tsx:263–288 exposes Move up and Move down, and PresentationEditor.tsx:397–403 reorders by the selected identity. Verify the persisted ordering for the direction chosen.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  },
+  {
+    "rowId": "P01-slide-order/delete-selection:a",
+    "status": "applicable",
+    "rationale": "The confirmation callback in PresentationEditor.tsx:349–367 resets an active deleted ID to a surviving slide and keeps the actual surviving order. This is distinct from simply checking deletion count.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:50Z"
+  }
+]

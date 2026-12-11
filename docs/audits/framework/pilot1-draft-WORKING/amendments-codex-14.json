@@ -1,0 +1,338 @@
+[
+  {
+    "rowId": "P02-layout-1/content:a",
+    "status": "applicable",
+    "rationale": "The Opening content check applies: render the Title Cover kicker, headline, subtitle and Identifier/Owner/Status fields in Single preview and verify frame aspect ratio. The layout-specific content contract comes from SlideSheetBody.tsx:17–38, while E04 §5.2.1 governs the frame.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-1/dense:a",
+    "status": "applicable",
+    "rationale": "The Opening dense check applies: exercise dense the Title Cover kicker, headline, subtitle and Identifier/Owner/Status fields in the layout branch at SlideSheetBody.tsx:17–38. Inspect text readability and real clipping using the true-size measurer and the resulting preflight issue, where present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-1/print:a",
+    "status": "applicable",
+    "rationale": "The Opening print check applies: verify the Opening page has the expected frame ratio and retains the Title Cover kicker, headline, subtitle and Identifier/Owner/Status fields. PresentationExportPanel.tsx:275–285 uses the same SlideSheetFrame and layout branch as preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-2/content:a",
+    "status": "applicable",
+    "rationale": "The Executive Summary content check applies: render the default summary panel built from body lines in Single preview and verify frame aspect ratio. The layout-specific content contract comes from SlideSheetBody.tsx:195–220, while E04 §5.2.1 governs the frame.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-2/dense:a",
+    "status": "applicable",
+    "rationale": "The Executive Summary dense check applies: exercise dense the default summary panel built from body lines in the layout branch at SlideSheetBody.tsx:195–220. Inspect text readability and real clipping using the true-size measurer and the resulting preflight issue, where present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-2/print:a",
+    "status": "applicable",
+    "rationale": "The Executive Summary print check applies: verify the Executive Summary page has the expected frame ratio and retains the default summary panel built from body lines. PresentationExportPanel.tsx:275–285 uses the same SlideSheetFrame and layout branch as preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-3/content:a",
+    "status": "applicable",
+    "rationale": "The Two-Column Split content check applies: render the odd/even body line partition into two columns in Single preview and verify frame aspect ratio. The layout-specific content contract comes from SlideSheetBody.tsx:68–94, while E04 §5.2.1 governs the frame.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-3/dense:a",
+    "status": "applicable",
+    "rationale": "The Two-Column Split dense check applies: exercise dense the odd/even body line partition into two columns in the layout branch at SlideSheetBody.tsx:68–94. Inspect text readability and real clipping using the true-size measurer and the resulting preflight issue, where present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-3/print:a",
+    "status": "applicable",
+    "rationale": "The Two-Column Split print check applies: verify the Two-Column Split page has the expected frame ratio and retains the odd/even body line partition into two columns. PresentationExportPanel.tsx:275–285 uses the same SlideSheetFrame and layout branch as preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-4/content:a",
+    "status": "applicable",
+    "rationale": "The Metric Grid content check applies: render up to six tiles formed from pipe-delimited values and labels in Single preview and verify frame aspect ratio. The layout-specific content contract comes from SlideSheetBody.tsx:40–67, while E04 §5.2.1 governs the frame.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-4/dense:a",
+    "status": "applicable",
+    "rationale": "The Metric Grid dense check applies: exercise dense up to six tiles formed from pipe-delimited values and labels in the layout branch at SlideSheetBody.tsx:40–67. Inspect text readability and real clipping using the true-size measurer and the resulting preflight issue, where present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-4/print:a",
+    "status": "applicable",
+    "rationale": "The Metric Grid print check applies: verify the Metric Grid page has the expected frame ratio and retains up to six tiles formed from pipe-delimited values and labels. PresentationExportPanel.tsx:275–285 uses the same SlideSheetFrame and layout branch as preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-5/content:a",
+    "status": "applicable",
+    "rationale": "The Comparison Table content check applies: render the parsed headers, rows and unusable-input fallback in Single preview and verify frame aspect ratio. The layout-specific content contract comes from SlideSheetBody.tsx:95–143, while E04 §5.2.1 governs the frame.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-5/dense:a",
+    "status": "applicable",
+    "rationale": "The Comparison Table dense check applies: exercise dense the parsed headers, rows and unusable-input fallback in the layout branch at SlideSheetBody.tsx:95–143. Inspect text readability and real clipping using the true-size measurer and the resulting preflight issue, where present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-5/print:a",
+    "status": "applicable",
+    "rationale": "The Comparison Table print check applies: verify the Comparison Table page has the expected frame ratio and retains the parsed headers, rows and unusable-input fallback. PresentationExportPanel.tsx:275–285 uses the same SlideSheetFrame and layout branch as preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-6/content:a",
+    "status": "applicable",
+    "rationale": "The Process Timeline content check applies: render the ordered step numerals and associated body lines in Single preview and verify frame aspect ratio. The layout-specific content contract comes from SlideSheetBody.tsx:144–166, while E04 §5.2.1 governs the frame.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-6/dense:a",
+    "status": "applicable",
+    "rationale": "The Process Timeline dense check applies: exercise dense the ordered step numerals and associated body lines in the layout branch at SlideSheetBody.tsx:144–166. Inspect text readability and real clipping using the true-size measurer and the resulting preflight issue, where present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-6/print:a",
+    "status": "applicable",
+    "rationale": "The Process Timeline print check applies: verify the Process Timeline page has the expected frame ratio and retains the ordered step numerals and associated body lines. PresentationExportPanel.tsx:275–285 uses the same SlideSheetFrame and layout branch as preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-7/content:a",
+    "status": "applicable",
+    "rationale": "The Closing Sign-off content check applies: render the sign-off prose and Identifier, Owner, and Status fields in Single preview and verify frame aspect ratio. The layout-specific content contract comes from SlideSheetBody.tsx:167–194, while E04 §5.2.1 governs the frame.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-7/dense:a",
+    "status": "applicable",
+    "rationale": "The Closing Sign-off dense check applies: exercise dense the sign-off prose and Identifier, Owner, and Status fields in the layout branch at SlideSheetBody.tsx:167–194. Inspect text readability and real clipping using the true-size measurer and the resulting preflight issue, where present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-7/print:a",
+    "status": "applicable",
+    "rationale": "The Closing Sign-off print check applies: verify the Closing Sign-off page has the expected frame ratio and retains the sign-off prose and Identifier, Owner, and Status fields. PresentationExportPanel.tsx:275–285 uses the same SlideSheetFrame and layout branch as preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-1/external-status:a",
+    "status": "applicable",
+    "rationale": "E04 §5.2.5 applies to the synthetic non-Approved deck explicitly marked for external review. SlideSheetBody.tsx:17–36 renders version and status on Title Cover; inspect the designated exported page against the pinned deck status and version.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-1/lockup:a",
+    "status": "applicable",
+    "rationale": "E04 §5.2.2 applies to the opening cover. SlideSheetFrame.tsx:41–48 places ParentLockup in its header. Check the actual exported opening cover, including its endorsement line.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-7/lockup:a",
+    "status": "applicable",
+    "rationale": "E04 §5.2.2 applies to the closing slide. SlideSheetFrame.tsx:41–48 places ParentLockup in its header. Check the actual exported closing slide, including its endorsement line.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-7/copyright:a",
+    "status": "applicable",
+    "rationale": "E04 §5.2.2 applies to the Closing Sign-off exported page. SlideSheetFrame.tsx:32–36,54–57 uses getCopyrightLine with deck.date for that footer.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-1/display-font:a",
+    "status": "applicable",
+    "rationale": "The Opening display font check applies: inspect the Opening headline in SlideSheetBody.tsx:17–38; E04 §5.2.3 specifies Display Typeface for that role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-1/body-font:a",
+    "status": "applicable",
+    "rationale": "The Opening body font check applies: inspect the optional body subtitle in SlideSheetBody.tsx:17–38; E04 §5.2.3 specifies Text Typeface for slide body copy.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-1/body-size:a",
+    "status": "applicable",
+    "rationale": "The Opening body size check applies: inspect the optional body subtitle in SlideSheetBody.tsx:17–38. Compare the computed size to the E04 §5.2.6 scale using the intended 1920×1080 basis and recording the app's 960×540 rendering scale.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-2/display-font:a",
+    "status": "applicable",
+    "rationale": "The Executive Summary display font check applies: inspect the Executive Summary headline in SlideSheetBody.tsx:195–220; E04 §5.2.3 specifies Display Typeface for that role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-2/body-font:a",
+    "status": "applicable",
+    "rationale": "The Executive Summary body font check applies: inspect the summary paragraphs and bullets in SlideSheetBody.tsx:195–220; E04 §5.2.3 specifies Text Typeface for slide body copy.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-2/body-size:a",
+    "status": "applicable",
+    "rationale": "The Executive Summary body size check applies: inspect the summary paragraphs and bullets in SlideSheetBody.tsx:195–220. Compare the computed size to the E04 §5.2.6 scale using the intended 1920×1080 basis and recording the app's 960×540 rendering scale.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-3/display-font:a",
+    "status": "applicable",
+    "rationale": "The Two-Column Split display font check applies: inspect the Two-Column Split headline in SlideSheetBody.tsx:68–94; E04 §5.2.3 specifies Display Typeface for that role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-3/body-font:a",
+    "status": "applicable",
+    "rationale": "The Two-Column Split body font check applies: inspect the text in both populated columns in SlideSheetBody.tsx:68–94; E04 §5.2.3 specifies Text Typeface for slide body copy.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-3/body-size:a",
+    "status": "applicable",
+    "rationale": "The Two-Column Split body size check applies: inspect the text in both populated columns in SlideSheetBody.tsx:68–94. Compare the computed size to the E04 §5.2.6 scale using the intended 1920×1080 basis and recording the app's 960×540 rendering scale.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-4/display-font:a",
+    "status": "applicable",
+    "rationale": "The Metric Grid display font check applies: inspect the Metric Grid headline in SlideSheetBody.tsx:40–67; E04 §5.2.3 specifies Display Typeface for that role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-4/body-font:a",
+    "status": "applicable",
+    "rationale": "The Metric Grid body font check applies: inspect the metric labels and descriptive lines in SlideSheetBody.tsx:40–67; E04 §5.2.3 specifies Text Typeface for slide body copy.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-4/body-size:a",
+    "status": "applicable",
+    "rationale": "The Metric Grid body size check applies: inspect the metric labels and descriptive lines in SlideSheetBody.tsx:40–67. Compare the computed size to the E04 §5.2.6 scale using the intended 1920×1080 basis and recording the app's 960×540 rendering scale.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-5/display-font:a",
+    "status": "applicable",
+    "rationale": "The Comparison Table display font check applies: inspect the Comparison Table headline in SlideSheetBody.tsx:95–143; E04 §5.2.3 specifies Display Typeface for that role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-5/body-font:a",
+    "status": "applicable",
+    "rationale": "The Comparison Table body font check applies: inspect table headers and ordinary data cells in SlideSheetBody.tsx:95–143; E04 §5.2.3 specifies Text Typeface for slide body copy.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-5/body-size:a",
+    "status": "applicable",
+    "rationale": "The Comparison Table body size check applies: inspect table headers and ordinary data cells in SlideSheetBody.tsx:95–143. Compare the computed size to the E04 §5.2.6 scale using the intended 1920×1080 basis and recording the app's 960×540 rendering scale.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-6/display-font:a",
+    "status": "applicable",
+    "rationale": "The Process Timeline display font check applies: inspect the Process Timeline headline in SlideSheetBody.tsx:144–166; E04 §5.2.3 specifies Display Typeface for that role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-6/body-font:a",
+    "status": "applicable",
+    "rationale": "The Process Timeline body font check applies: inspect the numbered step descriptions in SlideSheetBody.tsx:144–166; E04 §5.2.3 specifies Text Typeface for slide body copy.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-6/body-size:a",
+    "status": "applicable",
+    "rationale": "The Process Timeline body size check applies: inspect the numbered step descriptions in SlideSheetBody.tsx:144–166. Compare the computed size to the E04 §5.2.6 scale using the intended 1920×1080 basis and recording the app's 960×540 rendering scale.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-7/display-font:a",
+    "status": "applicable",
+    "rationale": "The Closing Sign-off display font check applies: inspect the Closing Sign-off headline in SlideSheetBody.tsx:167–194; E04 §5.2.3 specifies Display Typeface for that role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-7/body-font:a",
+    "status": "applicable",
+    "rationale": "The Closing Sign-off body font check applies: inspect the sign-off prose or supporting metadata copy in SlideSheetBody.tsx:167–194; E04 §5.2.3 specifies Text Typeface for slide body copy.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-layout-7/body-size:a",
+    "status": "applicable",
+    "rationale": "The Closing Sign-off body size check applies: inspect the sign-off prose or supporting metadata copy in SlideSheetBody.tsx:167–194. Compare the computed size to the E04 §5.2.6 scale using the intended 1920×1080 basis and recording the app's 960×540 rendering scale.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-overflow/scroll:a",
+    "status": "applicable",
+    "rationale": "The Scroll case uses one continuous column for all slides in PresentationEditor.tsx:972–1026. The shared true-size measurer at lines 202–245 keeps clipped content traceable to checks independently of the outer preview layout.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  },
+  {
+    "rowId": "P02-overflow/grid:a",
+    "status": "applicable",
+    "rationale": "The Grid case uses the spread grid for all slides in PresentationEditor.tsx:972–1026. The shared true-size measurer at lines 202–245 keeps clipped content traceable to checks independently of the outer preview layout.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:14:13Z"
+  }
+]

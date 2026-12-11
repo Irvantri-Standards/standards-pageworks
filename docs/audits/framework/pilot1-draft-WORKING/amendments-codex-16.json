@@ -1,0 +1,492 @@
+[
+  {
+    "rowId": "D02-banner/status-1:a",
+    "status": "applicable",
+    "rationale": "E02 §5.3.2 applies to synthetic Planned material. documentFrame.ts derives the notice from saved status and version, and A4PageFrame and A4SheetContent render the notice in the governed positions. Check the exact text for this state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-banner/status-2:a",
+    "status": "applicable",
+    "rationale": "E02 §5.3.2 applies to synthetic Draft material. documentFrame.ts derives the notice from saved status and version, and A4PageFrame and A4SheetContent render the notice in the governed positions. Check the exact text for this state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-banner/status-3:a",
+    "status": "applicable",
+    "rationale": "E02 §5.3.2 applies to synthetic In Review material. documentFrame.ts derives the notice from saved status and version, and A4PageFrame and A4SheetContent render the notice in the governed positions. Check the exact text for this state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-banner/status-4:a",
+    "status": "applicable",
+    "rationale": "E02 §5.3.2 expressly excludes the Approved status from draft banners. Verify the real absence on both the A4 cover and governed running header while preserving the saved version.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-banner/status-5:a",
+    "status": "applicable",
+    "rationale": "E02 §5.3.2 applies to synthetic Sync Required material. documentFrame.ts derives the notice from saved status and version, and A4PageFrame and A4SheetContent render the notice in the governed positions. Check the exact text for this state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-banner/status-6:a",
+    "status": "applicable",
+    "rationale": "E02 §5.3.2 applies to synthetic Deprecated material. documentFrame.ts derives the notice from saved status and version, and A4PageFrame and A4SheetContent render the notice in the governed positions. Check the exact text for this state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-cover/version:a",
+    "status": "applicable",
+    "rationale": "E01 §5.1.3 applies to Version in the A4 Cover metadata rendered by A4SheetContent. Use the saved fixture version and compare the actual printed value with the metadata source.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-cover/status:a",
+    "status": "applicable",
+    "rationale": "E01 §5.1.3 applies to the Cover Status field and A4 cover badge. Compare the fixture's exact stored status and reconcile the appropriate controlled item class when checking the vocabulary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-cover/fallback:a",
+    "status": "applicable",
+    "rationale": "The A4 Cover metadata component uses coverDisplay from coverFields.ts. With blank fixture fields, compare the explicit em-dash rendering with the E01 Cover layout and local fallback rule.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-cover/layout:a",
+    "status": "applicable",
+    "rationale": "E01 §5.5.5 applies to valid long title and metadata values in the A4 cover. A4SheetContent.tsx:69 onward provides distinct title and metadata regions; inspect their rendered boundaries against the actual page margins.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-revisions/chronology:a",
+    "status": "applicable",
+    "rationale": "E02 §5.1.3 specifies reverse chronological Revision History. Compare the rendered A4 table with a fixture whose input order differs from its date order so reversal is observable.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-revisions/columns:a",
+    "status": "applicable",
+    "rationale": "E02 §5.1 covers the Revision History data. DocumentStructuredPanels.tsx:355–419 edits the five fields and the A4 history table renders them. Populate every field to test its own rendered column.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-revisions/include:a",
+    "status": "applicable",
+    "rationale": "DocumentStructuredPanels.tsx:324–329 offers a local Include in PDF toggle for history. Verify the emitted pages for each state, and reconcile that optional path with E02 §5.1.3 in contexts where a history table is mandatory.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/every-cover-text-field-declares-a-label-a-placeholder-and-a-character-limi-l31:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:31 applies because each live Cover field has a nonempty user-facing label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/every-cover-text-field-declares-a-label-a-placeholder-and-a-character-limi-l32:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:32 applies because each Cover field has its own input placeholder as supplemental guidance.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/every-cover-text-field-declares-a-label-a-placeholder-and-a-character-limi-l33:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:33 applies because every text field declares a positive integer limit for its Cover layout.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/every-cover-text-field-declares-a-label-a-placeholder-and-a-character-limi-l35:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:35 applies because the Cover date definition uses the exact Issue date label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/blank-values-display-as-the-explicit-empty-marker-never-a-sample-value-l40:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:40 applies because whitespace-only Identifier resolves to the empty marker after trimming.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/blank-values-display-as-the-explicit-empty-marker-never-a-sample-value-l41:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:41 applies because an empty Version renders the explicit marker rather than a sample version.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/blank-values-display-as-the-explicit-empty-marker-never-a-sample-value-l42:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:42 applies because a nonempty Title renders its real value rather than the fallback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/over-long-values-for-example-from-an-import-name-the-field-and-its-limit-l46:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:46 applies because an in-limit fixture emits no Cover length checks.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/over-long-values-for-example-from-an-import-name-the-field-and-its-limit-l48:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:48 applies because the 121-character Title triggers exactly one length check.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/over-long-values-for-example-from-an-import-name-the-field-and-its-limit-l49:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:49 applies because the overflow check links to the actual cov-title field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/over-long-values-for-example-from-an-import-name-the-field-and-its-limit-l50:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:50 applies because the length check reports the intended E01 field rule.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/over-long-values-for-example-from-an-import-name-the-field-and-its-limit-l51:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:51 applies because the length message names Title and its actual 121 versus 120 character boundary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/an-active-waiver-needs-an-a04-record-id-and-a-valid-unexpired-date-e02-5-3-l55:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:55 applies because an inactive waiver does not require ID or expiry checks.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/an-active-waiver-needs-an-a04-record-id-and-a-valid-unexpired-date-e02-5-3-l57:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:57 applies because enabling the waiver without details reports both missing fields.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/an-active-waiver-needs-an-a04-record-id-and-a-valid-unexpired-date-e02-5-3-l61:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:61 applies because a valid controlled ID and unexpired date produce no waiver issue in the dated fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/an-active-waiver-needs-an-a04-record-id-and-a-valid-unexpired-date-e02-5-3-l65:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:65 applies because REC-A04-000 is outside the supported range and the issue anchors to the waiver ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/an-active-waiver-needs-an-a04-record-id-and-a-valid-unexpired-date-e02-5-3-l73:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:73 applies because a valid ID paired with an expired date produces one expiry issue.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/an-active-waiver-needs-an-a04-record-id-and-a-valid-unexpired-date-e02-5-3-l74:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:74 applies because the expiry issue names the actual expired date.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/the-cover-discloses-the-waiver-id-and-expiry-or-nothing-when-no-waiver-app-l78:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:78 applies because an inactive waiver renders no waiver disclosure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/the-cover-discloses-the-waiver-id-and-expiry-or-nothing-when-no-waiver-app-l79:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:79 applies because an active waiver with values renders the actual record ID and ISO expiry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.test.ts/the-cover-discloses-the-waiver-id-and-expiry-or-nothing-when-no-waiver-app-l83:a",
+    "status": "applicable",
+    "rationale": "The subject-local Cover assertion at coverFields.test.ts:83 applies because an incomplete active waiver displays explicit empty markers pending correction.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.ts/contract-covertext:a",
+    "status": "applicable",
+    "rationale": "coverText is consumed by A4 cover and export paths for trimmed saved metadata. Compare leading/trailing spaces and the missing-value result separately from coverDisplay's printed marker.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/utils/coverFields.ts/contract-waiver-id-re:a",
+    "status": "applicable",
+    "rationale": "WAIVER_ID_RE in coverFields.ts applies controlled A04 record format limits when waiver fields are enabled. A valid ID and out-of-range control exercise the bounded pattern before disclosure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentCoverPanel.tsx/key-l58c9-document-cov-title:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard operation of the Cover Title value used on the output cover at DocumentCoverPanel.tsx (cov-title). Verify its own saved value or state through the Cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentCoverPanel.tsx/key-l58c9-document-cov-subtitle:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard operation of the Cover Subtitle value when supplied at DocumentCoverPanel.tsx (cov-subtitle). Verify its own saved value or state through the Cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentCoverPanel.tsx/key-l58c9-document-cov-id:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard operation of the controlled cover identifier at DocumentCoverPanel.tsx (cov-id). Verify its own saved value or state through the Cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentCoverPanel.tsx/key-l58c9-document-cov-version:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard operation of the saved document version field consumed by the page frame at DocumentCoverPanel.tsx (cov-version). Verify its own saved value or state through the Cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentCoverPanel.tsx/key-l58c9-document-cov-category:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard operation of the Cover category field at DocumentCoverPanel.tsx (cov-category). Verify its own saved value or state through the Cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentCoverPanel.tsx/key-l58c9-document-cov-date:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard operation of the native Issue date entry at DocumentCoverPanel.tsx (cov-date). Verify its own saved value or state through the Cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentCoverPanel.tsx/key-l58c9-document-cov-next-review:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard operation of the distinct Next review date entry at DocumentCoverPanel.tsx (cov-next-review). Verify its own saved value or state through the Cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentCoverPanel.tsx/key-l58c9-document-cov-owner:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard operation of the Cover Owner field rather than Approver at DocumentCoverPanel.tsx (cov-owner). Verify its own saved value or state through the Cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentCoverPanel.tsx/key-l58c9-document-cov-approver:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard operation of the Approver field and its associated validation state at DocumentCoverPanel.tsx (cov-approver). Verify its own saved value or state through the Cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentCoverPanel.tsx/key-l58c9-document-cov-classification:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard operation of the saved Classification used by the document metadata at DocumentCoverPanel.tsx (cov-classification). Verify its own saved value or state through the Cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentCoverPanel.tsx/cov-waiver-l120c13-document-cov-waiver:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard operation of the checkbox exposing conditional waiver ID and expiry controls at DocumentCoverPanel.tsx (cov-waiver). Verify its own saved value or state through the Cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/dist-include-pdf-l52c13-document-dist-include-pdf:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:52 because Distribution List Include in PDF changes the section inclusion setting.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/recipient-name-l81c21-document-recipient-name:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:81 because the Recipient name input updates the named recipient row's name.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/recipient-role-l95c21-document-recipient-role:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:95 because the Recipient role input updates that row's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/recipient-organization-l109c21-document-recipient-organization:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:109 because the Recipient organization input updates that row's organization.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/remove-recipient-l123c21-document-remove-recipient:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:123 because Remove recipient requests deletion of the correct synthetic recipient row.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/btn-add-recipient-l151c11-document-btn-add-recipient:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:151 because Add recipient appends a new editable recipient.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/e-onchangecontentssettings-contentssetti-l204c15-document-table-of-contents-generated-from-all:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:204 because the Table of Contents checkbox updates the table-of-contents inclusion setting.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/e-onchangecontentssettings-contentssetti-l249c15-document-list-of-figures-separate-section-com:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:249 because the List of Figures checkbox updates the figure-list inclusion setting.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/e-onchangecontentssettings-contentssetti-l274c15-document-list-of-tables-separate-section-comp:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:274 because the List of Tables checkbox updates the table-list inclusion setting.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/rev-include-pdf-l324c13-document-rev-include-pdf:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:324 because Revision History Include in PDF updates that section independently of other front and back matter.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/revision-version-l355c21-document-revision-version:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:355 because the Revision version input writes the matching history row version.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/revision-date-l369c21-document-revision-date:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:369 because the Revision date input writes the matching history row date.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/revision-type-l383c21-document-revision-type:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:383 because the Revision type input updates that row's type.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/summary-of-changes-l397c21-document-summary-of-changes:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:397 because the Summary of changes input updates that row's change text.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/revision-approver-l411c21-document-revision-approver:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:411 because the Revision approver input writes the matching approver metadata.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/remove-revision-l425c21-document-remove-revision:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:425 because Remove revision requests deletion for the targeted synthetic history row.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/btn-add-revision-l453c11-document-btn-add-revision:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:453 because Add revision appends an editable history row with the app's current defaults.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/back-include-pdf-l498c13-document-back-include-pdf:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:498 because Back Page Include in PDF updates that output section independently of other inclusion toggles.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/back-notice-l528c13-document-back-notice:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:528 because the Back Page Notice textarea writes the saved Notice content.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentStructuredPanels.tsx/back-include-colophon-l541c13-document-back-include-colophon:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at DocumentStructuredPanels.tsx:541 because Include colophon updates its own checkbox state and rendered page copy.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-cover/version-field:a",
+    "status": "applicable",
+    "rationale": "E01 §§5.5.4–5.5.5 applies to the bounded Cover version input. DocumentCoverPanel.tsx:92 renders the cov-version field from coverFields.ts; follow the diagnostic back to that value without substituting the printed footer.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-cover/waiver-toggle:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:120–136 conditionally exposes the waiver ID and expiry controls. Check their E01 field labels and bounds in the enabled state alongside the E02 active-waiver scenario.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  },
+  {
+    "rowId": "D02-cover/owner-long:a",
+    "status": "applicable",
+    "rationale": "E01 §§5.5.4–5.5.5 applies to the Owner text field defined separately from Approver. Seed a long imported Owner before rendering the input, so its derived diagnostic and max length can be checked against the correct key.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:15:44Z"
+  }
+]

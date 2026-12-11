@@ -1,0 +1,527 @@
+[
+  {
+    "rowId": "INV:src/utils/flowLayout.ts/keep:a",
+    "status": "applicable",
+    "rationale": "layoutFlow uses keep-with-next metadata collected by A4FlowMeasurer to allocate a heading with the next unit. A boundary between heading and first text makes this case observable.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.ts/table:a",
+    "status": "applicable",
+    "rationale": "layoutFlow receives measured row units and original header metadata, and emits table continuation data for repeated headings. Verify a forced continuation without splitting a row.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.ts/oversize:a",
+    "status": "applicable",
+    "rationale": "layoutFlow tracks an overflow page set when one measured unit exceeds body capacity. The inspected fixture must distinguish real oversized content from harmless rounding slack.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.ts/forced:a",
+    "status": "applicable",
+    "rationale": "layoutFlow observes the force-break input collected from explicit page-break syntax. Check the next unit's page against a control with identical content without the forced break.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "D04-page-number/cover:a",
+    "status": "applicable",
+    "rationale": "E01 frame rules apply to the Cover exception. documentFrame.ts assigns form sections the cover role and A4PageFrame conditionally omits the running header/footer on that role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "D04-page-number/back:a",
+    "status": "applicable",
+    "rationale": "E01 frame rules apply to the Back Page exception. documentFrame.ts gives back matter's backpage section its dedicated role and A4PageFrame omits the ordinary running furniture there.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "D04-page-number/sequence:a",
+    "status": "applicable",
+    "rationale": "E01 applies to main-page numbering across flowed content. A4PreviewPane and export render the same page-frame numbering inputs for continuation pages. Use multiple flowed sections and compare the actual sequence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "D04-page-number/header:a",
+    "status": "applicable",
+    "rationale": "E01 applies to controlled identity in the running header. A4PageFrame renders the shared header on main pages, and documentFrame.ts exposes the configurable section-name decision; compare both governed states.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "D04-page-number/footer:a",
+    "status": "applicable",
+    "rationale": "E01 applies to the version and pagination furniture in A4PageFrame's main-page footer. Compare printed metadata with the saved Cover and resolved page order.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "D04-table/header:a",
+    "status": "applicable",
+    "rationale": "E05 applies to the repeated header of a continued table. layoutFlow stores header lines in its continuation metadata and the renderer consumes that data. Inspect a fixture that actually spans pages.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "D04-table/rows:a",
+    "status": "applicable",
+    "rationale": "E05 table continuation applies to the measured table's body rows. Use a row that would cross the available body height to check that its contents move together.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "D04-table/landscape:a",
+    "status": "applicable",
+    "rationale": "E05 applies to rendered landscape tables. The separate flow and frame paths need a table forced into the landscape region and surrounding portrait pages to compare final order.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/a4-geometry-matches-the-tpl-e01-06-master-e01-5-2-b04-5-1-2-l30:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:30 applies to the A4 frame or flow contract because the shared A4 master uses a 170 mm main body width. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/a4-geometry-matches-the-tpl-e01-06-master-e01-5-2-b04-5-1-2-l31:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:31 applies to the A4 frame or flow contract because the main body allowance is 225 mm tall. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/a4-geometry-matches-the-tpl-e01-06-master-e01-5-2-b04-5-1-2-l32:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:32 applies to the A4 frame or flow contract because the A4 width converts to about 793.7 CSS px. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/a4-geometry-matches-the-tpl-e01-06-master-e01-5-2-b04-5-1-2-l33:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:33 applies to the A4 frame or flow contract because the A4 height converts to about 1122.5 CSS px. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/cover-and-back-page-carry-no-running-frame-every-other-page-is-a-main-page-l37:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:37 applies to the A4 frame or flow contract because a form section routes to the cover role with no running frame. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/cover-and-back-page-carry-no-running-frame-every-other-page-is-a-main-page-l38:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:38 applies to the A4 frame or flow contract because the back-page section routes to its own frame role. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/cover-and-back-page-carry-no-running-frame-every-other-page-is-a-main-page-l40:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:40 applies to the A4 frame or flow contract because all four named ordinary section classes route to the main frame. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/status-tones-follow-the-e02-5-2-2-table-l45:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:45 applies to the A4 frame or flow contract because Planned uses the informative tone. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/status-tones-follow-the-e02-5-2-2-table-l46:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:46 applies to the A4 frame or flow contract because Draft uses the warning tone. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/status-tones-follow-the-e02-5-2-2-table-l47:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:47 applies to the A4 frame or flow contract because In Review uses the informative tone. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/status-tones-follow-the-e02-5-2-2-table-l48:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:48 applies to the A4 frame or flow contract because Approved uses the success tone. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/status-tones-follow-the-e02-5-2-2-table-l49:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:49 applies to the A4 frame or flow contract because Sync Required uses the warning tone. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/status-tones-follow-the-e02-5-2-2-table-l50:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:50 applies to the A4 frame or flow contract because Deprecated uses the danger tone. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/e02-5-3-2-banner-is-verbatim-for-non-approved-and-absent-for-approved-l54:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:54 applies to the A4 frame or flow contract because Draft v0.2.0 receives the exact controlled working-copy notice. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/e02-5-3-2-banner-is-verbatim-for-non-approved-and-absent-for-approved-l58:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:58 applies to the A4 frame or flow contract because a whitespace-padded version is trimmed in the Sync Required notice. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/e02-5-3-2-banner-is-verbatim-for-non-approved-and-absent-for-approved-l62:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:62 applies to the A4 frame or flow contract because Approved output receives no working-copy notice. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/copyright-year-comes-from-an-iso-issue-date-a03-5-6-1-l66:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:66 applies to the A4 frame or flow contract because the ISO issue date supplies the year for the exact copyright line. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/copyright-year-comes-from-an-iso-issue-date-a03-5-6-1-l67:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:67 applies to the A4 frame or flow contract because an empty marker takes the absent-year copyright fallback. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/running-section-name-shows-on-chapter-appendix-and-history-pages-only-l71:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:71 applies to the A4 frame or flow contract because a chapter exposes Scope and Purpose as the potential running name. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/running-section-name-shows-on-chapter-appendix-and-history-pages-only-l72:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:72 applies to the A4 frame or flow contract because an Appendix exposes its own running section name. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/running-section-name-shows-on-chapter-appendix-and-history-pages-only-l73:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:73 applies to the A4 frame or flow contract because Revision History supplies its distinct running section name. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/running-section-name-shows-on-chapter-appendix-and-history-pages-only-l74:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:74 applies to the A4 frame or flow contract because an ordinary front section supplies no running section name. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/running-section-name-shows-on-chapter-appendix-and-history-pages-only-l75:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:75 applies to the A4 frame or flow contract because automatically generated Table of Contents supplies no running section name. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/cover-panel-lists-the-six-master-fields-in-order-with-blanks-shown-as-a-da-l93:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:93 applies to the A4 frame or flow contract because the cover master yields the specified six metadata values in order, with blank Approver as an em dash and per-field monospace flags. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/document-paper-colours-stay-equal-to-the-ast-d01-02-light-tier-l112:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:112 applies to the A4 frame or flow contract because the checked-in stylesheet supplies both token blocks before comparing paper and root colors. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/document-paper-colours-stay-equal-to-the-ast-d01-02-light-tier-l119:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:119 applies to the A4 frame or flow contract because the paper override contains the complete color set rather than a few matching tokens. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/document-paper-colours-stay-equal-to-the-ast-d01-02-light-tier-l120:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:120 applies to the A4 frame or flow contract because the A4 paper override equals the light token map independently of outer theme. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/table-of-contents-lists-chapters-with-numbered-h2-sections-appendices-and--l132:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:132 applies to the A4 frame or flow contract because contents rows include chapter H2 entries, appendix headings and Revision History with the intended numbering and exclusions. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.test.ts/table-of-contents-lists-chapters-with-numbered-h2-sections-appendices-and--l144:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at documentFrame.test.ts:144 applies to the A4 frame or flow contract because the chapter ToC links preserve source-line targets through fenced blocks and deeper headings. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.test.ts/content-that-fits-stays-on-one-page-l16:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at flowLayout.test.ts:16 applies to the A4 frame or flow contract because a 150 mm measured stack fits without a break or overflow. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.test.ts/a-unit-that-crosses-the-body-box-bottom-starts-the-next-page-l21:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at flowLayout.test.ts:21 applies to the A4 frame or flow contract because the first unit past the body box begins the next page. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.test.ts/the-first-page-counts-from-the-column-top-so-the-section-heading-is-includ-l27:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at flowLayout.test.ts:27 applies to the A4 frame or flow contract because the first-page capacity includes the section heading offset. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.test.ts/a-heading-keeps-with-the-next-unit-l32:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at flowLayout.test.ts:32 applies to the A4 frame or flow contract because a keep-with-next heading moves with its next content unit. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.test.ts/a-keep-chain-that-fills-the-page-breaks-where-it-overflows-l41:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at flowLayout.test.ts:41 applies to the A4 frame or flow contract because a longer keep chain breaks when the grouped content exceeds the page. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.test.ts/a-page-that-starts-inside-a-table-repeats-its-header-height-l52:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at flowLayout.test.ts:52 applies to the A4 frame or flow contract because the synthetic continuing table occupies the expected three pages. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.test.ts/a-page-that-starts-inside-a-table-repeats-its-header-height-l53:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at flowLayout.test.ts:53 applies to the A4 frame or flow contract because the first continuation records the original header and delimiter source lines. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.test.ts/a-page-that-starts-inside-a-table-repeats-its-header-height-l58:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at flowLayout.test.ts:58 applies to the A4 frame or flow contract because the continued second page, including repeated header height, fits inside body height plus rounding tolerance. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.test.ts/a-page-that-starts-inside-a-table-repeats-its-header-height-l59:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at flowLayout.test.ts:59 applies to the A4 frame or flow contract because adding one more table row would exceed the used second-page capacity. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.test.ts/pagebreak-forces-the-next-unit-onto-a-new-page-l64:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at flowLayout.test.ts:64 applies to the A4 frame or flow contract because the explicit pagebreak forces the next content unit onto the new page. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.test.ts/a-unit-taller-than-the-body-box-sits-alone-and-flags-its-page-l69:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at flowLayout.test.ts:69 applies to the A4 frame or flow contract because an oversized later unit is isolated and its actual page index is flagged. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.test.ts/an-oversized-first-unit-overflows-page-0-without-an-empty-page-before-it-l76:a",
+    "status": "applicable",
+    "rationale": "The pinned subject-local assertion at flowLayout.test.ts:76 applies to the A4 frame or flow contract because an oversized first unit flags page zero without inventing a leading blank page. Re-resolve the source line on the freeze revision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.ts/contract-px-per-mm:a",
+    "status": "applicable",
+    "rationale": "PX_PER_MM in documentFrame converts physical page dimensions for DOM measurement. Compare the declared conversion to the actual preview and print scale setup.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.ts/contract-a4-width-mm:a",
+    "status": "applicable",
+    "rationale": "A4_WIDTH_MM defines the 210 mm page width consumed by the A4 geometry helpers. Verify the portrait frame dimension independently from height.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.ts/contract-a4-height-mm:a",
+    "status": "applicable",
+    "rationale": "A4_HEIGHT_MM defines the 297 mm height and is used by preview and print frames. Verify full-sheet height independently from body height and margins.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.ts/contract-main-page-margins-mm:a",
+    "status": "applicable",
+    "rationale": "The MAIN_PAGE_MARGINS_MM constant binds the master inset model to the main body widths and heights. Measure the main-page geometry using the governed role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/documentFrame.ts/contract-status-tones:a",
+    "status": "applicable",
+    "rationale": "documentFrame re-exports shared STATUS_TONES for the A4 status banner and badge paths. The rendered frame role and source tone mapping are both applicable.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/utils/flowLayout.ts/contract-flow-tolerance-mm:a",
+    "status": "applicable",
+    "rationale": "FLOW_TOLERANCE_MM is the current 0.5 mm slack in flowLayout.ts:103, used on body capacity and measurement boundaries. Re-pin the catalog's earlier line 49 before freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4MarkdownRenderer.tsx/a-l62c11-document-source:a",
+    "status": "applicable",
+    "rationale": "A4MarkdownRenderer.tsx:60–69 renders a resolved print-mode cross-reference as an anchor whose href uses the target ID. Check the actual output link with a valid bound fixture; the live Preview uses a separate button branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4MarkdownRenderer.tsx/target-label-p-target-pagenum-l74c11-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the Preview button at A4MarkdownRenderer.tsx:71–85, which resolves a cross-reference and dispatches navigation to the target section. Use a valid fixture with onSelectSection wired.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/interactive-setfocusedpagekey-pagekey-on-l209c7-document-approved-standard-authoring-governan:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:209 because the interactive page tile for 'Approved STANDARD Authoring Governance Guide Operational specifications for controlled formal publications and' binds that page's key to preview navigation in a multi-page mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/interactive-setfocusedpagekey-pagekey-on-l209c7-document-approved-distribution-list-distribut:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:209 because the interactive page tile for 'Approved Distribution List Distribution List NAME ROLE ORGANIZATION Procurement Lead Owner Operations Risk & C' binds that page's key to preview navigation in a multi-page mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/interactive-setfocusedpagekey-pagekey-on-l209c7-document-approved-table-of-contents-1-scope-a:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:209 because the interactive page tile for 'Approved Table of Contents 1 Scope and Purpose 4 Appendix A — Supporting Material 5 Revision History 6 Authori' binds that page's key to preview navigation in a multi-page mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/interactive-setfocusedpagekey-pagekey-on-l209c7-document-approved-scope-and-purpose-1scope-an:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:209 because the interactive page tile for 'Approved Scope and Purpose 1Scope and Purpose 1.1.1This standard establishes normative authoring, numbering, a' binds that page's key to preview navigation in a multi-page mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/interactive-setfocusedpagekey-pagekey-on-l209c7-document-approved-appendix-a-supporting-mater:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:209 because the interactive page tile for 'Approved Appendix A — Supporting Material Appendix A — Supporting Material Cover metadata fields verified Revi' binds that page's key to preview navigation in a multi-page mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/interactive-setfocusedpagekey-pagekey-on-l209c7-document-approved-revision-history-revision-h:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:209 because the interactive page tile for 'Approved Revision History Revision History Revision History, newest first VERSION DATE TYPE SUMMARY OF CHANGES' binds that page's key to preview navigation in a multi-page mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/interactive-setfocusedpagekey-pagekey-on-l209c7-document-classification-internal-next-review-:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:209 because the interactive page tile for 'Classification: Internal · Next review: 2027-11-30 Controlled document — Irvantri Standards. Verify latest rev' binds that page's key to preview navigation in a multi-page mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/previous-page-l292c13-document-previous-page:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:292 because Previous page is reachable and enabled in Single preview when a preceding page exists.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/next-page-l315c13-document-next-page:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:315 because Next page is reachable in Single preview before the final page and updates the focused page identity.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/btn-preview-mode-opt-id-l336c15-document-btn-preview-mode-single:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:336 because Single mode uses the selected page only and exposes single-page navigation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/btn-preview-mode-opt-id-l336c15-document-btn-preview-mode-scroll:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:336 because Scroll mode exposes the ordered vertical page sequence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/btn-preview-mode-opt-id-l336c15-document-btn-preview-mode-grid:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:336 because Grid mode uses the multi-page spread with distinct focusable page tiles.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/btn-preview-zoom-toggle-l354c9-document-btn-preview-zoom-toggle:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:354 because the Preview zoom toggle reveals the keyboard zoom controls.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  },
+  {
+    "rowId": "INV:src/components/A4PreviewPane.tsx/preview-viewport-l389c7-document-preview-viewport:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at A4PreviewPane.tsx:389 because the named scrollable Preview region has a keyboard focus stop and supports navigable contents.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:17:51Z"
+  }
+]

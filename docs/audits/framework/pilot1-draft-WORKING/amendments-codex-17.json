@@ -1,0 +1,408 @@
+[
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/btn-asset-picker-back-l148c9-document-btn-asset-picker-back:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:148 because Back returns from the insertion picker to its preceding authoring menu.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/btn-asset-picker-upload-l162c7-document-btn-asset-picker-upload:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:162 because Upload opens the upload route with the picker mode's file selection context.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/btn-asset-picker-kind-pill-id-l188c15-document-btn-asset-picker-kind-all:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:188 because the all keyboard filter applies its own view state: All retains every eligible item in this picker mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/btn-asset-picker-kind-pill-id-l188c15-document-btn-asset-picker-kind-image:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:188 because the image keyboard filter applies its own view state: Images filters to raster entries in this picker mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/btn-asset-picker-kind-pill-id-l188c15-document-btn-asset-picker-kind-vector:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:188 because the vector keyboard filter applies its own view state: Vector filters to SVG entries in this picker mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/chk-asset-picker-vector-preset-l212c11-document-chk-asset-picker-vector-preset:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:212 because the optional vector-preset checkbox changes the vector insertion or upload behavior when the option is present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/btn-asset-picker-view-list-l250c15-document-btn-asset-picker-view-list:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:250 because List switches the picker to the list presentation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/btn-asset-picker-view-grid-l265c15-document-btn-asset-picker-view-grid:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:265 because Grid switches the picker to its alternative card presentation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/filter-uploaded-figures-l285c15-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:285 because the picker search input narrows the available uploaded figures.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/entry-id-click-to-select-double-click-to-l381c21-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:381 because the card button selects its figure ID, so check visible selection before explicit insertion.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/entry-id-click-to-select-double-click-to-l420c19-document-stage-3-figure-svg-click-to-select-d:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:420 because the list option exposes the named seeded figure and its own selected state. Test the real keyboard path to selection rather than the double-click hint.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/clear-l464c15-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:464 because Clear resets the current picker selection without changing assets.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/AssetPickerPopover.tsx/btn-asset-picker-insert-selected-l471c15-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at AssetPickerPopover.tsx:471 because Insert selected passes the enabled picked list to the active prose cursor workflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/btn-assets-filter-all-l679c15-document-btn-assets-filter-all:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:679 because the All filter returns the unfiltered Document Figures set at a width with inline filter controls.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/btn-assets-filter-unused-l693c15-document-btn-assets-filter-unused:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:693 because the Unused filter narrows Document Figures to the appropriate unused state in the inline controls.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/btn-assets-view-list-l758c13-document-btn-assets-view-list:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:758 because the inline List control changes the Figures presentation preference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/btn-assets-view-grid-l773c13-document-btn-assets-view-grid:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:773 because the inline Grid control changes the Figures presentation preference independently of asset contents.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/input-assets-search-l838c13-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:838 because typing updates the visible filtered Document Figures list.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/clear-figure-search-l850c15-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:850 because Clear figure search is shown after a nonempty query and clears that query.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/dismiss-message-l902c13-document-dismiss-message:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:902 because Dismiss message clears the Figures panel's current notice.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/btn-assets-insert-selected-l916c15-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:916 because the selected-figures Insert button uses the current selection. Open a prose section to enable it.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/btn-assets-delete-selected-l939c15-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:939 because the selected-figures Delete button initiates confirmation for the selected synthetic assets.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/clear-l953c15-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:953 because Clear selection removes the highlight set and keeps the underlying figures.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/btn-assets-reset-filters-l980c15-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:980 because Reset filters offers keyboard recovery when the current figure filters hide existing assets.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/new-figure-name-l1026c21-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1026 because the inline rename input edits the new-name draft for the active figure only.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/save-l1057c21-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1057 because Save commits the inline edit through the host rename callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/cancel-l1064c21-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1064 because Cancel exits inline rename without writing the draft name.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/jump-to-entry-usages-0-sectionlabel-line-l1108c27-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1108 because the single-usage button jumps to the specific section and line in the current Document.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/jump-to-u-sectionlabel-line-u-lineidx-1-l1122c29-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1122 because the multi-usage branch offers separate jump buttons for each listed reference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/used-in-otherdoccount-other-workspace-ot-l1138c25-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1138 because the cross-folio usage count opens Inspect for the selected asset. Seed a reference from a different folio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/select-entry-id-l1193c23-document-select-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1193 because the Grid card selection button toggles the named asset ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/insert-entry-id-at-cursor-l1230c27-document-insert-stage-3-figure-svg-at-cursor:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1230 because the Grid card Insert button dispatches the selected asset at the current prose cursor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/actions-for-entry-id-l1247c27-document-actions-for-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1247 because the Grid card Actions button opens the context menu for its own asset.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/e-handleselectitem-entry-id-ctrlkey-e-ct-l1285c25-document-stage-3-figure-svg-vector-svg-111-b:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1285 because the Grid card's primary figure button supports keyboard activation for the named asset.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/select-entry-id-l1344c25-document-select-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1344 because the List row selection button toggles its named asset ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/e-handleselectitem-entry-id-ctrlkey-e-ct-l1373c25-document-stage-3-figure-svg-vector-svg-111-b:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1373 because the List row's focusable primary figure button supports selection and the named prose workflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/insert-entry-id-at-cursor-l1408c27-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1408 because the List row Insert control inserts that row's asset in a valid prose section.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/actions-for-entry-id-l1430c27-document-actions-for-stage-3-figure-svg:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1430 because the List row Actions control opens the context menu for the named figure ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/btn-assets-upload-l1475c9-document-btn-assets-upload:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1475 because the panel Upload control opens the Document upload file input.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/btn-assets-clean-unused-l1486c11-document-btn-assets-clean-unused:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1486 because Clean unused requests the workspace-aware cleanup workflow. Include one orphan and one referenced control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/setassetmenu-null-oninsertassets-selecte-l1547c19-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1547 because the multi-selection menu Insert action dispatches the selected asset list and clears selection.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/setassetmenu-null-onrequestdeleteassets--l1563c17-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1563 because the bulk menu Delete action requests confirmation for precisely the selected asset IDs.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/setassetmenu-null-setselection-clearsele-l1580c17-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1580 because the multi-selection menu Clear action empties only the current selection.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/setassetmenu-null-oninsertassets-activem-l1595c17-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1595 because the single-item Insert menu action dispatches its activeMenuEntry. Use a prose section to enable it.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/setassetmenu-null-setinspectingid-active-l1609c17-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1609 because the single-item Inspect menu action opens the active entry's metadata and usage dialog.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/void-handlecopymarkdown-activemenuentry-l1622c17-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1622 because the single-item Copy Markdown action copies the active figure reference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/startrename-activemenuentry-l1632c17-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1632 because the single-item Rename action enters the active asset's name editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/handletriggerreplace-activemenuentry-id-l1642c17-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1642 because the single-item Replace action binds the asset ID before opening the file chooser.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/handlesvgpresetorsanitize-activemenuentr-l1655c23-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1655 because Sanitize SVG dispatches the active asset with the sanitize mode. Use a synthetic figure flagged for sanitization.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/handlesvgpresetorsanitize-activemenuentr-l1665c21-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1665 because Apply normative vector preset dispatches the active vector asset with the preset mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/handledownloadasset-activemenuentry-l1677c17-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1677 because Download figure sends the active entry to the Document download handler.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentAssetsPanel.tsx/setassetmenu-null-onrequestdeleteasset-a-l1689c17-document-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the reachable control at DocumentAssetsPanel.tsx:1689 because the single-item Delete menu resolves the active asset and opens its confirmation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "INV:src/hooks/useDocumentAssets.ts/runtime:a",
+    "status": "applicable",
+    "rationale": "useDocumentAssets.ts validates file choices and applies the accepted uploads to the draft and shared workspace asset map. Use an isolated conforming file and a rejected synthetic file to verify the outcome and notice.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "D03-insert/insert:a",
+    "status": "applicable",
+    "rationale": "AssetPickerPopover.tsx commits selected entries through the prose host. DocumentSectionPanels.tsx uses the saved cursor when handling insertion, so check the exact Markdown reference at the seeded location.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "D03-insert/cancel:a",
+    "status": "applicable",
+    "rationale": "Closing the picker without insert leaves the draft assets and prose write paths unused. In DocumentSectionPanels.tsx compare the same seeded prose and stored references before and after dismissal.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "D03-insert/selection:a",
+    "status": "applicable",
+    "rationale": "The Figure picker derives an insertion set from the remaining selected entries and dispatches it once. Check a select/select/deselect sequence within the supported picker cap.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "D03-insert/unavailable:a",
+    "status": "applicable",
+    "rationale": "The picker filters uploaded entries and disables or omits insertion without selected eligible figures. An empty-query-result fixture checks that unavailable data cannot be committed.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  },
+  {
+    "rowId": "D03-insert/vector-preset:a",
+    "status": "applicable",
+    "rationale": "AssetPickerPopover.tsx scopes the optional preset to the vector picker workflow and DocumentSectionPanels.tsx transfers that setting into the associated operation. Use another untouched asset as a control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:16:38Z"
+  }
+]
