@@ -5,7 +5,7 @@
 Plan* from `scripts/inspection/plan_draft.py --mode generate` (#189), kept here only so the
 row-by-row applicability review for #168 has something concrete to work from. The Plan draft
 remains unapproved and requires further row review before freeze. Generate the original files
-from the committed schema and catalog, then apply both saved amendment batches in order.
+from the committed schema and catalog, then apply the saved amendment batches in order.
 
 ## What this is
 
@@ -14,10 +14,18 @@ from the committed schema and catalog, then apply both saved amendment batches i
 - `amendments-chatgpt-*.json` — amendment batches as received from the reviewer, kept verbatim
   alongside the manifest they were applied to, for an audit trail of who confirmed what and when.
 
-**Current review state:** 49 of 3,047 rows are reviewer-confirmed. The first batch confirmed 15
-rows. The second confirmed all 34 active S01 shell and routing rows. Both batches were
-applied in sequence with `apply-review` using Python 3.13.17 and the exact package pins
-below. The manifest still has 2,998 rows at the mechanical default.
+**Current review state:** 113 of 3,047 rows are reviewer-confirmed. Batch 01 confirmed 15
+rows, batch 02 confirmed all 34 active S01 shell and routing rows, and batch 03 confirmed all
+64 active S02 Launchpad, Topbar, and Create menu rows. The manifest still has 2,934 rows at the
+mechanical default. The next group is S03, Folios library, toolbar, and table.
+
+Batch 03 records citation gaps for the 479/480 px sticky Import checks and the shipped icon
+checks. The 480 px breakpoint is a Pageworks expectation, and keyboard operability is covered
+by D04 §5.2.1. Icon paths and declarations are subject-local. Reconcile the catalog citations
+before freeze. The 200% text-scaling cases require native browser or OS scaling.
+
+All batches used the pinned Python and package versions below. Batch 03 used a uv-managed
+Python build that passed the repository's exact runtime check.
 
 
 ## Exact inputs (verify before trusting the digests below)

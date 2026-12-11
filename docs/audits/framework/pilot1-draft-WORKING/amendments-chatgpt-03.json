@@ -1,0 +1,450 @@
+[
+  {
+    "rowId": "S02-hero/create-359:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 applies to the 359 px expanded shell. WorkspaceLaunchpadHeader.tsx:363–374 puts Create in the stacked CTA layout below 360 px. Measure Create against the visible header and clip bounds.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-hero/import-359:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 applies to Import in the 359 px expanded shell. WorkspaceLaunchpadHeader.tsx:375–384 gives Import its own stacked target. Measure that button and its clipping ancestry.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-hero/create-360:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 applies to Create at the 360 px layout switch in WorkspaceLaunchpadHeader.tsx:363–374. Its row geometry needs a separate check from the stacked 359 px fixture.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-hero/import-360:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 applies to Import at 360 px because its bordered target now shares the row with Create (WorkspaceLaunchpadHeader.tsx:363–384). Check its own width and right clip edge.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-sticky/search-479:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 applies to readable search in the compact shell. At 479 px the search icon remains hidden and the input uses compact inset rules (WorkspaceLaunchpadHeader.tsx:461–476). Measure native placeholder and available text bounds.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-sticky/import-479:a",
+    "status": "applicable",
+    "rationale": "At 479 px the collapsed Import target is hidden by the 480 px breakpoint and applyProgress hides controls without a target (WorkspaceLaunchpadHeader.tsx:124,175–176,430). Retain the expanded-to-sticky keyboard check. The exact breakpoint is a local expectation and keyboard coverage belongs under D04 §5.2.1. Reconcile the catalog's D02 §5.2 citation before freeze.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-sticky/search-480:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 applies at 480 px because the search icon and pl-9 input inset begin together (WorkspaceLaunchpadHeader.tsx:465–476), changing the native text viewport. Measure that inset and the full placeholder.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-sticky/import-480:a",
+    "status": "applicable",
+    "rationale": "At 480 px the collapsed Import target enters the bar and the same live button receives a measured target (WorkspaceLaunchpadHeader.tsx:124–155,430,533–544). Keep the keyboard reachability check. The breakpoint is a local expectation and keyboard coverage belongs under D04 §5.2.1. Reconcile the catalog's D02 §5.2 citation before freeze.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:public/favicon.ico/asset:a",
+    "status": "applicable",
+    "rationale": "public/favicon.ico is a shipped multi-image ICO; the case allows direct decoding at /favicon.ico even if modern browsers select the explicit SVG icon in index.html. Treat the format and URL check as local. ARCHITECTURE.md §2 does not specify favicon acceptance.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:public/icons/app-icon-192.png/asset:a",
+    "status": "applicable",
+    "rationale": "public/icons/app-icon-192.png is the 192×192 PNG declared in public/manifest.webmanifest:12–15. Its built path, decode and declared dimensions give this local check a concrete target. ARCHITECTURE.md §2 does not specify its dimensions.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:public/icons/app-icon-512.png/asset:a",
+    "status": "applicable",
+    "rationale": "public/icons/app-icon-512.png is the 512×512 PNG declared in public/manifest.webmanifest:17–20. Check that distinct install-size resource against its own declared dimensions. The manifest supplies the size that ARCHITECTURE.md §2 omits.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:public/icons/app-icon.svg/asset:a",
+    "status": "applicable",
+    "rationale": "public/icons/app-icon.svg is explicitly selected as the page icon in index.html:14 and is also declared in public/manifest.webmanifest:22–25. Inspect the delivered SVG and viewBox under this local asset check. ARCHITECTURE.md §2 does not define SVG icon dimensions.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:public/icons/apple-touch-icon.png/asset:a",
+    "status": "applicable",
+    "rationale": "public/icons/apple-touch-icon.png is the 180×180 PNG explicitly linked in index.html:15. Direct decoding exercises the Apple touch icon separately from PWA icons. The link and asset supply the local requirement that ARCHITECTURE.md §2 omits.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/computescrollprogress-clamps-cleanly-across-scroll-range-and-zero-travel-h-l14:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:14 checks scrollTop 0 with positive travel. WorkspaceLaunchpadHeader.tsx:236–239 uses this progress for the expanded start geometry, so the zero-start assertion applies.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/computescrollprogress-clamps-cleanly-across-scroll-range-and-zero-travel-h-l15:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:15 checks 100 px into 200 px of travel. WorkspaceLaunchpadHeader.tsx:111–155 uses fractional progress for intermediate control positions, so the half-travel assertion applies.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/computescrollprogress-clamps-cleanly-across-scroll-range-and-zero-travel-h-l16:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:16 checks a 300 px scroll exceeding 200 px of travel. The header's collapsed state depends on reaching bounded progress 1 (WorkspaceLaunchpadHeader.tsx:111–117), grounding the overshoot case.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/computescrollprogress-clamps-cleanly-across-scroll-range-and-zero-travel-h-l17:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:17 checks equal hero and bar heights, which create zero travel. The progress helper feeds applyProgress directly (WorkspaceLaunchpadHeader.tsx:236–239), so the limit case has a live caller.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/computescrollprogress-clamps-cleanly-across-scroll-range-and-zero-travel-h-l18:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:18 checks clamp01(NaN). applyProgress normalizes progress with clamp01 before setting CSS and collapsed state (WorkspaceLaunchpadHeader.tsx:111–117), grounding this invalid-input guard.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/lerp-and-cubic-easings-hit-exact-endpoints-and-smooth-curves-l22:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:22 checks numeric interpolation from 10 to 50 at quarter progress. The header invokes lerp when interpolating geometry and font sizes (WorkspaceLaunchpadHeader.tsx:139–159).",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/lerp-and-cubic-easings-hit-exact-endpoints-and-smooth-curves-l23:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:23 checks easeOutCubic at zero. The horizontal curve for logo and qualifying CTA paths starts from this endpoint (WorkspaceLaunchpadHeader.tsx:126–133).",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/lerp-and-cubic-easings-hit-exact-endpoints-and-smooth-curves-l24:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:24 checks easeOutCubic at one. The same horizontal curve must end at its target (WorkspaceLaunchpadHeader.tsx:132–139), making the terminal endpoint relevant independently of its start.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/lerp-and-cubic-easings-hit-exact-endpoints-and-smooth-curves-l25:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:25 checks easeOutCubic exceeds linear progress at the midpoint. The CTA and logo horizontal path selects that curve (WorkspaceLaunchpadHeader.tsx:126–139).",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/lerp-and-cubic-easings-hit-exact-endpoints-and-smooth-curves-l26:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:26 checks easeInCubic at zero. WorkspaceLaunchpadHeader.tsx:133 uses this for the vertical curve and needs the initial vertical coordinate preserved.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/lerp-and-cubic-easings-hit-exact-endpoints-and-smooth-curves-l27:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:27 checks easeInCubic at one. The vertical curve reaches its target at the completed morph (WorkspaceLaunchpadHeader.tsx:133–139), so its terminal endpoint applies.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/lerp-and-cubic-easings-hit-exact-endpoints-and-smooth-curves-l28:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:28 checks easeInCubic stays below linear progress at the midpoint. The header uses that delayed vertical movement for its curved paths (WorkspaceLaunchpadHeader.tsx:126–139).",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/interpolatemorphrect-and-isrectcollapsed-handle-valid-and-hidden-targets-l32:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:32 checks null target collapse. The header calls isRectCollapsed before interpolating to a target and uses the result to control visibility (WorkspaceLaunchpadHeader.tsx:124–139,175–176).",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/interpolatemorphrect-and-isrectcollapsed-handle-valid-and-hidden-targets-l33:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:33 checks zero width despite nonzero height. The measurement guard must recognize a degenerate target before interpolation (WorkspaceLaunchpadHeader.tsx:124–139).",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/interpolatemorphrect-and-isrectcollapsed-handle-valid-and-hidden-targets-l34:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:34 checks a positive-width, positive-height target. The header needs such a target to enter its interpolation branch (WorkspaceLaunchpadHeader.tsx:124–139).",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/utils/launchpadMorph.test.ts/interpolatemorphrect-and-isrectcollapsed-handle-valid-and-hidden-targets-l42:a",
+    "status": "applicable",
+    "rationale": "launchpadMorph.test.ts:42 checks intermediate position and size as one rectangle. WorkspaceLaunchpadHeader.tsx:139,148–155 applies those coordinates and dimensions to live controls.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLaunchpadHeader.tsx/irvantri-standards-back-to-top-l438c9-workspace-irvantri-standards-back-to-top:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the back-to-top action because the named brand control is a native button with handleScrollToTop in WorkspaceLaunchpadHeader.tsx:438–452. Verify keyboard activation in each visible header state.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLaunchpadHeader.tsx/library-search-l467c13-workspace-library-search:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the populated shell's search input (WorkspaceLaunchpadHeader.tsx:461–476). Its live query updates WorkspaceHome's filter (WorkspaceHome.tsx:193–202,687–690), which can be exercised with keyboard input.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLaunchpadHeader.tsx/btn-new-document-top-l494c11-workspace-btn-new-document-top:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the native Create folio menu trigger at WorkspaceLaunchpadHeader.tsx:494–530. Its expanded state and conditional menu make opening it from the keyboard an applicable action.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLaunchpadHeader.tsx/btn-import-file-l533c9-workspace-btn-import-file:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the Import button where visible. Its native activation invokes onImport and the workspace file picker (WorkspaceLaunchpadHeader.tsx:533–544 and WorkspaceHome.tsx:694). Use the visible state allowed by the viewport fixture.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLaunchpadHeader.tsx/btn-backup-json-l546c9-workspace-btn-backup-json:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to Export workspace as JSON where the responsive backup target is visible (WorkspaceLaunchpadHeader.tsx:431,546–557). Keyboard activation reaches onBackup rather than requiring a pointer gesture.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLaunchpadHeader.tsx/btn-theme-toggle-l559c9-workspace-btn-theme-toggle:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the native theme toggle at WorkspaceLaunchpadHeader.tsx:559–569. Its onCycleTheme binding exercises a real shell preference change.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceNewMenu.tsx/onclose-oncreatenew-formal-document-l31c7-workspace-document-a4-formal-document-with-cov:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the Workspace Document menuitem, a native button calling onCreateNew('Formal Document') in WorkspaceNewMenu.tsx:31–49. Verify the stated keyboard path.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceNewMenu.tsx/onclose-oncreatenew-16-9-presentation-l51c7-workspace-deck-16-9-presentation-slides-with-n:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the Workspace Deck menuitem, which calls onCreateNew('16:9 Presentation') in WorkspaceNewMenu.tsx:51–69. This is a separate keyboard choice from Document.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceNewMenu.tsx/governance-guide-document-l76c9-workspace-governance-guide-document:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to Governance guide because WorkspaceNewMenu.tsx:76–86 wires a distinct Document sample menuitem to onLoadSample. WorkspaceHome.tsx:373–384 adds and selects that sample.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceNewMenu.tsx/governance-briefing-deck-l87c9-workspace-governance-briefing-deck:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to Governance briefing because WorkspaceNewMenu.tsx:87–97 wires a distinct Deck sample action to onLoadSample. WorkspaceHome.tsx:373–384 selects the presentation sample for that mode.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-hero/baseline-320:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 covers the expanded shell at the 320 px lower bound. The populated search target uses the narrow full-width hero placeholder (WorkspaceLaunchpadHeader.tsx:355–363). Measure it and the stacked essential actions against #main-workspace's clip bounds.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-hero/baseline-390:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 covers the 390 px expanded shell. At this width the search retains a separate hero line and the two CTA targets share their row (WorkspaceLaunchpadHeader.tsx:355–385). Measure both levels for clipping.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-hero/baseline-768:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 covers the 768 px expanded shell. The hero search can share the CTA flex row, and the input reserves space for the displayed shortcut (WorkspaceLaunchpadHeader.tsx:355–385,475–483), changing the geometry to measure.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-hero/baseline-1024:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 covers the expanded 1024 px fixture. The hero's max-w-3xl wrapper bounds the search-and-action row (WorkspaceLaunchpadHeader.tsx:331,355–385), so the shell can be wide while that row remains constrained.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-hero/baseline-1440:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 covers the expanded shell at the 1440 px upper bound. Wide artwork is in a clipped, noninteractive backdrop, and the live search stays in the bounded header controls (WorkspaceLaunchpadHeader.tsx:288–303,331,461–484). Measure the actual clipping ancestors.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-hero/native-200:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 explicitly covers 200% text scaling. The populated 390 px hero has visible labels and a measured input font (WorkspaceLaunchpadHeader.tsx:158–159,355–385,461–487). Native browser or OS scaling is the relevant fixture.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-sticky/baseline-320:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 covers the 320 px sticky endpoint. The three-column grid gives search a shrinkable center, while New and theme retain fixed targets (WorkspaceLaunchpadHeader.tsx:405–433). Measure the live control and clip edge.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-sticky/baseline-390:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 covers the 390 px sticky shell. Search uses the collapsed grid with Import and Backup targets hidden at this width (WorkspaceLaunchpadHeader.tsx:405–433), which differs from the expanded control distribution.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-sticky/baseline-768:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 covers the 768 px sticky shell. The collapsed grid includes the md title and visible Import and Backup targets alongside search (WorkspaceLaunchpadHeader.tsx:405–433). Measure the center column and visible actions.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-sticky/baseline-1024:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 covers the 1024 px sticky fixture. The compact topbar grid caps the center column at 36rem independently of the viewport (WorkspaceLaunchpadHeader.tsx:405–424), so measure the search control against actual allocated space.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-sticky/baseline-1440:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 covers the sticky header at the 1440 px upper bound. The bounded search column and side columns still share a sticky clipping context (WorkspaceLaunchpadHeader.tsx:279–286,405–433). Capture actual allocation and shell overflow.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-sticky/native-200:a",
+    "status": "applicable",
+    "rationale": "D02 §5.1.2 covers 200% text scaling in the sticky shell as well. Its search has a measured 14 px target font and state-specific insets (WorkspaceLaunchpadHeader.tsx:158–159,422–424,465–476). Check native scaling and remaining actions at 390 px.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-tab/tab-479:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to real Tab traversal from the brand button into populated search at 479 px (WorkspaceLaunchpadHeader.tsx:438–475). The separate collapsed Import target is below its visibility breakpoint (line 430), which affects the observed stops.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-tab/tab-480:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the same keyboard search workflow at 480 px, where the collapsed Import target enters the layout and can change the observed traversal (WorkspaceLaunchpadHeader.tsx:428–432,461–476). Use a query with an observable WorkspaceHome filter result.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-motion/reduced:a",
+    "status": "applicable",
+    "rationale": "D04 §5.3.3 applies because the header checks prefers-reduced-motion for snap and return-to-top scrolling (WorkspaceLaunchpadHeader.tsx:242–249,272–276). The scroll listener still invokes applyProgress, so assess intermediate behavior along with control usability.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-motion/standard:a",
+    "status": "applicable",
+    "rationale": "D04 §5.3.3 applies to the default-motion path as the comparison for the reduced-motion fixture. WorkspaceLaunchpadHeader.tsx:111–176 moves controls by progress and selects smooth snap in the default preference (lines 242–249). Inspect usable action states along that path.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-new/workspace-document:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard Create folio → Document in Workspace. WorkspaceNewMenu.tsx:31–49 passes Formal Document to WorkspaceHome.tsx:362–371, which creates and opens a folio.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-new/workspace-deck:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard Create folio → Deck in Workspace. WorkspaceNewMenu.tsx:51–69 passes 16:9 Presentation to the factory-and-open handler (WorkspaceHome.tsx:362–371).",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-new/workspace-dismiss:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to keyboard dismissal of the Workspace popover. WorkspaceHome.tsx:240–249 closes menu state on Escape while the trigger remains rendered in WorkspaceLaunchpadHeader.tsx:494–530. Check access to the trigger and folio count.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-new/document-document:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to creating a Document from the Document editor. DocumentEditor.tsx:843 exposes the shared callback, and WorkbenchSidebar.tsx:1216–1246 offers the Formal Document menuitem. App.tsx:253–263 creates and opens the result.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-new/document-deck:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to switching from the Document editor into a newly created Deck. The sidebar sends 16:9 Presentation (WorkbenchSidebar.tsx:1247–1259) through DocumentEditor.tsx:843 to the factory and router in App.tsx:253–263.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-new/document-dismiss:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to Escape dismissal in the Document sidebar because DocumentEditor.tsx:799 mounts WorkbenchSidebar and its open-menu key listener clears state (WorkbenchSidebar.tsx:264–281). Inspect restored access and unchanged folio count.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-new/deck-document:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to creating a Document from the Deck editor. PresentationEditor.tsx:637 passes through the shared callback, and WorkbenchSidebar.tsx:1234–1246 dispatches Formal Document to App.tsx:253–263.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-new/deck-deck:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to creating another Deck from the Deck editor. Its sidebar's 16:9 Presentation option (WorkbenchSidebar.tsx:1247–1259) reaches App.tsx:253–263 through PresentationEditor.tsx:637. The fixture distinguishes the new identity from the open Deck.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  },
+  {
+    "rowId": "S02-new/deck-dismiss:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to Escape dismissal from the Deck editor's sidebar. PresentationEditor.tsx:593 mounts the shared menu host with the Escape listener (WorkbenchSidebar.tsx:264–281). Check that the trigger remains accessible after dismissal.",
+    "reviewer": "ChatGPT (Codex / Work / Web) (Codex)",
+    "confirmedAt": "2026-12-11T04:53:50Z"
+  }
+]
