@@ -19,6 +19,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+// Codex work is attributed as `ChatGPT (Codex / Work / Web)` from RETIRED_FROM on (Owner decision, #213).
+const RETIRED = /^Codex\b/i; // `Codex` and `Codex (...)`, including `Codex (Multica)`
+const RETIRED_FROM = '2026-12-11';
+const REQUIRED_FOR_CODEX = 'ChatGPT (Codex / Work / Web)';
 const PLATFORM_LINE = /^[ \t>*_-]*\*{0,2}Platform:?\*{0,2}:?[ \t]*(.+?)[ \t]*$/gim;
 
 /** Names in the first column of the `### Platforms` table, longest first. */
@@ -35,12 +39,16 @@ export function canonicalPlatforms(agentsMd) {
 }
 
 /** Returns a list of problems; empty means the body conforms. */
-export function checkBody(body, platforms) {
+export function checkBody(body, platforms, enforceRetired = true) {
   const problems = [];
   const values = [...body.matchAll(PLATFORM_LINE)].map((m) => m[1].replace(/^[*_`\s]+|[*_`\s]+$/g, ''));
-  const ok = values.some((v) =>
+  const named = values.filter((v) =>
     /^human author\b/i.test(v) || platforms.some((p) => v === p || v.startsWith(`${p} (`)));
-  if (!ok) {
+  const retired = enforceRetired ? named.filter((v) => RETIRED.test(v)) : [];
+  if (retired.length > 0 && retired.length === named.length) {
+    problems.push(`Platform \`${retired[0]}\` is retired for new pull requests; use \`${REQUIRED_FOR_CODEX}\` `
+      + `(retired from ${RETIRED_FROM})`);
+  } else if (named.length === 0) {
     problems.push('Platform is missing or not a canonical name from the AGENTS.md Platforms table '
       + '(optional context may follow in parentheses, G01 §5.1.5)');
   }
@@ -68,6 +76,7 @@ function main(argv, env) {
     return 2;
   }
   let body;
+  let enforceRetired = true;
   const i = argv.indexOf('--body-file');
   if (i !== -1) {
     body = readFileSync(argv[i + 1], 'utf8');
@@ -86,8 +95,10 @@ function main(argv, env) {
       return 0;
     }
     body = pr.body ?? '';
+    // Pull requests opened before the cutoff keep their original label.
+    enforceRetired = String(pr.created_at ?? '9999').slice(0, 10) >= RETIRED_FROM;
   }
-  const problems = checkBody(body, platforms);
+  const problems = checkBody(body, platforms, enforceRetired);
   for (const p of problems) console.log(`::error::pr-body-check: ${p}`);
   if (problems.length > 0) {
     console.error('See .github/pull_request_template.md and AGENTS.md §2 (G01 §5.5.10, TPL-G01-08).');
