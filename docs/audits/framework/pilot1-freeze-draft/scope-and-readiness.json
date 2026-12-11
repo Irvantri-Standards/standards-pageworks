@@ -5373,6 +5373,153 @@
         "workspace-roundtrip",
         "browser-runtime-inputs"
       ]
+    },
+    "X01-rule/recipient-field-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/recipient-field-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/missing-revision-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/missing-revision-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/revision-field-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/revision-field-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/revision-version-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/revision-version-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/revision-top-version-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/revision-top-version-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/revision-date-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/revision-date-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/revision-type-engine": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/revision-type-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -5427,146 +5574,6 @@
       ]
     },
     "X01-rule/page-overflow-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/recipient-field-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "X01-rule/recipient-field-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/missing-revision-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "X01-rule/missing-revision-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/revision-field-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "X01-rule/revision-field-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/revision-version-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "X01-rule/revision-version-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/revision-top-version-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "X01-rule/revision-top-version-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/revision-date-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "X01-rule/revision-date-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/revision-type-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "X01-rule/revision-type-panel": {
       "unboundFixtureIds": [
         "document",
         "invalid"

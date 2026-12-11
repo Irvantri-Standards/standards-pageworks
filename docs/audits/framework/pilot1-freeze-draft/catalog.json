@@ -886,6 +886,12 @@
       "state": "definition-only",
       "description": "Synthetic Document cover Preflight panel recipe: route, tab control, locator, theme and the source recipes for 25 panel cases.",
       "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "structure-preflight-inputs",
+      "state": "definition-only",
+      "description": "Synthetic Document Distribution and Revision History recipe: control overrides, one-field mutations and expected rule messages for 7 rules.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
     }
   ],
   "inventory": [
@@ -4767,8 +4773,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:276; compare actual tag E01 §5.1.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -4800,8 +4806,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -4831,8 +4838,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:286; compare actual tag E01 §5.1.4 / E05 §5.8 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -4864,8 +4871,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -4895,8 +4903,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:300; compare actual tag E01 §5.1.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -4928,8 +4936,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -4959,8 +4968,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:306; compare actual tag E01 §5.1.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -4992,8 +5001,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -5023,8 +5033,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:312; compare actual tag E01 §5.1.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -5056,8 +5066,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -5087,8 +5098,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:318; compare actual tag C04 §5.2 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -5120,8 +5131,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -5151,8 +5163,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:324; compare actual tag E01 §5.1.4 independently of the normative reference.",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -5184,8 +5196,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "structure-preflight-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
