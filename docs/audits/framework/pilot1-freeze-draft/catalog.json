@@ -940,6 +940,12 @@
       "state": "definition-only",
       "description": "Clean synthetic Approved Deck (status Approved, v1.0.0, three slides, clean preflight) as a Pageworks bundle.",
       "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "component-inputs",
+      "state": "definition-only",
+      "description": "Inputs for the export and preflight component rows: setup, one-rule Document and Deck variants, keyboard activation and expected state for 21 named controls.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
     }
   ],
   "inventory": [
@@ -19235,7 +19241,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:357:11 in DocumentExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19265,7 +19273,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:390:15 in DocumentExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19295,7 +19305,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:411:17 in DocumentExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19325,7 +19337,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:463:17 in DocumentExportPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19355,7 +19369,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:538:13 in DocumentExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19385,7 +19401,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:584:9 in DocumentExportPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19415,7 +19433,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:609:9 in DocumentExportPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19445,7 +19465,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:636:11 in DocumentExportPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19475,7 +19497,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:646:11 in DocumentExportPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19505,7 +19529,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:691:21 in DocumentExportPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19535,7 +19561,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:752:11 in DocumentExportPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19565,7 +19593,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:760:11 in DocumentExportPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19595,7 +19625,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/PresentationExportPanel.tsx:129:11 in PresentationExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
       "fixtureIds": [
-        "deck"
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19625,7 +19657,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/PresentationExportPanel.tsx:162:15 in PresentationExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
       "fixtureIds": [
-        "deck"
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19655,7 +19689,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/PresentationExportPanel.tsx:180:17 in PresentationExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
       "fixtureIds": [
-        "deck"
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19685,7 +19721,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/PresentationExportPanel.tsx:203:9 in PresentationExportPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "deck"
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19715,7 +19753,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/PresentationExportPanel.tsx:228:9 in PresentationExportPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "deck"
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19745,7 +19785,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/PresentationExportPanel.tsx:244:9 in PresentationExportPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "deck"
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19775,8 +19817,10 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/WorkbenchPreflightPanel.tsx:74:13 in WorkbenchPreflightPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
       "fixtureIds": [
-        "deck",
-        "document"
+        "component-inputs",
+        "approved-document",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19806,7 +19850,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/WorkbenchPreflightPanel.tsx:112:11 in WorkbenchPreflightPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "document"
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -19836,7 +19882,9 @@
       },
       "method": "Browser keyboard/accessibility trace. Source binding src/components/WorkbenchPreflightPanel.tsx:112:11 in WorkbenchPreflightPanel. Rendered locator observed in discovery.",
       "fixtureIds": [
-        "deck"
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",

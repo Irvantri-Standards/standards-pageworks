@@ -6686,6 +6686,218 @@
         "approved-deck",
         "browser-runtime-inputs"
       ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/print-again-l357c11-document-source": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/preflight-l390c15-document-source": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/fix-l411c17-document-source": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/onchangescopemode-opt-id-l463c17-document-all-sections": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/export-page-range-l538c13-document-source": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-print-digital-pdf-l584c9-document-btn-print-digital-pdf": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-finish-pdf-l609c9-document-btn-finish-pdf": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-press-preview-l636c11-document-btn-press-preview": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-print-press-pdf-l646c11-document-btn-print-press-pdf": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-export-doc-json-l752c11-document-btn-export-doc-json": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-export-doc-md-l760c11-document-btn-export-doc-md": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/next-l691c21-document-next": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/PresentationExportPanel.tsx/print-again-l129c11-deck-source": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/PresentationExportPanel.tsx/preflight-l162c15-deck-source": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/PresentationExportPanel.tsx/fix-l180c17-deck-source": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/PresentationExportPanel.tsx/btn-print-deck-pdf-l203c9-deck-btn-print-deck-pdf": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/PresentationExportPanel.tsx/btn-finish-deck-pdf-l228c9-deck-btn-finish-deck-pdf": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/PresentationExportPanel.tsx/btn-export-deck-json-l244c9-deck-btn-export-deck-json": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/WorkbenchPreflightPanel.tsx/entry-onfix-l74c13-document-deck-source": {
+      "planningFamilies": [
+        "deck",
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-document-open-export": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-deck-open-export": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -6996,188 +7208,6 @@
         "figures"
       ],
       "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "INV:src/components/DocumentExportPanel.tsx/print-again-l357c11-document-source": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "INV:src/components/DocumentExportPanel.tsx/preflight-l390c15-document-source": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "INV:src/components/DocumentExportPanel.tsx/fix-l411c17-document-source": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "INV:src/components/DocumentExportPanel.tsx/onchangescopemode-opt-id-l463c17-document-all-sections": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "INV:src/components/DocumentExportPanel.tsx/export-page-range-l538c13-document-source": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "INV:src/components/DocumentExportPanel.tsx/btn-print-digital-pdf-l584c9-document-btn-print-digital-pdf": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "INV:src/components/DocumentExportPanel.tsx/btn-finish-pdf-l609c9-document-btn-finish-pdf": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "INV:src/components/DocumentExportPanel.tsx/btn-press-preview-l636c11-document-btn-press-preview": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "INV:src/components/DocumentExportPanel.tsx/btn-print-press-pdf-l646c11-document-btn-print-press-pdf": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "INV:src/components/DocumentExportPanel.tsx/next-l691c21-document-next": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "INV:src/components/DocumentExportPanel.tsx/btn-export-doc-json-l752c11-document-btn-export-doc-json": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "INV:src/components/DocumentExportPanel.tsx/btn-export-doc-md-l760c11-document-btn-export-doc-md": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "INV:src/components/PresentationExportPanel.tsx/print-again-l129c11-deck-source": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "INV:src/components/PresentationExportPanel.tsx/preflight-l162c15-deck-source": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "INV:src/components/PresentationExportPanel.tsx/fix-l180c17-deck-source": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "INV:src/components/PresentationExportPanel.tsx/btn-print-deck-pdf-l203c9-deck-btn-print-deck-pdf": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "INV:src/components/PresentationExportPanel.tsx/btn-finish-deck-pdf-l228c9-deck-btn-finish-deck-pdf": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "INV:src/components/PresentationExportPanel.tsx/btn-export-deck-json-l244c9-deck-btn-export-deck-json": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "INV:src/components/WorkbenchPreflightPanel.tsx/entry-onfix-l74c13-document-deck-source": {
-      "unboundFixtureIds": [
-        "deck",
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-document-open-export": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-deck-open-export": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
         "theme"
       ]
     },
