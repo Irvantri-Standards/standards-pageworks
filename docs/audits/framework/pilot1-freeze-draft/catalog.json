@@ -646,6 +646,216 @@
       "description": "Chapter 1 contains a captioned two-column table with a filled data row and no Source or Note.",
       "state": "definition-only",
       "pinRequired": "Use the exact digest from the independently reviewed fixture catalog and the bound fixture reference."
+    },
+    {
+      "id": "observed-build-manifest",
+      "description": "Exact deployed manifest for the approved subject.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "generated-worker",
+      "description": "Generated service worker from the isolated frozen-lockfile build. The served worker matched its bytes.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-scripts-write-build-info-mjs",
+      "description": "Approved subject source input at scripts/write-build-info.mjs.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-github-workflows-live-smoke-yml",
+      "description": "Approved subject source input at .github/workflows/live-smoke.yml.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-scripts-check-static-mjs",
+      "description": "Approved subject source input at scripts/check-static.mjs.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-scripts-baselines-grid-spacing-json",
+      "description": "Approved subject source input at scripts/baselines/grid-spacing.json.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-scripts-baselines-theme-contrast-json",
+      "description": "Approved subject source input at scripts/baselines/theme-contrast.json.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "safe-diagram",
+      "description": "Pinned synthetic SVG for the Workspace Figures keyboard check.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-scripts-e2e-verify-pageworks-mjs",
+      "description": "Approved subject source input at scripts/e2e/verify-pageworks.mjs.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-scripts-baselines-retired-nomenclature-json",
+      "description": "Approved subject source input at scripts/baselines/retired-nomenclature.json.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-public-manifest-webmanifest",
+      "description": "Approved subject source input at public/manifest.webmanifest.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-public-icons-app-icon-192-png",
+      "description": "Exact declared PWA icon public/icons/app-icon-192.png from the approved subject.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-public-icons-app-icon-512-png",
+      "description": "Exact declared PWA icon public/icons/app-icon-512.png from the approved subject.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-public-icons-app-icon-svg",
+      "description": "Exact declared PWA icon public/icons/app-icon.svg from the approved subject.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-scripts-report-regression-sh",
+      "description": "Approved subject source input at scripts/report-regression.sh.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-scripts-write-sw-mjs",
+      "description": "Approved subject source input at scripts/write-sw.mjs.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-src-utils-storage-ts",
+      "description": "Approved subject source input at src/utils/storage.ts.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-src-utils-workspacedefaults-ts",
+      "description": "Approved subject source input at src/utils/workspaceDefaults.ts.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-src-components-documentsectionchecks-tsx",
+      "description": "Approved subject source input at src/components/DocumentSectionChecks.tsx.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-src-components-documenteditor-tsx",
+      "description": "Approved subject source input at src/components/DocumentEditor.tsx.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-src-components-workbenchpreflightpanel-tsx",
+      "description": "Approved subject source input at src/components/WorkbenchPreflightPanel.tsx.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "subject-src-types-pageworks-ts",
+      "description": "Approved subject source input at src/types/pageworks.ts.",
+      "state": "definition-only",
+      "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "c01c02-rawdoc",
+      "state": "definition-only",
+      "description": "Synthetic input raw-document.pageworks.json",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-rawdeck",
+      "state": "definition-only",
+      "description": "Synthetic input raw-deck.pageworks.json",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-wrapped",
+      "state": "definition-only",
+      "description": "Synthetic input wrapped-document.pageworks.json",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-html",
+      "state": "definition-only",
+      "description": "Synthetic input synthetic-folio.html",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-md",
+      "state": "definition-only",
+      "description": "Synthetic input synthetic-folio.md",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-text",
+      "state": "definition-only",
+      "description": "Synthetic input synthetic-folio.txt",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-assetmd",
+      "state": "definition-only",
+      "description": "Synthetic input synthetic-figure-folio.md",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-malformed",
+      "state": "definition-only",
+      "description": "Synthetic input malformed.pageworks.json",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-unsupported",
+      "state": "definition-only",
+      "description": "Synthetic input unsupported.csv",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-blob",
+      "state": "definition-only",
+      "description": "Synthetic input synthetic-blob.txt",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-unicode",
+      "state": "definition-only",
+      "description": "Synthetic input synthetic-utf8.md",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-storage",
+      "state": "definition-only",
+      "description": "Synthetic input storage-inputs.json",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "workspace-metadata-control",
+      "state": "definition-only",
+      "description": "Exact repository import input tests/fixtures/sample-workspace.pageworks.json",
+      "pinRequired": "Resolve the exact commit and compare bytes to the catalog digest."
     }
   ],
   "inventory": [
@@ -3246,7 +3456,11 @@
         "expectation": "Manifest has exact full built SHA, branch and builtAt; compare to audited source."
       },
       "method": "manifest and actual smoke log",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "observed-build-manifest",
+        "subject-github-workflows-live-smoke-yml",
+        "subject-scripts-write-build-info-mjs"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -3274,7 +3488,9 @@
         "expectation": "Zero unresolved spacing utility tokens; actual executed output."
       },
       "method": "actual command and CI run logs",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-scripts-check-static-mjs"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -3305,7 +3521,10 @@
         "expectation": "Observed off-grid count no greater than frozen shrinking baseline; underlying deviations remain findings."
       },
       "method": "actual command and CI run logs",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-scripts-baselines-grid-spacing-json",
+        "subject-scripts-check-static-mjs"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -3336,7 +3555,10 @@
         "expectation": "Actual pairs and per-pair floor comply with frozen ratchet; existing failing pair not a normative Pass."
       },
       "method": "actual command and CI run logs",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-scripts-baselines-theme-contrast-json",
+        "subject-scripts-check-static-mjs"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -3404,7 +3626,8 @@
       },
       "method": "actual command and CI run logs",
       "fixtureIds": [
-        "figures"
+        "safe-diagram",
+        "subject-scripts-e2e-verify-pageworks-mjs"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -3436,7 +3659,10 @@
         "expectation": "Zero hard-fail retired UI terms and observed extended nomenclature no greater than frozen shrinking baseline."
       },
       "method": "actual command and CI run logs",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-scripts-baselines-retired-nomenclature-json",
+        "subject-scripts-check-static-mjs"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -10445,7 +10671,9 @@
         "expectation": "Live smoke identifies the audited SHA before running checks."
       },
       "method": "Pinned source and deterministic assertion log",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-github-workflows-live-smoke-yml"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -10473,7 +10701,9 @@
         "expectation": "A failed smoke requests a regression issue through its documented path."
       },
       "method": "Pinned source and deterministic assertion log",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-github-workflows-live-smoke-yml"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -10501,7 +10731,9 @@
         "expectation": "Polling is bounded at 300 seconds and the job at 15 minutes."
       },
       "method": "Pinned source and deterministic assertion log",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-github-workflows-live-smoke-yml"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -10530,7 +10762,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "empty"
+        "subject-public-manifest-webmanifest"
       ],
       "contextKind": "technical",
       "criticality": "normal",
@@ -10560,7 +10792,10 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "empty"
+        "subject-public-icons-app-icon-192-png",
+        "subject-public-icons-app-icon-512-png",
+        "subject-public-icons-app-icon-svg",
+        "subject-public-manifest-webmanifest"
       ],
       "contextKind": "technical",
       "criticality": "normal",
@@ -10589,7 +10824,9 @@
         "expectation": "Source-review the failure routing using a hypothetical failure record and identify the regression issue action without sending a request."
       },
       "method": "Pinned source and deterministic assertion log",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-scripts-report-regression-sh"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -10618,7 +10855,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "empty"
+        "observed-build-manifest",
+        "subject-scripts-write-build-info-mjs"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -10648,7 +10886,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "empty"
+        "observed-build-manifest",
+        "subject-scripts-write-build-info-mjs"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -10678,7 +10917,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "empty"
+        "observed-build-manifest",
+        "subject-scripts-write-build-info-mjs"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -10708,7 +10948,9 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "empty"
+        "generated-worker",
+        "observed-build-manifest",
+        "subject-scripts-write-sw-mjs"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -10768,7 +11010,9 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "empty"
+        "generated-worker",
+        "observed-build-manifest",
+        "subject-scripts-write-sw-mjs"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -10927,7 +11171,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -10958,7 +11202,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -10989,7 +11233,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11020,7 +11264,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11051,7 +11295,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11082,7 +11326,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11112,7 +11356,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "workspace-metadata-control",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11142,7 +11387,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "c01c02-rawdoc",
+        "workspace-metadata-control"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11172,7 +11418,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "c01c02-rawdeck",
+        "workspace-metadata-control"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11202,7 +11449,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "c01c02-wrapped",
+        "workspace-metadata-control"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11232,7 +11480,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "c01c02-malformed",
+        "c01c02-md"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11262,7 +11511,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "c01c02-text",
+        "c01c02-unsupported"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11292,7 +11542,7 @@
       },
       "method": "DOM-enabled deterministic utility assertion; pin runtime and fixture.",
       "fixtureIds": [
-        "imports"
+        "c01c02-html"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11322,7 +11572,9 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "c01c02-malformed",
+        "c01c02-md",
+        "c01c02-unsupported"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11416,7 +11668,7 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "imports"
+        "c01c02-html"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -17421,7 +17673,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-scripts-baselines-grid-spacing-json"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -17449,7 +17703,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-scripts-baselines-retired-nomenclature-json"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -17477,7 +17733,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-scripts-baselines-theme-contrast-json"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -17505,7 +17763,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-scripts-check-static-mjs"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -17533,7 +17793,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-scripts-e2e-verify-pageworks-mjs"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -17562,7 +17824,7 @@
       },
       "method": "Verify the fixture SHA-256 and pass its unmodified bytes to the pinned importer with an empty library. Record input identity, errors and accepted folio count.",
       "fixtureIds": [
-        "imports"
+        "workspace-metadata-control"
       ],
       "contextKind": "technical",
       "criticality": "normal",
@@ -17592,7 +17854,8 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "imports"
+        "c01c02-blob",
+        "c01c02-storage"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -17622,7 +17885,8 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "imports"
+        "c01c02-storage",
+        "workspace-roundtrip"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -17652,7 +17916,8 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "imports"
+        "c01c02-storage",
+        "c01c02-unicode"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -17832,7 +18097,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -17862,7 +18127,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -17892,7 +18157,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -17922,7 +18187,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -17952,7 +18217,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -17982,7 +18247,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18012,7 +18277,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18042,7 +18307,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18072,7 +18337,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "populated"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18102,7 +18367,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18132,7 +18397,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18162,7 +18427,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18192,7 +18457,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18222,7 +18487,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18252,7 +18517,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18282,7 +18547,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "deck"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18312,7 +18577,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "deck"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18342,7 +18607,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18372,7 +18637,10 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-utils-storage-ts",
+        "subject-src-utils-workspacedefaults-ts"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -18401,7 +18669,10 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-utils-storage-ts",
+        "subject-src-utils-workspacedefaults-ts"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -18430,7 +18701,10 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-utils-storage-ts",
+        "subject-src-utils-workspacedefaults-ts"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -18459,7 +18733,10 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-utils-storage-ts",
+        "subject-src-utils-workspacedefaults-ts"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -18488,7 +18765,10 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-utils-storage-ts",
+        "subject-src-utils-workspacedefaults-ts"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -18517,7 +18797,10 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-utils-storage-ts",
+        "subject-src-utils-workspacedefaults-ts"
+      ],
       "contextKind": "technical",
       "criticality": "high",
       "trace": {
@@ -18546,7 +18829,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18576,7 +18859,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18606,7 +18889,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -19268,7 +19551,11 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-components-documenteditor-tsx",
+        "subject-src-components-documentsectionchecks-tsx",
+        "subject-src-components-workbenchpreflightpanel-tsx"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19296,7 +19583,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19324,7 +19613,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19352,7 +19643,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19380,7 +19673,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19408,7 +19703,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19436,7 +19733,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19464,7 +19763,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19492,7 +19793,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19520,7 +19823,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19548,7 +19853,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19576,7 +19883,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19604,7 +19913,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19632,7 +19943,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19660,7 +19973,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19688,7 +20003,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19716,7 +20033,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19744,7 +20063,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19772,7 +20093,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -19800,7 +20123,9 @@
         "kind": "subject-local"
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
-      "fixtureIds": [],
+      "fixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ],
       "contextKind": "technical",
       "criticality": "normal",
       "trace": {
@@ -20326,7 +20651,7 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20359,8 +20684,7 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "storage",
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20393,8 +20717,7 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "storage",
-        "deck"
+        "c01c02-storage"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20458,7 +20781,8 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "imports"
+        "c01c02-malformed",
+        "c01c02-md"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20491,8 +20815,8 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "imports",
-        "figures"
+        "c01c02-assetmd",
+        "workspace-roundtrip"
       ],
       "contextKind": "ui",
       "criticality": "high",

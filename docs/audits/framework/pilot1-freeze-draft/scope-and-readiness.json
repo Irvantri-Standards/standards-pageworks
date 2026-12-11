@@ -3832,7 +3832,12 @@
   "fixtureBindingsRefinedFromPlanningFamilies": {
     "R02-T4": {
       "planningFamilies": [
-        "populated"
+        "t4-synthetic-folio-1",
+        "t4-synthetic-folio-2",
+        "t4-synthetic-folio-3",
+        "t4-synthetic-folio-4",
+        "t4-synthetic-folio-5",
+        "t4-synthetic-folio-6"
       ],
       "exactFixtureIds": [
         "t4-synthetic-folio-1",
@@ -3981,70 +3986,721 @@
         "t4-synthetic-folio-5",
         "t4-synthetic-folio-6"
       ]
-    }
-  },
-  "pendingRowInputs": {
+    },
     "C04-provenance": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "observed-build-manifest",
+        "subject-github-workflows-live-smoke-yml",
+        "subject-scripts-write-build-info-mjs"
       ]
     },
     "R02-T1": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-scripts-check-static-mjs"
       ]
     },
     "R02-T2": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-scripts-baselines-grid-spacing-json",
+        "subject-scripts-check-static-mjs"
       ]
     },
     "R02-T3": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "R02-T4": {
-      "unboundFixtureIds": [],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-scripts-baselines-theme-contrast-json",
+        "subject-scripts-check-static-mjs"
       ]
     },
     "R02-T5": {
-      "unboundFixtureIds": [
+      "planningFamilies": [
         "figures"
       ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
+      "exactFixtureIds": [
+        "safe-diagram",
+        "subject-scripts-e2e-verify-pageworks-mjs"
       ]
     },
     "R02-T6": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-scripts-baselines-retired-nomenclature-json",
+        "subject-scripts-check-static-mjs"
       ]
     },
+    "INV:.github/workflows/live-smoke.yml/manifest": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-github-workflows-live-smoke-yml"
+      ]
+    },
+    "INV:.github/workflows/live-smoke.yml/failure": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-github-workflows-live-smoke-yml"
+      ]
+    },
+    "INV:.github/workflows/live-smoke.yml/timeout": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-github-workflows-live-smoke-yml"
+      ]
+    },
+    "INV:public/manifest.webmanifest/install": {
+      "planningFamilies": [
+        "empty"
+      ],
+      "exactFixtureIds": [
+        "subject-public-manifest-webmanifest"
+      ]
+    },
+    "INV:public/manifest.webmanifest/icons": {
+      "planningFamilies": [
+        "empty"
+      ],
+      "exactFixtureIds": [
+        "subject-public-icons-app-icon-192-png",
+        "subject-public-icons-app-icon-512-png",
+        "subject-public-icons-app-icon-svg",
+        "subject-public-manifest-webmanifest"
+      ]
+    },
+    "INV:scripts/report-regression.sh/route": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-scripts-report-regression-sh"
+      ]
+    },
+    "INV:scripts/write-build-info.mjs/sha": {
+      "planningFamilies": [
+        "empty"
+      ],
+      "exactFixtureIds": [
+        "observed-build-manifest",
+        "subject-scripts-write-build-info-mjs"
+      ]
+    },
+    "INV:scripts/write-build-info.mjs/branch": {
+      "planningFamilies": [
+        "empty"
+      ],
+      "exactFixtureIds": [
+        "observed-build-manifest",
+        "subject-scripts-write-build-info-mjs"
+      ]
+    },
+    "INV:scripts/write-build-info.mjs/built-at": {
+      "planningFamilies": [
+        "empty"
+      ],
+      "exactFixtureIds": [
+        "observed-build-manifest",
+        "subject-scripts-write-build-info-mjs"
+      ]
+    },
+    "INV:scripts/write-sw.mjs/precache": {
+      "planningFamilies": [
+        "empty"
+      ],
+      "exactFixtureIds": [
+        "generated-worker",
+        "observed-build-manifest",
+        "subject-scripts-write-sw-mjs"
+      ]
+    },
+    "INV:scripts/write-sw.mjs/manifest": {
+      "planningFamilies": [
+        "empty"
+      ],
+      "exactFixtureIds": [
+        "generated-worker",
+        "observed-build-manifest",
+        "subject-scripts-write-sw-mjs"
+      ]
+    },
+    "INV:scripts/baselines/grid-spacing.json/binding": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-scripts-baselines-grid-spacing-json"
+      ]
+    },
+    "INV:scripts/baselines/retired-nomenclature.json/binding": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-scripts-baselines-retired-nomenclature-json"
+      ]
+    },
+    "INV:scripts/baselines/theme-contrast.json/binding": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-scripts-baselines-theme-contrast-json"
+      ]
+    },
+    "INV:scripts/check-static.mjs/binding": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-scripts-check-static-mjs"
+      ]
+    },
+    "INV:scripts/e2e/verify-pageworks.mjs/binding": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-scripts-e2e-verify-pageworks-mjs"
+      ]
+    },
+    "INV:src/utils/storage.ts/re-export-buildnewworkspaceitem": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-utils-storage-ts",
+        "subject-src-utils-workspacedefaults-ts"
+      ]
+    },
+    "INV:src/utils/storage.ts/re-export-cloneworkspaceitem": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-utils-storage-ts",
+        "subject-src-utils-workspacedefaults-ts"
+      ]
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultcover": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-utils-storage-ts",
+        "subject-src-utils-workspacedefaults-ts"
+      ]
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultdistributionrows": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-utils-storage-ts",
+        "subject-src-utils-workspacedefaults-ts"
+      ]
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultformalsections": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-utils-storage-ts",
+        "subject-src-utils-workspacedefaults-ts"
+      ]
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultrevisionrows": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-utils-storage-ts",
+        "subject-src-utils-workspacedefaults-ts"
+      ]
+    },
+    "INV:src/components/DocumentSectionChecks.tsx/runtime-reachability": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-components-documenteditor-tsx",
+        "subject-src-components-documentsectionchecks-tsx",
+        "subject-src-components-workbenchpreflightpanel-tsx"
+      ]
+    },
+    "INV:src/types/pageworks.ts/thememode": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/authoringmode": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/documentstatus": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/sectiongroup": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/sectiontype": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/preflightissue": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/documentsection": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/documentcover": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/distributionrow": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/revisionrow": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/contentssettings": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/backpagesettings": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/figureassetmap": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/formaldocumentdraft": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/slidelayoutkind": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/slideitem": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/presentationdraft": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/workspaceitem": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/types/pageworks.ts/confirmdialogconfig": {
+      "planningFamilies": [],
+      "exactFixtureIds": [
+        "subject-src-types-pageworks-ts"
+      ]
+    },
+    "INV:src/utils/storage.ts/doc-identity": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/deck-identity": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/prune": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/corrupt": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/quota": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/migration": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/wrapped": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "workspace-metadata-control",
+        "workspace-roundtrip"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/raw-doc": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-rawdoc",
+        "workspace-metadata-control"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/raw-deck": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-rawdeck",
+        "workspace-metadata-control"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/wrapped-item": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-wrapped",
+        "workspace-metadata-control"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/markdown": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-malformed",
+        "c01c02-md"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/text": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-text",
+        "c01c02-unsupported"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/html": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-html"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/mixed": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-malformed",
+        "c01c02-md",
+        "c01c02-unsupported"
+      ]
+    },
+    "C02-import/html-host": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-html"
+      ]
+    },
+    "INV:tests/fixtures/sample-workspace.pageworks.json/pinned-input": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "workspace-metadata-control"
+      ]
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadblobfile": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-blob",
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadjsonfile": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage",
+        "workspace-roundtrip"
+      ]
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadtextfile": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage",
+        "c01c02-unicode"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-workspace-assets-key": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-corrupt-draft-backup-key": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-corrupt-assets-backup-key": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-local-storage-quota-chars": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-reportstoragealert": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-getlocalstoragebudget": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-loadworkspaceassets": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-saveworkspaceassets": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-generateuniquecopycode": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-formattimestamp": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultformalsections": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultcover": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultdistributionrows": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultrevisionrows": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createsampleformaldocument": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createsamplepresentation": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-buildnewpresentationdraft": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-buildformaldraftforitem": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/dormant-palette-mru-key": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/dormant-getpalettemru": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/dormant-recordpalettemru": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "C01-storage/quota-notice": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "C01-storage/reload-document": {
+      "planningFamilies": [
+        "storage",
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "C01-storage/reload-deck": {
+      "planningFamilies": [
+        "storage",
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "C02-import/json-round-trip": {
+      "planningFamilies": [
+        "workspace-roundtrip"
+      ],
+      "exactFixtureIds": [
+        "workspace-roundtrip"
+      ]
+    },
+    "C02-import/mixed-notice": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-malformed",
+        "c01c02-md"
+      ]
+    },
+    "C02-import/markdown-body": {
+      "planningFamilies": [
+        "imports",
+        "figures"
+      ],
+      "exactFixtureIds": [
+        "c01c02-assetmd",
+        "workspace-roundtrip"
+      ]
+    }
+  },
+  "pendingRowInputs": {
     "X01-rule/cover-fit-title-engine": {
       "unboundFixtureIds": [
         "document",
@@ -6036,106 +6692,7 @@
         "theme"
       ]
     },
-    "INV:.github/workflows/live-smoke.yml/manifest": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:.github/workflows/live-smoke.yml/failure": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:.github/workflows/live-smoke.yml/timeout": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:public/manifest.webmanifest/install": {
-      "unboundFixtureIds": [
-        "empty"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:public/manifest.webmanifest/icons": {
-      "unboundFixtureIds": [
-        "empty"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:scripts/report-regression.sh/route": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:scripts/write-build-info.mjs/sha": {
-      "unboundFixtureIds": [
-        "empty"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:scripts/write-build-info.mjs/branch": {
-      "unboundFixtureIds": [
-        "empty"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:scripts/write-build-info.mjs/built-at": {
-      "unboundFixtureIds": [
-        "empty"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:scripts/write-sw.mjs/precache": {
-      "unboundFixtureIds": [
-        "empty"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "INV:scripts/write-sw.mjs/cache": {
-      "unboundFixtureIds": [
-        "empty"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:scripts/write-sw.mjs/manifest": {
       "unboundFixtureIds": [
         "empty"
       ],
@@ -6184,132 +6741,6 @@
         "version"
       ]
     },
-    "INV:src/utils/storage.ts/doc-identity": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/deck-identity": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/prune": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/corrupt": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/quota": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/migration": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/wrapped": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/raw-doc": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/raw-deck": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/wrapped-item": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/markdown": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/text": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/html": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/mixed": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/press-raster": {
       "unboundFixtureIds": [
         "document",
@@ -6325,14 +6756,6 @@
       ],
       "unresolvedContextFields": [
         "locator",
-        "theme"
-      ]
-    },
-    "C02-import/html-host": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
         "theme"
       ]
     },
@@ -6372,88 +6795,25 @@
         "version"
       ]
     },
-    "INV:scripts/baselines/grid-spacing.json/binding": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:scripts/baselines/retired-nomenclature.json/binding": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:scripts/baselines/theme-contrast.json/binding": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:scripts/check-static.mjs/binding": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:scripts/e2e/verify-pageworks.mjs/binding": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:tests/fixtures/sample-workspace.pageworks.json/pinned-input": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "INV:src/utils/exportFiles.ts/contract-downloadblobfile": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
+      "unboundFixtureIds": [],
       "unresolvedContextFields": [
         "route",
-        "locator",
-        "theme"
+        "locator"
       ]
     },
     "INV:src/utils/exportFiles.ts/contract-downloadjsonfile": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
+      "unboundFixtureIds": [],
       "unresolvedContextFields": [
         "route",
-        "locator",
-        "theme"
+        "locator"
       ]
     },
     "INV:src/utils/exportFiles.ts/contract-downloadtextfile": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
+      "unboundFixtureIds": [],
       "unresolvedContextFields": [
         "route",
-        "locator",
-        "theme"
+        "locator"
       ]
     },
     "INV:src/utils/pdfFinish.ts/contract-press-sheet-width-pt": {
@@ -6495,249 +6855,6 @@
     "INV:src/utils/preflight.ts/contract-countrealiseddocumentwords": {
       "unboundFixtureIds": [
         "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-workspace-assets-key": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-corrupt-draft-backup-key": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-corrupt-assets-backup-key": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-local-storage-quota-chars": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-reportstoragealert": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-getlocalstoragebudget": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-loadworkspaceassets": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-saveworkspaceassets": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-generateuniquecopycode": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-formattimestamp": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultformalsections": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultcover": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultdistributionrows": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultrevisionrows": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-createsampleformaldocument": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-createsamplepresentation": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-buildnewpresentationdraft": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-buildformaldraftforitem": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/re-export-buildnewworkspaceitem": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/re-export-cloneworkspaceitem": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/re-export-createdefaultcover": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/re-export-createdefaultdistributionrows": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/re-export-createdefaultformalsections": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/re-export-createdefaultrevisionrows": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/dormant-palette-mru-key": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/dormant-getpalettemru": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/dormant-recordpalettemru": {
-      "unboundFixtureIds": [
-        "storage"
       ],
       "unresolvedContextFields": [
         "tool",
@@ -6926,186 +7043,6 @@
         "theme"
       ]
     },
-    "INV:src/components/DocumentSectionChecks.tsx/runtime-reachability": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/thememode": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/authoringmode": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/documentstatus": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/sectiongroup": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/sectiontype": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/preflightissue": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/documentsection": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/documentcover": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/distributionrow": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/revisionrow": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/contentssettings": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/backpagesettings": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/figureassetmap": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/formaldocumentdraft": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/slidelayoutkind": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/slideitem": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/presentationdraft": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/workspaceitem": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/types/pageworks.ts/confirmdialogconfig": {
-      "unboundFixtureIds": [
-        "technical-input-pending"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "S03-row-actions/keyboard": {
       "unboundFixtureIds": [
         "populated"
@@ -7217,61 +7154,6 @@
     "S07-focus/workspace-confirm": {
       "unboundFixtureIds": [
         "populated"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "C01-storage/quota-notice": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "C01-storage/reload-document": {
-      "unboundFixtureIds": [
-        "document",
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "C01-storage/reload-deck": {
-      "unboundFixtureIds": [
-        "deck",
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "C02-import/json-round-trip": {
-      "unboundFixtureIds": [],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "C02-import/mixed-notice": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "C02-import/markdown-body": {
-      "unboundFixtureIds": [
-        "figures",
-        "imports"
       ],
       "unresolvedContextFields": [
         "locator",

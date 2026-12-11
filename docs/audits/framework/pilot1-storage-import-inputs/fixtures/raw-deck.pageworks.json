@@ -1,0 +1,32 @@
+{
+  "docId": "pilot1-roundtrip-deck",
+  "code": "DCK-002",
+  "title": "Pilot 1 round-trip Deck",
+  "status": "Draft",
+  "owner": "Document Owner",
+  "version": "v0.1.0",
+  "date": "2026-12-01",
+  "activeSlideId": "slide-1",
+  "createdAt": "2026-12-01T12:00:00.000Z",
+  "updatedAt": "2026-12-01T12:00:00.000Z",
+  "slides": [
+    {
+      "id": "slide-1",
+      "num": 1,
+      "title": "Synthetic Deck round-trip marker",
+      "layout": "Title Cover",
+      "body": "Synthetic Deck slide body for the Workspace round-trip check.",
+      "speakerNotes": "",
+      "footerNote": "Irvantri Standards"
+    },
+    {
+      "id": "slide-2",
+      "num": 2,
+      "title": "Key Takeaways",
+      "layout": "Executive Summary",
+      "body": "- Primary objective and governance scope\n- Normative compliance status\n- Next review checkpoint",
+      "speakerNotes": "",
+      "footerNote": "Irvantri Standards"
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "technicalBaseline": "909874b57c7ad18cc8a1f70426aff30c60bd9bd3",
+  "newFixtureCount": 12,
+  "fixtures": {
+    "c01c02-rawdoc": {
+      "file": "fixtures/raw-document.pageworks.json",
+      "bytes": 3621,
+      "sha256": "71bebf7cbce3b74a9740cc138a3697c59232d4b5d96c4df26628e24a90f36e22"
+    },
+    "c01c02-rawdeck": {
+      "file": "fixtures/raw-deck.pageworks.json",
+      "bytes": 912,
+      "sha256": "780d06d46eda2f40886f7359a43c23782a56428cc777b15d985dbbfd26e2c51a"
+    },
+    "c01c02-wrapped": {
+      "file": "fixtures/wrapped-document.pageworks.json",
+      "bytes": 4130,
+      "sha256": "cb5510690966284a81eeab9374ec16a9bafe7a06ffa7132addba99abe2fe1b3a"
+    },
+    "c01c02-html": {
+      "file": "fixtures/synthetic-folio.html",
+      "bytes": 158,
+      "sha256": "e3052b90cacbfc78e25f841ff6c196653d9d3a66d3738824187c5b095a414e2a"
+    },
+    "c01c02-md": {
+      "file": "fixtures/synthetic-folio.md",
+      "bytes": 67,
+      "sha256": "45ab66b5f037e1eae38c84855958638a3e525e98da7a39bfbbaec742092c2ead"
+    },
+    "c01c02-text": {
+      "file": "fixtures/synthetic-folio.txt",
+      "bytes": 63,
+      "sha256": "19f77a9f24cb352a390c1beb5ed258ccf397b6d09211044bb678c368574beca5"
+    },
+    "c01c02-assetmd": {
+      "file": "fixtures/synthetic-figure-folio.md",
+      "bytes": 181,
+      "sha256": "05744a523fc16ae3bc7c3619acc0d858860d70a86a3c04c8571f4aca7cd75fb6"
+    },
+    "c01c02-malformed": {
+      "file": "fixtures/malformed.pageworks.json",
+      "bytes": 11,
+      "sha256": "fbb64197b17c4ad6c4a1460e69c40ea71c9d0edbef15fae2d488a80affe81c32"
+    },
+    "c01c02-unsupported": {
+      "file": "fixtures/unsupported.csv",
+      "bytes": 23,
+      "sha256": "ebfc569eaaf17011bb10bb5d179b7710dec4835fab615ba996941b69bd36bfa1"
+    },
+    "c01c02-blob": {
+      "file": "fixtures/synthetic-blob.txt",
+      "bytes": 31,
+      "sha256": "a9c457cd598da7cce49959cc599689df88c25a28ef042229224995b9e1412cb3"
+    },
+    "c01c02-unicode": {
+      "file": "fixtures/synthetic-utf8.md",
+      "bytes": 66,
+      "sha256": "174d2eb889714d8937f969ea12c8e86ba518e898b96b46386ed273d3927c59b8"
+    },
+    "c01c02-storage": {
+      "file": "fixtures/storage-inputs.json",
+      "bytes": 22009,
+      "sha256": "d854576367dda52e6df6f961813395a698a98f88be3890278b2ac5a111f32251"
+    },
+    "workspace-roundtrip": {
+      "reference": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "docs/audits/framework/pilot1-reconciliation/workspace-roundtrip.pageworks.json",
+        "sha256": "cddfae56f9ec3695eeaca3d8992a27be152d42f0c732c27635bd0224fa55b1af"
+      },
+      "bytes": 7695,
+      "sha256": "cddfae56f9ec3695eeaca3d8992a27be152d42f0c732c27635bd0224fa55b1af"
+    },
+    "workspace-metadata-control": {
+      "reference": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "tests/fixtures/sample-workspace.pageworks.json",
+        "sha256": "cd43bd293d9ea1d960a786b09af8bdd6c092a14172aa40be9280ad0d4d3d5635"
+      },
+      "bytes": 200,
+      "sha256": "cd43bd293d9ea1d960a786b09af8bdd6c092a14172aa40be9280ad0d4d3d5635"
+    }
+  },
+  "cases": {
+    "INV:src/utils/storage.ts/doc-identity": {
+      "procedure": "Seed library with sameCodeDocuments, then save the first draft with editMarker in its active prose body. Reload and compare the sibling by ID and original bytes.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/deck-identity": {
+      "procedure": "Seed library with sameCodeDecks, then save the first presentation with editMarker in its active slide body. Reload and compare the sibling by ID and original bytes.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/prune": {
+      "procedure": "Seed both Documents in the library and first Document draft at the active-draft key. Save the library containing only the sibling. Check the old draft key and reloaded sibling.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/corrupt": {
+      "procedure": "Use corruptJson literally as the library value. Load the library and capture the backup bytes and alert. Use serialized sameCodeDocuments as the control.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/quota": {
+      "procedure": "Check the accepted and rejected additional character counts on a clean store. Then seed sameCodeDocuments and inject quotaFault only on writing the library key. Compare retained bytes and the explicit error.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/migration": {
+      "procedure": "Seed legacyLibrary and then load it. Inspect its toc label, docId and mode. Repeat with the current first Document as the control.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceImport.ts/wrapped": {
+      "procedure": "Import the unchanged Workspace round-trip bundle into an empty library. Compare both folio IDs, modes, titles and payload markers. Use the metadata-only file as the separate rejection control.",
+      "fixtureIds": [
+        "workspace-metadata-control",
+        "workspace-roundtrip"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceImport.ts/raw-doc": {
+      "procedure": "Import the raw Document using its exact filename and verify the supplied draft ID, Cover and prose. Use the metadata-only input separately as the negative control.",
+      "fixtureIds": [
+        "c01c02-rawdoc",
+        "workspace-metadata-control"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceImport.ts/raw-deck": {
+      "procedure": "Import the raw Deck and verify the supplied draft ID, title and slides. Use the metadata-only input separately as the negative control.",
+      "fixtureIds": [
+        "c01c02-rawdeck",
+        "workspace-metadata-control"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceImport.ts/wrapped-item": {
+      "procedure": "Import the single wrapped Document and compare the wrapper and draft identities. Use the metadata-only input separately as the negative control.",
+      "fixtureIds": [
+        "c01c02-wrapped",
+        "workspace-metadata-control"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceImport.ts/markdown": {
+      "procedure": "Import the Markdown and compare its heading and body marker. Import malformed JSON separately as the rejection control.",
+      "fixtureIds": [
+        "c01c02-malformed",
+        "c01c02-md"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceImport.ts/text": {
+      "procedure": "Import the plain-text file and compare both body lines. Use the unsupported CSV separately as the rejection control.",
+      "fixtureIds": [
+        "c01c02-text",
+        "c01c02-unsupported"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceImport.ts/html": {
+      "procedure": "Use the exact HTML in a Chromium DOM harness for parseImportedFilesDetailed. Check the H1 title and the paragraph marker in the accepted Document.",
+      "fixtureIds": [
+        "c01c02-html"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceImport.ts/mixed": {
+      "procedure": "Pass the three files together in listed order. Compare the accepted Markdown result and individual errors for invalid JSON and unsupported CSV.",
+      "fixtureIds": [
+        "c01c02-malformed",
+        "c01c02-md",
+        "c01c02-unsupported"
+      ],
+      "unresolvedContextFields": []
+    },
+    "C02-import/html-host": {
+      "procedure": "Import the HTML through the real Workspace file chooser on an empty local profile. Verify the accepted folio title and open it to inspect the paragraph.",
+      "fixtureIds": [
+        "c01c02-html"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:tests/fixtures/sample-workspace.pageworks.json/pinned-input": {
+      "procedure": "Read the unmodified metadata-only sample. Check its committed digest, then check zero accepted items and one explicit error on isolated import.",
+      "fixtureIds": [
+        "workspace-metadata-control"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadblobfile": {
+      "procedure": "Use the blobDownload name and MIME with the exact synthetic Blob bytes. Observe the object URL and subsequent revocation from a browser gesture. Resolve the test-harness route before freeze.",
+      "fixtureIds": [
+        "c01c02-blob",
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": [
+        "route",
+        "locator"
+      ]
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadjsonfile": {
+      "procedure": "Use the jsonDownload name and pass the parsed Workspace bundle as the payload. Compare parsed downloaded contents and encoding. Resolve the test-harness route before freeze.",
+      "fixtureIds": [
+        "c01c02-storage",
+        "workspace-roundtrip"
+      ],
+      "unresolvedContextFields": [
+        "route",
+        "locator"
+      ]
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadtextfile": {
+      "procedure": "Use the textDownload name and MIME with the exact UTF-8 input. Compare the downloaded filename and bytes. Resolve the test-harness route before freeze.",
+      "fixtureIds": [
+        "c01c02-storage",
+        "c01c02-unicode"
+      ],
+      "unresolvedContextFields": [
+        "route",
+        "locator"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-workspace-assets-key": {
+      "procedure": "Start with empty isolated storage, save assetMap and inspect changed keys. Reload from the canonical assets key and compare the full map.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/contract-corrupt-draft-backup-key": {
+      "procedure": "Seed a valid library from sameCodeDocuments and corruptJson literally at the active-draft key. Capture backup bytes and verify the valid library remains available.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/contract-corrupt-assets-backup-key": {
+      "procedure": "Seed corruptJson literally at the assets key. Read the map and inspect the backup bytes. Use serialized assetMap as the valid control.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/contract-local-storage-quota-chars": {
+      "procedure": "Use the in-memory Storage stub. Seed key k1 with enough fillCharacter values that key plus value length equals cutoffChars. Compare requests of zero and one additional UTF-16 code unit.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/contract-reportstoragealert": {
+      "procedure": "Register an in-memory handler, call reportStorageAlert with alertMessage, compare the received message, then clear the handler.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/contract-getlocalstoragebudget": {
+      "procedure": "Seed precisely the two pairs in budget.seed, then compare used and remaining values to the sum of JavaScript key and value string lengths.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/contract-loadworkspaceassets": {
+      "procedure": "Use three separate clones of the store starting with no assets key, serialized assetMap, or corruptJson at the key. Compare return values, side effects and backup.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/contract-saveworkspaceassets": {
+      "procedure": "Save the two entries from assetMap and capture serialized values. Retry with quotaFault redirected to the assets key and compare error and retained values.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-generateuniquecopycode": {
+      "procedure": "Start from copyCodes and call generateUniqueCopyCode with the first Identifier twice. Add the generated code to the occupied set between calls.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-formattimestamp": {
+      "procedure": "Run formatTimestamp on fixedTime, an empty value and not-a-date under TZ=UTC. Check the date shape and fallback.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultformalsections": {
+      "procedure": "Call the pinned parameterless default constructor twice in an empty profile and record the full ordered group and section ID vectors.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultcover": {
+      "procedure": "Call the pinned constructor with coverOverrides and check each supplied field plus the remaining default fields.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultdistributionrows": {
+      "procedure": "Run the pinned parameterless distribution constructor twice, then alter the first result to check independence.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultrevisionrows": {
+      "procedure": "Call the pinned parameterless constructor twice, change the first summary to editMarker and inspect the untouched second result.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createsampleformaldocument": {
+      "procedure": "Call createSampleFormalDocument using fixedTime and inspect the exact saved sample ID, metadata and ordered section types.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createsamplepresentation": {
+      "procedure": "Call createSamplePresentation using fixedTime and inspect the exact saved sample ID, metadata and ordered slide layouts.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-buildnewpresentationdraft": {
+      "procedure": "Use the newDeck values and fixedTime in that argument order. Serialize and reopen the returned draft to compare its default slide and identity.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-buildformaldraftforitem": {
+      "procedure": "Pass the first Document in sameCodeDocuments and then a clone with the draft removed. Compare the two resulting identities and section initialization.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/dormant-palette-mru-key": {
+      "procedure": "Use an empty isolated store and call recordPaletteMru with the first valid command ID. Capture the exact changed key and serialized value.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/dormant-getpalettemru": {
+      "procedure": "Compare a missing palette key, mruInputs.invalid literally and serialized mruInputs.valid in separate stores.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "INV:src/utils/storage.ts/dormant-recordpalettemru": {
+      "procedure": "Starting with an empty MRU, record the commands in mruInputs.record in order. Check recency, duplicate removal and the retained size.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "C01-storage/quota-notice": {
+      "procedure": "Seed the Document cohort in an isolated local browser. Inject quotaFault on the library key after seeding, trigger a saved edit, compare the retained library, and dismiss the alert. Restore the function in cleanup.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "C01-storage/reload-document": {
+      "procedure": "Seed sameCodeDocuments under the library key and open the first Document by its exact route. Change the active prose to editMarker, reload, and inspect the first and sibling payloads by ID.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "C01-storage/reload-deck": {
+      "procedure": "Seed sameCodeDecks under the library key and open the first Deck by its exact route. Change the selected slide body to editMarker, reload, and inspect the first and sibling payloads by ID.",
+      "fixtureIds": [
+        "c01c02-storage"
+      ],
+      "unresolvedContextFields": []
+    },
+    "C02-import/json-round-trip": {
+      "procedure": "Import the exact Workspace bundle, export through the Workspace backup action and import the downloaded payload into a fresh empty profile. Compare both folios and the Document's local asset reference.",
+      "fixtureIds": [
+        "workspace-roundtrip"
+      ],
+      "unresolvedContextFields": []
+    },
+    "C02-import/mixed-notice": {
+      "procedure": "Select both prepared files together. Compare the single imported folio, the explicit JSON error and the library contents.",
+      "fixtureIds": [
+        "c01c02-malformed",
+        "c01c02-md"
+      ],
+      "unresolvedContextFields": []
+    },
+    "C02-import/markdown-body": {
+      "procedure": "Import the exact bundle first to seed the local SVG. Import the Figure Markdown and open the new Document. Compare its heading, body marker and exact local asset reference without an external fetch.",
+      "fixtureIds": [
+        "c01c02-assetmd",
+        "workspace-roundtrip"
+      ],
+      "unresolvedContextFields": []
+    }
+  },
+  "remainingInputCases": 260,
+  "pendingDownloadContexts": [
+    "INV:src/utils/exportFiles.ts/contract-downloadblobfile",
+    "INV:src/utils/exportFiles.ts/contract-downloadjsonfile",
+    "INV:src/utils/exportFiles.ts/contract-downloadtextfile"
+  ]
+}
