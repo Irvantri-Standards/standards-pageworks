@@ -14,17 +14,21 @@ from the committed schema and catalog, then apply the saved amendment batches in
 - `amendments-codex-*.json` — amendment batches as received from the reviewer, kept verbatim
   alongside the manifest they were applied to, for an audit trail of who confirmed what and when.
 
-**Current review state:** 255 of 3,047 rows are reviewer-confirmed, with 2,792 at the
+**Current review state:** 401 of 3,047 rows are reviewer-confirmed, with 2,646 at the
 mechanical default. Batch 01 confirmed 15 rows, batch 02 completed the 34 active S01 shell
 and routing rows, batch 03 completed the 64 active S02 Launchpad and Topbar rows, and batch
 04 completed the 117 active S03 Folios library rows. Batch 05 confirmed 25 S04 Folio actions
-and Preview rows. Review of S05 Figures is next.
+and Preview rows. Batch 06 completed all 146 S05 Figures and Inspect dialog rows.
+Review continues with S06 shared editor chrome.
 
 Batches 04 and 05 record fixture corrections for the empty Folios actions, Reset filters,
 and the empty and multi-selection Preview branches. The selection count is a local behavior
 and needs a citation other than D03 §5.2.5. The S04 Actions → Rename row remains unconfirmed.
 The current Folio menu exposes Open, Duplicate, Export and Delete, so the named rename
 route needs catalog reconciliation before freeze.
+
+Batch 06 records that Jump to usage and Insert at cursor require the Document host, and
+that the usage-link variants need their respective host and reference fixtures.
 
 Batch 03 records citation gaps for the 479/480 px sticky Import checks and the shipped icon
 checks. The 480 px breakpoint is a Pageworks expectation, and keyboard operability is covered
