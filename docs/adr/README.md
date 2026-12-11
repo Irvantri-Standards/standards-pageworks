@@ -34,3 +34,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0026](0026-pilot-inspection-scope-assurance-and-evidence-policy.md) | Pilot inspection scope, assurance and evidence policy | Accepted, amended by 0027 |
 | [0027](0027-self-re-review-default-upstream-activation.md) | Self-re-review default takes effect on the adopted upstream clauses | Accepted |
 | [0028](0028-page-foot-footnote-placement.md) | Page-foot footnote placement by reference, not source position | Accepted |
+| [0029](0029-adopt-g01-v23-agent-response-form.md) | Adopt G01 v2.3.0 and the Agent Response form | Accepted |
