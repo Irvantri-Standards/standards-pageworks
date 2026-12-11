@@ -7,6 +7,13 @@ Files changed and why (one line each). Explain anything outside the issue's scop
 Commands run and their results (`npm run check`, E2E, manual checks), or "not run locally — no EXEC; relying on CI".
 Evidence for each acceptance criterion in the issue.
 
+## Self-re-review (ADR 0027)
+- Commit SHA reviewed:
+- What the distinct self-re-review checked, and the result:
+- If requesting independent review, link the Owner’s order for this work or the two recorded self-re-review passes that left the same blocker open.
+
+<!-- Follow the separate G03 requirements for formal inspection roles and closure confirmation. -->
+
 ## Risk
 - Class: R0 / R1 / R2
 - Platform: <exact canonical Platform table name; optional model/harness context after it in parentheses, or human author>

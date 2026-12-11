@@ -2,7 +2,7 @@
 
 [Issue #200](https://github.com/Irvantri-Standards/standards-pageworks/issues/200) tracks run
 `PAGEWORKS-PILOT1-200`. The approved inspection subject is
-`5370befa4c5236036cdce9fa3c8fe098252de9cf`. This is a draft package for Claude’s review.
+`5370befa4c5236036cdce9fa3c8fe098252de9cf`. This package prepares the inputs for the formal inspection.
 All 562 dispositions are Pending and have no execution attempts.
 
 | Material | Purpose |
@@ -35,11 +35,14 @@ python scripts/inspection/validate.py --mode draft \
   --ledger docs/audits/framework/pilot1-freeze-draft/ledger-draft.json
 ```
 
-For independent review, compare the Plan facts with the Ledger scope projection and check
-that the 562 selections, exclusions from the tranche, and fixture mappings reflect the
-approved scope. Claude’s earlier review verified the 16 accepted fixtures. This review also
-needs to cover the remaining fixture variants, case contexts and source changes identified
-in the readiness record.
+For each proposed revision, record a distinct self-re-review of the exact commit under
+[ADR 0027](../../../adr/0027-self-re-review-default-upstream-activation.md). Compare the
+Plan facts with the Ledger scope projection, verify all changed fixture pins against their
+bytes, and check that the 562 selections and exclusions still reflect the approved scope.
+Escalate a preparation blocker only on an explicit Owner order for that work or when the
+same blocker remains unresolved after two recorded self-re-review passes. Claude’s earlier
+review verified the 16 accepted fixture bytes. Claude is the designated independent reviewer
+for the formal inspection.
 
 ## Before freeze
 

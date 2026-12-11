@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Pilot 1 download helper fixture</title>
+  <button id="download-blob">Download Blob fixture</button>
+  <button id="download-json">Download JSON fixture</button>
+  <button id="download-text">Download UTF-8 fixture</button>
+  <script type="module">
+    import { downloadBlobFile, downloadJsonFile, downloadTextFile } from './subject/src/utils/exportFiles.ts';
+    import inputs from './fixtures/storage-inputs.json';
+    import blobText from './fixtures/synthetic-blob.txt?raw';
+    import markdown from './fixtures/synthetic-utf8.md?raw';
+    import workspace from './subject/docs/audits/framework/pilot1-reconciliation/workspace-roundtrip.pageworks.json';
+
+    const { blobDownload, jsonDownload, textDownload } = inputs;
+    document.querySelector('#download-blob').addEventListener('click', () => {
+      downloadBlobFile(new Blob([blobText], { type: blobDownload.mime }), blobDownload.name);
+    });
+    document.querySelector('#download-json').addEventListener('click', () => {
+      downloadJsonFile(workspace, jsonDownload.name);
+    });
+    document.querySelector('#download-text').addEventListener('click', () => {
+      downloadTextFile(markdown, textDownload.name);
+    });
+  </script>
+</html>
