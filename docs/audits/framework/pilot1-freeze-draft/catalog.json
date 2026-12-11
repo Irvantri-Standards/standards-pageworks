@@ -904,6 +904,12 @@
       "state": "definition-only",
       "description": "Synthetic Deck rule recipe: one-field mutations, paired controls and expected messages for 4 rules.",
       "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "technical-util-inputs",
+      "state": "definition-only",
+      "description": "Synthetic contract inputs and independent expectations for export scope, press sheet constants, word counts and the service-worker cache name.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
     }
   ],
   "inventory": [
@@ -11140,7 +11146,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "empty"
+        "technical-util-inputs",
+        "observed-build-manifest"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11203,8 +11210,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "technical-util-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "normal",
@@ -11235,8 +11242,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "technical-util-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "normal",
@@ -11267,8 +11274,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "technical-util-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "normal",
@@ -11299,8 +11306,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "document",
-        "invalid"
+        "technical-util-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "normal",
@@ -18118,7 +18125,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "pdf"
+        "technical-util-inputs"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18148,7 +18155,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "pdf"
+        "technical-util-inputs"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18178,7 +18185,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "technical-util-inputs"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18208,7 +18215,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "technical-util-inputs"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18238,7 +18245,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "technical-util-inputs"
       ],
       "contextKind": "technical",
       "criticality": "high",

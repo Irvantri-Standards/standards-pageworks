@@ -29,7 +29,7 @@ context and authority work. Validate this package in draft mode.
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "8d649a7d35dfe25e91269042b4890325b3304ecd974e4c33595087f0f20273e9"
+    "sha256": "dada2e142110845530084cbcb893da635eaffc73699014bcfa5748bd546328f4"
   },
   "pins": {
     "subjectRef": {
@@ -4307,6 +4307,17 @@ context and authority work. Validate this package in draft mode.
         "revision": "deck-rule-inputs-r1",
         "objectId": "deck-rule-inputs.json",
         "sha256": "774976a161c91932a9d130d30a10b69d9acfc1cac3b4fcdd53084ffff65c1d3b"
+      }
+    },
+    {
+      "id": "technical-util-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "technical-util-inputs-r1",
+        "objectId": "technical-util-inputs.json",
+        "sha256": "48f064094ae0e0e96f2df4a1765ae4524742406b412a15ca135cb976933c8870"
       }
     }
   ],
@@ -18140,7 +18151,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "empty"
+          "technical-util-inputs",
+          "observed-build-manifest"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18157,8 +18169,8 @@ context and authority work. Validate this package in draft mode.
         "path": "scripts/write-sw.mjs",
         "symbol": "scripts/write-sw.mjs · CACHE_NAME",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18167,7 +18179,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "empty"
+          "technical-util-inputs",
+          "observed-build-manifest"
         ]
       }
     },
@@ -18247,8 +18260,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "technical-util-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "normal",
@@ -18265,8 +18278,8 @@ context and authority work. Validate this package in draft mode.
         "path": "src/utils/exportScope.ts",
         "symbol": "src/utils/exportScope.ts · computeDocumentExportScope",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -18275,8 +18288,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "technical-util-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -18301,8 +18314,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "technical-util-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "normal",
@@ -18319,8 +18332,8 @@ context and authority work. Validate this package in draft mode.
         "path": "src/utils/exportScope.ts",
         "symbol": "src/utils/exportScope.ts · computeDocumentExportScope",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -18329,8 +18342,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "technical-util-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -18355,8 +18368,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "technical-util-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "normal",
@@ -18373,8 +18386,8 @@ context and authority work. Validate this package in draft mode.
         "path": "src/utils/exportScope.ts",
         "symbol": "src/utils/exportScope.ts · computeDocumentExportScope",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -18383,8 +18396,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "technical-util-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -18409,8 +18422,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "technical-util-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "normal",
@@ -18427,8 +18440,8 @@ context and authority work. Validate this package in draft mode.
         "path": "src/utils/exportScope.ts",
         "symbol": "src/utils/exportScope.ts · computeDocumentExportScope",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -18437,8 +18450,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "technical-util-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -30103,7 +30116,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "pdf"
+          "technical-util-inputs"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30120,8 +30133,8 @@ context and authority work. Validate this package in draft mode.
         "path": "src/utils/pdfFinish.ts",
         "symbol": "pdfFinish.PRESS_SHEET_WIDTH_PT · src/utils/pdfFinish.ts:10",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -30130,7 +30143,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "pdf"
+          "technical-util-inputs"
         ]
       }
     },
@@ -30154,7 +30167,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "pdf"
+          "technical-util-inputs"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30171,8 +30184,8 @@ context and authority work. Validate this package in draft mode.
         "path": "src/utils/pdfFinish.ts",
         "symbol": "pdfFinish.PRESS_SHEET_HEIGHT_PT · src/utils/pdfFinish.ts:11",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -30181,7 +30194,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "pdf"
+          "technical-util-inputs"
         ]
       }
     },
@@ -30205,7 +30218,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "document"
+          "technical-util-inputs"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30222,8 +30235,8 @@ context and authority work. Validate this package in draft mode.
         "path": "src/utils/preflight.ts",
         "symbol": "preflight.countWordsInText · src/utils/preflight.ts:663",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -30232,7 +30245,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "technical-util-inputs"
         ]
       }
     },
@@ -30256,7 +30269,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "document"
+          "technical-util-inputs"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30273,8 +30286,8 @@ context and authority work. Validate this package in draft mode.
         "path": "src/utils/preflight.ts",
         "symbol": "preflight.stripMarkdownSyntaxForWords · src/utils/preflight.ts:668",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -30283,7 +30296,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "technical-util-inputs"
         ]
       }
     },
@@ -30307,7 +30320,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "document"
+          "technical-util-inputs"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30324,8 +30337,8 @@ context and authority work. Validate this package in draft mode.
         "path": "src/utils/preflight.ts",
         "symbol": "preflight.countRealisedDocumentWords · src/utils/preflight.ts:683",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -30334,7 +30347,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "technical-util-inputs"
         ]
       }
     },

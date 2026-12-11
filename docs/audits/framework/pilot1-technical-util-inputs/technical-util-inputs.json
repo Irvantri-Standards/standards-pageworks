@@ -1,0 +1,259 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "baseFixture": "workspace-roundtrip",
+  "documentId": "pilot1-roundtrip-document",
+  "note": "Pure-function and artifact contracts. Each case lists exact inputs and the relation or value the source states; the probe computes the expectation independently of the function under test.",
+  "exportScope": {
+    "inputs": "printableSections are all Document sections of the pinned Workspace round-trip fixture (all include flags true). expandedPrintablePages is expandSectionsToA4Pages(printableSections). allIssues holds two synthetic issues: one on section ch1 and one on section ch2, each with standard 'X' and msg 'Synthetic issue'. selectedSectionId is ch2 for the section case.",
+    "cases": {
+      "full": {
+        "scopeMode": "all",
+        "pageRangeInput": "",
+        "excludedCount": 0,
+        "controlExcludedCount": 2,
+        "expect": "scopeLabel is 'Full (N pages)' with N the page count; both issues are in scope; the control with excludedCount 2 reads 'N pages · 2 excluded'."
+      },
+      "section": {
+        "scopeMode": "section",
+        "selectedSectionId": "ch2",
+        "pageRangeInput": "",
+        "expect": "Only the ch2 issue is in scope; printPages are exactly the pages of ch2; the full-scope control has both issues."
+      },
+      "pages": {
+        "scopeMode": "pages",
+        "pageRangeInput": "1",
+        "boundaryValid": "N",
+        "expect": "Only issues of the section that owns page 1 are in scope; the last page N is valid."
+      },
+      "invalid": {
+        "scopeMode": "pages",
+        "pageRangeInputs": [
+          "",
+          "0",
+          "abc",
+          "3-1",
+          "N+1"
+        ],
+        "expect": "invalidRange is true, scopeLabel is 'Invalid range' and no issue is in scope for each value; the control '1' is valid."
+      }
+    }
+  },
+  "pdfFinish": {
+    "constants": {
+      "PRESS_SHEET_WIDTH_PT": {
+        "mm": 230
+      },
+      "PRESS_SHEET_HEIGHT_PT": {
+        "mm": 317
+      }
+    },
+    "factor": "72 / 25.4",
+    "expect": "each export equals mm * 72 / 25.4 within 1e-9"
+  },
+  "wordCount": {
+    "countWordsInText": {
+      "inputs": [
+        "",
+        "   ",
+        "alpha beta gamma"
+      ],
+      "expected": [
+        0,
+        0,
+        3
+      ]
+    },
+    "stripMarkdownSyntaxForWords": {
+      "input": "# Heading\n\n**bold** and _italic_ with [display label](https://example.invalid/x) text",
+      "expected": "Heading\n\nbold and italic with display label text"
+    },
+    "countRealisedDocumentWords": {
+      "cover": {
+        "cov-title": "Synthetic title",
+        "cov-subtitle": "",
+        "cov-id": "SYN-1",
+        "cov-version": "v0.1.0",
+        "cov-owner": "Synthetic owner",
+        "cov-approver": "Synthetic approver"
+      },
+      "distributionRows": [
+        {
+          "name": "Alice Doe",
+          "role": "Owner",
+          "org": "Ops"
+        }
+      ],
+      "revisionRows": [
+        {
+          "version": "v0.1.0",
+          "date": "2026-12-01",
+          "type": "Minor",
+          "summary": "Synthetic summary",
+          "approver": "Pending"
+        }
+      ],
+      "single": {
+        "sections": [
+          {
+            "id": "ch1",
+            "group": "chapters",
+            "num": "1",
+            "label": "Scope",
+            "type": "prose",
+            "body": "Alpha beta **gamma**\n\ndelta"
+          },
+          {
+            "id": "dist",
+            "group": "front",
+            "label": "Distribution List",
+            "type": "distribution",
+            "body": ""
+          },
+          {
+            "id": "toc",
+            "group": "front",
+            "label": "Table of Contents",
+            "type": "auto",
+            "body": ""
+          },
+          {
+            "id": "history",
+            "group": "back",
+            "label": "Revision History",
+            "type": "revisions",
+            "body": ""
+          },
+          {
+            "id": "backpage",
+            "group": "back",
+            "label": "Back Page",
+            "type": "backpage",
+            "body": ""
+          }
+        ],
+        "expected": 48
+      },
+      "split": {
+        "sections": [
+          {
+            "id": "ch1",
+            "group": "chapters",
+            "num": "1",
+            "label": "Scope",
+            "type": "prose",
+            "body": "Alpha beta"
+          },
+          {
+            "id": "ch2",
+            "group": "chapters",
+            "num": "2",
+            "label": "Continued",
+            "type": "prose",
+            "body": "**gamma**\n\ndelta"
+          },
+          {
+            "id": "dist",
+            "group": "front",
+            "label": "Distribution List",
+            "type": "distribution",
+            "body": ""
+          },
+          {
+            "id": "toc",
+            "group": "front",
+            "label": "Table of Contents",
+            "type": "auto",
+            "body": ""
+          },
+          {
+            "id": "history",
+            "group": "back",
+            "label": "Revision History",
+            "type": "revisions",
+            "body": ""
+          },
+          {
+            "id": "backpage",
+            "group": "back",
+            "label": "Back Page",
+            "type": "backpage",
+            "body": ""
+          }
+        ],
+        "expected": 51,
+        "note": "The same body split over a page break adds only the second section's label and its table of contents entry (3 words)."
+      }
+    }
+  },
+  "serviceWorkerCache": {
+    "artifact": "the approved subject's production build (dist/sw.js and the files it precaches)",
+    "expect": "CACHE_NAME equals 'pageworks-' + shortSha from dist/build-info.json + '-' + the first 8 hex characters of SHA-256 over the newline-joined precache list ('/' plus every dist file except /sw.js, /build-info.json and /_headers, sorted); the recorded pinned value is pageworks-5370bef-33850aca"
+  },
+  "rows": {
+    "INV:src/utils/exportScope.ts/full": {
+      "fixtureIds": [
+        "technical-util-inputs",
+        "workspace-roundtrip"
+      ],
+      "kind": "tsx"
+    },
+    "INV:src/utils/exportScope.ts/section": {
+      "fixtureIds": [
+        "technical-util-inputs",
+        "workspace-roundtrip"
+      ],
+      "kind": "tsx"
+    },
+    "INV:src/utils/exportScope.ts/pages": {
+      "fixtureIds": [
+        "technical-util-inputs",
+        "workspace-roundtrip"
+      ],
+      "kind": "tsx"
+    },
+    "INV:src/utils/exportScope.ts/invalid": {
+      "fixtureIds": [
+        "technical-util-inputs",
+        "workspace-roundtrip"
+      ],
+      "kind": "tsx"
+    },
+    "INV:src/utils/pdfFinish.ts/contract-press-sheet-width-pt": {
+      "fixtureIds": [
+        "technical-util-inputs"
+      ],
+      "kind": "tsx"
+    },
+    "INV:src/utils/pdfFinish.ts/contract-press-sheet-height-pt": {
+      "fixtureIds": [
+        "technical-util-inputs"
+      ],
+      "kind": "tsx"
+    },
+    "INV:src/utils/preflight.ts/contract-countwordsintext": {
+      "fixtureIds": [
+        "technical-util-inputs"
+      ],
+      "kind": "tsx"
+    },
+    "INV:src/utils/preflight.ts/contract-stripmarkdownsyntaxforwords": {
+      "fixtureIds": [
+        "technical-util-inputs"
+      ],
+      "kind": "tsx"
+    },
+    "INV:src/utils/preflight.ts/contract-countrealiseddocumentwords": {
+      "fixtureIds": [
+        "technical-util-inputs"
+      ],
+      "kind": "tsx"
+    },
+    "INV:scripts/write-sw.mjs/cache": {
+      "fixtureIds": [
+        "technical-util-inputs",
+        "observed-build-manifest"
+      ],
+      "kind": "node"
+    }
+  }
+}
