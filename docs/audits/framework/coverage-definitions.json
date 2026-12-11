@@ -3,9 +3,9 @@
   "schemaVersion": "0.1.0-pilot",
   "subject": "Standards Pageworks",
   "planningPins": {
-    "pageworks": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+    "pageworks": "ca64eefe226665eada96d8f74d6f595e845aee9d",
     "standardsDesign": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
-    "inventoryObservedRef": "ade2da6cc4023339b1a9478b062e9361d533692f"
+    "inventoryObservedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d"
   },
   "groups": [
     {
@@ -1194,7 +1194,7 @@
     {
       "id": "file:AGENTS.md",
       "path": "AGENTS.md",
-      "blob": "091c33d2427a73203993873ab228ef417ba33422",
+      "blob": "daeeb3344f25c8ab806dfee97f2e70a869317e9b",
       "group": "C05",
       "protection": {
         "protected": false,
@@ -1207,7 +1207,7 @@
         "INV:AGENTS.md",
         "INV:AGENTS.md/constraints"
       ],
-      "observedRef": "3ceb4ba3391fc8a498c305738962a6823b21d855"
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d"
     },
     {
       "id": "file:ARCHITECTURE.md",
@@ -1723,7 +1723,7 @@
     {
       "id": "file:docs/adr/README.md",
       "path": "docs/adr/README.md",
-      "blob": "87e3c6815cfbea99d530b02cb8b8f0d2f6c6cab2",
+      "blob": "3f1b9bc327b679344118bfce075ec92746b7864a",
       "group": "C05",
       "protection": {
         "protected": false,
@@ -1733,7 +1733,7 @@
       "scope": "excluded",
       "rationale": "Reference-only proposed product-execution omission; Decision index; retain read-only index/link/effective-status reconciliation of ADRs 0024–0026 and AGENTS constraints. Individual Owner approval or reinclusion required.",
       "rowIds": [],
-      "observedRef": "3ceb4ba3391fc8a498c305738962a6823b21d855"
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d"
     },
     {
       "id": "file:docs/assets/AST-B01-24_Pageworks-Lockup.svg",
@@ -2775,8 +2775,8 @@
     {
       "id": "file:docs/audits/framework/README.md",
       "path": "docs/audits/framework/README.md",
-      "blob": "eb2116a32e66a6e66946f3ca640a5797a3c7df33",
-      "observedRef": "ade2da6cc4023339b1a9478b062e9361d533692f",
+      "blob": "0d1f9c1bc359f11df0765cdb510a25cfc5f27d6f",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
       "group": "C05",
       "protection": {
         "protected": false,
@@ -12206,6 +12206,246 @@
         "INV:wrangler.jsonc/worker",
         "C05-security/credential-policy"
       ]
+    },
+    {
+      "id": "file:scripts/inspection/README.md",
+      "path": "scripts/inspection/README.md",
+      "blob": "2b2733d2535e5dfe21439690517827a54689d5dc",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/history.py",
+      "path": "scripts/inspection/history.py",
+      "blob": "15db45e58e756adfdb69be89c1009d13ed8d75e0",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/inspection_core.py",
+      "path": "scripts/inspection/inspection_core.py",
+      "blob": "329627bc77e5e272530d8e812489a39ee9c0cfd8",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/local_files.py",
+      "path": "scripts/inspection/local_files.py",
+      "blob": "13dd4da46429b04b968780f81d9215fd711e0e5f",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/local_git.py",
+      "path": "scripts/inspection/local_git.py",
+      "blob": "c3bd75267eaf37cc78305542c06d183ff28f9fd8",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/local_trust.py",
+      "path": "scripts/inspection/local_trust.py",
+      "blob": "2646e09dd1ac4a65cf0e26a2b3ce857a59328d2a",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/render.py",
+      "path": "scripts/inspection/render.py",
+      "blob": "105409ae96cb79a545b4e75c0c0a62a256188d94",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/semantics.py",
+      "path": "scripts/inspection/semantics.py",
+      "blob": "2f7a37a2a2a455e9f7b32d58814635ad17170d37",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/tests/fixtures.py",
+      "path": "scripts/inspection/tests/fixtures.py",
+      "blob": "a0b86559d57fb910ea275be9ec31152fb57efccb",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/tests/test_canonical.py",
+      "path": "scripts/inspection/tests/test_canonical.py",
+      "blob": "d44fa33e3dd5518a7dd7d9efbda36c02bf39f9dc",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/tests/test_render.py",
+      "path": "scripts/inspection/tests/test_render.py",
+      "blob": "1454ea8fc5ec7e72f3b5e2de92398a2cf59f1819",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/tests/test_semantic.py",
+      "path": "scripts/inspection/tests/test_semantic.py",
+      "blob": "a726860dae3f617d48fdddc2354c92228209540a",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/tests/test_structural.py",
+      "path": "scripts/inspection/tests/test_structural.py",
+      "blob": "5cac28de7f3fcc99d7ae611698e757190816f7cd",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:scripts/inspection/validate.py",
+      "path": "scripts/inspection/validate.py",
+      "blob": "6da93525275a318769bd5f954e01d039a6c20955",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; #171 inspection tooling (validator, renderer, local resolver, offline tests); governance/inspection-pilot scaffolding, not Pageworks product runtime code; the tooling's own verification is recorded on #171, not duplicated as Pageworks product execution here. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:docs/adr/0027-self-re-review-default-upstream-activation.md",
+      "path": "docs/adr/0027-self-re-review-default-upstream-activation.md",
+      "blob": "e7035f73ab219aaf1e6d4d287eff1f6eea016d09",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R2"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; amends ADR 0026 §E3/§E6/§E8 review-depth wording only, preserving §E8's named roles at #168 freeze and G03 §5.7.5 closure; retain #158 plan, #171 semantic controls, #172 evidence feasibility and actual scope/role/freeze review. Individual Owner approval or reinclusion required.",
+      "rowIds": []
+    },
+    {
+      "id": "file:docs/audits/framework/recovery-exercise.md",
+      "path": "docs/audits/framework/recovery-exercise.md",
+      "blob": "1f9abb76d2ded44a136d5f52001b034120182d69",
+      "observedRef": "ca64eefe226665eada96d8f74d6f595e845aee9d",
+      "group": "C05",
+      "protection": {
+        "protected": false,
+        "finalized": false,
+        "changeRisk": "R0"
+      },
+      "scope": "excluded",
+      "rationale": "Reference-only proposed product-execution omission; disposable Drive trash/restore protocol, prepared but not executed, gated by its own §8 authorization; scoped away from the retained #172 day-0/7/30/90 synthetic trial corpus. Individual Owner approval or reinclusion required.",
+      "rowIds": []
     }
   ],
   "rows": [
@@ -119605,6 +119845,7 @@
     "The original planning subject was Pageworks 4551085e5c94ce68482ff4dab4ab11a4b2d6e97d (217 base-tree paths). planningPins.pageworks now identifies synchronized main and the 219 current non-framework blobs. Preserve per-path historical observedRef values and the nine framework blob observations at planningPins.inventoryObservedRef to avoid recursive self-hashing. At kickoff reconcile the actual subject tree and blob hashes, then record reviewed scope and immutable freeze pins outside this living catalog.",
     "requiresBuild is a proposed definition flag: UI, generated publication output and deployment/runtime cases need manifest provenance; review remaining technical and mixed cases before freeze. The schema additionally requires provenance for repository-backed UI even if the flag is incorrectly false.",
     "Stage 3 lineage and discovery are planning inputs. Freeze remains subject to independent review, applicable fixture and actual build pins, Owner approval and the Workstream C semantic contract.",
-    "Post-sync planning reconciliation: main 3ceb4ba3391fc8a498c305738962a6823b21d855 and synchronized branch 302743288cf23dc61f298e17bc9d507950a2dccb account for 228 paths (170 candidate in, 58 proposed exclusions, 40 R2 exclusions). Three changed and two added governance files carry exact main observedRef; other base observations and nine historical framework observations remain unchanged. Active subject-local criterion references use exact main; retired rows retain historical criterion refs. Criteria registry enumerates all active subject-local sources plus the two reference-only ADRs. ADR 0026 E1–E8 control pilot decisions; existing mandatory/build classifications remain candidates requiring case-specific review, exclusions require individual approval, and no execution scope is frozen."
+    "Post-sync planning reconciliation: main 3ceb4ba3391fc8a498c305738962a6823b21d855 and synchronized branch 302743288cf23dc61f298e17bc9d507950a2dccb account for 228 paths (170 candidate in, 58 proposed exclusions, 40 R2 exclusions). Three changed and two added governance files carry exact main observedRef; other base observations and nine historical framework observations remain unchanged. Active subject-local criterion references use exact main; retired rows retain historical criterion refs. Criteria registry enumerates all active subject-local sources plus the two reference-only ADRs. ADR 0026 E1–E8 control pilot decisions; existing mandatory/build classifications remain candidates requiring case-specific review, exclusions require individual approval, and no execution scope is frozen.",
+    "2026-12-11 catalog refresh (Claude (Code / Web), R0, #168): reconciled the inventory to ca64eefe226665eada96d8f74d6f595e845aee9d (6 commits ahead of the prior 3ceb4ba pin), adding the 14 #171 scripts/inspection/ files, ADR 0027 and docs/audits/framework/recovery-exercise.md as proposed excluded entries, and refreshing the blob/observedRef of AGENTS.md, docs/adr/README.md and docs/audits/framework/README.md for their intervening content changes. No rows added or changed; no scope decision is final until the Owner approves the exclusions on #168. This refresh does not itself freeze or execute anything."
   ]
 }
