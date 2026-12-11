@@ -23,7 +23,7 @@ import {
   A4_HEIGHT_PX,
   A4_WIDTH_PX,
   getPageRole,
-  getRunningSectionName,
+  getRunningHeaderSectionName,
 } from '../utils/documentFrame';
 
 interface A4PreviewPaneProps {
@@ -36,6 +36,8 @@ interface A4PreviewPaneProps {
   distIncludePdf: boolean;
   revIncludePdf: boolean;
   backpageSettings: BackpageSettings;
+  /** Show the section name in body-page running headers (#186). */
+  showRunningHeaderSection: boolean;
   assets?: FigureAssetMap;
   previewZoom: number;
   onChangePreviewZoom: (zoom: number) => void;
@@ -62,6 +64,7 @@ export function A4PreviewPane({
   distIncludePdf,
   revIncludePdf,
   backpageSettings,
+  showRunningHeaderSection,
   assets,
   previewZoom,
   onChangePreviewZoom,
@@ -245,7 +248,7 @@ export function A4PreviewPane({
           status={covStatus}
           version={covVer}
           title={covTitle}
-          sectionName={getRunningSectionName(sec)}
+          sectionName={getRunningHeaderSectionName(sec, showRunningHeaderSection)}
           pageNum={pageNum}
           totalPages={totalCount}
           ariaLabel={`Page ${pageNum} preview`}

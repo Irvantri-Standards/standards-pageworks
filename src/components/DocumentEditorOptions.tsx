@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { AdjustmentsHorizontalIcon } from './Icons';
 
 // Section-header `Editor options` popover: paper width, line numbers and
-// auto-wrap toggles (prose sections only) plus section / document word count.
+// auto-wrap toggles (prose sections only), the per-document running-header
+// section-name toggle (#186), plus section / document word count.
 // Closes on outside click or Escape.
 
 interface DocumentEditorOptionsProps {
@@ -13,6 +14,9 @@ interface DocumentEditorOptionsProps {
   onToggleLineNumbers: () => void;
   autoWrap: boolean;
   onToggleAutoWrap: () => void;
+  /** Document setting (saved with the draft), unlike the editor-view toggles above. */
+  showRunningHeaderSection: boolean;
+  onToggleRunningHeaderSection: () => void;
   sectionWordCount: number;
   sectionLineCount: number;
   totalRealisedWords: number;
@@ -26,6 +30,8 @@ export function DocumentEditorOptions({
   onToggleLineNumbers,
   autoWrap,
   onToggleAutoWrap,
+  showRunningHeaderSection,
+  onToggleRunningHeaderSection,
   sectionWordCount,
   sectionLineCount,
   totalRealisedWords,
@@ -76,7 +82,7 @@ export function DocumentEditorOptions({
           id="editor-options-popover"
           role="region"
           aria-label="Editor options and word count"
-          className="absolute right-0 top-full mt-1 z-30 w-48 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+          className="absolute right-0 top-full mt-1 z-30 w-56 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
         >
           <button
             id="toggle-paper-width"
@@ -143,6 +149,31 @@ export function DocumentEditorOptions({
               </button>
             </>
           )}
+
+          {/* Document setting. Transparent borders reproduce the sibling toggles' 10px / 2px
+              insets without off-4px spacing utilities (check:static T2 ratchet). */}
+          <div className="mt-1 pt-1 border-t border-border-subtle dark:border-dark-surface-muted">
+            <button
+              id="toggle-running-header-section"
+              type="button"
+              aria-pressed={showRunningHeaderSection}
+              title="Show the current section name in the running header of every body page"
+              onClick={onToggleRunningHeaderSection}
+              className="w-full min-h-space-11 md:min-h-[30px] px-2 border-x-2 border-transparent py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+            >
+              <span>Section name in header</span>
+              <span
+                aria-hidden="true"
+                className={`inline-flex items-center w-7 h-4 border-2 border-transparent rounded-full transition-colors duration-state-change shrink-0 ${
+                  showRunningHeaderSection
+                    ? 'bg-light-primary dark:bg-dark-primary justify-end'
+                    : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
+                }`}
+              >
+                <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+              </span>
+            </button>
+          </div>
 
           <div
             title={

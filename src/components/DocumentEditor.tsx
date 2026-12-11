@@ -47,6 +47,7 @@ import {
 import { formatTimestamp, saveActiveFormalDraft } from '../utils/storage';
 import { getPrintableSections } from '../utils/exportFiles';
 import { buildCrossReferenceIndex } from '../utils/crossReferences';
+import { resolveShowRunningHeaderSection } from '../utils/documentFrame';
 import { computeDocumentExportScope, ExportScopeMode } from '../utils/exportScope';
 import {
   INITIAL_WORKBENCH_SIDEBAR_STATE,
@@ -226,6 +227,7 @@ export function DocumentEditor({
   const revIncludePdf = draft.revIncludePdf ?? true;
   const contentsSettings = draft.contentsSettings ?? DEFAULT_CONTENTS;
   const backpageSettings = draft.backpageSettings ?? DEFAULT_BACKPAGE;
+  const showRunningHeaderSection = resolveShowRunningHeaderSection(draft);
 
   // Measured page breaks (A4FlowMeasurer) shared by the preview, the export and the checks.
   const [flow, setFlow] = useState<DocumentFlow>(() => new Map());
@@ -894,6 +896,13 @@ export function DocumentEditor({
                     onToggleLineNumbers={() => setShowLineNumbers((p) => !p)}
                     autoWrap={autoWrap}
                     onToggleAutoWrap={() => setAutoWrap((p) => !p)}
+                    showRunningHeaderSection={showRunningHeaderSection}
+                    onToggleRunningHeaderSection={() =>
+                      updateDraft((prev) => ({
+                        ...prev,
+                        showRunningHeaderSection: !resolveShowRunningHeaderSection(prev),
+                      }))
+                    }
                     sectionWordCount={sectionWordCount}
                     sectionLineCount={sectionLineCount}
                     totalRealisedWords={totalRealisedWords}
@@ -1002,6 +1011,7 @@ export function DocumentEditor({
               distIncludePdf={distIncludePdf}
               revIncludePdf={revIncludePdf}
               backpageSettings={backpageSettings}
+              showRunningHeaderSection={showRunningHeaderSection}
               assets={effectiveAssets}
               previewZoom={previewZoom}
               onChangePreviewZoom={setPreviewZoom}
@@ -1033,6 +1043,7 @@ export function DocumentEditor({
               distributionRows={draft.distributionRows}
               revisionRows={draft.revisionRows}
               backpageSettings={backpageSettings}
+              showRunningHeaderSection={showRunningHeaderSection}
               assets={effectiveAssets}
               scopeMode={exportScopeMode}
               onChangeScopeMode={setExportScopeMode}
@@ -1070,6 +1081,7 @@ export function DocumentEditor({
         distributionRows={draft.distributionRows}
         revisionRows={draft.revisionRows}
         backpageSettings={backpageSettings}
+        showRunningHeaderSection={showRunningHeaderSection}
         assets={effectiveAssets}
         xrefIndex={exportXrefIndex}
       />

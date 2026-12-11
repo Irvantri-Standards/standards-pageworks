@@ -101,6 +101,8 @@ export interface FormalDocumentDraft {
   revIncludePdf?: boolean;
   contentsSettings?: ContentsSettings;
   backpageSettings?: BackpageSettings;
+  /** Running-header section name on body pages; absent or non-`false` means shown (#186). */
+  showRunningHeaderSection?: boolean;
   assets?: FigureAssetMap;
 }
 

@@ -11,7 +11,7 @@ import {
 } from '../types/pageworks';
 import { coverText } from '../utils/coverFields';
 import { CrossReferenceIndex } from '../utils/crossReferences';
-import { getPageRole, getRunningSectionName } from '../utils/documentFrame';
+import { getPageRole, getRunningHeaderSectionName } from '../utils/documentFrame';
 import {
   buildDraftExportPayload,
   buildFormalDocumentMarkdown,
@@ -47,6 +47,8 @@ interface DocumentExportPanelProps {
   distributionRows: DistributionRow[];
   revisionRows: RevisionRow[];
   backpageSettings: BackpageSettings;
+  /** Show the section name in body-page running headers (#186). */
+  showRunningHeaderSection: boolean;
   assets?: FigureAssetMap;
   scopeMode: ExportScopeMode;
   onChangeScopeMode: (mode: ExportScopeMode) => void;
@@ -78,6 +80,7 @@ export function DocumentExportPanel({
   distributionRows,
   revisionRows,
   backpageSettings,
+  showRunningHeaderSection,
   assets,
   scopeMode,
   onChangeScopeMode,
@@ -716,7 +719,7 @@ export function DocumentExportPanel({
                     status={status}
                     version={ver}
                     title={title}
-                    sectionName={getRunningSectionName(previewPage.sec)}
+                    sectionName={getRunningHeaderSectionName(previewPage.sec, showRunningHeaderSection)}
                     pageNum={previewPage.pageNum}
                     totalPages={totalPages}
                     style={{ transform: `scale(${pressScale})`, transformOrigin: 'top left' }}
@@ -792,6 +795,8 @@ interface DocumentPrintRootProps {
   distributionRows: DistributionRow[];
   revisionRows: RevisionRow[];
   backpageSettings: BackpageSettings;
+  /** Show the section name in body-page running headers (#186). */
+  showRunningHeaderSection: boolean;
   assets?: FormalDocumentDraft['assets'];
   xrefIndex: CrossReferenceIndex;
 }
@@ -808,6 +813,7 @@ export function DocumentPrintRoot({
   distributionRows,
   revisionRows,
   backpageSettings,
+  showRunningHeaderSection,
   assets,
   xrefIndex,
 }: DocumentPrintRootProps) {
@@ -825,7 +831,7 @@ export function DocumentPrintRoot({
           status={status}
           version={ver}
           title={title}
-          sectionName={getRunningSectionName(page.sec)}
+          sectionName={getRunningHeaderSectionName(page.sec, showRunningHeaderSection)}
           pageNum={page.pageNum}
           totalPages={totalPages}
           className="pw-print-page pw-print-a4"
