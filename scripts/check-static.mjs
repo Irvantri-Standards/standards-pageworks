@@ -437,8 +437,8 @@ for (const requiredFile of ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md']) {
     failures.push(`[agent-shims] missing required instruction file: ${requiredFile}`);
   } else if (requiredFile !== 'AGENTS.md') {
     const content = fs.readFileSync(full, 'utf8');
-    if (!content.includes('@AGENTS.md')) {
-      failures.push(`[agent-shims] ${requiredFile} must reference @AGENTS.md as single source of truth`);
+    if (!/^@AGENTS\.md\r?$/m.test(content.split('\n')[0]) || content.trim().split('\n').length > 3) {
+      failures.push(`[agent-shims] ${requiredFile} must start with @AGENTS.md and stay within three lines`);
     }
   }
 }
@@ -476,6 +476,19 @@ let docParityIssues = 0;
   const archMd = readDoc('ARCHITECTURE.md');
   const designMd = readDoc('DESIGN.md');
   const roadmapMd = readDoc('ROADMAP.md');
+
+  // Compare adopted versions locally. Updating the baseline requires reviewing the adoption ADR.
+  const profile = agentsMd.split('### Conformance')[1] ?? '';
+  for (const field of ['G01 (v2.3.0)', 'G02 (v2.0.0)', 'G03 (v1.1.0)', 'H01 (v2.0.0)', 'H02 (v2.0.0)', 'Active waivers']) {
+    if (!profile.includes(field)) failures.push(`[profile] Missing conformance entry: ${field}`);
+  }
+  for (const field of ['Project Profile', 'G01 §5.10', 'TPL-G01-08', '| Rule | Why | Enforced by |', 'npm run check']) {
+    if (!agentsMd.includes(field)) failures.push(`[profile] Missing AGENTS.md field: ${field}`);
+  }
+  for (const row of agentsMd.split('\n')) {
+    if (row.startsWith('| Codex') && !row.includes('Historical only')) failures.push('[profile] Retired Codex attribution must remain historical');
+  }
+  if (!archMd.includes('G03 (v1.1.0)')) failures.push('[profile] Align ARCHITECTURE.md with the adopted G03 version');
 
   // 10a. AGENTS.md is loaded into every agent session: keep it small.
   const AGENTS_MAX_LINES = 150;
