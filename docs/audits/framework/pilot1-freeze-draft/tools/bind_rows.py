@@ -1,8 +1,7 @@
-# Binds a recipe with a top-level "rows" map (per-row fixtureIds and either kind tsx|node, or a context patch) to rows. Usage: python bind_rows.py <fixtureId> <recipe path> <description>. Run from the checkout root. Draft tooling, not an accepted harness.
+# Binds a recipe with a top-level "rows" map (per-row fixtureIds and either kind tsx|node, or a context patch) to rows. Usage: python bind_rows.py <fixtureId> <recipe path> <description> [<extraId> <extra path> <extra description>]... (extra fixtures are pinned too). Run from the checkout root. Draft tooling, not an accepted harness.
 import json,re,hashlib,copy,sys
 B='docs/audits/framework/'; F=B+'pilot1-freeze-draft/'
-NEW=sys.argv[1]; fp=sys.argv[2]; DESC=sys.argv[3]
-fsha=hashlib.sha256(open(fp,'rb').read()).hexdigest()
+NEW=sys.argv[1]; fp=sys.argv[2]; DESC=sys.argv[3]; EX=[sys.argv[i:i+3] for i in range(4,len(sys.argv),3)]
 REC=json.load(open(fp)); ROWS=REC['rows']
 TOOLS={'tsx':('node --import tsx','Node 22.24.0 and tsx 4.23.15'),'node':('node','Node 22.24.0')}
 rd=lambda p:open(p,encoding='utf-8').read()
@@ -21,9 +20,11 @@ for rid,spec in ROWS.items():
     pr=sc['pendingRowInputs'][rid]; assert set(pr['unresolvedContextFields'])==(set(CTX) if CTX else {'tool','version'}),pr
     del sc['pendingRowInputs'][rid]
     sc['fixtureBindingsRefinedFromPlanningFamilies'][rid]={'planningFamilies':old,'exactFixtureIds':fids}
-pin={'id':NEW,'variant':'pilot1-r1','reference':{'kind':'artifact','namespace':'standards-pageworks/pilot1','revision':NEW+'-r1','objectId':NEW+'.json','sha256':fsha}}
-cat['fixtures'].append({'id':NEW,'state':'definition-only','description':DESC,'pinRequired':'Verify the file bytes against the fixture pin before freeze.'})
-for coll in (led['fixturePins'],plan['fixturePins']): coll.append(copy.deepcopy(pin))
+for fid,path,desc in [(NEW,fp,DESC)]+EX:
+    h=hashlib.sha256(open(path,'rb').read()).hexdigest()
+    pin={'id':fid,'variant':'pilot1-r1','reference':{'kind':'artifact','namespace':'standards-pageworks/pilot1','revision':fid+'-r1','objectId':fid+'.json','sha256':h}}
+    cat['fixtures'].append({'id':fid,'state':'definition-only','description':desc,'pinRequired':'Verify the file bytes against the fixture pin before freeze.'})
+    for coll in (led['fixturePins'],plan['fixturePins']): coll.append(copy.deepcopy(pin))
 cj=json.dumps(cat,indent=2,ensure_ascii=False)+'\n'; open(F+'catalog.json','w',encoding='utf-8',newline='').write(cj)
 csha=hashlib.sha256(cj.encode()).hexdigest(); led['definitionRef']['sha256']=csha; plan['definitionRef']['sha256']=csha
 pt2=pt[:m.start(2)]+json.dumps(plan,indent=2,ensure_ascii=False)+pt[m.end(2):]
