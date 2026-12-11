@@ -1,0 +1,56 @@
+{
+  "exportedAt": "2026-12-01T12:00:00.000Z",
+  "items": [
+    {
+      "id": "pilot1-approved-deck",
+      "code": "DCK-APPROVED-001",
+      "title": "Pilot 1 Approved Deck",
+      "mode": "16:9 Presentation",
+      "status": "Approved",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "updatedAt": "2026-12-01T12:00:00.000Z",
+      "presentation": {
+        "docId": "pilot1-approved-deck",
+        "code": "DCK-APPROVED-001",
+        "title": "Pilot 1 Approved Deck",
+        "status": "Approved",
+        "owner": "Synthetic owner",
+        "version": "v1.0.0",
+        "date": "2026-11-29",
+        "activeSlideId": "slide-1",
+        "createdAt": "2026-12-01T12:00:00.000Z",
+        "updatedAt": "2026-12-01T12:00:00.000Z",
+        "slides": [
+          {
+            "id": "slide-1",
+            "num": 1,
+            "title": "Synthetic approved deck marker",
+            "layout": "Title Cover",
+            "body": "Synthetic Deck slide body for the Approved deck export check.",
+            "speakerNotes": "",
+            "footerNote": "Irvantri Standards"
+          },
+          {
+            "id": "slide-2",
+            "num": 2,
+            "title": "Key Takeaways",
+            "layout": "Executive Summary",
+            "body": "- Primary objective and governance scope\n- Normative compliance status\n- Next review checkpoint",
+            "speakerNotes": "",
+            "footerNote": "Irvantri Standards"
+          },
+          {
+            "id": "slide-3",
+            "num": 3,
+            "title": "Second Takeaways",
+            "layout": "Executive Summary",
+            "body": "- Synthetic point one\n- Synthetic point two\n- Synthetic point three",
+            "speakerNotes": "",
+            "footerNote": "Irvantri Standards"
+          }
+        ]
+      }
+    }
+  ],
+  "workspaceAssets": {}
+}

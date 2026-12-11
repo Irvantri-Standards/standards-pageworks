@@ -1,0 +1,274 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "ownerDecision": "Measure PDFs with pdf-lib for boxes, metadata, /Lang and outlines and a PDF text extractor for text, in a Node script against PDFs produced by the approved subject (Owner decision on #200, 2026-12-11). Harness acceptance stays a freeze decision.",
+  "fixtures": {
+    "document": "approved-document",
+    "deck": "approved-deck"
+  },
+  "routes": {
+    "document": "/#doc/pilot1-approved-document",
+    "deck": "/#deck/pilot1-approved-deck"
+  },
+  "capture": "Seed the library, assets and light theme in a fresh profile at 1440×900, with window.print stubbed to record the call. Open the Export tab (#btn-pages-tab-export, or #btn-deck-tab-export), click #btn-print-digital-pdf, #btn-print-press-pdf or #btn-print-deck-pdf, wait for the recorded print call, emulate print media and save page.pdf with preferCSSPageSize and background graphics.",
+  "finish": "Open the Export tab in a second fresh profile, click #btn-finish-pdf (or #btn-finish-deck-pdf), attach the captured PDF to the file chooser and save the download. For the malformed variant attach a text file named malformed.pdf and expect the notice \"Could not read that PDF file. Please choose a PDF saved from the Print dialog.\" and no download.",
+  "expected": {
+    "digitalMedia": "Every page is 210×297 mm within ±0.5 mm.",
+    "deckGeometry": "Every page is 16:9 and the page count equals the slide count (3), in slide order.",
+    "pressMedia": "Every finished page MediaBox is 230×317 mm. The tolerance is the Owner's to set at freeze; the draft observation is within 0.2 mm.",
+    "pressTrim": "TrimBox is 210×297 mm at 10 mm from each edge of the sheet.",
+    "pressBleed": "BleedBox is 216×303 mm at 7 mm from each edge, which is 3 mm outside the trim.",
+    "pressCrop": "Crop marks lie on the trim lines at 10 mm from each edge, each ending 3 mm before the trim edge.",
+    "isolation": "Under print media every direct child of .pw-print-shell except #print-export-root has display none, #print-export-root is a direct child, and no control label from the app appears in the PDF text.",
+    "documentMetadata": {
+      "title": "DOC-APPROVED-001 · Pilot 1 Approved Document",
+      "author": "Document Owner",
+      "subject": "Approved · v1.0.0 · Internal",
+      "keywords": "Irvantri Standards, DOC-APPROVED-001, v1.0.0, Approved"
+    },
+    "deckMetadata": {
+      "title": "DCK-APPROVED-001 · Pilot 1 Approved Deck",
+      "author": "Synthetic owner",
+      "subject": "16:9 Presentation · Approved · v1.0.0",
+      "keywords": "Irvantri Standards, 16:9 Presentation, DCK-APPROVED-001, v1.0.0"
+    },
+    "language": "en-US",
+    "documentOutlines": "One entry per section in order: Cover (1), Distribution List (2), Table of Contents (3), Opening (4), 1. Purpose and Scope (5), 2. Onboarding Workflow (6), 3. Verification and Approval (7), Appendix A — Checklist (8), Revision History (9), Back Page (10).",
+    "deckOutlines": "Slide 1: Synthetic approved deck marker (1), Slide 2: Key Takeaways (2), Slide 3: Second Takeaways (3)."
+  },
+  "rows": {
+    "X02-digital/geometry": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Every page of the printed Document PDF, pages 1 to 10",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X02-digital/isolation": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Print layout of the Document PDF capture: the direct children of .pw-print-shell and the text of every page",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X03-deck/geometry": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Every slide page of the printed Deck PDF, slides 1 to 3",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X03-deck/order": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Every slide page of the printed Deck PDF, slides 1 to 3, headlines in extracted text",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X03-deck/isolation": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Print layout of the Deck PDF capture: the direct children of .pw-print-shell and the text of every page",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-press-box/media": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Every page of the finished Press PDF (MediaBox), pages 1 to 10",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-press-box/trim": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Every page of the finished Press PDF (TrimBox), pages 1 to 10",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-press-box/bleed": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Every page of the finished Press PDF (BleedBox), pages 1 to 10",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-press-box/crop": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Page 1 of the printed Press PDF, rasterised at 254 dpi",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-finish/a4-metadata": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Document information dictionary of the finished Document PDF",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-finish/a4-language": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Catalog /Lang of the finished Document PDF",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-finish/a4-outlines": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Every outline entry of the finished Document PDF",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-finish/a4-invalid": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-approved-document",
+        "locator": "#btn-finish-pdf",
+        "theme": "light"
+      }
+    },
+    "X04-finish/press-metadata": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Document information dictionary of the finished Document (Press) PDF",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-finish/press-language": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Catalog /Lang of the finished Document (Press) PDF",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-finish/press-outlines": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Every outline entry of the finished Document (Press) PDF",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-finish/press-invalid": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-approved-document",
+        "locator": "#btn-finish-pdf",
+        "theme": "light"
+      }
+    },
+    "X04-finish/deck-metadata": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Document information dictionary of the finished Deck PDF",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-finish/deck-language": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Catalog /Lang of the finished Deck PDF",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-finish/deck-outlines": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "pageOrSlide": "Every outline entry of the finished Deck PDF",
+        "measurementTool": "Node 22.24.0, pdf-lib 1.17.1 (subject lockfile) and pdftotext 24.02.0, pdftoppm 24.02.0 (poppler)"
+      }
+    },
+    "X04-finish/deck-invalid": {
+      "fixtureIds": [
+        "pdf-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#deck/pilot1-approved-deck",
+        "locator": "#btn-finish-deck-pdf",
+        "theme": "light"
+      }
+    }
+  }
+}
