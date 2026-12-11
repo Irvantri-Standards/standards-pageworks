@@ -31,6 +31,8 @@ The [Distribution and Revision History inputs](../pilot1-structure-inputs/struct
 (7 rules, each with an engine and a panel row), reducing it to 183.
 The [Document body-rule inputs](../pilot1-body-rule-inputs/body-rule-inputs.json) bind 34 rows (17 rules, each with an
 engine and a panel row), reducing it to 149.
+The [Deck rule inputs](../pilot1-deck-rule-inputs/deck-rule-inputs.json) bind 8 rows (4 rules, each with an engine
+and a panel row), reducing it to 141.
 
 The effective criterion and fixture pins for `exportFiles.test.ts` and `preflight.test.ts`
 now point to the approved subject. The readiness record preserves the historical line crosswalk.

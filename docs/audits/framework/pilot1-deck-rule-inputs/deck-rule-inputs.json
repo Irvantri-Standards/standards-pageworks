@@ -1,0 +1,84 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "baseFixture": "workspace-roundtrip",
+  "deckId": "pilot1-roundtrip-deck",
+  "applyMutation": "Copy the Deck item, set only the listed paths (relative to the Deck item) to the listed values, and compare with the paired control mutation sets. A path such as 'presentation.slides.0.title' addresses the first slide.",
+  "controlNote": "The unmodified Deck has no slide-level issue, so the unmodified fixture is also a conforming control.",
+  "cases": {
+    "deck-headline": {
+      "triggers": [
+        {
+          "presentation.slides.0.title": ""
+        }
+      ],
+      "controls": [
+        {}
+      ],
+      "message": "Slide 1 is missing a headline.",
+      "rule": "E04 §5.2.1"
+    },
+    "deck-lines": {
+      "triggers": [
+        {
+          "presentation.slides.1.body": "- Synthetic line 1\n- Synthetic line 2\n- Synthetic line 3\n- Synthetic line 4\n- Synthetic line 5\n- Synthetic line 6\n- Synthetic line 7\n- Synthetic line 8\n- Synthetic line 9\n- Synthetic line 10\n- Synthetic line 11\n- Synthetic line 12\n- Synthetic line 13"
+        }
+      ],
+      "controls": [
+        {
+          "presentation.slides.1.body": "- Synthetic line 1\n- Synthetic line 2\n- Synthetic line 3\n- Synthetic line 4\n- Synthetic line 5\n- Synthetic line 6\n- Synthetic line 7\n- Synthetic line 8\n- Synthetic line 9\n- Synthetic line 10\n- Synthetic line 11\n- Synthetic line 12"
+        }
+      ],
+      "message": "Slide 2 exceeds 12 content lines (13 lines)",
+      "rule": "E04 §5.2.3"
+    },
+    "deck-attribution": {
+      "triggers": [
+        {
+          "presentation.slides.0.footerNote": "",
+          "presentation.owner": ""
+        }
+      ],
+      "controls": [
+        {
+          "presentation.slides.0.footerNote": ""
+        },
+        {
+          "presentation.owner": ""
+        }
+      ],
+      "message": "Slide 1 is missing a footer attribution.",
+      "rule": "E04 §5.2.4"
+    },
+    "deck-fit": {
+      "triggers": [
+        {
+          "presentation.slides.1.title": "Synthetic overflow headline Synthetic overflow headline Synthetic overflow headline Synthetic overflow headline Synthetic overflow headline Synthetic overflow headline Synthetic overflow headline Synthetic overflow headline Synthetic overflow headline Synthetic overflow headline Synthetic overflow headline Synthetic overflow headline ",
+          "presentation.slides.1.body": "- Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check\n- Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check\n- Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check\n- Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check\n- Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check\n- Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check\n- Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check\n- Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check\n- Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check\n- Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check\n- Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check\n- Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check Synthetic dense body content for the overflow check"
+        }
+      ],
+      "controls": [
+        {}
+      ],
+      "message": "Slide 2 content overflows the 16:9 frame",
+      "rule": "E04 §5.2.3",
+      "engineOverflowSlideIds": {
+        "trigger": [
+          "slide-2"
+        ],
+        "control": []
+      }
+    }
+  },
+  "rowMapping": "X01-rule/{case}-engine and X01-rule/{case}-panel",
+  "panel": {
+    "route": "/#deck/pilot1-roundtrip-deck",
+    "openPreflightControl": "#btn-deck-tab-preflight",
+    "locator": "#pw-deck-preflight-panel",
+    "theme": "light",
+    "browserSetup": "browser-runtime-inputs"
+  },
+  "engine": {
+    "tool": "node --import tsx",
+    "call": "runPresentationPreflight with the Deck presentation; for deck-fit, addSlideOverflowIssues with the listed overflow slide IDs, since the real overflow set comes from the browser render"
+  }
+}
