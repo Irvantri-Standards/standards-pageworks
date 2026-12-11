@@ -50,6 +50,13 @@ section, field ID, emitted rule tag and message fragment for each pair. The capa
 verified ten engine recipes and thirteen trigger variants. Panel cases retain their separate
 browser requirements. All Ledger dispositions remain Pending.
 
+For the twelve length checks and three waiver checks, apply the
+[cover boundary recipe](cover-boundary-inputs.json) after the cover control overrides. For each
+length case, generate the repeated character or use the supplied values at the exact maximum
+and one character above it. Compare the E01 §5.5.4 issue for that field. For waiver cases, keep
+the synthetic waiver enabled and substitute the listed field values one by one. Compare the
+E02 §5.3.5 issue for the target field and message. Keep the paired control for each comparison.
+
 ## Download harness capability check
 
 Use a clean detached checkout of `5370befa4c5236036cdce9fa3c8fe098252de9cf` with its frozen

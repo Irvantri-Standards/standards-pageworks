@@ -1,0 +1,27 @@
+{
+  "baseFixture": "cover-preflight-inputs",
+  "controlOverrides": {
+    "cov-waiver": true,
+    "cov-waiver-id": "REC-A04-123",
+    "cov-waiver-expiry": "2027-12-01"
+  },
+  "lengthBoundaries": {
+    "title": { "field": "cov-title", "max": 120, "repeat": "T" },
+    "subtitle": { "field": "cov-subtitle", "max": 200, "repeat": "S" },
+    "id": { "field": "cov-id", "max": 24, "repeat": "I" },
+    "version": { "field": "cov-version", "max": 16, "control": "v12345678901.1.0", "trigger": "v123456789012.1.0" },
+    "category": { "field": "cov-category", "max": 40, "repeat": "C" },
+    "date": { "field": "cov-date", "max": 10, "control": "2026-11-30", "trigger": "2026-11-300" },
+    "next-review": { "field": "cov-next-review", "max": 10, "control": "2027-11-30", "trigger": "2027-11-300" },
+    "owner": { "field": "cov-owner", "max": 60, "repeat": "O" },
+    "approver": { "field": "cov-approver", "max": 60, "repeat": "A" },
+    "classification": { "field": "cov-classification", "max": 40, "repeat": "C" },
+    "waiver-id": { "field": "cov-waiver-id", "max": 11, "control": "REC-A04-123", "trigger": "REC-A04-1234" },
+    "waiver-expiry": { "field": "cov-waiver-expiry", "max": 10, "control": "2027-12-01", "trigger": "2027-12-010" }
+  },
+  "waiverChecks": {
+    "waiver-id": { "field": "cov-waiver-id", "values": ["", "REC-A04-000"], "message": "must be an A04 record" },
+    "waiver-date": { "field": "cov-waiver-expiry", "values": ["", "2027-02-30"], "message": "must be a valid ISO 8601 date" },
+    "waiver-expired": { "field": "cov-waiver-expiry", "values": ["2026-11-29"], "message": "before the issue date" }
+  }
+}
