@@ -11,7 +11,7 @@ from the committed schema and catalog, then apply the saved amendment batches in
 
 - `plan-draft.md` — the mechanical `v2PlanFacts` block, reflecting every applied amendment.
 - `plan-manifest.json` — the review-tracking manifest: one entry per catalog row (3,047 rows).
-- `amendments-chatgpt-*.json` — amendment batches as received from the reviewer, kept verbatim
+- `amendments-codex-*.json` — amendment batches as received from the reviewer, kept verbatim
   alongside the manifest they were applied to, for an audit trail of who confirmed what and when.
 
 **Current review state:** 113 of 3,047 rows are reviewer-confirmed. Batch 01 confirmed 15
@@ -49,7 +49,7 @@ available via `apt`) with `rpds-py 2026.6.3`, so the generator refused to run (`
 first time it was tried for #168. Rather than loosen that check, an exactly-pinned environment was
 built locally with `micromamba` from `conda-forge` (`python=3.13.17`) plus `pip install` for the
 exact package pins, and `inspection_core.runtime()` was independently confirmed to pass clean before
-generating anything. Anyone re-running this (ChatGPT's platform included) who hits the same `CONFIG`
+generating anything. Anyone re-running this (Codex's platform included) who hits the same `CONFIG`
 error can reproduce that exact environment instead of patching the check:
 
 ```bash
@@ -83,7 +83,7 @@ manifest rather than recomputing, so it doesn't matter for review).
 All **3,047 of 3,047 rows** came out `signal: "none"`, `toolDefault: true`,
 `proposedStatus: "applicable"`, `proposedRationale: "Default under E1 comprehensive scope; not yet
 reviewer-confirmed."`. The catalog itself carries no mechanically-extractable applicability signal
-the generator could use — every single row needs a human (here, ChatGPT's) judgment call. This tool
+the generator could use — every single row needs a human (here, Codex's) judgment call. This tool
 did not, and does not, make any applicability decision; it only copied catalog facts verbatim and
 flagged everything else `UNASSIGNED`/`TBD`/unreviewed. Nothing in this draft should be read as
 pre-judging any row.
