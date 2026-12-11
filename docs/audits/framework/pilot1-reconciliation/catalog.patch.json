@@ -1,0 +1,4134 @@
+[
+  {
+    "op": "test",
+    "path": "/rows/226/id",
+    "value": "S07-status-1"
+  },
+  {
+    "op": "test",
+    "path": "/rows/226/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "Exact six controlled status strings, no informal aliases."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/226/criterion",
+    "value": {
+      "source": "GLOSSARY.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "1 / lifecycle status vocabulary",
+      "kind": "subject-local",
+      "expectation": "The target folio exposes the exact Pageworks status label Planned."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/227/id",
+    "value": "S07-status-2"
+  },
+  {
+    "op": "test",
+    "path": "/rows/227/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "Exact six controlled status strings, no informal aliases."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/227/criterion",
+    "value": {
+      "source": "GLOSSARY.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "1 / lifecycle status vocabulary",
+      "kind": "subject-local",
+      "expectation": "The target folio exposes the exact Pageworks status label Draft."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/228/id",
+    "value": "S07-status-3"
+  },
+  {
+    "op": "test",
+    "path": "/rows/228/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "Exact six controlled status strings, no informal aliases."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/228/criterion",
+    "value": {
+      "source": "GLOSSARY.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "1 / lifecycle status vocabulary",
+      "kind": "subject-local",
+      "expectation": "The target folio exposes the exact Pageworks status label In Review."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/229/id",
+    "value": "S07-status-4"
+  },
+  {
+    "op": "test",
+    "path": "/rows/229/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "Exact six controlled status strings, no informal aliases."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/229/criterion",
+    "value": {
+      "source": "GLOSSARY.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "1 / lifecycle status vocabulary",
+      "kind": "subject-local",
+      "expectation": "The target folio exposes the exact Pageworks status label Approved."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/230/id",
+    "value": "S07-status-5"
+  },
+  {
+    "op": "test",
+    "path": "/rows/230/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "Exact six controlled status strings, no informal aliases."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/230/criterion",
+    "value": {
+      "source": "GLOSSARY.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "1 / lifecycle status vocabulary",
+      "kind": "subject-local",
+      "expectation": "The target folio exposes the exact Pageworks status label Sync Required."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/231/id",
+    "value": "S07-status-6"
+  },
+  {
+    "op": "test",
+    "path": "/rows/231/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "Exact six controlled status strings, no informal aliases."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/231/criterion",
+    "value": {
+      "source": "GLOSSARY.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "1 / lifecycle status vocabulary",
+      "kind": "subject-local",
+      "expectation": "The target folio exposes the exact Pageworks status label Deprecated."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/282/id",
+    "value": "X01-rule/status-engine"
+  },
+  {
+    "op": "test",
+    "path": "/rows/282/state",
+    "value": "Load an out-of-enum status through a source fixture; compare a paired conforming control."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/282/state",
+    "value": "Compare an unknown Cover status with a valid Pageworks status. Capture the emitted diagnostic citation and field."
+  },
+  {
+    "op": "test",
+    "path": "/rows/282/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "Violating input adds the matching clause/message at the affected field, section or slide; paired control omits that issue."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/282/criterion",
+    "value": {
+      "source": "src/utils/preflight.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Cover validation / VALID_STATUSES",
+      "kind": "subject-local",
+      "expectation": "Violating input adds the matching clause/message at the affected field, section or slide; paired control omits that issue."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/283/id",
+    "value": "X01-rule/status-panel"
+  },
+  {
+    "op": "test",
+    "path": "/rows/283/state",
+    "value": "Load an out-of-enum status through a source fixture in an isolated draft (inject through supported fixture hydration when the control prevents entry)."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/283/state",
+    "value": "Compare an unknown Cover status with a valid Pageworks status. Open the Document Preflight panel and observe the named diagnostic and its reevaluation after correction."
+  },
+  {
+    "op": "test",
+    "path": "/rows/283/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "Live check identifies the affected section or slide and clears when the condition is repaired."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/283/criterion",
+    "value": {
+      "source": "src/utils/preflight.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Cover validation / VALID_STATUSES",
+      "kind": "subject-local",
+      "expectation": "Live check identifies the affected section or slide and clears when the condition is repaired."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/284/id",
+    "value": "X01-rule/approved-version-engine"
+  },
+  {
+    "op": "test",
+    "path": "/rows/284/state",
+    "value": "Set Approved with otherwise valid v0.2.0; compare a paired conforming control."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/284/state",
+    "value": "Compare an Approved Cover with v0.2.0 and with the paired v1.0.0 control. Capture the emitted diagnostic citation and field."
+  },
+  {
+    "op": "test",
+    "path": "/rows/284/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "Violating input adds the matching clause/message at the affected field, section or slide; paired control omits that issue."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/284/criterion",
+    "value": {
+      "source": "src/utils/preflight.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Cover validation / Approved release version guard",
+      "kind": "subject-local",
+      "expectation": "Violating input adds the matching clause/message at the affected field, section or slide; paired control omits that issue."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/285/id",
+    "value": "X01-rule/approved-version-panel"
+  },
+  {
+    "op": "test",
+    "path": "/rows/285/state",
+    "value": "Set Approved with otherwise valid v0.2.0 in an isolated draft (inject through supported fixture hydration when the control prevents entry)."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/285/state",
+    "value": "Compare an Approved Cover with v0.2.0 and with the paired v1.0.0 control. Open the Document Preflight panel and observe the named diagnostic and its reevaluation after correction."
+  },
+  {
+    "op": "test",
+    "path": "/rows/285/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "Live check identifies the affected section or slide and clears when the condition is repaired."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/285/criterion",
+    "value": {
+      "source": "src/utils/preflight.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Cover validation / Approved release version guard",
+      "kind": "subject-local",
+      "expectation": "Live check identifies the affected section or slide and clears when the condition is repaired."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/300/id",
+    "value": "X01-rule/empty-chapter-engine"
+  },
+  {
+    "op": "test",
+    "path": "/rows/300/state",
+    "value": "Clear every chapter body; compare a paired conforming control."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/300/state",
+    "value": "Make every prose section blank. Pair with a nonempty Opening and blank chapters to test the actual prose guard. Capture the emitted diagnostic citation and field."
+  },
+  {
+    "op": "test",
+    "path": "/rows/300/criterion",
+    "value": {
+      "source": "E01",
+      "version": "v2.7.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.1.3",
+      "kind": "normative",
+      "expectation": "Violating input adds the matching clause/message at the affected field, section or slide; paired control omits that issue."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/300/criterion",
+    "value": {
+      "source": "src/utils/preflight.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Cover validation / nonempty prose guard",
+      "kind": "subject-local",
+      "expectation": "Violating input adds the matching clause/message at the affected field, section or slide; paired control omits that issue."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/301/id",
+    "value": "X01-rule/empty-chapter-panel"
+  },
+  {
+    "op": "test",
+    "path": "/rows/301/state",
+    "value": "Clear every chapter body in an isolated draft (inject through supported fixture hydration when the control prevents entry)."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/301/state",
+    "value": "Make every prose section blank. Pair with a nonempty Opening and blank chapters to test the actual prose guard. Open the Document Preflight panel and observe the named diagnostic and its reevaluation after correction."
+  },
+  {
+    "op": "test",
+    "path": "/rows/301/criterion",
+    "value": {
+      "source": "E01",
+      "version": "v2.7.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.1.3",
+      "kind": "normative",
+      "expectation": "Live check identifies the affected section or slide and clears when the condition is repaired."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/301/criterion",
+    "value": {
+      "source": "src/utils/preflight.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Cover validation / nonempty prose guard",
+      "kind": "subject-local",
+      "expectation": "Live check identifies the affected section or slide and clears when the condition is repaired."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/316/id",
+    "value": "X01-rule/table-source-engine"
+  },
+  {
+    "op": "test",
+    "path": "/rows/316/state",
+    "value": "Caption a table and omit its Source/Note line; compare a paired conforming control. Record the emitted clause separately and reconcile it with the pinned expectation."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/316/state",
+    "value": "Caption a table and omit its Source/Note line; compare a paired conforming control. Apply E05 5.4.6 and record the emitted diagnostic citation separately. The source currently labels the diagnostic E05 §5.5."
+  },
+  {
+    "op": "test",
+    "path": "/rows/317/id",
+    "value": "X01-rule/table-source-panel"
+  },
+  {
+    "op": "test",
+    "path": "/rows/317/state",
+    "value": "Caption a table and omit its Source/Note line in an isolated draft (inject through supported fixture hydration when the control prevents entry). Record the emitted clause separately and reconcile it with the pinned expectation."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/317/state",
+    "value": "Caption a table and omit its Source/Note line in an isolated draft (inject through supported fixture hydration when the control prevents entry). Apply E05 5.4.6 and record the emitted diagnostic citation separately. The source currently labels the diagnostic E05 §5.5."
+  },
+  {
+    "op": "test",
+    "path": "/rows/328/id",
+    "value": "X01-rule/table-empty-cell-engine"
+  },
+  {
+    "op": "test",
+    "path": "/rows/328/state",
+    "value": "Blank a data cell; provide em dash for the control; compare a paired conforming control. Record the emitted clause separately and reconcile it with the pinned expectation."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/328/state",
+    "value": "Blank a data cell; provide em dash for the control; compare a paired conforming control. Apply E05 5.4.5 and record the emitted diagnostic citation separately. The source currently labels the diagnostic E05 §5.5."
+  },
+  {
+    "op": "test",
+    "path": "/rows/329/id",
+    "value": "X01-rule/table-empty-cell-panel"
+  },
+  {
+    "op": "test",
+    "path": "/rows/329/state",
+    "value": "Blank a data cell; provide em dash for the control in an isolated draft (inject through supported fixture hydration when the control prevents entry). Record the emitted clause separately and reconcile it with the pinned expectation."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/329/state",
+    "value": "Blank a data cell; provide em dash for the control in an isolated draft (inject through supported fixture hydration when the control prevents entry). Apply E05 5.4.5 and record the emitted diagnostic citation separately. The source currently labels the diagnostic E05 §5.5."
+  },
+  {
+    "op": "test",
+    "path": "/rows/402/id",
+    "value": "S02-sticky/import-479"
+  },
+  {
+    "op": "test",
+    "path": "/rows/402/state",
+    "value": "Scroll #main-workspace to sticky endpoint at 479×640."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/402/state",
+    "value": "Compare the settled expanded and sticky Launchpad at 479×640. The 480 px Import boundary is a Pageworks source expectation."
+  },
+  {
+    "op": "test",
+    "path": "/rows/402/criterion",
+    "value": {
+      "source": "D02",
+      "version": "v2.1.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2",
+      "kind": "normative",
+      "expectation": "At 479 the scrolled Import is removed from keyboard traversal, with expanded Import still available; at 480 scrolled Import is visible and reachable."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/402/criterion",
+    "value": {
+      "source": "D04",
+      "version": "v2.0.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.1",
+      "kind": "normative",
+      "expectation": "At 479 CSS px Tab skips the hidden sticky Import and reaches the expanded Import action."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/404/id",
+    "value": "S02-sticky/import-480"
+  },
+  {
+    "op": "test",
+    "path": "/rows/404/state",
+    "value": "Scroll #main-workspace to sticky endpoint at 480×640."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/404/state",
+    "value": "Compare the settled expanded and sticky Launchpad at 480×640. The 480 px Import boundary is a Pageworks source expectation."
+  },
+  {
+    "op": "test",
+    "path": "/rows/404/criterion",
+    "value": {
+      "source": "D02",
+      "version": "v2.1.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2",
+      "kind": "normative",
+      "expectation": "At 479 the scrolled Import is removed from keyboard traversal, with expanded Import still available; at 480 scrolled Import is visible and reachable."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/404/criterion",
+    "value": {
+      "source": "D04",
+      "version": "v2.0.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.1",
+      "kind": "normative",
+      "expectation": "At 480 CSS px Tab reaches the visible sticky Import action and keyboard activation opens the file picker."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/444/id",
+    "value": "S07-status-1/document"
+  },
+  {
+    "op": "test",
+    "path": "/rows/444/state",
+    "value": "Select Planned in metadata, then inspect compact header at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/444/state",
+    "value": "With Planned saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/444/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Planned."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/444/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Planned."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/445/id",
+    "value": "S07-status-1/document-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/445/state",
+    "value": "With Planned selected, inspect the visible badge at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/445/state",
+    "value": "With Planned saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/446/id",
+    "value": "S07-status-1/deck"
+  },
+  {
+    "op": "test",
+    "path": "/rows/446/state",
+    "value": "Select Planned in metadata, then inspect compact header at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/446/state",
+    "value": "With Planned saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/446/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Planned."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/446/criterion",
+    "value": {
+      "source": "GLOSSARY.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "1 / lifecycle status vocabulary",
+      "kind": "subject-local",
+      "expectation": "The target folio exposes the exact Pageworks status label Planned."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/447/id",
+    "value": "S07-status-1/deck-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/447/state",
+    "value": "With Planned selected, inspect the visible badge at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/447/state",
+    "value": "With Planned saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/447/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.2",
+      "kind": "normative",
+      "expectation": "The badge applies the informative semantic tone for Planned."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/447/criterion",
+    "value": {
+      "source": "src/utils/statusTones.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Shared lifecycle tone map",
+      "kind": "subject-local",
+      "expectation": "The badge applies the informative semantic tone for Planned."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/448/id",
+    "value": "S07-status-1/workspace-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/448/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.2",
+      "kind": "normative",
+      "expectation": "The badge applies informative tone."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/448/criterion",
+    "value": {
+      "source": "src/utils/statusTones.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Shared lifecycle tone map",
+      "kind": "subject-local",
+      "expectation": "The badge applies informative tone."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/451/id",
+    "value": "S07-status-2/document"
+  },
+  {
+    "op": "test",
+    "path": "/rows/451/state",
+    "value": "Select Draft in metadata, then inspect compact header at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/451/state",
+    "value": "With Draft saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/451/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Draft."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/451/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Draft."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/452/id",
+    "value": "S07-status-2/document-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/452/state",
+    "value": "With Draft selected, inspect the visible badge at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/452/state",
+    "value": "With Draft saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/453/id",
+    "value": "S07-status-2/deck"
+  },
+  {
+    "op": "test",
+    "path": "/rows/453/state",
+    "value": "Select Draft in metadata, then inspect compact header at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/453/state",
+    "value": "With Draft saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/453/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Draft."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/453/criterion",
+    "value": {
+      "source": "GLOSSARY.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "1 / lifecycle status vocabulary",
+      "kind": "subject-local",
+      "expectation": "The target folio exposes the exact Pageworks status label Draft."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/454/id",
+    "value": "S07-status-2/deck-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/454/state",
+    "value": "With Draft selected, inspect the visible badge at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/454/state",
+    "value": "With Draft saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/454/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.2",
+      "kind": "normative",
+      "expectation": "The badge applies the warning semantic tone for Draft."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/454/criterion",
+    "value": {
+      "source": "src/utils/statusTones.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Shared lifecycle tone map",
+      "kind": "subject-local",
+      "expectation": "The badge applies the warning semantic tone for Draft."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/455/id",
+    "value": "S07-status-2/workspace-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/455/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.2",
+      "kind": "normative",
+      "expectation": "The badge applies warning tone."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/455/criterion",
+    "value": {
+      "source": "src/utils/statusTones.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Shared lifecycle tone map",
+      "kind": "subject-local",
+      "expectation": "The badge applies warning tone."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/458/id",
+    "value": "S07-status-3/document"
+  },
+  {
+    "op": "test",
+    "path": "/rows/458/state",
+    "value": "Select In Review in metadata, then inspect compact header at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/458/state",
+    "value": "With In Review saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/458/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly In Review."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/458/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly In Review."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/459/id",
+    "value": "S07-status-3/document-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/459/state",
+    "value": "With In Review selected, inspect the visible badge at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/459/state",
+    "value": "With In Review saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/460/id",
+    "value": "S07-status-3/deck"
+  },
+  {
+    "op": "test",
+    "path": "/rows/460/state",
+    "value": "Select In Review in metadata, then inspect compact header at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/460/state",
+    "value": "With In Review saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/460/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly In Review."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/460/criterion",
+    "value": {
+      "source": "GLOSSARY.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "1 / lifecycle status vocabulary",
+      "kind": "subject-local",
+      "expectation": "The target folio exposes the exact Pageworks status label In Review."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/461/id",
+    "value": "S07-status-3/deck-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/461/state",
+    "value": "With In Review selected, inspect the visible badge at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/461/state",
+    "value": "With In Review saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/461/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.2",
+      "kind": "normative",
+      "expectation": "The badge applies the informative semantic tone for In Review."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/461/criterion",
+    "value": {
+      "source": "src/utils/statusTones.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Shared lifecycle tone map",
+      "kind": "subject-local",
+      "expectation": "The badge applies the informative semantic tone for In Review."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/462/id",
+    "value": "S07-status-3/workspace-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/462/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.2",
+      "kind": "normative",
+      "expectation": "The badge applies informative tone."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/462/criterion",
+    "value": {
+      "source": "src/utils/statusTones.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Shared lifecycle tone map",
+      "kind": "subject-local",
+      "expectation": "The badge applies informative tone."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/465/id",
+    "value": "S07-status-4/document"
+  },
+  {
+    "op": "test",
+    "path": "/rows/465/state",
+    "value": "Select Approved in metadata, then inspect compact header at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/465/state",
+    "value": "With Approved saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/465/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Approved."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/465/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Approved."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/466/id",
+    "value": "S07-status-4/document-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/466/state",
+    "value": "With Approved selected, inspect the visible badge at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/466/state",
+    "value": "With Approved saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/467/id",
+    "value": "S07-status-4/deck"
+  },
+  {
+    "op": "test",
+    "path": "/rows/467/state",
+    "value": "Select Approved in metadata, then inspect compact header at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/467/state",
+    "value": "With Approved saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/467/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Approved."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/467/criterion",
+    "value": {
+      "source": "GLOSSARY.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "1 / lifecycle status vocabulary",
+      "kind": "subject-local",
+      "expectation": "The target folio exposes the exact Pageworks status label Approved."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/468/id",
+    "value": "S07-status-4/deck-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/468/state",
+    "value": "With Approved selected, inspect the visible badge at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/468/state",
+    "value": "With Approved saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/468/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.2",
+      "kind": "normative",
+      "expectation": "The badge applies the success semantic tone for Approved."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/468/criterion",
+    "value": {
+      "source": "src/utils/statusTones.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Shared lifecycle tone map",
+      "kind": "subject-local",
+      "expectation": "The badge applies the success semantic tone for Approved."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/469/id",
+    "value": "S07-status-4/workspace-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/469/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.2",
+      "kind": "normative",
+      "expectation": "The badge applies success tone."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/469/criterion",
+    "value": {
+      "source": "src/utils/statusTones.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Shared lifecycle tone map",
+      "kind": "subject-local",
+      "expectation": "The badge applies success tone."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/472/id",
+    "value": "S07-status-5/document"
+  },
+  {
+    "op": "test",
+    "path": "/rows/472/state",
+    "value": "Select Sync Required in metadata, then inspect compact header at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/472/state",
+    "value": "With Sync Required saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/472/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Sync Required."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/472/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Sync Required."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/473/id",
+    "value": "S07-status-5/document-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/473/state",
+    "value": "With Sync Required selected, inspect the visible badge at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/473/state",
+    "value": "With Sync Required saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/474/id",
+    "value": "S07-status-5/deck"
+  },
+  {
+    "op": "test",
+    "path": "/rows/474/state",
+    "value": "Select Sync Required in metadata, then inspect compact header at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/474/state",
+    "value": "With Sync Required saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/474/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Sync Required."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/474/criterion",
+    "value": {
+      "source": "GLOSSARY.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "1 / lifecycle status vocabulary",
+      "kind": "subject-local",
+      "expectation": "The target folio exposes the exact Pageworks status label Sync Required."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/475/id",
+    "value": "S07-status-5/deck-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/475/state",
+    "value": "With Sync Required selected, inspect the visible badge at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/475/state",
+    "value": "With Sync Required saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/475/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.2",
+      "kind": "normative",
+      "expectation": "The badge applies the warning semantic tone for Sync Required."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/475/criterion",
+    "value": {
+      "source": "src/utils/statusTones.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Shared lifecycle tone map",
+      "kind": "subject-local",
+      "expectation": "The badge applies the warning semantic tone for Sync Required."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/476/id",
+    "value": "S07-status-5/workspace-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/476/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.2",
+      "kind": "normative",
+      "expectation": "The badge applies warning tone."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/476/criterion",
+    "value": {
+      "source": "src/utils/statusTones.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Shared lifecycle tone map",
+      "kind": "subject-local",
+      "expectation": "The badge applies warning tone."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/479/id",
+    "value": "S07-status-6/document"
+  },
+  {
+    "op": "test",
+    "path": "/rows/479/state",
+    "value": "Select Deprecated in metadata, then inspect compact header at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/479/state",
+    "value": "With Deprecated saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/479/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Deprecated."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/479/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Deprecated."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/480/id",
+    "value": "S07-status-6/document-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/480/state",
+    "value": "With Deprecated selected, inspect the visible badge at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/480/state",
+    "value": "With Deprecated saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/481/id",
+    "value": "S07-status-6/deck"
+  },
+  {
+    "op": "test",
+    "path": "/rows/481/state",
+    "value": "Select Deprecated in metadata, then inspect compact header at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/481/state",
+    "value": "With Deprecated saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/481/criterion",
+    "value": {
+      "source": "C02",
+      "version": "v1.4.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.4.1",
+      "kind": "normative",
+      "expectation": "The accessible and visible text is exactly Deprecated."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/481/criterion",
+    "value": {
+      "source": "GLOSSARY.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "1 / lifecycle status vocabulary",
+      "kind": "subject-local",
+      "expectation": "The target folio exposes the exact Pageworks status label Deprecated."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/482/id",
+    "value": "S07-status-6/deck-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/482/state",
+    "value": "With Deprecated selected, inspect the visible badge at 390×844."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/482/state",
+    "value": "With Deprecated saved in the named editor, inspect the visible compact header badge at 640×844."
+  },
+  {
+    "op": "test",
+    "path": "/rows/482/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.2",
+      "kind": "normative",
+      "expectation": "The badge applies the danger semantic tone for Deprecated."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/482/criterion",
+    "value": {
+      "source": "src/utils/statusTones.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Shared lifecycle tone map",
+      "kind": "subject-local",
+      "expectation": "The badge applies the danger semantic tone for Deprecated."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/483/id",
+    "value": "S07-status-6/workspace-tone"
+  },
+  {
+    "op": "test",
+    "path": "/rows/483/criterion",
+    "value": {
+      "source": "E02",
+      "version": "v1.1.1",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.2",
+      "kind": "normative",
+      "expectation": "The badge applies danger tone."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/483/criterion",
+    "value": {
+      "source": "src/utils/statusTones.ts",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "Shared lifecycle tone map",
+      "kind": "subject-local",
+      "expectation": "The badge applies danger tone."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/537/id",
+    "value": "R01-F02/row-containment"
+  },
+  {
+    "op": "test",
+    "path": "/rows/537/criterion",
+    "value": {
+      "source": "D03",
+      "version": "v2.2.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.1.2",
+      "kind": "normative",
+      "expectation": "Actions fits both the cell and matching column header content widths."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/537/criterion",
+    "value": {
+      "source": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "5.1 / F02",
+      "kind": "subject-local",
+      "expectation": "Actions fits both the cell and matching column header content widths."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/540/id",
+    "value": "R01-F04/cover-inset"
+  },
+  {
+    "op": "test",
+    "path": "/rows/540/state",
+    "value": "One complete row; 1440×900 for inset/column/action and 390×844 plus 767/768 for reflow."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/540/state",
+    "value": "At 1440×900 open a populated Document Cover and compare horizontal panel and canvas insets."
+  },
+  {
+    "op": "test",
+    "path": "/rows/540/criterion",
+    "value": {
+      "source": "D03",
+      "version": "v2.2.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.3.3",
+      "kind": "normative",
+      "expectation": "Measure panel and canvas horizontal insets."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/540/criterion",
+    "value": {
+      "source": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "5.1 / F04",
+      "kind": "subject-local",
+      "expectation": "Measure panel and canvas horizontal insets."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/541/id",
+    "value": "R01-F04/revision-summary"
+  },
+  {
+    "op": "test",
+    "path": "/rows/541/state",
+    "value": "One complete row; 1440×900 for inset/column/action and 390×844 plus 767/768 for reflow."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/541/state",
+    "value": "At 1440×900 open a populated Revision History and use one complete synthetic row."
+  },
+  {
+    "op": "test",
+    "path": "/rows/541/criterion",
+    "value": {
+      "source": "D03",
+      "version": "v2.2.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.3.3",
+      "kind": "normative",
+      "expectation": "Complete heading and representative text are readable."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/541/criterion",
+    "value": {
+      "source": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "5.1 / F04",
+      "kind": "subject-local",
+      "expectation": "Complete heading and representative text are readable."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/542/id",
+    "value": "R01-F04/revision-approver"
+  },
+  {
+    "op": "test",
+    "path": "/rows/542/state",
+    "value": "One complete row; 1440×900 for inset/column/action and 390×844 plus 767/768 for reflow."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/542/state",
+    "value": "At 1440×900 open a populated Revision History and use one complete synthetic row."
+  },
+  {
+    "op": "test",
+    "path": "/rows/542/criterion",
+    "value": {
+      "source": "D03",
+      "version": "v2.2.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.3.3",
+      "kind": "normative",
+      "expectation": "Complete heading and representative approver are readable."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/542/criterion",
+    "value": {
+      "source": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "5.1 / F04",
+      "kind": "subject-local",
+      "expectation": "Complete heading and representative approver are readable."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/543/id",
+    "value": "R01-F04/revision-add"
+  },
+  {
+    "op": "test",
+    "path": "/rows/543/state",
+    "value": "One complete row; 1440×900 for inset/column/action and 390×844 plus 767/768 for reflow."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/543/state",
+    "value": "At 1440×900 open a populated Revision History and use one complete synthetic row."
+  },
+  {
+    "op": "test",
+    "path": "/rows/543/criterion",
+    "value": {
+      "source": "D03",
+      "version": "v2.2.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.3.3",
+      "kind": "normative",
+      "expectation": "Measure distance from last row to action against panel spacing."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/543/criterion",
+    "value": {
+      "source": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "5.1 / F04",
+      "kind": "subject-local",
+      "expectation": "Measure distance from last row to action against panel spacing."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/544/id",
+    "value": "R01-F04/distribution-add"
+  },
+  {
+    "op": "test",
+    "path": "/rows/544/state",
+    "value": "One complete row; 1440×900 for inset/column/action and 390×844 plus 767/768 for reflow."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/544/state",
+    "value": "At 1440×900 open a populated Distribution List and use one complete synthetic row."
+  },
+  {
+    "op": "test",
+    "path": "/rows/544/criterion",
+    "value": {
+      "source": "D03",
+      "version": "v2.2.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.3.3",
+      "kind": "normative",
+      "expectation": "Measure distance from last row to action against panel spacing."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/544/criterion",
+    "value": {
+      "source": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "5.1 / F04",
+      "kind": "subject-local",
+      "expectation": "Measure distance from last row to action against panel spacing."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/547/id",
+    "value": "R01-F05/deprecated"
+  },
+  {
+    "op": "test",
+    "path": "/rows/547/criterion",
+    "value": {
+      "source": "D03",
+      "version": "v2.2.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.6",
+      "kind": "normative",
+      "expectation": "Deprecated can be brought fully into view and selected."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/547/criterion",
+    "value": {
+      "source": "D03",
+      "version": "v2.2.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.5",
+      "kind": "normative",
+      "expectation": "End reaches Deprecated and scrolls it fully into view. Enter selects it and closing restores focus to the filter trigger."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/553/id",
+    "value": "R01-F07/document-counter"
+  },
+  {
+    "op": "test",
+    "path": "/rows/553/criterion",
+    "value": {
+      "source": "B04",
+      "version": "v1.3.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.1.4",
+      "kind": "normative",
+      "expectation": "Full current/total text remains readable without clipping."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/553/criterion",
+    "value": {
+      "source": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "5.1 / F07",
+      "kind": "subject-local",
+      "expectation": "At item 4 of 7 the full current and total page count stays readable without clipping."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/556/id",
+    "value": "R01-F07/deck-counter"
+  },
+  {
+    "op": "test",
+    "path": "/rows/556/criterion",
+    "value": {
+      "source": "B04",
+      "version": "v1.3.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.1.4",
+      "kind": "normative",
+      "expectation": "Full current/total text remains readable without clipping."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/556/criterion",
+    "value": {
+      "source": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "5.1 / F07",
+      "kind": "subject-local",
+      "expectation": "At item 4 of 7 the full current and total slide count stays readable without clipping."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/762/id",
+    "value": "R01-O07/palette-import"
+  },
+  {
+    "op": "test",
+    "path": "/rows/762/inventory",
+    "value": [
+      "file:src/components/CommandPaletteDialog.tsx",
+      "file:src/components/WorkbenchSidebar.tsx",
+      "file:docs/audits/2026-12-07-ui-ux-inspection-report.md"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/rows/762/inventory",
+    "value": [
+      "file:src/components/CommandPaletteDialog.tsx",
+      "file:src/components/WorkbenchSidebar.tsx",
+      "file:docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "file:src/components/DocumentEditor.tsx",
+      "file:src/components/PresentationEditor.tsx"
+    ]
+  },
+  {
+    "op": "test",
+    "path": "/rows/762/state",
+    "value": "Reproduce the named baseline host and state; use 1440×900 unless the subject names compact, hover, focus or a viewport comparison."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/762/state",
+    "value": "Trace the exact App lazy import graph and named component export. DocumentEditor and PresentationEditor own Cmd/Ctrl+K and open WorkbenchSidebar Omnisearch."
+  },
+  {
+    "op": "test",
+    "path": "/rows/762/method",
+    "value": "Pinned source and deterministic assertion log"
+  },
+  {
+    "op": "replace",
+    "path": "/rows/762/method",
+    "value": "Inspect imports, JSX mounts and the replacement host in the pinned source. Record the source and runtime paths separately."
+  },
+  {
+    "op": "test",
+    "path": "/rows/762/fixtureIds",
+    "value": [
+      "document",
+      "deck",
+      "figures"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/rows/762/fixtureIds",
+    "value": []
+  },
+  {
+    "op": "test",
+    "path": "/rows/763/id",
+    "value": "R01-O07/section-checks-import"
+  },
+  {
+    "op": "test",
+    "path": "/rows/763/inventory",
+    "value": [
+      "file:src/components/DocumentSectionChecks.tsx",
+      "file:src/components/DocumentEditor.tsx",
+      "file:docs/audits/2026-12-07-ui-ux-inspection-report.md"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/rows/763/inventory",
+    "value": [
+      "file:src/components/DocumentSectionChecks.tsx",
+      "file:src/components/DocumentEditor.tsx",
+      "file:docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "file:src/components/WorkbenchPreflightPanel.tsx"
+    ]
+  },
+  {
+    "op": "test",
+    "path": "/rows/763/state",
+    "value": "Reproduce the named baseline host and state; use 1440×900 unless the subject names compact, hover, focus or a viewport comparison."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/763/state",
+    "value": "Trace the exact App lazy import graph and named component export. DocumentEditor passes check groups to WorkbenchPreflightPanel."
+  },
+  {
+    "op": "test",
+    "path": "/rows/763/method",
+    "value": "Pinned source and deterministic assertion log"
+  },
+  {
+    "op": "replace",
+    "path": "/rows/763/method",
+    "value": "Inspect imports, JSX mounts and the replacement host in the pinned source. Record the source and runtime paths separately."
+  },
+  {
+    "op": "test",
+    "path": "/rows/763/fixtureIds",
+    "value": [
+      "document",
+      "deck",
+      "figures"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/rows/763/fixtureIds",
+    "value": []
+  },
+  {
+    "op": "test",
+    "path": "/rows/764/id",
+    "value": "R01-O07/shortcut"
+  },
+  {
+    "op": "test",
+    "path": "/rows/764/state",
+    "value": "Reproduce the named baseline host and state; use 1440×900 unless the subject names compact, hover, focus or a viewport comparison."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/764/state",
+    "value": "Open a Document and a Deck in separate synthetic sessions. Invoke Cmd+K on macOS or Ctrl+K on Windows/Linux."
+  },
+  {
+    "op": "test",
+    "path": "/rows/764/criterion",
+    "value": {
+      "source": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "5.2 / O07",
+      "kind": "subject-local",
+      "expectation": "Record whether shortcut opens inline Omnisearch or the glossary-defined modal."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/764/criterion",
+    "value": {
+      "source": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "5.2 / O07",
+      "kind": "subject-local",
+      "expectation": "The shortcut focuses inline Omnisearch in each editor. Record any variation in the resolved host."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/764/method",
+    "value": "Browser DOM and interaction trace on manifest-pinned build"
+  },
+  {
+    "op": "replace",
+    "path": "/rows/764/method",
+    "value": "Record the actual keyboard and focus trace for #omnisearch-input, and record whether a modal is mounted."
+  },
+  {
+    "op": "test",
+    "path": "/rows/914/id",
+    "value": "INV:public/favicon.ico/asset"
+  },
+  {
+    "op": "test",
+    "path": "/rows/914/criterion",
+    "value": {
+      "source": "ARCHITECTURE.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "2",
+      "kind": "subject-local",
+      "expectation": "The built favicon.ico resolves from its published path; compare decoded type, intrinsic dimensions and brand asset reference."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/914/criterion",
+    "value": {
+      "source": "public/favicon.ico",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "clause": "Shipped icon bytes",
+      "kind": "subject-local",
+      "expectation": "The shipped favicon decodes as ICO when requested directly from the built origin."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/915/id",
+    "value": "INV:public/icons/app-icon-192.png/asset"
+  },
+  {
+    "op": "test",
+    "path": "/rows/915/criterion",
+    "value": {
+      "source": "ARCHITECTURE.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "2",
+      "kind": "subject-local",
+      "expectation": "The built app-icon-192.png resolves from its published path; compare decoded type, intrinsic dimensions and brand asset reference."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/915/criterion",
+    "value": {
+      "source": "public/manifest.webmanifest",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "clause": "Declared install icon source, type and size",
+      "kind": "subject-local",
+      "expectation": "The built PNG decodes at 192 × 192 pixels and matches its manifest entry."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/916/id",
+    "value": "INV:public/icons/app-icon-512.png/asset"
+  },
+  {
+    "op": "test",
+    "path": "/rows/916/criterion",
+    "value": {
+      "source": "ARCHITECTURE.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "2",
+      "kind": "subject-local",
+      "expectation": "The built app-icon-512.png resolves from its published path; compare decoded type, intrinsic dimensions and brand asset reference."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/916/criterion",
+    "value": {
+      "source": "public/manifest.webmanifest",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "clause": "Declared install icon source, type and size",
+      "kind": "subject-local",
+      "expectation": "The built PNG decodes at 512 × 512 pixels and matches its manifest entry."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/917/id",
+    "value": "INV:public/icons/app-icon.svg/asset"
+  },
+  {
+    "op": "test",
+    "path": "/rows/917/criterion",
+    "value": {
+      "source": "ARCHITECTURE.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "2",
+      "kind": "subject-local",
+      "expectation": "The built app-icon.svg resolves from its published path; compare decoded type, intrinsic dimensions and brand asset reference."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/917/criterion",
+    "value": {
+      "source": "index.html",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "clause": "SVG favicon link",
+      "kind": "subject-local",
+      "expectation": "The linked SVG asset decodes and retains its declared viewBox."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/918/id",
+    "value": "INV:public/icons/apple-touch-icon.png/asset"
+  },
+  {
+    "op": "test",
+    "path": "/rows/918/criterion",
+    "value": {
+      "source": "ARCHITECTURE.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "2",
+      "kind": "subject-local",
+      "expectation": "The built apple-touch-icon.png resolves from its published path; compare decoded type, intrinsic dimensions and brand asset reference."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/918/criterion",
+    "value": {
+      "source": "index.html",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "clause": "Apple touch icon link",
+      "kind": "subject-local",
+      "expectation": "The linked asset decodes as a 180 × 180 PNG."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/932/id",
+    "value": "INV:public/fonts/OFL.txt/license"
+  },
+  {
+    "op": "test",
+    "path": "/rows/932/criterion",
+    "value": {
+      "source": "B03",
+      "version": "v3.0.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2",
+      "kind": "normative",
+      "expectation": "Notice identifies the shipped font family and license terms."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/932/criterion",
+    "value": {
+      "source": "public/fonts/OFL.txt",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "clause": "Font licensing and redistribution notice",
+      "kind": "subject-local",
+      "expectation": "Confirm the shipped license names the distributed font families and includes their applicable redistribution terms."
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/2028/id",
+    "value": "INV:tests/fixtures/sample-workspace.pageworks.json/pinned-input"
+  },
+  {
+    "op": "test",
+    "path": "/rows/2028/criterion",
+    "value": {
+      "source": "ARCHITECTURE.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "4. Data & Export Flow",
+      "expectation": "Read the pinned sample as the existing JSON shape and record the importer disposition; this sample has metadata only and must not be treated as the valid wrapped or raw-draft fixture.",
+      "kind": "subject-local"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2028/criterion",
+    "value": {
+      "source": "ARCHITECTURE.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "4. Data & Export Flow",
+      "expectation": "The pinned metadata-only file reports an explicit import error and creates no folios.",
+      "kind": "subject-local"
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/2028/method",
+    "value": "Compute fixture SHA-256 from the pinned checkout and invoke the source importer or fixture reader. Record source version, shape and actual output."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2028/method",
+    "value": "Verify the fixture SHA-256 and pass its unmodified bytes to the pinned importer with an empty library. Record input identity, errors and accepted folio count."
+  },
+  {
+    "op": "test",
+    "path": "/rows/2240/id",
+    "value": "INV:src/components/DocumentOutlineRail.tsx/separator-l386c11-document-source"
+  },
+  {
+    "op": "test",
+    "path": "/rows/2240/state",
+    "value": "Open Outlines with chapter and appendix fixtures. Hover, focus or open the row action for conditional controls. Satisfy source branch chapterMenu."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2240/state",
+    "value": "Open the Chapter Actions menu from a populated Document Outline and traverse its keyboard stops."
+  },
+  {
+    "op": "test",
+    "path": "/rows/2240/criterion",
+    "value": {
+      "source": "D04",
+      "version": "v2.0.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.1",
+      "expectation": "The focusable separator exposes the appropriate panel name and the intended resize affordance.",
+      "kind": "normative"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2240/criterion",
+    "value": {
+      "source": "src/components/DocumentOutlineRail.tsx",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "clause": "Chapter Actions static divider",
+      "expectation": "The menu divider is a noninteractive separator and supplies no resize affordance. Check actual panel resizing through the workbench rail cases.",
+      "kind": "subject-local"
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/2240/method",
+    "value": "Browser keyboard/accessibility trace. Source binding src/components/DocumentOutlineRail.tsx:386:11 in DocumentOutlineRail. Source-located conditional control; identify its accessible locator when mounting the branch."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2240/method",
+    "value": "Trace Tab and arrow key stops in the menu and inspect the divider in the accessibility tree. Use the separate rail cases to measure panel resizing."
+  },
+  {
+    "op": "test",
+    "path": "/rows/2485/id",
+    "value": "INV:src/components/CommandPaletteDialog.tsx/runtime-reachability"
+  },
+  {
+    "op": "test",
+    "path": "/rows/2485/inventory",
+    "value": [
+      "file:src/components/CommandPaletteDialog.tsx"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2485/inventory",
+    "value": [
+      "file:src/components/CommandPaletteDialog.tsx",
+      "file:src/components/DocumentEditor.tsx",
+      "file:src/components/PresentationEditor.tsx",
+      "file:src/components/WorkbenchSidebar.tsx"
+    ]
+  },
+  {
+    "op": "test",
+    "path": "/rows/2485/state",
+    "value": "Search every static and dynamic source import, alias and JSX instantiation; follow the lazy App root graph. Compare the actual replacement host."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2485/state",
+    "value": "Trace imports and JSX mounts for CommandPaletteDialog from the pinned App root and review the mapped live editor hosts."
+  },
+  {
+    "op": "test",
+    "path": "/rows/2486/id",
+    "value": "INV:src/components/DocumentSectionChecks.tsx/runtime-reachability"
+  },
+  {
+    "op": "test",
+    "path": "/rows/2486/inventory",
+    "value": [
+      "file:src/components/DocumentSectionChecks.tsx"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2486/inventory",
+    "value": [
+      "file:src/components/DocumentSectionChecks.tsx",
+      "file:src/components/DocumentEditor.tsx",
+      "file:src/components/WorkbenchPreflightPanel.tsx"
+    ]
+  },
+  {
+    "op": "test",
+    "path": "/rows/2486/state",
+    "value": "Search every static and dynamic source import, alias and JSX instantiation; follow the lazy App root graph. Compare the actual replacement host."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2486/state",
+    "value": "Trace imports and JSX mounts for DocumentSectionChecks from the pinned App root and review the mapped live editor hosts."
+  },
+  {
+    "op": "test",
+    "path": "/rows/2590/id",
+    "value": "R01-F12/right-rail-desktop/document-l355c19-target"
+  },
+  {
+    "op": "test",
+    "path": "/rows/2590/state",
+    "value": "Desktop 1440×900. Open the shared Preview/Preflight/Export host. Use compact drawer for Close and desktop rail for pin or resize."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2590/state",
+    "value": "At 768 CSS px and 1023 CSS px open the named editor drawer and expose its Close control. The desktop density tier begins at 768 px and the app switches this drawer to Pin at 1024 px."
+  },
+  {
+    "op": "test",
+    "path": "/rows/2591/id",
+    "value": "R01-F12/right-rail-desktop/deck-l355c19-target"
+  },
+  {
+    "op": "test",
+    "path": "/rows/2591/state",
+    "value": "Desktop 1440×900. Open the shared Preview/Preflight/Export host. Use compact drawer for Close and desktop rail for pin or resize."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2591/state",
+    "value": "At 768 CSS px and 1023 CSS px open the named editor drawer and expose its Close control. The desktop density tier begins at 768 px and the app switches this drawer to Pin at 1024 px."
+  },
+  {
+    "op": "test",
+    "path": "/rows/2634/id",
+    "value": "R01-F12/left-rail-desktop/document-l680c17-target"
+  },
+  {
+    "op": "test",
+    "path": "/rows/2634/state",
+    "value": "Desktop 1440×900. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2634/state",
+    "value": "At 768 CSS px and 1023 CSS px open the named editor drawer and expose its Close control. The desktop density tier begins at 768 px and the app switches this drawer to Pin at 1024 px."
+  },
+  {
+    "op": "test",
+    "path": "/rows/2635/id",
+    "value": "R01-F12/left-rail-desktop/deck-l680c17-target"
+  },
+  {
+    "op": "test",
+    "path": "/rows/2635/state",
+    "value": "Desktop 1440×900. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/2635/state",
+    "value": "At 768 CSS px and 1023 CSS px open the named editor drawer and expose its Close control. The desktop density tier begins at 768 px and the app switches this drawer to Pin at 1024 px."
+  },
+  {
+    "op": "test",
+    "path": "/rows/3128/id",
+    "value": "INV:src/components/WorkspaceLibraryToolbar.tsx/count"
+  },
+  {
+    "op": "test",
+    "path": "/rows/3128/state",
+    "value": "Workspace Folios, import six synthetic rows with two formats/statuses. Select and clear one and two rows."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/3128/state",
+    "value": "Populate the Workspace with six synthetic folios. Select one, extend to two, then clear the selection. Record the persisted total after each interaction."
+  },
+  {
+    "op": "test",
+    "path": "/rows/3128/criterion",
+    "value": {
+      "source": "D03",
+      "version": "v2.2.0",
+      "ref": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+      "clause": "5.2.5",
+      "expectation": "Selected count changes without changing the number of persisted folios.",
+      "kind": "normative"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/3128/criterion",
+    "value": {
+      "source": "src/components/WorkspaceLibraryToolbar.tsx",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "clause": "Persisted folio and selection counts",
+      "expectation": "Selected count changes without changing the number of persisted folios.",
+      "kind": "subject-local"
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/3319/id",
+    "value": "D01-sections/move"
+  },
+  {
+    "op": "test",
+    "path": "/rows/3319/state",
+    "value": "Move the middle chapter in a three-chapter document."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/3319/state",
+    "value": "In a three-chapter Document, move the middle chapter to the top or bottom using the Chapter Actions menu and reopen the saved folio."
+  },
+  {
+    "op": "test",
+    "path": "/rows/3337/id",
+    "value": "C02-import/json-round-trip"
+  },
+  {
+    "op": "test",
+    "path": "/rows/3337/state",
+    "value": "From a synthetic Document and Deck export Workspace JSON, then import into a fresh disposable profile."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/3337/state",
+    "value": "Import the exact Workspace round-trip bundle into one fresh disposable profile. Export Workspace JSON, then import that output into a second fresh profile."
+  },
+  {
+    "op": "test",
+    "path": "/rows/3337/criterion",
+    "value": {
+      "source": "ARCHITECTURE.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "2, 4",
+      "expectation": "Both folios retain expected identities/types and content with no silent loss of referenced local Figures.",
+      "kind": "subject-local"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/rows/3337/criterion",
+    "value": {
+      "source": "ARCHITECTURE.md",
+      "version": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "ref": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+      "clause": "4. Data & Export Flow",
+      "expectation": "Both folios retain their identifiers, types, titles, Document body, Deck slide title and body, and the referenced local SVG.",
+      "kind": "subject-local"
+    }
+  },
+  {
+    "op": "test",
+    "path": "/rows/3337/method",
+    "value": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence."
+  },
+  {
+    "op": "replace",
+    "path": "/rows/3337/method",
+    "value": "Compare both profiles and inspect the round-trip download. Open the Document and Deck and verify the named Figure resolves without network access."
+  },
+  {
+    "op": "test",
+    "path": "/rows/3337/fixtureIds",
+    "value": [
+      "imports",
+      "figures"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/rows/3337/fixtureIds",
+    "value": [
+      "workspace-roundtrip"
+    ]
+  },
+  {
+    "op": "test",
+    "path": "/inventory/124/id",
+    "value": "file:src/components/DocumentEditor.tsx"
+  },
+  {
+    "op": "test",
+    "path": "/inventory/124/rowIds",
+    "value": [
+      "INV:src/components/DocumentEditor.tsx",
+      "S01-skip",
+      "D01-sections",
+      "X01-rule/cover-fit-title-panel",
+      "X01-rule/cover-fit-panel-panel",
+      "X01-rule/page-overflow-panel",
+      "X01-rule/title-panel",
+      "X01-rule/identifier-panel",
+      "X01-rule/version-panel",
+      "X01-rule/status-panel",
+      "X01-rule/approved-version-panel",
+      "X01-rule/category-panel",
+      "X01-rule/issue-date-panel",
+      "X01-rule/review-date-panel",
+      "X01-rule/review-order-panel",
+      "X01-rule/classification-panel",
+      "X01-rule/owner-panel",
+      "X01-rule/approver-panel",
+      "X01-rule/empty-chapter-panel",
+      "X01-rule/recipient-field-panel",
+      "X01-rule/missing-revision-panel",
+      "X01-rule/revision-field-panel",
+      "X01-rule/revision-version-panel",
+      "X01-rule/revision-top-version-panel",
+      "X01-rule/revision-date-panel",
+      "X01-rule/revision-type-panel",
+      "X01-rule/table-source-panel",
+      "X01-rule/table-portrait-panel",
+      "X01-rule/table-landscape-panel",
+      "X01-rule/chapter-h1-panel",
+      "X01-rule/summary-position-panel",
+      "X01-rule/table-empty-header-panel",
+      "X01-rule/table-empty-cell-panel",
+      "X01-rule/figure-count-panel",
+      "X01-rule/figure-alt-panel",
+      "X01-rule/figure-missing-panel",
+      "X01-rule/figure-remote-panel",
+      "X01-rule/figure-format-panel",
+      "X01-rule/figure-uri-panel",
+      "X01-rule/figure-svg-panel",
+      "X01-rule/footnote-panel",
+      "X01-rule/xref-missing-panel",
+      "X01-rule/xref-duplicate-panel",
+      "X01-rule/xref-reserved-panel",
+      "X01-rule/signoff-panel",
+      "X01-rule/waiver-id-panel",
+      "X01-rule/waiver-date-panel",
+      "X01-rule/waiver-expired-panel",
+      "X01-rule/length-title-panel",
+      "X01-rule/length-subtitle-panel",
+      "X01-rule/length-id-panel",
+      "X01-rule/length-version-panel",
+      "X01-rule/length-category-panel",
+      "X01-rule/length-date-panel",
+      "X01-rule/length-next-review-panel",
+      "X01-rule/length-owner-panel",
+      "X01-rule/length-approver-panel",
+      "X01-rule/length-classification-panel",
+      "X01-rule/length-waiver-id-panel",
+      "X01-rule/length-waiver-expiry-panel",
+      "X01-rule/document-gate",
+      "X01-rule/table-source-quick-fix",
+      "X01-rule/chapter-h1-quick-fix",
+      "X01-rule/figure-svg-quick-fix",
+      "S06-chrome/document-left-1023",
+      "S06-chrome/document-right-1023",
+      "S06-chrome/document-left-1024",
+      "S06-chrome/document-right-1024",
+      "S06-chrome/document-preview-tab",
+      "S06-chrome/document-preflight-tab",
+      "S06-chrome/document-export-tab",
+      "S06-chrome/document-left-drawer",
+      "S06-chrome/document-right-drawer",
+      "S07-status-1/document",
+      "S07-status-1/document-tone",
+      "D02-banner/status-1",
+      "X02-press/status-1",
+      "S07-status-2/document",
+      "S07-status-2/document-tone",
+      "D02-banner/status-2",
+      "X02-press/status-2",
+      "S07-status-3/document",
+      "S07-status-3/document-tone",
+      "D02-banner/status-3",
+      "X02-press/status-3",
+      "S07-status-4/document",
+      "S07-status-4/document-tone",
+      "D02-banner/status-4",
+      "X02-press/status-4",
+      "S07-status-5/document",
+      "S07-status-5/document-tone",
+      "D02-banner/status-5",
+      "X02-press/status-5",
+      "S07-status-6/document",
+      "S07-status-6/document-tone",
+      "D02-banner/status-6",
+      "X02-press/status-6",
+      "R01-F03/gutter",
+      "R01-F06/document",
+      "R01-F12/document-title-mobile",
+      "R01-F12/document-title-desktop",
+      "R01-F12/document-title-wcag",
+      "R01-F15/format",
+      "R01-F15/section-groups",
+      "R01-F15/insert-table",
+      "R01-O01/canvas-width",
+      "R01-O03/skip",
+      "R01-O03/rhythm",
+      "R01-O03/drawer",
+      "R01-O05/editor-header",
+      "R01-O06/doc-editor",
+      "R01-O07/section-checks-import",
+      "R01-O07/shortcut",
+      "S01-skip/document-visible",
+      "S01-skip/document-activate",
+      "S07-primitives/document-confirm-cancel",
+      "S07-primitives/document-confirm-confirm",
+      "D01-sections/distribution",
+      "D01-sections/revision",
+      "D01-sections/contents",
+      "D01-sections/back",
+      "S01-route/doc",
+      "INV:src/components/DocumentEditor.tsx/skip-to-writing-surface-l742c7-document-skip-to-writing-surface",
+      "INV:src/components/DocumentEditor.tsx/section-title-input-l904c15-document-section-title-input",
+      "R01-F12/document-title-mobile/document-l904c15-target",
+      "R01-F12/document-title-desktop/document-l904c15-target",
+      "R01-F12/document-title-wcag/document-l904c15-target",
+      "INV:src/hooks/useCompactViewport.ts/runtime",
+      "INV:src/hooks/useDocumentAssets.ts/runtime",
+      "S08-contrast/dark-focus",
+      "D01-sections/fixed",
+      "D01-sections/add-chapter",
+      "D01-sections/add-appendix",
+      "D01-sections/duplicate",
+      "D01-sections/move",
+      "D01-sections/delete",
+      "C01-storage/reload-document",
+      "C02-import/markdown-body"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/inventory/124/rowIds",
+    "value": [
+      "INV:src/components/DocumentEditor.tsx",
+      "S01-skip",
+      "D01-sections",
+      "X01-rule/cover-fit-title-panel",
+      "X01-rule/cover-fit-panel-panel",
+      "X01-rule/page-overflow-panel",
+      "X01-rule/title-panel",
+      "X01-rule/identifier-panel",
+      "X01-rule/version-panel",
+      "X01-rule/status-panel",
+      "X01-rule/approved-version-panel",
+      "X01-rule/category-panel",
+      "X01-rule/issue-date-panel",
+      "X01-rule/review-date-panel",
+      "X01-rule/review-order-panel",
+      "X01-rule/classification-panel",
+      "X01-rule/owner-panel",
+      "X01-rule/approver-panel",
+      "X01-rule/empty-chapter-panel",
+      "X01-rule/recipient-field-panel",
+      "X01-rule/missing-revision-panel",
+      "X01-rule/revision-field-panel",
+      "X01-rule/revision-version-panel",
+      "X01-rule/revision-top-version-panel",
+      "X01-rule/revision-date-panel",
+      "X01-rule/revision-type-panel",
+      "X01-rule/table-source-panel",
+      "X01-rule/table-portrait-panel",
+      "X01-rule/table-landscape-panel",
+      "X01-rule/chapter-h1-panel",
+      "X01-rule/summary-position-panel",
+      "X01-rule/table-empty-header-panel",
+      "X01-rule/table-empty-cell-panel",
+      "X01-rule/figure-count-panel",
+      "X01-rule/figure-alt-panel",
+      "X01-rule/figure-missing-panel",
+      "X01-rule/figure-remote-panel",
+      "X01-rule/figure-format-panel",
+      "X01-rule/figure-uri-panel",
+      "X01-rule/figure-svg-panel",
+      "X01-rule/footnote-panel",
+      "X01-rule/xref-missing-panel",
+      "X01-rule/xref-duplicate-panel",
+      "X01-rule/xref-reserved-panel",
+      "X01-rule/signoff-panel",
+      "X01-rule/waiver-id-panel",
+      "X01-rule/waiver-date-panel",
+      "X01-rule/waiver-expired-panel",
+      "X01-rule/length-title-panel",
+      "X01-rule/length-subtitle-panel",
+      "X01-rule/length-id-panel",
+      "X01-rule/length-version-panel",
+      "X01-rule/length-category-panel",
+      "X01-rule/length-date-panel",
+      "X01-rule/length-next-review-panel",
+      "X01-rule/length-owner-panel",
+      "X01-rule/length-approver-panel",
+      "X01-rule/length-classification-panel",
+      "X01-rule/length-waiver-id-panel",
+      "X01-rule/length-waiver-expiry-panel",
+      "X01-rule/document-gate",
+      "X01-rule/table-source-quick-fix",
+      "X01-rule/chapter-h1-quick-fix",
+      "X01-rule/figure-svg-quick-fix",
+      "S06-chrome/document-left-1023",
+      "S06-chrome/document-right-1023",
+      "S06-chrome/document-left-1024",
+      "S06-chrome/document-right-1024",
+      "S06-chrome/document-preview-tab",
+      "S06-chrome/document-preflight-tab",
+      "S06-chrome/document-export-tab",
+      "S06-chrome/document-left-drawer",
+      "S06-chrome/document-right-drawer",
+      "S07-status-1/document",
+      "S07-status-1/document-tone",
+      "D02-banner/status-1",
+      "X02-press/status-1",
+      "S07-status-2/document",
+      "S07-status-2/document-tone",
+      "D02-banner/status-2",
+      "X02-press/status-2",
+      "S07-status-3/document",
+      "S07-status-3/document-tone",
+      "D02-banner/status-3",
+      "X02-press/status-3",
+      "S07-status-4/document",
+      "S07-status-4/document-tone",
+      "D02-banner/status-4",
+      "X02-press/status-4",
+      "S07-status-5/document",
+      "S07-status-5/document-tone",
+      "D02-banner/status-5",
+      "X02-press/status-5",
+      "S07-status-6/document",
+      "S07-status-6/document-tone",
+      "D02-banner/status-6",
+      "X02-press/status-6",
+      "R01-F03/gutter",
+      "R01-F06/document",
+      "R01-F12/document-title-mobile",
+      "R01-F12/document-title-desktop",
+      "R01-F12/document-title-wcag",
+      "R01-F15/format",
+      "R01-F15/section-groups",
+      "R01-F15/insert-table",
+      "R01-O01/canvas-width",
+      "R01-O03/skip",
+      "R01-O03/rhythm",
+      "R01-O03/drawer",
+      "R01-O05/editor-header",
+      "R01-O06/doc-editor",
+      "R01-O07/section-checks-import",
+      "R01-O07/shortcut",
+      "S01-skip/document-visible",
+      "S01-skip/document-activate",
+      "S07-primitives/document-confirm-cancel",
+      "S07-primitives/document-confirm-confirm",
+      "D01-sections/distribution",
+      "D01-sections/revision",
+      "D01-sections/contents",
+      "D01-sections/back",
+      "S01-route/doc",
+      "INV:src/components/DocumentEditor.tsx/skip-to-writing-surface-l742c7-document-skip-to-writing-surface",
+      "INV:src/components/DocumentEditor.tsx/section-title-input-l904c15-document-section-title-input",
+      "R01-F12/document-title-mobile/document-l904c15-target",
+      "R01-F12/document-title-desktop/document-l904c15-target",
+      "R01-F12/document-title-wcag/document-l904c15-target",
+      "INV:src/hooks/useCompactViewport.ts/runtime",
+      "INV:src/hooks/useDocumentAssets.ts/runtime",
+      "S08-contrast/dark-focus",
+      "D01-sections/fixed",
+      "D01-sections/add-chapter",
+      "D01-sections/add-appendix",
+      "D01-sections/duplicate",
+      "D01-sections/move",
+      "D01-sections/delete",
+      "C01-storage/reload-document",
+      "C02-import/markdown-body",
+      "R01-O07/palette-import",
+      "INV:src/components/CommandPaletteDialog.tsx/runtime-reachability",
+      "INV:src/components/DocumentSectionChecks.tsx/runtime-reachability"
+    ]
+  },
+  {
+    "op": "test",
+    "path": "/inventory/133/id",
+    "value": "file:src/components/PresentationEditor.tsx"
+  },
+  {
+    "op": "test",
+    "path": "/inventory/133/rowIds",
+    "value": [
+      "INV:src/components/PresentationEditor.tsx",
+      "S01-skip",
+      "S07-labels",
+      "P01-slide-order",
+      "P02-overflow",
+      "X01-rule/deck-headline-panel",
+      "X01-rule/deck-lines-panel",
+      "X01-rule/deck-attribution-panel",
+      "X01-rule/deck-fit-panel",
+      "X01-rule/deck-gate",
+      "S06-chrome/deck-left-1023",
+      "S06-chrome/deck-right-1023",
+      "S06-chrome/deck-left-1024",
+      "S06-chrome/deck-right-1024",
+      "S06-chrome/deck-preview-tab",
+      "S06-chrome/deck-preflight-tab",
+      "S06-chrome/deck-export-tab",
+      "S06-chrome/deck-left-drawer",
+      "S06-chrome/deck-right-drawer",
+      "P02-layout-1/content",
+      "P02-layout-1/dense",
+      "P02-layout-1/print",
+      "P02-layout-2/content",
+      "P02-layout-2/dense",
+      "P02-layout-2/print",
+      "P02-layout-3/content",
+      "P02-layout-3/dense",
+      "P02-layout-3/print",
+      "P02-layout-4/content",
+      "P02-layout-4/dense",
+      "P02-layout-4/print",
+      "P02-layout-5/content",
+      "P02-layout-5/dense",
+      "P02-layout-5/print",
+      "P02-layout-6/content",
+      "P02-layout-6/dense",
+      "P02-layout-6/print",
+      "P02-layout-7/content",
+      "P02-layout-7/dense",
+      "P02-layout-7/print",
+      "S07-status-1/deck",
+      "S07-status-1/deck-tone",
+      "S07-status-2/deck",
+      "S07-status-2/deck-tone",
+      "S07-status-3/deck",
+      "S07-status-3/deck-tone",
+      "S07-status-4/deck",
+      "S07-status-4/deck-tone",
+      "S07-status-5/deck",
+      "S07-status-5/deck-tone",
+      "S07-status-6/deck",
+      "S07-status-6/deck-tone",
+      "R01-F06/deck",
+      "R01-F07/deck-previous",
+      "R01-F07/deck-next",
+      "R01-F07/deck-counter",
+      "R01-F10/label-title",
+      "R01-F10/label-identifier",
+      "R01-F10/label-owner",
+      "R01-F10/label-version",
+      "R01-F10/label-date",
+      "R01-F10/label-attribution",
+      "R01-F10/label-body",
+      "R01-F10/label-notes",
+      "R01-F12/deck-preview-toggle-mobile",
+      "R01-F12/deck-preview-toggle-desktop",
+      "R01-F12/deck-preview-toggle-wcag",
+      "R01-F12/deck-navigation-mobile",
+      "R01-F12/deck-navigation-desktop",
+      "R01-F12/deck-navigation-wcag",
+      "R01-F12/deck-title-mobile",
+      "R01-F12/deck-title-desktop",
+      "R01-F12/deck-title-wcag",
+      "R01-F14/shadow",
+      "R01-F15/format",
+      "R01-O01/canvas-width",
+      "R01-O02/deck-mode",
+      "R01-O02/zoom",
+      "R01-O03/skip",
+      "R01-O03/rhythm",
+      "R01-O03/label",
+      "R01-O03/input-radius",
+      "R01-O03/input-border",
+      "R01-O03/input-fill",
+      "R01-O03/drawer",
+      "R01-O05/editor-header",
+      "R01-O05/deck-heading",
+      "R01-O05/deck-close",
+      "R01-O06/deck-preview",
+      "R01-O06/deck-editor",
+      "R01-O07/shortcut",
+      "S01-skip/deck-visible",
+      "S01-skip/deck-activate",
+      "S07-primitives/deck-status-open",
+      "S07-primitives/deck-status-select",
+      "S07-primitives/deck-status-escape",
+      "S07-primitives/deck-layout-open",
+      "S07-primitives/deck-layout-select",
+      "S07-primitives/deck-layout-escape",
+      "S07-primitives/deck-confirm-cancel",
+      "S07-primitives/deck-confirm-confirm",
+      "P01-slide-order/add",
+      "P01-slide-order/reorder",
+      "P01-slide-order/delete",
+      "P02-layout-1/display-font",
+      "P02-layout-1/body-font",
+      "P02-layout-1/body-size",
+      "P02-layout-2/display-font",
+      "P02-layout-2/body-font",
+      "P02-layout-2/body-size",
+      "P02-layout-3/display-font",
+      "P02-layout-3/body-font",
+      "P02-layout-3/body-size",
+      "P02-layout-4/display-font",
+      "P02-layout-4/body-font",
+      "P02-layout-4/body-size",
+      "P02-layout-5/display-font",
+      "P02-layout-5/body-font",
+      "P02-layout-5/body-size",
+      "P02-layout-6/display-font",
+      "P02-layout-6/body-font",
+      "P02-layout-6/body-size",
+      "P02-layout-7/display-font",
+      "P02-layout-7/body-font",
+      "P02-layout-7/body-size",
+      "S01-route/deck",
+      "INV:src/components/PresentationEditor.tsx/deck-meta-title-l656c17-deck-deck-meta-title",
+      "INV:src/components/PresentationEditor.tsx/deck-meta-code-l668c17-deck-deck-meta-code",
+      "INV:src/components/PresentationEditor.tsx/deck-meta-owner-l692c17-deck-deck-meta-owner",
+      "INV:src/components/PresentationEditor.tsx/deck-meta-version-l704c17-deck-deck-meta-version",
+      "INV:src/components/PresentationEditor.tsx/deck-meta-date-l716c17-deck-deck-meta-date",
+      "INV:src/components/PresentationEditor.tsx/headline-l739c13-deck-headline",
+      "INV:src/components/PresentationEditor.tsx/slide-footer-note-l785c17-deck-slide-footer-note",
+      "INV:src/components/PresentationEditor.tsx/slide-body-input-l808c15-deck-slide-body-input",
+      "INV:src/components/PresentationEditor.tsx/slide-speaker-notes-l830c15-deck-slide-speaker-notes",
+      "INV:src/components/PresentationEditor.tsx/next-slide-l897c21-deck-next-slide",
+      "INV:src/components/PresentationEditor.tsx/btn-deck-preview-mode-mode-l923c23-deck-btn-deck-preview-mode-single",
+      "INV:src/components/PresentationEditor.tsx/btn-deck-preview-mode-mode-l923c23-deck-btn-deck-preview-mode-scroll",
+      "INV:src/components/PresentationEditor.tsx/btn-deck-preview-mode-mode-l923c23-deck-btn-deck-preview-mode-grid",
+      "INV:src/components/PresentationEditor.tsx/btn-deck-preview-zoom-toggle-l941c17-deck-btn-deck-preview-zoom-toggle",
+      "INV:src/components/PresentationEditor.tsx/deck-preview-viewport-l966c15-deck-deck-preview-viewport",
+      "INV:src/components/PresentationEditor.tsx/setdeck-prev-prev-activeslideid-slide-id-l986c23-deck-dck-004-opening-dck-004-v0-9-0-q4-st",
+      "INV:src/components/PresentationEditor.tsx/setdeck-prev-prev-activeslideid-slide-id-l986c23-deck-dck-004-metric-grid-preflight-compli",
+      "INV:src/components/PresentationEditor.tsx/setdeck-prev-prev-activeslideid-slide-id-l986c23-deck-dck-004-process-timeline-q1-rollout-",
+      "R01-F12/deck-preview-toggle-mobile/deck-l923c23-btn-deck-preview-mode-single",
+      "R01-F12/deck-preview-toggle-mobile/deck-l923c23-btn-deck-preview-mode-scroll",
+      "R01-F12/deck-preview-toggle-mobile/deck-l923c23-btn-deck-preview-mode-grid",
+      "R01-F12/deck-preview-toggle-desktop/deck-l923c23-btn-deck-preview-mode-single",
+      "R01-F12/deck-preview-toggle-desktop/deck-l923c23-btn-deck-preview-mode-scroll",
+      "R01-F12/deck-preview-toggle-desktop/deck-l923c23-btn-deck-preview-mode-grid",
+      "R01-F12/deck-preview-toggle-wcag/deck-l923c23-btn-deck-preview-mode-single",
+      "R01-F12/deck-preview-toggle-wcag/deck-l923c23-btn-deck-preview-mode-scroll",
+      "R01-F12/deck-preview-toggle-wcag/deck-l923c23-btn-deck-preview-mode-grid",
+      "R01-F12/deck-navigation-mobile/deck-l876c21-target",
+      "R01-F12/deck-navigation-mobile/deck-l897c21-target",
+      "R01-F12/deck-navigation-mobile/deck-l941c17-target",
+      "R01-F12/deck-navigation-desktop/deck-l876c21-target",
+      "R01-F12/deck-navigation-desktop/deck-l897c21-target",
+      "R01-F12/deck-navigation-desktop/deck-l941c17-target",
+      "R01-F12/deck-navigation-wcag/deck-l876c21-target",
+      "R01-F12/deck-navigation-wcag/deck-l897c21-target",
+      "R01-F12/deck-navigation-wcag/deck-l941c17-target",
+      "R01-F12/deck-title-mobile/deck-l739c13-target",
+      "R01-F12/deck-title-desktop/deck-l739c13-target",
+      "R01-F12/deck-title-wcag/deck-l739c13-target",
+      "R01-F14/shadow/workbenchsidebar-tsx-l539c5-shadow-0-12px-32px-rgba-15-23-42-0-18",
+      "R01-F14/arbitrary/presentationeditor-tsx-l913c17-p-2px",
+      "R01-F14/radius/presentationeditor-tsx-l913c17-rounded-sm",
+      "R01-F14/arbitrary/presentationeditor-tsx-l923c23-py-3px",
+      "R01-F14/radius/presentationeditor-tsx-l923c23-rounded-sm",
+      "R01-F14/radius/presentationeditor-tsx-l941c17-rounded-sm",
+      "R01-F14/shadow/compactselectmenu-tsx-l194c9-shadow-popover",
+      "R01-F14/shadow/workbenchrightsidebar-tsx-l285c5-shadow-12px-0-32px-rgba-15-23-42-0-18",
+      "R01-F14/shadow/documenteditoroptions-tsx-l98c15-shadow-xs",
+      "R01-F14/shadow/documenteditoroptions-tsx-l120c19-shadow-xs",
+      "R01-F14/shadow/documenteditoroptions-tsx-l141c19-shadow-xs",
+      "R01-F14/shadow/workspacepreviewrail-tsx-l326c13-shadow-0-8px-24px-rgba-15-23-42-0-10",
+      "R01-F14/shadow/workspacepreviewrail-tsx-l368c13-shadow-0-8px-24px-rgba-15-23-42-0-10",
+      "R01-F14/shadow/documentexportpanel-tsx-l710c17-shadow-md",
+      "R01-F14/shadow/css-pw-lp-705",
+      "R01-F14/shadow/css-pw-lp-731",
+      "R01-F14/shadow/css-pw-lp-809",
+      "R01-F14/shadow/css-pw-lp-820",
+      "R01-F14/shadow/css-pw-lp-field-821",
+      "R01-F14/shadow/css-pw-lp-field-826",
+      "R01-F14/shadow/css-pw-lp-field-851",
+      "R01-F14/shadow/css-pw-lp-field-860",
+      "R01-F14/shadow/css-pw-lp-field-866",
+      "INV:src/hooks/useCompactViewport.ts/runtime",
+      "S07-focus/deck-status",
+      "S07-labels/cov-title",
+      "S07-labels/cov-subtitle",
+      "S07-labels/cov-id",
+      "S07-labels/cov-version",
+      "S07-labels/cov-category",
+      "S07-labels/cov-date",
+      "S07-labels/cov-next-review",
+      "S07-labels/cov-owner",
+      "S07-labels/cov-approver",
+      "S07-labels/cov-classification",
+      "S07-labels/cov-waiver-id",
+      "S07-labels/cov-waiver-expiry",
+      "S07-labels/cov-status-trigger",
+      "S07-labels/cov-waiver",
+      "S07-labels/recipient-name",
+      "S07-labels/recipient-role",
+      "S07-labels/recipient-org",
+      "S07-labels/revision-version",
+      "S07-labels/revision-date",
+      "S07-labels/revision-type",
+      "S07-labels/revision-change",
+      "S07-labels/revision-approver",
+      "S07-labels/contents",
+      "S07-labels/figures",
+      "S07-labels/table",
+      "S07-labels/back-notice",
+      "S07-labels/back-colophon",
+      "S07-labels/deck-status",
+      "S07-labels/deck-layout",
+      "P01-slide-order/duplicate",
+      "P01-slide-order/move-command",
+      "P01-slide-order/delete-selection",
+      "P02-overflow/scroll",
+      "P02-overflow/grid",
+      "C01-storage/reload-deck",
+      "R01-F14/shadow/launchpad-create-shadow"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/inventory/133/rowIds",
+    "value": [
+      "INV:src/components/PresentationEditor.tsx",
+      "S01-skip",
+      "S07-labels",
+      "P01-slide-order",
+      "P02-overflow",
+      "X01-rule/deck-headline-panel",
+      "X01-rule/deck-lines-panel",
+      "X01-rule/deck-attribution-panel",
+      "X01-rule/deck-fit-panel",
+      "X01-rule/deck-gate",
+      "S06-chrome/deck-left-1023",
+      "S06-chrome/deck-right-1023",
+      "S06-chrome/deck-left-1024",
+      "S06-chrome/deck-right-1024",
+      "S06-chrome/deck-preview-tab",
+      "S06-chrome/deck-preflight-tab",
+      "S06-chrome/deck-export-tab",
+      "S06-chrome/deck-left-drawer",
+      "S06-chrome/deck-right-drawer",
+      "P02-layout-1/content",
+      "P02-layout-1/dense",
+      "P02-layout-1/print",
+      "P02-layout-2/content",
+      "P02-layout-2/dense",
+      "P02-layout-2/print",
+      "P02-layout-3/content",
+      "P02-layout-3/dense",
+      "P02-layout-3/print",
+      "P02-layout-4/content",
+      "P02-layout-4/dense",
+      "P02-layout-4/print",
+      "P02-layout-5/content",
+      "P02-layout-5/dense",
+      "P02-layout-5/print",
+      "P02-layout-6/content",
+      "P02-layout-6/dense",
+      "P02-layout-6/print",
+      "P02-layout-7/content",
+      "P02-layout-7/dense",
+      "P02-layout-7/print",
+      "S07-status-1/deck",
+      "S07-status-1/deck-tone",
+      "S07-status-2/deck",
+      "S07-status-2/deck-tone",
+      "S07-status-3/deck",
+      "S07-status-3/deck-tone",
+      "S07-status-4/deck",
+      "S07-status-4/deck-tone",
+      "S07-status-5/deck",
+      "S07-status-5/deck-tone",
+      "S07-status-6/deck",
+      "S07-status-6/deck-tone",
+      "R01-F06/deck",
+      "R01-F07/deck-previous",
+      "R01-F07/deck-next",
+      "R01-F07/deck-counter",
+      "R01-F10/label-title",
+      "R01-F10/label-identifier",
+      "R01-F10/label-owner",
+      "R01-F10/label-version",
+      "R01-F10/label-date",
+      "R01-F10/label-attribution",
+      "R01-F10/label-body",
+      "R01-F10/label-notes",
+      "R01-F12/deck-preview-toggle-mobile",
+      "R01-F12/deck-preview-toggle-desktop",
+      "R01-F12/deck-preview-toggle-wcag",
+      "R01-F12/deck-navigation-mobile",
+      "R01-F12/deck-navigation-desktop",
+      "R01-F12/deck-navigation-wcag",
+      "R01-F12/deck-title-mobile",
+      "R01-F12/deck-title-desktop",
+      "R01-F12/deck-title-wcag",
+      "R01-F14/shadow",
+      "R01-F15/format",
+      "R01-O01/canvas-width",
+      "R01-O02/deck-mode",
+      "R01-O02/zoom",
+      "R01-O03/skip",
+      "R01-O03/rhythm",
+      "R01-O03/label",
+      "R01-O03/input-radius",
+      "R01-O03/input-border",
+      "R01-O03/input-fill",
+      "R01-O03/drawer",
+      "R01-O05/editor-header",
+      "R01-O05/deck-heading",
+      "R01-O05/deck-close",
+      "R01-O06/deck-preview",
+      "R01-O06/deck-editor",
+      "R01-O07/shortcut",
+      "S01-skip/deck-visible",
+      "S01-skip/deck-activate",
+      "S07-primitives/deck-status-open",
+      "S07-primitives/deck-status-select",
+      "S07-primitives/deck-status-escape",
+      "S07-primitives/deck-layout-open",
+      "S07-primitives/deck-layout-select",
+      "S07-primitives/deck-layout-escape",
+      "S07-primitives/deck-confirm-cancel",
+      "S07-primitives/deck-confirm-confirm",
+      "P01-slide-order/add",
+      "P01-slide-order/reorder",
+      "P01-slide-order/delete",
+      "P02-layout-1/display-font",
+      "P02-layout-1/body-font",
+      "P02-layout-1/body-size",
+      "P02-layout-2/display-font",
+      "P02-layout-2/body-font",
+      "P02-layout-2/body-size",
+      "P02-layout-3/display-font",
+      "P02-layout-3/body-font",
+      "P02-layout-3/body-size",
+      "P02-layout-4/display-font",
+      "P02-layout-4/body-font",
+      "P02-layout-4/body-size",
+      "P02-layout-5/display-font",
+      "P02-layout-5/body-font",
+      "P02-layout-5/body-size",
+      "P02-layout-6/display-font",
+      "P02-layout-6/body-font",
+      "P02-layout-6/body-size",
+      "P02-layout-7/display-font",
+      "P02-layout-7/body-font",
+      "P02-layout-7/body-size",
+      "S01-route/deck",
+      "INV:src/components/PresentationEditor.tsx/deck-meta-title-l656c17-deck-deck-meta-title",
+      "INV:src/components/PresentationEditor.tsx/deck-meta-code-l668c17-deck-deck-meta-code",
+      "INV:src/components/PresentationEditor.tsx/deck-meta-owner-l692c17-deck-deck-meta-owner",
+      "INV:src/components/PresentationEditor.tsx/deck-meta-version-l704c17-deck-deck-meta-version",
+      "INV:src/components/PresentationEditor.tsx/deck-meta-date-l716c17-deck-deck-meta-date",
+      "INV:src/components/PresentationEditor.tsx/headline-l739c13-deck-headline",
+      "INV:src/components/PresentationEditor.tsx/slide-footer-note-l785c17-deck-slide-footer-note",
+      "INV:src/components/PresentationEditor.tsx/slide-body-input-l808c15-deck-slide-body-input",
+      "INV:src/components/PresentationEditor.tsx/slide-speaker-notes-l830c15-deck-slide-speaker-notes",
+      "INV:src/components/PresentationEditor.tsx/next-slide-l897c21-deck-next-slide",
+      "INV:src/components/PresentationEditor.tsx/btn-deck-preview-mode-mode-l923c23-deck-btn-deck-preview-mode-single",
+      "INV:src/components/PresentationEditor.tsx/btn-deck-preview-mode-mode-l923c23-deck-btn-deck-preview-mode-scroll",
+      "INV:src/components/PresentationEditor.tsx/btn-deck-preview-mode-mode-l923c23-deck-btn-deck-preview-mode-grid",
+      "INV:src/components/PresentationEditor.tsx/btn-deck-preview-zoom-toggle-l941c17-deck-btn-deck-preview-zoom-toggle",
+      "INV:src/components/PresentationEditor.tsx/deck-preview-viewport-l966c15-deck-deck-preview-viewport",
+      "INV:src/components/PresentationEditor.tsx/setdeck-prev-prev-activeslideid-slide-id-l986c23-deck-dck-004-opening-dck-004-v0-9-0-q4-st",
+      "INV:src/components/PresentationEditor.tsx/setdeck-prev-prev-activeslideid-slide-id-l986c23-deck-dck-004-metric-grid-preflight-compli",
+      "INV:src/components/PresentationEditor.tsx/setdeck-prev-prev-activeslideid-slide-id-l986c23-deck-dck-004-process-timeline-q1-rollout-",
+      "R01-F12/deck-preview-toggle-mobile/deck-l923c23-btn-deck-preview-mode-single",
+      "R01-F12/deck-preview-toggle-mobile/deck-l923c23-btn-deck-preview-mode-scroll",
+      "R01-F12/deck-preview-toggle-mobile/deck-l923c23-btn-deck-preview-mode-grid",
+      "R01-F12/deck-preview-toggle-desktop/deck-l923c23-btn-deck-preview-mode-single",
+      "R01-F12/deck-preview-toggle-desktop/deck-l923c23-btn-deck-preview-mode-scroll",
+      "R01-F12/deck-preview-toggle-desktop/deck-l923c23-btn-deck-preview-mode-grid",
+      "R01-F12/deck-preview-toggle-wcag/deck-l923c23-btn-deck-preview-mode-single",
+      "R01-F12/deck-preview-toggle-wcag/deck-l923c23-btn-deck-preview-mode-scroll",
+      "R01-F12/deck-preview-toggle-wcag/deck-l923c23-btn-deck-preview-mode-grid",
+      "R01-F12/deck-navigation-mobile/deck-l876c21-target",
+      "R01-F12/deck-navigation-mobile/deck-l897c21-target",
+      "R01-F12/deck-navigation-mobile/deck-l941c17-target",
+      "R01-F12/deck-navigation-desktop/deck-l876c21-target",
+      "R01-F12/deck-navigation-desktop/deck-l897c21-target",
+      "R01-F12/deck-navigation-desktop/deck-l941c17-target",
+      "R01-F12/deck-navigation-wcag/deck-l876c21-target",
+      "R01-F12/deck-navigation-wcag/deck-l897c21-target",
+      "R01-F12/deck-navigation-wcag/deck-l941c17-target",
+      "R01-F12/deck-title-mobile/deck-l739c13-target",
+      "R01-F12/deck-title-desktop/deck-l739c13-target",
+      "R01-F12/deck-title-wcag/deck-l739c13-target",
+      "R01-F14/shadow/workbenchsidebar-tsx-l539c5-shadow-0-12px-32px-rgba-15-23-42-0-18",
+      "R01-F14/arbitrary/presentationeditor-tsx-l913c17-p-2px",
+      "R01-F14/radius/presentationeditor-tsx-l913c17-rounded-sm",
+      "R01-F14/arbitrary/presentationeditor-tsx-l923c23-py-3px",
+      "R01-F14/radius/presentationeditor-tsx-l923c23-rounded-sm",
+      "R01-F14/radius/presentationeditor-tsx-l941c17-rounded-sm",
+      "R01-F14/shadow/compactselectmenu-tsx-l194c9-shadow-popover",
+      "R01-F14/shadow/workbenchrightsidebar-tsx-l285c5-shadow-12px-0-32px-rgba-15-23-42-0-18",
+      "R01-F14/shadow/documenteditoroptions-tsx-l98c15-shadow-xs",
+      "R01-F14/shadow/documenteditoroptions-tsx-l120c19-shadow-xs",
+      "R01-F14/shadow/documenteditoroptions-tsx-l141c19-shadow-xs",
+      "R01-F14/shadow/workspacepreviewrail-tsx-l326c13-shadow-0-8px-24px-rgba-15-23-42-0-10",
+      "R01-F14/shadow/workspacepreviewrail-tsx-l368c13-shadow-0-8px-24px-rgba-15-23-42-0-10",
+      "R01-F14/shadow/documentexportpanel-tsx-l710c17-shadow-md",
+      "R01-F14/shadow/css-pw-lp-705",
+      "R01-F14/shadow/css-pw-lp-731",
+      "R01-F14/shadow/css-pw-lp-809",
+      "R01-F14/shadow/css-pw-lp-820",
+      "R01-F14/shadow/css-pw-lp-field-821",
+      "R01-F14/shadow/css-pw-lp-field-826",
+      "R01-F14/shadow/css-pw-lp-field-851",
+      "R01-F14/shadow/css-pw-lp-field-860",
+      "R01-F14/shadow/css-pw-lp-field-866",
+      "INV:src/hooks/useCompactViewport.ts/runtime",
+      "S07-focus/deck-status",
+      "S07-labels/cov-title",
+      "S07-labels/cov-subtitle",
+      "S07-labels/cov-id",
+      "S07-labels/cov-version",
+      "S07-labels/cov-category",
+      "S07-labels/cov-date",
+      "S07-labels/cov-next-review",
+      "S07-labels/cov-owner",
+      "S07-labels/cov-approver",
+      "S07-labels/cov-classification",
+      "S07-labels/cov-waiver-id",
+      "S07-labels/cov-waiver-expiry",
+      "S07-labels/cov-status-trigger",
+      "S07-labels/cov-waiver",
+      "S07-labels/recipient-name",
+      "S07-labels/recipient-role",
+      "S07-labels/recipient-org",
+      "S07-labels/revision-version",
+      "S07-labels/revision-date",
+      "S07-labels/revision-type",
+      "S07-labels/revision-change",
+      "S07-labels/revision-approver",
+      "S07-labels/contents",
+      "S07-labels/figures",
+      "S07-labels/table",
+      "S07-labels/back-notice",
+      "S07-labels/back-colophon",
+      "S07-labels/deck-status",
+      "S07-labels/deck-layout",
+      "P01-slide-order/duplicate",
+      "P01-slide-order/move-command",
+      "P01-slide-order/delete-selection",
+      "P02-overflow/scroll",
+      "P02-overflow/grid",
+      "C01-storage/reload-deck",
+      "R01-F14/shadow/launchpad-create-shadow",
+      "R01-O07/palette-import",
+      "INV:src/components/CommandPaletteDialog.tsx/runtime-reachability"
+    ]
+  },
+  {
+    "op": "test",
+    "path": "/inventory/140/id",
+    "value": "file:src/components/WorkbenchPreflightPanel.tsx"
+  },
+  {
+    "op": "test",
+    "path": "/inventory/140/rowIds",
+    "value": [
+      "INV:src/components/WorkbenchPreflightPanel.tsx",
+      "X01-rule",
+      "X01-rule/cover-fit-title-panel",
+      "X01-rule/cover-fit-panel-panel",
+      "X01-rule/page-overflow-panel",
+      "X01-rule/title-panel",
+      "X01-rule/identifier-panel",
+      "X01-rule/version-panel",
+      "X01-rule/status-panel",
+      "X01-rule/approved-version-panel",
+      "X01-rule/category-panel",
+      "X01-rule/issue-date-panel",
+      "X01-rule/review-date-panel",
+      "X01-rule/review-order-panel",
+      "X01-rule/classification-panel",
+      "X01-rule/owner-panel",
+      "X01-rule/approver-panel",
+      "X01-rule/empty-chapter-panel",
+      "X01-rule/recipient-field-panel",
+      "X01-rule/missing-revision-panel",
+      "X01-rule/revision-field-panel",
+      "X01-rule/revision-version-panel",
+      "X01-rule/revision-top-version-panel",
+      "X01-rule/revision-date-panel",
+      "X01-rule/revision-type-panel",
+      "X01-rule/table-source-panel",
+      "X01-rule/table-portrait-panel",
+      "X01-rule/table-landscape-panel",
+      "X01-rule/chapter-h1-panel",
+      "X01-rule/summary-position-panel",
+      "X01-rule/table-empty-header-panel",
+      "X01-rule/table-empty-cell-panel",
+      "X01-rule/figure-count-panel",
+      "X01-rule/figure-alt-panel",
+      "X01-rule/figure-missing-panel",
+      "X01-rule/figure-remote-panel",
+      "X01-rule/figure-format-panel",
+      "X01-rule/figure-uri-panel",
+      "X01-rule/figure-svg-panel",
+      "X01-rule/footnote-panel",
+      "X01-rule/xref-missing-panel",
+      "X01-rule/xref-duplicate-panel",
+      "X01-rule/xref-reserved-panel",
+      "X01-rule/signoff-panel",
+      "X01-rule/deck-headline-panel",
+      "X01-rule/deck-lines-panel",
+      "X01-rule/deck-attribution-panel",
+      "X01-rule/deck-fit-panel",
+      "X01-rule/waiver-id-panel",
+      "X01-rule/waiver-date-panel",
+      "X01-rule/waiver-expired-panel",
+      "X01-rule/length-title-panel",
+      "X01-rule/length-subtitle-panel",
+      "X01-rule/length-id-panel",
+      "X01-rule/length-version-panel",
+      "X01-rule/length-category-panel",
+      "X01-rule/length-date-panel",
+      "X01-rule/length-next-review-panel",
+      "X01-rule/length-owner-panel",
+      "X01-rule/length-approver-panel",
+      "X01-rule/length-classification-panel",
+      "X01-rule/length-waiver-id-panel",
+      "X01-rule/length-waiver-expiry-panel",
+      "X01-rule/table-source-quick-fix",
+      "X01-rule/chapter-h1-quick-fix",
+      "X01-rule/figure-svg-quick-fix",
+      "R01-F01/padding",
+      "R01-F12/fix-mobile",
+      "R01-F12/fix-desktop",
+      "R01-F12/fix-wcag",
+      "R01-F15/open-export",
+      "R01-O03/fix",
+      "INV:src/components/WorkbenchPreflightPanel.tsx/entry-onfix-l74c13-document-deck-source",
+      "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-document-open-export",
+      "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-deck-open-export",
+      "R01-F12/fix-mobile/document-l74c13-source",
+      "R01-F12/fix-mobile/deck-l74c13-source",
+      "R01-F12/fix-desktop/document-l74c13-source",
+      "R01-F12/fix-desktop/deck-l74c13-source",
+      "R01-F12/fix-wcag/document-l74c13-source",
+      "R01-F12/fix-wcag/deck-l74c13-source",
+      "R01-F14/half-step/workbenchpreflightpanel-tsx-l53c9-px-1-5",
+      "R01-F14/half-step/workbenchpreflightpanel-tsx-l53c9-py-0-5",
+      "R01-F14/half-step/workbenchpreflightpanel-tsx-l64c13-gap-0-5",
+      "R01-F14/half-step/workbenchpreflightpanel-tsx-l101c13-mt-0-5",
+      "R01-F14/half-step/workbenchpreflightpanel-tsx-l102c13-gap-0-5"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/inventory/140/rowIds",
+    "value": [
+      "INV:src/components/WorkbenchPreflightPanel.tsx",
+      "X01-rule",
+      "X01-rule/cover-fit-title-panel",
+      "X01-rule/cover-fit-panel-panel",
+      "X01-rule/page-overflow-panel",
+      "X01-rule/title-panel",
+      "X01-rule/identifier-panel",
+      "X01-rule/version-panel",
+      "X01-rule/status-panel",
+      "X01-rule/approved-version-panel",
+      "X01-rule/category-panel",
+      "X01-rule/issue-date-panel",
+      "X01-rule/review-date-panel",
+      "X01-rule/review-order-panel",
+      "X01-rule/classification-panel",
+      "X01-rule/owner-panel",
+      "X01-rule/approver-panel",
+      "X01-rule/empty-chapter-panel",
+      "X01-rule/recipient-field-panel",
+      "X01-rule/missing-revision-panel",
+      "X01-rule/revision-field-panel",
+      "X01-rule/revision-version-panel",
+      "X01-rule/revision-top-version-panel",
+      "X01-rule/revision-date-panel",
+      "X01-rule/revision-type-panel",
+      "X01-rule/table-source-panel",
+      "X01-rule/table-portrait-panel",
+      "X01-rule/table-landscape-panel",
+      "X01-rule/chapter-h1-panel",
+      "X01-rule/summary-position-panel",
+      "X01-rule/table-empty-header-panel",
+      "X01-rule/table-empty-cell-panel",
+      "X01-rule/figure-count-panel",
+      "X01-rule/figure-alt-panel",
+      "X01-rule/figure-missing-panel",
+      "X01-rule/figure-remote-panel",
+      "X01-rule/figure-format-panel",
+      "X01-rule/figure-uri-panel",
+      "X01-rule/figure-svg-panel",
+      "X01-rule/footnote-panel",
+      "X01-rule/xref-missing-panel",
+      "X01-rule/xref-duplicate-panel",
+      "X01-rule/xref-reserved-panel",
+      "X01-rule/signoff-panel",
+      "X01-rule/deck-headline-panel",
+      "X01-rule/deck-lines-panel",
+      "X01-rule/deck-attribution-panel",
+      "X01-rule/deck-fit-panel",
+      "X01-rule/waiver-id-panel",
+      "X01-rule/waiver-date-panel",
+      "X01-rule/waiver-expired-panel",
+      "X01-rule/length-title-panel",
+      "X01-rule/length-subtitle-panel",
+      "X01-rule/length-id-panel",
+      "X01-rule/length-version-panel",
+      "X01-rule/length-category-panel",
+      "X01-rule/length-date-panel",
+      "X01-rule/length-next-review-panel",
+      "X01-rule/length-owner-panel",
+      "X01-rule/length-approver-panel",
+      "X01-rule/length-classification-panel",
+      "X01-rule/length-waiver-id-panel",
+      "X01-rule/length-waiver-expiry-panel",
+      "X01-rule/table-source-quick-fix",
+      "X01-rule/chapter-h1-quick-fix",
+      "X01-rule/figure-svg-quick-fix",
+      "R01-F01/padding",
+      "R01-F12/fix-mobile",
+      "R01-F12/fix-desktop",
+      "R01-F12/fix-wcag",
+      "R01-F15/open-export",
+      "R01-O03/fix",
+      "INV:src/components/WorkbenchPreflightPanel.tsx/entry-onfix-l74c13-document-deck-source",
+      "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-document-open-export",
+      "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-deck-open-export",
+      "R01-F12/fix-mobile/document-l74c13-source",
+      "R01-F12/fix-mobile/deck-l74c13-source",
+      "R01-F12/fix-desktop/document-l74c13-source",
+      "R01-F12/fix-desktop/deck-l74c13-source",
+      "R01-F12/fix-wcag/document-l74c13-source",
+      "R01-F12/fix-wcag/deck-l74c13-source",
+      "R01-F14/half-step/workbenchpreflightpanel-tsx-l53c9-px-1-5",
+      "R01-F14/half-step/workbenchpreflightpanel-tsx-l53c9-py-0-5",
+      "R01-F14/half-step/workbenchpreflightpanel-tsx-l64c13-gap-0-5",
+      "R01-F14/half-step/workbenchpreflightpanel-tsx-l101c13-mt-0-5",
+      "R01-F14/half-step/workbenchpreflightpanel-tsx-l102c13-gap-0-5",
+      "R01-O07/section-checks-import",
+      "INV:src/components/DocumentSectionChecks.tsx/runtime-reachability"
+    ]
+  },
+  {
+    "op": "test",
+    "path": "/inventory/142/id",
+    "value": "file:src/components/WorkbenchSidebar.tsx"
+  },
+  {
+    "op": "test",
+    "path": "/inventory/142/rowIds",
+    "value": [
+      "INV:src/components/WorkbenchSidebar.tsx",
+      "S02-new",
+      "S06-chrome",
+      "S07-primitives",
+      "S07-focus",
+      "S06-chrome/document-left-1023",
+      "S06-chrome/document-right-1023",
+      "S06-chrome/document-left-1024",
+      "S06-chrome/document-right-1024",
+      "S06-chrome/document-left-drawer",
+      "S06-chrome/deck-left-1023",
+      "S06-chrome/deck-right-1023",
+      "S06-chrome/deck-left-1024",
+      "S06-chrome/deck-right-1024",
+      "S06-chrome/deck-left-drawer",
+      "R01-F01/gap",
+      "R01-F01/padding",
+      "R01-F08/folio-overlap",
+      "R01-F11/document-left-width",
+      "R01-F11/document-left-divider",
+      "R01-F11/document-left-footer",
+      "R01-F11/deck-left-width",
+      "R01-F11/deck-left-divider",
+      "R01-F11/deck-left-footer",
+      "R01-F12/search-clear-sidebar-mobile",
+      "R01-F12/search-clear-sidebar-desktop",
+      "R01-F12/search-clear-sidebar-wcag",
+      "R01-F12/back-mobile",
+      "R01-F12/back-desktop",
+      "R01-F12/back-wcag",
+      "R01-F12/left-rail-mobile",
+      "R01-F12/left-rail-desktop",
+      "R01-F12/left-rail-wcag",
+      "R01-F12/create-mobile",
+      "R01-F12/create-desktop",
+      "R01-F12/create-wcag",
+      "R01-F12/folio-actions-mobile",
+      "R01-F12/folio-actions-desktop",
+      "R01-F12/folio-actions-wcag",
+      "R01-F14/arbitrary",
+      "R01-F15/shortcut",
+      "R01-F15/format",
+      "R01-F15/clauses",
+      "R01-O02/brand",
+      "R01-O02/search",
+      "R01-O05/left-tooltip",
+      "R01-O05/brand-search",
+      "R01-O06/sidebar",
+      "R01-O07/palette-import",
+      "R01-O07/shortcut",
+      "R01-F13/WorkbenchSidebar",
+      "INV:src/components/WorkbenchSidebar.tsx/search-workspace-k-l454c9-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/kind-document-document-properties-deck-p-l470c7-document-document-properties",
+      "INV:src/components/WorkbenchSidebar.tsx/kind-document-document-properties-deck-p-l470c7-deck-deck-properties",
+      "INV:src/components/WorkbenchSidebar.tsx/kind-document-outlines-slides-l489c7-document-outlines",
+      "INV:src/components/WorkbenchSidebar.tsx/kind-document-outlines-slides-l489c7-deck-slides",
+      "INV:src/components/WorkbenchSidebar.tsx/folio-manager-l504c7-document-folio-manager",
+      "INV:src/components/WorkbenchSidebar.tsx/folio-manager-l504c7-deck-folio-manager",
+      "INV:src/components/WorkbenchSidebar.tsx/figure-manager-l520c9-document-figure-manager",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-brand-logo-l562c13-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-theme-toggle-l584c15-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/kind-document-outline-resizer-deck-left--l616c13-document-outline-resizer",
+      "INV:src/components/WorkbenchSidebar.tsx/kind-document-outline-resizer-deck-left--l616c13-deck-deck-left-resizer",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-brand-home-l650c13-document-btn-brand-home",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-brand-home-l650c13-deck-btn-brand-home",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-theme-toggle-l668c15-document-btn-theme-toggle",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-theme-toggle-l668c15-deck-btn-theme-toggle",
+      "INV:src/components/WorkbenchSidebar.tsx/close-sidebar-l680c17-document-close-sidebar",
+      "INV:src/components/WorkbenchSidebar.tsx/close-sidebar-l680c17-deck-close-sidebar",
+      "INV:src/components/WorkbenchSidebar.tsx/brand-pin-l690c17-document-brand-pin",
+      "INV:src/components/WorkbenchSidebar.tsx/brand-pin-l690c17-deck-brand-pin",
+      "INV:src/components/WorkbenchSidebar.tsx/omnisearch-input-l713c15-document-omnisearch-input",
+      "INV:src/components/WorkbenchSidebar.tsx/omnisearch-input-l713c15-deck-omnisearch-input",
+      "INV:src/components/WorkbenchSidebar.tsx/clear-search-l753c17-document-clear-search",
+      "INV:src/components/WorkbenchSidebar.tsx/clear-search-l753c17-deck-clear-search",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-001-draft-stage-3-folio-1-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-002-draft-stage-3-folio-2-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-003-draft-stage-3-folio-3-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-004-draft-stage-3-folio-4-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-005-draft-stage-3-folio-5-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-006-draft-stage-3-folio-6-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-stage-3-figure-svg-svg-unused-worksp",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-001-draft-stage-3-folio-1-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-002-draft-stage-3-folio-2-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-003-draft-stage-3-folio-3-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-004-draft-stage-3-folio-4-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-005-draft-stage-3-folio-5-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-006-draft-stage-3-folio-6-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/metadata-oneditmetadata-if-state-ispinne-l954c21-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-folios-open-selected-l1016c31-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-folios-duplicate-selected-l1026c29-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-folios-delete-selected-l1036c29-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/clear-l1049c27-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-is-std-001-approved-authoring-govern",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-001-draft-stage-3-folio-1-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-002-draft-stage-3-folio-2-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-003-draft-stage-3-folio-3-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-004-draft-stage-3-folio-4-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-005-draft-stage-3-folio-5-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-006-draft-stage-3-folio-6-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-dck-004-in-review-q4-standards-gover",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-is-std-001-approved-authoring-govern",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-001-draft-stage-3-folio-1-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-002-draft-stage-3-folio-2-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-003-draft-stage-3-folio-3-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-004-draft-stage-3-folio-4-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-005-draft-stage-3-folio-5-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-006-draft-stage-3-folio-6-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-document-actions-for-authoring-governance-gui",
+      "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-document-actions-for-stage-3-folio-1",
+      "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-deck-actions-for-q4-standards-governance-",
+      "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-deck-actions-for-authoring-governance-gui",
+      "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-deck-actions-for-stage-3-folio-1",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-create-folio-sidebar-l1216c21-document-btn-create-folio-sidebar",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-create-folio-sidebar-l1216c21-deck-btn-create-folio-sidebar",
+      "INV:src/components/WorkbenchSidebar.tsx/setnewfoliomenuopen-false-oncreatefolio--l1234c25-document-document",
+      "INV:src/components/WorkbenchSidebar.tsx/setnewfoliomenuopen-false-oncreatefolio--l1234c25-deck-document",
+      "INV:src/components/WorkbenchSidebar.tsx/setnewfoliomenuopen-false-oncreatefolio--l1247c25-document-deck",
+      "INV:src/components/WorkbenchSidebar.tsx/setnewfoliomenuopen-false-oncreatefolio--l1247c25-deck-deck",
+      "R01-F12/search-clear-sidebar-mobile/document-l753c17-target",
+      "R01-F12/search-clear-sidebar-mobile/deck-l753c17-target",
+      "R01-F12/search-clear-sidebar-desktop/document-l753c17-target",
+      "R01-F12/search-clear-sidebar-desktop/deck-l753c17-target",
+      "R01-F12/search-clear-sidebar-wcag/document-l753c17-target",
+      "R01-F12/search-clear-sidebar-wcag/deck-l753c17-target",
+      "R01-F12/back-mobile/document-l650c13-target",
+      "R01-F12/back-mobile/deck-l650c13-target",
+      "R01-F12/back-desktop/document-l650c13-target",
+      "R01-F12/back-desktop/deck-l650c13-target",
+      "R01-F12/back-wcag/document-l650c13-target",
+      "R01-F12/back-wcag/deck-l650c13-target",
+      "R01-F12/left-rail-mobile/document-l470c7-target",
+      "R01-F12/left-rail-mobile/deck-l470c7-target",
+      "R01-F12/left-rail-mobile/document-l489c7-target",
+      "R01-F12/left-rail-mobile/deck-l489c7-target",
+      "R01-F12/left-rail-mobile/document-l504c7-target",
+      "R01-F12/left-rail-mobile/deck-l504c7-target",
+      "R01-F12/left-rail-mobile/document-l520c9-target",
+      "R01-F12/left-rail-mobile/deck-l520c9-source",
+      "R01-F12/left-rail-mobile/document-l584c15-source",
+      "R01-F12/left-rail-mobile/deck-l584c15-source",
+      "R01-F12/left-rail-mobile/document-l668c15-target",
+      "R01-F12/left-rail-mobile/deck-l668c15-target",
+      "R01-F12/left-rail-mobile/document-l680c17-target",
+      "R01-F12/left-rail-mobile/deck-l680c17-target",
+      "R01-F12/left-rail-mobile/document-l690c17-target",
+      "R01-F12/left-rail-mobile/deck-l690c17-target",
+      "R01-F12/left-rail-mobile/document-l713c15-target",
+      "R01-F12/left-rail-mobile/deck-l713c15-target",
+      "R01-F12/left-rail-desktop/document-l470c7-target",
+      "R01-F12/left-rail-desktop/deck-l470c7-target",
+      "R01-F12/left-rail-desktop/document-l489c7-target",
+      "R01-F12/left-rail-desktop/deck-l489c7-target",
+      "R01-F12/left-rail-desktop/document-l504c7-target",
+      "R01-F12/left-rail-desktop/deck-l504c7-target",
+      "R01-F12/left-rail-desktop/document-l520c9-target",
+      "R01-F12/left-rail-desktop/deck-l520c9-source",
+      "R01-F12/left-rail-desktop/document-l584c15-source",
+      "R01-F12/left-rail-desktop/deck-l584c15-source",
+      "R01-F12/left-rail-desktop/document-l668c15-target",
+      "R01-F12/left-rail-desktop/deck-l668c15-target",
+      "R01-F12/left-rail-desktop/document-l680c17-target",
+      "R01-F12/left-rail-desktop/deck-l680c17-target",
+      "R01-F12/left-rail-desktop/document-l690c17-target",
+      "R01-F12/left-rail-desktop/deck-l690c17-target",
+      "R01-F12/left-rail-desktop/document-l713c15-target",
+      "R01-F12/left-rail-desktop/deck-l713c15-target",
+      "R01-F12/left-rail-wcag/document-l470c7-target",
+      "R01-F12/left-rail-wcag/deck-l470c7-target",
+      "R01-F12/left-rail-wcag/document-l489c7-target",
+      "R01-F12/left-rail-wcag/deck-l489c7-target",
+      "R01-F12/left-rail-wcag/document-l504c7-target",
+      "R01-F12/left-rail-wcag/deck-l504c7-target",
+      "R01-F12/left-rail-wcag/document-l520c9-target",
+      "R01-F12/left-rail-wcag/deck-l520c9-source",
+      "R01-F12/left-rail-wcag/document-l584c15-source",
+      "R01-F12/left-rail-wcag/deck-l584c15-source",
+      "R01-F12/left-rail-wcag/document-l668c15-target",
+      "R01-F12/left-rail-wcag/deck-l668c15-target",
+      "R01-F12/left-rail-wcag/document-l680c17-target",
+      "R01-F12/left-rail-wcag/deck-l680c17-target",
+      "R01-F12/left-rail-wcag/document-l690c17-target",
+      "R01-F12/left-rail-wcag/deck-l690c17-target",
+      "R01-F12/left-rail-wcag/document-l713c15-target",
+      "R01-F12/left-rail-wcag/deck-l713c15-target",
+      "R01-F12/create-mobile/document-l1234c25-document",
+      "R01-F12/create-mobile/deck-l1234c25-document",
+      "R01-F12/create-desktop/document-l1234c25-document",
+      "R01-F12/create-desktop/deck-l1234c25-document",
+      "R01-F12/create-wcag/document-l1234c25-document",
+      "R01-F12/create-wcag/deck-l1234c25-document",
+      "R01-F12/folio-actions-mobile/document-l1016c31-source",
+      "R01-F12/folio-actions-mobile/deck-l1016c31-source",
+      "R01-F12/folio-actions-mobile/document-l1026c29-source",
+      "R01-F12/folio-actions-mobile/deck-l1026c29-source",
+      "R01-F12/folio-actions-mobile/document-l1036c29-source",
+      "R01-F12/folio-actions-mobile/deck-l1036c29-source",
+      "R01-F12/folio-actions-mobile/document-l1182c29-target",
+      "R01-F12/folio-actions-mobile/deck-l1182c29-target",
+      "R01-F12/folio-actions-desktop/document-l1016c31-source",
+      "R01-F12/folio-actions-desktop/deck-l1016c31-source",
+      "R01-F12/folio-actions-desktop/document-l1026c29-source",
+      "R01-F12/folio-actions-desktop/deck-l1026c29-source",
+      "R01-F12/folio-actions-desktop/document-l1036c29-source",
+      "R01-F12/folio-actions-desktop/deck-l1036c29-source",
+      "R01-F12/folio-actions-desktop/document-l1182c29-target",
+      "R01-F12/folio-actions-desktop/deck-l1182c29-target",
+      "R01-F12/folio-actions-wcag/document-l1016c31-source",
+      "R01-F12/folio-actions-wcag/deck-l1016c31-source",
+      "R01-F12/folio-actions-wcag/document-l1026c29-source",
+      "R01-F12/folio-actions-wcag/deck-l1026c29-source",
+      "R01-F12/folio-actions-wcag/document-l1036c29-source",
+      "R01-F12/folio-actions-wcag/deck-l1036c29-source",
+      "R01-F12/folio-actions-wcag/document-l1182c29-target",
+      "R01-F12/folio-actions-wcag/deck-l1182c29-target",
+      "R01-F13/WorkbenchSidebar/document-668-680-btn-theme-toggle-button-aria-label-clo",
+      "R01-F13/WorkbenchSidebar/document-470-489-button-aria-label-doc-button-aria-label-out",
+      "R01-F13/WorkbenchSidebar/document-489-504-button-aria-label-out-button-aria-label-fol",
+      "R01-F13/WorkbenchSidebar/document-504-520-button-aria-label-fol-button-aria-label-fig",
+      "R01-F13/WorkbenchSidebar/document-713-753-omnisearch-input-button-aria-label-cle",
+      "R01-F13/WorkbenchSidebar/document-800-800-button-with-name-imp--button-with-name-imp-",
+      "R01-F13/WorkbenchSidebar/deck-668-680-btn-theme-toggle-button-aria-label-clo",
+      "R01-F13/WorkbenchSidebar/deck-470-489-button-aria-label-dec-button-aria-label-sli",
+      "R01-F13/WorkbenchSidebar/deck-489-504-button-aria-label-sli-button-aria-label-fol",
+      "R01-F13/WorkbenchSidebar/deck-713-753-omnisearch-input-button-aria-label-cle",
+      "R01-F13/WorkbenchSidebar/deck-800-800-button-with-name-imp--button-with-name-imp-",
+      "R01-F13/WorkbenchSidebar/document-1102-1182-button-with-name-is-s-button-aria-label-act",
+      "R01-F13/WorkbenchSidebar/document-1102-1182-button-with-name-imp--button-aria-label-act",
+      "R01-F13/WorkbenchSidebar/document-1234-1247-role-menuitem-with-na-role-menuitem-with-na",
+      "R01-F13/WorkbenchSidebar/deck-1102-1182-button-with-name-dck--button-aria-label-act",
+      "R01-F13/WorkbenchSidebar/deck-1102-1182-button-with-name-is-s-button-aria-label-act",
+      "R01-F13/WorkbenchSidebar/deck-1102-1182-button-with-name-imp--button-aria-label-act",
+      "R01-F13/WorkbenchSidebar/deck-1234-1247-role-menuitem-with-na-role-menuitem-with-na",
+      "R01-F14/arbitrary/documentoutlinerail-tsx-l198c19-px-7px",
+      "R01-F14/arbitrary/presentationoutlinerail-tsx-l179c21-px-7px",
+      "R01-F14/shadow/workbenchsidebar-tsx-l539c5-shadow-0-12px-32px-rgba-15-23-42-0-18",
+      "R01-F14/radius/workbenchsidebar-tsx-l638c15-rounded-full",
+      "R01-F14/half-step/workbenchsidebar-tsx-l650c13-gap-1-5",
+      "R01-F14/half-step/workbenchsidebar-tsx-l650c13-py-0-5",
+      "R01-F14/radius/workbenchsidebar-tsx-l650c13-rounded-sm",
+      "R01-F14/arbitrary/workbenchsidebar-tsx-l774c13-pl-10px",
+      "R01-F14/arbitrary/workbenchsidebar-tsx-l774c13-pr-2px",
+      "R01-F14/radius/workbenchsidebar-tsx-l1082c27-rounded-sm",
+      "R01-F14/radius/workbenchsidebar-tsx-l1102c29-rounded-md",
+      "R01-F14/half-step/workbenchsidebar-tsx-l1170c31-gap-1-5",
+      "R01-F14/half-step/workbenchsidebar-tsx-l1234c25-py-1-5",
+      "R01-F14/radius/workbenchsidebar-tsx-l1234c25-rounded-sm",
+      "R01-F14/half-step/workbenchsidebar-tsx-l1247c25-py-1-5",
+      "R01-F14/radius/workbenchsidebar-tsx-l1247c25-rounded-sm",
+      "R01-F14/arbitrary/a4previewpane-tsx-l328c9-p-2px",
+      "R01-F14/arbitrary/a4previewpane-tsx-l336c15-py-3px",
+      "R01-F14/arbitrary/presentationeditor-tsx-l913c17-p-2px",
+      "R01-F14/arbitrary/presentationeditor-tsx-l923c23-py-3px",
+      "R01-F14/arbitrary/css-bar-edge-gap-33",
+      "S02-new/workspace-document",
+      "S02-new/workspace-deck",
+      "S02-new/workspace-dismiss",
+      "S02-new/document-document",
+      "S02-new/document-deck",
+      "S02-new/document-dismiss",
+      "S02-new/deck-document",
+      "S02-new/deck-deck",
+      "S02-new/deck-dismiss",
+      "S06-chrome/document-390-left",
+      "S06-chrome/document-390-right",
+      "S06-chrome/document-768-left",
+      "S06-chrome/document-768-right",
+      "S06-chrome/document-1440-left",
+      "S06-chrome/document-1440-right",
+      "S06-chrome/deck-390-left",
+      "S06-chrome/deck-390-right",
+      "S06-chrome/deck-768-left",
+      "S06-chrome/deck-768-right",
+      "S06-chrome/deck-1440-left",
+      "S06-chrome/deck-1440-right",
+      "S07-primitives/document-search-empty",
+      "S07-primitives/document-search-select",
+      "S07-primitives/document-search-dismiss",
+      "S07-primitives/deck-search-empty",
+      "S07-primitives/deck-search-select",
+      "S07-primitives/deck-search-dismiss",
+      "S07-focus/workspace-row-action",
+      "S07-focus/workspace-new",
+      "S07-focus/document-search",
+      "S07-focus/deck-preview",
+      "S07-focus/document-inspect",
+      "S07-focus/deck-status",
+      "S07-focus/workspace-confirm",
+      "R01-F13/WorkbenchSidebar/baseline-434-document-1",
+      "R01-F13/WorkbenchSidebar/baseline-434-deck-1",
+      "R01-F13/WorkbenchSidebar/baseline-649-document-1",
+      "R01-F13/WorkbenchSidebar/baseline-649-deck-1",
+      "R01-F13/WorkbenchSidebar/baseline-994-document-1",
+      "R01-F13/WorkbenchSidebar/baseline-994-deck-1"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/inventory/142/rowIds",
+    "value": [
+      "INV:src/components/WorkbenchSidebar.tsx",
+      "S02-new",
+      "S06-chrome",
+      "S07-primitives",
+      "S07-focus",
+      "S06-chrome/document-left-1023",
+      "S06-chrome/document-right-1023",
+      "S06-chrome/document-left-1024",
+      "S06-chrome/document-right-1024",
+      "S06-chrome/document-left-drawer",
+      "S06-chrome/deck-left-1023",
+      "S06-chrome/deck-right-1023",
+      "S06-chrome/deck-left-1024",
+      "S06-chrome/deck-right-1024",
+      "S06-chrome/deck-left-drawer",
+      "R01-F01/gap",
+      "R01-F01/padding",
+      "R01-F08/folio-overlap",
+      "R01-F11/document-left-width",
+      "R01-F11/document-left-divider",
+      "R01-F11/document-left-footer",
+      "R01-F11/deck-left-width",
+      "R01-F11/deck-left-divider",
+      "R01-F11/deck-left-footer",
+      "R01-F12/search-clear-sidebar-mobile",
+      "R01-F12/search-clear-sidebar-desktop",
+      "R01-F12/search-clear-sidebar-wcag",
+      "R01-F12/back-mobile",
+      "R01-F12/back-desktop",
+      "R01-F12/back-wcag",
+      "R01-F12/left-rail-mobile",
+      "R01-F12/left-rail-desktop",
+      "R01-F12/left-rail-wcag",
+      "R01-F12/create-mobile",
+      "R01-F12/create-desktop",
+      "R01-F12/create-wcag",
+      "R01-F12/folio-actions-mobile",
+      "R01-F12/folio-actions-desktop",
+      "R01-F12/folio-actions-wcag",
+      "R01-F14/arbitrary",
+      "R01-F15/shortcut",
+      "R01-F15/format",
+      "R01-F15/clauses",
+      "R01-O02/brand",
+      "R01-O02/search",
+      "R01-O05/left-tooltip",
+      "R01-O05/brand-search",
+      "R01-O06/sidebar",
+      "R01-O07/palette-import",
+      "R01-O07/shortcut",
+      "R01-F13/WorkbenchSidebar",
+      "INV:src/components/WorkbenchSidebar.tsx/search-workspace-k-l454c9-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/kind-document-document-properties-deck-p-l470c7-document-document-properties",
+      "INV:src/components/WorkbenchSidebar.tsx/kind-document-document-properties-deck-p-l470c7-deck-deck-properties",
+      "INV:src/components/WorkbenchSidebar.tsx/kind-document-outlines-slides-l489c7-document-outlines",
+      "INV:src/components/WorkbenchSidebar.tsx/kind-document-outlines-slides-l489c7-deck-slides",
+      "INV:src/components/WorkbenchSidebar.tsx/folio-manager-l504c7-document-folio-manager",
+      "INV:src/components/WorkbenchSidebar.tsx/folio-manager-l504c7-deck-folio-manager",
+      "INV:src/components/WorkbenchSidebar.tsx/figure-manager-l520c9-document-figure-manager",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-brand-logo-l562c13-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-theme-toggle-l584c15-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/kind-document-outline-resizer-deck-left--l616c13-document-outline-resizer",
+      "INV:src/components/WorkbenchSidebar.tsx/kind-document-outline-resizer-deck-left--l616c13-deck-deck-left-resizer",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-brand-home-l650c13-document-btn-brand-home",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-brand-home-l650c13-deck-btn-brand-home",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-theme-toggle-l668c15-document-btn-theme-toggle",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-theme-toggle-l668c15-deck-btn-theme-toggle",
+      "INV:src/components/WorkbenchSidebar.tsx/close-sidebar-l680c17-document-close-sidebar",
+      "INV:src/components/WorkbenchSidebar.tsx/close-sidebar-l680c17-deck-close-sidebar",
+      "INV:src/components/WorkbenchSidebar.tsx/brand-pin-l690c17-document-brand-pin",
+      "INV:src/components/WorkbenchSidebar.tsx/brand-pin-l690c17-deck-brand-pin",
+      "INV:src/components/WorkbenchSidebar.tsx/omnisearch-input-l713c15-document-omnisearch-input",
+      "INV:src/components/WorkbenchSidebar.tsx/omnisearch-input-l713c15-deck-omnisearch-input",
+      "INV:src/components/WorkbenchSidebar.tsx/clear-search-l753c17-document-clear-search",
+      "INV:src/components/WorkbenchSidebar.tsx/clear-search-l753c17-deck-clear-search",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-001-draft-stage-3-folio-1-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-002-draft-stage-3-folio-2-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-003-draft-stage-3-folio-3-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-004-draft-stage-3-folio-4-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-005-draft-stage-3-folio-5-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-imp-006-draft-stage-3-folio-6-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-document-stage-3-figure-svg-svg-unused-worksp",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-001-draft-stage-3-folio-1-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-002-draft-stage-3-folio-2-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-003-draft-stage-3-folio-3-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-004-draft-stage-3-folio-4-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-005-draft-stage-3-folio-5-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/setsearchquery-item-onselect-if-item-tar-l800c27-deck-imp-006-draft-stage-3-folio-6-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/metadata-oneditmetadata-if-state-ispinne-l954c21-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-folios-open-selected-l1016c31-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-folios-duplicate-selected-l1026c29-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-folios-delete-selected-l1036c29-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/clear-l1049c27-document-deck-source",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-is-std-001-approved-authoring-govern",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-001-draft-stage-3-folio-1-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-002-draft-stage-3-folio-2-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-003-draft-stage-3-folio-3-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-004-draft-stage-3-folio-4-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-005-draft-stage-3-folio-5-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-document-imp-006-draft-stage-3-folio-6-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-dck-004-in-review-q4-standards-gover",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-is-std-001-approved-authoring-govern",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-001-draft-stage-3-folio-1-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-002-draft-stage-3-folio-2-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-003-draft-stage-3-folio-3-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-004-draft-stage-3-folio-4-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-005-draft-stage-3-folio-5-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/e-setfocusedfolioid-item-id-setfoliosele-l1102c29-deck-imp-006-draft-stage-3-folio-6-a4-doc",
+      "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-document-actions-for-authoring-governance-gui",
+      "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-document-actions-for-stage-3-folio-1",
+      "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-deck-actions-for-q4-standards-governance-",
+      "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-deck-actions-for-authoring-governance-gui",
+      "INV:src/components/WorkbenchSidebar.tsx/actions-for-item-title-getuntitledfoliot-l1182c29-deck-actions-for-stage-3-folio-1",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-create-folio-sidebar-l1216c21-document-btn-create-folio-sidebar",
+      "INV:src/components/WorkbenchSidebar.tsx/btn-create-folio-sidebar-l1216c21-deck-btn-create-folio-sidebar",
+      "INV:src/components/WorkbenchSidebar.tsx/setnewfoliomenuopen-false-oncreatefolio--l1234c25-document-document",
+      "INV:src/components/WorkbenchSidebar.tsx/setnewfoliomenuopen-false-oncreatefolio--l1234c25-deck-document",
+      "INV:src/components/WorkbenchSidebar.tsx/setnewfoliomenuopen-false-oncreatefolio--l1247c25-document-deck",
+      "INV:src/components/WorkbenchSidebar.tsx/setnewfoliomenuopen-false-oncreatefolio--l1247c25-deck-deck",
+      "R01-F12/search-clear-sidebar-mobile/document-l753c17-target",
+      "R01-F12/search-clear-sidebar-mobile/deck-l753c17-target",
+      "R01-F12/search-clear-sidebar-desktop/document-l753c17-target",
+      "R01-F12/search-clear-sidebar-desktop/deck-l753c17-target",
+      "R01-F12/search-clear-sidebar-wcag/document-l753c17-target",
+      "R01-F12/search-clear-sidebar-wcag/deck-l753c17-target",
+      "R01-F12/back-mobile/document-l650c13-target",
+      "R01-F12/back-mobile/deck-l650c13-target",
+      "R01-F12/back-desktop/document-l650c13-target",
+      "R01-F12/back-desktop/deck-l650c13-target",
+      "R01-F12/back-wcag/document-l650c13-target",
+      "R01-F12/back-wcag/deck-l650c13-target",
+      "R01-F12/left-rail-mobile/document-l470c7-target",
+      "R01-F12/left-rail-mobile/deck-l470c7-target",
+      "R01-F12/left-rail-mobile/document-l489c7-target",
+      "R01-F12/left-rail-mobile/deck-l489c7-target",
+      "R01-F12/left-rail-mobile/document-l504c7-target",
+      "R01-F12/left-rail-mobile/deck-l504c7-target",
+      "R01-F12/left-rail-mobile/document-l520c9-target",
+      "R01-F12/left-rail-mobile/deck-l520c9-source",
+      "R01-F12/left-rail-mobile/document-l584c15-source",
+      "R01-F12/left-rail-mobile/deck-l584c15-source",
+      "R01-F12/left-rail-mobile/document-l668c15-target",
+      "R01-F12/left-rail-mobile/deck-l668c15-target",
+      "R01-F12/left-rail-mobile/document-l680c17-target",
+      "R01-F12/left-rail-mobile/deck-l680c17-target",
+      "R01-F12/left-rail-mobile/document-l690c17-target",
+      "R01-F12/left-rail-mobile/deck-l690c17-target",
+      "R01-F12/left-rail-mobile/document-l713c15-target",
+      "R01-F12/left-rail-mobile/deck-l713c15-target",
+      "R01-F12/left-rail-desktop/document-l470c7-target",
+      "R01-F12/left-rail-desktop/deck-l470c7-target",
+      "R01-F12/left-rail-desktop/document-l489c7-target",
+      "R01-F12/left-rail-desktop/deck-l489c7-target",
+      "R01-F12/left-rail-desktop/document-l504c7-target",
+      "R01-F12/left-rail-desktop/deck-l504c7-target",
+      "R01-F12/left-rail-desktop/document-l520c9-target",
+      "R01-F12/left-rail-desktop/deck-l520c9-source",
+      "R01-F12/left-rail-desktop/document-l584c15-source",
+      "R01-F12/left-rail-desktop/deck-l584c15-source",
+      "R01-F12/left-rail-desktop/document-l668c15-target",
+      "R01-F12/left-rail-desktop/deck-l668c15-target",
+      "R01-F12/left-rail-desktop/document-l680c17-target",
+      "R01-F12/left-rail-desktop/deck-l680c17-target",
+      "R01-F12/left-rail-desktop/document-l690c17-target",
+      "R01-F12/left-rail-desktop/deck-l690c17-target",
+      "R01-F12/left-rail-desktop/document-l713c15-target",
+      "R01-F12/left-rail-desktop/deck-l713c15-target",
+      "R01-F12/left-rail-wcag/document-l470c7-target",
+      "R01-F12/left-rail-wcag/deck-l470c7-target",
+      "R01-F12/left-rail-wcag/document-l489c7-target",
+      "R01-F12/left-rail-wcag/deck-l489c7-target",
+      "R01-F12/left-rail-wcag/document-l504c7-target",
+      "R01-F12/left-rail-wcag/deck-l504c7-target",
+      "R01-F12/left-rail-wcag/document-l520c9-target",
+      "R01-F12/left-rail-wcag/deck-l520c9-source",
+      "R01-F12/left-rail-wcag/document-l584c15-source",
+      "R01-F12/left-rail-wcag/deck-l584c15-source",
+      "R01-F12/left-rail-wcag/document-l668c15-target",
+      "R01-F12/left-rail-wcag/deck-l668c15-target",
+      "R01-F12/left-rail-wcag/document-l680c17-target",
+      "R01-F12/left-rail-wcag/deck-l680c17-target",
+      "R01-F12/left-rail-wcag/document-l690c17-target",
+      "R01-F12/left-rail-wcag/deck-l690c17-target",
+      "R01-F12/left-rail-wcag/document-l713c15-target",
+      "R01-F12/left-rail-wcag/deck-l713c15-target",
+      "R01-F12/create-mobile/document-l1234c25-document",
+      "R01-F12/create-mobile/deck-l1234c25-document",
+      "R01-F12/create-desktop/document-l1234c25-document",
+      "R01-F12/create-desktop/deck-l1234c25-document",
+      "R01-F12/create-wcag/document-l1234c25-document",
+      "R01-F12/create-wcag/deck-l1234c25-document",
+      "R01-F12/folio-actions-mobile/document-l1016c31-source",
+      "R01-F12/folio-actions-mobile/deck-l1016c31-source",
+      "R01-F12/folio-actions-mobile/document-l1026c29-source",
+      "R01-F12/folio-actions-mobile/deck-l1026c29-source",
+      "R01-F12/folio-actions-mobile/document-l1036c29-source",
+      "R01-F12/folio-actions-mobile/deck-l1036c29-source",
+      "R01-F12/folio-actions-mobile/document-l1182c29-target",
+      "R01-F12/folio-actions-mobile/deck-l1182c29-target",
+      "R01-F12/folio-actions-desktop/document-l1016c31-source",
+      "R01-F12/folio-actions-desktop/deck-l1016c31-source",
+      "R01-F12/folio-actions-desktop/document-l1026c29-source",
+      "R01-F12/folio-actions-desktop/deck-l1026c29-source",
+      "R01-F12/folio-actions-desktop/document-l1036c29-source",
+      "R01-F12/folio-actions-desktop/deck-l1036c29-source",
+      "R01-F12/folio-actions-desktop/document-l1182c29-target",
+      "R01-F12/folio-actions-desktop/deck-l1182c29-target",
+      "R01-F12/folio-actions-wcag/document-l1016c31-source",
+      "R01-F12/folio-actions-wcag/deck-l1016c31-source",
+      "R01-F12/folio-actions-wcag/document-l1026c29-source",
+      "R01-F12/folio-actions-wcag/deck-l1026c29-source",
+      "R01-F12/folio-actions-wcag/document-l1036c29-source",
+      "R01-F12/folio-actions-wcag/deck-l1036c29-source",
+      "R01-F12/folio-actions-wcag/document-l1182c29-target",
+      "R01-F12/folio-actions-wcag/deck-l1182c29-target",
+      "R01-F13/WorkbenchSidebar/document-668-680-btn-theme-toggle-button-aria-label-clo",
+      "R01-F13/WorkbenchSidebar/document-470-489-button-aria-label-doc-button-aria-label-out",
+      "R01-F13/WorkbenchSidebar/document-489-504-button-aria-label-out-button-aria-label-fol",
+      "R01-F13/WorkbenchSidebar/document-504-520-button-aria-label-fol-button-aria-label-fig",
+      "R01-F13/WorkbenchSidebar/document-713-753-omnisearch-input-button-aria-label-cle",
+      "R01-F13/WorkbenchSidebar/document-800-800-button-with-name-imp--button-with-name-imp-",
+      "R01-F13/WorkbenchSidebar/deck-668-680-btn-theme-toggle-button-aria-label-clo",
+      "R01-F13/WorkbenchSidebar/deck-470-489-button-aria-label-dec-button-aria-label-sli",
+      "R01-F13/WorkbenchSidebar/deck-489-504-button-aria-label-sli-button-aria-label-fol",
+      "R01-F13/WorkbenchSidebar/deck-713-753-omnisearch-input-button-aria-label-cle",
+      "R01-F13/WorkbenchSidebar/deck-800-800-button-with-name-imp--button-with-name-imp-",
+      "R01-F13/WorkbenchSidebar/document-1102-1182-button-with-name-is-s-button-aria-label-act",
+      "R01-F13/WorkbenchSidebar/document-1102-1182-button-with-name-imp--button-aria-label-act",
+      "R01-F13/WorkbenchSidebar/document-1234-1247-role-menuitem-with-na-role-menuitem-with-na",
+      "R01-F13/WorkbenchSidebar/deck-1102-1182-button-with-name-dck--button-aria-label-act",
+      "R01-F13/WorkbenchSidebar/deck-1102-1182-button-with-name-is-s-button-aria-label-act",
+      "R01-F13/WorkbenchSidebar/deck-1102-1182-button-with-name-imp--button-aria-label-act",
+      "R01-F13/WorkbenchSidebar/deck-1234-1247-role-menuitem-with-na-role-menuitem-with-na",
+      "R01-F14/arbitrary/documentoutlinerail-tsx-l198c19-px-7px",
+      "R01-F14/arbitrary/presentationoutlinerail-tsx-l179c21-px-7px",
+      "R01-F14/shadow/workbenchsidebar-tsx-l539c5-shadow-0-12px-32px-rgba-15-23-42-0-18",
+      "R01-F14/radius/workbenchsidebar-tsx-l638c15-rounded-full",
+      "R01-F14/half-step/workbenchsidebar-tsx-l650c13-gap-1-5",
+      "R01-F14/half-step/workbenchsidebar-tsx-l650c13-py-0-5",
+      "R01-F14/radius/workbenchsidebar-tsx-l650c13-rounded-sm",
+      "R01-F14/arbitrary/workbenchsidebar-tsx-l774c13-pl-10px",
+      "R01-F14/arbitrary/workbenchsidebar-tsx-l774c13-pr-2px",
+      "R01-F14/radius/workbenchsidebar-tsx-l1082c27-rounded-sm",
+      "R01-F14/radius/workbenchsidebar-tsx-l1102c29-rounded-md",
+      "R01-F14/half-step/workbenchsidebar-tsx-l1170c31-gap-1-5",
+      "R01-F14/half-step/workbenchsidebar-tsx-l1234c25-py-1-5",
+      "R01-F14/radius/workbenchsidebar-tsx-l1234c25-rounded-sm",
+      "R01-F14/half-step/workbenchsidebar-tsx-l1247c25-py-1-5",
+      "R01-F14/radius/workbenchsidebar-tsx-l1247c25-rounded-sm",
+      "R01-F14/arbitrary/a4previewpane-tsx-l328c9-p-2px",
+      "R01-F14/arbitrary/a4previewpane-tsx-l336c15-py-3px",
+      "R01-F14/arbitrary/presentationeditor-tsx-l913c17-p-2px",
+      "R01-F14/arbitrary/presentationeditor-tsx-l923c23-py-3px",
+      "R01-F14/arbitrary/css-bar-edge-gap-33",
+      "S02-new/workspace-document",
+      "S02-new/workspace-deck",
+      "S02-new/workspace-dismiss",
+      "S02-new/document-document",
+      "S02-new/document-deck",
+      "S02-new/document-dismiss",
+      "S02-new/deck-document",
+      "S02-new/deck-deck",
+      "S02-new/deck-dismiss",
+      "S06-chrome/document-390-left",
+      "S06-chrome/document-390-right",
+      "S06-chrome/document-768-left",
+      "S06-chrome/document-768-right",
+      "S06-chrome/document-1440-left",
+      "S06-chrome/document-1440-right",
+      "S06-chrome/deck-390-left",
+      "S06-chrome/deck-390-right",
+      "S06-chrome/deck-768-left",
+      "S06-chrome/deck-768-right",
+      "S06-chrome/deck-1440-left",
+      "S06-chrome/deck-1440-right",
+      "S07-primitives/document-search-empty",
+      "S07-primitives/document-search-select",
+      "S07-primitives/document-search-dismiss",
+      "S07-primitives/deck-search-empty",
+      "S07-primitives/deck-search-select",
+      "S07-primitives/deck-search-dismiss",
+      "S07-focus/workspace-row-action",
+      "S07-focus/workspace-new",
+      "S07-focus/document-search",
+      "S07-focus/deck-preview",
+      "S07-focus/document-inspect",
+      "S07-focus/deck-status",
+      "S07-focus/workspace-confirm",
+      "R01-F13/WorkbenchSidebar/baseline-434-document-1",
+      "R01-F13/WorkbenchSidebar/baseline-434-deck-1",
+      "R01-F13/WorkbenchSidebar/baseline-649-document-1",
+      "R01-F13/WorkbenchSidebar/baseline-649-deck-1",
+      "R01-F13/WorkbenchSidebar/baseline-994-document-1",
+      "R01-F13/WorkbenchSidebar/baseline-994-deck-1",
+      "INV:src/components/CommandPaletteDialog.tsx/runtime-reachability"
+    ]
+  },
+  {
+    "op": "add",
+    "path": "/criteriaSources/-",
+    "value": {
+      "id": "src/components/WorkspaceLibraryToolbar.tsx",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "status": "subject-local",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "path": "src/components/WorkspaceLibraryToolbar.tsx"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/criteriaSources/-",
+    "value": {
+      "id": "src/components/DocumentOutlineRail.tsx",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "status": "subject-local",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "path": "src/components/DocumentOutlineRail.tsx"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/criteriaSources/-",
+    "value": {
+      "id": "public/manifest.webmanifest",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "status": "subject-local",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "path": "public/manifest.webmanifest"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/criteriaSources/-",
+    "value": {
+      "id": "index.html",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "status": "subject-local",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "path": "index.html"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/criteriaSources/-",
+    "value": {
+      "id": "public/favicon.ico",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "status": "subject-local",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "path": "public/favicon.ico"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/criteriaSources/-",
+    "value": {
+      "id": "public/fonts/OFL.txt",
+      "version": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "status": "subject-local",
+      "ref": "c269d6371c45c565cb010bbe31e9452d3be36bc3",
+      "path": "public/fonts/OFL.txt"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/fixtures/-",
+    "value": {
+      "id": "workspace-roundtrip",
+      "description": "Import docs/audits/framework/pilot1-reconciliation/workspace-roundtrip.pageworks.json (SHA-256 cddfae56f9ec3695eeaca3d8992a27be152d42f0c732c27635bd0224fa55b1af) into an empty disposable profile. The wrapped bundle has one Document with a referenced local SVG, one Deck with a unique slide title and body, and the referenced SVG at the Workspace asset level.",
+      "state": "definition-only",
+      "pinRequired": "Bind the exact committed fixture and its SHA-256, expected folio identities and figure, and isolated profile creation and cleanup at freeze."
+    }
+  }
+]

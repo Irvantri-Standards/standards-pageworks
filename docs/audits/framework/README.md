@@ -12,6 +12,9 @@ The catalog is preserved byte-for-byte in Git: SHA-256 78c9c08f6a70ec49f8059535c
 
 Historical 0.1.0-pilot schema/examples remain immutable at [accepted baseline 3ea7d16](https://github.com/Irvantri-Standards/standards-pageworks/tree/3ea7d16f75232de855d2ae8b23ecfb95093f7fcd/docs/audits/framework). Validate them using that exact historical schema; never use an old record as new executable assurance. No fourth authoritative run artifact: Plan, Ledger, TPL-G03-01 Report only. Approval/evidence receipts and generated views are supporting material.
 
+The [Pilot 1 catalog corrections](pilot1-reconciliation/README.md) record the proposed updates
+for issue #200 and the exact catalog to which they apply.
+
 ## Historical planning narrative
 
 The following records prior Workstream A preparation and reviews. Statements about current candidate/schema/tooling below apply to their historical stage, not this successor contract. The view-spec and successor validation section define the proposed 0.2.0 interface. Accepted ADRs/G03 remain authoritative; this change creates no normative governance decision.
