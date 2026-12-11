@@ -29,7 +29,7 @@ context and authority work. Validate this package in draft mode.
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "839d0e5f5fdf12cacd54a9a70e87b61bdb0abc9a447f77579fb986085d5968a4"
+    "sha256": "c42b0b5232eabea981b5b94c2af0cd8d9c6522dd05978505bc99f9212cbc1743"
   },
   "pins": {
     "subjectRef": {
@@ -4286,6 +4286,17 @@ context and authority work. Validate this package in draft mode.
         "objectId": "structure-preflight-inputs.json",
         "sha256": "66428fcd6de0f704f5d32277026db50e6f28a9ce255426b76a82bef30c6530bb"
       }
+    },
+    {
+      "id": "body-rule-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "body-rule-inputs-r1",
+        "objectId": "body-rule-inputs.json",
+        "sha256": "95bd97a182ad8720419687dd1ceac429a5e9a69b396af18cb8cbc3d93f404d4c"
+      }
     }
   ],
   "rows": [
@@ -7518,8 +7529,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:373; compare actual tag E05 §5.4.8 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -7535,9 +7546,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight / finalizeTableCheck (rule message near L370) · table line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -7546,8 +7557,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -7573,8 +7584,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -7588,8 +7600,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Exceed 170 mm estimated portrait width in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -7598,7 +7610,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -7608,8 +7620,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -7633,8 +7646,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:381; compare actual tag E05 §5.4.8 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -7650,9 +7663,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight / finalizeTableCheck (rule message near L378) · table line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -7661,8 +7674,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -7688,8 +7701,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -7703,8 +7717,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Exceed landscape 222×170 mm region in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -7713,7 +7727,7 @@ context and authority work. Validate this package in draft mode.
           "width": 222,
           "height": 170
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -7723,8 +7737,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -7748,8 +7763,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:407; compare actual tag E05 §5.2.2 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -7765,9 +7780,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L406) · Fix · demote-h1",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -7776,8 +7791,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -7803,8 +7818,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -7818,8 +7834,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Insert Markdown H1 into a chapter or appendix in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -7828,7 +7844,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -7838,8 +7854,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -7863,8 +7880,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:416; compare actual tag E05 §5.8 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -7880,9 +7897,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L415) · prose line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -7891,8 +7908,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -7918,8 +7935,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -7933,8 +7951,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Place Summary in a chapter; move equivalent block to Opening for clean control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -7943,7 +7961,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -7953,8 +7971,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -7978,8 +7997,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:449; compare actual tag E05 §5.5 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -7995,9 +8014,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L448) · header line/column",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -8006,8 +8025,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -8033,8 +8052,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -8048,8 +8068,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Blank one header cell in a valid table in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -8058,7 +8078,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -8068,8 +8088,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -8208,8 +8229,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:471; compare actual tag E05 §5.6.3 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -8225,9 +8246,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L470) · figure line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -8236,8 +8257,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -8263,8 +8284,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -8278,8 +8300,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Put three images into one figure; use two for control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -8288,7 +8310,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -8298,8 +8320,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -8323,8 +8346,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:482; compare actual tag E05 §5.6.1 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -8340,9 +8363,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L481) · figure line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -8351,8 +8374,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -8378,8 +8401,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -8393,8 +8417,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Clear alt for one otherwise valid image in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -8403,7 +8427,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -8413,8 +8437,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -8438,8 +8463,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:489; compare actual tag E05 §5.6.2 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -8455,9 +8480,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L488) · figure line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -8466,8 +8491,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -8493,8 +8518,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -8508,8 +8534,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Reference a missing local asset ID in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -8518,7 +8544,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -8528,8 +8554,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -8553,8 +8580,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:495; compare actual tag E05 §5.6.2 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -8570,9 +8597,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L494) · figure line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -8581,8 +8608,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -8608,8 +8635,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -8623,8 +8651,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply an example.invalid remote image URL as inert fixture text in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -8633,7 +8661,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -8643,8 +8671,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -8668,8 +8697,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:501; compare actual tag E05 §5.6.2 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -8685,9 +8714,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L500) · figure line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -8696,8 +8725,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -8723,8 +8752,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -8738,8 +8768,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Use one benign unsupported-format image fixture in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -8748,7 +8778,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -8758,8 +8788,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -8783,8 +8814,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:507; compare actual tag E05 §5.6.2 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -8800,9 +8831,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L506) · figure line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -8811,8 +8842,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -8838,8 +8869,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -8853,8 +8885,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Use a truncated image data URI in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -8863,7 +8895,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -8873,8 +8905,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -8898,8 +8931,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:519; compare actual tag E05 §5.6.4 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -8915,9 +8948,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L517) · Fix · sanitize-svg when repairable",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -8926,8 +8959,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -8953,8 +8986,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -8968,8 +9002,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Use a synthetic SVG with a benign unsupported style or unusable markup as separate inputs in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -8978,7 +9012,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -8988,8 +9022,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -9013,8 +9048,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:532; compare actual tag E05 §5.7.1 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -9030,9 +9065,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L531) · footnote line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -9041,8 +9076,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -9068,8 +9103,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -9083,8 +9119,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Reference a footnote without its definition in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -9093,7 +9129,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -9103,8 +9139,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -9128,8 +9165,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:546; compare actual tag E05 §5.7.2 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -9145,9 +9182,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L545) · reference line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -9156,8 +9193,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -9183,8 +9220,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -9198,8 +9236,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Reference a nonexistent internal anchor in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -9208,7 +9246,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -9218,8 +9256,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -9243,8 +9282,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:556; compare actual tag E05 §5.7.2 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -9260,9 +9299,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L555) · duplicate line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -9271,8 +9310,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -9298,8 +9337,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -9313,8 +9353,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Assign the same explicit ID to two elements in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -9323,7 +9363,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -9333,8 +9373,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -9358,8 +9399,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:566; compare actual tag E05 §5.7.2 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -9375,9 +9416,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L565) · reserved line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -9386,8 +9427,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -9413,8 +9454,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -9428,8 +9470,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Assign a benign reserved interface ID to a body element in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -9438,7 +9480,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -9448,8 +9490,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -9473,8 +9516,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:579; compare actual tag E05 §5.8 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -9490,9 +9533,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L578) · sign-off line",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -9501,8 +9544,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -9528,8 +9571,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -9543,8 +9587,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Omit Name and Role independently in a sign-off fence in an isolated draft (inject through supported fixture hydration when the control prevents entry). Record the emitted clause separately and reconcile it with the pinned expectation.",
         "browser": "Chromium 156.0.8078.79",
@@ -9553,7 +9597,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -9563,8 +9607,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "body-rule-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },

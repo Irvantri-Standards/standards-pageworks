@@ -1,0 +1,185 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "baseFixture": "workspace-roundtrip",
+  "documentId": "pilot1-roundtrip-document",
+  "controlOverrides": {
+    "cover": {
+      "cov-approver": "Synthetic approver",
+      "cov-version": "v0.3.0"
+    }
+  },
+  "assetsKey": "pageworks-workspace-assets-v1",
+  "assetsSource": "workspaceAssets of the pinned Workspace round-trip fixture",
+  "applyAppend": "Copy the Document draft with the control overrides, then append the listed text to the end of the listed section body, separated by one blank line. A trigger case lists one or more separate trigger texts, each compared with the single control text. Seed the fixture's workspace assets for the panel and pass them to the engine.",
+  "controlNote": "The fixture's own table has no Source line, so its baseline 'Table 1 is missing a Source: line' issue is present everywhere. Compare only the case's own message.",
+  "pngControl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+  "cases": {
+    "chapter-h1": {
+      "section": "ch3",
+      "triggers": [
+        "# Injected chapter heading"
+      ],
+      "control": "## Injected chapter heading",
+      "message": "starts a new chapter",
+      "rule": "E05 §5.2.2"
+    },
+    "summary-position": {
+      "section": "ch3",
+      "triggers": [
+        "> [!SUMMARY]\n> Synthetic summary placed in a chapter."
+      ],
+      "control": "> [!NOTE]\n> Synthetic note placed in a chapter.",
+      "message": "Summary callout ([!SUMMARY]) must appear in Opening",
+      "rule": "E05 §5.8"
+    },
+    "table-portrait": {
+      "section": "ch3",
+      "triggers": [
+        "Table: Wide table {#tbl-wide}\n\n| Column heading 0 | Column heading 1 | Column heading 2 | Column heading 3 | Column heading 4 | Column heading 5 | Column heading 6 | Column heading 7 | Column heading 8 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value |\n\nSource: Synthetic."
+      ],
+      "control": "Table: Narrow table {#tbl-narrow}\n\n| Heading 0 | Heading 1 | Heading 2 |\n| --- | --- | --- |\n| Value | Value | Value |\n\nSource: Synthetic.",
+      "message": "exceeds the 170 mm portrait text block",
+      "rule": "E05 §5.4.8"
+    },
+    "table-landscape": {
+      "section": "ch3",
+      "triggers": [
+        "Table: Landscape wide {landscape} {#tbl-lwide}\n\n| Column heading 0 | Column heading 1 | Column heading 2 | Column heading 3 | Column heading 4 | Column heading 5 | Column heading 6 | Column heading 7 | Column heading 8 | Column heading 9 | Column heading 10 | Column heading 11 | Column heading 12 | Column heading 13 | Column heading 14 | Column heading 15 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value | Synthetic long cell text value |\n\nSource: Synthetic."
+      ],
+      "control": "Table: Landscape control {landscape} {#tbl-lnarrow}\n\n| Heading 0 | Heading 1 | Heading 2 | Heading 3 | Heading 4 | Heading 5 |\n| --- | --- | --- | --- | --- | --- |\n| Value | Value | Value | Value | Value | Value |\n\nSource: Synthetic.",
+      "message": "exceeds the 222 mm",
+      "rule": "E05 §5.4.8"
+    },
+    "table-empty-header": {
+      "section": "ch3",
+      "triggers": [
+        "| Heading A |  | Heading C |\n| --- | --- | --- |\n| One | Two | Three |"
+      ],
+      "control": "| Heading A | Heading B | Heading C |\n| --- | --- | --- |\n| One | Two | Three |",
+      "message": "has an empty header cell",
+      "rule": "E05 §5.5"
+    },
+    "figure-count": {
+      "section": "ch3",
+      "triggers": [
+        "![One](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==) ![Two](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==) ![Three](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==)"
+      ],
+      "control": "![One](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==) ![Two](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==)",
+      "message": "contains 3 images",
+      "rule": "E05 §5.6.3"
+    },
+    "figure-alt": {
+      "section": "ch3",
+      "triggers": [
+        "![](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==)"
+      ],
+      "control": "![Synthetic pixel](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==)",
+      "message": "is missing alternative text",
+      "rule": "E05 §5.6.1"
+    },
+    "figure-missing": {
+      "section": "ch3",
+      "triggers": [
+        "![Missing asset](asset:pilot1-absent.svg)"
+      ],
+      "control": "![Present asset](asset:pilot1-roundtrip.svg)",
+      "message": "was not found in this document",
+      "rule": "E05 §5.6.2"
+    },
+    "figure-remote": {
+      "section": "ch3",
+      "triggers": [
+        "![Remote image](https://example.invalid/pilot1-remote.png)"
+      ],
+      "control": "![Local image](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==)",
+      "message": "is forbidden; embed PNG, JPEG, or SVG locally",
+      "rule": "E05 §5.6.2"
+    },
+    "figure-format": {
+      "section": "ch3",
+      "triggers": [
+        "![Unsupported GIF](data:image/gif;base64,R0lGODlhAQABAAAAACw=)"
+      ],
+      "control": "![Supported PNG](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==)",
+      "message": "Unsupported figure format",
+      "rule": "E05 §5.6.2"
+    },
+    "figure-uri": {
+      "section": "ch3",
+      "triggers": [
+        "![Truncated image](data:image/png;base64,)"
+      ],
+      "control": "![Complete image](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==)",
+      "message": "Malformed embedded image URI",
+      "rule": "E05 §5.6.2"
+    },
+    "figure-svg": {
+      "section": "ch3",
+      "triggers": [
+        "![Off palette diagram](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMCAxMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIj48cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMTIzNDU2Ii8+PC9zdmc+)",
+        "![Unusable diagram](data:image/svg+xml;base64,bm90IGFuIHN2Zw==)"
+      ],
+      "control": "![Fixture diagram](asset:pilot1-roundtrip.svg)",
+      "message": "Diagram SVG",
+      "rule": "E05 §5.6.4"
+    },
+    "footnote": {
+      "section": "ch3",
+      "triggers": [
+        "Synthetic text with a reference[^pilot1-fn]."
+      ],
+      "control": "Synthetic text with a reference[^pilot1-fn].\n\n[^pilot1-fn]: Synthetic footnote definition.",
+      "message": "Missing footnote definition for [^pilot1-fn]",
+      "rule": "E05 §5.7.1"
+    },
+    "xref-missing": {
+      "section": "ch3",
+      "triggers": [
+        "See [the target](#pilot1-absent-target)."
+      ],
+      "control": "See [the target](#fig-pilot1-roundtrip).",
+      "message": "Broken internal reference \"#pilot1-absent-target\"",
+      "rule": "E05 §5.7.2"
+    },
+    "xref-duplicate": {
+      "section": "ch3",
+      "triggers": [
+        "## First duplicate {#pilot1-dup}\n\n## Second duplicate {#pilot1-dup}"
+      ],
+      "control": "## First unique {#pilot1-one}\n\n## Second unique {#pilot1-two}",
+      "message": "Duplicate element ID \"#pilot1-dup\"",
+      "rule": "E05 §5.7.2"
+    },
+    "xref-reserved": {
+      "section": "ch3",
+      "triggers": [
+        "## Reserved identifier {#pw-reserved}"
+      ],
+      "control": "## Reserved identifier {#pilot1-reserved}",
+      "message": "collides with a reserved interface DOM identifier",
+      "rule": "E05 §5.7.2"
+    },
+    "signoff": {
+      "section": "ch3",
+      "triggers": [
+        "```signoff\nName: Synthetic Signer\n```",
+        "```signoff\nRole: Synthetic Role\n```"
+      ],
+      "control": "```signoff\nName: Synthetic Signer\nRole: Synthetic Role\n```",
+      "message": "Sign-off block entry must specify both Name and Role",
+      "rule": "E05 §5.8"
+    }
+  },
+  "rowMapping": "X01-rule/{case}-engine and X01-rule/{case}-panel",
+  "panel": {
+    "route": "/#doc/pilot1-roundtrip-document",
+    "openPreflightControl": "#btn-pages-tab-preflight",
+    "locator": "#pw-doc-preflight-panel",
+    "theme": "light",
+    "browserSetup": "browser-runtime-inputs"
+  },
+  "engine": {
+    "tool": "node --import tsx",
+    "call": "runDocumentPreflight with the draft's cover, sections, rows, export flags and the fixture assets"
+  }
+}
