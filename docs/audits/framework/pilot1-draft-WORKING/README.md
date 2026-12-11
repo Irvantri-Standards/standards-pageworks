@@ -14,7 +14,7 @@ from the committed schema and catalog, then apply the saved amendment batches in
 - `amendments-codex-*.json` — amendment batches as received from the reviewer, kept verbatim
   alongside the manifest they were applied to, for an audit trail of who confirmed what and when.
 
-**Current review state:** 1,779 of 3,047 rows are reviewer-confirmed, with 1,268 at the
+**Current review state:** 2,141 of 3,047 rows are reviewer-confirmed, with 906 at the
 mechanical default. Batch 01 confirmed 15 rows, batch 02 completed the 34 active S01 shell
 and routing rows, batch 03 completed the 64 active S02 Launchpad and Topbar rows, and batch
 04 completed the 117 active S03 Folios library rows. Batch 05 confirmed 25 S04 Folio actions
@@ -26,8 +26,10 @@ completed the 11 R02 automated verification gate applicability cases. Batches 13
 completed the remaining Document editor, A4 output and Deck editor and preview cases
 (D01–D04, P01–P02). Batches 19–22 completed Document and Deck preflight, print,
 export scope, and PDF finishing (X01–X04, 296 rows). Batches 23 and 24 completed
-95 Workspace storage and migration rows and 75 import and backup rows. The manifest contains
-1,778 applicable decisions and one not-applicable decision. Content utilities are next.
+95 Workspace storage and migration rows and 75 import and backup rows. Batch 25
+completed all 362 content and figure utility applicability reviews. The manifest contains
+2,140 applicable decisions and one not-applicable decision. Offline lifecycle and build
+governance inventory are next.
 
 Batches 04 and 05 record fixture corrections for the empty Folios actions, Reset filters,
 and the empty and multi-selection Preview branches. The selection count is a local behavior

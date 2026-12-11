@@ -1,0 +1,2536 @@
+[
+  {
+    "rowId": "INV:src/utils/dateRules.ts/calendar:a",
+    "status": "applicable",
+    "rationale": "Document metadata and preflight both use the calendar validator. A real leap day and nearby malformed or impossible dates cover its acceptance and rejection boundary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/isreserveddomid-blocks-standards-pageworks-interface-dom-ids-and-reserved--l14:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:14 applies to Document Preview's cross-reference index and preflight reference audit because root is reserved for the application mount.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/isreserveddomid-blocks-standards-pageworks-interface-dom-ids-and-reserved--l15:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:15 applies to Document Preview's cross-reference index and preflight reference audit because print-export-root is reserved for the isolated print tree.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/isreserveddomid-blocks-standards-pageworks-interface-dom-ids-and-reserved--l16:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:16 applies to Document Preview's cross-reference index and preflight reference audit because pw-sheet is reserved by the sheet interface naming family.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/isreserveddomid-blocks-standards-pageworks-interface-dom-ids-and-reserved--l17:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:17 applies to Document Preview's cross-reference index and preflight reference audit because cov-title is reserved by the cover editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/isreserveddomid-blocks-standards-pageworks-interface-dom-ids-and-reserved--l18:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:18 applies to Document Preview's cross-reference index and preflight reference audit because btn-open-export is reserved by the action control naming family.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/isreserveddomid-blocks-standards-pageworks-interface-dom-ids-and-reserved--l19:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:19 applies to Document Preview's cross-reference index and preflight reference audit because export-dialog-title is reserved by the dialog interface.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/isreserveddomid-blocks-standards-pageworks-interface-dom-ids-and-reserved--l20:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:20 applies to Document Preview's cross-reference index and preflight reference audit because preview-anchor-1 is reserved for preview navigation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/isreserveddomid-blocks-standards-pageworks-interface-dom-ids-and-reserved--l22:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:22 applies to Document Preview's cross-reference index and preflight reference audit because sec-scope remains available as an authored heading anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/isreserveddomid-blocks-standards-pageworks-interface-dom-ids-and-reserved--l23:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:23 applies to Document Preview's cross-reference index and preflight reference audit because tbl-sla remains available as an authored table anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/isreserveddomid-blocks-standards-pageworks-interface-dom-ids-and-reserved--l24:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:24 applies to Document Preview's cross-reference index and preflight reference audit because fig-arch remains available as an authored figure anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/isreserveddomid-blocks-standards-pageworks-interface-dom-ids-and-reserved--l25:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:25 applies to Document Preview's cross-reference index and preflight reference audit because rev remains available as the automatic Revision History reference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/extractheadinganchor-and-parsefigurecaptionline-strip-id-cleanly-l29:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:29 applies to Document Preview's cross-reference index and preflight reference audit because the anchored heading splits visible title from the trailing target ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/extractheadinganchor-and-parsefigurecaptionline-strip-id-cleanly-l33:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:33 applies to Document Preview's cross-reference index and preflight reference audit because a plain heading stays unchanged and reports no anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/extractheadinganchor-and-parsefigurecaptionline-strip-id-cleanly-l37:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:37 applies to Document Preview's cross-reference index and preflight reference audit because an anchored caption carries its readable caption and separate Figure ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/extractheadinganchor-and-parsefigurecaptionline-strip-id-cleanly-l41:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:41 applies to Document Preview's cross-reference index and preflight reference audit because an unanchored Figure caption still yields a caption object.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/extractheadinganchor-and-parsefigurecaptionline-strip-id-cleanly-l45:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:45 applies to Document Preview's cross-reference index and preflight reference audit because an ordinary line remains outside Figure-caption parsing.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l124:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:124 applies to Document Preview's cross-reference index and preflight reference audit because the valid authored index contains no duplicate IDs.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l125:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:125 applies to Document Preview's cross-reference index and preflight reference audit because the valid authored index contains no reserved target collisions.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l126:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:126 applies to Document Preview's cross-reference index and preflight reference audit because every reference in the valid mixed fixture resolves.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l131:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:131 applies to Document Preview's cross-reference index and preflight reference audit because the overview target receives Section 1.1.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l132:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:132 applies to Document Preview's cross-reference index and preflight reference audit because the overview target resolves to its actual expanded page 3.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l133:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:133 applies to Document Preview's cross-reference index and preflight reference audit because a nested heading receives Section 1.1.1 under its parent.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l134:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:134 applies to Document Preview's cross-reference index and preflight reference audit because an unnumbered heading retains its readable detail label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l135:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:135 applies to Document Preview's cross-reference index and preflight reference audit because the first main Figure is labeled Figure 1.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l136:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:136 applies to Document Preview's cross-reference index and preflight reference audit because the first main Figure resolves to page 3.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l138:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:138 applies to Document Preview's cross-reference index and preflight reference audit because the later heading receives Section 2.1.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l139:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:139 applies to Document Preview's cross-reference index and preflight reference audit because the later heading resolves to page 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l140:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:140 applies to Document Preview's cross-reference index and preflight reference audit because the initial portrait table receives Table 1.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l141:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:141 applies to Document Preview's cross-reference index and preflight reference audit because the initial portrait table resolves to page 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l143:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:143 applies to Document Preview's cross-reference index and preflight reference audit because the rotated table continues the table sequence as Table 2.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l144:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:144 applies to Document Preview's cross-reference index and preflight reference audit because the rotated table resolves to page 5.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l146:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:146 applies to Document Preview's cross-reference index and preflight reference audit because the post-landscape heading continues as Section 2.2.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l147:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:147 applies to Document Preview's cross-reference index and preflight reference audit because the post-landscape heading resolves to page 6.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l148:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:148 applies to Document Preview's cross-reference index and preflight reference audit because the next figure continues the figure sequence as Figure 2.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l149:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:149 applies to Document Preview's cross-reference index and preflight reference audit because the next figure resolves to page 6.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l152:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:152 applies to Document Preview's cross-reference index and preflight reference audit because the appendix heading starts the A-prefixed heading sequence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l153:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:153 applies to Document Preview's cross-reference index and preflight reference audit because the appendix heading resolves to the appendix page 7.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l154:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:154 applies to Document Preview's cross-reference index and preflight reference audit because the appendix table uses its own Table A1 numbering.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l155:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:155 applies to Document Preview's cross-reference index and preflight reference audit because the appendix table resolves to its actual page 7.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l156:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:156 applies to Document Preview's cross-reference index and preflight reference audit because the appendix figure uses its own Figure A1 numbering.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l157:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:157 applies to Document Preview's cross-reference index and preflight reference audit because the appendix figure resolves to page 7.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l160:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:160 applies to Document Preview's cross-reference index and preflight reference audit because the automatic revision anchor resolves to page 8.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l164:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:164 applies to Document Preview's cross-reference index and preflight reference audit because the post-landscape slice carries the counters that precede it in the source sequence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l173:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:173 applies to Document Preview's cross-reference index and preflight reference audit because an implicit table reference resolves to the published Table 2 label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l180:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:180 applies to Document Preview's cross-reference index and preflight reference audit because a page reference to the rotated table resolves to page 5.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l187:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:187 applies to Document Preview's cross-reference index and preflight reference audit because a table reference with custom text preserves the authored label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l194:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:194 applies to Document Preview's cross-reference index and preflight reference audit because a custom table page reference combines the authored label with page 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l205:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:205 applies to Document Preview's cross-reference index and preflight reference audit because a missing target produces an explicit unresolved result.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-numbers-headings-portrait-landscape-tables-figure-l206:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:206 applies to Document Preview's cross-reference index and preflight reference audit because unresolved target text retains the ID in a visible placeholder.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-flags-duplicates-reserved-dom-ids-and-missing-tar-l231:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:231 applies to Document Preview's cross-reference index and preflight reference audit because the repeated ID diagnostic preserves exact duplicate location.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-flags-duplicates-reserved-dom-ids-and-missing-tar-l232:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:232 applies to Document Preview's cross-reference index and preflight reference audit because the reserved interface ID diagnostic preserves the authoring line.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/buildcrossreferenceindex-flags-duplicates-reserved-dom-ids-and-missing-tar-l233:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:233 applies to Document Preview's cross-reference index and preflight reference audit because missing reference diagnostics exclude fenced examples and retain actual unresolved target locations.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/flowed-pages-get-their-own-counters-and-anchors-resolve-to-the-continued-p-l271:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:271 applies to Document Preview's cross-reference index and preflight reference audit because continued pages carry the per-slice positions, table offsets and heading counters.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/flowed-pages-get-their-own-counters-and-anchors-resolve-to-the-continued-p-l280:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:280 applies to Document Preview's cross-reference index and preflight reference audit because initial flowed table links to the first output page.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/flowed-pages-get-their-own-counters-and-anchors-resolve-to-the-continued-p-l281:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:281 applies to Document Preview's cross-reference index and preflight reference audit because a heading after the flow break links to continued page 3.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/flowed-pages-get-their-own-counters-and-anchors-resolve-to-the-continued-p-l282:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:282 applies to Document Preview's cross-reference index and preflight reference audit because the second table keeps its ordinal across the flow break.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.test.ts/flowed-pages-get-their-own-counters-and-anchors-resolve-to-the-continued-p-l283:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at crossReferences.test.ts:283 applies to Document Preview's cross-reference index and preflight reference audit because the second table links to the same continued page as its content.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/diagram-palette-mirrors-the-vendored-irvantri-standards-tokens-b02-rec-a04-l26:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:26 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because every declared diagram palette color occurs in the vendored token artifact.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/isdiagrampalettecolor-accepts-b02-palette-values-in-any-notation-and-rejec-l31:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:31 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the capitalized approved Slate color is admitted.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/isdiagrampalettecolor-accepts-b02-palette-values-in-any-notation-and-rejec-l32:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:32 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the equivalent lowercase Slate spelling is also admitted.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/isdiagrampalettecolor-accepts-b02-palette-values-in-any-notation-and-rejec-l33:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:33 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because short white hex is normalized to the approved color.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/isdiagrampalettecolor-accepts-b02-palette-values-in-any-notation-and-rejec-l34:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:34 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because named white is normalized to the approved color.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/isdiagrampalettecolor-accepts-b02-palette-values-in-any-notation-and-rejec-l35:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:35 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the RGB form of Deep Navy is admitted.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/isdiagrampalettecolor-accepts-b02-palette-values-in-any-notation-and-rejec-l36:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:36 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the none paint value is valid for a nonfilled component.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/isdiagrampalettecolor-accepts-b02-palette-values-in-any-notation-and-rejec-l37:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:37 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because currentColor can inherit the existing compliant color.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/isdiagrampalettecolor-accepts-b02-palette-values-in-any-notation-and-rejec-l38:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:38 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because an internal palette-related fragment reference is admitted.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/isdiagrampalettecolor-accepts-b02-palette-values-in-any-notation-and-rejec-l39:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:39 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because raw nonpalette pure red in hex form is rejected.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/isdiagrampalettecolor-accepts-b02-palette-values-in-any-notation-and-rejec-l40:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:40 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because raw nonpalette named red is rejected.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/isdiagrampalettecolor-accepts-b02-palette-values-in-any-notation-and-rejec-l41:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:41 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because an unsupported nonpalette color notation is rejected.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/isdiagrampalettecolor-accepts-b02-palette-values-in-any-notation-and-rejec-l42:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:42 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because a transparency-appended hex value is outside the admitted palette forms.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-passes-the-committed-normative-fixture-with-no-issues-e-l47:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:47 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the committed conforming fixture has no diagram issues.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-passes-the-committed-normative-fixture-with-no-issues-e-l48:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:48 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the committed conforming fixture passes the sanitizer audit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-passes-the-committed-normative-fixture-with-no-issues-e-l49:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:49 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the conforming asset remains a valid SVG element.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-passes-the-committed-normative-fixture-with-no-issues-e-l50:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:50 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the conforming diagram retains its accessible name.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-passes-the-committed-normative-fixture-with-no-issues-e-l51:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:51 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the conforming diagram retains its expected Preflight label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-scripts-event-handlers-foreignobject-and-smil-an-l62:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:62 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the prohibited-content fixture is rejected by the audit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-scripts-event-handlers-foreignobject-and-smil-an-l64:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:64 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the audit reports each prohibited element and attribute class in the fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-scripts-event-handlers-foreignobject-and-smil-an-l65:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:65 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the rendered repair omits the prohibited active-content classes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-scripts-event-handlers-foreignobject-and-smil-an-l66:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:66 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the controlled white rectangle survives sanitization.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-scripts-event-handlers-foreignobject-and-smil-an-l67:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:67 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the controlled Deep Navy circle survives sanitization.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-external-references-javascript-links-and-embedde-l80:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:80 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the mixed external-reference and raster fixture is flagged.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-external-references-javascript-links-and-embedde-l82:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:82 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the external-reference issue category is present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-external-references-javascript-links-and-embedde-l83:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:83 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the raster-embedding issue category is present.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-external-references-javascript-links-and-embedde-l84:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:84 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the sanitizer output omits the disallowed external links and image element.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-external-references-javascript-links-and-embedde-l85:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:85 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because a valid same-document symbol reference survives sanitize.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-external-references-javascript-links-and-embedde-l86:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:86 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because controlled inline white styling survives removing external references.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-decodes-entity-obfuscated-attribute-values-before-check-l91:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:91 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the encoded disallowed reference is detected after normalizing the value.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-decodes-entity-obfuscated-attribute-values-before-check-l92:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:92 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the processed output removes the rejected URL value.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-off-palette-colors-in-attributes-inline-styles-a-l102:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:102 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the fixture with nonpalette attributes and styles is flagged.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-off-palette-colors-in-attributes-inline-styles-a-l104:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:104 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the diagnostic counts all three distinct nonpalette occurrences.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-off-palette-colors-in-attributes-inline-styles-a-l105:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:105 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because rejected colors are removed from the permitted output.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-off-palette-colors-in-attributes-inline-styles-a-l106:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:106 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the approved Slate stroke survives.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-off-palette-colors-in-attributes-inline-styles-a-l107:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:107 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the compliant stylesheet paint rule survives.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-strips-off-palette-colors-in-attributes-inline-styles-a-l108:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:108 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because a permissible inline font-size declaration survives.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-blocks-gradients-doctype-entity-subsets-and-non-svg-roo-l115:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:115 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because a disallowed gradient is rejected.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-blocks-gradients-doctype-entity-subsets-and-non-svg-roo-l116:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:116 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the gradient issue is classified as a disallowed element.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-blocks-gradients-doctype-entity-subsets-and-non-svg-roo-l117:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:117 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the disallowed gradient does not appear in the resulting SVG.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-blocks-gradients-doctype-entity-subsets-and-non-svg-roo-l122:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:122 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because a disallowed document-type declaration is audited.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-blocks-gradients-doctype-entity-subsets-and-non-svg-roo-l123:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:123 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because document-type input gets its own issue category.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-blocks-gradients-doctype-entity-subsets-and-non-svg-roo-l124:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:124 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the safe output does not contain that document-type or entity declaration.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-blocks-gradients-doctype-entity-subsets-and-non-svg-roo-l127:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:127 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because a non-SVG root does not pass the SVG validator.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-blocks-gradients-doctype-entity-subsets-and-non-svg-roo-l128:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:128 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the invalid non-SVG root yields no renderable markup.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-blocks-gradients-doctype-entity-subsets-and-non-svg-roo-l129:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:129 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the invalid root reports a parse failure category.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-drops-editor-metadata-silently-and-escapes-text-safely-l138:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:138 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because removable editor metadata does not create a false failure on otherwise allowable content.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-drops-editor-metadata-silently-and-escapes-text-safely-l139:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:139 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because removable editor-only metadata is absent from application output.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-drops-editor-metadata-silently-and-escapes-text-safely-l140:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:140 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because visible diagram text is escaped consistently for markup rendering.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-is-idempotent-l146:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:146 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because running the sanitizer again accepts the already sanitized diagram.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizediagramsvg-is-idempotent-l147:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:147 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the sanitized output remains unchanged on the second pass.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/encode-decode-svg-data-uris-round-trip-utf-8-text-and-percent-encoded-payl-l153:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:153 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the SVG encoder emits the expected data-URI media type.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/encode-decode-svg-data-uris-round-trip-utf-8-text-and-percent-encoded-payl-l154:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:154 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the UTF-8 decoded SVG matches the input.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/encode-decode-svg-data-uris-round-trip-utf-8-text-and-percent-encoded-payl-l155:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:155 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because percent-encoded SVG content also decodes to the original markup.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/encode-decode-svg-data-uris-round-trip-utf-8-text-and-percent-encoded-payl-l159:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:159 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because PNG is outside the SVG decoder's domain.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/encode-decode-svg-data-uris-round-trip-utf-8-text-and-percent-encoded-payl-l160:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:160 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because malformed encoded SVG payload does not decode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/auditsvgfiguresrc-only-audits-embedded-svg-data-uris-l164:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:164 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the SVG audit leaves a raster source to the Figure classifier.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/auditsvgfiguresrc-only-audits-embedded-svg-data-uris-l165:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:165 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because a nonembedded SVG path does not enter the embedded audit path.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/auditsvgfiguresrc-only-audits-embedded-svg-data-uris-l167:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:167 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the clean embedded SVG passes its audit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/auditsvgfiguresrc-only-audits-embedded-svg-data-uris-l169:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:169 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the nonconforming embedded SVG fails its audit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/auditsvgfiguresrc-only-audits-embedded-svg-data-uris-l170:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:170 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the audit summary reports the observed single issue category.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/getrenderablefiguresrc-renders-the-stripped-svg-and-passes-other-sources-t-l174:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:174 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the rendering helper leaves non-SVG Figure data intact.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/getrenderablefiguresrc-renders-the-stripped-svg-and-passes-other-sources-t-l177:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:177 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because a sanitizable embedded Figure still yields a renderable representation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/getrenderablefiguresrc-renders-the-stripped-svg-and-passes-other-sources-t-l178:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:178 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because sanitized preview data omits the prohibited event attribute.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/getrenderablefiguresrc-renders-the-stripped-svg-and-passes-other-sources-t-l179:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:179 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because an unusable SVG payload yields no preview representation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizesvgfiguresinline-rewrites-only-svg-data-uris-on-a-figure-line-and--l186:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:186 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the repair changes a line with an affected SVG.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizesvgfiguresinline-rewrites-only-svg-data-uris-on-a-figure-line-and--l187:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:187 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the rewritten line preserves the unchanged companion Figure and authored ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizesvgfiguresinline-rewrites-only-svg-data-uris-on-a-figure-line-and--l189:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:189 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the repaired embedded Figure passes the SVG audit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/sanitizesvgfiguresinline-rewrites-only-svg-data-uris-on-a-figure-line-and--l190:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:190 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because applying the line repair again preserves the valid result.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-styles-nodes-the-emphasized-node-connectors-and-labels--l203:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:203 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the diagram preset reports an actual change for the unstyled fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-styles-nodes-the-emphasized-node-connectors-and-labels--l204:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:204 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the transformed preset result passes the SVG sanitizer audit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-styles-nodes-the-emphasized-node-connectors-and-labels--l207:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:207 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the preset preserves the white full-canvas background geometry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-styles-nodes-the-emphasized-node-connectors-and-labels--l209:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:209 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the preset adds the intended standard node styling without changing its geometry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-styles-nodes-the-emphasized-node-connectors-and-labels--l214:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:214 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the preset applies the designated emphasized-node treatment.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-styles-nodes-the-emphasized-node-connectors-and-labels--l219:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:219 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the ordinary node label receives the controlled text font and fill.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-styles-nodes-the-emphasized-node-connectors-and-labels--l220:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:220 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the emphasized-node label retains its intended white text treatment.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-styles-nodes-the-emphasized-node-connectors-and-labels--l222:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:222 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the preset defines the shared arrow marker exactly where the output needs it.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-styles-nodes-the-emphasized-node-connectors-and-labels--l223:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:223 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the transformed connector uses the intended prescribed line and marker.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-keeps-only-one-emphasized-node-and-is-idempotent-l237:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:237 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because only one node in the transformed fixture retains the emphasized fill.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-keeps-only-one-emphasized-node-and-is-idempotent-l239:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:239 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because a second preset application reports no change.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-keeps-only-one-emphasized-node-and-is-idempotent-l240:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:240 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the idempotent second pass leaves output bytes the same.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-on-the-fixture-upgrades-connectors-to-deep-navy-arrows-l245:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:245 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the fixture's two connectors receive the expected marker references.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-on-the-fixture-upgrades-connectors-to-deep-navy-arrows-l246:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:246 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the fixture's two connector lines use the controlled Deep Navy stroke.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.test.ts/applydiagrampreset-on-the-fixture-upgrades-connectors-to-deep-navy-arrows-l247:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at diagramSvg.test.ts:247 applies to the figure preview sanitizer, preflight SVG audit, or Figures panel preset because the updated connector fixture still passes its sanitizer audit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/indexdocumentassets-tracks-usages-across-sections-ignores-code-fences-and--l65:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:65 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the Document index counts all three uploaded assets.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/indexdocumentassets-tracks-usages-across-sections-ignores-code-fences-and--l66:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:66 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the Document index distinguishes the one unused figure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/indexdocumentassets-tracks-usages-across-sections-ignores-code-fences-and--l69:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:69 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the inspected Photo is recognized as PNG.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/indexdocumentassets-tracks-usages-across-sections-ignores-code-fences-and--l70:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:70 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the inspected Photo is classified as raster.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/indexdocumentassets-tracks-usages-across-sections-ignores-code-fences-and--l71:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:71 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the Photo aggregates both document usages.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/indexdocumentassets-tracks-usages-across-sections-ignores-code-fences-and--l72:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:72 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the usage index retains section, visible label, source line and local count for each reference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/indexdocumentassets-tracks-usages-across-sections-ignores-code-fences-and--l81:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:81 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the Flow figure is identified as SVG.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/indexdocumentassets-tracks-usages-across-sections-ignores-code-fences-and--l82:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:82 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the Flow figure is not classified as raster.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/indexdocumentassets-tracks-usages-across-sections-ignores-code-fences-and--l83:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:83 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the invalid diagram produces a sanitize-needed flag on its index entry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/indexdocumentassets-tracks-usages-across-sections-ignores-code-fences-and--l84:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:84 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the index exposes a readable issue summary for the audited SVG.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/indexdocumentassets-tracks-usages-across-sections-ignores-code-fences-and--l85:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:85 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the Flow figure keeps its single recorded occurrence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/indexdocumentassets-tracks-usages-across-sections-ignores-code-fences-and--l88:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:88 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the orphan's use count remains zero.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/normalizerenamedassetid-preserves-canonical-extension-and-rejects-empty-or-l95:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:95 applies to the Figures panel insertion workflow and workspace asset rename and replacement because renamed text is normalized to a filesystem-safe stem with original extension.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/normalizerenamedassetid-preserves-canonical-extension-and-rejects-empty-or-l99:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:99 applies to the Figures panel insertion workflow and workspace asset rename and replacement because a requested extension change during rename cannot force a format change.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/normalizerenamedassetid-preserves-canonical-extension-and-rejects-empty-or-l102:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:102 applies to the Figures panel insertion workflow and workspace asset rename and replacement because a normalized rename to the same ID is reported as unchanged.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/normalizerenamedassetid-preserves-canonical-extension-and-rejects-empty-or-l105:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:105 applies to the Figures panel insertion workflow and workspace asset rename and replacement because an empty normalized asset name is rejected.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/normalizerenamedassetid-preserves-canonical-extension-and-rejects-empty-or-l108:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:108 applies to the Figures panel insertion workflow and workspace asset rename and replacement because a collision with another asset ID is rejected.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/renamedocumentasset-rewrites-asset-id-references-across-all-prose-sections-l116:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:116 applies to the Figures panel insertion workflow and workspace asset rename and replacement because a valid rename produces a successful result.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/renamedocumentasset-rewrites-asset-id-references-across-all-prose-sections-l119:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:119 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the rename's returned ID contains the expected retained raster extension.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/renamedocumentasset-rewrites-asset-id-references-across-all-prose-sections-l120:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:120 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the rename counts the two real references it rewrites.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/renamedocumentasset-rewrites-asset-id-references-across-all-prose-sections-l121:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:121 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the accepted new ID preserves the original bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/renamedocumentasset-rewrites-asset-id-references-across-all-prose-sections-l122:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:122 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the old ID is removed from the resulting asset map.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/renamedocumentasset-rewrites-asset-id-references-across-all-prose-sections-l123:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:123 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the first rewritten link retains its anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/renamedocumentasset-rewrites-asset-id-references-across-all-prose-sections-l124:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:124 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the repeated rewritten link retains its optional title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/renamedocumentasset-rewrites-asset-id-references-across-all-prose-sections-l126:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:126 applies to the Figures panel insertion workflow and workspace asset rename and replacement because a fenced unrelated example remains unchanged.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l135:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:135 applies to the Figures panel insertion workflow and workspace asset rename and replacement because a same-format replacement returns the expected successful result.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l136:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:136 applies to the Figures panel insertion workflow and workspace asset rename and replacement because a same-format replacement keeps the original ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l137:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:137 applies to the Figures panel insertion workflow and workspace asset rename and replacement because a same-format replacement does not signal extension migration.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l138:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:138 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the original ID now maps to the replacement bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l139:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:139 applies to the Figures panel insertion workflow and workspace asset rename and replacement because same-format replacement avoids rewriting section data.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l143:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:143 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the replacement from PNG to SVG returns a usable result.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l144:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:144 applies to the Figures panel insertion workflow and workspace asset rename and replacement because cross-format replacement chooses the new SVG ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l145:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:145 applies to the Figures panel insertion workflow and workspace asset rename and replacement because cross-format replacement reports its extension change.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l146:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:146 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the cross-format operation reports both rewritten references.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l147:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:147 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the new SVG key stores the supplied vector bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l148:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:148 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the previous PNG key is removed from the resulting map.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l149:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:149 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the first migrated reference keeps its Figure anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/replacedocumentasset-keeps-id-for-same-format-and-migrates-extension-links-l150:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:150 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the second migrated reference preserves its title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/deletedocumentasset-and-removeunuseddocumentassets-clean-up-assets-safely-l157:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:157 applies to the Figures panel insertion workflow and workspace asset rename and replacement because deleting the selected asset preserves the unrelated PNG map entry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/deletedocumentasset-and-removeunuseddocumentassets-clean-up-assets-safely-l158:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:158 applies to the Figures panel insertion workflow and workspace asset rename and replacement because deleting the final asset removes the optional map entirely.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/deletedocumentasset-and-removeunuseddocumentassets-clean-up-assets-safely-l161:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:161 applies to the Figures panel insertion workflow and workspace asset rename and replacement because cleanup reports only the unreferenced chart for removal.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/deletedocumentasset-and-removeunuseddocumentassets-clean-up-assets-safely-l162:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:162 applies to the Figures panel insertion workflow and workspace asset rename and replacement because cleanup retains the referenced Photo and its bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/buildinsertassetmarkdown-and-insertmarkdownblockatposition-produce-clean-s-l167:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:167 applies to the Figures panel insertion workflow and workspace asset rename and replacement because single Figure insertion emits asset reference plus expected caption.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/buildinsertassetmarkdown-and-insertmarkdownblockatposition-produce-clean-s-l173:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:173 applies to the Figures panel insertion workflow and workspace asset rename and replacement because dual Figure insertion emits a supported side-by-side block.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/buildinsertassetmarkdown-and-insertmarkdownblockatposition-produce-clean-s-l179:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:179 applies to the Figures panel insertion workflow and workspace asset rename and replacement because insertion preserves surrounding prose at the requested cursor location.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/buildinsertassetmarkdown-and-insertmarkdownblockatposition-produce-clean-s-l183:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:183 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the resulting caret advances past exactly the inserted block.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/estimatedatauridecodedbytes-formatassetbytes-and-datauritoblob-decode-payl-l187:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:187 applies to the Figures panel insertion workflow and workspace asset rename and replacement because a zero-byte display value is formatted as 0 B.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/estimatedatauridecodedbytes-formatassetbytes-and-datauritoblob-decode-payl-l188:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:188 applies to the Figures panel insertion workflow and workspace asset rename and replacement because sub-kilobyte Figure size displays in bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/estimatedatauridecodedbytes-formatassetbytes-and-datauritoblob-decode-payl-l189:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:189 applies to the Figures panel insertion workflow and workspace asset rename and replacement because small kilobyte Figure size preserves the intended decimal precision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/estimatedatauridecodedbytes-formatassetbytes-and-datauritoblob-decode-payl-l190:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:190 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the larger kilobyte size label uses the expected precision.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/estimatedatauridecodedbytes-formatassetbytes-and-datauritoblob-decode-payl-l191:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:191 applies to the Figures panel insertion workflow and workspace asset rename and replacement because megabyte size uses the specified two-decimal format.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/estimatedatauridecodedbytes-formatassetbytes-and-datauritoblob-decode-payl-l193:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:193 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the decoded SVG byte estimate includes the fixture's actual payload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/estimatedatauridecodedbytes-formatassetbytes-and-datauritoblob-decode-payl-l195:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:195 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the valid data URI produces an available Blob.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/estimatedatauridecodedbytes-formatassetbytes-and-datauritoblob-decode-payl-l196:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:196 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the Blob retains the SVG MIME value.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/estimatedatauridecodedbytes-formatassetbytes-and-datauritoblob-decode-payl-l197:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:197 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the Blob contains the original SVG text.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/estimatedatauridecodedbytes-formatassetbytes-and-datauritoblob-decode-payl-l198:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:198 applies to the Figures panel insertion workflow and workspace asset rename and replacement because non-data input does not become a downloadable Blob.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/filterfigureentries-filters-entries-by-all-image-png-jpeg-and-vector-svg-l211:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:211 applies to the Figures panel insertion workflow and workspace asset rename and replacement because All returns the complete supported image and vector fixture set.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/filterfigureentries-filters-entries-by-all-image-png-jpeg-and-vector-svg-l217:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:217 applies to the Figures panel insertion workflow and workspace asset rename and replacement because Images returns only the admitted PNG and JPEG entries.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/filterfigureentries-filters-entries-by-all-image-png-jpeg-and-vector-svg-l223:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:223 applies to the Figures panel insertion workflow and workspace asset rename and replacement because Vector returns only the SVG entries.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/preparevectorpresetassetupdates-transforms-changed-svgs-detects-approved-u-l265:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:265 applies to the Figures panel insertion workflow and workspace asset rename and replacement because applying the preset to an already matching asset succeeds.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/preparevectorpresetassetupdates-transforms-changed-svgs-detects-approved-u-l267:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:267 applies to the Figures panel insertion workflow and workspace asset rename and replacement because a pre-styled vector yields zero changed entries.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/preparevectorpresetassetupdates-transforms-changed-svgs-detects-approved-u-l268:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:268 applies to the Figures panel insertion workflow and workspace asset rename and replacement because a no-change preset has no changed Approved-dependent entries.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/preparevectorpresetassetupdates-transforms-changed-svgs-detects-approved-u-l291:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:291 applies to the Figures panel insertion workflow and workspace asset rename and replacement because a valid vector preset produces the expected successful result.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/preparevectorpresetassetupdates-transforms-changed-svgs-detects-approved-u-l293:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:293 applies to the Figures panel insertion workflow and workspace asset rename and replacement because only the intended changed vector appears in changed entries.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/preparevectorpresetassetupdates-transforms-changed-svgs-detects-approved-u-l294:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:294 applies to the Figures panel insertion workflow and workspace asset rename and replacement because exactly one affected result has Approved usage.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/preparevectorpresetassetupdates-transforms-changed-svgs-detects-approved-u-l295:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:295 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the resulting map carries transformed vector content.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/preparevectorpresetassetupdates-transforms-changed-svgs-detects-approved-u-l296:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:296 applies to the Figures panel insertion workflow and workspace asset rename and replacement because the selected fixture produces one actionable issue notice.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.test.ts/preparevectorpresetassetupdates-transforms-changed-svgs-detects-approved-u-l317:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figureAssets.test.ts:317 applies to the Figures panel insertion workflow and workspace asset rename and replacement because an invalid SVG fails the vector preset preparation path.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/validatefigurefile-allows-png-jpeg-and-svg-under-2-mb-l21:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:21 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because PNG is admitted by the supported MIME and size checks.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/validatefigurefile-allows-png-jpeg-and-svg-under-2-mb-l22:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:22 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because JPEG is admitted by a separate supported-format branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/validatefigurefile-allows-png-jpeg-and-svg-under-2-mb-l23:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:23 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because SVG passes the supported vector format gate.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/validatefigurefile-rejects-gif-webp-empty-and-oversized-2-mb-files-e05-5-6-l28:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:28 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because GIF is rejected by the Figure uploader.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/validatefigurefile-rejects-gif-webp-empty-and-oversized-2-mb-files-e05-5-6-l29:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:29 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the GIF rejection retains its E05 rule reference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/validatefigurefile-rejects-gif-webp-empty-and-oversized-2-mb-files-e05-5-6-l32:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:32 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because WebP is outside the admitted Figure types.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/validatefigurefile-rejects-gif-webp-empty-and-oversized-2-mb-files-e05-5-6-l35:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:35 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a zero-byte Figure is rejected.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/validatefigurefile-rejects-gif-webp-empty-and-oversized-2-mb-files-e05-5-6-l38:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:38 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a raw Figure above the app's maximum size is rejected.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/validatefigurefile-rejects-gif-webp-empty-and-oversized-2-mb-files-e05-5-6-l39:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:39 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the size error displays the applicable 2 MB limit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/derivealtfromfilename-cleans-separators-and-capitalizes-l43:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:43 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because filename-derived alt text removes separators and the extension.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/derivealtfromfilename-cleans-separators-and-capitalizes-l44:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:44 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because an empty filename produces the fallback Figure alt text.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/buildfiguremarkdown-builds-single-and-side-by-side-figure-blocks-l52:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:52 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a single Figure produces the expected Markdown block and caption.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/buildfiguremarkdown-builds-single-and-side-by-side-figure-blocks-l61:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:61 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because two Figures produce the side-by-side Markdown representation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l69:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:69 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a standalone SVG figure is recognized.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l70:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:70 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a single parsed Figure contains exactly one image.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l71:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:71 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the parsed single Figure retains its SVG type.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l72:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:72 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because an SVG figure does not get raster classification.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l73:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:73 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the parsed image retains the authored title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l74:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:74 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because one Figure image does not trigger a grouping error.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l79:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:79 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a standalone side-by-side Figure line is recognized.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l80:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:80 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the side-by-side fixture retains both images.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l81:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:81 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the first paired image receives its own raster classification.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l82:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:82 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the second paired image receives its own raster classification.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l83:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:83 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because two images remain within the inline grouping limit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l88:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:88 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a triple is parsed so its oversized group can be reported.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l89:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:89 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a three-image Figure triggers the grouping flag.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/parsefigureline-parses-single-side-by-side-and-detects-2-images-e05-5-6-3-l92:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:92 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because an image occurrence embedded in a prose sentence is not treated as the standalone Figure form.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/classifyfiguresrc-rejects-gif-webp-malformed-remote-l96:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:96 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because embedded GIF data is outside allowed printable Figure sources.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/classifyfiguresrc-rejects-gif-webp-malformed-remote-l97:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:97 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because embedded WebP data is outside allowed printable Figure sources.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/classifyfiguresrc-rejects-gif-webp-malformed-remote-l98:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:98 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a PNG data-URI header with no payload is not a valid Figure source.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/classifyfiguresrc-rejects-gif-webp-malformed-remote-l99:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:99 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because remote image URLs are rejected by the embedded-source classifier.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/classifyfiguresrc-rejects-gif-webp-malformed-remote-l100:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:100 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the synthetic populated PNG data URI is admitted.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/computerasterdisplaywidthmm-places-at-300-ppi-and-caps-at-170-mm-l105:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:105 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because 1500 raster pixels convert to 127 mm at the target density.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/computerasterdisplaywidthmm-places-at-300-ppi-and-caps-at-170-mm-l107:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:107 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because wide raster display is clipped to the 170 mm layout limit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/findrasterfiguresinsections-detects-png-jpeg-but-ignores-vector-svg-e05-5--l122:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:122 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the Press scan keeps the one raster and omits the vector fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/findrasterfiguresinsections-detects-png-jpeg-but-ignores-vector-svg-e05-5--l123:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:123 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the raster diagnostic retains its authored Photo label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/findrasterfiguresinsections-detects-png-jpeg-but-ignores-vector-svg-e05-5--l124:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:124 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the raster diagnostic identifies the affected chapter.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/registerfigureasset-generates-compact-readable-ids-deduplicates-identical--l135:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:135 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a fresh named image receives the normalized first asset ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/registerfigureasset-generates-compact-readable-ids-deduplicates-identical--l136:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:136 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the new asset reference uses the compact asset prefix.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/registerfigureasset-generates-compact-readable-ids-deduplicates-identical--l137:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:137 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because first registration is reported as a new payload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/registerfigureasset-generates-compact-readable-ids-deduplicates-identical--l138:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:138 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the generated asset ID maps to the original image bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/registerfigureasset-generates-compact-readable-ids-deduplicates-identical--l146:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:146 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because an identical payload reuses the first asset ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/registerfigureasset-generates-compact-readable-ids-deduplicates-identical--l147:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:147 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the repeat payload is marked reused.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/registerfigureasset-generates-compact-readable-ids-deduplicates-identical--l148:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:148 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the reuse path leaves the existing asset map intact.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/registerfigureasset-generates-compact-readable-ids-deduplicates-identical--l156:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:156 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because different bytes with the same initial name receive a disambiguated ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/registerfigureasset-generates-compact-readable-ids-deduplicates-identical--l157:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:157 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the compact reference agrees with the suffixed collision ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/registerfigureasset-generates-compact-readable-ids-deduplicates-identical--l158:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:158 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the suffixed ID stores the new bytes instead of overwriting the first entry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/asset-id-references-resolve-classify-and-enforce-press-pdf-raster-blocking-l166:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:166 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because resolving a registered asset ID returns the named payload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/asset-id-references-resolve-classify-and-enforce-press-pdf-raster-blocking-l167:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:167 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because an unknown asset ID resolves to null.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/asset-id-references-resolve-classify-and-enforce-press-pdf-raster-blocking-l168:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:168 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a directly embedded data URI survives the asset resolver intact.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/asset-id-references-resolve-classify-and-enforce-press-pdf-raster-blocking-l170:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:170 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the registered SVG path resolves and classifies as vector.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/asset-id-references-resolve-classify-and-enforce-press-pdf-raster-blocking-l175:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:175 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the registered PNG path resolves and classifies as raster.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/asset-id-references-resolve-classify-and-enforce-press-pdf-raster-blocking-l180:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:180 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because classification distinguishes an unresolved local asset ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/asset-id-references-resolve-classify-and-enforce-press-pdf-raster-blocking-l197:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:197 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the Press scan through asset references produces just the PNG warning candidate.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/asset-id-references-resolve-classify-and-enforce-press-pdf-raster-blocking-l198:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:198 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the asset-backed warning retains the visible Photo label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfrommarkdown-hoists-inline-and-reference-data-uris-whi-l221:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:221 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because extracting the fixture relocates exactly two inline or definition-backed images.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfrommarkdown-hoists-inline-and-reference-data-uris-whi-l222:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:222 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the extraction produces a concrete local asset map.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfrommarkdown-hoists-inline-and-reference-data-uris-whi-l223:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:223 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the extracted PNG key retains its original bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfrommarkdown-hoists-inline-and-reference-data-uris-whi-l224:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:224 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the extracted SVG key retains its original bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfrommarkdown-hoists-inline-and-reference-data-uris-whi-l225:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:225 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the converted PNG reference retains the authored Figure anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfrommarkdown-hoists-inline-and-reference-data-uris-whi-l226:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:226 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a defined SVG reference is converted to a compact local asset reference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfrommarkdown-hoists-inline-and-reference-data-uris-whi-l227:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:227 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the processed reference definition is removed from the editable prose.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfrommarkdown-hoists-inline-and-reference-data-uris-whi-l229:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:229 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a fenced Markdown example is left verbatim during extraction.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfromdraft-migrates-legacy-inline-figures-and-is-a-no-o-l267:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:267 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the legacy draft migrates exactly one inline image.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfromdraft-migrates-legacy-inline-figures-and-is-a-no-o-l268:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:268 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the migrated prose uses the stable chart asset reference and keeps its caption.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfromdraft-migrates-legacy-inline-figures-and-is-a-no-o-l269:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:269 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the migrated map retains the chart's encoded bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfromdraft-migrates-legacy-inline-figures-and-is-a-no-o-l270:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:270 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because opening and migrating the Figure does not change the draft's timestamp.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfromdraft-migrates-legacy-inline-figures-and-is-a-no-o-l274:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:274 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a second migration finds no more legacy figures.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/extractinlinefiguresfromdraft-migrates-legacy-inline-figures-and-is-a-no-o-l275:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:275 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because remigrating a clean draft preserves the draft object.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/expandfigureassetsformarkdownexport-and-pruneunusedfigureassets-handle-ref-l285:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:285 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the portable Markdown expansion emits a named Figure reference link.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/expandfigureassetsformarkdownexport-and-pruneunusedfigureassets-handle-ref-l286:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:286 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a code example's asset link remains literal during expansion.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/expandfigureassetsformarkdownexport-and-pruneunusedfigureassets-handle-ref-l287:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:287 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because the emitted referenced definition carries the exact used asset payload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/expandfigureassetsformarkdownexport-and-pruneunusedfigureassets-handle-ref-l288:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:288 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a fenced-only asset ID does not create an exported definition.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/expandfigureassetsformarkdownexport-and-pruneunusedfigureassets-handle-ref-l294:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:294 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because pruning keeps only the genuinely referenced Figure entry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/expandfigureassetsformarkdownexport-and-pruneunusedfigureassets-handle-ref-l295:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:295 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a previously pruned map is returned without another replacement.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.test.ts/expandfigureassetsformarkdownexport-and-pruneunusedfigureassets-handle-ref-l296:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at figures.test.ts:296 applies to the shared local figure contract used by Document Preview, Workspace import and Press export because a prose document without Figure references does not retain an obsolete asset map.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownInline.test.ts/tokenizeinlinemarkdown-parses-bold-italic-inline-code-xrefs-and-footnotes-l13:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownInline.test.ts:13 applies to the inline Markdown contract shared by the Document preview and Deck comparison tables because the tokenizer distinguishes emphasis, code, anchor-reference and footnote tokens in mixed prose.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownInline.test.ts/tokenizeinlinemarkdown-distinguishes-id-and-id-page-cross-references-l29:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownInline.test.ts:29 applies to the inline Markdown contract shared by the Document preview and Deck comparison tables because heading-label links and explicit page-number references have different token shapes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownInline.test.ts/parsestandaloneimageline-allows-local-data-images-paths-and-blocks-remote--l42:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownInline.test.ts:42 applies to the inline Markdown contract shared by the Document preview and Deck comparison tables because the valid inline local image is parsed with its local-source flag.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownInline.test.ts/parsestandaloneimageline-allows-local-data-images-paths-and-blocks-remote--l49:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownInline.test.ts:49 applies to the inline Markdown contract shared by the Document preview and Deck comparison tables because a remote image resource remains outside allowed local image sources.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownInline.test.ts/parsestandaloneimageline-allows-local-data-images-paths-and-blocks-remote--l52:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownInline.test.ts:52 applies to the inline Markdown contract shared by the Document preview and Deck comparison tables because the unsafe URL control stays outside allowed image sources.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownInline.test.ts/parseslidecomparisontable-supports-3-columns-with-or-without-outer-pipes-a-l62:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownInline.test.ts:62 applies to the inline Markdown contract shared by the Document preview and Deck comparison tables because a comparison table with extra columns has the required parsed order and body rows.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/parsemarkdowntablelines-extracts-headers-alignments-and-multi-column-rows-l22:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:22 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because parsing preserves header order, alignments and multicolumn values.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/parsemarkdowntablelines-normalizes-ragged-rows-to-uniform-column-count-l40:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:40 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because ragged rows are normalized to the configured column count.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/parsemarkdowntablelines-handles-tables-without-a-delimiter-row-and-empty-i-l51:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:51 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because absent input yields no parsed table.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/parsemarkdowntablelines-handles-tables-without-a-delimiter-row-and-empty-i-l57:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:57 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because delimiter-free input is parsed through the supported fallback layout.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/parsetablecaptionline-parses-landscape-and-id-in-either-order-l65:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:65 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because caption parsing accepts an anchor before the landscape marker.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/parsetablecaptionline-parses-landscape-and-id-in-either-order-l71:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:71 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because caption parsing accepts a landscape marker before the anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/parsetablecaptionline-parses-landscape-and-id-in-either-order-l77:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:77 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because an anchored caption can remain portrait when the landscape marker is absent.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/parsetablecaptionline-parses-landscape-and-id-in-either-order-l83:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:83 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because ordinary text does not become a table caption.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/evaluatetablefit-enforces-e05-5-4-8-portrait-170-mm-and-landscape-222-170--l94:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:94 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the wide fixture cannot fit in the portrait text block.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/evaluatetablefit-enforces-e05-5-4-8-portrait-170-mm-and-landscape-222-170--l95:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:95 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the failed portrait case reports the portrait-width reason.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/evaluatetablefit-enforces-e05-5-4-8-portrait-170-mm-and-landscape-222-170--l98:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:98 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the comparable fixture fits in the landscape region.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/evaluatetablefit-enforces-e05-5-4-8-portrait-170-mm-and-landscape-222-170--l99:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:99 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the fitting landscape check has no overflow reason.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/evaluatetablefit-enforces-e05-5-4-8-portrait-170-mm-and-landscape-222-170--l110:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:110 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because a wider fixture exceeds even the landscape width.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/evaluatetablefit-enforces-e05-5-4-8-portrait-170-mm-and-landscape-222-170--l111:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:111 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the wider landscape case reports width specifically.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/evaluatetablefit-enforces-e05-5-4-8-portrait-170-mm-and-landscape-222-170--l122:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:122 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because a fully populated fixture exceeds the rotated region vertically.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/evaluatetablefit-enforces-e05-5-4-8-portrait-170-mm-and-landscape-222-170--l123:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:123 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because a tall landscape table reports height rather than width.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/splitproseforlandscapetables-isolates-each-landscape-table-onto-its-own-po-l142:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:142 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the isolated landscape slice advances the running table index.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/splitproseforlandscapetables-isolates-each-landscape-table-onto-its-own-po-l143:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:143 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because a landscape split yields leading prose, dedicated table and trailing prose.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/splitproseforlandscapetables-isolates-each-landscape-table-onto-its-own-po-l144:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:144 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the first slice remains ordinary prose.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/splitproseforlandscapetables-isolates-each-landscape-table-onto-its-own-po-l145:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:145 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the initial prose retains the section heading.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/splitproseforlandscapetables-isolates-each-landscape-table-onto-its-own-po-l146:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:146 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the central slice carries the landscape table variant.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/splitproseforlandscapetables-isolates-each-landscape-table-onto-its-own-po-l148:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:148 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the landscape table retains its sequence number.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/splitproseforlandscapetables-isolates-each-landscape-table-onto-its-own-po-l149:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:149 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the landscape slice carries the authored caption.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/splitproseforlandscapetables-isolates-each-landscape-table-onto-its-own-po-l150:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:150 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the landscape slice retains the table source attribution.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/splitproseforlandscapetables-isolates-each-landscape-table-onto-its-own-po-l152:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:152 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the content after the landscape table remains ordinary prose.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/splitproseforlandscapetables-isolates-each-landscape-table-onto-its-own-po-l153:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:153 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because trailing prose avoids repeating the section heading.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/expandsectionstoa4pages-numbers-continuous-portrait-pages-across-landscape-l180:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:180 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the example with a landscape insert expands to the intended four pages.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/expandsectionstoa4pages-numbers-continuous-portrait-pages-across-landscape-l181:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:181 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the landscape insert does not disturb the page and section ordering.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/prose-slices-record-where-they-start-in-the-section-body-l196:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:196 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because each portrait slice keeps the actual Markdown starting line around the landscape boundary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/measured-breaks-split-a-prose-section-into-continued-pages-with-continuous-l213:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:213 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because measured breaks preserve page keys, page numbers and source starts.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/measured-breaks-split-a-prose-section-into-continued-pages-with-continuous-l224:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:224 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because a multi-page prose section repeats its heading only on the initial page.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/measured-breaks-split-a-prose-section-into-continued-pages-with-continuous-l225:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:225 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because a continuation keeps the original heading and its source anchor in the next slice.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/measured-breaks-split-a-prose-section-into-continued-pages-with-continuous-l226:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:226 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because a late source line maps to the continued output page.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/measured-breaks-split-a-prose-section-into-continued-pages-with-continuous-l227:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:227 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the initial source line maps to the section's first output page.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/a-break-inside-a-table-repeats-the-header-rows-on-the-next-page-l236:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:236 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because a measured table split yields two pages.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/a-break-inside-a-table-repeats-the-header-rows-on-the-next-page-l238:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:238 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the continuation after table splitting remains a prose slice.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/a-break-inside-a-table-repeats-the-header-rows-on-the-next-page-l239:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:239 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the continuation carries the explicit continues-table flag.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/a-break-inside-a-table-repeats-the-header-rows-on-the-next-page-l240:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:240 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because continuation Markdown repeats the header before the remaining rows.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/a-break-inside-a-table-repeats-the-header-rows-on-the-next-page-l241:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:241 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because the repeated header does not replace the authored continuation's original source offset.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/a-break-inside-a-table-repeats-the-header-rows-on-the-next-page-l242:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:242 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because measured overflow stays attached only to its actual continuation page.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.test.ts/stale-breaks-past-the-end-of-the-markdown-are-ignored-l248:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at markdownTable.test.ts:248 applies to the pinned table parsing and page-flow contracts used by the Document renderer and preflight because breaks beyond the end of prose do not create phantom pages.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:tests/fixtures/sample-diagram.svg/pinned-input:a",
+    "status": "applicable",
+    "rationale": "The repository SVG fixture is a supported vector source for the Figures importer. Preserve its bytes and verify the generated local asset ID resolves to the rendered figure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.ts/contract-getappendixletter:a",
+    "status": "applicable",
+    "rationale": "The cross-reference index uses this helper when building Appendix references. An explicit label, an ID fallback and an unrecognized pair exercise the three label sources.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/crossReferences.ts/contract-extracttrailinganchorid:a",
+    "status": "applicable",
+    "rationale": "Document heading and caption references depend on the trailing marker parser. A supported trailing marker supplies the ID alone, and a marker-free line yields null.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/diagramSvg.ts/contract-issvgdatauri:a",
+    "status": "applicable",
+    "rationale": "Preview figure resolution uses the SVG MIME classification to enter the sanitizer path. Test an SVG data URI and a supported raster data URI.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.ts/contract-getassetstemandext:a",
+    "status": "applicable",
+    "rationale": "Workspace and Document asset rename and replacement parse names through this helper. A multi-dot name preserves its stem before the last supported extension.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figureAssets.ts/contract-rewriteassetrefinsections:a",
+    "status": "applicable",
+    "rationale": "Workspace asset rename invokes this helper to keep Document figure references valid. Pair the renamed reference with a companion reference and unrelated text.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-allowed-figure-mime-types:a",
+    "status": "applicable",
+    "rationale": "Figure upload validation consumes the allowlist for PNG, JPEG and SVG. A GIF with its own MIME value exercises rejection.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-allowed-figure-extensions:a",
+    "status": "applicable",
+    "rationale": "Figure upload validation falls back to the supported filename extensions when MIME is unavailable. Cover the PNG, JPG, JPEG and SVG suffixes and an unsupported suffix.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-figure-asset-prefix:a",
+    "status": "applicable",
+    "rationale": "Document insertion and asset lookup share the asset: representation. The insertion and resolver should agree on the ID across a local reference round trip.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-max-figure-file-bytes:a",
+    "status": "applicable",
+    "rationale": "Figure upload uses the two-MiB byte limit before storage. Check the exact ceiling and one byte above it.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-max-figure-images:a",
+    "status": "applicable",
+    "rationale": "Figure parsing and preflight apply the two-image limit to an authored figure block. Use two supported images followed by a third entry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-max-figure-width-mm:a",
+    "status": "applicable",
+    "rationale": "Document Preview uses the figure width limit when computing printed display width. A larger requested width exercises the 170 mm clamp.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-raster-print-ppi:a",
+    "status": "applicable",
+    "rationale": "Figure sizing converts a raster width in pixels to a physical width using 300 ppi. Use a supported raster with known dimensions in that conversion branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-estimatebase64dataurichars:a",
+    "status": "applicable",
+    "rationale": "Figure storage checks estimate encoded size before upload. Byte counts around a three-byte group exercise Base64 padding and the data URI prefix.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-isfigureassetref:a",
+    "status": "applicable",
+    "rationale": "Document figure resolution uses this classifier to choose local asset lookup. Compare a populated local reference, an empty reference and a direct image source.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-getfigureassetid:a",
+    "status": "applicable",
+    "rationale": "Document rendering and asset maintenance use the local ID returned by this helper. A valid asset reference provides the ID and a direct image source yields no ID.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-sanitizefigureassetmap:a",
+    "status": "applicable",
+    "rationale": "Workspace import and storage consume validated figure asset maps. Include a complete supported image and records with missing fields or an unsupported source.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-israsterfiguresrc:a",
+    "status": "applicable",
+    "rationale": "The Document Press raster guard counts sources classified by this helper. PNG and JPEG exercise the raster branch, and SVG exercises the vector control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/figures.ts/contract-collectreferencedfigureassetids:a",
+    "status": "applicable",
+    "rationale": "Workspace asset cleanup and backup selection use this set to retain referenced images. Duplicate local references collapse into one ID and direct URLs contribute no IDs.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.ts/contract-portrait-table-max-width-mm:a",
+    "status": "applicable",
+    "rationale": "The Document renderer and preflight use the portrait table width limit. Compare a measured block at 170 mm and one above it.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.ts/contract-landscape-table-max-width-mm:a",
+    "status": "applicable",
+    "rationale": "Landscape table sizing uses the 222 mm width limit for the rotated region. Compare measured content at the boundary and just beyond it.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.ts/contract-landscape-table-max-height-mm:a",
+    "status": "applicable",
+    "rationale": "Landscape table sizing applies the 170 mm content height limit. Compare a table that fits with one that exceeds that region.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.ts/contract-maptablesourcelines:a",
+    "status": "applicable",
+    "rationale": "The A4 Markdown renderer uses the line map for source-linked tables. A specimen with preceding text checks the original indices for the header, delimiter and body.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "INV:src/utils/markdownTable.ts/contract-splitprosesliceatbreaks:a",
+    "status": "applicable",
+    "rationale": "Document pagination and flow measurement use the same prose split helper. A specimen with multiple measured breaks checks the preserved text, source order and starting line of each slice.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "C03-body/headings:a",
+    "status": "applicable",
+    "rationale": "The A4 Markdown renderer and cross-reference index share the numbered headings and anchors. Inspect both the visible heading sequence and its local target IDs in Preview.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "C03-body/table:a",
+    "status": "applicable",
+    "rationale": "The A4 Markdown renderer maps a parsed table back to its authored lines. Inspect the caption, source line and table placement alongside surrounding prose.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "C03-body/figures:a",
+    "status": "applicable",
+    "rationale": "The A4 Markdown renderer resolves local images inside the authored figure block. Inspect encounter order and the caption and alternate text bound to the two images.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "C03-body/footnotes:a",
+    "status": "applicable",
+    "rationale": "Document Preview maps each page's references to its A4 page-foot footer. Confirm the author's inline reference label and matching definition on the realized page.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  },
+  {
+    "rowId": "C03-body/block:a",
+    "status": "applicable",
+    "rationale": "The A4 Markdown renderer handles the callout and sign-off syntax in Document Preview. Inspect the styled blocks and confirm the authored text survives rendering.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:38:35Z"
+  }
+]
