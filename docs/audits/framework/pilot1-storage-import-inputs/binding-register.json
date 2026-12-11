@@ -210,37 +210,31 @@
       "unresolvedContextFields": []
     },
     "INV:src/utils/exportFiles.ts/contract-downloadblobfile": {
-      "procedure": "Use the blobDownload name and MIME with the exact synthetic Blob bytes. Observe the object URL and subsequent revocation from a browser gesture. Resolve the test-harness route before freeze.",
+      "procedure": "Use the blobDownload name and MIME with the exact synthetic Blob bytes. Observe the object URL and subsequent revocation from a browser gesture. Use #download-blob at / in the proposed companion build. Verify acceptance at freeze.",
       "fixtureIds": [
         "c01c02-blob",
-        "c01c02-storage"
+        "c01c02-storage",
+        "download-helper-harness"
       ],
-      "unresolvedContextFields": [
-        "route",
-        "locator"
-      ]
+      "unresolvedContextFields": []
     },
     "INV:src/utils/exportFiles.ts/contract-downloadjsonfile": {
-      "procedure": "Use the jsonDownload name and pass the parsed Workspace bundle as the payload. Compare parsed downloaded contents and encoding. Resolve the test-harness route before freeze.",
+      "procedure": "Use the jsonDownload name and pass the parsed Workspace bundle as the payload. Compare parsed downloaded contents and encoding. Use #download-json at / in the proposed companion build. Verify acceptance at freeze.",
       "fixtureIds": [
         "c01c02-storage",
+        "download-helper-harness",
         "workspace-roundtrip"
       ],
-      "unresolvedContextFields": [
-        "route",
-        "locator"
-      ]
+      "unresolvedContextFields": []
     },
     "INV:src/utils/exportFiles.ts/contract-downloadtextfile": {
-      "procedure": "Use the textDownload name and MIME with the exact UTF-8 input. Compare the downloaded filename and bytes. Resolve the test-harness route before freeze.",
+      "procedure": "Use the textDownload name and MIME with the exact UTF-8 input. Compare the downloaded filename and bytes. Use #download-text at / in the proposed companion build. Verify acceptance at freeze.",
       "fixtureIds": [
         "c01c02-storage",
-        "c01c02-unicode"
+        "c01c02-unicode",
+        "download-helper-harness"
       ],
-      "unresolvedContextFields": [
-        "route",
-        "locator"
-      ]
+      "unresolvedContextFields": []
     },
     "INV:src/utils/storage.ts/contract-workspace-assets-key": {
       "procedure": "Start with empty isolated storage, save assetMap and inspect changed keys. Reload from the canonical assets key and compare the full map.",
@@ -434,10 +428,6 @@
       "unresolvedContextFields": []
     }
   },
-  "remainingInputCases": 260,
-  "pendingDownloadContexts": [
-    "INV:src/utils/exportFiles.ts/contract-downloadblobfile",
-    "INV:src/utils/exportFiles.ts/contract-downloadjsonfile",
-    "INV:src/utils/exportFiles.ts/contract-downloadtextfile"
-  ]
+  "remainingInputCases": 237,
+  "pendingDownloadContexts": []
 }

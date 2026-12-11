@@ -18,10 +18,37 @@ The two reload cases open the exact Document and Deck IDs before the edit. Separ
 the fixed arguments in the binding register. Pin the builder or harness before treating any
 temporary runtime configuration as final.
 
-All 46 cases have exact fixture bindings. The three direct download helper cases have a proposed
-[companion harness](download-harness.html) built from the approved source. Their final contexts
-remain open until the harness is accepted and bound at freeze. All Ledger dispositions remain
-Pending.
+All 46 cases have exact fixture bindings. The three direct download helper cases use draft
+contexts for the proposed [companion harness](download-harness.html) built from the approved
+source. Acceptance of that harness and its pinned build assets remains a freeze decision.
+
+## Keyboard and offline runtime inputs
+
+Use the exact [browser inputs](browser-runtime-inputs.json) and the pinned Workspace round-trip
+fixture. For each keyboard case, use a fresh context with the declared viewport and theme. Seed
+the empty array for Workspace and the bundle's `items` for either editor before the first
+navigation. Open the recorded route and start with document focus on `body`. For the visibility
+check, observe the first relevant Tab stop. For the activation check, press Enter on the skip
+link and record the resulting focus target. Keep qualification of the actual focus behavior for
+execution.
+
+For the four C04 cases, serve the pinned build from an isolated loopback origin, seed the same
+Workspace bundle once, and warm the Document route before simulating network changes. Verify
+the registered service worker and named cache, reload the warm route offline, and use Document
+properties followed by Edit Cover metadata for the synthetic title edit. After reconnect, compare
+the fresh build manifest and the saved title. A capability check observed all three route mounts,
+the active worker and named cache, and the title surviving offline reload and reconnect. The
+cache-update case still needs an approved second build with a distinct manifest identity.
+
+## Document cover preflight inputs
+
+Use the [paired cover inputs](cover-preflight-inputs.json) with the pinned Document from the
+Workspace round-trip fixture. Apply the control overrides once, then apply only the selected
+field and value to a separate copy for each trigger. Call `runDocumentPreflight` with the original
+sections, distribution and revision rows and the declared export flags. Compare the `cover`
+section, field ID, emitted rule tag and message fragment for each pair. The capability check
+verified ten engine recipes and thirteen trigger variants. Panel cases retain their separate
+browser requirements. All Ledger dispositions remain Pending.
 
 ## Download harness capability check
 

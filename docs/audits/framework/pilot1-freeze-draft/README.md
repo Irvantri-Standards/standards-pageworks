@@ -23,6 +23,7 @@ sets of IDs.
 The [technical fixture bindings](../pilot1-technical-inputs/README.md) record 49 additional
 case bindings. The readiness record initially listed 303 rows with remaining fixture or context gaps. The
 [storage and import inputs](../pilot1-storage-import-inputs/README.md) reduce that count to 260.
+Draft keyboard, offline, download-helper and cover preflight contexts reduce it to 237.
 
 ## Verify the draft
 

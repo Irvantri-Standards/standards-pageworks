@@ -23,7 +23,7 @@
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "5e30058304510634fa68e9a2beaa0f68cf1fba5e00d60a0998121e41d5d3cee5"
+    "sha256": "e0d83da30896995b2a98236421bb443c863932653b267ff6596397a3b7845042"
   },
   "pins": {
     "subjectRef": {
@@ -451,11 +451,10 @@
       "0068ff5a8693b6710dc40f20bd84215040be09b83df4740724121df6954e7053",
       "009403ce454d61b9557bb0ea9580f4ca1493c028298d7e3c49298717d40efd7c",
       "0095c986867842fc07a60e1e350a552a72f5b21375011b6f34be6ed3a1142291",
-      "0121c30cb3d1026aa34a6e413fb6e598df87a8d3313b3fdd8bd9811bdb23a996",
       "0150a091376055a0d9b89d545369040f5bc5dec4bcaa75735da70497498b04f2",
       "0153062ba3d928b20dad33e3ba3abee740141d0cf23fa3e5f37bc84aaccc2e21",
       "02346063754fcad90c65fd23546594b4bb3b8dd6a2080e803858c1ce2cf2d526",
-      "02fd14083497b6e392853883ec24ecb11eb7e6b567089b65bd903e5a6deb5df4",
+      "0306607281ec9381a5dd010a592eaaa24218fe2d8ff641c76dae6743f592305b",
       "03292908641cd96b081e1b60cfaf1932e23cb8911cfd1eb3d4b86d891c4633cd",
       "046420a45031628414a2a0df4df0908c001c815fd3eaf9bacbab2f0d726ae59f",
       "04a39ccc62f808195c3270a5b37cf838d7effde7e3dcbb55743ff4856d551ea2",
@@ -464,6 +463,7 @@
       "051e2315abc31ee053fd077e274624f997680a735459dac4e48c4112466fe4d2",
       "059acacb4d6b2e929e6fc993ce66faf02f94bb5d4a4352ffc3a6520e3d686d46",
       "05dde633f2e74ac6f496ad63b3a469a4a9ec5e29ca74491bbc8c2deb8f1b4609",
+      "05f20a0ab2d554a0ccfa91a105283d04d387e1766adde048e5e19b4a6efd1ea5",
       "0657d3a50ec07b21620890437424091dab51e6b4255cd6cfc4814bc0f5f8faa6",
       "0677c0537e81e7136750d604d738f0251c73d8140725d8ea59f1c450deaba886",
       "0770b300fda35bc73e30db16f613104504d7ea63bda879ec406a6d8bd1b667c7",
@@ -512,6 +512,7 @@
       "1c89a9bf68d06d2e4f08bc6a77d2c7f9fc21de3edbd5e51c72bd6c79690addb8",
       "1c9a1ab3723c4b2c441143d3ee6f849d4e8092547415f32ae9dc41e17903e550",
       "1cce3c547a02206636c84f55b85b195b3ad7f5b70557734d40535d51baa3bc1a",
+      "1db84f658258d953e79902a280e31ba78d502fc901fb05e953d6fccf82d8048b",
       "1dfb572bd20e695b2a6ce28ad0b51c0a25d1c36a7ee957e6be8bba4c36870bb6",
       "1ea68d1a9ea020709ae675deddcae38acf47272b7e96f33e41b22328736a5dae",
       "1efcb5242966878518a87e843996a5447e0280c14aeb65a9306a3f9bd7c90555",
@@ -538,6 +539,7 @@
       "297edadc43ad6c38613ee0bf2bfab2e81235c63565d1bc5b39776da50a1cf550",
       "29a35057c0fd8719451e4eb512f56365a56e1fdc6f458c4d177eba149a4a7cf6",
       "2a7adeb1f78b2669d735006598524037f72b0f42c471487123c663ffdd27d23f",
+      "2aa1c003f95851e396dac53ca23a8f7fef71edbfa5300c9131b2ea84d6de56b5",
       "2ae3d2bb779e325d70ed0aafa20c81825ce2eb4ca870a7ce73aa6d59e304fa75",
       "2b0f9bc2ebc42150f048bd97df192540fd08907a4f04e45c5cccce26b06c5e89",
       "2b6f692361650af7169f565f3ec72d0ef8bbbb2e86b02caec2fd809dcfa56620",
@@ -557,8 +559,8 @@
       "334dcdf8fef5fc08175b4980918d4daa733d60f0ce05f187fa85883c7d227f49",
       "336326ed58aac59ade016a970f759ea33a9c9fb76cb342737c18242bc70ea729",
       "348f002adb81a8406df077b46d6781314e15c5a7f5ad7a7d5bd8c7f289f2c84f",
-      "34a47c8b89254fd020397652b74735aacdac4172860b0fb88df2844d8b7c8540",
       "34fcb7958924368eb066da2edefc76893d0af49fc3d3a23cebe85d7e4f5f735f",
+      "3590f4dc19b5aff692db176c2ef8fc6d142b5407f2c33a6407772dbbd3898552",
       "359e4f9280815a354f5d4d3f39f26d4e5a7e8f2c269ed2dc31a84a72cee32af4",
       "36820988b013860db6dd4011fbc9a79837718e159cda900200bec39681b72421",
       "370c3ec3f846729e3d3106fe219f08d2d1798bcd06fe77d529babd6d20ac0710",
@@ -581,6 +583,7 @@
       "3f6f86661bd6e89510d7d0102a09ba709d095db1419805ad9ae65d74f72e1e96",
       "3fbddf48022815a7971feb18bf183ac91601f2cdbf3fd7133937000df14a27b3",
       "4071ac55f0d9e861aa6e34f72bd5f9909da7d8f384e74fe5a3dbbb32efaf78c6",
+      "40876e360231ddc5187828bf7c7c16e94e0bb5abf19fcdee9ad5d1ad3b9add59",
       "4149706f15bd338f755d7ae1b083e0ea7707c2e5e0f505975067e771611b38ef",
       "425a0154fc4fe693d421d94353d42e0bd384ba0f8705ad45b8dbc4d6f1b2de76",
       "435731b6de9d983fade997b33b50fe32423e8d2aa2b3e79d1ce13ec9f928a00a",
@@ -599,10 +602,10 @@
       "48b722b1818d952cceca1f8425b456fe6bfd816dd9d17a90ff0e95fcf2843f90",
       "48eddb1e30317a91b50944a1add4e2b3932a0a7bf7457d0e3ab210813fc1819a",
       "4a06c709cf485356155e08c5961ec2d99e46b54b05393d9f27185ef22edfc1ad",
+      "4b6a849d0b650e922aed3cccf0de222a964860bd9e1aaf11c2d9d7a8cd6e0e54",
       "4b86964fe1dc9ef859af4f5f4410136c0610edae90f8def7abfb7a566efd0dfc",
       "4bb5c3ade83c0464b636d4d78206fc3de3b0eb06ce9ec525bf170e4c79593ef7",
       "4bc6de4df83153913cf3164b39af7a0ee85ee7373a79c812bd3deab78585cbeb",
-      "4c531378c320a465c88a449932b214377e7eca1384edc02df1e24980bda2223a",
       "4cc6c99205cc894da60e14ebc1ecb2b9bb406c440b98df3ab60e98ecc462357f",
       "4cc78f71363230ffb1964103984054f6ce3ddca9803c1495e4a953c3461c2151",
       "4cf30fc497d639a5c7e56b11211a48b339c540215bc24b0e39aed327617fc91a",
@@ -612,13 +615,13 @@
       "4e631dd89f886eccd1911221a1e18ffc289e93044eaae3249fda36b424d06ef7",
       "4f7bea5456180981d7d37b0742bdbaaf1230b5915342709fd75889768d9a5d00",
       "4fdd7556dfd7bca23cf0520d6ae01542e9bbb1086e0e644a1d509b215963ffa7",
+      "50f7cf75d159ebbe40e98476c9e592a9abee4547d00210c43284a36468dbe648",
       "51b690aa18d46f6fd963c2a00288dcd160a98d52b06a1e4ab80c1fb738537e4d",
       "51fa8db8080e01854f392a7c2d417f00f75e44c4e3686c93114014e1c017f298",
       "5290f63d37710833e716570dd7f73a91671c153bbf09e3c8a8d43820115df69e",
+      "5334d93bf6ff5dfa574912393150415cf0ee05bc946c6827b149ba2c71e28354",
       "54a83103b934c215a876f1562f0bad919b1a85164b0542653b690afab785d234",
       "54c5511bae0abe3049cabb42b59a12303cbc847c98fd770b856e9590070a3156",
-      "550bbb86c822a5fc371bda287802e93e3e3fd856f304c92d4d7a912a4af331b7",
-      "555a1e269347195c7dfe3af28ae557bf8a0bbb219239e7a892d8ea9b1187b100",
       "565e10cfadeef9de11230172bd2a9036cbf58e38a44f40a61d4b5d5e1b80ab2b",
       "56c44b219cc1a3bf2991808d479e92ad04f96037d090d22b345aeb6459754651",
       "5748be8b6bf83a8dc308a00cadff20bd4880f84204f5eec7efb27e661c677689",
@@ -647,7 +650,6 @@
       "605c04a249b4bd0ebfa325f5b225b5f6d9548d2e0a961ba4d4a11697fd4143ad",
       "6096dc379dec7f224583a19524e23647e0c210420c151ce2ecb16c71f9a7b828",
       "61f5aff7ec604282a42a6e727d4170cca3462e01fb0c0554b2c444d81713aa02",
-      "62014c2afd07ee096f397b20f9550b686792e4cd37367c5e17b4e56da4fcdb75",
       "62ad9d010a7424ddd9c91fbbac7e180ca5449bea94c88e740cc1bd6a5855b6f5",
       "62b32f86a46751e38384c3ae8459280ae46ba12fdcb5e92a3dc25f0368d1e4c2",
       "62e23bc7cb8c354037765c979d0cc8af3cee3d6e470121f9d43ff313925467af",
@@ -664,10 +666,11 @@
       "673dafadd486b292e524e1f4ebbc8f6ad7f2c49cb56315aef62ed1c86c8aa36b",
       "67980034747c7966eb2de7244924d8fbde7dc96ba841e17dc545b61c29a67113",
       "68562778fb1cc9d3bd0b878be678144483e74a605540d70487772114a2d5579a",
-      "698638437a558781b1171218d0b650a48350c8058f2710bea76681da4c5ced18",
+      "68ce98a87c3ad7e7751d4adc1c5d58fcf421dc360449f076622e92cb15b4f2e6",
+      "69af74b98fdf2571296e9bbd6f7c43d8ddaca4094d4338f91f8e58dea5773495",
+      "6a28c48ed1c121d24e29aaa8a2eb3369ba1a5d7a4c1702a88844275d5d4d2f53",
       "6af305f0687a2911acfa888ba5b98e1f070c7808299bed0d00a18c8a5adf5bbd",
       "6b4c29d3f6ff573767c1dfe827d94bd7dde209802a0579001defc050aa497bc9",
-      "6b4f913bf2acad5406b813c44dede28726692fa8512e7178d55e1d396af75361",
       "6bab0790b8c9680a1c470f85ae73c117e66e6b1abb24a52339a2a0cef6acf61c",
       "6bff4ebcb2f3b6c4ded478d52d0af0eccf48a2d9ae539a2ad6089c3b972478b8",
       "6c36d9bdfc3da0fa582dda351f635a5581685c18771deabb5f7d6ece33eb21ec",
@@ -692,6 +695,7 @@
       "74a6bdbbcfe0051cecfe6f5c1d3d52ab12715fdc72a68b276972521352ab195b",
       "75361a2d82293e50cc459ab362b62e77c15a981b8d576ff320e1088fd7354903",
       "75364d3930c3fee1cb21cfda071d24f53e9c18f7bbaaf6404cf01a9c3c86d528",
+      "753769a3648916a62144613bfc0f6dd7131a8ac29a9dff43bc3c89e3f68dcb7a",
       "76c0d03997a0e75b118e2376bdd4d2ddcff334459cc89dc203a29157c8acbcb3",
       "7836edf6fa49518a3b3113ade5c73bcb1620be0a23f7a95ddf35d20d718b1bf7",
       "7854963446d0b7f734324e14447524e54ac4612d3baf55bb02bf51f923f5d902",
@@ -723,8 +727,10 @@
       "83fd07426d5c777519e9ce58e62e2b533dbc5daad8e7890d3fc1c0bbfaa6f2e1",
       "84b1938b58ef94b6501e5ce239c2c1750835db42c905c33d33062645333d5ab5",
       "850a5d4ebe339d69bdf6df5496560d1715a44f4451ae01b8481e4d09e77f8ad6",
+      "853e8fa71cf4ac09bc386b694f71adbb5f9af6cf6955402dd10b835dbdb842d0",
+      "855f22d03175e207e4a10244fe694668eabf99dc897a6d02a0094a68614bd9ae",
       "8655f6eada9bd4a623889bab8fc1a84bfc95662d10ca786eaadabff23ab69dee",
-      "86a9d70c164fb1eef35fab2f24276265239fc27cabb145a1e1f8bc588d7012f9",
+      "86c4b18f19ee47f5a8d92d7438c502c02bcc04e72340a18c0efa7441bb31cd35",
       "88410dbea88bf7ffa71323bcea3ada4d876c3e1da7435b7584b25f12dfc1ff1e",
       "88a2fc0ed560de26b46badd6f5433e37aeb7bd62eb1a37cabbf40ad44f7b801c",
       "88f502343220b922e9aa6a9a5a7711a3d3bd51052761303f583d759b8043c206",
@@ -732,6 +738,7 @@
       "8934b50c0979216ef6c8dca5734beb5ec2b968a47c5d0142015e3330b726b299",
       "894fa0cd140464e64d4942d78ba87962308bd59d85db5d46f1dead9012151ede",
       "896a8d583aa8da0266449d13792f0574c5fedbf57adbe3265146bd18b47109aa",
+      "8af48040cf86d855e2d97911621da1549fa5c989a35eb5b50b12fc8aaea258f0",
       "8c3cdedaa44664792628296f67733daa54b972852aa6c4bc0515cc9dd2cf0475",
       "8c465eb03be12e538d8446b4fbc9d5cafd3f54bb60985ad424ca0b76d089824b",
       "8c8658605205724e79889ce7cf1c4f6cc7f653edf0c43c28fab37de0e06d2075",
@@ -759,7 +766,6 @@
       "93b37fea6e5a7faadc80214a13e4275885f04d0c6d5e74176731149656f88a19",
       "93dcfb25310800ed03f401dd858419104932ef229525fea5b9b2026717fab06a",
       "93e361a838af42fd26e24e00c2d260ba9f1391aedbb1b3defdf40d6556df63c6",
-      "93e405747326166d7be8a5a608d6fd3b692914444653350a8f0e227278c72272",
       "940b890f36b9fdcf970f6b46787e5a0a35bebc46fc39e2d6298d6d4d01143d8e",
       "9410c6a8db4e18e42fd6ce4dded6eaebf854ead601f60152cd9ed71685eacfee",
       "9533355b0b1ffd76a7e87ff00bf0a9b812f9ec6a4f48d670268dc7026ea6978b",
@@ -768,7 +774,6 @@
       "97485ff08ce0645cb964acca71a1a681e47986337ff014de8600bd7b2fb17fda",
       "9757b312f520e5548324b67ca2412be63b887e78461372fc5e47019d0e26f5eb",
       "979c92025f4c1f7c32135738772361ff8dba524ac236b6017ef8a8b0153ea802",
-      "97eb63f50e78c98e3911c4dea4f5f44b6083f3d395b0adcb4380728bffa4993a",
       "984435f13e6dbac7a91ff9dd594374fc5f9dc730658a5db39652279ddbcd61d1",
       "98c6334822487aa8372c15b17004136a980b4c2bd80554f8fe857c5114e2457b",
       "98f3862c8acbaa4a8897f87883a8244837356325c26c37f961ecc232eb73c201",
@@ -783,6 +788,7 @@
       "9d00cc6e24738966d86d484275cbbc81d48ba77e9ec802d118308ac54c58a9e6",
       "9d5d007f124419d88216933edb47252879f72bb737c845d0fed82783bf44305c",
       "a00d1b2591542543d729a401134eaf23d05fbe48e676b9dedd9646c2219ad3e4",
+      "a0deba2142121bd9da34b9ca00eca434c606a7f3db803f938d4425dcff135514",
       "a1096556934ffc156cdfb72c04c412eb64619efd467a4fdcd38eebecb37cef12",
       "a17506486273b2f3e228d70d2802eed1c54ea9ef9b25a0df48286cf22ea8b673",
       "a1e36e2328c13b4e8c43606851bcd5943861a036c183cf38ad65f9b1024241c2",
@@ -790,11 +796,11 @@
       "a202ba7c1c0f692633253e48b8ac8ae148da147a2d11390c9a01f5e5ea13b0ba",
       "a25c8fb4ba732a8e86624864e4e08bd3ce3199e0241527b51a8a75f189971448",
       "a3fcbf864b8144f7e8d278f37f8d346ce6cc2e2184fe17cd26e30fba48692e06",
+      "a45e22d8aa328d1c66e46a2688e0802d51a7abf69eb83d0e840d0f26eaa288b7",
       "a53a17e4c7684652be2865e0da763136c30e28911f18e36f7e8931a2e3d4ab03",
       "a59ff80a7cf66bcb6c42c40f4f1c3d7986208d3b9b490665437d178d0078c209",
       "a5fc9d31bdd6c022dc14829ddf6cb150a4b36225f37ef738ea6f1ceb9541117e",
       "a5fd20bac928d46650f3c7ebde7b25d60baffc1aee901e742d6995e50826b004",
-      "a6c6bcafdfd3c790d64a33f4c15f07984579de20d1c51138b16c1ecfe0ff9132",
       "a8c28089f86d990c4b2ca74d1deb1c91afe56145d9b3719ebb6ebf4aaaf304fd",
       "a8f89217a7a645932213caf6cce5cca6449bd964acb00975733cfccc40f1d62a",
       "a97b46d8b0cdc54d41555d005b9e4a5e97df661fb8ac54043f6291c495d27325",
@@ -836,9 +842,7 @@
       "c08f442c6b04c6c35cbd48a515f002bc37c1707df27a3a44b117c18ec752b242",
       "c0c3d39e833531840957bf9eb86ac10ccea447b958e65f3c2114edca84d0552c",
       "c139ad6c6e7be0122563359e9f5e3d13115e8a047298d393b71838e4cf25455b",
-      "c28947529ee3a8ec3e653dfd38f0824ef111bf375430bc1d777adbf589ca89d2",
       "c35766def2b57e56cbe0d3040e3ff53e2cff5a833bca3b8bd0f7a4454b64143b",
-      "c3c23beda2287d275c55bdd9df9eb4c83629974d23deae3918d0c00aec68590e",
       "c3d452ee52df2d05e275f32842c0264c9df8f6c668692711b1202273df280637",
       "c48505c9a95e6de3495e263f42d459ae629e6466843a9e9aec681038a828e394",
       "c4c5dd181163ff14467c6770eb5eddec529f5601c5c79b6d7703780bebff1fbc",
@@ -875,14 +879,11 @@
       "d2027d67aaccae5b73c57ea423fc6febc9549a0ad4ddfca27ceb65fc99607215",
       "d281544a06d9080a5c34bcd21e1942c9ac8916b7d31f2677a7b3af315fc26bd9",
       "d28ffd7bf5e3d106dbd6daf75b1f6c296a74cd4c7be173e5b31d6a8d6fd8864a",
-      "d2b7397935add12be65be45417ac40a0bf0380d7c3d83cbd4e52cdb4120329d1",
       "d2fdd9211f4bed78a1bcc72724377094b52373abcfd32419ea0d4a4449ac7791",
       "d3fc42b4eb018d0183ccb0fb3e8ba13c275bcb496ca5125d0489d7241a8fcc47",
       "d424c4712dfdca5197f000af53cf214eea90d1f35be12188a5f333db10639be3",
       "d4630b12a1b3fa760d140768a5b592bc4cbc94a57d31658d191b6e5611344b9f",
-      "d479bbb167a35e66360e68cffe69513571d00e3afeabd1968978f8ade1c66b9f",
       "d4d3ded0f9957a8a2dba23eccf3b89d4da6a9bc9c259dac88e8925b462ca437c",
-      "d4dd8d989648d23b10be6e0f52399db988808dad06d98354db1486578299301c",
       "d5077c986a826277a6ea5199dad7b130cf7d71817d467b8b1c5af81f35d2281e",
       "d5ff1eea115848754b01bdc3a17b482be9a31d3c697172e91836a0a3a35484f7",
       "d657fb44fb1af67b77ed35a9899a6b4489fad84d572474fa98d665323b845b79",
@@ -908,10 +909,10 @@
       "e1639d73feb2cc29603647dd07aaf3d15898d653f1396c47d2114071135b8ee3",
       "e2656212d619314bb4220eb72bb583007b282892685e624996fc8b40ac5dd9ee",
       "e2f29644c2e4d9c30e0830a2bf2e45a9073e68c3901ab68bc14756a94f58bfb5",
-      "e387fef93e2844fdcd95fa3bb3d25a5f61b5d8b2d4858bfbd242b06c88eea5b5",
       "e401f24754f6ca1aa63e64140b2fd38b00896a0c7d56f344f2bb1cfcc26ae4d8",
       "e4b75ca10ce4d5ae9c2d7fbc2a65d21df6a380c19202184d8a0fc9d0b0722454",
       "e502b6882c6c12dbc2452d2dd68c9b60eb3f8a9b41df9639684dee246257aa94",
+      "e54f7933da12c9c1dbd4f976b4ee6d34611cb3b640b84c5c73170b7d1fba3e29",
       "e5eb88650ef5aefcf14b76fdc64677b9184c1fb79514390607a83807b4066d7e",
       "e62552e7ebbe98b07e3eb054d4cda691d4a8f9c20c2a1cfa04fa8025a483a85c",
       "e88df3683b16eda6628e0c5b8395ad149036472da59d2cfb9a819de50b8735d0",
@@ -943,7 +944,6 @@
       "f7e2389bbbe8c2f70fd09d95285edb98c79cd241615caa4ed3db97a8512b8cd7",
       "f83913d5e8c6fe713806576d35aa674cc50824cdca467ea1eb1937890b2d6be3",
       "f8528365c08dc7be721e3faf5644b5b8a6708cf15966ec74d8ccc9507014ac21",
-      "f8a476a9663bee7cf7b054fd2886b37a826139a23ad3b5f22bda5a350780043d",
       "f9437ffc65ee446be244081726c2e21bbad0bc98b292a11842dd3bf0a8a9ce55",
       "f9b971c38e536e0e488d5b6eaa9bd60bda051c4f1471fc5d9fbb549ea59dd96f",
       "f9dd8792f44916d06b73620eb25b7cfa9fe38e4f1156b4728798daa4438e72aa",
@@ -1633,6 +1633,39 @@
         "revision": "storage-import-inputs-r1",
         "objectId": "storage-inputs.json",
         "sha256": "d854576367dda52e6df6f961813395a698a98f88be3890278b2ac5a111f32251"
+      }
+    },
+    {
+      "id": "browser-runtime-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "browser-runtime-inputs-r1",
+        "objectId": "browser-runtime-inputs.json",
+        "sha256": "2e717d068b59fdd52f5a4b0873d5c98bca793ea97954dd53bfa5d050d41fb8c5"
+      }
+    },
+    {
+      "id": "download-helper-harness",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "browser-runtime-inputs-r1",
+        "objectId": "download-harness.html",
+        "sha256": "0c8df332e9e2806a1f687e6390ea3da448ff0402ade0b0a4f60cdbb2682bb439"
+      }
+    },
+    {
+      "id": "cover-preflight-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "browser-runtime-inputs-r1",
+        "objectId": "cover-preflight-inputs.json",
+        "sha256": "737a2d02483b5bfe68d3e222180b638e64dc0df1d2a7823f62e8c560efd94b93"
       }
     }
   ],
@@ -2424,8 +2457,8 @@
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:184; compare actual tag E01 §5.1.3 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -2441,9 +2474,9 @@
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L183) · cov-title",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -2452,8 +2485,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -2543,8 +2576,8 @@
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:190; compare actual tag E01 §5.1.3 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -2560,9 +2593,9 @@
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L189) · cov-id",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -2571,8 +2604,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -2662,8 +2695,8 @@
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:196; compare actual tag E02 §5.1 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -2679,9 +2712,9 @@
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L195) · cov-version",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -2690,8 +2723,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -3019,8 +3052,8 @@
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:220; compare actual tag E01 §5.1.3 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -3036,9 +3069,9 @@
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L219) · cov-category",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -3047,8 +3080,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -3138,8 +3171,8 @@
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:226; compare actual tag C04 §5.2 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -3155,9 +3188,9 @@
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L225) · cov-date",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -3166,8 +3199,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -3257,8 +3290,8 @@
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:234; compare actual tag C04 §5.2 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -3274,9 +3307,9 @@
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L233) · cov-next-review",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -3285,8 +3318,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -3376,8 +3409,8 @@
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:240; compare actual tag C04 §5.2 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -3393,9 +3426,9 @@
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L239) · cov-next-review",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -3404,8 +3437,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -3495,8 +3528,8 @@
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:248; compare actual tag E01 §5.1.3 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -3512,9 +3545,9 @@
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L247) · cov-classification",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -3523,8 +3556,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -3614,8 +3647,8 @@
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:254; compare actual tag E01 §5.1.3 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -3631,9 +3664,9 @@
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L253) · cov-owner",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -3642,8 +3675,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -3733,8 +3766,8 @@
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:260; compare actual tag E01 §5.1.3 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -3750,9 +3783,9 @@
       "context": {
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#runDocumentPreflight (rule message near L259) · cov-approver",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Clean approved subject checkout, Debian 13 Linux x86_64, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -3761,8 +3794,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-preflight-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -12721,7 +12754,7 @@
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "empty"
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -12745,7 +12778,7 @@
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "Light",
         "input": "keyboard"
       },
       "applicability": {
@@ -12755,7 +12788,7 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "empty"
+          "browser-runtime-inputs"
         ]
       },
       "disposition": "Pending",
@@ -12781,7 +12814,7 @@
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "empty"
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -12805,7 +12838,7 @@
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "Light",
         "input": "keyboard"
       },
       "applicability": {
@@ -12815,7 +12848,7 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "empty"
+          "browser-runtime-inputs"
         ]
       },
       "disposition": "Pending",
@@ -12841,7 +12874,8 @@
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "browser-runtime-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -12855,7 +12889,7 @@
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
+        "route": "/#doc/pilot1-roundtrip-document",
         "locator": "#writing-surface",
         "host": "Document",
         "state": "Load Document at 1440×900 from a clean tab; start with focus in browser document.",
@@ -12865,7 +12899,7 @@
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "Light",
         "input": "keyboard"
       },
       "applicability": {
@@ -12875,7 +12909,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "browser-runtime-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -12901,7 +12936,8 @@
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "browser-runtime-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -12915,7 +12951,7 @@
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
+        "route": "/#doc/pilot1-roundtrip-document",
         "locator": "#writing-surface",
         "host": "Document",
         "state": "Load Document at 1440×900 from a clean tab; start with focus in browser document.",
@@ -12925,7 +12961,7 @@
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "Light",
         "input": "keyboard"
       },
       "applicability": {
@@ -12935,7 +12971,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "browser-runtime-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -12961,7 +12998,8 @@
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "browser-runtime-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -12975,7 +13013,7 @@
       },
       "overrides": [],
       "context": {
-        "route": "#deck",
+        "route": "/#deck/pilot1-roundtrip-deck",
         "locator": "#writing-surface",
         "host": "Deck",
         "state": "Load Deck at 1440×900 from a clean tab; start with focus in browser document.",
@@ -12985,7 +13023,7 @@
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "Light",
         "input": "keyboard"
       },
       "applicability": {
@@ -12995,7 +13033,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "browser-runtime-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -13021,7 +13060,8 @@
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "browser-runtime-inputs",
+          "workspace-roundtrip"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -13035,7 +13075,7 @@
       },
       "overrides": [],
       "context": {
-        "route": "#deck",
+        "route": "/#deck/pilot1-roundtrip-deck",
         "locator": "#writing-surface",
         "host": "Deck",
         "state": "Load Deck at 1440×900 from a clean tab; start with focus in browser document.",
@@ -13045,7 +13085,7 @@
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "Light",
         "input": "keyboard"
       },
       "applicability": {
@@ -13055,7 +13095,8 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "browser-runtime-inputs",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -16997,7 +17038,9 @@
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "storage"
+          "browser-runtime-inputs",
+          "generated-worker",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -17013,9 +17056,9 @@
       "context": {
         "path": "src/main.tsx",
         "symbol": "Pageworks built origin · register",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Debian 13 Linux x86_64, manifest-pinned subject, disposable profile, warmed /#doc/pilot1-roundtrip-document",
+        "tool": "Playwright Chromium with an isolated loopback server",
+        "version": "Playwright 1.62.1 and Chromium 156.0.8078.79"
       },
       "applicability": {
         "status": "applicable",
@@ -17024,7 +17067,9 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "browser-runtime-inputs",
+          "generated-worker",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -17053,7 +17098,9 @@
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "storage"
+          "browser-runtime-inputs",
+          "generated-worker",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -17069,9 +17116,9 @@
       "context": {
         "path": "src/main.tsx",
         "symbol": "Pageworks built origin · reload",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Debian 13 Linux x86_64, manifest-pinned subject, disposable profile, warmed /#doc/pilot1-roundtrip-document",
+        "tool": "Playwright Chromium with an isolated loopback server",
+        "version": "Playwright 1.62.1 and Chromium 156.0.8078.79"
       },
       "applicability": {
         "status": "applicable",
@@ -17080,7 +17127,9 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "browser-runtime-inputs",
+          "generated-worker",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -17109,7 +17158,9 @@
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "storage"
+          "browser-runtime-inputs",
+          "generated-worker",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -17125,9 +17176,9 @@
       "context": {
         "path": "src/main.tsx",
         "symbol": "Pageworks built origin · edit",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Debian 13 Linux x86_64, manifest-pinned subject, disposable profile, warmed /#doc/pilot1-roundtrip-document",
+        "tool": "Playwright Chromium with an isolated loopback server",
+        "version": "Playwright 1.62.1 and Chromium 156.0.8078.79"
       },
       "applicability": {
         "status": "applicable",
@@ -17136,7 +17187,9 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "browser-runtime-inputs",
+          "generated-worker",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -17165,7 +17218,9 @@
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "storage"
+          "browser-runtime-inputs",
+          "generated-worker",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -17181,9 +17236,9 @@
       "context": {
         "path": "src/main.tsx",
         "symbol": "Pageworks built origin · reconnect",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Debian 13 Linux x86_64, manifest-pinned subject, disposable profile, warmed /#doc/pilot1-roundtrip-document",
+        "tool": "Playwright Chromium with an isolated loopback server",
+        "version": "Playwright 1.62.1 and Chromium 156.0.8078.79"
       },
       "applicability": {
         "status": "applicable",
@@ -17192,7 +17247,9 @@
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "browser-runtime-inputs",
+          "generated-worker",
+          "workspace-roundtrip"
         ]
       },
       "disposition": "Pending",
@@ -27935,7 +27992,8 @@
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
           "c01c02-blob",
-          "c01c02-storage"
+          "c01c02-storage",
+          "download-helper-harness"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -27949,8 +28007,8 @@
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/",
+        "locator": "#download-blob",
         "host": "Isolated browser export helper harness",
         "state": "Download a harmless text Blob from a button gesture; observe filename, mime type and object URL teardown.",
         "browser": "Chromium 156.0.8078.79",
@@ -27970,7 +28028,8 @@
         "id": "pilot1-r1",
         "fixtureIds": [
           "c01c02-blob",
-          "c01c02-storage"
+          "c01c02-storage",
+          "download-helper-harness"
         ]
       },
       "disposition": "Pending",
@@ -27997,6 +28056,7 @@
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
           "c01c02-storage",
+          "download-helper-harness",
           "workspace-roundtrip"
         ],
         "contextKind": "ui",
@@ -28011,8 +28071,8 @@
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/",
+        "locator": "#download-json",
         "host": "Isolated browser export helper harness",
         "state": "Download synthetic workspace backup JSON and parse the received file.",
         "browser": "Chromium 156.0.8078.79",
@@ -28032,6 +28092,7 @@
         "id": "pilot1-r1",
         "fixtureIds": [
           "c01c02-storage",
+          "download-helper-harness",
           "workspace-roundtrip"
         ]
       },
@@ -28059,7 +28120,8 @@
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
           "c01c02-storage",
-          "c01c02-unicode"
+          "c01c02-unicode",
+          "download-helper-harness"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -28073,8 +28135,8 @@
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/",
+        "locator": "#download-text",
         "host": "Isolated browser export helper harness",
         "state": "Download UTF-8 synthetic Markdown with non-ASCII text.",
         "browser": "Chromium 156.0.8078.79",
@@ -28094,7 +28156,8 @@
         "id": "pilot1-r1",
         "fixtureIds": [
           "c01c02-storage",
-          "c01c02-unicode"
+          "c01c02-unicode",
+          "download-helper-harness"
         ]
       },
       "disposition": "Pending",
@@ -36077,6 +36140,6 @@
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "plan-draft.md",
-    "sha256": "534b5b64aa24140b9f50e74e830846866bed7a1ffc3797008a651c587d8cc36e"
+    "sha256": "7a9b58df403915d3465aad4ce29eeeed3e3c05a52bf14df24f797505ce92dde9"
   }
 }
