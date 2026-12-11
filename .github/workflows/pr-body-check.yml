@@ -1,0 +1,31 @@
+name: PR body check
+
+# Checks that a pull request body follows the Agent Response form (G01 §5.5.5, §5.5.8-§5.5.10):
+# a canonical Platform, a Status with Done / Not done and why / Next, and a recorded
+# self-re-review (ADR 0027). Pull requests opened by Automation are exempt. The PR body is data:
+# the script reads it from the event payload file and never executes or interpolates it.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+# Read-only: this check writes nothing.
+permissions:
+  contents: read
+
+jobs:
+  pr-body-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+
+      - name: Test the check
+        run: node --test scripts/pr-body-check.test.mjs
+
+      - name: Check the PR body (G01 §5.5.10)
+        run: node scripts/pr-body-check.mjs
