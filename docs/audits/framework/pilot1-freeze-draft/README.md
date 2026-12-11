@@ -37,6 +37,9 @@ The [technical utility inputs](../pilot1-technical-util-inputs/technical-util-in
 press sheet constants, word counts and the service-worker cache name), reducing it to 131.
 The [select interaction inputs](../pilot1-select-inputs/select-inputs.json) bind 24 rows (eight select controls, each
 with open, select and escape cases), reducing it to 107.
+The [Approved-document inputs](../pilot1-approved-document-inputs/approved-document-inputs.json) bind 17 rows (press
+status ×6, digital and press ranges, section scope and Press Preview geometry) to a second pinned fixture, the clean
+Approved document, reducing it to 90.
 The [handoff note](HANDOFF.md) records the batch method, the helper scripts and the remaining families.
 The [freeze checklist](FREEZE-CHECKLIST.md) lists what the Owner must supply before a freeze.
 

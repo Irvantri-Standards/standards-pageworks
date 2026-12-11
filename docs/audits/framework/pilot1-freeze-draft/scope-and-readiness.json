@@ -6290,6 +6290,176 @@
         "workspace-roundtrip",
         "browser-runtime-inputs"
       ]
+    },
+    "X02-press/status-1": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-press/status-2": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-press/status-3": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-press/status-4": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-press/status-5": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-press/status-6": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-digital/digital-whole": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-digital/digital-custom": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-digital/digital-invalid": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-preview/press-whole": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-preview/press-custom": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-preview/press-invalid": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-preview/preview-scope": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-preview/preview-trim": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-preview/preview-bleed": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-preview/preview-crop": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X02-digital/section-scope": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -6403,54 +6573,6 @@
         "theme"
       ]
     },
-    "X02-press/status-1": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "X02-press/status-2": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "X02-press/status-3": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "X02-press/status-4": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "X02-press/status-5": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "X02-press/status-6": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
     "X02-digital/geometry": {
       "unboundFixtureIds": [
         "document"
@@ -6534,60 +6656,6 @@
       "unresolvedContextFields": [
         "pageOrSlide",
         "measurementTool"
-      ]
-    },
-    "X02-digital/digital-whole": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "theme"
-      ]
-    },
-    "X02-digital/digital-custom": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "theme"
-      ]
-    },
-    "X02-digital/digital-invalid": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "theme"
-      ]
-    },
-    "X02-preview/press-whole": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "theme"
-      ]
-    },
-    "X02-preview/press-custom": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "theme"
-      ]
-    },
-    "X02-preview/press-invalid": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "theme"
       ]
     },
     "X04-finish/a4-metadata": {
@@ -6904,53 +6972,12 @@
         "theme"
       ]
     },
-    "X02-preview/preview-scope": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "X02-preview/preview-trim": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "X02-preview/preview-bleed": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "X02-preview/preview-crop": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
     "X01-rule/press-raster": {
       "unboundFixtureIds": [
         "document",
         "figures"
       ],
       "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "X02-digital/section-scope": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "locator",
         "theme"
       ]
     },

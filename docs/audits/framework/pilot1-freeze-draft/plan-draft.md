@@ -29,7 +29,7 @@ context and authority work. Validate this package in draft mode.
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "878e990e0e95aacf0b809d23cb114aeddc294ae5f408416659583e5a79d86e2c"
+    "sha256": "70af2a9b7e52e4df7c2e26ff46cf13eaa186a0eae47dc2d1981d61c165f068bb"
   },
   "pins": {
     "subjectRef": {
@@ -4329,6 +4329,28 @@ context and authority work. Validate this package in draft mode.
         "revision": "select-inputs-r1",
         "objectId": "select-inputs.json",
         "sha256": "afd125e1df58aa672130e9e44c39fb36945e767b3721e98d13de1e4f20bd3adb"
+      }
+    },
+    {
+      "id": "approved-document-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "approved-document-inputs-r1",
+        "objectId": "approved-document-inputs.json",
+        "sha256": "41153faf13e64936a8b11b16d24c56ff9f6c9b7bb3a84734180839d48b7708aa"
+      }
+    },
+    {
+      "id": "approved-document",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "approved-document-r1",
+        "objectId": "approved-document.json",
+        "sha256": "882f1ac042ab86db1f750cfdcb85ee48030adabceb111b34f738f50ee926ab12"
       }
     }
   ],
@@ -12465,7 +12487,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -12489,7 +12513,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -12499,7 +12523,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -12524,7 +12550,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -12548,7 +12576,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -12558,7 +12586,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -12583,7 +12613,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -12607,7 +12639,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -12617,7 +12649,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -12642,7 +12676,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -12666,7 +12702,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -12676,7 +12712,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -12701,7 +12739,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -12725,7 +12765,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -12735,7 +12775,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -12760,7 +12802,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -12784,7 +12828,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -12794,7 +12838,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13304,7 +13350,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -13318,7 +13366,7 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
+        "route": "/#doc/pilot1-approved-document",
         "locator": "#btn-print-digital-pdf",
         "host": "DocumentExportPanel",
         "state": "Use clean Approved fixture in Export, set whole range.",
@@ -13328,7 +13376,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -13338,7 +13386,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13363,7 +13413,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -13377,7 +13429,7 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
+        "route": "/#doc/pilot1-approved-document",
         "locator": "#btn-print-digital-pdf",
         "host": "DocumentExportPanel",
         "state": "Use clean Approved fixture in Export, set custom range.",
@@ -13387,7 +13439,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -13397,7 +13449,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13422,7 +13476,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -13436,7 +13492,7 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
+        "route": "/#doc/pilot1-approved-document",
         "locator": "#btn-print-digital-pdf",
         "host": "DocumentExportPanel",
         "state": "Use clean Approved fixture in Export, set invalid range.",
@@ -13446,7 +13502,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -13456,7 +13512,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13481,7 +13539,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -13495,7 +13555,7 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
+        "route": "/#doc/pilot1-approved-document",
         "locator": "#btn-print-press-pdf",
         "host": "DocumentExportPanel",
         "state": "Use clean Approved fixture in Export, set whole range.",
@@ -13505,7 +13565,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -13515,7 +13575,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13540,7 +13602,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -13554,7 +13618,7 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
+        "route": "/#doc/pilot1-approved-document",
         "locator": "#btn-print-press-pdf",
         "host": "DocumentExportPanel",
         "state": "Use clean Approved fixture in Export, set custom range.",
@@ -13564,7 +13628,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -13574,7 +13638,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -13599,7 +13665,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -13613,7 +13681,7 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
+        "route": "/#doc/pilot1-approved-document",
         "locator": "#btn-print-press-pdf",
         "host": "DocumentExportPanel",
         "state": "Use clean Approved fixture in Export, set invalid range.",
@@ -13623,7 +13691,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -13633,7 +13701,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -17494,7 +17564,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -17518,7 +17590,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -17528,7 +17600,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -17554,7 +17628,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -17578,7 +17654,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -17588,7 +17664,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -17614,7 +17692,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -17638,7 +17718,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -17648,7 +17728,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -17674,7 +17756,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -17698,7 +17782,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -17708,7 +17792,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -19380,7 +19466,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -19395,7 +19483,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#export-section-trigger",
         "host": "Document",
         "state": "Choose Section only and select one printable section in clean synthetic Document.",
         "browser": "Chromium 156.0.8078.79",
@@ -19404,7 +19492,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -19414,7 +19502,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "approved-document-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
