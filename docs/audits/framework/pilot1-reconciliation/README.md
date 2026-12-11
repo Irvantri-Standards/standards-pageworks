@@ -60,6 +60,9 @@ the approved build, fixture pins, scope and mandatory cases, named principals, a
 rules from issue #200 and the policy record in #173. Until those inputs are approved, the
 replayed catalog can be checked for structure and traceability.
 
+The [draft fixture review procedure](fixture-review.md) covers the separately pinned
+preflight pairs and six-folio Workspace seed.
+
 ## Workspace round-trip fixture
 
 [workspace-roundtrip.pageworks.json](workspace-roundtrip.pageworks.json) contains two synthetic

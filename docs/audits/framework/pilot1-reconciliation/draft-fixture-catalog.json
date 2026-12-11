@@ -1,0 +1,208 @@
+{
+  "status": "candidate-for-independent-review",
+  "issue": 200,
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "catalogPatch": {
+    "path": "docs/audits/framework/pilot1-reconciliation/catalog.patch.json",
+    "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "sha256": "d55545211636c01df84a4dcf54f39a28126366b252234c35ab4d0abb5db12fe8"
+  },
+  "baseDocument": {
+    "path": "docs/audits/framework/pilot1-reconciliation/workspace-roundtrip.pageworks.json",
+    "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "sha256": "cddfae56f9ec3695eeaca3d8992a27be152d42f0c732c27635bd0224fa55b1af"
+  },
+  "workspaceSeedRecipe": {
+    "path": "scripts/e2e/verify-pageworks.mjs",
+    "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "sha256": "3cc744e58f3dd2f9062cbcc84845a66883bdf1731a11bae589cb2bbd7cbe5668"
+  },
+  "collections": [
+    {
+      "id": "t4-workspace-six",
+      "definitionIds": [
+        "R02-T4",
+        "R01-F02/sticky-tab",
+        "S02-sticky/import-479",
+        "S02-sticky/import-480"
+      ],
+      "expectedState": "In a fresh isolated profile import all six Markdown files and verify the six expected folio titles. Use the applicable viewport or sticky state from the definition."
+    }
+  ],
+  "files": [
+    {
+      "name": "status-trigger.pageworks.json",
+      "sha256": "1d2e650f2a480ec4513c33ff9071c56054d488c50da5e6f80cf05b9e2fd4b852",
+      "size": 3526,
+      "mediaType": "application/json",
+      "variant": "trigger",
+      "definitionIds": [
+        "X01-rule/status-engine",
+        "X01-rule/status-panel"
+      ],
+      "expectedContent": "Cover status is Synthetic unknown status."
+    },
+    {
+      "name": "status-control.pageworks.json",
+      "sha256": "b087f1df7a1aa969d87d967f6eb46087555a853fbc1315652d7b2899a8f49f06",
+      "size": 3507,
+      "mediaType": "application/json",
+      "variant": "control",
+      "definitionIds": [
+        "X01-rule/status-engine",
+        "X01-rule/status-panel"
+      ],
+      "expectedContent": "Cover status is Draft."
+    },
+    {
+      "name": "approved-version-trigger.pageworks.json",
+      "sha256": "0210df8cc23c40106fd1143953211297a593ccdbfdc1867ce36be47d7f78b9f4",
+      "size": 3510,
+      "mediaType": "application/json",
+      "variant": "trigger",
+      "definitionIds": [
+        "X01-rule/approved-version-engine",
+        "X01-rule/approved-version-panel"
+      ],
+      "expectedContent": "Cover status is Approved and version is v0.2.0."
+    },
+    {
+      "name": "approved-version-control.pageworks.json",
+      "sha256": "7ff02d8121dbf507fa50a2a8b798e4f3656e460a0ffb87179370fae04a06bf43",
+      "size": 3510,
+      "mediaType": "application/json",
+      "variant": "control",
+      "definitionIds": [
+        "X01-rule/approved-version-engine",
+        "X01-rule/approved-version-panel"
+      ],
+      "expectedContent": "Cover status is Approved and version is v1.0.0."
+    },
+    {
+      "name": "empty-chapter-trigger.pageworks.json",
+      "sha256": "a583823bedc655b4330c9405902f8936c92402f0df4bd1fb9b3abe1ce87bbde4",
+      "size": 2794,
+      "mediaType": "application/json",
+      "variant": "trigger",
+      "definitionIds": [
+        "X01-rule/empty-chapter-engine",
+        "X01-rule/empty-chapter-panel"
+      ],
+      "expectedContent": "Every prose section body is empty."
+    },
+    {
+      "name": "empty-chapter-control.pageworks.json",
+      "sha256": "effd10be82582b3720d13455609e6f0dd8d6cc75914d4d80f2ef3b3df1860bee",
+      "size": 2820,
+      "mediaType": "application/json",
+      "variant": "control",
+      "definitionIds": [
+        "X01-rule/empty-chapter-engine",
+        "X01-rule/empty-chapter-panel"
+      ],
+      "expectedContent": "Opening is the only nonempty prose section and contains Synthetic Opening control."
+    },
+    {
+      "name": "table-source-trigger.pageworks.json",
+      "sha256": "e3739e6128c0ea6f5418c83fbe0632cef81487d61505f5040340d682672f3f00",
+      "size": 3535,
+      "mediaType": "application/json",
+      "variant": "trigger",
+      "definitionIds": [
+        "X01-rule/table-source-engine",
+        "X01-rule/table-source-panel"
+      ],
+      "expectedContent": "Chapter 1 contains a captioned two-column table with a filled data row and no Source or Note."
+    },
+    {
+      "name": "table-source-control.pageworks.json",
+      "sha256": "14d3d734e8ec037802222b329478220602f7a5ba84dcb0dc73618a121c3933b7",
+      "size": 3570,
+      "mediaType": "application/json",
+      "variant": "control",
+      "definitionIds": [
+        "X01-rule/table-source-engine",
+        "X01-rule/table-source-panel"
+      ],
+      "expectedContent": "The same captioned table has Source: Synthetic Pilot 1 fixture immediately below it."
+    },
+    {
+      "name": "table-empty-cell-trigger.pageworks.json",
+      "sha256": "10b127cf55c37b8351cd16850b246802f94dd1ef1b9a6cf3e7256ab3424cf533",
+      "size": 3569,
+      "mediaType": "application/json",
+      "variant": "trigger",
+      "definitionIds": [
+        "X01-rule/table-empty-cell-engine",
+        "X01-rule/table-empty-cell-panel"
+      ],
+      "expectedContent": "Chapter 1 contains a captioned table whose first data row has a blank second cell. A Source line follows the table."
+    },
+    {
+      "name": "table-empty-cell-control.pageworks.json",
+      "sha256": "c243b6e32b720e2c325ce29834d9d42965f60c4bda97351c267116170b21d8a4",
+      "size": 3572,
+      "mediaType": "application/json",
+      "variant": "control",
+      "definitionIds": [
+        "X01-rule/table-empty-cell-engine",
+        "X01-rule/table-empty-cell-panel"
+      ],
+      "expectedContent": "The same data cell contains an em dash. The Source line is present."
+    },
+    {
+      "name": "t4-synthetic-folio-1.md",
+      "sha256": "3532ec4a274fdc139cefd3c41406f20b109b653b8e05120ab85a0300e60a8194",
+      "size": 56,
+      "mediaType": "text/markdown",
+      "variant": "workspace-seed",
+      "collection": "t4-workspace-six",
+      "expectedContent": "Heading T4 Synthetic Folio 1, then a blank line and the body Synthetic regression fixture 1."
+    },
+    {
+      "name": "t4-synthetic-folio-2.md",
+      "sha256": "010c5dc876827a0a0b35db07f4d7b56d2b316589f847343585fb8d698721b7ee",
+      "size": 56,
+      "mediaType": "text/markdown",
+      "variant": "workspace-seed",
+      "collection": "t4-workspace-six",
+      "expectedContent": "Heading T4 Synthetic Folio 2, then a blank line and the body Synthetic regression fixture 2."
+    },
+    {
+      "name": "t4-synthetic-folio-3.md",
+      "sha256": "e07a7f462c309f0e089dd91d044adb6732ea477f3d7420113cb3ef91770d8193",
+      "size": 56,
+      "mediaType": "text/markdown",
+      "variant": "workspace-seed",
+      "collection": "t4-workspace-six",
+      "expectedContent": "Heading T4 Synthetic Folio 3, then a blank line and the body Synthetic regression fixture 3."
+    },
+    {
+      "name": "t4-synthetic-folio-4.md",
+      "sha256": "4c29a35b1ad6c8a6400e6a7f52b8bb3f7d821609f2001168e4beeec0afcdfb8f",
+      "size": 56,
+      "mediaType": "text/markdown",
+      "variant": "workspace-seed",
+      "collection": "t4-workspace-six",
+      "expectedContent": "Heading T4 Synthetic Folio 4, then a blank line and the body Synthetic regression fixture 4."
+    },
+    {
+      "name": "t4-synthetic-folio-5.md",
+      "sha256": "c4520f6f60e6f24fe4f3882407f6726c5f6a3ad8e523afd0b72946f8e502696e",
+      "size": 56,
+      "mediaType": "text/markdown",
+      "variant": "workspace-seed",
+      "collection": "t4-workspace-six",
+      "expectedContent": "Heading T4 Synthetic Folio 5, then a blank line and the body Synthetic regression fixture 5."
+    },
+    {
+      "name": "t4-synthetic-folio-6.md",
+      "sha256": "0b55ec3e372d968a445affc545b6ba4c4545f3f2afa470da599c0dce73e5139c",
+      "size": 56,
+      "mediaType": "text/markdown",
+      "variant": "workspace-seed",
+      "collection": "t4-workspace-six",
+      "expectedContent": "Heading T4 Synthetic Folio 6, then a blank line and the body Synthetic regression fixture 6."
+    }
+  ]
+}
