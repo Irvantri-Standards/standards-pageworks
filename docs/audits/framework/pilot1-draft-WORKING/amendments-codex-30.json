@@ -1,0 +1,1465 @@
+[
+  {
+    "rowId": "R01-F14/radius/documentoutlinerail-tsx-l85c9-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document · Outlines drawer · `${count} preflight check${count === 1 ? '' : 's'}` · rounded-full is anchored at DocumentOutlineRail.tsx:85:9. Open Outlines with chapter and appendix fixtures. Hover, focus or open the row action for conditional controls. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/arbitrary/documentoutlinerail-tsx-l198c19-px-7px:a",
+    "status": "applicable",
+    "rationale": "Document · Outlines drawer · () => onSelectSection(sec.id) · px-[7px] is anchored at DocumentOutlineRail.tsx:198:19. Open Outlines with chapter and appendix fixtures. Hover, focus or open the row action for conditional controls. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documentoutlinerail-tsx-l198c19-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document · Outlines drawer · () => onSelectSection(sec.id) · rounded-sm is anchored at DocumentOutlineRail.tsx:198:19. Open Outlines with chapter and appendix fixtures. Hover, focus or open the row action for conditional controls. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/presentationoutlinerail-tsx-l95c9-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Deck · Slides drawer · `${count} preflight check${count === 1 ? '' : 's'}` · rounded-full is anchored at PresentationOutlineRail.tsx:95:9. Open Slides with three synthetic slides and hover/focus the row or open its actions. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/arbitrary/presentationoutlinerail-tsx-l179c21-px-7px:a",
+    "status": "applicable",
+    "rationale": "Deck · Slides drawer · () => onSelectSlide(slide.id) · px-[7px] is anchored at PresentationOutlineRail.tsx:179:21. Open Slides with three synthetic slides and hover/focus the row or open its actions. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/presentationoutlinerail-tsx-l179c21-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Deck · Slides drawer · () => onSelectSlide(slide.id) · rounded-sm is anchored at PresentationOutlineRail.tsx:179:21. Open Slides with three synthetic slides and hover/focus the row or open its actions. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/presentationoutlinerail-tsx-l195c21-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Deck · Slides drawer · `Slide ${slide.num} actions` · rounded-sm is anchored at PresentationOutlineRail.tsx:195:21. Open Slides with three synthetic slides and hover/focus the row or open its actions. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/workbenchsidebar-tsx-l539c5-shadow-0-12px-32px-rgba-15-23-42-0-18:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · left-sidebar · shadow-[0_12px_32px_rgba(15,23,42,0.18)] is anchored at WorkbenchSidebar.tsx:539:5. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Check the winning shadow against the Card, Popover or Dialog elevation tier for this surface and its theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workbenchsidebar-tsx-l638c15-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · span · rounded-full is anchored at WorkbenchSidebar.tsx:638:15. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchsidebar-tsx-l650c13-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · btn-brand-home · gap-1.5 is anchored at WorkbenchSidebar.tsx:650:13. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchsidebar-tsx-l650c13-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · btn-brand-home · py-0.5 is anchored at WorkbenchSidebar.tsx:650:13. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workbenchsidebar-tsx-l650c13-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · btn-brand-home · rounded-sm is anchored at WorkbenchSidebar.tsx:650:13. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/arbitrary/workbenchsidebar-tsx-l774c13-pl-10px:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · workbench-rail · pl-[10px] is anchored at WorkbenchSidebar.tsx:774:13. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/arbitrary/workbenchsidebar-tsx-l774c13-pr-2px:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · workbench-rail · pr-[2px] is anchored at WorkbenchSidebar.tsx:774:13. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workbenchsidebar-tsx-l1082c27-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · li · rounded-sm is anchored at WorkbenchSidebar.tsx:1082:27. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workbenchsidebar-tsx-l1102c29-rounded-md:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · (e) => { setFocusedFolioId(item.id); setFolioSelection((prev) => applyRowSelection(prev, item.id, folioIds, { ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, }) ); } · rounded-md is anchored at WorkbenchSidebar.tsx:1102:29. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchsidebar-tsx-l1170c31-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · span · gap-1.5 is anchored at WorkbenchSidebar.tsx:1170:31. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchsidebar-tsx-l1234c25-py-1-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · () => { setNewFolioMenuOpen(false); onCreateFolio('Formal Document'); if (compact) onCloseCompact(); } · py-1.5 is anchored at WorkbenchSidebar.tsx:1234:25. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workbenchsidebar-tsx-l1234c25-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · () => { setNewFolioMenuOpen(false); onCreateFolio('Formal Document'); if (compact) onCloseCompact(); } · rounded-sm is anchored at WorkbenchSidebar.tsx:1234:25. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchsidebar-tsx-l1247c25-py-1-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · () => { setNewFolioMenuOpen(false); onCreateFolio('16:9 Presentation'); if (compact) onCloseCompact(); } · py-1.5 is anchored at WorkbenchSidebar.tsx:1247:25. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workbenchsidebar-tsx-l1247c25-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Left sidebar · () => { setNewFolioMenuOpen(false); onCreateFolio('16:9 Presentation'); if (compact) onCloseCompact(); } · rounded-sm is anchored at WorkbenchSidebar.tsx:1247:25. Open the compact drawer or desktop sidebar. Switch Folio manager, Outlines/Slides, Figure manager or Search to match the control. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/arbitrary/a4previewpane-tsx-l328c9-p-2px:a",
+    "status": "applicable",
+    "rationale": "Document · Preview panel · Preview view mode · p-[2px] is anchored at A4PreviewPane.tsx:328:9. Open right Preview tab; use page 2 with neighbors and expand Zoom where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/a4previewpane-tsx-l328c9-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document · Preview panel · Preview view mode · rounded-sm is anchored at A4PreviewPane.tsx:328:9. Open right Preview tab; use page 2 with neighbors and expand Zoom where applicable. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/arbitrary/a4previewpane-tsx-l336c15-py-3px:a",
+    "status": "applicable",
+    "rationale": "Document · Preview panel · `btn-preview-mode-${opt.id}` · py-[3px] is anchored at A4PreviewPane.tsx:336:15. Open right Preview tab; use page 2 with neighbors and expand Zoom where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/a4previewpane-tsx-l336c15-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document · Preview panel · `btn-preview-mode-${opt.id}` · rounded-sm is anchored at A4PreviewPane.tsx:336:15. Open right Preview tab; use page 2 with neighbors and expand Zoom where applicable. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/a4previewpane-tsx-l354c9-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document · Preview panel · btn-preview-zoom-toggle · rounded-sm is anchored at A4PreviewPane.tsx:354:9. Open right Preview tab; use page 2 with neighbors and expand Zoom where applicable. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/arbitrary/presentationeditor-tsx-l913c17-p-2px:a",
+    "status": "applicable",
+    "rationale": "Deck · Editor canvas and Preview · Preview view mode · p-[2px] is anchored at PresentationEditor.tsx:913:17. Open Deck with two or more slides; edit metadata or open Preview as dictated by the locator. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/presentationeditor-tsx-l913c17-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Deck · Editor canvas and Preview · Preview view mode · rounded-sm is anchored at PresentationEditor.tsx:913:17. Open Deck with two or more slides; edit metadata or open Preview as dictated by the locator. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/arbitrary/presentationeditor-tsx-l923c23-py-3px:a",
+    "status": "applicable",
+    "rationale": "Deck · Editor canvas and Preview · `btn-deck-preview-mode-${mode}` · py-[3px] is anchored at PresentationEditor.tsx:923:23. Open Deck with two or more slides; edit metadata or open Preview as dictated by the locator. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/presentationeditor-tsx-l923c23-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Deck · Editor canvas and Preview · `btn-deck-preview-mode-${mode}` · rounded-sm is anchored at PresentationEditor.tsx:923:23. Open Deck with two or more slides; edit metadata or open Preview as dictated by the locator. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/presentationeditor-tsx-l941c17-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Deck · Editor canvas and Preview · btn-deck-preview-zoom-toggle · rounded-sm is anchored at PresentationEditor.tsx:941:17. Open Deck with two or more slides; edit metadata or open Preview as dictated by the locator. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/compactselectmenu-tsx-l194c9-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Compact selector host · listboxId · gap-0.5 is anchored at CompactSelectMenu.tsx:194:9. Open the specific filter or Document Export scope menu at 390×844; inspect the relevant option. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/compactselectmenu-tsx-l194c9-rounded-md:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Compact selector host · listboxId · rounded-md is anchored at CompactSelectMenu.tsx:194:9. Open the specific filter or Document Export scope menu at 390×844; inspect the relevant option. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/compactselectmenu-tsx-l194c9-shadow-popover:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Compact selector host · listboxId · shadow-popover is anchored at CompactSelectMenu.tsx:194:9. Open the specific filter or Document Export scope menu at 390×844; inspect the relevant option. Check the winning shadow against the Card, Popover or Dialog elevation tier for this surface and its theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/compactselectmenu-tsx-l210c15-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Compact selector host · `${listboxId}-opt-${idx}` · rounded-sm is anchored at CompactSelectMenu.tsx:210:15. Open the specific filter or Document Export scope menu at 390×844; inspect the relevant option. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/compactselectmenu-tsx-l230c17-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Compact selector host · span · gap-1.5 is anchored at CompactSelectMenu.tsx:230:17. Open the specific filter or Document Export scope menu at 390×844; inspect the relevant option. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workbenchrightsidebar-tsx-l232c11-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Right sidebar · span · rounded-full is anchored at WorkbenchRightSidebar.tsx:232:11. Open the shared Preview/Preflight/Export host. Use compact drawer for Close and desktop rail for pin or resize. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workbenchrightsidebar-tsx-l254c11-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Right sidebar · span · rounded-full is anchored at WorkbenchRightSidebar.tsx:254:11. Open the shared Preview/Preflight/Export host. Use compact drawer for Close and desktop rail for pin or resize. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/workbenchrightsidebar-tsx-l285c5-shadow-12px-0-32px-rgba-15-23-42-0-18:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Right sidebar · right-sidebar · shadow-[-12px_0_32px_rgba(15,23,42,0.18)] is anchored at WorkbenchRightSidebar.tsx:285:5. Open the shared Preview/Preflight/Export host. Use compact drawer for Close and desktop rail for pin or resize. Check the winning shadow against the Card, Popover or Dialog elevation tier for this surface and its theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workbenchrightsidebar-tsx-l339c15-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Right sidebar · span · rounded-full is anchored at WorkbenchRightSidebar.tsx:339:15. Open the shared Preview/Preflight/Export host. Use compact drawer for Close and desktop rail for pin or resize. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchrightsidebar-tsx-l387c21-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Right sidebar · check · px-1.5 is anchored at WorkbenchRightSidebar.tsx:387:21. Open the shared Preview/Preflight/Export host. Use compact drawer for Close and desktop rail for pin or resize. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchrightsidebar-tsx-l387c21-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Right sidebar · check · py-0.5 is anchored at WorkbenchRightSidebar.tsx:387:21. Open the shared Preview/Preflight/Export host. Use compact drawer for Close and desktop rail for pin or resize. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workbenchrightsidebar-tsx-l387c21-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Right sidebar · check · rounded-sm is anchored at WorkbenchRightSidebar.tsx:387:21. Open the shared Preview/Preflight/Export host. Use compact drawer for Close and desktop rail for pin or resize. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchrightsidebar-tsx-l391c21-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Right sidebar · span · px-1.5 is anchored at WorkbenchRightSidebar.tsx:391:21. Open the shared Preview/Preflight/Export host. Use compact drawer for Close and desktop rail for pin or resize. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchrightsidebar-tsx-l391c21-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Right sidebar · span · py-0.5 is anchored at WorkbenchRightSidebar.tsx:391:21. Open the shared Preview/Preflight/Export host. Use compact drawer for Close and desktop rail for pin or resize. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workbenchrightsidebar-tsx-l391c21-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Right sidebar · span · rounded-sm is anchored at WorkbenchRightSidebar.tsx:391:21. Open the shared Preview/Preflight/Export host. Use compact drawer for Close and desktop rail for pin or resize. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documentassetspanel-tsx-l1508c11-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document · Figures panel · div · rounded-full is anchored at DocumentAssetsPanel.tsx:1508:11. Open Figure manager on a populated Document. Switch List/Grid or select/rename a synthetic asset to expose the branch. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documentassetspanel-tsx-l1509c13-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document · Figures panel · div · rounded-full is anchored at DocumentAssetsPanel.tsx:1509:13. Open Figure manager on a populated Document. Switch List/Grid or select/rename a synthetic asset to expose the branch. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/documenteditoroptions-tsx-l81c11-px-2-5:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · toggle-paper-width · px-2.5 is anchored at DocumentEditorOptions.tsx:81:11. Open Editor options from the Document canvas with a prose section active. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documenteditoroptions-tsx-l81c11-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · toggle-paper-width · rounded-sm is anchored at DocumentEditorOptions.tsx:81:11. Open Editor options from the Document canvas with a prose section active. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/documenteditoroptions-tsx-l90c13-p-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · span · p-0.5 is anchored at DocumentEditorOptions.tsx:90:13. Open Editor options from the Document canvas with a prose section active. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documenteditoroptions-tsx-l90c13-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · span · rounded-full is anchored at DocumentEditorOptions.tsx:90:13. Open Editor options from the Document canvas with a prose section active. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documenteditoroptions-tsx-l98c15-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · span · rounded-full is anchored at DocumentEditorOptions.tsx:98:15. Open Editor options from the Document canvas with a prose section active. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/documenteditoroptions-tsx-l98c15-shadow-xs:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · span · shadow-xs is anchored at DocumentEditorOptions.tsx:98:15. Open Editor options from the Document canvas with a prose section active. Check the winning shadow against the Card, Popover or Dialog elevation tier for this surface and its theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/documenteditoroptions-tsx-l104c15-px-2-5:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · toggle-line-numbers · px-2.5 is anchored at DocumentEditorOptions.tsx:104:15. Open Editor options from the Document canvas with a prose section active. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documenteditoroptions-tsx-l104c15-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · toggle-line-numbers · rounded-sm is anchored at DocumentEditorOptions.tsx:104:15. Open Editor options from the Document canvas with a prose section active. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/documenteditoroptions-tsx-l112c17-p-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · span · p-0.5 is anchored at DocumentEditorOptions.tsx:112:17. Open Editor options from the Document canvas with a prose section active. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documenteditoroptions-tsx-l112c17-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · span · rounded-full is anchored at DocumentEditorOptions.tsx:112:17. Open Editor options from the Document canvas with a prose section active. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documenteditoroptions-tsx-l120c19-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · span · rounded-full is anchored at DocumentEditorOptions.tsx:120:19. Open Editor options from the Document canvas with a prose section active. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/documenteditoroptions-tsx-l120c19-shadow-xs:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · span · shadow-xs is anchored at DocumentEditorOptions.tsx:120:19. Open Editor options from the Document canvas with a prose section active. Check the winning shadow against the Card, Popover or Dialog elevation tier for this surface and its theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/documenteditoroptions-tsx-l124c15-px-2-5:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · toggle-auto-wrap · px-2.5 is anchored at DocumentEditorOptions.tsx:124:15. Open Editor options from the Document canvas with a prose section active. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documenteditoroptions-tsx-l124c15-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · toggle-auto-wrap · rounded-sm is anchored at DocumentEditorOptions.tsx:124:15. Open Editor options from the Document canvas with a prose section active. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/documenteditoroptions-tsx-l133c17-p-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · span · p-0.5 is anchored at DocumentEditorOptions.tsx:133:17. Open Editor options from the Document canvas with a prose section active. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documenteditoroptions-tsx-l133c17-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · span · rounded-full is anchored at DocumentEditorOptions.tsx:133:17. Open Editor options from the Document canvas with a prose section active. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documenteditoroptions-tsx-l141c19-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · span · rounded-full is anchored at DocumentEditorOptions.tsx:141:19. Open Editor options from the Document canvas with a prose section active. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/documenteditoroptions-tsx-l141c19-shadow-xs:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · span · shadow-xs is anchored at DocumentEditorOptions.tsx:141:19. Open Editor options from the Document canvas with a prose section active. Check the winning shadow against the Card, Popover or Dialog elevation tier for this surface and its theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/documenteditoroptions-tsx-l147c11-pb-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · isProse ? `${sectionWordCount} section words · ${sectionLineCount} lines · ${totalRealisedWords} total document words` : `${totalRealisedWords} total document words` · pb-0.5 is anchored at DocumentEditorOptions.tsx:147:11. Open Editor options from the Document canvas with a prose section active. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/documenteditoroptions-tsx-l147c11-pt-1-5:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · isProse ? `${sectionWordCount} section words · ${sectionLineCount} lines · ${totalRealisedWords} total document words` : `${totalRealisedWords} total document words` · pt-1.5 is anchored at DocumentEditorOptions.tsx:147:11. Open Editor options from the Document canvas with a prose section active. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/documenteditoroptions-tsx-l147c11-px-2-5:a",
+    "status": "applicable",
+    "rationale": "Document · Editor options · isProse ? `${sectionWordCount} section words · ${sectionLineCount} lines · ${totalRealisedWords} total document words` : `${totalRealisedWords} total document words` · px-2.5 is anchored at DocumentEditorOptions.tsx:147:11. Open Editor options from the Document canvas with a prose section active. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/previewzoombar-tsx-l49c7-rounded-full:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Expanded Preview zoom controls · `${idPrefix}-zoom-slider` · rounded-full is anchored at PreviewZoomBar.tsx:49:7. Open Preview and then toggle the zoom control in this host. Use the rendered element's role to determine whether its rounding constitutes a decorative pill or an off-scale radius.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/previewzoombar-tsx-l63c7-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Expanded Preview zoom controls · `${idPrefix}-zoom-in` · rounded-sm is anchored at PreviewZoomBar.tsx:63:7. Open Preview and then toggle the zoom control in this host. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workspacepreviewrail-tsx-l326c13-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Workspace · Folio Preview panel · div · rounded-sm is anchored at WorkspacePreviewRail.tsx:326:13. Select one known folio and open Workspace Preview; repeat Document/Deck where content differs. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/workspacepreviewrail-tsx-l326c13-shadow-0-8px-24px-rgba-15-23-42-0-10:a",
+    "status": "applicable",
+    "rationale": "Workspace · Folio Preview panel · div · shadow-[0_8px_24px_rgba(15,23,42,0.10)] is anchored at WorkspacePreviewRail.tsx:326:13. Select one known folio and open Workspace Preview; repeat Document/Deck where content differs. Check the winning shadow against the Card, Popover or Dialog elevation tier for this surface and its theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/workspacepreviewrail-tsx-l368c13-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Workspace · Folio Preview panel · div · rounded-sm is anchored at WorkspacePreviewRail.tsx:368:13. Select one known folio and open Workspace Preview; repeat Document/Deck where content differs. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/workspacepreviewrail-tsx-l368c13-shadow-0-8px-24px-rgba-15-23-42-0-10:a",
+    "status": "applicable",
+    "rationale": "Workspace · Folio Preview panel · div · shadow-[0_8px_24px_rgba(15,23,42,0.10)] is anchored at WorkspacePreviewRail.tsx:368:13. Select one known folio and open Workspace Preview; repeat Document/Deck where content differs. Check the winning shadow against the Card, Popover or Dialog elevation tier for this surface and its theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/documentexportpanel-tsx-l706c15-rounded-sm:a",
+    "status": "applicable",
+    "rationale": "Document · Export panel · div · rounded-sm is anchored at DocumentExportPanel.tsx:706:15. Open Export with an Approved clean document. Use invalid range, a single bad rule or Press Preview for the named conditional layout. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/documentexportpanel-tsx-l710c17-shadow-md:a",
+    "status": "applicable",
+    "rationale": "Document · Export panel · div · shadow-md is anchored at DocumentExportPanel.tsx:710:17. Open Export with an Approved clean document. Use invalid range, a single bad rule or Press Preview for the named conditional layout. Check the winning shadow against the Card, Popover or Dialog elevation tier for this surface and its theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacecontextmenu-tsx-l44c11-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Folio Actions menu · workspace-row-context-menu · gap-0.5 is anchored at WorkspaceContextMenu.tsx:44:11. Open Actions for a synthetic folio in the Folios table. Multi-select when the row names a bulk action. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacecontextmenu-tsx-l44c11-p-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Folio Actions menu · workspace-row-context-menu · p-1.5 is anchored at WorkspaceContextMenu.tsx:44:11. Open Actions for a synthetic folio in the Folios table. Multi-select when the row names a bulk action. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacecontextmenu-tsx-l57c15-px-2-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Folio Actions menu · selected · px-2.5 is anchored at WorkspaceContextMenu.tsx:57:15. Open Actions for a synthetic folio in the Folios table. Multi-select when the row names a bulk action. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacecontextmenu-tsx-l63c15-px-2-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Folio Actions menu · () => { onClose(); onOpenItem(targetItems[0]); } · px-2.5 is anchored at WorkspaceContextMenu.tsx:63:15. Open Actions for a synthetic folio in the Folios table. Multi-select when the row names a bulk action. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacecontextmenu-tsx-l77c13-px-2-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Folio Actions menu · () => { onClose(); onDuplicateItems(targetItems); } · px-2.5 is anchored at WorkspaceContextMenu.tsx:77:13. Open Actions for a synthetic folio in the Folios table. Multi-select when the row names a bulk action. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacecontextmenu-tsx-l90c13-px-2-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Folio Actions menu · () => { onClose(); onExportItemsJson(targetItems); } · px-2.5 is anchored at WorkspaceContextMenu.tsx:90:13. Open Actions for a synthetic folio in the Folios table. Multi-select when the row names a bulk action. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacecontextmenu-tsx-l105c13-px-2-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Folio Actions menu · () => { onClose(); onDeleteItems(targetItems); } · px-2.5 is anchored at WorkspaceContextMenu.tsx:105:13. Open Actions for a synthetic folio in the Folios table. Multi-select when the row names a bulk action. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacehome-tsx-l729c17-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Workspace shell · Workspace views · gap-0.5 is anchored at WorkspaceHome.tsx:729:17. Open Workspace with a fresh profile or populate six synthetic folios and use the named view. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacehome-tsx-l729c17-p-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Workspace shell · Workspace views · p-0.5 is anchored at WorkspaceHome.tsx:729:17. Open Workspace with a fresh profile or populate six synthetic folios and use the named view. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacehome-tsx-l734c19-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Workspace shell · btn-home-tab-documents · gap-1.5 is anchored at WorkspaceHome.tsx:734:19. Open Workspace with a fresh profile or populate six synthetic folios and use the named view. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacehome-tsx-l749c19-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Workspace shell · btn-home-tab-assets · gap-1.5 is anchored at WorkspaceHome.tsx:749:19. Open Workspace with a fresh profile or populate six synthetic folios and use the named view. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l517c7-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · (e) => e.stopPropagation() · gap-1.5 is anchored at WorkspaceAssetsView.tsx:517:7. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l626c13-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Filter workspace figures · gap-0.5 is anchored at WorkspaceAssetsView.tsx:626:13. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l626c13-p-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Filter workspace figures · p-0.5 is anchored at WorkspaceAssetsView.tsx:626:13. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l664c13-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Figure view mode · gap-0.5 is anchored at WorkspaceAssetsView.tsx:664:13. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l664c13-p-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Figure view mode · p-0.5 is anchored at WorkspaceAssetsView.tsx:664:13. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l714c11-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · btn-workspace-assets-upload · gap-1.5 is anchored at WorkspaceAssetsView.tsx:714:11. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l733c13-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · btn-home-assets-delete-selected · gap-1.5 is anchored at WorkspaceAssetsView.tsx:733:13. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l851c21-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · div · gap-0.5 is anchored at WorkspaceAssetsView.tsx:851:21. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l858c23-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · div · gap-1.5 is anchored at WorkspaceAssetsView.tsx:858:23. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l859c25-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · span · px-1.5 is anchored at WorkspaceAssetsView.tsx:859:25. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l859c25-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · span · py-0.5 is anchored at WorkspaceAssetsView.tsx:859:25. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l866c27-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Needs sanitize · px-1.5 is anchored at WorkspaceAssetsView.tsx:866:27. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l866c27-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Needs sanitize · py-0.5 is anchored at WorkspaceAssetsView.tsx:866:27. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l870c27-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Digital only · px-1.5 is anchored at WorkspaceAssetsView.tsx:870:27. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l870c27-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Digital only · py-0.5 is anchored at WorkspaceAssetsView.tsx:870:27. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l880c25-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Unused · px-1.5 is anchored at WorkspaceAssetsView.tsx:880:25. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l880c25-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Unused · py-0.5 is anchored at WorkspaceAssetsView.tsx:880:25. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l886c29-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · `Open ${doc.code} · ${doc.title} (${doc.status})` · px-1.5 is anchored at WorkspaceAssetsView.tsx:886:29. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l898c29-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · + more · px-1.5 is anchored at WorkspaceAssetsView.tsx:898:29. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l912c23-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · div · gap-0.5 is anchored at WorkspaceAssetsView.tsx:912:23. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l1063c23-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · span · gap-1.5 is anchored at WorkspaceAssetsView.tsx:1063:23. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l1064c25-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · span · px-1.5 is anchored at WorkspaceAssetsView.tsx:1064:25. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l1064c25-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · span · py-0.5 is anchored at WorkspaceAssetsView.tsx:1064:25. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l1074c25-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Needs sanitize · px-1.5 is anchored at WorkspaceAssetsView.tsx:1074:25. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l1074c25-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Needs sanitize · py-0.5 is anchored at WorkspaceAssetsView.tsx:1074:25. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l1078c25-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Digital only · px-1.5 is anchored at WorkspaceAssetsView.tsx:1078:25. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l1078c25-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · Digital only · py-0.5 is anchored at WorkspaceAssetsView.tsx:1078:25. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l1095c29-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · `Open ${doc.code} · ${doc.title} (${doc.status})` · px-1.5 is anchored at WorkspaceAssetsView.tsx:1095:29. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspaceassetsview-tsx-l1110c23-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Figures tab · div · gap-0.5 is anchored at WorkspaceAssetsView.tsx:1110:23. Open Workspace Figures with the safe fixture. Select list/grid, hover the entry and activate selection/menu branches where applicable. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l147c11-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · div · gap-0.5 is anchored at AssetInspectDialog.tsx:147:11. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l156c15-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · span · px-1.5 is anchored at AssetInspectDialog.tsx:156:15. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l156c15-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · span · py-0.5 is anchored at AssetInspectDialog.tsx:156:15. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l221c17-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · div · gap-1.5 is anchored at AssetInspectDialog.tsx:221:17. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l222c19-mt-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · WarningIcon · mt-0.5 is anchored at AssetInspectDialog.tsx:222:19. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l228c17-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · div · gap-1.5 is anchored at AssetInspectDialog.tsx:228:17. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l229c19-mt-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · WarningIcon · mt-0.5 is anchored at AssetInspectDialog.tsx:229:19. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l235c17-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · div · gap-1.5 is anchored at AssetInspectDialog.tsx:235:17. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l236c19-mt-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · CheckCircleIcon · mt-0.5 is anchored at AssetInspectDialog.tsx:236:19. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l242c13-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · div · gap-1.5 is anchored at AssetInspectDialog.tsx:242:13. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l254c23-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · div · gap-1.5 is anchored at AssetInspectDialog.tsx:254:23. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l273c23-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · div · gap-1.5 is anchored at AssetInspectDialog.tsx:273:23. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l304c17-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · div · gap-1.5 is anchored at AssetInspectDialog.tsx:304:17. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l306c21-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · `Open ${doc.code} · ${doc.title} (${doc.status})` · gap-1.5 is anchored at AssetInspectDialog.tsx:306:21. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l332c17-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · btn-asset-inspect-sanitize · gap-1.5 is anchored at AssetInspectDialog.tsx:332:17. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l342c15-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · btn-asset-inspect-preset · gap-1.5 is anchored at AssetInspectDialog.tsx:342:15. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l358c13-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · () => onCopyMarkdown(entry) · gap-1.5 is anchored at AssetInspectDialog.tsx:358:13. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l366c13-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · () => { closeTransferringFocus(); onStartRename(entry); } · gap-1.5 is anchored at AssetInspectDialog.tsx:366:13. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l377c13-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · () => onTriggerReplace(entry.id) · gap-1.5 is anchored at AssetInspectDialog.tsx:377:13. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l385c13-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · () => onDownload(entry) · gap-1.5 is anchored at AssetInspectDialog.tsx:385:13. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l393c13-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · () => { closeTransferringFocus(); onRequestDelete(entry); } · gap-1.5 is anchored at AssetInspectDialog.tsx:393:13. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetinspectdialog-tsx-l407c13-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Figures Inspect dialog · btn-asset-inspect-insert · gap-1.5 is anchored at AssetInspectDialog.tsx:407:13. Upload the safe SVG fixture in the relevant Figures host, open its Inspect dialog and find the named control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l148c9-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · btn-asset-picker-back · gap-1.5 is anchored at AssetPickerPopover.tsx:148:9. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l173c7-pt-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · div · pt-0.5 is anchored at AssetPickerPopover.tsx:173:7. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l174c9-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · Filter figures by type · gap-0.5 is anchored at AssetPickerPopover.tsx:174:9. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l174c9-p-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · Filter figures by type · p-0.5 is anchored at AssetPickerPopover.tsx:174:9. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l226c9-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · div · gap-1.5 is anchored at AssetPickerPopover.tsx:226:9. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l245c13-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · Figure view mode · gap-0.5 is anchored at AssetPickerPopover.tsx:245:13. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l245c13-p-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · Figure view mode · p-0.5 is anchored at AssetPickerPopover.tsx:245:13. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l284c13-pt-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · div · pt-0.5 is anchored at AssetPickerPopover.tsx:284:13. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l296c11-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · Uploaded figures · gap-0.5 is anchored at AssetPickerPopover.tsx:296:11. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l296c11-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · Uploaded figures · gap-1.5 is anchored at AssetPickerPopover.tsx:296:11. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l370c19-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · Needs sanitize · py-0.5 is anchored at AssetPickerPopover.tsx:370:19. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l374c19-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · Digital only · py-0.5 is anchored at AssetPickerPopover.tsx:374:19. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l381c21-p-1-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · `${entry.id} — Click to select, double-click to insert` · p-1.5 is anchored at AssetPickerPopover.tsx:381:21. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l394c23-p-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · span · p-0.5 is anchored at AssetPickerPopover.tsx:394:23. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l433c21-p-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · span · p-0.5 is anchored at AssetPickerPopover.tsx:433:21. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l448c23-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · span · gap-1.5 is anchored at AssetPickerPopover.tsx:448:23. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l463c13-mt-0-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · div · mt-0.5 is anchored at AssetPickerPopover.tsx:463:13. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/assetpickerpopover-tsx-l463c13-pt-1-5:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · div · pt-1.5 is anchored at AssetPickerPopover.tsx:463:13. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchpreflightpanel-tsx-l53c9-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Preflight panel · span · px-1.5 is anchored at WorkbenchPreflightPanel.tsx:53:9. Open Preflight and use the named one-rule violation to expose a check or Fix control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchpreflightpanel-tsx-l53c9-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Preflight panel · span · py-0.5 is anchored at WorkbenchPreflightPanel.tsx:53:9. Open Preflight and use the named one-rule violation to expose a check or Fix control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchpreflightpanel-tsx-l64c13-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Preflight panel · div · gap-0.5 is anchored at WorkbenchPreflightPanel.tsx:64:13. Open Preflight and use the named one-rule violation to expose a check or Fix control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchpreflightpanel-tsx-l101c13-mt-0-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Preflight panel · CheckCircleIcon · mt-0.5 is anchored at WorkbenchPreflightPanel.tsx:101:13. Open Preflight and use the named one-rule violation to expose a check or Fix control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workbenchpreflightpanel-tsx-l102c13-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Preflight panel · div · gap-0.5 is anchored at WorkbenchPreflightPanel.tsx:102:13. Open Preflight and use the named one-rule violation to expose a check or Fix control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/editorsidebarchrome-tsx-l42c7-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Compact editor header · div · gap-0.5 is anchored at EditorSidebarChrome.tsx:42:7. Open the editor at 390×844. Choose the host appropriate compact control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/editorsidebarchrome-tsx-l66c9-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Compact editor header · btn-compact-identity · px-1.5 is anchored at EditorSidebarChrome.tsx:66:9. Open the editor at 390×844. Choose the host appropriate compact control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/editorsidebarchrome-tsx-l105c13-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Compact editor header · span · px-1.5 is anchored at EditorSidebarChrome.tsx:105:13. Open the editor at 390×844. Choose the host appropriate compact control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/editorsidebarchrome-tsx-l105c13-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Document, Deck · Compact editor header · span · py-0.5 is anchored at EditorSidebarChrome.tsx:105:13. Open the editor at 390×844. Choose the host appropriate compact control. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/customselect-tsx-l145c7-py-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document, Deck · Listbox host · triggerId · py-1.5 is anchored at CustomSelect.tsx:145:7. Open the exact selector in the owning toolbar, structured section, export panel or metadata card. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/customselect-tsx-l175c9-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document, Deck · Listbox host · listboxId · gap-0.5 is anchored at CustomSelect.tsx:175:9. Open the exact selector in the owning toolbar, structured section, export panel or metadata card. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/customselect-tsx-l175c9-p-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document, Deck · Listbox host · listboxId · p-1.5 is anchored at CustomSelect.tsx:175:9. Open the exact selector in the owning toolbar, structured section, export panel or metadata card. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/customselect-tsx-l192c15-px-2-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document, Deck · Listbox host · `${listboxId}-opt-${idx}` · px-2.5 is anchored at CustomSelect.tsx:192:15. Open the exact selector in the owning toolbar, structured section, export panel or metadata card. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/customselect-tsx-l217c21-px-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document, Deck · Listbox host · span · px-1.5 is anchored at CustomSelect.tsx:217:21. Open the exact selector in the owning toolbar, structured section, export panel or metadata card. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/customselect-tsx-l217c21-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document, Deck · Listbox host · span · py-0.5 is anchored at CustomSelect.tsx:217:21. Open the exact selector in the owning toolbar, structured section, export panel or metadata card. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/statusbadge-tsx-l33c5-gap-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document, Deck · Status indicator · id · gap-1.5 is anchored at StatusBadge.tsx:33:5. Load the specified controlled status in Folios list and editor metadata/header. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/statusbadge-tsx-l33c5-py-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document, Deck · Status indicator · id · py-0.5 is anchored at StatusBadge.tsx:33:5. Load the specified controlled status in Folios list and editor metadata/header. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacenewmenu-tsx-l16c5-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Create folio menu · new-document-popover · gap-0.5 is anchored at WorkspaceNewMenu.tsx:16:5. Activate #btn-new-document-top in the expanded Launchpad or sticky Topbar to open the menu. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacenewmenu-tsx-l16c5-p-1-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Create folio menu · new-document-popover · p-1.5 is anchored at WorkspaceNewMenu.tsx:16:5. Activate #btn-new-document-top in the expanded Launchpad or sticky Topbar to open the menu. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacenewmenu-tsx-l72c7-pb-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Create folio menu · Load starter sample · pb-0.5 is anchored at WorkspaceNewMenu.tsx:72:7. Activate #btn-new-document-top in the expanded Launchpad or sticky Topbar to open the menu. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacenewmenu-tsx-l72c7-pt-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Create folio menu · Load starter sample · pt-0.5 is anchored at WorkspaceNewMenu.tsx:72:7. Activate #btn-new-document-top in the expanded Launchpad or sticky Topbar to open the menu. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacenewmenu-tsx-l75c7-gap-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Create folio menu · div · gap-0.5 is anchored at WorkspaceNewMenu.tsx:75:7. Activate #btn-new-document-top in the expanded Launchpad or sticky Topbar to open the menu. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/half-step/workspacenewmenu-tsx-l75c7-pb-0-5:a",
+    "status": "applicable",
+    "rationale": "Workspace · Create folio menu · div · pb-0.5 is anchored at WorkspaceNewMenu.tsx:75:7. Activate #btn-new-document-top in the expanded Launchpad or sticky Topbar to open the menu. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/arbitrary/css-bar-edge-gap-33:a",
+    "status": "applicable",
+    "rationale": "Workspace · BAR_EDGE_GAP · layout spacing is anchored at WorkspaceLaunchpadHeader.tsx:33. Open the expanded and sticky Launchpad. Trace the named padding, margin or gap through the cascade to the 4 px spatial grid.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/css-pw-lp-field-821:a",
+    "status": "not-applicable",
+    "rationale": "The pinned Workspace · .pw-lp-field · border-radius rule at index.css:821 declares no border-radius for this row. The focus-within selector sets outline and outline-offset. The base search field property is tracked at index.css:851.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/css-pw-lp-field-826:a",
+    "status": "not-applicable",
+    "rationale": "The pinned Workspace · .pw-lp-field · border-radius rule at index.css:826 declares no border-radius for this row. The focused input selector resets outline. The base search field property is tracked at index.css:851.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/css-pw-lp-field-851:a",
+    "status": "applicable",
+    "rationale": "Workspace · .pw-lp-field · border-radius is anchored at index.css:851. Open the expanded and sticky Launchpad. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/css-pw-lp-field-860:a",
+    "status": "not-applicable",
+    "rationale": "The pinned Workspace · .pw-lp-field · border-radius rule at index.css:860 declares no border-radius for this row. The color-mix override changes background-color and border-color. The base search field property is tracked at index.css:851.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/css-pw-lp-field-866:a",
+    "status": "not-applicable",
+    "rationale": "The pinned Workspace · .pw-lp-field · border-radius rule at index.css:866 declares no border-radius for this row. The input selector sets font-size and outline. The base search field property is tracked at index.css:851.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/css-pw-lp-705:a",
+    "status": "not-applicable",
+    "rationale": "The pinned Workspace · .pw-lp · box-shadow rule at index.css:705 declares no box-shadow for this row. The base Launchpad selector sets custom color properties and color. The base search field property is tracked at index.css:851.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/css-pw-lp-731:a",
+    "status": "not-applicable",
+    "rationale": "The pinned Workspace · .pw-lp · box-shadow rule at index.css:731 declares no box-shadow for this row. The color-mix Launchpad override sets ink, quiet and focus variables. The base search field property is tracked at index.css:851.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/css-pw-lp-809:a",
+    "status": "not-applicable",
+    "rationale": "The pinned Workspace · .pw-lp · box-shadow rule at index.css:809 declares no box-shadow for this row. This selector governs visibility while layout is unmeasured. The base search field property is tracked at index.css:851.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/css-pw-lp-820:a",
+    "status": "not-applicable",
+    "rationale": "The pinned Workspace · .pw-lp · box-shadow rule at index.css:820 declares no box-shadow for this row. The shared focus rule sets outline and outline-offset. The base search field property is tracked at index.css:851.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/css-pw-lp-field-821:a",
+    "status": "not-applicable",
+    "rationale": "The pinned Workspace · .pw-lp-field · box-shadow rule at index.css:821 declares no box-shadow for this row. The focus-within selector sets outline and outline-offset. The base search field property is tracked at index.css:851.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/css-pw-lp-field-826:a",
+    "status": "not-applicable",
+    "rationale": "The pinned Workspace · .pw-lp-field · box-shadow rule at index.css:826 declares no box-shadow for this row. The focused input selector resets outline. The base search field property is tracked at index.css:851.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/css-pw-lp-field-851:a",
+    "status": "applicable",
+    "rationale": "Workspace · .pw-lp-field · box-shadow is anchored at index.css:851. Open the expanded and sticky Launchpad. Check the winning shadow against the Card, Popover or Dialog elevation tier for this surface and its theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/css-pw-lp-field-860:a",
+    "status": "not-applicable",
+    "rationale": "The pinned Workspace · .pw-lp-field · box-shadow rule at index.css:860 declares no box-shadow for this row. The color-mix override changes background-color and border-color. The base search field property is tracked at index.css:851.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/css-pw-lp-field-866:a",
+    "status": "not-applicable",
+    "rationale": "The pinned Workspace · .pw-lp-field · box-shadow rule at index.css:866 declares no box-shadow for this row. The input selector sets font-size and outline. The base search field property is tracked at index.css:851.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/popover/compact-select-194-9:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document · Compact selector host · listboxId is anchored at CompactSelectMenu.tsx:194:9. Open the specific filter or Document Export scope menu at 390×844; inspect the relevant option. Evaluate the named popover or content node in its open host and compare its layout and affordance with Design section 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/popover/slash-picker-1311-31:a",
+    "status": "applicable",
+    "rationale": "Document · Prose canvas · span is anchored at DocumentSectionPanels.tsx:1311:31. Open a prose chapter. Use Insert Figure/slash menu or a synthetic section notice for the related branch. Evaluate the named popover or content node in its open host and compare its layout and affordance with Design section 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/popover/slash-picker-1348-33:a",
+    "status": "applicable",
+    "rationale": "Document · Prose canvas · span is anchored at DocumentSectionPanels.tsx:1348:33. Open a prose chapter. Use Insert Figure/slash menu or a synthetic section notice for the related branch. Evaluate the named popover or content node in its open host and compare its layout and affordance with Design section 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/popover/slash-picker-1359-29:a",
+    "status": "applicable",
+    "rationale": "Document · Prose canvas · Cross-reference target is anchored at DocumentSectionPanels.tsx:1359:29. Open a prose chapter. Use Insert Figure/slash menu or a synthetic section notice for the related branch. Evaluate the named popover or content node in its open host and compare its layout and affordance with Design section 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/popover/slash-picker-1377-33:a",
+    "status": "applicable",
+    "rationale": "Document · Prose canvas · () => insertSlashSnippet('xref', t.id) is anchored at DocumentSectionPanels.tsx:1377:33. Open a prose chapter. Use Insert Figure/slash menu or a synthetic section notice for the related branch. Evaluate the named popover or content node in its open host and compare its layout and affordance with Design section 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/popover/asset-picker-174-9:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · Filter figures by type is anchored at AssetPickerPopover.tsx:174:9. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Evaluate the named popover or content node in its open host and compare its layout and affordance with Design section 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/popover/asset-picker-245-13:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · Figure view mode is anchored at AssetPickerPopover.tsx:245:13. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Evaluate the named popover or content node in its open host and compare its layout and affordance with Design section 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/popover/asset-picker-296-11:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · Uploaded figures is anchored at AssetPickerPopover.tsx:296:11. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Evaluate the named popover or content node in its open host and compare its layout and affordance with Design section 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/popover/asset-picker-381-21:a",
+    "status": "applicable",
+    "rationale": "Document · Prose Figure insertion picker · `${entry.id} — Click to select, double-click to insert` is anchored at AssetPickerPopover.tsx:381:21. Select a prose section, open Figure, choose the Figure picker and use populated List/Grid with a known figure. Evaluate the named popover or content node in its open host and compare its layout and affordance with Design section 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/popover/custom-select-175-9:a",
+    "status": "applicable",
+    "rationale": "Workspace, Document, Deck · Listbox host · listboxId is anchored at CustomSelect.tsx:175:9. Open the exact selector in the owning toolbar, structured section, export panel or metadata card. Evaluate the named popover or content node in its open host and compare its layout and affordance with Design section 4.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/launchpad-pw-lp-new:a",
+    "status": "applicable",
+    "rationale": "Workspace · Create folio · .pw-lp-new is anchored at index.css:922. Inspect the visible button in expanded hero and sticky Topbar where that class applies. Corresponding CSS block: src/index.css:922. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/launchpad-pw-lp-outline:a",
+    "status": "applicable",
+    "rationale": "Workspace · Import folio · .pw-lp-outline is anchored at index.css:935. Inspect the visible button in expanded hero and sticky Topbar where that class applies. Corresponding CSS block: src/index.css:935. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/radius/launchpad-pw-lp-quiet-btn:a",
+    "status": "applicable",
+    "rationale": "Workspace · quiet Topbar icon button · .pw-lp-quiet-btn is anchored at index.css:948. Inspect the visible button in expanded hero and sticky Topbar where that class applies. Corresponding CSS block: src/index.css:948. Compare computed corner radius with the 0, 4, 8 and 12 px scale for the element's role.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  },
+  {
+    "rowId": "R01-F14/shadow/launchpad-create-shadow:a",
+    "status": "applicable",
+    "rationale": "Workspace · Create folio elevation is anchored at index.css:922. Compare expanded and sticky .pw-lp-new at src/index.css:922–925 after fonts/animation settle. Check the winning shadow against the Card, Popover or Dialog elevation tier for this surface and its theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:04:24Z"
+  }
+]

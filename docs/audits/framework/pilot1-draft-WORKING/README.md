@@ -4,8 +4,9 @@
 [`../README.md`](../README.md)). This folder holds a disposable, fully reproducible *draft of the
 Plan* from `scripts/inspection/plan_draft.py --mode generate` (#189), kept here only so the
 row-by-row applicability review for #168 has something concrete to work from. The Plan draft
-remains unapproved and requires further row review before freeze. Generate the original files
-from the committed schema and catalog, then apply the saved amendment batches in order.
+remains unapproved. The completed applicability review helps prepare the catalog for freeze.
+Generate the original files from the committed schema and catalog, then apply the saved
+amendment batches in order.
 
 ## What this is
 
@@ -14,8 +15,8 @@ from the committed schema and catalog, then apply the saved amendment batches in
 - `amendments-codex-*.json` — amendment batches as received from the reviewer, kept verbatim
   alongside the manifest they were applied to, for an audit trail of who confirmed what and when.
 
-**Current review state:** 2,141 of 3,047 rows are reviewer-confirmed, with 906 at the
-mechanical default. Batch 01 confirmed 15 rows, batch 02 completed the 34 active S01 shell
+**Current review state:** all 3,047 rows are reviewer-confirmed. The manifest contains
+3,022 applicable decisions and 25 not-applicable decisions. Batch 01 confirmed 15 rows, batch 02 completed the 34 active S01 shell
 and routing rows, batch 03 completed the 64 active S02 Launchpad and Topbar rows, and batch
 04 completed the 117 active S03 Folios library rows. Batch 05 confirmed 25 S04 Folio actions
 and Preview rows. Batch 06 completed all 146 S05 Figures and Inspect dialog rows.
@@ -27,15 +28,25 @@ completed the remaining Document editor, A4 output and Deck editor and preview c
 (D01–D04, P01–P02). Batches 19–22 completed Document and Deck preflight, print,
 export scope, and PDF finishing (X01–X04, 296 rows). Batches 23 and 24 completed
 95 Workspace storage and migration rows and 75 import and backup rows. Batch 25
-completed all 362 content and figure utility applicability reviews. The manifest contains
-2,140 applicable decisions and one not-applicable decision. Offline lifecycle and build
-governance inventory are next.
+completed all 362 content and figure utility applicability reviews. Batch 26 completed
+51 offline lifecycle and build governance rows and the Folio Rename decision. Batches 27–30
+completed the 854 remaining R01 regression rows, including 352 target-size and compact-header
+cases, 152 separation cases, and 209 geometry, radius and elevation cases.
 
 Batches 04 and 05 record fixture corrections for the empty Folios actions, Reset filters,
 and the empty and multi-selection Preview branches. The selection count is a local behavior
-and needs a citation other than D03 §5.2.5. The S04 Actions → Rename row remains unconfirmed.
-The current Folio menu exposes Open, Duplicate, Export and Delete, so the named rename
-route needs catalog reconciliation before freeze.
+and needs a citation other than D03 §5.2.5. Batch 26 marks S04 Actions → Rename not
+applicable to this source revision. The Folio menu exposes Open, Duplicate, Export as JSON
+and Delete. Document and Deck metadata can be edited through their dedicated editor routes.
+
+Batches 27–30 retain the original regression finding links. Batch 27 identifies cases where
+the historical finding or local Design criterion governs the check, including desktop
+structured-panel geometry, counter clipping and the Deprecated listbox option. Batch 28
+records unavailable control branches and identifies 768–1023 CSS px for the desktop
+density checks on drawer Close controls. Batch 29 retains separate source checks for the
+mutually exclusive right drawer Close and Pin branches and excludes two nonadjacent pairs.
+Batch 30 excludes named CSS rules that declare neither the requested radius nor shadow
+property for the individual row. The base search field radius and shadow remain applicable.
 
 Batches 23 and 24 retain the isolated Command Palette preference keys as source-only
 contracts and distinguish a retained persisted record from the live UI after a failed write.
@@ -67,6 +78,10 @@ Batch 03 records citation gaps for the 479/480 px sticky Import checks and the s
 checks. The 480 px breakpoint is a Pageworks expectation, and keyboard operability is covered
 by D04 §5.2.1. Icon paths and declarations are subject-local. Reconcile the catalog citations
 before freeze. The 200% text-scaling cases require native browser or OS scaling.
+
+Self-review replayed batches 26–30 from the prior manifest. It verified the 906 intended
+updates, the 2,141 prior decisions, the 3,047 row identities, and the 27 baseline finding
+links in the catalog. The local `npm run check` passed with 248 unit tests.
 
 All batches used the pinned Python and package versions below. Batch 03 used a uv-managed
 Python build that passed the repository's exact runtime check.

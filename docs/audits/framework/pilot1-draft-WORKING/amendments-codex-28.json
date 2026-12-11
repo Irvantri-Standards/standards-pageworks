@@ -1,0 +1,2466 @@
+[
+  {
+    "rowId": "R01-F12/compact-header-geometry:a",
+    "status": "applicable",
+    "rationale": "EditorSidebarChrome mounts the compact header in both editor hosts and declares a 52 px minimum. Measure the complete header with its compact controls in place and apply the local chrome geometry criterion.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/alert-mobile/workspace-l393c11-source:a",
+    "status": "applicable",
+    "rationale": "Workspace · Dismiss is an interactive button at App.tsx:393:11. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/alert-mobile/document-l393c11-source:a",
+    "status": "applicable",
+    "rationale": "Document · Dismiss is an interactive button at App.tsx:393:11. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/alert-mobile/deck-l393c11-source:a",
+    "status": "applicable",
+    "rationale": "Deck · Dismiss is an interactive button at App.tsx:393:11. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/alert-desktop/workspace-l393c11-source:a",
+    "status": "applicable",
+    "rationale": "Workspace · Dismiss is an interactive button at App.tsx:393:11. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/alert-desktop/document-l393c11-source:a",
+    "status": "applicable",
+    "rationale": "Document · Dismiss is an interactive button at App.tsx:393:11. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/alert-desktop/deck-l393c11-source:a",
+    "status": "applicable",
+    "rationale": "Deck · Dismiss is an interactive button at App.tsx:393:11. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/alert-wcag/workspace-l393c11-source:a",
+    "status": "applicable",
+    "rationale": "Workspace · Dismiss is an interactive button at App.tsx:393:11. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/alert-wcag/document-l393c11-source:a",
+    "status": "applicable",
+    "rationale": "Document · Dismiss is an interactive button at App.tsx:393:11. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/alert-wcag/deck-l393c11-source:a",
+    "status": "applicable",
+    "rationale": "Deck · Dismiss is an interactive button at App.tsx:393:11. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/add-slide-mobile/deck-l115c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-add-slide is an interactive button at PresentationOutlineRail.tsx:115:17. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/add-slide-desktop/deck-l115c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-add-slide is an interactive button at PresentationOutlineRail.tsx:115:17. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/add-slide-wcag/deck-l115c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-add-slide is an interactive button at PresentationOutlineRail.tsx:115:17. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/prose-notices-mobile/document-l875c11-source:a",
+    "status": "applicable",
+    "rationale": "Document · Dismiss is an interactive button at DocumentSectionPanels.tsx:875:11. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/prose-notices-mobile/document-l890c11-source:a",
+    "status": "applicable",
+    "rationale": "Document · Dismiss is an interactive button at DocumentSectionPanels.tsx:890:11. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/prose-notices-desktop/document-l875c11-source:a",
+    "status": "applicable",
+    "rationale": "Document · Dismiss is an interactive button at DocumentSectionPanels.tsx:875:11. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/prose-notices-desktop/document-l890c11-source:a",
+    "status": "applicable",
+    "rationale": "Document · Dismiss is an interactive button at DocumentSectionPanels.tsx:890:11. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/prose-notices-wcag/document-l875c11-source:a",
+    "status": "applicable",
+    "rationale": "Document · Dismiss is an interactive button at DocumentSectionPanels.tsx:875:11. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/prose-notices-wcag/document-l890c11-source:a",
+    "status": "applicable",
+    "rationale": "Document · Dismiss is an interactive button at DocumentSectionPanels.tsx:890:11. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-warning-mobile/document-l390c15-source:a",
+    "status": "applicable",
+    "rationale": "Document · Preflight is an interactive button at DocumentExportPanel.tsx:390:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-warning-desktop/document-l390c15-source:a",
+    "status": "applicable",
+    "rationale": "Document · Preflight is an interactive button at DocumentExportPanel.tsx:390:15. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-warning-wcag/document-l390c15-source:a",
+    "status": "applicable",
+    "rationale": "Document · Preflight is an interactive button at DocumentExportPanel.tsx:390:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-warning-mobile/deck-l162c15-source:a",
+    "status": "applicable",
+    "rationale": "Deck · Preflight is an interactive button at PresentationExportPanel.tsx:162:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-warning-desktop/deck-l162c15-source:a",
+    "status": "applicable",
+    "rationale": "Deck · Preflight is an interactive button at PresentationExportPanel.tsx:162:15. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-warning-wcag/deck-l162c15-source:a",
+    "status": "applicable",
+    "rationale": "Deck · Preflight is an interactive button at PresentationExportPanel.tsx:162:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-preview-toggle-mobile/document-l336c15-btn-preview-mode-single:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-preview-mode-single is an interactive button at A4PreviewPane.tsx:336:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-preview-toggle-mobile/document-l336c15-btn-preview-mode-scroll:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-preview-mode-scroll is an interactive button at A4PreviewPane.tsx:336:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-preview-toggle-mobile/document-l336c15-btn-preview-mode-grid:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-preview-mode-grid is an interactive button at A4PreviewPane.tsx:336:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-preview-toggle-desktop/document-l336c15-btn-preview-mode-single:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-preview-mode-single is an interactive button at A4PreviewPane.tsx:336:15. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-preview-toggle-desktop/document-l336c15-btn-preview-mode-scroll:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-preview-mode-scroll is an interactive button at A4PreviewPane.tsx:336:15. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-preview-toggle-desktop/document-l336c15-btn-preview-mode-grid:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-preview-mode-grid is an interactive button at A4PreviewPane.tsx:336:15. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-preview-toggle-wcag/document-l336c15-btn-preview-mode-single:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-preview-mode-single is an interactive button at A4PreviewPane.tsx:336:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-preview-toggle-wcag/document-l336c15-btn-preview-mode-scroll:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-preview-mode-scroll is an interactive button at A4PreviewPane.tsx:336:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-preview-toggle-wcag/document-l336c15-btn-preview-mode-grid:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-preview-mode-grid is an interactive button at A4PreviewPane.tsx:336:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-preview-toggle-mobile/deck-l923c23-btn-deck-preview-mode-single:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-preview-mode-single is an interactive button at PresentationEditor.tsx:923:23. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-preview-toggle-mobile/deck-l923c23-btn-deck-preview-mode-scroll:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-preview-mode-scroll is an interactive button at PresentationEditor.tsx:923:23. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-preview-toggle-mobile/deck-l923c23-btn-deck-preview-mode-grid:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-preview-mode-grid is an interactive button at PresentationEditor.tsx:923:23. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-preview-toggle-desktop/deck-l923c23-btn-deck-preview-mode-single:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-preview-mode-single is an interactive button at PresentationEditor.tsx:923:23. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-preview-toggle-desktop/deck-l923c23-btn-deck-preview-mode-scroll:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-preview-mode-scroll is an interactive button at PresentationEditor.tsx:923:23. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-preview-toggle-desktop/deck-l923c23-btn-deck-preview-mode-grid:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-preview-mode-grid is an interactive button at PresentationEditor.tsx:923:23. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-preview-toggle-wcag/deck-l923c23-btn-deck-preview-mode-single:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-preview-mode-single is an interactive button at PresentationEditor.tsx:923:23. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-preview-toggle-wcag/deck-l923c23-btn-deck-preview-mode-scroll:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-preview-mode-scroll is an interactive button at PresentationEditor.tsx:923:23. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-preview-toggle-wcag/deck-l923c23-btn-deck-preview-mode-grid:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-preview-mode-grid is an interactive button at PresentationEditor.tsx:923:23. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-navigation-mobile/document-l292c13-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Previous page\"] is an interactive button at A4PreviewPane.tsx:292:13. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-navigation-mobile/document-l315c13-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Next page\"] is an interactive button at A4PreviewPane.tsx:315:13. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-navigation-mobile/document-l354c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-preview-zoom-toggle is an interactive button at A4PreviewPane.tsx:354:9. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-navigation-desktop/document-l292c13-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Previous page\"] is an interactive button at A4PreviewPane.tsx:292:13. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-navigation-desktop/document-l315c13-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Next page\"] is an interactive button at A4PreviewPane.tsx:315:13. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-navigation-desktop/document-l354c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-preview-zoom-toggle is an interactive button at A4PreviewPane.tsx:354:9. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-navigation-wcag/document-l292c13-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Previous page\"] is an interactive button at A4PreviewPane.tsx:292:13. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-navigation-wcag/document-l315c13-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Next page\"] is an interactive button at A4PreviewPane.tsx:315:13. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/doc-navigation-wcag/document-l354c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-preview-zoom-toggle is an interactive button at A4PreviewPane.tsx:354:9. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-navigation-mobile/deck-l876c21-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Previous slide\"] is an interactive button at PresentationEditor.tsx:876:21. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-navigation-mobile/deck-l897c21-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Next slide\"] is an interactive button at PresentationEditor.tsx:897:21. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-navigation-mobile/deck-l941c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-preview-zoom-toggle is an interactive button at PresentationEditor.tsx:941:17. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-navigation-desktop/deck-l876c21-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Previous slide\"] is an interactive button at PresentationEditor.tsx:876:21. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-navigation-desktop/deck-l897c21-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Next slide\"] is an interactive button at PresentationEditor.tsx:897:21. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-navigation-desktop/deck-l941c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-preview-zoom-toggle is an interactive button at PresentationEditor.tsx:941:17. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-navigation-wcag/deck-l876c21-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Previous slide\"] is an interactive button at PresentationEditor.tsx:876:21. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-navigation-wcag/deck-l897c21-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Next slide\"] is an interactive button at PresentationEditor.tsx:897:21. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-navigation-wcag/deck-l941c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-preview-zoom-toggle is an interactive button at PresentationEditor.tsx:941:17. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-preview-mobile/workspace-l846c13-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-toggle-workspace-preview is an interactive button at WorkspaceHome.tsx:846:13. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-preview-desktop/workspace-l846c13-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-toggle-workspace-preview is an interactive button at WorkspaceHome.tsx:846:13. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-preview-wcag/workspace-l846c13-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-toggle-workspace-preview is an interactive button at WorkspaceHome.tsx:846:13. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/gutter-mobile/document-l1037c11-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-slash-trigger is an interactive button at DocumentSectionPanels.tsx:1037:11. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/gutter-desktop/document-l1037c11-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-slash-trigger is an interactive button at DocumentSectionPanels.tsx:1037:11. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/gutter-wcag/document-l1037c11-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-slash-trigger is an interactive button at DocumentSectionPanels.tsx:1037:11. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/search-clear-sidebar-mobile/document-l753c17-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Clear search\"] is an interactive button at WorkbenchSidebar.tsx:753:17. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/search-clear-sidebar-mobile/deck-l753c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Clear search\"] is an interactive button at WorkbenchSidebar.tsx:753:17. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/search-clear-sidebar-desktop/document-l753c17-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Clear search\"] is an interactive button at WorkbenchSidebar.tsx:753:17. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/search-clear-sidebar-desktop/deck-l753c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Clear search\"] is an interactive button at WorkbenchSidebar.tsx:753:17. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/search-clear-sidebar-wcag/document-l753c17-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Clear search\"] is an interactive button at WorkbenchSidebar.tsx:753:17. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/search-clear-sidebar-wcag/deck-l753c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Clear search\"] is an interactive button at WorkbenchSidebar.tsx:753:17. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/search-clear-figures-mobile/document-l850c15-source:a",
+    "status": "applicable",
+    "rationale": "Document · Clear figure search is an interactive button at DocumentAssetsPanel.tsx:850:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/search-clear-figures-desktop/document-l850c15-source:a",
+    "status": "applicable",
+    "rationale": "Document · Clear figure search is an interactive button at DocumentAssetsPanel.tsx:850:15. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/search-clear-figures-wcag/document-l850c15-source:a",
+    "status": "applicable",
+    "rationale": "Document · Clear figure search is an interactive button at DocumentAssetsPanel.tsx:850:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-status-mobile/document-l443c15-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-right-folio-status is an interactive button at WorkbenchRightSidebar.tsx:443:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-status-mobile/deck-l443c15-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-right-folio-status is an interactive button at WorkbenchRightSidebar.tsx:443:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-status-desktop/document-l443c15-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-right-folio-status is an interactive button at WorkbenchRightSidebar.tsx:443:15. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-status-desktop/deck-l443c15-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-right-folio-status is an interactive button at WorkbenchRightSidebar.tsx:443:15. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-status-wcag/document-l443c15-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-right-folio-status is an interactive button at WorkbenchRightSidebar.tsx:443:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-status-wcag/deck-l443c15-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-right-folio-status is an interactive button at WorkbenchRightSidebar.tsx:443:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/back-mobile/document-l650c13-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-brand-home is an interactive button at WorkbenchSidebar.tsx:650:13. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/back-mobile/deck-l650c13-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-brand-home is an interactive button at WorkbenchSidebar.tsx:650:13. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/back-desktop/document-l650c13-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-brand-home is an interactive button at WorkbenchSidebar.tsx:650:13. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/back-desktop/deck-l650c13-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-brand-home is an interactive button at WorkbenchSidebar.tsx:650:13. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/back-wcag/document-l650c13-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-brand-home is an interactive button at WorkbenchSidebar.tsx:650:13. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/back-wcag/deck-l650c13-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-brand-home is an interactive button at WorkbenchSidebar.tsx:650:13. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-mobile/document-l195c5-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-pages-tab-preview is an interactive button at WorkbenchRightSidebar.tsx:195:5. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-mobile/deck-l195c5-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-tab-preview is an interactive button at WorkbenchRightSidebar.tsx:195:5. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-mobile/document-l220c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-pages-tab-preflight is an interactive button at WorkbenchRightSidebar.tsx:220:7. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-mobile/deck-l220c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-tab-preflight is an interactive button at WorkbenchRightSidebar.tsx:220:7. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-mobile/document-l242c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-pages-tab-export is an interactive button at WorkbenchRightSidebar.tsx:242:7. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-mobile/deck-l242c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-tab-export is an interactive button at WorkbenchRightSidebar.tsx:242:7. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-mobile/document-l355c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Close right sidebar\"] is an interactive button at WorkbenchRightSidebar.tsx:355:19. Open the compact drawer to render its Close action. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-mobile/deck-l355c19-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Close right sidebar\"] is an interactive button at WorkbenchRightSidebar.tsx:355:19. Open the compact drawer to render its Close action. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-mobile/document-l365c19-target:a",
+    "status": "not-applicable",
+    "rationale": "Document · #btn-toggle-pages at WorkbenchRightSidebar.tsx:365 is absent in the compact host. The shared right sidebar renders Pin only in the noncompact branch. The compact drawer renders Close right sidebar.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-mobile/deck-l365c19-target:a",
+    "status": "not-applicable",
+    "rationale": "Deck · #btn-toggle-slide-preview at WorkbenchRightSidebar.tsx:365 is absent in the compact host. The shared right sidebar renders Pin only in the noncompact branch. The compact drawer renders Close right sidebar.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-desktop/document-l195c5-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-pages-tab-preview is an interactive button at WorkbenchRightSidebar.tsx:195:5. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-desktop/deck-l195c5-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-tab-preview is an interactive button at WorkbenchRightSidebar.tsx:195:5. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-desktop/document-l220c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-pages-tab-preflight is an interactive button at WorkbenchRightSidebar.tsx:220:7. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-desktop/deck-l220c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-tab-preflight is an interactive button at WorkbenchRightSidebar.tsx:220:7. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-desktop/document-l242c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-pages-tab-export is an interactive button at WorkbenchRightSidebar.tsx:242:7. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-desktop/deck-l242c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-tab-export is an interactive button at WorkbenchRightSidebar.tsx:242:7. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-desktop/document-l355c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Close right sidebar\"] at WorkbenchRightSidebar.tsx:355 is reachable in the drawer at 768–1023 CSS px. Use that range for the B04 desktop density tier because the recorded 1440 px fixture switches this host to Pin.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-desktop/deck-l355c19-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Close right sidebar\"] at WorkbenchRightSidebar.tsx:355 is reachable in the drawer at 768–1023 CSS px. Use that range for the B04 desktop density tier because the recorded 1440 px fixture switches this host to Pin.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-desktop/document-l365c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-toggle-pages is an interactive button at WorkbenchRightSidebar.tsx:365:19. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-desktop/deck-l365c19-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-toggle-slide-preview is an interactive button at WorkbenchRightSidebar.tsx:365:19. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-wcag/document-l195c5-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-pages-tab-preview is an interactive button at WorkbenchRightSidebar.tsx:195:5. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-wcag/deck-l195c5-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-tab-preview is an interactive button at WorkbenchRightSidebar.tsx:195:5. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-wcag/document-l220c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-pages-tab-preflight is an interactive button at WorkbenchRightSidebar.tsx:220:7. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-wcag/deck-l220c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-tab-preflight is an interactive button at WorkbenchRightSidebar.tsx:220:7. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-wcag/document-l242c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-pages-tab-export is an interactive button at WorkbenchRightSidebar.tsx:242:7. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-wcag/deck-l242c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-deck-tab-export is an interactive button at WorkbenchRightSidebar.tsx:242:7. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-wcag/document-l355c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Close right sidebar\"] is an interactive button at WorkbenchRightSidebar.tsx:355:19. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-wcag/deck-l355c19-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Close right sidebar\"] is an interactive button at WorkbenchRightSidebar.tsx:355:19. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-wcag/document-l365c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-toggle-pages is an interactive button at WorkbenchRightSidebar.tsx:365:19. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception. The target is in the noncompact branch, so use its smallest reachable desktop instance.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/right-rail-wcag/deck-l365c19-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-toggle-slide-preview is an interactive button at WorkbenchRightSidebar.tsx:365:19. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception. The target is in the noncompact branch, so use its smallest reachable desktop instance.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/document-l470c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Document properties\"] is an interactive button at WorkbenchSidebar.tsx:470:7. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/deck-l470c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Deck properties\"] is an interactive button at WorkbenchSidebar.tsx:470:7. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/document-l489c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Outlines\"] is an interactive button at WorkbenchSidebar.tsx:489:7. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/deck-l489c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Slides\"] is an interactive button at WorkbenchSidebar.tsx:489:7. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/document-l504c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Folio manager\"] is an interactive button at WorkbenchSidebar.tsx:504:7. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/deck-l504c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Folio manager\"] is an interactive button at WorkbenchSidebar.tsx:504:7. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/document-l520c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Figure manager\"] is an interactive button at WorkbenchSidebar.tsx:520:9. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/deck-l520c9-source:a",
+    "status": "not-applicable",
+    "rationale": "Deck · Figure manager under D03 §5.1.2 has no target in the pinned Deck host. WorkbenchSidebar gates Figure manager on figuresPanel, and PresentationEditor supplies no Figure panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/document-l584c15-source:a",
+    "status": "not-applicable",
+    "rationale": "Document · btn-theme-toggle at WorkbenchSidebar.tsx:584 is absent in the compact host. The outer branch requires !drawerExpanded && !compact. The separate expanded-header theme button owns the compact measurement.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/deck-l584c15-source:a",
+    "status": "not-applicable",
+    "rationale": "Deck · btn-theme-toggle at WorkbenchSidebar.tsx:584 is absent in the compact host. The outer branch requires !drawerExpanded && !compact. The separate expanded-header theme button owns the compact measurement.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/document-l668c15-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-theme-toggle is an interactive button at WorkbenchSidebar.tsx:668:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/deck-l668c15-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-theme-toggle is an interactive button at WorkbenchSidebar.tsx:668:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/document-l680c17-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Close sidebar\"] is an interactive button at WorkbenchSidebar.tsx:680:17. Open the compact drawer to render its Close action. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/deck-l680c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Close sidebar\"] is an interactive button at WorkbenchSidebar.tsx:680:17. Open the compact drawer to render its Close action. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/document-l690c17-target:a",
+    "status": "not-applicable",
+    "rationale": "Document · #brand-pin at WorkbenchSidebar.tsx:690 is absent in the compact host. The shared component renders #brand-pin only in the noncompact branch. The compact drawer renders Close sidebar.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/deck-l690c17-target:a",
+    "status": "not-applicable",
+    "rationale": "Deck · #brand-pin at WorkbenchSidebar.tsx:690 is absent in the compact host. The shared component renders #brand-pin only in the noncompact branch. The compact drawer renders Close sidebar.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/document-l713c15-target:a",
+    "status": "applicable",
+    "rationale": "Document · #omnisearch-input is an interactive input at WorkbenchSidebar.tsx:713:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-mobile/deck-l713c15-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #omnisearch-input is an interactive input at WorkbenchSidebar.tsx:713:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/document-l470c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Document properties\"] is an interactive button at WorkbenchSidebar.tsx:470:7. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/deck-l470c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Deck properties\"] is an interactive button at WorkbenchSidebar.tsx:470:7. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/document-l489c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Outlines\"] is an interactive button at WorkbenchSidebar.tsx:489:7. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/deck-l489c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Slides\"] is an interactive button at WorkbenchSidebar.tsx:489:7. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/document-l504c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Folio manager\"] is an interactive button at WorkbenchSidebar.tsx:504:7. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/deck-l504c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Folio manager\"] is an interactive button at WorkbenchSidebar.tsx:504:7. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/document-l520c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Figure manager\"] is an interactive button at WorkbenchSidebar.tsx:520:9. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/deck-l520c9-source:a",
+    "status": "not-applicable",
+    "rationale": "Deck · Figure manager under B04 §5.1.4 has no target in the pinned Deck host. WorkbenchSidebar gates Figure manager on figuresPanel, and PresentationEditor supplies no Figure panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/document-l584c15-source:a",
+    "status": "applicable",
+    "rationale": "Document · btn-theme-toggle is an interactive button at WorkbenchSidebar.tsx:584:15. Collapse the noncompact rail to expose this theme control. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/deck-l584c15-source:a",
+    "status": "applicable",
+    "rationale": "Deck · btn-theme-toggle is an interactive button at WorkbenchSidebar.tsx:584:15. Collapse the noncompact rail to expose this theme control. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/document-l668c15-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-theme-toggle is an interactive button at WorkbenchSidebar.tsx:668:15. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/deck-l668c15-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-theme-toggle is an interactive button at WorkbenchSidebar.tsx:668:15. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/document-l680c17-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Close sidebar\"] at WorkbenchSidebar.tsx:680 is reachable in the drawer at 768–1023 CSS px. Use that range for the B04 desktop density tier because the recorded 1440 px fixture switches this host to Pin.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/deck-l680c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Close sidebar\"] at WorkbenchSidebar.tsx:680 is reachable in the drawer at 768–1023 CSS px. Use that range for the B04 desktop density tier because the recorded 1440 px fixture switches this host to Pin.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/document-l690c17-target:a",
+    "status": "applicable",
+    "rationale": "Document · #brand-pin is an interactive button at WorkbenchSidebar.tsx:690:17. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/deck-l690c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #brand-pin is an interactive button at WorkbenchSidebar.tsx:690:17. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/document-l713c15-target:a",
+    "status": "applicable",
+    "rationale": "Document · #omnisearch-input is an interactive input at WorkbenchSidebar.tsx:713:15. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-desktop/deck-l713c15-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #omnisearch-input is an interactive input at WorkbenchSidebar.tsx:713:15. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/document-l470c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Document properties\"] is an interactive button at WorkbenchSidebar.tsx:470:7. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/deck-l470c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Deck properties\"] is an interactive button at WorkbenchSidebar.tsx:470:7. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/document-l489c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Outlines\"] is an interactive button at WorkbenchSidebar.tsx:489:7. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/deck-l489c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Slides\"] is an interactive button at WorkbenchSidebar.tsx:489:7. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/document-l504c7-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Folio manager\"] is an interactive button at WorkbenchSidebar.tsx:504:7. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/deck-l504c7-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Folio manager\"] is an interactive button at WorkbenchSidebar.tsx:504:7. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/document-l520c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Figure manager\"] is an interactive button at WorkbenchSidebar.tsx:520:9. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/deck-l520c9-source:a",
+    "status": "not-applicable",
+    "rationale": "Deck · Figure manager under WCAG 2.2 §2.5.8 has no target in the pinned Deck host. WorkbenchSidebar gates Figure manager on figuresPanel, and PresentationEditor supplies no Figure panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/document-l584c15-source:a",
+    "status": "applicable",
+    "rationale": "Document · btn-theme-toggle is an interactive button at WorkbenchSidebar.tsx:584:15. Collapse the noncompact rail to expose this theme control. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception. The target is in the noncompact branch, so use its smallest reachable desktop instance.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/deck-l584c15-source:a",
+    "status": "applicable",
+    "rationale": "Deck · btn-theme-toggle is an interactive button at WorkbenchSidebar.tsx:584:15. Collapse the noncompact rail to expose this theme control. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception. The target is in the noncompact branch, so use its smallest reachable desktop instance.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/document-l668c15-target:a",
+    "status": "applicable",
+    "rationale": "Document · #btn-theme-toggle is an interactive button at WorkbenchSidebar.tsx:668:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/deck-l668c15-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #btn-theme-toggle is an interactive button at WorkbenchSidebar.tsx:668:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/document-l680c17-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Close sidebar\"] is an interactive button at WorkbenchSidebar.tsx:680:17. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/deck-l680c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Close sidebar\"] is an interactive button at WorkbenchSidebar.tsx:680:17. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/document-l690c17-target:a",
+    "status": "applicable",
+    "rationale": "Document · #brand-pin is an interactive button at WorkbenchSidebar.tsx:690:17. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception. The target is in the noncompact branch, so use its smallest reachable desktop instance.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/deck-l690c17-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #brand-pin is an interactive button at WorkbenchSidebar.tsx:690:17. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception. The target is in the noncompact branch, so use its smallest reachable desktop instance.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/document-l713c15-target:a",
+    "status": "applicable",
+    "rationale": "Document · #omnisearch-input is an interactive input at WorkbenchSidebar.tsx:713:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/left-rail-wcag/deck-l713c15-target:a",
+    "status": "applicable",
+    "rationale": "Deck · #omnisearch-input is an interactive input at WorkbenchSidebar.tsx:713:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l820c19-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:820:19. Use the populated synthetic Figure Grid. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l837c21-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · input[aria-label=\"Select stage-3-figure.svg\"] is an interactive input at WorkspaceAssetsView.tsx:837:21. Use the populated synthetic Figure Grid. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l898c29-source:a",
+    "status": "applicable",
+    "rationale": "Workspace · + more is an interactive button at WorkspaceAssetsView.tsx:898:29. Use the populated synthetic Figure Grid. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l913c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:913:25. Use the populated synthetic Figure Grid. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l922c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Rename stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:922:25. Use the populated synthetic Figure Grid. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l931c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Replace stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:931:25. Use the populated synthetic Figure Grid. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l943c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Download stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:943:25. Use the populated synthetic Figure Grid. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l952c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Copy Markdown for stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:952:25. Use the populated synthetic Figure Grid. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l962c23-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Delete stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:962:23. Use the populated synthetic Figure Grid. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l1022c23-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · input[aria-label=\"Select stage-3-figure.svg\"] is an interactive input at WorkspaceAssetsView.tsx:1022:23. Use the populated synthetic Figure List. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l1035c27-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1035:27. Use the populated synthetic Figure List. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l1051c27-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button with name \"stage-3-figure.svg\" is an interactive button at WorkspaceAssetsView.tsx:1051:27. Use the populated synthetic Figure List. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l1111c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1111:25. Use the populated synthetic Figure List. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l1120c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Rename stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1120:25. Use the populated synthetic Figure List. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l1129c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Replace stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1129:25. Use the populated synthetic Figure List. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l1141c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Download stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1141:25. Use the populated synthetic Figure List. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-mobile/workspace-l1150c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Copy Markdown for stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1150:25. Use the populated synthetic Figure List. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l820c19-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:820:19. Use the populated synthetic Figure Grid. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l837c21-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · input[aria-label=\"Select stage-3-figure.svg\"] is an interactive input at WorkspaceAssetsView.tsx:837:21. Use the populated synthetic Figure Grid. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l898c29-source:a",
+    "status": "applicable",
+    "rationale": "Workspace · + more is an interactive button at WorkspaceAssetsView.tsx:898:29. Use the populated synthetic Figure Grid. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l913c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:913:25. Use the populated synthetic Figure Grid. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l922c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Rename stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:922:25. Use the populated synthetic Figure Grid. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l931c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Replace stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:931:25. Use the populated synthetic Figure Grid. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l943c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Download stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:943:25. Use the populated synthetic Figure Grid. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l952c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Copy Markdown for stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:952:25. Use the populated synthetic Figure Grid. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l962c23-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Delete stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:962:23. Use the populated synthetic Figure Grid. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l1022c23-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · input[aria-label=\"Select stage-3-figure.svg\"] is an interactive input at WorkspaceAssetsView.tsx:1022:23. Use the populated synthetic Figure List. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l1035c27-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1035:27. Use the populated synthetic Figure List. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l1051c27-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button with name \"stage-3-figure.svg\" is an interactive button at WorkspaceAssetsView.tsx:1051:27. Use the populated synthetic Figure List. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l1111c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1111:25. Use the populated synthetic Figure List. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l1120c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Rename stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1120:25. Use the populated synthetic Figure List. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l1129c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Replace stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1129:25. Use the populated synthetic Figure List. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l1141c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Download stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1141:25. Use the populated synthetic Figure List. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-desktop/workspace-l1150c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Copy Markdown for stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1150:25. Use the populated synthetic Figure List. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l820c19-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:820:19. Use the populated synthetic Figure Grid. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l837c21-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · input[aria-label=\"Select stage-3-figure.svg\"] is an interactive input at WorkspaceAssetsView.tsx:837:21. Use the populated synthetic Figure Grid. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l898c29-source:a",
+    "status": "applicable",
+    "rationale": "Workspace · + more is an interactive button at WorkspaceAssetsView.tsx:898:29. Use the populated synthetic Figure Grid. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l913c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:913:25. Use the populated synthetic Figure Grid. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l922c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Rename stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:922:25. Use the populated synthetic Figure Grid. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l931c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Replace stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:931:25. Use the populated synthetic Figure Grid. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l943c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Download stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:943:25. Use the populated synthetic Figure Grid. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l952c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Copy Markdown for stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:952:25. Use the populated synthetic Figure Grid. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l962c23-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Delete stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:962:23. Use the populated synthetic Figure Grid. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l1022c23-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · input[aria-label=\"Select stage-3-figure.svg\"] is an interactive input at WorkspaceAssetsView.tsx:1022:23. Use the populated synthetic Figure List. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l1035c27-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1035:27. Use the populated synthetic Figure List. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l1051c27-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button with name \"stage-3-figure.svg\" is an interactive button at WorkspaceAssetsView.tsx:1051:27. Use the populated synthetic Figure List. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l1111c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Inspect stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1111:25. Use the populated synthetic Figure List. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l1120c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Rename stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1120:25. Use the populated synthetic Figure List. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l1129c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Replace stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1129:25. Use the populated synthetic Figure List. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l1141c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Download stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1141:25. Use the populated synthetic Figure List. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/workspace-figures-wcag/workspace-l1150c25-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · button[aria-label=\"Copy Markdown for stage-3-figure.svg\"] is an interactive button at WorkspaceAssetsView.tsx:1150:25. Use the populated synthetic Figure List. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-mobile/document-l1108c27-source:a",
+    "status": "applicable",
+    "rationale": "Document · `Jump to ${entry.usages[0].sectionLabel} (line ${entry.usages[0].lineIdx + 1})` is an interactive button at DocumentAssetsPanel.tsx:1108:27. Seed the matching Figure usage count and scope. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-mobile/document-l1122c29-source:a",
+    "status": "applicable",
+    "rationale": "Document · `Jump to ${u.sectionLabel} (line ${u.lineIdx + 1})` is an interactive button at DocumentAssetsPanel.tsx:1122:29. Seed the matching Figure usage count and scope. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-mobile/document-l1138c25-source:a",
+    "status": "applicable",
+    "rationale": "Document · `Used in ${otherDocCount} other workspace ${otherDocCount === 1 ? 'folio' : 'folios'} — click to inspect` is an interactive button at DocumentAssetsPanel.tsx:1138:25. Seed the matching Figure usage count and scope. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-mobile/document-l1193c23-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Select stage-3-figure.svg\"] is an interactive button at DocumentAssetsPanel.tsx:1193:23. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-mobile/document-l1230c27-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Insert stage-3-figure.svg at cursor\"] is an interactive button at DocumentAssetsPanel.tsx:1230:27. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-mobile/document-l1247c27-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Actions for stage-3-figure.svg\"] is an interactive button at DocumentAssetsPanel.tsx:1247:27. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-mobile/document-l1285c25-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"stage-3-figure.svg Vector · SVG · 111 B\" is an interactive button at DocumentAssetsPanel.tsx:1285:25. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-mobile/document-l1344c25-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Select stage-3-figure.svg\"] is an interactive button at DocumentAssetsPanel.tsx:1344:25. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-mobile/document-l1373c25-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"stage-3-figure.svg Vector · SVG · 111 B\" is an interactive button at DocumentAssetsPanel.tsx:1373:25. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-desktop/document-l1108c27-source:a",
+    "status": "applicable",
+    "rationale": "Document · `Jump to ${entry.usages[0].sectionLabel} (line ${entry.usages[0].lineIdx + 1})` is an interactive button at DocumentAssetsPanel.tsx:1108:27. Seed the matching Figure usage count and scope. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-desktop/document-l1122c29-source:a",
+    "status": "applicable",
+    "rationale": "Document · `Jump to ${u.sectionLabel} (line ${u.lineIdx + 1})` is an interactive button at DocumentAssetsPanel.tsx:1122:29. Seed the matching Figure usage count and scope. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-desktop/document-l1138c25-source:a",
+    "status": "applicable",
+    "rationale": "Document · `Used in ${otherDocCount} other workspace ${otherDocCount === 1 ? 'folio' : 'folios'} — click to inspect` is an interactive button at DocumentAssetsPanel.tsx:1138:25. Seed the matching Figure usage count and scope. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-desktop/document-l1193c23-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Select stage-3-figure.svg\"] is an interactive button at DocumentAssetsPanel.tsx:1193:23. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-desktop/document-l1230c27-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Insert stage-3-figure.svg at cursor\"] is an interactive button at DocumentAssetsPanel.tsx:1230:27. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-desktop/document-l1247c27-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Actions for stage-3-figure.svg\"] is an interactive button at DocumentAssetsPanel.tsx:1247:27. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-desktop/document-l1285c25-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"stage-3-figure.svg Vector · SVG · 111 B\" is an interactive button at DocumentAssetsPanel.tsx:1285:25. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-desktop/document-l1344c25-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Select stage-3-figure.svg\"] is an interactive button at DocumentAssetsPanel.tsx:1344:25. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-desktop/document-l1373c25-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"stage-3-figure.svg Vector · SVG · 111 B\" is an interactive button at DocumentAssetsPanel.tsx:1373:25. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-wcag/document-l1108c27-source:a",
+    "status": "applicable",
+    "rationale": "Document · `Jump to ${entry.usages[0].sectionLabel} (line ${entry.usages[0].lineIdx + 1})` is an interactive button at DocumentAssetsPanel.tsx:1108:27. Seed the matching Figure usage count and scope. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-wcag/document-l1122c29-source:a",
+    "status": "applicable",
+    "rationale": "Document · `Jump to ${u.sectionLabel} (line ${u.lineIdx + 1})` is an interactive button at DocumentAssetsPanel.tsx:1122:29. Seed the matching Figure usage count and scope. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-wcag/document-l1138c25-source:a",
+    "status": "applicable",
+    "rationale": "Document · `Used in ${otherDocCount} other workspace ${otherDocCount === 1 ? 'folio' : 'folios'} — click to inspect` is an interactive button at DocumentAssetsPanel.tsx:1138:25. Seed the matching Figure usage count and scope. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-wcag/document-l1193c23-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Select stage-3-figure.svg\"] is an interactive button at DocumentAssetsPanel.tsx:1193:23. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-wcag/document-l1230c27-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Insert stage-3-figure.svg at cursor\"] is an interactive button at DocumentAssetsPanel.tsx:1230:27. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-wcag/document-l1247c27-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Actions for stage-3-figure.svg\"] is an interactive button at DocumentAssetsPanel.tsx:1247:27. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-wcag/document-l1285c25-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"stage-3-figure.svg Vector · SVG · 111 B\" is an interactive button at DocumentAssetsPanel.tsx:1285:25. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-wcag/document-l1344c25-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Select stage-3-figure.svg\"] is an interactive button at DocumentAssetsPanel.tsx:1344:25. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-figures-wcag/document-l1373c25-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"stage-3-figure.svg Vector · SVG · 111 B\" is an interactive button at DocumentAssetsPanel.tsx:1373:25. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/contents-mobile/document-l204c15-table-of-contents-generated-from-all-numbered-ch:a",
+    "status": "applicable",
+    "rationale": "Document · input with name \"Table of Contents Generated from all numbered chapters and appendices.\" is an interactive input at DocumentStructuredPanels.tsx:204:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/contents-mobile/document-l249c15-list-of-figures-separate-section-compiled-from-c:a",
+    "status": "applicable",
+    "rationale": "Document · input with name \"List of Figures Separate section compiled from captioned figures ({#fig-*}).\" is an interactive input at DocumentStructuredPanels.tsx:249:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/contents-mobile/document-l274c15-list-of-tables-separate-section-compiled-from-ca:a",
+    "status": "applicable",
+    "rationale": "Document · input with name \"List of Tables Separate section compiled from captioned tables ({#tbl-*}).\" is an interactive input at DocumentStructuredPanels.tsx:274:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/contents-desktop/document-l204c15-table-of-contents-generated-from-all-numbered-ch:a",
+    "status": "applicable",
+    "rationale": "Document · input with name \"Table of Contents Generated from all numbered chapters and appendices.\" is an interactive input at DocumentStructuredPanels.tsx:204:15. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/contents-desktop/document-l249c15-list-of-figures-separate-section-compiled-from-c:a",
+    "status": "applicable",
+    "rationale": "Document · input with name \"List of Figures Separate section compiled from captioned figures ({#fig-*}).\" is an interactive input at DocumentStructuredPanels.tsx:249:15. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/contents-desktop/document-l274c15-list-of-tables-separate-section-compiled-from-ca:a",
+    "status": "applicable",
+    "rationale": "Document · input with name \"List of Tables Separate section compiled from captioned tables ({#tbl-*}).\" is an interactive input at DocumentStructuredPanels.tsx:274:15. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/contents-wcag/document-l204c15-table-of-contents-generated-from-all-numbered-ch:a",
+    "status": "applicable",
+    "rationale": "Document · input with name \"Table of Contents Generated from all numbered chapters and appendices.\" is an interactive input at DocumentStructuredPanels.tsx:204:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/contents-wcag/document-l249c15-list-of-figures-separate-section-compiled-from-c:a",
+    "status": "applicable",
+    "rationale": "Document · input with name \"List of Figures Separate section compiled from captioned figures ({#fig-*}).\" is an interactive input at DocumentStructuredPanels.tsx:249:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/contents-wcag/document-l274c15-list-of-tables-separate-section-compiled-from-ca:a",
+    "status": "applicable",
+    "rationale": "Document · input with name \"List of Tables Separate section compiled from captioned tables ({#tbl-*}).\" is an interactive input at DocumentStructuredPanels.tsx:274:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-title-mobile/document-l904c15-target:a",
+    "status": "applicable",
+    "rationale": "Document · #section-title-input is an interactive input at DocumentEditor.tsx:904:15. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-title-desktop/document-l904c15-target:a",
+    "status": "applicable",
+    "rationale": "Document · #section-title-input is an interactive input at DocumentEditor.tsx:904:15. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/document-title-wcag/document-l904c15-target:a",
+    "status": "applicable",
+    "rationale": "Document · #section-title-input is an interactive input at DocumentEditor.tsx:904:15. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-title-mobile/deck-l739c13-target:a",
+    "status": "applicable",
+    "rationale": "Deck · input[aria-label=\"Headline\"] is an interactive input at PresentationEditor.tsx:739:13. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-title-desktop/deck-l739c13-target:a",
+    "status": "applicable",
+    "rationale": "Deck · input[aria-label=\"Headline\"] is an interactive input at PresentationEditor.tsx:739:13. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/deck-title-wcag/deck-l739c13-target:a",
+    "status": "applicable",
+    "rationale": "Deck · input[aria-label=\"Headline\"] is an interactive input at PresentationEditor.tsx:739:13. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/hero-mobile/workspace-l467c13-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · #library-search is an interactive input at WorkspaceLaunchpadHeader.tsx:467:13. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/hero-mobile/workspace-l494c11-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-new-document-top is an interactive button at WorkspaceLaunchpadHeader.tsx:494:11. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/hero-mobile/workspace-l533c9-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-import-file is an interactive button at WorkspaceLaunchpadHeader.tsx:533:9. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/hero-desktop/workspace-l467c13-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · #library-search is an interactive input at WorkspaceLaunchpadHeader.tsx:467:13. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/hero-desktop/workspace-l494c11-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-new-document-top is an interactive button at WorkspaceLaunchpadHeader.tsx:494:11. Validate the role and its proposed 44 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/hero-desktop/workspace-l533c9-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-import-file is an interactive button at WorkspaceLaunchpadHeader.tsx:533:9. Validate the role and its proposed 44 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/hero-wcag/workspace-l467c13-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · #library-search is an interactive input at WorkspaceLaunchpadHeader.tsx:467:13. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/hero-wcag/workspace-l494c11-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-new-document-top is an interactive button at WorkspaceLaunchpadHeader.tsx:494:11. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/hero-wcag/workspace-l533c9-target:a",
+    "status": "applicable",
+    "rationale": "Workspace · #btn-import-file is an interactive button at WorkspaceLaunchpadHeader.tsx:533:9. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/create-mobile/document-l1234c25-document:a",
+    "status": "applicable",
+    "rationale": "Document · role=menuitem with name \"Document\" is an interactive button at WorkbenchSidebar.tsx:1234:25. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/create-mobile/deck-l1234c25-document:a",
+    "status": "applicable",
+    "rationale": "Deck · role=menuitem with name \"Document\" is an interactive button at WorkbenchSidebar.tsx:1234:25. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/create-desktop/document-l1234c25-document:a",
+    "status": "applicable",
+    "rationale": "Document · role=menuitem with name \"Document\" is an interactive button at WorkbenchSidebar.tsx:1234:25. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/create-desktop/deck-l1234c25-document:a",
+    "status": "applicable",
+    "rationale": "Deck · role=menuitem with name \"Document\" is an interactive button at WorkbenchSidebar.tsx:1234:25. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/create-wcag/document-l1234c25-document:a",
+    "status": "applicable",
+    "rationale": "Document · role=menuitem with name \"Document\" is an interactive button at WorkbenchSidebar.tsx:1234:25. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/create-wcag/deck-l1234c25-document:a",
+    "status": "applicable",
+    "rationale": "Deck · role=menuitem with name \"Document\" is an interactive button at WorkbenchSidebar.tsx:1234:25. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/asset-search-mobile/document-l838c13-source:a",
+    "status": "applicable",
+    "rationale": "Document · input-assets-search is an interactive input at DocumentAssetsPanel.tsx:838:13. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/asset-search-desktop/document-l838c13-source:a",
+    "status": "applicable",
+    "rationale": "Document · input-assets-search is an interactive input at DocumentAssetsPanel.tsx:838:13. Validate the role and its proposed 36 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/asset-search-wcag/document-l838c13-source:a",
+    "status": "applicable",
+    "rationale": "Document · input-assets-search is an interactive input at DocumentAssetsPanel.tsx:838:13. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/outline-mobile/document-l125c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Cover\" is an interactive button at DocumentOutlineRail.tsx:125:19. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/outline-mobile/document-l198c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"1. Scope and Purpose\" is an interactive button at DocumentOutlineRail.tsx:198:19. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/outline-mobile/document-l215c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Chapter 1 actions\"] is an interactive button at DocumentOutlineRail.tsx:215:19. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/outline-mobile/document-l258c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Appendix A — Supporting Material\" is an interactive button at DocumentOutlineRail.tsx:258:19. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/outline-desktop/document-l125c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Cover\" is an interactive button at DocumentOutlineRail.tsx:125:19. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/outline-desktop/document-l198c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"1. Scope and Purpose\" is an interactive button at DocumentOutlineRail.tsx:198:19. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/outline-desktop/document-l215c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Chapter 1 actions\"] is an interactive button at DocumentOutlineRail.tsx:215:19. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/outline-desktop/document-l258c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Appendix A — Supporting Material\" is an interactive button at DocumentOutlineRail.tsx:258:19. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/outline-wcag/document-l125c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Cover\" is an interactive button at DocumentOutlineRail.tsx:125:19. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/outline-wcag/document-l198c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"1. Scope and Purpose\" is an interactive button at DocumentOutlineRail.tsx:198:19. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/outline-wcag/document-l215c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Chapter 1 actions\"] is an interactive button at DocumentOutlineRail.tsx:215:19. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/outline-wcag/document-l258c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Appendix A — Supporting Material\" is an interactive button at DocumentOutlineRail.tsx:258:19. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/slides-mobile/deck-l179c21-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button with name \"1. Q4 Standards Governance Briefing\" is an interactive button at PresentationOutlineRail.tsx:179:21. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/slides-mobile/deck-l195c21-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Slide 1 actions\"] is an interactive button at PresentationOutlineRail.tsx:195:21. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/slides-desktop/deck-l179c21-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button with name \"1. Q4 Standards Governance Briefing\" is an interactive button at PresentationOutlineRail.tsx:179:21. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/slides-desktop/deck-l195c21-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Slide 1 actions\"] is an interactive button at PresentationOutlineRail.tsx:195:21. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/slides-wcag/deck-l179c21-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button with name \"1. Q4 Standards Governance Briefing\" is an interactive button at PresentationOutlineRail.tsx:179:21. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/slides-wcag/deck-l195c21-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Slide 1 actions\"] is an interactive button at PresentationOutlineRail.tsx:195:21. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/picker-mobile/document-l381c21-source:a",
+    "status": "applicable",
+    "rationale": "Document · `${entry.id} — Click to select, double-click to insert` is an interactive button at AssetPickerPopover.tsx:381:21. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/picker-mobile/document-l420c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · role=option with name \"stage-3-figure.svg — Click to select, double-click to insert\" is an interactive button at AssetPickerPopover.tsx:420:19. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/picker-desktop/document-l381c21-source:a",
+    "status": "applicable",
+    "rationale": "Document · `${entry.id} — Click to select, double-click to insert` is an interactive button at AssetPickerPopover.tsx:381:21. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/picker-desktop/document-l420c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · role=option with name \"stage-3-figure.svg — Click to select, double-click to insert\" is an interactive button at AssetPickerPopover.tsx:420:19. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/picker-wcag/document-l381c21-source:a",
+    "status": "applicable",
+    "rationale": "Document · `${entry.id} — Click to select, double-click to insert` is an interactive button at AssetPickerPopover.tsx:381:21. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/picker-wcag/document-l420c19-target:a",
+    "status": "applicable",
+    "rationale": "Document · role=option with name \"stage-3-figure.svg — Click to select, double-click to insert\" is an interactive button at AssetPickerPopover.tsx:420:19. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-mobile/document-l1016c31-source:a",
+    "status": "applicable",
+    "rationale": "Document · btn-folios-open-selected is an interactive button at WorkbenchSidebar.tsx:1016:31. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-mobile/deck-l1016c31-source:a",
+    "status": "applicable",
+    "rationale": "Deck · btn-folios-open-selected is an interactive button at WorkbenchSidebar.tsx:1016:31. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-mobile/document-l1026c29-source:a",
+    "status": "applicable",
+    "rationale": "Document · btn-folios-duplicate-selected is an interactive button at WorkbenchSidebar.tsx:1026:29. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-mobile/deck-l1026c29-source:a",
+    "status": "applicable",
+    "rationale": "Deck · btn-folios-duplicate-selected is an interactive button at WorkbenchSidebar.tsx:1026:29. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-mobile/document-l1036c29-source:a",
+    "status": "applicable",
+    "rationale": "Document · btn-folios-delete-selected is an interactive button at WorkbenchSidebar.tsx:1036:29. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-mobile/deck-l1036c29-source:a",
+    "status": "applicable",
+    "rationale": "Deck · btn-folios-delete-selected is an interactive button at WorkbenchSidebar.tsx:1036:29. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-mobile/document-l1182c29-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Actions for Authoring Governance Guide\"] is an interactive button at WorkbenchSidebar.tsx:1182:29. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-mobile/deck-l1182c29-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Actions for Q4 Standards Governance Briefing\"] is an interactive button at WorkbenchSidebar.tsx:1182:29. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-desktop/document-l1016c31-source:a",
+    "status": "applicable",
+    "rationale": "Document · btn-folios-open-selected is an interactive button at WorkbenchSidebar.tsx:1016:31. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-desktop/deck-l1016c31-source:a",
+    "status": "applicable",
+    "rationale": "Deck · btn-folios-open-selected is an interactive button at WorkbenchSidebar.tsx:1016:31. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-desktop/document-l1026c29-source:a",
+    "status": "applicable",
+    "rationale": "Document · btn-folios-duplicate-selected is an interactive button at WorkbenchSidebar.tsx:1026:29. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-desktop/deck-l1026c29-source:a",
+    "status": "applicable",
+    "rationale": "Deck · btn-folios-duplicate-selected is an interactive button at WorkbenchSidebar.tsx:1026:29. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-desktop/document-l1036c29-source:a",
+    "status": "applicable",
+    "rationale": "Document · btn-folios-delete-selected is an interactive button at WorkbenchSidebar.tsx:1036:29. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-desktop/deck-l1036c29-source:a",
+    "status": "applicable",
+    "rationale": "Deck · btn-folios-delete-selected is an interactive button at WorkbenchSidebar.tsx:1036:29. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-desktop/document-l1182c29-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Actions for Authoring Governance Guide\"] is an interactive button at WorkbenchSidebar.tsx:1182:29. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-desktop/deck-l1182c29-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Actions for Q4 Standards Governance Briefing\"] is an interactive button at WorkbenchSidebar.tsx:1182:29. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-wcag/document-l1016c31-source:a",
+    "status": "applicable",
+    "rationale": "Document · btn-folios-open-selected is an interactive button at WorkbenchSidebar.tsx:1016:31. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-wcag/deck-l1016c31-source:a",
+    "status": "applicable",
+    "rationale": "Deck · btn-folios-open-selected is an interactive button at WorkbenchSidebar.tsx:1016:31. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-wcag/document-l1026c29-source:a",
+    "status": "applicable",
+    "rationale": "Document · btn-folios-duplicate-selected is an interactive button at WorkbenchSidebar.tsx:1026:29. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-wcag/deck-l1026c29-source:a",
+    "status": "applicable",
+    "rationale": "Deck · btn-folios-duplicate-selected is an interactive button at WorkbenchSidebar.tsx:1026:29. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-wcag/document-l1036c29-source:a",
+    "status": "applicable",
+    "rationale": "Document · btn-folios-delete-selected is an interactive button at WorkbenchSidebar.tsx:1036:29. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-wcag/deck-l1036c29-source:a",
+    "status": "applicable",
+    "rationale": "Deck · btn-folios-delete-selected is an interactive button at WorkbenchSidebar.tsx:1036:29. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-wcag/document-l1182c29-target:a",
+    "status": "applicable",
+    "rationale": "Document · button[aria-label=\"Actions for Authoring Governance Guide\"] is an interactive button at WorkbenchSidebar.tsx:1182:29. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/folio-actions-wcag/deck-l1182c29-target:a",
+    "status": "applicable",
+    "rationale": "Deck · button[aria-label=\"Actions for Q4 Standards Governance Briefing\"] is an interactive button at WorkbenchSidebar.tsx:1182:29. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/fix-mobile/document-l74c13-source:a",
+    "status": "applicable",
+    "rationale": "Document · entry.onFix is an interactive button at WorkbenchPreflightPanel.tsx:74:13. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/fix-mobile/deck-l74c13-source:a",
+    "status": "applicable",
+    "rationale": "Deck · entry.onFix is an interactive button at WorkbenchPreflightPanel.tsx:74:13. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/fix-desktop/document-l74c13-source:a",
+    "status": "applicable",
+    "rationale": "Document · entry.onFix is an interactive button at WorkbenchPreflightPanel.tsx:74:13. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/fix-desktop/deck-l74c13-source:a",
+    "status": "applicable",
+    "rationale": "Deck · entry.onFix is an interactive button at WorkbenchPreflightPanel.tsx:74:13. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/fix-wcag/document-l74c13-source:a",
+    "status": "applicable",
+    "rationale": "Document · entry.onFix is an interactive button at WorkbenchPreflightPanel.tsx:74:13. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/fix-wcag/deck-l74c13-source:a",
+    "status": "applicable",
+    "rationale": "Deck · entry.onFix is an interactive button at WorkbenchPreflightPanel.tsx:74:13. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-table-mobile/document-l924c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Table\" is an interactive button at DocumentSectionPanels.tsx:924:9. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-table-desktop/document-l924c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Table\" is an interactive button at DocumentSectionPanels.tsx:924:9. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-table-wcag/document-l924c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Table\" is an interactive button at DocumentSectionPanels.tsx:924:9. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-figure-mobile/document-l931c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Figure\" is an interactive button at DocumentSectionPanels.tsx:931:9. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-figure-desktop/document-l931c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Figure\" is an interactive button at DocumentSectionPanels.tsx:931:9. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-figure-wcag/document-l931c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Figure\" is an interactive button at DocumentSectionPanels.tsx:931:9. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-callout-mobile/document-l939c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Callout\" is an interactive button at DocumentSectionPanels.tsx:939:9. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-callout-desktop/document-l939c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Callout\" is an interactive button at DocumentSectionPanels.tsx:939:9. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-callout-wcag/document-l939c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Callout\" is an interactive button at DocumentSectionPanels.tsx:939:9. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-cross-reference-mobile/document-l946c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Insert cross-reference\" is an interactive button at DocumentSectionPanels.tsx:946:9. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-cross-reference-desktop/document-l946c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Insert cross-reference\" is an interactive button at DocumentSectionPanels.tsx:946:9. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-cross-reference-wcag/document-l946c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Insert cross-reference\" is an interactive button at DocumentSectionPanels.tsx:946:9. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-sign-off-mobile/document-l960c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Sign-off\" is an interactive button at DocumentSectionPanels.tsx:960:9. Apply the 44 × 44 CSS px Compact floor to the enabled hit bounds in the named branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-sign-off-desktop/document-l960c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Sign-off\" is an interactive button at DocumentSectionPanels.tsx:960:9. Validate the role and its proposed 30 CSS px desktop density tier on the rendered control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  },
+  {
+    "rowId": "R01-F12/insert-sign-off-wcag/document-l960c9-target:a",
+    "status": "applicable",
+    "rationale": "Document · button with name \"Sign-off\" is an interactive button at DocumentSectionPanels.tsx:960:9. Apply WCAG 2.5.8 independently using its 24 × 24 CSS px threshold or document the exact applicable exception.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T06:03:57Z"
+  }
+]
