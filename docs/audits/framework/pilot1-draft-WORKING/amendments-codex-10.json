@@ -1,0 +1,1136 @@
+[
+  {
+    "rowId": "S07-status-1/document:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:95–109 and DocumentEditor.tsx binds the document selector to the stored lifecycle value, so checking the exact Planned string is applicable as a Pageworks lifecycle case. C02 §5.4.1 is class-specific and does not assign every value in the shared vocabulary to an arbitrary folio. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-1/document-tone:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:95–109 and DocumentEditor.tsx exposes the document Planned state and statusTones.ts maps it to informative. The shared badge check applies. Resolve the intended controlled item class at freeze. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-1/deck:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:679–691 binds the deck selector to the stored lifecycle value, so checking the exact Planned string is applicable as a Pageworks lifecycle case. C02 §5.4.1 is class-specific and does not assign every value in the shared vocabulary to an arbitrary folio. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-1/deck-tone:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:679–691 exposes the deck Planned state and statusTones.ts maps it to informative. The shared badge check applies. The Deck and mixed library use the Pageworks shared tone mapping and need a local scope citation. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-1/workspace-tone:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryTable.tsx and StatusBadge.tsx exposes the workspace Planned state and statusTones.ts maps it to informative. The shared badge check applies. The Deck and mixed library use the Pageworks shared tone mapping and need a local scope citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-2/document:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:95–109 and DocumentEditor.tsx binds the document selector to the stored lifecycle value, so checking the exact Draft string is applicable as a Pageworks lifecycle case. C02 §5.4.1 is class-specific and does not assign every value in the shared vocabulary to an arbitrary folio. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-2/document-tone:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:95–109 and DocumentEditor.tsx exposes the document Draft state and statusTones.ts maps it to warning. The shared badge check applies. Resolve the intended controlled item class at freeze. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-2/deck:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:679–691 binds the deck selector to the stored lifecycle value, so checking the exact Draft string is applicable as a Pageworks lifecycle case. C02 §5.4.1 is class-specific and does not assign every value in the shared vocabulary to an arbitrary folio. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-2/deck-tone:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:679–691 exposes the deck Draft state and statusTones.ts maps it to warning. The shared badge check applies. The Deck and mixed library use the Pageworks shared tone mapping and need a local scope citation. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-2/workspace-tone:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryTable.tsx and StatusBadge.tsx exposes the workspace Draft state and statusTones.ts maps it to warning. The shared badge check applies. The Deck and mixed library use the Pageworks shared tone mapping and need a local scope citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-3/document:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:95–109 and DocumentEditor.tsx binds the document selector to the stored lifecycle value, so checking the exact In Review string is applicable as a Pageworks lifecycle case. C02 §5.4.1 is class-specific and does not assign every value in the shared vocabulary to an arbitrary folio. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-3/document-tone:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:95–109 and DocumentEditor.tsx exposes the document In Review state and statusTones.ts maps it to informative. The shared badge check applies. Resolve the intended controlled item class at freeze. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-3/deck:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:679–691 binds the deck selector to the stored lifecycle value, so checking the exact In Review string is applicable as a Pageworks lifecycle case. C02 §5.4.1 is class-specific and does not assign every value in the shared vocabulary to an arbitrary folio. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-3/deck-tone:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:679–691 exposes the deck In Review state and statusTones.ts maps it to informative. The shared badge check applies. The Deck and mixed library use the Pageworks shared tone mapping and need a local scope citation. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-3/workspace-tone:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryTable.tsx and StatusBadge.tsx exposes the workspace In Review state and statusTones.ts maps it to informative. The shared badge check applies. The Deck and mixed library use the Pageworks shared tone mapping and need a local scope citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-4/document:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:95–109 and DocumentEditor.tsx binds the document selector to the stored lifecycle value, so checking the exact Approved string is applicable as a Pageworks lifecycle case. C02 §5.4.1 is class-specific and does not assign every value in the shared vocabulary to an arbitrary folio. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-4/document-tone:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:95–109 and DocumentEditor.tsx exposes the document Approved state and statusTones.ts maps it to success. The shared badge check applies. Resolve the intended controlled item class at freeze. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-4/deck:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:679–691 binds the deck selector to the stored lifecycle value, so checking the exact Approved string is applicable as a Pageworks lifecycle case. C02 §5.4.1 is class-specific and does not assign every value in the shared vocabulary to an arbitrary folio. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-4/deck-tone:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:679–691 exposes the deck Approved state and statusTones.ts maps it to success. The shared badge check applies. The Deck and mixed library use the Pageworks shared tone mapping and need a local scope citation. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-4/workspace-tone:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryTable.tsx and StatusBadge.tsx exposes the workspace Approved state and statusTones.ts maps it to success. The shared badge check applies. The Deck and mixed library use the Pageworks shared tone mapping and need a local scope citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-5/document:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:95–109 and DocumentEditor.tsx binds the document selector to the stored lifecycle value, so checking the exact Sync Required string is applicable as a Pageworks lifecycle case. C02 §5.4.1 is class-specific and does not assign every value in the shared vocabulary to an arbitrary folio. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-5/document-tone:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:95–109 and DocumentEditor.tsx exposes the document Sync Required state and statusTones.ts maps it to warning. The shared badge check applies. Resolve the intended controlled item class at freeze. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-5/deck:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:679–691 binds the deck selector to the stored lifecycle value, so checking the exact Sync Required string is applicable as a Pageworks lifecycle case. C02 §5.4.1 is class-specific and does not assign every value in the shared vocabulary to an arbitrary folio. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-5/deck-tone:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:679–691 exposes the deck Sync Required state and statusTones.ts maps it to warning. The shared badge check applies. The Deck and mixed library use the Pageworks shared tone mapping and need a local scope citation. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-5/workspace-tone:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryTable.tsx and StatusBadge.tsx exposes the workspace Sync Required state and statusTones.ts maps it to warning. The shared badge check applies. The Deck and mixed library use the Pageworks shared tone mapping and need a local scope citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-6/document:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:95–109 and DocumentEditor.tsx binds the document selector to the stored lifecycle value, so checking the exact Deprecated string is applicable as a Pageworks lifecycle case. C02 §5.4.1 is class-specific and does not assign every value in the shared vocabulary to an arbitrary folio. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-6/document-tone:a",
+    "status": "applicable",
+    "rationale": "DocumentCoverPanel.tsx:95–109 and DocumentEditor.tsx exposes the document Deprecated state and statusTones.ts maps it to danger. The shared badge check applies. Resolve the intended controlled item class at freeze. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-6/deck:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:679–691 binds the deck selector to the stored lifecycle value, so checking the exact Deprecated string is applicable as a Pageworks lifecycle case. C02 §5.4.1 is class-specific and does not assign every value in the shared vocabulary to an arbitrary folio. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-6/deck-tone:a",
+    "status": "applicable",
+    "rationale": "PresentationEditor.tsx:679–691 exposes the deck Deprecated state and statusTones.ts maps it to danger. The shared badge check applies. The Deck and mixed library use the Pageworks shared tone mapping and need a local scope citation. Use a visible status surface or a compact width of at least 640 px for the header badge, which is hidden below sm in EditorSidebarChrome.tsx:78–80.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-status-6/workspace-tone:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryTable.tsx and StatusBadge.tsx exposes the workspace Deprecated state and statusTones.ts maps it to danger. The shared badge check applies. The Deck and mixed library use the Pageworks shared tone mapping and need a local scope citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/workspace-status-open:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the approved and other status filter values (WorkspaceLibraryToolbar.tsx:99–109). Check that opening from the keyboard exposes the listbox and active option.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/workspace-status-select:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the approved and other status filter values (WorkspaceLibraryToolbar.tsx:99–109). Check that keyboard selection commits the option to the approved and other status filter values.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/workspace-status-escape:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the approved and other status filter values (WorkspaceLibraryToolbar.tsx:99–109). Check that Escape from the open list keeps the approved and other status filter values unchanged and returns focus to the trigger.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/workspace-format-open:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the Document/Deck format filter (WorkspaceLibraryToolbar.tsx:86–97). Check that opening from the keyboard exposes the listbox and active option.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/workspace-format-select:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the Document/Deck format filter (WorkspaceLibraryToolbar.tsx:86–97). Check that keyboard selection commits the option to the Document/Deck format filter.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/workspace-format-escape:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the Document/Deck format filter (WorkspaceLibraryToolbar.tsx:86–97). Check that Escape from the open list keeps the Document/Deck format filter unchanged and returns focus to the trigger.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/workspace-sort-open:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the visible folio order (WorkspaceLibraryToolbar.tsx:112–123). Check that opening from the keyboard exposes the listbox and active option.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/workspace-sort-select:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the visible folio order (WorkspaceLibraryToolbar.tsx:112–123). Check that keyboard selection commits the option to the visible folio order.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/workspace-sort-escape:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the visible folio order (WorkspaceLibraryToolbar.tsx:112–123). Check that Escape from the open list keeps the visible folio order unchanged and returns focus to the trigger.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-status-open:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the Cover status data (DocumentCoverPanel.tsx:95–109). Check that opening from the keyboard exposes the listbox and active option.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-status-select:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the Cover status data (DocumentCoverPanel.tsx:95–109). Check that keyboard selection commits the option to the Cover status data.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-status-escape:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the Cover status data (DocumentCoverPanel.tsx:95–109). Check that Escape from the open list keeps the Cover status data unchanged and returns focus to the trigger.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-contents-open:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the Table of Contents nesting depth (DocumentStructuredPanels.tsx:219–237). Check that opening from the keyboard exposes the listbox and active option.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-contents-select:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the Table of Contents nesting depth (DocumentStructuredPanels.tsx:219–237). Check that keyboard selection commits the option to the Table of Contents nesting depth.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-contents-escape:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the Table of Contents nesting depth (DocumentStructuredPanels.tsx:219–237). Check that Escape from the open list keeps the Table of Contents nesting depth unchanged and returns focus to the trigger.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-export-open:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the selected export section for current-section scope (DocumentExportPanel.tsx:521–538). Check that opening from the keyboard exposes the listbox and active option.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-export-select:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the selected export section for current-section scope (DocumentExportPanel.tsx:521–538). Check that keyboard selection commits the option to the selected export section for current-section scope.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-export-escape:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the selected export section for current-section scope (DocumentExportPanel.tsx:521–538). Check that Escape from the open list keeps the selected export section for current-section scope unchanged and returns focus to the trigger.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/deck-status-open:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the saved Deck metadata status (PresentationEditor.tsx:679–691). Check that opening from the keyboard exposes the listbox and active option.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/deck-status-select:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the saved Deck metadata status (PresentationEditor.tsx:679–691). Check that keyboard selection commits the option to the saved Deck metadata status.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/deck-status-escape:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the saved Deck metadata status (PresentationEditor.tsx:679–691). Check that Escape from the open list keeps the saved Deck metadata status unchanged and returns focus to the trigger.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/deck-layout-open:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the active slide's layout (PresentationEditor.tsx:761–787). Check that opening from the keyboard exposes the listbox and active option.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/deck-layout-select:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the active slide's layout (PresentationEditor.tsx:761–787). Check that keyboard selection commits the option to the active slide's layout.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/deck-layout-escape:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the CustomSelect for the active slide's layout (PresentationEditor.tsx:761–787). Check that Escape from the open list keeps the active slide's layout unchanged and returns focus to the trigger.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/workspace-confirm-cancel:a",
+    "status": "applicable",
+    "rationale": "D03 §5.4.1 applies to selected synthetic folio deletion (WorkspaceHome.tsx:595–619), passed to the shared ConfirmDialog through App.tsx:425–467. Verify that Cancel dismisses without invoking the configured mutation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/workspace-confirm-confirm:a",
+    "status": "applicable",
+    "rationale": "D03 §5.4.1 applies to selected synthetic folio deletion (WorkspaceHome.tsx:595–619), passed to the shared ConfirmDialog through App.tsx:425–467. Verify that the verb-object primary action invokes only the configured target mutation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-confirm-cancel:a",
+    "status": "applicable",
+    "rationale": "D03 §5.4.1 applies to synthetic section deletion (DocumentEditor.tsx:465–492), passed to the shared ConfirmDialog through App.tsx:425–467. Verify that Cancel dismisses without invoking the configured mutation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-confirm-confirm:a",
+    "status": "applicable",
+    "rationale": "D03 §5.4.1 applies to synthetic section deletion (DocumentEditor.tsx:465–492), passed to the shared ConfirmDialog through App.tsx:425–467. Verify that the verb-object primary action invokes only the configured target mutation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/deck-confirm-cancel:a",
+    "status": "applicable",
+    "rationale": "D03 §5.4.1 applies to synthetic slide deletion (PresentationEditor.tsx:349–373), passed to the shared ConfirmDialog through App.tsx:425–467. Verify that Cancel dismisses without invoking the configured mutation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/deck-confirm-confirm:a",
+    "status": "applicable",
+    "rationale": "D03 §5.4.1 applies to synthetic slide deletion (PresentationEditor.tsx:349–373), passed to the shared ConfirmDialog through App.tsx:425–467. Verify that the verb-object primary action invokes only the configured target mutation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/statusTones.ts/contract-status-tones:a",
+    "status": "applicable",
+    "rationale": "The shared StatusBadge and document frame consume the single STATUS_TONES table. Check each of its six known status-to-role bindings.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/utils/statusTones.ts/contract-getstatustone:a",
+    "status": "applicable",
+    "rationale": "getStatusTone in statusTones.ts:17 trims known values and uses warning for unknown or empty values. The fallback is an independently reachable compatibility case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CompactSelectMenu.tsx/triggerid-l166c7-document-export-scope-menu-trigger:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at CompactSelectMenu.tsx:166 because the collapsed Document Export scope button opens its keyboard selector at the appropriate narrow width.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CompactSelectMenu.tsx/triggerid-l166c7-document-btn-assets-filter-menu:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at CompactSelectMenu.tsx:166 because the Document Figures filter uses the compact selector when width collapses and toggles the visible options.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CompactSelectMenu.tsx/listboxid-opt-idx-l210c15-document-export-scope-menu-trigger-listbox-op:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at CompactSelectMenu.tsx:210 because the compact export-scope listbox option is reachable from its trigger and selection updates scope.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/ConfirmDialog.tsx/close-dialog-l59c9-workspace-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at ConfirmDialog.tsx:59 because the close icon dismisses without dispatching the mutation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/ConfirmDialog.tsx/cancel-l69c9-workspace-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at ConfirmDialog.tsx:69 because the explicit Cancel button is the initial focus target and closes without mutation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/ConfirmDialog.tsx/const-action-config-onconfirm-onclose-if-l77c9-workspace-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at ConfirmDialog.tsx:77 because the primary action invokes the host callback after closing.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CustomSelect.tsx/triggerid-l145c7-workspace-filter-format-trigger:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at CustomSelect.tsx:145 because the CustomSelect trigger is the entry point for the populated Workspace’s format filter.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CustomSelect.tsx/triggerid-l145c7-workspace-filter-status-trigger:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at CustomSelect.tsx:145 because the CustomSelect trigger is the entry point for the populated Workspace’s status filter.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CustomSelect.tsx/triggerid-l145c7-workspace-sort-library-trigger:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at CustomSelect.tsx:145 because the CustomSelect trigger is the entry point for the populated Workspace’s sort selection.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CustomSelect.tsx/triggerid-l145c7-document-cov-status-trigger:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at CustomSelect.tsx:145 because the CustomSelect trigger is the entry point for the Document Cover lifecycle field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CustomSelect.tsx/triggerid-l145c7-deck-layout:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at CustomSelect.tsx:145 because the CustomSelect trigger is the entry point for the selected slide's Layout control in PresentationEditor.tsx.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CustomSelect.tsx/triggerid-l145c7-deck-deck-status:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at CustomSelect.tsx:145 because the CustomSelect trigger is the entry point for the lifecycle selector in Deck settings.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CustomSelect.tsx/triggerid-l145c7-document-toc-depth-trigger:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at CustomSelect.tsx:145 because the CustomSelect trigger is the entry point for the Contents depth control in a Document with Table of Contents enabled.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CustomSelect.tsx/triggerid-l145c7-document-export-section-trigger:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at CustomSelect.tsx:145 because the CustomSelect trigger is the entry point for the current-section target in Document Export.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CustomSelect.tsx/listboxid-opt-idx-l192c15-workspace-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at CustomSelect.tsx:192 because the shared listbox tracks options with aria-activedescendant and commits its active choice through the applicable host callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/CommandPaletteDialog.tsx/runtime-reachability:a",
+    "status": "applicable",
+    "rationale": "The subject-local import graph check applies to the retained CommandPaletteDialog.tsx export. A source search found no external import or mount. The live editor shortcut routes to WorkbenchSidebar Omnisearch in DocumentEditor.tsx:210–225 and PresentationEditor.tsx:180–200. Record runtime-only exclusion at freeze if verified.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/irvantrilogo:a",
+    "status": "applicable",
+    "rationale": "the IrvantriLogo export at Icons.tsx:4 is a brand asset rendered in WorkbenchSidebar.tsx, WorkspaceLaunchpadHeader.tsx. The inventory calls for the matching brand provenance variant rather than applying the generic UI glyph viewBox.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/themeicon:a",
+    "status": "applicable",
+    "rationale": "ThemeIcon at Icons.tsx:96 renders a mode-dependent icon rendered in WorkbenchSidebar.tsx, WorkspaceLaunchpadHeader.tsx. The shared stroke, viewBox and decorative treatment apply to every mode branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/checkicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers CheckIcon at Icons.tsx:125, rendered in CustomSelect.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/chevrondownicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers ChevronDownIcon at Icons.tsx:133, rendered in CustomSelect.tsx, CompactSelectMenu.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/chevronlefticon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers ChevronLeftIcon at Icons.tsx:141, rendered in PresentationEditor.tsx, WorkspaceHome.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/chevronrighticon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers ChevronRightIcon at Icons.tsx:149, rendered in A4PreviewPane.tsx, PresentationEditor.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/searchicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers SearchIcon at Icons.tsx:157, rendered in WorkbenchSidebar.tsx, DocumentAssetsPanel.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/closeicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers CloseIcon at Icons.tsx:165, rendered in WorkbenchSidebar.tsx, AssetInspectDialog.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/plusicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers PlusIcon at Icons.tsx:173, rendered in DocumentStructuredPanels.tsx, WorkbenchSidebar.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/minusicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers MinusIcon at Icons.tsx:181, rendered in PreviewZoomBar.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/trashicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers TrashIcon at Icons.tsx:189, rendered in DocumentStructuredPanels.tsx, WorkspaceAssetsView.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/duplicateicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers DuplicateIcon at Icons.tsx:197, rendered in WorkspaceAssetsView.tsx, AssetInspectDialog.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/documenticon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers DocumentIcon at Icons.tsx:205, rendered in WorkbenchSidebar.tsx, WorkspaceContextMenu.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/presentationicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers PresentationIcon at Icons.tsx:213, rendered in WorkbenchSidebar.tsx, WorkspaceNewMenu.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/uploadicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers UploadIcon at Icons.tsx:221, rendered in WorkspaceAssetsView.tsx, AssetPickerPopover.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/warningicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers WarningIcon at Icons.tsx:229, rendered in DocumentSectionChecks.tsx, WorkspaceAssetsView.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/checkcircleicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers CheckCircleIcon at Icons.tsx:237, rendered in WorkbenchPreflightPanel.tsx, PresentationExportPanel.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/arrowrighticon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers ArrowRightIcon at Icons.tsx:245, rendered in WorkspaceContextMenu.tsx, WorkspacePreviewRail.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/arrowlefticon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers ArrowLeftIcon at Icons.tsx:253, rendered in AssetPickerPopover.tsx, EditorSidebarChrome.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/gripdotsicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers GripDotsIcon at Icons.tsx:261, rendered in PresentationOutlineRail.tsx, DocumentOutlineRail.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/ellipsisverticalicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers EllipsisVerticalIcon at Icons.tsx:269, rendered in WorkbenchSidebar.tsx, DocumentAssetsPanel.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/eyeicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers EyeIcon at Icons.tsx:277, rendered in WorkspaceAssetsView.tsx, DocumentAssetsPanel.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/eyeslashicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers EyeSlashIcon at Icons.tsx:286, rendered in A4PreviewPane.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/adjustmentshorizontalicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers AdjustmentsHorizontalIcon at Icons.tsx:294, rendered in AssetInspectDialog.tsx, DocumentAssetsPanel.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/listbulleticon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers ListBulletIcon at Icons.tsx:302, rendered in DocumentStructuredPanels.tsx, DocumentOutlineRail.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/squares2x2icon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers Squares2X2Icon at Icons.tsx:310, rendered in WorkspaceAssetsView.tsx, AssetPickerPopover.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/arrowupicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers ArrowUpIcon at Icons.tsx:318, rendered in PresentationOutlineRail.tsx, DocumentOutlineRail.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/arrowdownicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers ArrowDownIcon at Icons.tsx:326, rendered in PresentationOutlineRail.tsx, DocumentOutlineRail.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/tablecellsicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers TableCellsIcon at Icons.tsx:334, rendered in DocumentSectionPanels.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/informationcircleicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers InformationCircleIcon at Icons.tsx:342, rendered in DocumentSectionPanels.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/numberedlisticon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers NumberedListIcon at Icons.tsx:350, rendered in DocumentSectionPanels.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/pencilicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers PencilIcon at Icons.tsx:358, rendered in WorkspaceAssetsView.tsx, AssetInspectDialog.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/linkicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers LinkIcon at Icons.tsx:366, rendered in DocumentSectionPanels.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/bolticon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers BoltIcon at Icons.tsx:374, rendered in WorkspaceLaunchpadHeader.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/lockclosedicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers LockClosedIcon at Icons.tsx:382, rendered in WorkspaceLaunchpadHeader.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/photoicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers PhotoIcon at Icons.tsx:390, rendered in WorkbenchSidebar.tsx, WorkspaceAssetsView.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/arrowdowntrayicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers ArrowDownTrayIcon at Icons.tsx:398, rendered in WorkspaceAssetsView.tsx, AssetInspectDialog.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/arrowpathicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers ArrowPathIcon at Icons.tsx:406, rendered in WorkspaceAssetsView.tsx, AssetInspectDialog.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/foldericon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers FolderIcon at Icons.tsx:414, rendered in WorkbenchSidebar.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/viewcolumnsicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers ViewColumnsIcon at Icons.tsx:422, rendered in WorkbenchSidebar.tsx, WorkbenchRightSidebar.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/shieldcheckicon:a",
+    "status": "applicable",
+    "rationale": "the AGENTS.md §3 shared icon rule covers ShieldCheckIcon at Icons.tsx:430, rendered in WorkbenchRightSidebar.tsx. Check that export's glyph provenance, viewBox and stroke contract as a source inventory case.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "INV:src/components/Icons.tsx/parentlockup:a",
+    "status": "applicable",
+    "rationale": "the ParentLockup export at Icons.tsx:444 is a brand asset rendered in A4PageFrame.tsx, SlideSheetFrame.tsx. The inventory calls for the matching brand provenance variant rather than applying the generic UI glyph viewBox.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-search-empty:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.1–5.2.2 apply because DocumentEditor.tsx:210–225 routes the shortcut to WorkbenchSidebar Omnisearch. In the document host, check that the no-result query keeps focus available and exposes the empty result state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-search-select:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.1–5.2.2 apply because DocumentEditor.tsx:210–225 routes the shortcut to WorkbenchSidebar Omnisearch. In the document host, check that the chosen matching synthetic folio calls its result callback and opens the intended item.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/document-search-dismiss:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.1–5.2.2 apply because DocumentEditor.tsx:210–225 routes the shortcut to WorkbenchSidebar Omnisearch. In the document host, check that Escape exits search and hands control back to the prior sidebar state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/deck-search-empty:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.1–5.2.2 apply because PresentationEditor.tsx:180–200 routes the shortcut to WorkbenchSidebar Omnisearch. In the deck host, check that the no-result query keeps focus available and exposes the empty result state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/deck-search-select:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.1–5.2.2 apply because PresentationEditor.tsx:180–200 routes the shortcut to WorkbenchSidebar Omnisearch. In the deck host, check that the chosen matching synthetic folio calls its result callback and opens the intended item.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-primitives/deck-search-dismiss:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.1–5.2.2 apply because PresentationEditor.tsx:180–200 routes the shortcut to WorkbenchSidebar Omnisearch. In the deck host, check that Escape exits search and hands control back to the prior sidebar state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-focus/workspace-row-action:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.3–5.2.4 apply to the selected synthetic row’s Actions button in the populated Folios table (WorkspaceLibraryTable.tsx:354–371). Measure the active control under keyboard focus against the dark surface.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-focus/workspace-new:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.3–5.2.4 apply to the primary Create folio button in the compact Launchpad (WorkspaceLaunchpadHeader.tsx:494–529). Measure the active control under keyboard focus against the dark surface.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-focus/document-search:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.3–5.2.4 apply to the compact Document drawer's Omnisearch input (WorkbenchSidebar.tsx:713–750). Measure the active control under keyboard focus against the dark surface.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-focus/deck-preview:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.3–5.2.4 apply to the Deck compact header’s Preview button (EditorSidebarChrome.tsx:84–94). Measure the active control under keyboard focus against the dark surface.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-focus/document-inspect:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.3–5.2.4 apply to the actual focused Inspect dialog button inside the Document host (AssetInspectDialog.tsx:165–177,355–424). Measure the active control under keyboard focus against the dark surface.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-focus/deck-status:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.3–5.2.4 apply to the Deck settings lifecycle selector that uses the shared listbox trigger (PresentationEditor.tsx:679–691). Measure the active control under keyboard focus against the dark surface.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-focus/workspace-confirm:a",
+    "status": "applicable",
+    "rationale": "D04 §§5.2.3–5.2.4 apply to the destructive primary button after tabbing from the cancel-first dialog (ConfirmDialog.tsx:77–91). Measure the active control under keyboard focus against the dark surface.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-title:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Title control that uses the key-derived input ID and label association in textField('cov-title') (DocumentCoverPanel.tsx:33–79,89–116).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-subtitle:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Subtitle control that uses the key-derived input ID and label association in textField('cov-subtitle') (DocumentCoverPanel.tsx:33–79,89–116).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-id:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Identifier control that uses the key-derived input ID and label association in textField('cov-id') (DocumentCoverPanel.tsx:33–79,89–116).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-version:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Version control that uses the key-derived input ID and label association in textField('cov-version') (DocumentCoverPanel.tsx:33–79,89–116).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-category:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Category control that uses the key-derived input ID and label association in textField('cov-category') (DocumentCoverPanel.tsx:33–79,89–116).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-date:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Issue date control that uses the key-derived input ID and label association in textField('cov-date') (DocumentCoverPanel.tsx:33–79,89–116).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-next-review:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Next review control that uses the key-derived input ID and label association in textField('cov-next-review') (DocumentCoverPanel.tsx:33–79,89–116).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-owner:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Owner control that uses the key-derived input ID and label association in textField('cov-owner') (DocumentCoverPanel.tsx:33–79,89–116).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-approver:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Approver control that uses the key-derived input ID and label association in textField('cov-approver') (DocumentCoverPanel.tsx:33–79,89–116).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-classification:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Classification control that uses the key-derived input ID and label association in textField('cov-classification') (DocumentCoverPanel.tsx:33–79,89–116).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-waiver-id:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Waiver ID control that is rendered through textField('cov-waiver-id') only after the waiver checkbox is enabled (DocumentCoverPanel.tsx:133–137).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-waiver-expiry:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Expiry date control that is rendered through textField('cov-waiver-expiry') only after the waiver checkbox is enabled (DocumentCoverPanel.tsx:133–137).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-status-trigger:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Status control that uses the explicit cov-status-label association on the custom trigger (DocumentCoverPanel.tsx:95–109).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/cov-waiver:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the An A04 waiver applies to this document control that is the labeled waiver checkbox (DocumentCoverPanel.tsx:118–132).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/recipient-name:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the recipient name in the first editable Distribution List row in DocumentStructuredPanels.tsx:84–91. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/recipient-role:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the recipient role in the first editable Distribution List row in DocumentStructuredPanels.tsx:98–105. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/recipient-org:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the recipient organization in the first editable Distribution List row in DocumentStructuredPanels.tsx:112–119. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/revision-version:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the version on the first Revision History row in DocumentStructuredPanels.tsx:358–367. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/revision-date:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the date on the first Revision History row in DocumentStructuredPanels.tsx:372–381. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/revision-type:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the type on the first Revision History row in DocumentStructuredPanels.tsx:386–395. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/revision-change:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the change summary on the first Revision History row in DocumentStructuredPanels.tsx:400–408. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/revision-approver:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the approver on the first Revision History row in DocumentStructuredPanels.tsx:414–422. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/contents:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Table of Contents inclusion toggle in DocumentStructuredPanels.tsx:181–208. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/figures:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the List of Figures inclusion toggle in DocumentStructuredPanels.tsx:235–251. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/table:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the List of Tables inclusion toggle in DocumentStructuredPanels.tsx:261–275. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/back-notice:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Back Page Notice label and editable field in DocumentStructuredPanels.tsx:521–539. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/back-colophon:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the Back Page Include colophon toggle in DocumentStructuredPanels.tsx:541–564. Check the label-to-control mapping on this specific field.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/deck-status:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the labeled selector for the saved Deck metadata status (PresentationEditor.tsx:679–691). Capture the actual button and listbox accessible names as well as the visible label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  },
+  {
+    "rowId": "S07-labels/deck-layout:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.1 applies to the labeled selector for the active slide's layout (PresentationEditor.tsx:761–787). Capture the actual button and listbox accessible names as well as the visible label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:10:22Z"
+  }
+]

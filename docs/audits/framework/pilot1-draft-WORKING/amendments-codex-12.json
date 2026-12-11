@@ -1,0 +1,79 @@
+[
+  {
+    "rowId": "R02-T1:a",
+    "status": "applicable",
+    "rationale": "check-static.mjs inventories configured spacing tokens and emits its T1 unresolved-token count. The named gate is reachable through npm run check:static.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "R02-T2:a",
+    "status": "applicable",
+    "rationale": "check-static.mjs:332–341,611–617 computes raw off-grid use totals by path and applies the grid baseline. Verify the observed count as a ratchet independently of finding closure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "R02-T3:a",
+    "status": "applicable",
+    "rationale": "check-static.mjs:673–771 resolves token pairs, reports new failures and enforces the per-pair floor and total baseline. Gate execution and normative color conformance have distinct evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "R02-T4:a",
+    "status": "applicable",
+    "rationale": "verify-pageworks.mjs:391–611 tests the four populated Workspace F02 groups at five widths, with separate editor reflow coverage starting at line 617. The named fixed-width fixture and exact build SHA are applicable.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "R02-T5:a",
+    "status": "applicable",
+    "rationale": "verify-pageworks.mjs:644–719 records entry focus, forward and reverse modal traversal, and Escape restoration for the AssetInspectDialog fixture. The actual browser trace is the relevant evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "R02-T6:a",
+    "status": "applicable",
+    "rationale": "check-static.mjs:343–351,618–624 runs the shrinking retired nomenclature baseline in addition to hard-fail scans. Capture both observed outcomes from the static run.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:scripts/baselines/grid-spacing.json/binding:a",
+    "status": "applicable",
+    "rationale": "The grid-spacing baseline feeds verifyShrinkingRatchet at check-static.mjs:611–617 for T2. Compare the JSON total and file keys against the collector output.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:scripts/baselines/retired-nomenclature.json/binding:a",
+    "status": "applicable",
+    "rationale": "The retired-nomenclature baseline feeds verifyShrinkingRatchet at check-static.mjs:618–624 for T6. Check file counts separately from the hard-fail term matcher.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:scripts/baselines/theme-contrast.json/binding:a",
+    "status": "applicable",
+    "rationale": "The theme-contrast baseline provides the total and per-pair floorRatio consumed by check-static.mjs:720–771 for T3.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:scripts/check-static.mjs/binding:a",
+    "status": "applicable",
+    "rationale": "check-static.mjs dispatches T1 spacing resolution and T2/T3/T6 ratchets. Bind the spacing token set, off-grid counts, resolved contrast pairs and nomenclature counters to their respective outputs before interpreting the summary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:scripts/e2e/verify-pageworks.mjs/binding:a",
+    "status": "applicable",
+    "rationale": "verify-pageworks.mjs:833–854 calls the T4 compact reflow and T5 modal functions. The catalog's separate T6-free dispatcher check applies to those concrete browser call sites.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  }
+]

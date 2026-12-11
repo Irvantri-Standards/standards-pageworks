@@ -1,0 +1,548 @@
+[
+  {
+    "rowId": "S08-mode-1:a",
+    "status": "applicable",
+    "rationale": "D01 §5 applies to explicit Light: theme.ts applies root class, data-theme, and native scheme, and theme-init.js reuses persisted preference on reload. Keep this specific mode and resolution pair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-2:a",
+    "status": "applicable",
+    "rationale": "D01 §5 applies to explicit Irvantri: theme.ts applies root class, data-theme, and native scheme, and theme-init.js reuses persisted preference on reload. Keep this specific mode and resolution pair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-3:a",
+    "status": "applicable",
+    "rationale": "D01 §5 applies to explicit Dark: theme.ts applies root class, data-theme, and native scheme, and theme-init.js reuses persisted preference on reload. Keep this specific mode and resolution pair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-4:a",
+    "status": "applicable",
+    "rationale": "D01 §5 applies to System with an OS Light preference: theme.ts applies root class, data-theme, and native scheme, and theme-init.js reuses persisted preference on reload. Keep this specific mode and resolution pair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-5:a",
+    "status": "applicable",
+    "rationale": "D01 §5 applies to System with an OS Dark preference: theme.ts applies root class, data-theme, and native scheme, and theme-init.js reuses persisted preference on reload. Keep this specific mode and resolution pair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-1/document:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §2 preserves light output surfaces while chrome follows the selected theme. Under explicit Light, compare the Document A4 paper surface in A4PageFrame/A4SheetContent with the Light control independently of surrounding chrome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-1/deck:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §2 preserves light output surfaces while chrome follows the selected theme. Under explicit Light, compare the Deck slide surface in SlideSheetFrame with the Light control independently of surrounding chrome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-2/document:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §2 preserves light output surfaces while chrome follows the selected theme. Under explicit Irvantri, compare the Document A4 paper surface in A4PageFrame/A4SheetContent with the Light control independently of surrounding chrome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-2/deck:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §2 preserves light output surfaces while chrome follows the selected theme. Under explicit Irvantri, compare the Deck slide surface in SlideSheetFrame with the Light control independently of surrounding chrome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-3/document:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §2 preserves light output surfaces while chrome follows the selected theme. Under explicit Dark, compare the Document A4 paper surface in A4PageFrame/A4SheetContent with the Light control independently of surrounding chrome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-3/deck:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §2 preserves light output surfaces while chrome follows the selected theme. Under explicit Dark, compare the Deck slide surface in SlideSheetFrame with the Light control independently of surrounding chrome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-4/document:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §2 preserves light output surfaces while chrome follows the selected theme. Under System with an OS Light preference, compare the Document A4 paper surface in A4PageFrame/A4SheetContent with the Light control independently of surrounding chrome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-4/deck:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §2 preserves light output surfaces while chrome follows the selected theme. Under System with an OS Light preference, compare the Deck slide surface in SlideSheetFrame with the Light control independently of surrounding chrome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-5/document:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §2 preserves light output surfaces while chrome follows the selected theme. Under System with an OS Dark preference, compare the Document A4 paper surface in A4PageFrame/A4SheetContent with the Light control independently of surrounding chrome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-mode-5/deck:a",
+    "status": "applicable",
+    "rationale": "DESIGN.md §2 preserves light output surfaces while chrome follows the selected theme. Under System with an OS Dark preference, compare the Deck slide surface in SlideSheetFrame with the Light control independently of surrounding chrome.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-theme/system-live:a",
+    "status": "applicable",
+    "rationale": "App.tsx:232–245 registers a media-query change handler and calls applyThemeMode('system') for the System selection. Keep both live transitions and persisted System in scope under DESIGN.md §2.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-theme/explicit-live:a",
+    "status": "applicable",
+    "rationale": "App.tsx:237–245 gates media-driven theme changes on selected System mode. An explicit user selection followed by an OS change exercises that guard under DESIGN.md §2.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/theme-init.js/startup:a",
+    "status": "applicable",
+    "rationale": "index.html:17 loads theme-init.js before hydration. The script reads the saved preference and applies root class, data-theme, and native scheme; this is a separate initial-paint check from App.tsx applying the selected mode afterward.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSans-Bold.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans 700 normal face. fonts.css declares /fonts/NotoSans-Bold.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSans-Italic.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans 400 italic face. fonts.css declares /fonts/NotoSans-Italic.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSans-Medium.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans 500 normal face. fonts.css declares /fonts/NotoSans-Medium.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSans-Regular.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans 400 normal face. fonts.css declares /fonts/NotoSans-Regular.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSans-SemiBold.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans 600 normal face. fonts.css declares /fonts/NotoSans-SemiBold.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSansDisplay-Bold.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans Display 700 normal face. fonts.css declares /fonts/NotoSansDisplay-Bold.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSansDisplay-ExtraBold.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans Display 800 normal face. fonts.css declares /fonts/NotoSansDisplay-ExtraBold.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSansDisplay-Regular.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans Display 400 normal face. fonts.css declares /fonts/NotoSansDisplay-Regular.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSansDisplay-SemiBold.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans Display 600 normal face. fonts.css declares /fonts/NotoSansDisplay-SemiBold.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSansMono-Bold.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans Mono 700 normal face. fonts.css declares /fonts/NotoSansMono-Bold.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSansMono-Medium.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans Mono 500 normal face. fonts.css declares /fonts/NotoSansMono-Medium.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSansMono-Regular.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans Mono 400 normal face. fonts.css declares /fonts/NotoSansMono-Regular.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/NotoSansMono-SemiBold.ttf/asset:a",
+    "status": "applicable",
+    "rationale": "B03 §5.2 applies to the shipped Noto Sans Mono 600 normal face. fonts.css declares /fonts/NotoSansMono-SemiBold.ttf for this distinct face; verify that exact descriptor and source with FontFaceSet evidence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:public/fonts/OFL.txt/license:a",
+    "status": "applicable",
+    "rationale": "The font files under public/fonts ship with OFL.txt. Check its linked family and license terms as distribution provenance. B03 §5.2 concerns type roles and needs a local distribution citation for the license check.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/getsavedtheme-returns-valid-stored-mode-or-defaults-cleanly-to-light-l96:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:96 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: the valid stored Irvantri preference is retained on startup.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/getsavedtheme-returns-valid-stored-mode-or-defaults-cleanly-to-light-l103:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:103 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: an unknown stored mode resolves to Light.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/getsavedtheme-returns-valid-stored-mode-or-defaults-cleanly-to-light-l110:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:110 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: storage denial does not prevent Light fallback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l120:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:120 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: explicit Light suppresses the dark class on an OS-dark fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l121:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:121 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: explicit Light is published as the root data-theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l122:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:122 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: explicit Light sets native controls to a light color scheme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l123:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:123 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: explicit Light persists as the selected mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l126:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:126 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: Irvantri does not enable the dark class under an OS-dark preference.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l127:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:127 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: Irvantri publishes its own root data-theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l128:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:128 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: Irvantri keeps native control color-scheme light.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l129:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:129 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: Irvantri persists its own mode rather than the resolved light scheme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l132:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:132 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: explicit Dark applies the root dark class.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l133:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:133 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: explicit Dark applies the dark data-theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l134:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:134 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: explicit Dark requests dark native control styling.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l135:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:135 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: explicit Dark writes the selected mode to storage.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l138:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:138 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: System sets the dark class when the media query matches.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l139:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:139 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: System with OS Dark publishes dark as the resolved data-theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l140:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:140 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: System with OS Dark resolves native controls to dark.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l141:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:141 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: System persists as System even while the theme resolves to Dark.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l149:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:149 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: System with OS Light suppresses the dark class despite unavailable storage.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l150:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:150 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: System with OS Light publishes light data-theme despite unavailable storage.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/applythememode-toggles-dark-class-irvantri-data-theme-attribute-colorschem-l151:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:151 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: System with OS Light updates native controls without needing a storage write.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/nextthememode-cycles-through-all-4-modes-and-getthemetooltip-labels-each-m-l158:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:158 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: the cycle exposes exactly the documented four modes in order.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/nextthememode-cycles-through-all-4-modes-and-getthemetooltip-labels-each-m-l159:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:159 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: Light advances to Irvantri in the theme toggle cycle.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/nextthememode-cycles-through-all-4-modes-and-getthemetooltip-labels-each-m-l160:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:160 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: Irvantri advances to Dark in the theme toggle cycle.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/nextthememode-cycles-through-all-4-modes-and-getthemetooltip-labels-each-m-l161:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:161 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: Dark advances to System in the theme toggle cycle.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/nextthememode-cycles-through-all-4-modes-and-getthemetooltip-labels-each-m-l162:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:162 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: System wraps back to Light in the theme toggle cycle.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/nextthememode-cycles-through-all-4-modes-and-getthemetooltip-labels-each-m-l166:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:166 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: each supported mode supplies a recognizable Theme tooltip prefix.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/vendored-irvantri-tokens-css-keeps-os-dark-mode-from-overriding-the-irvant-l173:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:173 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: vendored tokens include the media-query fallback for OS Dark.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/vendored-irvantri-tokens-css-keeps-os-dark-mode-from-overriding-the-irvant-l174:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:174 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: the OS Dark selector explicitly preserves Light and Irvantri overrides.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/utils/theme.test.ts/vendored-irvantri-tokens-css-keeps-os-dark-mode-from-overriding-the-irvant-l175:a",
+    "status": "applicable",
+    "rationale": "theme.test.ts:175 covers behavior consumed by applyThemeMode, the root token rules or the theme toggle: the committed CSS retains a named Irvantri token overlay.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/index.css/focus:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.4 applies to the base :focus-visible rule at index.css:16–27 and component overrides. Measure the actual winning focus rule and offset in the named surface.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/index.css/print:a",
+    "status": "applicable",
+    "rationale": "AGENTS.md §3 specifies the direct-child print-root arrangement. index.css:1092 onward suppresses editor chrome in print, so validate the actual rendered hierarchy and visibility in both editor hosts.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/index.css/reflow:a",
+    "status": "applicable",
+    "rationale": "D02 §§5.1.1–5.1.2 apply to shell reflow. The Launchpad-specific styling and mount in WorkspaceLaunchpadHeader.tsx create distinct viewport-dependent geometry; confirm visible essential controls and overflow at the named switches.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/index.css/tokens:a",
+    "status": "applicable",
+    "rationale": "D01 §§5.2–5.3 apply because index.css @theme consumes the vendored semantic CSS variables for shared fonts and controls. Resolve the alias and its winning component declaration within the named theme.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/styles/fonts.css/font-faces:a",
+    "status": "applicable",
+    "rationale": "B03 typography checks apply to the locally shipped @font-face definitions. fonts.css binds individual family, weight and style declarations to TrueType files; compare each declared face and its loaded source.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "INV:src/styles/irvantri-tokens.css/vendored:a",
+    "status": "applicable",
+    "rationale": "AGENTS.md §3 requires upstream token synchronization. Compare the generated source banner and committed token artifact using scripts/sync-tokens.mjs at the exact upstream pin.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-font/document-display:a",
+    "status": "applicable",
+    "rationale": "B03 §§5.1–5.2 concern display typography. A4SheetContent renders a formal cover title whose document-frame CSS supplies a display font; verify the resolved font on that title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-font/document-text:a",
+    "status": "applicable",
+    "rationale": "B03 §§5.1–5.2 concern readable body typography. Inspect ordinary prose in A4MarkdownRenderer on the A4 sheet, away from code, identifiers and display headings.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-font/deck-display:a",
+    "status": "applicable",
+    "rationale": "B03 §§5.1–5.2 concern display typography. SlideSheetBody renders slide titles with font-headline, mapped to the display typography variable in index.css:119.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-font/deck-text:a",
+    "status": "applicable",
+    "rationale": "B03 §§5.1–5.2 concern prose typography. SlideSheetBody renders slide content in the slide sheet's text family; choose an ordinary content paragraph rather than code or title text.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-contrast/dark-hero-import:a",
+    "status": "applicable",
+    "rationale": "B02 §§5.5.1–5.5.2 apply to the visible Dark Import control. The native button in WorkspaceLaunchpadHeader.tsx:533–544 uses pw-lp-outline, so measure the rendered boundary against its adjacent dark surface.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-contrast/irvantri-sticky-quiet:a",
+    "status": "applicable",
+    "rationale": "B02 §§5.5.1–5.5.2 apply to readable sticky controls. WorkspaceLaunchpadHeader.tsx:546–569 applies pw-lp-quiet-btn to Backup and theme; choose the named visible compact action at a width where it renders.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-contrast/dark-focus:a",
+    "status": "applicable",
+    "rationale": "B02 §§5.5.1–5.5.2 apply to the Document section-title focus indicator against the adjacent dark surface. Measure the actual focused style rather than assuming the global focus fallback wins.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-contrast/light-badge:a",
+    "status": "applicable",
+    "rationale": "B02 §§5.5.1–5.5.2 apply to Draft badge text. StatusBadge.tsx consumes the Draft warning tone and presents readable text against its light status background.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  },
+  {
+    "rowId": "S08-contrast/dark-press-lock:a",
+    "status": "applicable",
+    "rationale": "B02 §§5.5.1–5.5.2 apply to the visible Press lock explanation in DocumentExportPanel. Check disabled semantics and the explanatory text separately because the disabled-control exception depends on actual state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:11:47Z"
+  }
+]
