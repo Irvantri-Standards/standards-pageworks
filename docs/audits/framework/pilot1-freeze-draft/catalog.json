@@ -898,6 +898,12 @@
       "state": "definition-only",
       "description": "Synthetic Document body-rule recipe: control overrides, appended trigger and control texts and expected messages for 17 rules.",
       "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "deck-rule-inputs",
+      "state": "definition-only",
+      "description": "Synthetic Deck rule recipe: one-field mutations, paired controls and expected messages for 4 rules.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
     }
   ],
   "inventory": [
@@ -6467,8 +6473,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:610; compare actual tag E04 §5.2.1 independently of the normative reference.",
       "fixtureIds": [
-        "deck",
-        "invalid"
+        "deck-rule-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -6500,8 +6506,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck",
-        "invalid"
+        "deck-rule-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -6531,8 +6538,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:617; compare actual tag E04 §5.2.3 independently of the normative reference.",
       "fixtureIds": [
-        "deck",
-        "invalid"
+        "deck-rule-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -6564,8 +6571,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck",
-        "invalid"
+        "deck-rule-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -6595,8 +6603,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:623; compare actual tag E04 §5.2.4 independently of the normative reference.",
       "fixtureIds": [
-        "deck",
-        "invalid"
+        "deck-rule-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -6628,8 +6636,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck",
-        "invalid"
+        "deck-rule-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -6659,8 +6668,8 @@
       },
       "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:655; compare actual tag E04 §5.2.3 independently of the normative reference.",
       "fixtureIds": [
-        "deck",
-        "invalid"
+        "deck-rule-inputs",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -6692,8 +6701,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck",
-        "invalid"
+        "deck-rule-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",

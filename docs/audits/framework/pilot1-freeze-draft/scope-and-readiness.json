@@ -5877,6 +5877,90 @@
         "workspace-roundtrip",
         "browser-runtime-inputs"
       ]
+    },
+    "X01-rule/deck-headline-engine": {
+      "planningFamilies": [
+        "deck",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "deck-rule-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/deck-headline-panel": {
+      "planningFamilies": [
+        "deck",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "deck-rule-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/deck-lines-engine": {
+      "planningFamilies": [
+        "deck",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "deck-rule-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/deck-lines-panel": {
+      "planningFamilies": [
+        "deck",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "deck-rule-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/deck-attribution-engine": {
+      "planningFamilies": [
+        "deck",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "deck-rule-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/deck-attribution-panel": {
+      "planningFamilies": [
+        "deck",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "deck-rule-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/deck-fit-engine": {
+      "planningFamilies": [
+        "deck",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "deck-rule-inputs",
+        "workspace-roundtrip"
+      ]
+    },
+    "X01-rule/deck-fit-panel": {
+      "planningFamilies": [
+        "deck",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "deck-rule-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -5933,86 +6017,6 @@
     "X01-rule/page-overflow-panel": {
       "unboundFixtureIds": [
         "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/deck-headline-engine": {
-      "unboundFixtureIds": [
-        "deck",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "X01-rule/deck-headline-panel": {
-      "unboundFixtureIds": [
-        "deck",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/deck-lines-engine": {
-      "unboundFixtureIds": [
-        "deck",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "X01-rule/deck-lines-panel": {
-      "unboundFixtureIds": [
-        "deck",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/deck-attribution-engine": {
-      "unboundFixtureIds": [
-        "deck",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "X01-rule/deck-attribution-panel": {
-      "unboundFixtureIds": [
-        "deck",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "X01-rule/deck-fit-engine": {
-      "unboundFixtureIds": [
-        "deck",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "X01-rule/deck-fit-panel": {
-      "unboundFixtureIds": [
-        "deck",
         "invalid"
       ],
       "unresolvedContextFields": [
