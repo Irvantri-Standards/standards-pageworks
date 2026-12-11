@@ -37,7 +37,7 @@ test('non-canonical or prefix names fail', () => {
 });
 
 test('each missing element is reported', () => {
-  const problems = checkBody('Platform: Codex\n\n## Status\n- **Done:** x\n', PLATFORMS);
+  const problems = checkBody('Platform: Claude (Code / Web)\n\n## Status\n- **Done:** x\n', PLATFORMS);
   assert.equal(problems.length, 3);
   assert.ok(problems.some((p) => p.includes('Not done and why')));
   assert.ok(problems.some((p) => p.includes('`Next`')));
@@ -48,4 +48,19 @@ test('each missing element is reported', () => {
 test('automation is exempt', () => {
   assert.equal(isAutomation({ user: { login: 'dependabot[bot]', type: 'Bot' } }), true);
   assert.equal(isAutomation({ user: { login: 'someone', type: 'User' } }), false);
+});
+
+test('retired Codex labels are rejected with the required form', () => {
+  for (const bad of ['Codex', 'Codex (Multica)', 'Codex (T3 Code)']) {
+    const problems = checkBody(GOOD.replace('Claude (Code / Web)', bad), PLATFORMS);
+    assert.equal(problems.length, 1, bad);
+    assert.ok(problems[0].includes('ChatGPT (Codex / Work / Web)'), bad);
+  }
+});
+
+test('the required form and other platforms pass; the cutoff exempts earlier PRs', () => {
+  for (const ok of ['ChatGPT (Codex / Work / Web)', 'Claude (Code / Web)']) {
+    assert.deepEqual(checkBody(GOOD.replace('Claude (Code / Web)', ok), PLATFORMS), []);
+  }
+  assert.deepEqual(checkBody(GOOD.replace('Claude (Code / Web)', 'Codex'), PLATFORMS, false), []);
 });
