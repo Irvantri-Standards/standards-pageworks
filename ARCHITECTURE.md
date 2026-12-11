@@ -87,8 +87,10 @@ The following files are verified, stable building blocks. **Do not modify them u
 
 ## 6. Inspection Reports & Defect Taxonomy (G03)
 
-Repository-backed **Inspections** follow `G03 (v1.0.0)` and `TPL-G03-01` using the workflow in [`.agents/skills/inspection-report/SKILL.md`](.agents/skills/inspection-report/SKILL.md):
+Repository-backed **Inspections** follow `G03 (v1.1.0)` and `TPL-G03-01` using the workflow in [`.agents/skills/inspection-report/SKILL.md`](.agents/skills/inspection-report/SKILL.md):
 
+- **Planning and execution** — The [Pilot 1 draft package](docs/audits/framework/pilot1-freeze-draft/README.md) binds proposed checks to a specific revision. Verify the subject, current scope and authorization in [issue #200](https://github.com/Irvantri-Standards/standards-pageworks/issues/200) before execution. Draft inputs and pending dispositions do not establish a pass or a finding.
+- **Review** — Record self-re-review under G03 §5.7.6. Follow §5.7.5 for confirmation of closure when you made the fix.
 - **Report location & metadata (`G03 §5.8.2`–`§5.8.3`):** Product inspection reports live at `docs/audits/YYYY-MM-DD-<scope>-inspection-report.md`, carrying `Activity: Inspection` in YAML frontmatter and Section 1 Metadata rather than in directory names. Baseline UI & UX inspection report: [`docs/audits/2026-12-07-ui-ux-inspection-report.md`](docs/audits/2026-12-07-ui-ux-inspection-report.md).
 - **Published 10-class UI defect taxonomy (`G03 §5.5.4`):**
   1. `Layout & Alignment Parity`

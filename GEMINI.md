@@ -1,3 +1,3 @@
 @AGENTS.md
 
-Read and follow [AGENTS.md](AGENTS.md) before modifying files in `src/`, `scripts/`, or configuration.
+Read and follow [AGENTS.md](AGENTS.md) before starting any work in this repository.

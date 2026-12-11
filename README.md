@@ -25,7 +25,7 @@ Offline-first browser authoring workspace for controlled **Folios** — A4 **Doc
 ## Local Development
 
 ```bash
-npm install
+bun install --frozen-lockfile  # Bun 1.4.5, pinned in package.json
 npm run dev          # Vite dev server on http://localhost:3000
 npm run check        # Full local gate: lint + unit tests + build + static checks
 npm run lint         # tsc --noEmit (strict mode)
@@ -41,6 +41,7 @@ npm run sync:tokens  # Sync src/styles/irvantri-tokens.css from Irvantri-Standar
 - **Build output directory:** `dist`
 - **Environment variables:** None required (client-only offline-first SPA)
 - **GitHub Actions gates:**
+  - [PR body check](.github/workflows/pr-body-check.yml) — verifies platform attribution, status and recorded self-review under [the contributor rules](AGENTS.md).
   - `CI` (`.github/workflows/ci.yml`) — `bun install --frozen-lockfile`, strict `tsc`, `node:test`, `vite build`, and static/chunk-budget checks
   - `Browser E2E verification` (`.github/workflows/e2e.yml`) — Playwright Chromium + `axe-core` WCAG 2.2 AA + `@media print` A4/Press/16:9 PDF geometry
   - `Live deployment smoke test` (`.github/workflows/live-smoke.yml`) — after merges to `main`, waits for `build-info.json` on `https://standards-pageworks.haryirfantri.workers.dev/` to serve the exact merged commit SHA before running the live Playwright suite
