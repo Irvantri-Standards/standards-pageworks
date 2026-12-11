@@ -29,7 +29,7 @@ context and authority work. Validate this package in draft mode.
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "dada2e142110845530084cbcb893da635eaffc73699014bcfa5748bd546328f4"
+    "sha256": "878e990e0e95aacf0b809d23cb114aeddc294ae5f408416659583e5a79d86e2c"
   },
   "pins": {
     "subjectRef": {
@@ -4318,6 +4318,17 @@ context and authority work. Validate this package in draft mode.
         "revision": "technical-util-inputs-r1",
         "objectId": "technical-util-inputs.json",
         "sha256": "48f064094ae0e0e96f2df4a1765ae4524742406b412a15ca135cb976933c8870"
+      }
+    },
+    {
+      "id": "select-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "select-inputs-r1",
+        "objectId": "select-inputs.json",
+        "sha256": "afd125e1df58aa672130e9e44c39fb36945e767b3721e98d13de1e4f20bd3adb"
       }
     }
   ],
@@ -15610,7 +15621,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -15624,8 +15637,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/",
+        "locator": "#filter-status-trigger",
         "host": "workspace-status",
         "state": "focus closed trigger and press Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -15634,7 +15647,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -15644,7 +15657,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -15669,7 +15684,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -15683,8 +15700,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/",
+        "locator": "#filter-status-trigger",
         "host": "workspace-status",
         "state": "open then use arrows and Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -15693,7 +15710,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -15703,7 +15720,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -15728,7 +15747,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -15742,8 +15763,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/",
+        "locator": "#filter-status-trigger",
         "host": "workspace-status",
         "state": "open then press Escape without selecting at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -15752,7 +15773,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -15762,7 +15783,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -15787,7 +15810,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -15801,8 +15826,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/",
+        "locator": "#filter-format-trigger",
         "host": "workspace-format",
         "state": "focus closed trigger and press Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -15811,7 +15836,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -15821,7 +15846,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -15846,7 +15873,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -15860,8 +15889,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/",
+        "locator": "#filter-format-trigger",
         "host": "workspace-format",
         "state": "open then use arrows and Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -15870,7 +15899,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -15880,7 +15909,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -15905,7 +15936,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -15919,8 +15952,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/",
+        "locator": "#filter-format-trigger",
         "host": "workspace-format",
         "state": "open then press Escape without selecting at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -15929,7 +15962,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -15939,7 +15972,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -15964,7 +15999,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -15978,8 +16015,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/",
+        "locator": "#sort-library-trigger",
         "host": "workspace-sort",
         "state": "focus closed trigger and press Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -15988,7 +16025,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -15998,7 +16035,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16023,7 +16062,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16037,8 +16078,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/",
+        "locator": "#sort-library-trigger",
         "host": "workspace-sort",
         "state": "open then use arrows and Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16047,7 +16088,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -16057,7 +16098,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16082,7 +16125,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16096,8 +16141,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/",
+        "locator": "#sort-library-trigger",
         "host": "workspace-sort",
         "state": "open then press Escape without selecting at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16106,7 +16151,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -16116,7 +16161,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16141,7 +16188,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16155,8 +16204,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#cov-status-trigger",
         "host": "document-status",
         "state": "focus closed trigger and press Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16165,7 +16214,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -16175,7 +16224,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16200,7 +16251,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16214,8 +16267,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#cov-status-trigger",
         "host": "document-status",
         "state": "open then use arrows and Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16224,7 +16277,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -16234,7 +16287,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16259,7 +16314,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16273,8 +16330,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#cov-status-trigger",
         "host": "document-status",
         "state": "open then press Escape without selecting at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16283,7 +16340,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -16293,7 +16350,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16318,7 +16377,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16332,8 +16393,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#toc-depth-trigger",
         "host": "document-contents",
         "state": "focus closed trigger and press Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16342,7 +16403,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -16352,7 +16413,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16377,7 +16440,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16391,8 +16456,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#toc-depth-trigger",
         "host": "document-contents",
         "state": "open then use arrows and Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16401,7 +16466,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -16411,7 +16476,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16436,7 +16503,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16450,8 +16519,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#toc-depth-trigger",
         "host": "document-contents",
         "state": "open then press Escape without selecting at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16460,7 +16529,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -16470,7 +16539,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16495,7 +16566,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16509,8 +16582,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#export-section-trigger",
         "host": "document-export",
         "state": "focus closed trigger and press Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16519,7 +16592,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -16529,7 +16602,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16554,7 +16629,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16568,8 +16645,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#export-section-trigger",
         "host": "document-export",
         "state": "open then use arrows and Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16578,7 +16655,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -16588,7 +16665,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16613,7 +16692,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16627,8 +16708,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#export-section-trigger",
         "host": "document-export",
         "state": "open then press Escape without selecting at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16637,7 +16718,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -16647,7 +16728,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16672,7 +16755,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16686,8 +16771,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "button[aria-label=\"Deck status\"]",
         "host": "deck-status",
         "state": "focus closed trigger and press Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16696,7 +16781,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -16706,7 +16791,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16731,7 +16818,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16745,8 +16834,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "button[aria-label=\"Deck status\"]",
         "host": "deck-status",
         "state": "open then use arrows and Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16755,7 +16844,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -16765,7 +16854,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16790,7 +16881,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16804,8 +16897,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "button[aria-label=\"Deck status\"]",
         "host": "deck-status",
         "state": "open then press Escape without selecting at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16814,7 +16907,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -16824,7 +16917,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16849,7 +16944,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16863,8 +16960,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "button[aria-label=\"Layout\"]",
         "host": "deck-layout",
         "state": "focus closed trigger and press Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16873,7 +16970,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -16883,7 +16980,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16908,7 +17007,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16922,8 +17023,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "button[aria-label=\"Layout\"]",
         "host": "deck-layout",
         "state": "open then use arrows and Enter at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16932,7 +17033,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -16942,7 +17043,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -16967,7 +17070,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -16981,8 +17086,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "button[aria-label=\"Layout\"]",
         "host": "deck-layout",
         "state": "open then press Escape without selecting at 1440×900; repeat compact for differing placement.",
         "browser": "Chromium 156.0.8078.79",
@@ -16991,7 +17096,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -17001,7 +17106,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "select-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },

@@ -6050,6 +6050,246 @@
         "technical-util-inputs",
         "observed-build-manifest"
       ]
+    },
+    "S07-primitives/workspace-status-open": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/workspace-status-select": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/workspace-status-escape": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/workspace-format-open": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/workspace-format-select": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/workspace-format-escape": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/workspace-sort-open": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/workspace-sort-select": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/workspace-sort-escape": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-status-open": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-status-select": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-status-escape": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-contents-open": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-contents-select": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-contents-escape": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-export-open": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-export-select": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-export-escape": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/deck-status-open": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/deck-status-select": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/deck-status-escape": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/deck-layout-open": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/deck-layout-select": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/deck-layout-escape": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -6603,246 +6843,6 @@
         "deck",
         "document",
         "figures"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/workspace-status-open": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/workspace-status-select": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/workspace-status-escape": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/workspace-format-open": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/workspace-format-select": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/workspace-format-escape": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/workspace-sort-open": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/workspace-sort-select": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/workspace-sort-escape": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/document-status-open": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/document-status-select": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/document-status-escape": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/document-contents-open": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/document-contents-select": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/document-contents-escape": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/document-export-open": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/document-export-select": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/document-export-escape": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/deck-status-open": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/deck-status-select": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/deck-status-escape": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/deck-layout-open": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/deck-layout-select": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "route",
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/deck-layout-escape": {
-      "unboundFixtureIds": [
-        "deck"
       ],
       "unresolvedContextFields": [
         "route",
