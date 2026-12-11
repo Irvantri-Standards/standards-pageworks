@@ -102,11 +102,23 @@ export interface FlowLayoutResult {
 /** Rounding slack so sub-pixel measurement noise never pushes a fitting unit over. */
 export const FLOW_TOLERANCE_MM = 0.5;
 
-export function layoutFlow(units: FlowUnit[], capacityMm: number): FlowLayoutResult {
+/**
+ * `units` lay out against `capacityMm`, the 225 mm body box height, minus (per 0-based
+ * page index) `footerReserveMm[pageIndex]` — mm a page-foot footnote footer needs on
+ * that page (issue #184). Reserving it here, before the last unit is placed, is what
+ * keeps a footnote at the bottom of a nearly-full page from being clipped or silently
+ * pushed to overflow: the page simply breaks earlier, same as any other unit that
+ * would not fit. An index past the array, or no array at all, reserves nothing.
+ */
+export function layoutFlow(
+  units: FlowUnit[],
+  capacityMm: number,
+  footerReserveMm?: readonly number[]
+): FlowLayoutResult {
   const work = units.slice();
   const breaks: FlowBreak[] = [];
   const overflow = new Set<number>();
-  const limit = capacityMm + FLOW_TOLERANCE_MM;
+  const limitFor = (pageIndex: number) => capacityMm - (footerReserveMm?.[pageIndex] ?? 0) + FLOW_TOLERANCE_MM;
 
   let pageStart = 0;
   let pageTop = 0;
@@ -133,6 +145,7 @@ export function layoutFlow(units: FlowUnit[], capacityMm: number): FlowLayoutRes
       startPage(idx);
     }
 
+    const limit = limitFor(breaks.length);
     if (unit.bottom - pageTop + extra <= limit) {
       idx += 1;
       continue;

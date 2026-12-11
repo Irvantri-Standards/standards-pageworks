@@ -11,9 +11,21 @@ import {
 import { buildCrossReferenceIndex, CrossReferenceIndex } from '../utils/crossReferences';
 import { getPageRole, MAIN_BODY_HEIGHT_MM, MAIN_BODY_WIDTH_MM } from '../utils/documentFrame';
 import { FLOW_TOLERANCE_MM, FlowUnit, layoutFlow } from '../utils/flowLayout';
-import { DocumentFlow, expandSectionsToA4Pages, SliceFlow } from '../utils/markdownTable';
+import {
+  computeFootnoteFooterHeightMm,
+  extractFootnoteDefinitions,
+  footnoteIdsReferencedOn,
+} from '../utils/footnotes';
+import {
+  DocumentFlow,
+  expandSectionsToA4Pages,
+  ProsePageSlice,
+  SliceFlow,
+  splitProseSliceAtBreaks,
+} from '../utils/markdownTable';
 import { mapRenderedOffsetToSourceOffset } from '../utils/paragraphSplit';
 import { A4SheetContent } from './A4SheetContent';
+import { renderFootnoteFooterNodes } from './A4MarkdownRenderer';
 import type { CoverFit } from '../utils/preflight';
 
 // Lays out every body page once in an unclipped 170 mm column (hidden, outside
@@ -173,6 +185,72 @@ function collectFlowUnits(body: HTMLElement, mmPerPx: number, xrefIndex?: CrossR
   return units;
 }
 
+/**
+ * Reads the page-foot footnote footer's mm height from the hidden probes rendered by
+ * `A4FlowMeasurer` (one `.pw-doc-fnarea[data-fn-id]` per document footnote id, plus one
+ * empty `.pw-doc-fnarea[data-fn-rule-probe]` for the rule/spacing every footer pays
+ * once). Both use the exact same `renderFootnoteFooterNodes` markup the real page-foot
+ * footer renders, so what gets measured here is what actually prints (issue #184).
+ */
+function measureFootnoteHeights(root: HTMLElement): { heightById: Map<string, number>; ruleOverheadMm: number } {
+  const heightById = new Map<string, number>();
+  const measureRoot = root.querySelector<HTMLElement>('[data-fn-measure-root]');
+  if (!measureRoot) return { heightById, ruleOverheadMm: 0 };
+  const mmPerPx = 170 / (measureRoot.getBoundingClientRect().width || 1);
+  const ruleProbe = measureRoot.querySelector<HTMLElement>('[data-fn-rule-probe]');
+  const ruleOverheadMm = ruleProbe ? ruleProbe.getBoundingClientRect().height * mmPerPx : 0;
+  measureRoot.querySelectorAll<HTMLElement>('[data-fn-id]').forEach((el) => {
+    const id = el.dataset.fnId as string;
+    const ownHeightMm = el.getBoundingClientRect().height * mmPerPx;
+    heightById.set(id, Math.max(0, ownHeightMm - ruleOverheadMm));
+  });
+  return { heightById, ruleOverheadMm };
+}
+
+/** Bounds the footnote-reservation iteration (issue #184): footnote height depends on
+ * which page a reference lands on, which depends on the reservation. Real documents
+ * converge in one or two passes (footnote text is normally much shorter than the body
+ * content around it); this caps the rare pathological case rather than looping forever. */
+const MAX_FOOTNOTE_PASSES = 4;
+
+function reserveMmEqual(a: readonly number[], b: readonly number[]): boolean {
+  return a.length === b.length && a.every((v, idx) => Math.abs(v - b[idx]) < 0.01);
+}
+
+/**
+ * Lays out one prose slice's units, reserving page-foot footnote footer height so a
+ * footnote at the bottom of a nearly-full page is never clipped (issue #184). Each pass
+ * re-derives, from the previous pass's own breaks, which footnote ids land on which
+ * page (`splitProseSliceAtBreaks` + `footnoteIdsReferencedOn`) and the mm that page's
+ * footer then needs; it stops once a pass asks for the same reservation as the last.
+ */
+function layoutFlowWithFootnotes(
+  units: FlowUnit[],
+  slice: Extract<ProsePageSlice, { kind: 'prose' }> | undefined,
+  footnoteDefsById: ReadonlyMap<string, string>,
+  footnoteHeightById: ReadonlyMap<string, number>,
+  footnoteRuleOverheadMm: number
+) {
+  let result = layoutFlow(units, MAIN_BODY_HEIGHT_MM);
+  if (!slice || footnoteDefsById.size === 0) return result;
+
+  let reserve: number[] = [];
+  for (let pass = 0; pass < MAX_FOOTNOTE_PASSES; pass += 1) {
+    const parts = splitProseSliceAtBreaks(slice, result.breaks);
+    const nextReserve = parts.map((part) =>
+      computeFootnoteFooterHeightMm(
+        footnoteIdsReferencedOn(part.markdown, footnoteDefsById),
+        footnoteHeightById,
+        footnoteRuleOverheadMm
+      )
+    );
+    if (reserveMmEqual(reserve, nextReserve)) break;
+    reserve = nextReserve;
+    result = layoutFlow(units, MAIN_BODY_HEIGHT_MM, reserve);
+  }
+  return result;
+}
+
 function serializeFlow(flow: DocumentFlow): string {
   return JSON.stringify([...flow.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
@@ -198,6 +276,15 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
     () => basePages.filter((p) => getPageRole(p.sec) === 'main' && p.slice.kind !== 'landscape-table'),
     [basePages]
   );
+  // Page-foot footnotes (issue #184): every `[^id]: text` definition in the document,
+  // and each unflowed slice's own markdown (pre-split), keyed the same way `measure()`
+  // keys its `[data-flow-key]` sheets, so the per-page footnote reservation below can
+  // reconstruct which id lands on which page without re-expanding the whole document.
+  const footnoteDefsById = useMemo(() => extractFootnoteDefinitions(sections), [sections]);
+  const sliceByFlowKey = useMemo(
+    () => new Map(measured.map((p) => [p.flowKey, p.slice] as const)),
+    [measured]
+  );
 
   useEffect(() => {
     const root = rootRef.current;
@@ -206,6 +293,8 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
 
     const measure = () => {
       const flow = new Map<string, SliceFlow>();
+      const { heightById: footnoteHeightById, ruleOverheadMm: footnoteRuleOverheadMm } =
+        measureFootnoteHeights(root);
       root.querySelectorAll<HTMLElement>('[data-flow-key]').forEach((sheet) => {
         const body = sheet.querySelector<HTMLElement>('.pw-doc-body');
         if (!body) return;
@@ -220,7 +309,15 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
           }
           return;
         }
-        const result = layoutFlow(collectFlowUnits(body, mmPerPx, xrefIndex), MAIN_BODY_HEIGHT_MM);
+        const units = collectFlowUnits(body, mmPerPx, xrefIndex);
+        const slice = sliceByFlowKey.get(key);
+        const result = layoutFlowWithFootnotes(
+          units,
+          slice?.kind === 'prose' ? slice : undefined,
+          footnoteDefsById,
+          footnoteHeightById,
+          footnoteRuleOverheadMm
+        );
         if (result.breaks.length || result.overflowPages.length) flow.set(key, result);
       });
       const coverPage = root.querySelector<HTMLElement>('[data-cover-measure]');
@@ -265,7 +362,20 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
       ro?.disconnect();
       fonts?.removeEventListener?.('loadingdone', schedule);
     };
-  }, [measured, coverSec, xrefIndex, cover, distributionRows, revisionRows, backpageSettings, assets, onFlow, onCoverFit]);
+  }, [
+    measured,
+    coverSec,
+    xrefIndex,
+    footnoteDefsById,
+    sliceByFlowKey,
+    cover,
+    distributionRows,
+    revisionRows,
+    backpageSettings,
+    assets,
+    onFlow,
+    onCoverFit,
+  ]);
 
   if (typeof document === 'undefined') return null;
   return createPortal(
@@ -312,6 +422,19 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
           </div>
         </div>
       ))}
+      {footnoteDefsById.size > 0 && (
+        // Page-foot footnote height probes (issue #184): the exact `.pw-doc-fnarea` /
+        // `renderFootnoteFooterNodes` markup the real footer uses, one per document
+        // footnote id plus one empty rule probe, measured by `measureFootnoteHeights`.
+        <div data-fn-measure-root style={{ width: '170mm' }}>
+          <div className="pw-doc-fnarea" data-fn-rule-probe="" />
+          {[...footnoteDefsById.keys()].map((id) => (
+            <div className="pw-doc-fnarea" data-fn-id={id} key={id}>
+              {renderFootnoteFooterNodes([id], footnoteDefsById, { xrefIndex })}
+            </div>
+          ))}
+        </div>
+      )}
     </div>,
     document.body
   );

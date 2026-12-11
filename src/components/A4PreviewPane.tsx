@@ -9,6 +9,7 @@ import {
   RevisionRow,
 } from '../types/pageworks';
 import { buildCrossReferenceIndex } from '../utils/crossReferences';
+import { extractFootnoteDefinitions } from '../utils/footnotes';
 import { DocumentFlow, ExpandedA4Page, expandSectionsToA4Pages } from '../utils/markdownTable';
 import { computePreviewStageLayout, PreviewViewMode } from '../utils/previewZoom';
 import {
@@ -17,6 +18,7 @@ import {
   EyeSlashIcon,
 } from './Icons';
 import { A4PageFrame } from './A4PageFrame';
+import { renderFootnoteFooterNodes } from './A4MarkdownRenderer';
 import { A4SheetContent } from './A4SheetContent';
 import { PreviewZoomBar } from './PreviewZoomBar';
 import {
@@ -110,6 +112,13 @@ export function A4PreviewPane({
   const xrefIndex = useMemo(
     () => buildCrossReferenceIndex({ sections: printableSections, expandedPages }),
     [printableSections, expandedPages]
+  );
+
+  // Page-foot footnotes (issue #184): defined once per render, every page's own
+  // footer renders exactly the ids `expandSectionsToA4Pages` attached to it.
+  const footnoteDefsById = useMemo(
+    () => extractFootnoteDefinitions(printableSections),
+    [printableSections]
   );
 
   const activeSecIndex = Math.max(
@@ -258,6 +267,17 @@ export function A4PreviewPane({
           totalPages={totalCount}
           ariaLabel={`Page ${pageNum} preview`}
           style={{ transform: `scale(${scale})` }}
+          footnoteFooter={
+            page.footnoteIds?.length ? (
+              <div className="pw-doc-fnarea">
+                {renderFootnoteFooterNodes(page.footnoteIds, footnoteDefsById, {
+                  xrefIndex,
+                  isPrintMode: false,
+                  onSelectSection,
+                })}
+              </div>
+            ) : null
+          }
         >
           <A4SheetContent
             sec={sec}

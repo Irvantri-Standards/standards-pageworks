@@ -185,6 +185,37 @@ test('a paragraph moves whole when fewer than 2 lines would fit at the top of th
   assert.deepEqual(layoutFlow(units, 225).breaks, [{ line: 5 }]);
 });
 
+// `footerReserveMm` (issue #184): mm subtracted from `capacityMm` for a given 0-based
+// page index, reserving room for that page's page-foot footnote footer before the
+// last body unit is placed, so it never gets clipped or silently overflows.
+test("footerReserveMm shrinks a page's capacity, moving a unit that would now overflow to the next page", () => {
+  const units = stack([{ h: 100 }, { h: 100 }, { h: 15 }]); // 223 mm total: fits in 225 mm unreserved
+  const unreserved = layoutFlow(units, 225);
+  assert.deepEqual(unreserved.breaks, []);
+  // Reserve 10 mm on page 0 for a footnote footer: 223 mm no longer fits in 215 mm.
+  const reserved = layoutFlow(units, 225, [10]);
+  assert.deepEqual(reserved.breaks, [{ line: 4 }]);
+  assert.deepEqual(reserved.overflowPages, []);
+});
+
+test('footerReserveMm applies per page index, not to every page', () => {
+  const units = stack([{ h: 20 }, { h: 0, breakAfter: true }, { h: 100 }, { h: 100 }, { h: 15 }]);
+  const unreserved = layoutFlow(units, 225);
+  assert.deepEqual(unreserved.breaks, [{ line: 4 }]); // the forced break; page 1 (223 mm) fits whole
+  // No reserve on page 0 (index 0); reserve 10 mm on page 1 (index 1), where the
+  // footnote footer actually prints — the 223 mm of content there no longer fits.
+  const reserved = layoutFlow(units, 225, [0, 10]);
+  assert.deepEqual(reserved.breaks, [{ line: 4 }, { line: 8 }]);
+});
+
+test('a footerReserveMm array shorter than the page count reserves 0 mm for the pages past its length', () => {
+  const units = stack([{ h: 150 }, { h: 100 }, { h: 121 }]);
+  const onlyPage0Reserved = layoutFlow(units, 225, [20]); // array covers page 0 only
+  assert.equal(onlyPage0Reserved.breaks.length, 1); // page 1 (index 1, defaults to 0 mm) still fits whole
+  const bothReserved = layoutFlow(units, 225, [20, 1]); // page 1 now has its own (small) reserve
+  assert.equal(bothReserved.breaks.length, 2); // 1 mm is already enough for it to no longer fit
+});
+
 test('a paragraph needing more than one more page splits once; the still-oversized tail is flagged, not re-split', () => {
   const units = [
     paragraph({

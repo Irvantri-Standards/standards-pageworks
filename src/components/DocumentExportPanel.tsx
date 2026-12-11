@@ -30,12 +30,14 @@ import {
   ExportScopeMode,
 } from '../utils/exportScope';
 import { findRasterFiguresInSections } from '../utils/figures';
+import { extractFootnoteDefinitions } from '../utils/footnotes';
 import { ExpandedA4Page } from '../utils/markdownTable';
 import {
   ControlPresentation,
   resolveSingleControlMode,
 } from '../utils/responsiveControl';
 import { A4PageFrame } from './A4PageFrame';
+import { renderFootnoteFooterNodes } from './A4MarkdownRenderer';
 import { A4SheetContent } from './A4SheetContent';
 import { CompactSelectMenu, CompactSelectOption } from './CompactSelectMenu';
 import { CustomSelect } from './CustomSelect';
@@ -168,6 +170,13 @@ export function DocumentExportPanel({
   }, [pressPreviewOpen]);
 
   const totalPages = expandedPrintablePages.length;
+
+  // Page-foot footnotes (issue #184): shared by the press preview below and by
+  // `DocumentPrintRoot`'s own copy of this memo, so both render the same footer text.
+  const footnoteDefsById = useMemo(
+    () => extractFootnoteDefinitions(printableSections),
+    [printableSections]
+  );
 
   const sectionOptions = useMemo(
     () =>
@@ -731,6 +740,16 @@ export function DocumentExportPanel({
                     pageNum={previewPage.pageNum}
                     totalPages={totalPages}
                     style={{ transform: `scale(${pressScale})`, transformOrigin: 'top left' }}
+                    footnoteFooter={
+                      previewPage.footnoteIds?.length ? (
+                        <div className="pw-doc-fnarea">
+                          {renderFootnoteFooterNodes(previewPage.footnoteIds, footnoteDefsById, {
+                            xrefIndex,
+                            isPrintMode: false,
+                          })}
+                        </div>
+                      ) : null
+                    }
                   >
                     <A4SheetContent
                       sec={previewPage.sec}
@@ -832,6 +851,9 @@ export function DocumentPrintRoot({
   const ver = coverText(cover, 'cov-version');
   const status = (cover['cov-status'] || 'Draft').trim();
   const totalPages = expandedPrintablePages.length;
+  // Page-foot footnotes (issue #184): preview/print parity requires the identical ids
+  // and definitions `A4PreviewPane`/the press preview above resolve from `sections`.
+  const footnoteDefsById = useMemo(() => extractFootnoteDefinitions(sections), [sections]);
 
   return (
     <div id="print-export-root" className="hidden print:block bg-light-surface text-light-on-surface">
@@ -847,6 +869,16 @@ export function DocumentPrintRoot({
           pageNum={page.pageNum}
           totalPages={totalPages}
           className="pw-print-page pw-print-a4"
+          footnoteFooter={
+            page.footnoteIds?.length ? (
+              <div className="pw-doc-fnarea">
+                {renderFootnoteFooterNodes(page.footnoteIds, footnoteDefsById, {
+                  xrefIndex,
+                  isPrintMode: true,
+                })}
+              </div>
+            ) : null
+          }
         >
           <A4SheetContent
             sec={page.sec}
