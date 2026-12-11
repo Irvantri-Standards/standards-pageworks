@@ -302,3 +302,48 @@ test('a paragraphSplit break followed by a normal break keeps the tail and later
   assert.equal(parts[1].startLine, 4);
   assert.equal(parts[2].startLine, 5);
 });
+
+// Page-foot footnotes (issue #184): `expandSectionsToA4Pages` attaches the footnote ids
+// actually referenced on each final page's own Markdown, not wherever the `[^id]:`
+// definition line happens to land.
+
+test('a single footnote reference on one page attaches that page\'s footnoteIds', () => {
+  const body = ['A note.[^1]', '', '[^1]: The definition.'].join('\n');
+  const pages = expandSectionsToA4Pages([flowSec(body)]);
+  assert.equal(pages.length, 1);
+  assert.deepEqual(pages[0].footnoteIds, ['1']);
+});
+
+test('a footnote whose reference is the last line of a page prints on that page, never the next', () => {
+  const lines = [
+    'First.',
+    '',
+    '## Second {#sec-two}',
+    '',
+    'Reference here.[^1]',
+    '',
+    'Third.',
+    '',
+    '[^1]: Defined further down the source, after the page break.',
+  ];
+  const flow = new Map([[getFlowKey('ch', 0), { breaks: [{ line: 6 }], overflowPages: [] }]]);
+  const pages = expandSectionsToA4Pages([flowSec(lines.join('\n'))], flow);
+  assert.equal(pages.length, 2);
+  // The reference is the last content line before the break: it prints on page 1.
+  assert.deepEqual(pages[0].footnoteIds, ['1']);
+  // Page 2 holds the `[^1]:` definition's source line, but no reference of its own.
+  assert.deepEqual(pages[1].footnoteIds, []);
+});
+
+test('two footnote references on one page both attach, in reference order (not alphabetical, not per-page renumbered)', () => {
+  const body = ['First note.[^b] and a second.[^a]', '', '[^a]: Definition A.', '[^b]: Definition B.'].join('\n');
+  const pages = expandSectionsToA4Pages([flowSec(body)]);
+  assert.equal(pages.length, 1);
+  assert.deepEqual(pages[0].footnoteIds, ['b', 'a']);
+});
+
+test('a reference with no resolvable definition is left out of footnoteIds (E05 §5.7.1 missing-definition case)', () => {
+  const body = 'A note with no definition.[^missing]';
+  const pages = expandSectionsToA4Pages([flowSec(body)]);
+  assert.deepEqual(pages[0].footnoteIds, []);
+});

@@ -29,7 +29,7 @@ export interface InlineRenderContext {
   onSelectSection?: (sectionId: string) => void;
 }
 
-function renderInlineMarkdown(text: string, ctx?: InlineRenderContext): React.ReactNode[] {
+export function renderInlineMarkdown(text: string, ctx?: InlineRenderContext): React.ReactNode[] {
   return tokenizeInlineMarkdown(text).map((tok, idx) => {
     if (tok.kind === 'strong') {
       return <strong key={`b-${idx}`}>{tok.text}</strong>;
@@ -100,6 +100,29 @@ function renderInlineMarkdown(text: string, ctx?: InlineRenderContext): React.Re
     }
     return <React.Fragment key={`t-${idx}`}>{tok.text}</React.Fragment>;
   });
+}
+
+/**
+ * Renders the page-foot footnote footer (`E05 §5.7.1`, issue #184): one `<p
+ * class="pw-doc-fn">` per id, in the given order (reference order, per
+ * `ExpandedA4Page.footnoteIds`), using the author's own `[^id]` label unchanged —
+ * no per-page renumbering (`E05 §5.7.2`). An id with no resolvable definition is
+ * skipped (already flagged separately as a missing-definition check). Shared by the
+ * live preview, the print export and the flow measurer's own height probes, so all
+ * three measure and render the identical markup.
+ */
+export function renderFootnoteFooterNodes(
+  ids: readonly string[],
+  defsById: ReadonlyMap<string, string>,
+  inlineCtx?: InlineRenderContext
+): React.ReactNode[] {
+  return ids
+    .filter((id) => defsById.has(id))
+    .map((id) => (
+      <p key={`fn-${id}`} className="pw-doc-fn">
+        <span className="m">{id}.</span> {renderInlineMarkdown(defsById.get(id) as string, inlineCtx)}
+      </p>
+    ));
 }
 
 function renderParsedTableBlock(opts: {
@@ -404,15 +427,10 @@ export function renderMarkdownToA4Nodes(
       continue;
     }
 
-    const fnDefM = /^\[\^([^\]\s]+)\]:\s*(.*)$/.exec(trimmed);
-    if (fnDefM) {
-      // E05 §5.7.1 footnote text: small muted note under a short rule.
-      const prevIsFn = i > 0 && /^\[\^[^\]\s]+\]:/.test((lines[i - 1] || '').trim());
-      nodes.push(
-        <p key={`blk-${blockKey++}`} className={`pw-doc-fn${prevIsFn ? '' : ' first'}`} {...track()}>
-          <span className="m">{fnDefM[1]}.</span> {renderInlineMarkdown(fnDefM[2], inlineCtx)}
-        </p>
-      );
+    if (/^\[\^([^\]\s]+)\]:/.test(trimmed)) {
+      // E05 §5.7.1 footnote definition: moved out of the flowing body entirely (issue
+      // #184) — it prints in the page-foot footer of whichever page its `[^id]`
+      // reference lands on (`renderFootnoteFooterNodes`), never at this source line.
       i += 1;
       continue;
     }

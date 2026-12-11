@@ -395,9 +395,16 @@ dialog::backdrop {
 .pw-doc-fnref { font-size: 75%; line-height: 0; vertical-align: super; color: var(--is-color-brand-primary); }
 
 .pw-doc-fn { font: 400 9pt/1.4 var(--is-font-family-text); color: var(--is-color-text-muted); margin: 0 0 1mm; }
-.pw-doc-fn.first { margin-top: 6mm; }
-.pw-doc-fn.first::before { content: ""; display: block; width: 30mm; border-top: 1px solid var(--is-color-border-default); margin-bottom: 2mm; }
 .pw-doc-fn .m { color: var(--is-color-brand-primary); }
+
+/* Page-foot footnote footer (E05 §5.7.1, issue #184): below the 170 × 225 mm body box
+   (excluded from it, per ADR 0008), its bottom edge just above the running footer, so
+   it grows upward with however many footnotes a page needs. `overflow: hidden`
+   establishes a block formatting context so its own height always includes every
+   footnote paragraph's margin, matching how A4FlowMeasurer measures the same markup. */
+.pw-doc-fnarea { position: absolute; left: 20mm; width: 170mm; bottom: 27mm; overflow: hidden; }
+.pw-doc-fnarea::before { content: ""; display: block; width: 30mm; border-top: 1px solid var(--is-color-border-default); margin-bottom: 2mm; }
+.pw-doc-fnarea .pw-doc-fn:last-child { margin-bottom: 0; }
 
 /* Lists (E05 §5.3): square bullets, bold Brand Primary ordered markers, checkboxes */
 .pw-doc-ul, .pw-doc-ol { margin: 0 0 4mm; padding-left: 7mm; }

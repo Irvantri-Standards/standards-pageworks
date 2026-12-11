@@ -13,7 +13,7 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0005](0005-print-dom-invariant-lazy-modules.md) | Scoped print DOM invariant and lazy-loaded heavy modules | Accepted |
 | [0006](0006-diagram-svg-reserialization.md) | Diagram SVG safety by re-serialization; styling preset stays optional | Accepted |
 | [0007](0007-tpl-e01-06-master-in-house-pagination.md) | Formal document output follows the TPL-E01-06 master; in-house pagination | Accepted |
-| [0008](0008-measured-flowing-pagination.md) | Measured flowing pagination for formal documents | Accepted |
+| [0008](0008-measured-flowing-pagination.md) | Measured flowing pagination for formal documents | Accepted, amended by 0028 |
 | [0009](0009-offline-pwa-fonts-tokens-press-geometry.md) | Offline-first PWA, self-hosted Noto fonts, single-source tokens and press proof geometry | Accepted |
 | [0010](0010-asset-id-figure-references.md) | Compact `asset:<id>` figure references backed by `FormalDocumentDraft.assets` | Accepted |
 | [0011](0011-adopt-development-standard-v2.md) | Adopt the Multi-Platform AI-Assisted Development Standard v2 | Superseded by 0018 |
@@ -33,3 +33,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0025](0025-adopt-g01-v21-canonical-platform-naming.md) | Adopt G01 v2.1.0 and canonical platform naming | Accepted |
 | [0026](0026-pilot-inspection-scope-assurance-and-evidence-policy.md) | Pilot inspection scope, assurance and evidence policy | Accepted, amended by 0027 |
 | [0027](0027-self-re-review-default-upstream-activation.md) | Self-re-review default takes effect on the adopted upstream clauses | Accepted |
+| [0028](0028-page-foot-footnote-placement.md) | Page-foot footnote placement by reference, not source position | Accepted |

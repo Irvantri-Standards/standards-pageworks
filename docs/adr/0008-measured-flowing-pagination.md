@@ -1,6 +1,6 @@
 # 0008. Measured Flowing Pagination for Formal Documents
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [0028](0028-page-foot-footnote-placement.md)
 - **Date:** 2026-12-03
 - **Decision:** Prose that is taller than the `170 × 225 mm` body box continues on further pages. `A4FlowMeasurer` renders each body page once in a hidden, unclipped `170 mm` column (portalled outside the app shell, hidden in print), tags blocks, list items and table rows with their Markdown source line (`data-pw-line`), and hands the measured boxes to the pure `layoutFlow` in `src/utils/flowLayout.ts`. The resulting line breaks (`DocumentFlow`) feed `expandSectionsToA4Pages(sections, flow)`, so the preview, the print export, Contents page numbers, cross-reference page numbers and the checks all use one set of pages.
 - **Rationale:** Measuring real layout keeps preview and print identical without a second layout engine or a new dependency, and keeps the break rules (`break-after: avoid` on headings and captions, unsplit table rows, repeated table headers, `\pagebreak`) unit-testable in `node:test`. Breaks are stored as source lines, so a page is still plain Markdown and the renderer is unchanged apart from opt-in line tags.

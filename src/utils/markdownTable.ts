@@ -1,5 +1,6 @@
 import type { DocumentSection } from '../types/pageworks';
 import type { FlowBreak } from './flowLayout';
+import { extractFootnoteDefinitions, footnoteIdsReferencedOn } from './footnotes';
 import { splitParagraphSource } from './paragraphSplit';
 
 export type TableColumnAlign = 'left' | 'center' | 'right';
@@ -60,6 +61,12 @@ export interface ExpandedA4Page {
   flowKey: string;
   /** Content is taller than the 170 × 225 mm body box and would be clipped. */
   overflow?: boolean;
+  /**
+   * Footnote ids (`[^id]`) referenced on this page's own rendered Markdown, in
+   * reference order, deduplicated, limited to ids with a resolvable `[^id]:`
+   * definition — the page-foot footnote footer prints exactly these (issue #184).
+   */
+  footnoteIds?: string[];
 }
 
 /** Measured page breaks for one unflowed page, from the flow measurer. */
@@ -516,6 +523,7 @@ export function splitProseSliceAtBreaks(
  */
 export function expandSectionsToA4Pages(sections: DocumentSection[], flow?: DocumentFlow): ExpandedA4Page[] {
   const pages: ExpandedA4Page[] = [];
+  const footnoteDefsById = extractFootnoteDefinitions(sections);
   let pageNum = 0;
   let tableCounter = 0;
 
@@ -559,6 +567,9 @@ export function expandSectionsToA4Pages(sections: DocumentSection[], flow?: Docu
         slice,
         flowKey,
         ...(overflow ? { overflow: true } : {}),
+        ...(slice.kind === 'prose'
+          ? { footnoteIds: footnoteIdsReferencedOn(slice.markdown, footnoteDefsById) }
+          : {}),
       });
     });
   }

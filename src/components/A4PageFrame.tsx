@@ -22,6 +22,14 @@ export interface A4PageFrameProps {
   pageNum: number;
   totalPages: number;
   children: ReactNode;
+  /**
+   * Page-foot footnote footer (`E05 §5.7.1`, issue #184): already-rendered
+   * `renderFootnoteFooterNodes(...)` output, wrapped by the caller in a
+   * `.pw-doc-fnarea` node, or `null`/absent for a page with nothing to show. Rendered
+   * below `.pw-doc-body`, inside the page's own footer region, never inside the
+   * measured `170 × 225 mm` prose column.
+   */
+  footnoteFooter?: ReactNode;
   className?: string;
   style?: CSSProperties;
   ariaLabel?: string;
@@ -67,6 +75,7 @@ export function A4PageFrame({
   pageNum,
   totalPages,
   children,
+  footnoteFooter,
   className = '',
   style,
   ariaLabel,
@@ -118,6 +127,7 @@ export function A4PageFrame({
           </div>
         )}
         <div className="pw-doc-body">{children}</div>
+        {role === 'main' && footnoteFooter}
         {role === 'main' && (
           <footer className="pw-doc-ftr">
             <span className="pw-doc-ftr-left">
