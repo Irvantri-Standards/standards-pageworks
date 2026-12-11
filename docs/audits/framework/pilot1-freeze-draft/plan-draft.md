@@ -29,7 +29,7 @@ context and authority work. Validate this package in draft mode.
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "46ee6461851a219fae6a3b185f125a0aab2fb4935ba980e3caa9b7c36c592473"
+    "sha256": "edf3da28391814b76a3366d38f1ba7bff019f509ed48b833f689660a8c572559"
   },
   "pins": {
     "subjectRef": {
@@ -4384,6 +4384,17 @@ context and authority work. Validate this package in draft mode.
         "revision": "component-inputs-r1",
         "objectId": "component-inputs.json",
         "sha256": "5c75fbc7f2b51f2ac5878f5368d4f9c4ef63644eed8c5885897ca1099fc3cfe9"
+      }
+    },
+    {
+      "id": "r01-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "r01-inputs-r1",
+        "objectId": "r01-inputs.json",
+        "sha256": "a1bb23a193a925a2e9dc5dd5a2ccc8f612545d20277366316432395db04c6ef0"
       }
     }
   ],
@@ -14482,12 +14493,14 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
+          "r01-inputs",
           "t4-synthetic-folio-1",
           "t4-synthetic-folio-2",
           "t4-synthetic-folio-3",
           "t4-synthetic-folio-4",
           "t4-synthetic-folio-5",
-          "t4-synthetic-folio-6"
+          "t4-synthetic-folio-6",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -14513,7 +14526,7 @@ context and authority work. Validate this package in draft mode.
           "width": 320,
           "height": 640
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -14523,12 +14536,14 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
+          "r01-inputs",
           "t4-synthetic-folio-1",
           "t4-synthetic-folio-2",
           "t4-synthetic-folio-3",
           "t4-synthetic-folio-4",
           "t4-synthetic-folio-5",
-          "t4-synthetic-folio-6"
+          "t4-synthetic-folio-6",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14554,7 +14569,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "r01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -14580,7 +14597,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -14590,7 +14607,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "r01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14616,7 +14635,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "populated"
+          "r01-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -14633,7 +14654,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "/",
-        "locator": "TBD",
+        "locator": "#filter-status-trigger",
         "host": "Workspace",
         "state": "Open seven-option filter at 1440×900 and reach last option by End/ArrowDown.",
         "browser": "Chromium 156.0.8078.79",
@@ -14642,7 +14663,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -14652,7 +14673,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "r01-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14677,7 +14700,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -14694,7 +14719,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#deck-meta-title",
         "host": "Deck",
         "state": "Open metadata or slide canvas with a sample slide selected. Read accessibility tree and activate visible label.",
         "browser": "Chromium 156.0.8078.79",
@@ -14703,7 +14728,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -14713,7 +14738,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14738,7 +14765,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -14755,7 +14784,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#deck-meta-code",
         "host": "Deck",
         "state": "Open metadata or slide canvas with a sample slide selected. Read accessibility tree and activate visible label.",
         "browser": "Chromium 156.0.8078.79",
@@ -14764,7 +14793,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -14774,7 +14803,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14799,7 +14830,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -14816,7 +14849,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#deck-meta-owner",
         "host": "Deck",
         "state": "Open metadata or slide canvas with a sample slide selected. Read accessibility tree and activate visible label.",
         "browser": "Chromium 156.0.8078.79",
@@ -14825,7 +14858,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -14835,7 +14868,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14860,7 +14895,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -14877,7 +14914,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#deck-meta-version",
         "host": "Deck",
         "state": "Open metadata or slide canvas with a sample slide selected. Read accessibility tree and activate visible label.",
         "browser": "Chromium 156.0.8078.79",
@@ -14886,7 +14923,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -14896,7 +14933,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14921,7 +14960,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -14938,7 +14979,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#deck-meta-date",
         "host": "Deck",
         "state": "Open metadata or slide canvas with a sample slide selected. Read accessibility tree and activate visible label.",
         "browser": "Chromium 156.0.8078.79",
@@ -14947,7 +14988,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -14957,7 +14998,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -14982,7 +15025,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -14999,7 +15044,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#slide-footer-note",
         "host": "Deck",
         "state": "Open metadata or slide canvas with a sample slide selected. Read accessibility tree and activate visible label.",
         "browser": "Chromium 156.0.8078.79",
@@ -15008,7 +15053,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -15018,7 +15063,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -15043,7 +15090,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -15060,7 +15109,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#slide-body-input",
         "host": "Deck",
         "state": "Open metadata or slide canvas with a sample slide selected. Read accessibility tree and activate visible label.",
         "browser": "Chromium 156.0.8078.79",
@@ -15069,7 +15118,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -15079,7 +15128,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -15104,7 +15155,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -15121,7 +15174,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#slide-speaker-notes",
         "host": "Deck",
         "state": "Open metadata or slide canvas with a sample slide selected. Read accessibility tree and activate visible label.",
         "browser": "Chromium 156.0.8078.79",
@@ -15130,7 +15183,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -15140,7 +15193,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "r01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -15165,7 +15220,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "figures"
+          "r01-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -15182,7 +15239,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "/",
-        "locator": "TBD",
+        "locator": "button[aria-label=\"Rename pilot1-roundtrip.svg\"]",
         "host": "Workspace",
         "state": "Start rename from row Actions and Tab into editor in Dark.",
         "browser": "Chromium 156.0.8078.79",
@@ -15191,7 +15248,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "dark",
         "input": "keyboard"
       },
       "applicability": {
@@ -15201,7 +15258,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "figures"
+          "r01-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -15226,7 +15285,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "figures"
+          "r01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -15243,7 +15304,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "button[aria-label=\"Actions for pilot1-roundtrip.svg\"]",
         "host": "Document",
         "state": "Start rename from row Actions and Tab into editor in Dark.",
         "browser": "Chromium 156.0.8078.79",
@@ -15252,7 +15313,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "dark",
         "input": "keyboard"
       },
       "applicability": {
@@ -15262,7 +15323,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "figures"
+          "r01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -15288,9 +15351,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "deck",
-          "figures"
+          "r01-inputs",
+          "approved-document",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -15306,8 +15370,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-approved-document and /#deck/pilot1-approved-deck",
+        "locator": "a[href=\"#writing-surface\"] (Document); the first Tab stop (Deck)",
         "host": "Document and Deck",
         "state": "Reproduce the named baseline host and state; use 1440×900 unless the subject names compact, hover, focus or a viewport comparison.",
         "browser": "Chromium 156.0.8078.79",
@@ -15316,7 +15380,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -15326,9 +15390,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck",
-          "document",
-          "figures"
+          "r01-inputs",
+          "approved-document",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -15355,9 +15420,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Record the actual keyboard and focus trace for #omnisearch-input, and record whether a modal is mounted.",
         "fixtureIds": [
-          "document",
-          "deck",
-          "figures"
+          "r01-inputs",
+          "approved-document",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -15373,8 +15439,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-approved-document and /#deck/pilot1-approved-deck",
+        "locator": "#omnisearch-input",
         "host": "Editor",
         "state": "Open a Document and a Deck in separate synthetic sessions. Invoke Cmd+K on macOS or Ctrl+K on Windows/Linux.",
         "browser": "Chromium 156.0.8078.79",
@@ -15383,7 +15449,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -15393,9 +15459,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck",
-          "document",
-          "figures"
+          "r01-inputs",
+          "approved-document",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },

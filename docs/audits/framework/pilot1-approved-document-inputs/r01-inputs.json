@@ -1,0 +1,210 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "browserSetup": "browser-runtime-inputs",
+  "seed": "Seed the Workspace library, workspace assets and the stated theme in a fresh profile before the first navigation, at 1440×900 unless a row names another width. Routes: Document /#doc/pilot1-approved-document, Deck /#deck/pilot1-approved-deck.",
+  "observationNote": "The draft observations below are what the draft probe saw on the approved subject's build; they are not results. Where they differ from the row's expectation (gutter at 320, 390 and 639, the Deck skip link, the skip-link focus), execution records the difference as measured.",
+  "rows": {
+    "R01-F02/sticky-tab": {
+      "fixtureIds": [
+        "r01-inputs",
+        "t4-synthetic-folio-1",
+        "t4-synthetic-folio-2",
+        "t4-synthetic-folio-3",
+        "t4-synthetic-folio-4",
+        "t4-synthetic-folio-5",
+        "t4-synthetic-folio-6",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Fresh profile, empty library. Import the six Markdown files t4-folio-1.md to t4-folio-6.md (text '# T4 Synthetic Folio N', a blank line, 'Synthetic regression fixture N.', one LF) through #workspace-file-input at 320×640, then repeat at widths 359, 360, 479 and 480 at height 640. Click the page's top-left corner so no control has focus.",
+      "expect": "Press Tab until #library-search has focus (two presses in the draft observation). Type 'Folio 3'. The field holds the typed text, #library-search sits in a position: sticky ancestor, and one row remains."
+    },
+    "R01-F03/gutter": {
+      "fixtureIds": [
+        "r01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Document at 320×844, 390×844, 639×844 and 640×844. Click inside the section textarea of #writing-surface (Purpose and Scope is active).",
+      "expect": "Read #btn-slash-trigger's rectangle against the viewport and every clipping ancestor (overflow hidden, auto, scroll or clip). Focus it and press Enter. The trigger lies fully inside every clipping ancestor and its menu opens. Draft observation: at 320, 390 and 639 the trigger's left edge is at x=-12 (outside the viewport and its clipping ancestor); at 640 it is at x=4 and fits. The menu opens at all four widths."
+    },
+    "R01-F05/deprecated": {
+      "fixtureIds": [
+        "r01-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#filter-status-trigger",
+        "theme": "light"
+      },
+      "setup": "Workspace at 1440×900 with the Workspace round-trip library. Focus #filter-status-trigger and press Enter; the listbox holds seven options.",
+      "expect": "Press End. The last option, Deprecated, lies fully inside the listbox. Press Enter. The trigger text is Deprecated and focus returns to #filter-status-trigger."
+    },
+    "R01-F10/label-title": {
+      "fixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#deck-meta-title",
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900, slide 1 selected. Open the deck metadata with the button titled Edit deck metadata (the first match); the Footer attribution, Body and Speaker notes fields are on the slide canvas.",
+      "expect": "The visible label 'Title' is a <label for=\"deck-meta-title\">; getByLabel('Title', exact) resolves to exactly one control, #deck-meta-title; clicking the label moves focus to it."
+    },
+    "R01-F10/label-identifier": {
+      "fixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#deck-meta-code",
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900, slide 1 selected. Open the deck metadata with the button titled Edit deck metadata (the first match); the Footer attribution, Body and Speaker notes fields are on the slide canvas.",
+      "expect": "The visible label 'Identifier' is a <label for=\"deck-meta-code\">; getByLabel('Identifier', exact) resolves to exactly one control, #deck-meta-code; clicking the label moves focus to it."
+    },
+    "R01-F10/label-owner": {
+      "fixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#deck-meta-owner",
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900, slide 1 selected. Open the deck metadata with the button titled Edit deck metadata (the first match); the Footer attribution, Body and Speaker notes fields are on the slide canvas.",
+      "expect": "The visible label 'Owner' is a <label for=\"deck-meta-owner\">; getByLabel('Owner', exact) resolves to exactly one control, #deck-meta-owner; clicking the label moves focus to it."
+    },
+    "R01-F10/label-version": {
+      "fixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#deck-meta-version",
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900, slide 1 selected. Open the deck metadata with the button titled Edit deck metadata (the first match); the Footer attribution, Body and Speaker notes fields are on the slide canvas.",
+      "expect": "The visible label 'Version' is a <label for=\"deck-meta-version\">; getByLabel('Version', exact) resolves to exactly one control, #deck-meta-version; clicking the label moves focus to it."
+    },
+    "R01-F10/label-date": {
+      "fixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#deck-meta-date",
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900, slide 1 selected. Open the deck metadata with the button titled Edit deck metadata (the first match); the Footer attribution, Body and Speaker notes fields are on the slide canvas.",
+      "expect": "The visible label 'Issue date' is a <label for=\"deck-meta-date\">; getByLabel('Issue date', exact) resolves to exactly one control, #deck-meta-date; clicking the label moves focus to it."
+    },
+    "R01-F10/label-attribution": {
+      "fixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#slide-footer-note",
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900, slide 1 selected. Open the deck metadata with the button titled Edit deck metadata (the first match); the Footer attribution, Body and Speaker notes fields are on the slide canvas.",
+      "expect": "The visible label 'Footer attribution' is a <label for=\"slide-footer-note\">; getByLabel('Footer attribution', exact) resolves to exactly one control, #slide-footer-note; clicking the label moves focus to it."
+    },
+    "R01-F10/label-body": {
+      "fixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#slide-body-input",
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900, slide 1 selected. Open the deck metadata with the button titled Edit deck metadata (the first match); the Footer attribution, Body and Speaker notes fields are on the slide canvas.",
+      "expect": "The visible label 'Body' is a <label for=\"slide-body-input\">; getByLabel('Body', exact) resolves to exactly one control, #slide-body-input; clicking the label moves focus to it."
+    },
+    "R01-F10/label-notes": {
+      "fixtureIds": [
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#slide-speaker-notes",
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900, slide 1 selected. Open the deck metadata with the button titled Edit deck metadata (the first match); the Footer attribution, Body and Speaker notes fields are on the slide canvas.",
+      "expect": "The visible label 'Speaker notes' is a <label for=\"slide-speaker-notes\">; getByLabel('Speaker notes', exact) resolves to exactly one control, #slide-speaker-notes; clicking the label moves focus to it."
+    },
+    "R01-F10/rename-workspace": {
+      "fixtureIds": [
+        "r01-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "button[aria-label=\"Rename pilot1-roundtrip.svg\"]",
+        "theme": "dark"
+      },
+      "setup": "Workspace at 1440×900 in the dark theme (pageworks-theme-v1 = dark). Open the Assets tab (#btn-home-tab-assets). Focus the Rename pilot1-roundtrip.svg button and press Enter.",
+      "expect": "The inline editor (an input named New figure name) has focus, with a solid 2px outline (draft observation: rgb(102, 178, 255)). No further Tab is needed in the draft observation; if focus is elsewhere, press Tab until the input has focus."
+    },
+    "R01-F10/rename-document": {
+      "fixtureIds": [
+        "r01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "button[aria-label=\"Actions for pilot1-roundtrip.svg\"]",
+        "theme": "dark"
+      },
+      "setup": "Approved Document at 1440×900 in the dark theme. Open the Figure manager (button named Figure manager). Focus Actions for pilot1-roundtrip.svg, press Enter, focus the Rename menu item and press Enter.",
+      "expect": "The inline editor (input named New figure name) has focus with a solid 2px outline (draft observation: rgb(102, 178, 255))."
+    },
+    "R01-O03/skip": {
+      "fixtureIds": [
+        "r01-inputs",
+        "approved-document",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-approved-document and /#deck/pilot1-approved-deck",
+        "locator": "a[href=\"#writing-surface\"] (Document); the first Tab stop (Deck)",
+        "theme": "light"
+      },
+      "setup": "Open the Approved Document, then the Approved Deck, at 1440×900 in a fresh page with no prior focus. Press Tab once; for the Document with the skip link focused press Enter.",
+      "expect": "Tab exposes a skip link and activation focuses the writing surface in each host. Draft observation: the Document's first Tab stop is the link 'Skip to writing surface'; pressing Enter changes the hash to #writing-surface and leaves focus on the body (the main element has no tabindex). The Deck has no skip link: its first stops are deck-left-resizer, Pageworks and btn-theme-toggle."
+    },
+    "R01-O07/shortcut": {
+      "fixtureIds": [
+        "r01-inputs",
+        "approved-document",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-approved-document and /#deck/pilot1-approved-deck",
+        "locator": "#omnisearch-input",
+        "theme": "light"
+      },
+      "setup": "Open the Approved Document, then the Approved Deck, at 1440×900. Click the canvas, then press Ctrl+K (Cmd+K on macOS).",
+      "expect": "Focus moves to #omnisearch-input in each editor, and no dialog is mounted (draft observation: zero [role=dialog] or open dialog elements in both)."
+    }
+  }
+}

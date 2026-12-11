@@ -946,6 +946,12 @@
       "state": "definition-only",
       "description": "Inputs for the export and preflight component rows: setup, one-rule Document and Deck variants, keyboard activation and expected state for 21 named controls.",
       "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "r01-inputs",
+      "state": "definition-only",
+      "description": "Inputs for the R01 rows: sticky search tab order, gutter trigger fit, status-filter End key, Deck label association, inline rename focus ring, skip link and Cmd/Ctrl+K shortcut.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
     }
   ],
   "inventory": [
@@ -9168,12 +9174,14 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
+        "r01-inputs",
         "t4-synthetic-folio-1",
         "t4-synthetic-folio-2",
         "t4-synthetic-folio-3",
         "t4-synthetic-folio-4",
         "t4-synthetic-folio-5",
-        "t4-synthetic-folio-6"
+        "t4-synthetic-folio-6",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9207,7 +9215,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "r01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -9241,7 +9251,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "populated"
+        "r01-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -9274,7 +9286,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9307,7 +9321,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9340,7 +9356,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9373,7 +9391,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9406,7 +9426,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9439,7 +9461,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9472,7 +9496,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9505,7 +9531,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "r01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9538,7 +9566,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "figures"
+        "r01-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9571,7 +9601,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "figures"
+        "r01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9605,9 +9637,10 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document",
-        "deck",
-        "figures"
+        "r01-inputs",
+        "approved-document",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -9642,9 +9675,10 @@
       },
       "method": "Record the actual keyboard and focus trace for #omnisearch-input, and record whether a modal is mounted.",
       "fixtureIds": [
-        "document",
-        "deck",
-        "figures"
+        "r01-inputs",
+        "approved-document",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "normal",
