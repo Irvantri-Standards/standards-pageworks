@@ -35,6 +35,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 | `metadata.json` `requestFramePermissions` stays `[]`; no secrets in source or `.env.example` | Least privilege; public repository | `check:static`; secret scanning |
 | Exact `bun` pin in `package.json` `packageManager` + `bun.lock`; `package-lock.json` untracked | Reproducible Cloudflare & CI frozen installs | `check:static`; CI; `.gitignore` |
 | Exact `wrangler` version in `devDependencies`; upgrade in its own PR | Deterministic Workers Builds deploy (`G02 §5.1.3`) | `check:static` |
+| Write every PR body with a canonical `Platform`, a Status (Done / Not done and why / Next), and a recorded self-re-review | Lets the Owner read every PR the same way (`G01 §5.5.8`–`§5.5.10`, [ADR 0029](docs/adr/0029-adopt-g01-v23-agent-response-form.md)) | `scripts/pr-body-check.mjs` (`pr-body-check` workflow) |
 
 ## 4. Verification Commands
 - `npm run check` (`tsc --noEmit` + `npm test` + `npm run build` + `check:static -- --check-dist`) · `npm test` (`tsx --test src/utils/*.test.ts`) · `npm run sync:tokens -- --check` · `npm run sync:skills`
