@@ -29,7 +29,7 @@ context and authority work. Validate this package in draft mode.
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "570e097061af24b4dafde9b2e09242ddd4ec5f4b1f96fe944f40f018e0621182"
+    "sha256": "5e9e6368378f57de21c87dd787a6a205f5d6d22fbb3da378cac1266496a1198e"
   },
   "pins": {
     "subjectRef": {
@@ -4264,6 +4264,17 @@ context and authority work. Validate this package in draft mode.
         "objectId": "cover-boundary-inputs.json",
         "sha256": "713e9c66465826007e78e509c73d67c8ba0c1154dd9c8cd79e0ffe8f46ce9ff5"
       }
+    },
+    {
+      "id": "cover-panel-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "cover-panel-inputs-r1",
+        "objectId": "cover-panel-inputs.json",
+        "sha256": "eb43ddaf8b0f54eb6aeffcc5b575189e99c8943d914e98539450ed8f8c712783"
+      }
     }
   ],
   "rows": [
@@ -5082,8 +5093,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -5097,8 +5110,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Clear Title in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -5107,7 +5120,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -5117,8 +5130,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -5197,8 +5212,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -5212,8 +5229,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Clear Identifier in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -5222,7 +5239,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -5232,8 +5249,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -5312,8 +5331,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -5327,8 +5348,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Replace valid version with blank, malformed or v0.0.0 in separate overrides in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -5337,7 +5358,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -5347,8 +5368,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -5657,8 +5680,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -5672,8 +5697,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Clear Category in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -5682,7 +5707,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -5692,8 +5717,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -5772,8 +5799,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -5787,8 +5816,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply an impossible calendar date or blank in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -5797,7 +5826,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -5807,8 +5836,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -5887,8 +5918,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -5902,8 +5935,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply an impossible nonblank Next review date in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -5912,7 +5945,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -5922,8 +5955,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -6002,8 +6037,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -6017,8 +6054,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Set a valid Next review date before Issue date in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -6027,7 +6064,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -6037,8 +6074,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -6117,8 +6156,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -6132,8 +6173,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Clear Classification in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -6142,7 +6183,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -6152,8 +6193,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -6232,8 +6275,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -6247,8 +6292,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Clear Owner in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -6257,7 +6302,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -6267,8 +6312,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -6347,8 +6394,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -6362,8 +6411,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Clear Approver in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -6372,7 +6421,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -6382,8 +6431,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -10031,8 +10082,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -10046,8 +10100,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Enable waiver and omit or malform its REC-A04 ID in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -10056,7 +10110,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -10066,8 +10120,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -10150,8 +10207,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -10165,8 +10225,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Enable waiver and omit or malform expiry date in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -10175,7 +10235,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -10185,8 +10245,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -10269,8 +10332,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -10284,8 +10350,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Enable valid waiver with expiry before Issue date in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -10294,7 +10360,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -10304,8 +10370,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -10388,8 +10457,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -10403,8 +10475,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply 121 characters through a synthetic source fixture; use 120 for the boundary control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -10413,7 +10485,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -10423,8 +10495,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -10507,8 +10582,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -10522,8 +10600,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply 201 characters through a synthetic source fixture; use 200 for the boundary control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -10532,7 +10610,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -10542,8 +10620,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -10626,8 +10707,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -10641,8 +10725,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply 25 characters through a synthetic source fixture; use 24 for the boundary control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -10651,7 +10735,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -10661,8 +10745,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -10745,8 +10832,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -10760,8 +10850,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply 17 characters through a synthetic source fixture; use 16 for the boundary control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -10770,7 +10860,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -10780,8 +10870,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -10864,8 +10957,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -10879,8 +10975,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply 41 characters through a synthetic source fixture; use 40 for the boundary control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -10889,7 +10985,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -10899,8 +10995,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -10983,8 +11082,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -10998,8 +11100,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply 11 characters through a synthetic source fixture; use 10 for the boundary control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -11008,7 +11110,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -11018,8 +11120,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -11102,8 +11207,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -11117,8 +11225,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply 11 characters through a synthetic source fixture; use 10 for the boundary control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -11127,7 +11235,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -11137,8 +11245,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -11221,8 +11332,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -11236,8 +11350,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply 61 characters through a synthetic source fixture; use 60 for the boundary control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -11246,7 +11360,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -11256,8 +11370,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -11340,8 +11457,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -11355,8 +11475,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply 61 characters through a synthetic source fixture; use 60 for the boundary control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -11365,7 +11485,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -11375,8 +11495,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -11459,8 +11582,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -11474,8 +11600,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply 41 characters through a synthetic source fixture; use 40 for the boundary control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -11484,7 +11610,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -11494,8 +11620,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -11578,8 +11707,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -11593,8 +11725,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply 12 characters through a synthetic source fixture; use 11 for the boundary control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -11603,7 +11735,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -11613,8 +11745,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -11697,8 +11832,11 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -11712,8 +11850,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#pw-doc-preflight-panel (open with #btn-pages-tab-preflight)",
         "host": "Document",
         "state": "Supply 11 characters through a synthetic source fixture; use 10 for the boundary control in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -11722,7 +11860,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -11732,8 +11870,11 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "cover-panel-inputs",
+          "cover-boundary-inputs",
+          "cover-preflight-inputs",
+          "workspace-roundtrip",
+          "browser-runtime-inputs"
         ]
       }
     },

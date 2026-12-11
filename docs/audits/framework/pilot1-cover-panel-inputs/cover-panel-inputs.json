@@ -1,0 +1,35 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "baseFixture": "workspace-roundtrip",
+  "sourceRecipes": ["cover-preflight-inputs", "cover-boundary-inputs"],
+  "browserSetup": "browser-runtime-inputs",
+  "route": "/#doc/pilot1-roundtrip-document",
+  "openPreflightControl": "#btn-pages-tab-preflight",
+  "locator": "#pw-doc-preflight-panel",
+  "theme": "light",
+  "applyOverrides": "Seed the Workspace library with the fixture items, change only the listed cover fields in the Document draft before the first navigation, open the route, then activate the Preflight tab.",
+  "controlBaseline": "The control panel shows no cover issue. Three unrelated baseline issues appear (missing figure asset, missing table Source line, revision top version); they are not part of any cover comparison.",
+  "families": {
+    "cover-fields": {
+      "rows": "X01-rule/{case}-panel",
+      "cases": ["title", "identifier", "version", "category", "issue-date", "review-date", "review-order", "classification", "owner", "approver"],
+      "recipe": "cover-preflight-inputs",
+      "compare": "The panel lists the case's message with its rule tag; the paired control panel does not."
+    },
+    "cover-length": {
+      "rows": "X01-rule/length-{case}-panel",
+      "cases": ["title", "subtitle", "id", "version", "category", "date", "next-review", "owner", "approver", "classification", "waiver-id", "waiver-expiry"],
+      "recipe": "cover-boundary-inputs",
+      "rule": "E01 §5.5.4",
+      "compare": "Value at the maximum shows no E01 §5.5.4 line; one character above it shows '<Field> is <n+1> characters; it fits <n>. Shorten it.'"
+    },
+    "cover-waiver": {
+      "rows": "X01-rule/{case}-panel",
+      "cases": ["waiver-id", "waiver-date", "waiver-expired"],
+      "recipe": "cover-boundary-inputs",
+      "rule": "E02 §5.3.5",
+      "compare": "The panel lists the waiver message for each listed value; the control with waiver enabled does not."
+    }
+  },
+  "capabilityCheck": "Chromium 156.0.8078.79 against the approved subject's build served from a loopback origin: all 10 cover-field cases (13 values), 12 length boundaries (maximum clean, maximum+1 flagged) and 5 waiver values showed the expected line with its rule tag in the panel, and no control showed it. Execution still re-observes this."
+}

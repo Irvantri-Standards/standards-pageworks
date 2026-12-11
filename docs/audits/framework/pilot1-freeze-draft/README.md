@@ -25,6 +25,8 @@ case bindings. The readiness record initially listed 303 rows with remaining fix
 [storage and import inputs](../pilot1-storage-import-inputs/README.md) reduce that count to 260.
 Draft keyboard, offline, download-helper and cover preflight contexts reduce it to 237.
 The cover length and waiver input batch reduces it to 222.
+The [cover Preflight panel inputs](../pilot1-cover-panel-inputs/cover-panel-inputs.json) bind 25 panel rows to the
+existing cover recipes, the route, locator and theme, reducing it to 197.
 
 The effective criterion and fixture pins for `exportFiles.test.ts` and `preflight.test.ts`
 now point to the approved subject. The readiness record preserves the historical line crosswalk.
