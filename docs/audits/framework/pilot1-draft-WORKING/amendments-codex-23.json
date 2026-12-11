@@ -1,0 +1,667 @@
+[
+  {
+    "rowId": "INV:src/utils/storage.ts/doc-identity:a",
+    "status": "applicable",
+    "rationale": "saveActiveFormalDraft in storage.ts:279–332 finds its library row by the payload docId. A same-code sibling is the relevant control for checking identity isolation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/deck-identity:a",
+    "status": "applicable",
+    "rationale": "savePresentationItem in storage.ts:335–373 finds its library row by the deck docId. Two same-code decks expose any erroneous code-based overwrite.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/prune:a",
+    "status": "applicable",
+    "rationale": "saveWorkspaceLibrary writes the surviving library and removes DRAFT_KEY when its docId is absent from that list. Verify both the removed key and the reloaded identities.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/corrupt:a",
+    "status": "applicable",
+    "rationale": "loadWorkspaceLibrary preserves the rejected string via backupCorruptValue and reports an explicit parsing alert. Compare exact synthetic corrupt bytes at the library backup key.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/quota:a",
+    "status": "applicable",
+    "rationale": "saveWorkspaceLibrary catches a localStorage write failure and reports it through the storage error handler. Verify the previously saved bytes and the user-facing error under a deliberately failed write.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/migration:a",
+    "status": "applicable",
+    "rationale": "loadWorkspaceLibrary and buildFormalDraftForItem use normalizeDocumentSections when restoring retained content. Check the renamed ToC and persistent identity in a legacy same-code fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/generateuniquecopycode-produces-non-colliding-copy-codes-l65:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:65 applies to the storage, import or export contract because the first available copy code adds the COPY suffix.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/generateuniquecopycode-produces-non-colliding-copy-codes-l66:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:66 applies to the storage, import or export contract because an occupied COPY identifier increments to COPY-2.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/generateuniquecopycode-produces-non-colliding-copy-codes-l70:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:70 applies to the storage, import or export contract because case-insensitive collisions and a previously copied base normalize before choosing COPY-3.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/saveactiveformaldraft-matches-strictly-by-docid-and-does-not-overwrite-sam-l97:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:97 applies to the storage, import or export contract because saving one same-code document preserves both library items.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/saveactiveformaldraft-matches-strictly-by-docid-and-does-not-overwrite-sam-l98:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:98 applies to the storage, import or export contract because the same-code Document sibling keeps its original title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/saveactiveformaldraft-matches-strictly-by-docid-and-does-not-overwrite-sam-l99:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:99 applies to the storage, import or export contract because the selected document copy alone receives the updated title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/savepresentationitem-matches-strictly-by-docid-and-does-not-overwrite-same-l120:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:120 applies to the storage, import or export contract because saving one same-code deck preserves both library items.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/savepresentationitem-matches-strictly-by-docid-and-does-not-overwrite-same-l121:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:121 applies to the storage, import or export contract because the same-code Deck sibling keeps its original title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/savepresentationitem-matches-strictly-by-docid-and-does-not-overwrite-same-l125:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:125 applies to the storage, import or export contract because the matching saved Deck alone receives the copied title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/saveworkspacelibrary-clears-draft-key-when-the-active-formal-document-is-d-l146:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:146 applies to the storage, import or export contract because the currently edited Document initially has a persisted draft key.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/saveworkspacelibrary-clears-draft-key-when-the-active-formal-document-is-d-l150:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:150 applies to the storage, import or export contract because deleting that active Document removes its draft key.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/saveworkspacelibrary-clears-draft-key-when-the-active-formal-document-is-d-l154:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:154 applies to the storage, import or export contract because the subsequent reload retains only one library record.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/saveworkspacelibrary-clears-draft-key-when-the-active-formal-document-is-d-l155:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:155 applies to the storage, import or export contract because the surviving reloaded identity is doc-a rather than the deleted document.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/parseimportedfilesdetailed-rejects-malformed-json-and-unsupported-files-cl-l176:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:176 applies to the storage, import or export contract because malformed, unrecognized and unsupported inputs add no accepted records.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/parseimportedfilesdetailed-rejects-malformed-json-and-unsupported-files-cl-l177:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:177 applies to the storage, import or export contract because each of the three rejected synthetic files contributes its own error.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/parseimportedfilesdetailed-rejects-malformed-json-and-unsupported-files-cl-l178:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:178 applies to the storage, import or export contract because malformed JSON is labeled as an invalid JSON parse.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/parseimportedfilesdetailed-rejects-malformed-json-and-unsupported-files-cl-l179:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:179 applies to the storage, import or export contract because a parsed but unrecognized Pageworks object receives a separate shape error.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/parseimportedfilesdetailed-rejects-malformed-json-and-unsupported-files-cl-l180:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:180 applies to the storage, import or export contract because an unsupported file type receives an explicit format error.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/saveworkspacelibrary-surfaces-quotaexceedederror-via-storage-error-handler-l205:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:205 applies to the storage, import or export contract because a failed local write exposes actionable browser storage guidance.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/saveworkspacelibrary-surfaces-quotaexceedederror-via-storage-error-handler-l206:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:206 applies to the storage, import or export contract because the failed write calls the registered handler exactly once.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/saveworkspacelibrary-surfaces-quotaexceedederror-via-storage-error-handler-l208:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:208 applies to the storage, import or export contract because clearing the recorded write error resets the last error state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/saveactiveformaldraft-and-savepresentationitem-preserve-updatedat-when-tou-l228:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:228 applies to the storage, import or export contract because reopening a Document with touchUpdatedAt disabled preserves its saved timestamp.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/saveactiveformaldraft-and-savepresentationitem-preserve-updatedat-when-tou-l231:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:231 applies to the storage, import or export contract because reopening a Deck with touchUpdatedAt disabled preserves its saved timestamp.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/loadworkspacelibrary-preserves-corrupt-library-json-under-backup-key-and-r-l242:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:242 applies to the storage, import or export contract because corrupt workspace JSON yields an empty safe read result.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/loadworkspacelibrary-preserves-corrupt-library-json-under-backup-key-and-r-l243:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:243 applies to the storage, import or export contract because the exact corrupt library byte string is preserved under the library backup key.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/loadworkspacelibrary-preserves-corrupt-library-json-under-backup-key-and-r-l244:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:244 applies to the storage, import or export contract because corrupt library recovery reports a parsing alert.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/checklocalstoragebudgetforchars-rejects-payloads-exceeding-remaining-brows-l252:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:252 applies to the storage, import or export contract because a small storage allocation within remaining capacity is allowed.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/checklocalstoragebudgetforchars-rejects-payloads-exceeding-remaining-brows-l255:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:255 applies to the storage, import or export contract because an allocation exceeding the storage estimate is rejected.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/checklocalstoragebudgetforchars-rejects-payloads-exceeding-remaining-brows-l256:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:256 applies to the storage, import or export contract because the over-budget result explains the local storage limit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/formattimestamp-formats-timestamps-in-iso-8601-yyyy-mm-dd-hh-mm-with-year--l262:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:262 applies to the storage, import or export contract because a valid timestamp formats into the expected year-month-day and time shape.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/formattimestamp-formats-timestamps-in-iso-8601-yyyy-mm-dd-hh-mm-with-year--l263:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:263 applies to the storage, import or export contract because the empty timestamp uses the visible em-dash fallback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/formattimestamp-formats-timestamps-in-iso-8601-yyyy-mm-dd-hh-mm-with-year--l264:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:264 applies to the storage, import or export contract because an invalid timestamp uses the same fallback without presenting False date data.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l296:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:296 applies to the storage, import or export contract because a restored library item retains its Formal Document mode during legacy migration.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l297:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:297 applies to the storage, import or export contract because a saved library item's automatic Contents label is normalized to Table of Contents.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l301:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:301 applies to the storage, import or export contract because the separately restored active draft retains Formal Document mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l302:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:302 applies to the storage, import or export contract because the separately restored active draft also normalizes its Contents label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l316:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:316 applies to the storage, import or export contract because both recognized legacy JSON shapes import without an error.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l317:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:317 applies to the storage, import or export contract because the importer returns both supplied legacy records.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l319:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:319 applies to the storage, import or export contract because each imported legacy record keeps Formal Document semantics.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l320:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at storage.test.ts:320 applies to the storage, import or export contract because each imported document's ToC section receives its canonical label.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/contract-workspace-assets-key:a",
+    "status": "applicable",
+    "rationale": "WORKSPACE_ASSETS_KEY is the dedicated serialized Workspace figure store used by loadWorkspaceAssets and saveWorkspaceAssets. It is separate from the individual formal draft keys.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/contract-corrupt-draft-backup-key:a",
+    "status": "applicable",
+    "rationale": "CORRUPT_DRAFT_BACKUP_KEY is the fallback destination for an unparsable active Document draft. The source bytes belong to that key before stale DRAFT_KEY cleanup.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/contract-corrupt-assets-backup-key:a",
+    "status": "applicable",
+    "rationale": "loadWorkspaceAssets backs up a rejected stored asset-map JSON string at CORRUPT_ASSETS_BACKUP_KEY and reports the recovery path.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/contract-local-storage-quota-chars:a",
+    "status": "applicable",
+    "rationale": "The exported character cutoff drives getLocalStorageBudget and checkLocalStorageBudgetForChars. Verify around the app estimate while treating the actual browser quota as a separate observation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/contract-reportstoragealert:a",
+    "status": "applicable",
+    "rationale": "reportStorageAlert both retains the actionable message and dispatches it to the registered App handler. Exercise delivery and the last-error buffer.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/contract-getlocalstoragebudget:a",
+    "status": "applicable",
+    "rationale": "getLocalStorageBudget totals lengths of each accessible key and value and clamps remainingChars to zero. Verify summed lengths and the resulting boundary under a synthetic store.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/contract-loadworkspaceassets:a",
+    "status": "applicable",
+    "rationale": "The reader returns a sanitized map for valid data, empty fallback for absent data and an alert plus backup for corrupt JSON. Use paired saved inputs across those branches.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/contract-saveworkspaceassets:a",
+    "status": "applicable",
+    "rationale": "The writer sanitizes the map, serializes nonempty data to WORKSPACE_ASSETS_KEY, removes the key for an empty clean map and reports a storage write failure.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceDefaults.ts/contract-generateuniquecopycode:a",
+    "status": "applicable",
+    "rationale": "generateUniqueCopyCode strips old copy suffixes and walks a case-insensitive set to generate a fresh Identifier.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceDefaults.ts/contract-formattimestamp:a",
+    "status": "applicable",
+    "rationale": "formatTimestamp supports the Workspace display format with a year and the absent/invalid em-dash fallback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceDefaults.ts/contract-createdefaultformalsections:a",
+    "status": "applicable",
+    "rationale": "createDefaultFormalSections returns the initial front, chapter and back section identities that power the formal outline and export order.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceDefaults.ts/contract-createdefaultcover:a",
+    "status": "applicable",
+    "rationale": "createDefaultCover sets the initial Cover fields and merges supplied metadata overrides.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceDefaults.ts/contract-createdefaultdistributionrows:a",
+    "status": "applicable",
+    "rationale": "createDefaultDistributionRows makes fresh recipient rows used by the new draft and when importing without saved rows.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceDefaults.ts/contract-createdefaultrevisionrows:a",
+    "status": "applicable",
+    "rationale": "createDefaultRevisionRows makes fresh seeded revision rows and supports a first editable History table.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceDefaults.ts/contract-createsampleformaldocument:a",
+    "status": "applicable",
+    "rationale": "createSampleFormalDocument initializes the declared sample title, stable identity, mode and sample sections used by Workspace starter samples.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceDefaults.ts/contract-createsamplepresentation:a",
+    "status": "applicable",
+    "rationale": "createSamplePresentation supplies the declared deck metadata and ordered presentation slide layouts in the Workspace starter sample.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceDefaults.ts/contract-buildnewpresentationdraft:a",
+    "status": "applicable",
+    "rationale": "buildNewPresentationDraft carries the provided folio ID into the draft and sets an active first slide and initial ordered default slides.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceDefaults.ts/contract-buildformaldraftforitem:a",
+    "status": "applicable",
+    "rationale": "buildFormalDraftForItem prefers the library identity and normalizes legacy persisted content; the no-draft branch makes a fresh initialized Document.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/re-export-buildnewworkspaceitem:a",
+    "status": "applicable",
+    "rationale": "storage.ts exposes buildNewWorkspaceItem from workspaceDefaults.ts. Compare the public alias and original export identity and signature, since both import paths remain in the codebase.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/re-export-cloneworkspaceitem:a",
+    "status": "applicable",
+    "rationale": "storage.ts exposes cloneWorkspaceItem from workspaceDefaults.ts. Compare the public alias and original export identity and signature, since both import paths remain in the codebase.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/re-export-createdefaultcover:a",
+    "status": "applicable",
+    "rationale": "storage.ts exposes createDefaultCover from workspaceDefaults.ts. Compare the public alias and original export identity and signature, since both import paths remain in the codebase.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/re-export-createdefaultdistributionrows:a",
+    "status": "applicable",
+    "rationale": "storage.ts exposes createDefaultDistributionRows from workspaceDefaults.ts. Compare the public alias and original export identity and signature, since both import paths remain in the codebase.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/re-export-createdefaultformalsections:a",
+    "status": "applicable",
+    "rationale": "storage.ts exposes createDefaultFormalSections from workspaceDefaults.ts. Compare the public alias and original export identity and signature, since both import paths remain in the codebase.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/re-export-createdefaultrevisionrows:a",
+    "status": "applicable",
+    "rationale": "storage.ts exposes createDefaultRevisionRows from workspaceDefaults.ts. Compare the public alias and original export identity and signature, since both import paths remain in the codebase.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/dormant-palette-mru-key:a",
+    "status": "applicable",
+    "rationale": "PALETTE_MRU_KEY is a dedicated key retained by the unmounted CommandPaletteDialog source. Its storage contract applies to source inventory even while the runtime has no palette mount.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/dormant-getpalettemru:a",
+    "status": "applicable",
+    "rationale": "getPaletteMru reads the retained command array in order and returns an empty fallback for non-array, missing or broken storage. This is a reachable direct utility case; the palette mount remains a separate question.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/storage.ts/dormant-recordpalettemru:a",
+    "status": "applicable",
+    "rationale": "recordPaletteMru inserts the recent ID, removes its duplicate and caps the saved list at eight. The direct utility contract applies even with the retained palette unmounted.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/thememode:a",
+    "status": "applicable",
+    "rationale": "The subject-local ThemeMode contract applies because the theme helper persists that union, while System resolves in the theme runtime.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/authoringmode:a",
+    "status": "applicable",
+    "rationale": "The subject-local AuthoringMode contract applies because the format discriminator routes persisted records to the correct editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/documentstatus:a",
+    "status": "applicable",
+    "rationale": "The subject-local DocumentStatus contract applies because the six strings form the local lifecycle type used by metadata and badges; controlled-item class mapping is a separate criterion.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/sectiongroup:a",
+    "status": "applicable",
+    "rationale": "The subject-local SectionGroup contract applies because front, chapters and back are used to group the outline and frame sections.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/sectiontype:a",
+    "status": "applicable",
+    "rationale": "The subject-local SectionType contract applies because the section discriminator selects structured data editors or the prose canvas.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/preflightissue:a",
+    "status": "applicable",
+    "rationale": "The subject-local PreflightIssue contract applies because message, standard, optional field/line links and fix metadata bind validator output to its live UI target.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/documentsection:a",
+    "status": "applicable",
+    "rationale": "The subject-local DocumentSection contract applies because stable id, type, group and body support outline navigation, mutation and export.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/documentcover:a",
+    "status": "applicable",
+    "rationale": "The subject-local DocumentCover contract applies because structured fields and optional waiver metadata feed Cover editing and preflight.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/distributionrow:a",
+    "status": "applicable",
+    "rationale": "The subject-local DistributionRow contract applies because name, role and organization travel through the recipient editor and printed table.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/revisionrow:a",
+    "status": "applicable",
+    "rationale": "The subject-local RevisionRow contract applies because version, date, type, change summary and approver are persisted and rendered as distinct fields.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/contentssettings:a",
+    "status": "applicable",
+    "rationale": "The subject-local ContentsSettings contract applies because the depth and three inclusion decisions govern generated Contents and lists.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/backpagesettings:a",
+    "status": "applicable",
+    "rationale": "The subject-local BackpageSettings contract applies because the saved Notice, inclusion and colophon settings have distinct output effects.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/figureassetmap:a",
+    "status": "applicable",
+    "rationale": "The subject-local FigureAssetMap contract applies because the workspace and draft exporters use a map from stable figure IDs to encoded values.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/formaldocumentdraft:a",
+    "status": "applicable",
+    "rationale": "The subject-local FormalDocumentDraft contract applies because docId and the structured draft fields allow active storage and per-folio recovery.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/slidelayoutkind:a",
+    "status": "applicable",
+    "rationale": "The subject-local SlideLayoutKind contract applies because seven exact layout literals dispatch the shared Deck renderer and menu.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/slideitem:a",
+    "status": "applicable",
+    "rationale": "The subject-local SlideItem contract applies because the stable slide ID, layout, title, body and notes are used across the Deck canvas and output.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/presentationdraft:a",
+    "status": "applicable",
+    "rationale": "The subject-local PresentationDraft contract applies because docId, metadata and ordered slides form the Deck persistence and print payload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/workspaceitem:a",
+    "status": "applicable",
+    "rationale": "The subject-local WorkspaceItem contract applies because the saved library can carry a formal or presentation payload under its format mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/types/pageworks.ts/confirmdialogconfig:a",
+    "status": "applicable",
+    "rationale": "The subject-local ConfirmDialogConfig contract applies because the app's shared confirmation path binds visible copy and its configured callback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "C01-storage/quota-notice:a",
+    "status": "applicable",
+    "rationale": "App.tsx registers a storage error handler and renders an alert with Dismiss. Verify the message and retained persisted bytes with a controlled failing write. A later successful write may clear the alert, so isolate explicit dismissal in its fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "C01-storage/reload-document:a",
+    "status": "applicable",
+    "rationale": "The Document route reloads by persisted folio identity, and saveActiveFormalDraft uses docId. Exercise a same-code control folio and compare both records after reload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "C01-storage/reload-deck:a",
+    "status": "applicable",
+    "rationale": "The Deck route restores the selected docId and its presentation payload. Use a same-code sibling and inspect both stored records after the edit and reload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  }
+]

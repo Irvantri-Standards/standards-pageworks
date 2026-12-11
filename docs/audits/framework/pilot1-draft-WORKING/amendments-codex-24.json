@@ -1,0 +1,527 @@
+[
+  {
+    "rowId": "INV:src/utils/workspaceImport.ts/wrapped:a",
+    "status": "applicable",
+    "rationale": "parseImportedFilesDetailed supports a bundle with items and optional workspaceAssets. Check both authored formats and retained content for a bundle containing one Document and one Deck.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceImport.ts/raw-doc:a",
+    "status": "applicable",
+    "rationale": "The raw FormalDocumentDraft branch checks the saved shape, keeps its docId where available, normalizes section names and preserves recognized draft data.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceImport.ts/raw-deck:a",
+    "status": "applicable",
+    "rationale": "The raw PresentationDraft branch keeps the Deck payload and ordered slides and restores or defaults the active slide ID. Verify it reaches the Deck editor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceImport.ts/wrapped-item:a",
+    "status": "applicable",
+    "rationale": "normalizeImportedWorkspaceItem accepts a single wrapped WorkspaceItem as a distinct recognized JSON form. Verify the format discriminator and the matching payload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceImport.ts/markdown:a",
+    "status": "applicable",
+    "rationale": "The Markdown import branch uses a first H1 for the title and places normalized Markdown and extracted local assets in the prose chapter. Compare stored chapter text with the valid fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceImport.ts/text:a",
+    "status": "applicable",
+    "rationale": "The TXT branch shares the plain-text/Markdown intake path. A title-free plain-text input exercises filename title fallback while retaining the prose.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceImport.ts/html:a",
+    "status": "applicable",
+    "rationale": "The HTML branch uses DOMParser and an H1 or title for metadata plus extracted body text. Exercise a benign fixture and compare extracted semantics, rather than expecting markup round-trip.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceImport.ts/mixed:a",
+    "status": "applicable",
+    "rationale": "parseImportedFilesDetailed accumulates valid imported items and separate parse or format errors. Use one valid synthetic folio plus malformed and unsupported inputs to check that classification independently.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "C02-import/html-host:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome passes HTML files to the browser's DOMParser-backed importer. Use one benign HTML file and verify the visible Document containing extracted text and title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/sanitizefilenamepart-produces-safe-cross-platform-filename-stems-l27:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:27 applies to the storage, import or export contract because the known Identifier becomes a normalized lowercase filename stem.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/sanitizefilenamepart-produces-safe-cross-platform-filename-stems-l28:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:28 applies to the storage, import or export contract because path punctuation and spaces in an Identifier are normalized for a cross-platform filename.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/sanitizefilenamepart-produces-safe-cross-platform-filename-stems-l29:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:29 applies to the storage, import or export contract because a whitespace-only filename input uses the supplied fallback.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/getprintablesections-filters-out-sections-disabled-via-draft-backpage-flag-l39:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:39 applies to the storage, import or export contract because the two excluded section flags reduce the printable set by two.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/getprintablesections-filters-out-sections-disabled-via-draft-backpage-flag-l40:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:40 applies to the storage, import or export contract because a disabled Distribution List is omitted from the printable section set.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/getprintablesections-filters-out-sections-disabled-via-draft-backpage-flag-l41:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:41 applies to the storage, import or export contract because a disabled Back Page is omitted from the printable section set.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l56:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:56 applies to the storage, import or export contract because the Markdown export starts with the saved title as its heading.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l57:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:57 applies to the storage, import or export contract because the Markdown Cover metadata table carries the matching controlled Identifier.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l58:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:58 applies to the storage, import or export contract because the Markdown metadata uses the original Issue date.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l59:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:59 applies to the storage, import or export contract because the Markdown metadata preserves the distinct Next review date.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l60:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:60 applies to the storage, import or export contract because the Markdown Revision History emits the expected five column headers.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l61:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:61 applies to the storage, import or export contract because the exported chapter heading keeps its saved number and title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l62:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:62 applies to the storage, import or export contract because the excluded Distribution List is absent from Markdown.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/getdynamicpagecss-returns-exact-page-size-rules-for-a4-press-a4-and-16-9-d-l66:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:66 applies to the storage, import or export contract because the document print variant emits the exact digital A4 @page rule.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/getdynamicpagecss-returns-exact-page-size-rules-for-a4-press-a4-and-16-9-d-l67:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:67 applies to the storage, import or export contract because the Press print variant emits the configured 230×317 mm proof sheet rule.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/getdynamicpagecss-returns-exact-page-size-rules-for-a4-press-a4-and-16-9-d-l68:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:68 applies to the storage, import or export contract because the Deck variant emits the configured 960×540 CSS px widescreen rule.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l79:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:79 applies to the storage, import or export contract because a single raw exported Deck produces one accepted item.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l80:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:80 applies to the storage, import or export contract because the recognized raw Deck retains its 16:9 Presentation format.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l81:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:81 applies to the storage, import or export contract because the raw Deck retains its saved DCK-004 Identifier.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l82:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:82 applies to the storage, import or export contract because the Deck title survives JSON reimport.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l83:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:83 applies to the storage, import or export contract because the Deck status survives JSON reimport.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l84:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:84 applies to the storage, import or export contract because the imported Deck has an actual presentation payload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l85:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:85 applies to the storage, import or export contract because the round-trip keeps the saved number of slides.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l86:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:86 applies to the storage, import or export contract because the recognized Deck does not acquire a Formal Document draft payload.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l97:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:97 applies to the storage, import or export contract because a single raw Document produces one accepted item.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l98:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:98 applies to the storage, import or export contract because the recognized raw Document keeps Formal Document mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l99:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:99 applies to the storage, import or export contract because the raw Document keeps the Cover Identifier.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l100:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:100 applies to the storage, import or export contract because the raw Document import retains the number of authored sections.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l111:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:111 applies to the storage, import or export contract because the mixed-format workspace bundle yields two items.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l112:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:112 applies to the storage, import or export contract because the bundle preserves Formal Document type for its first item.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l113:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:113 applies to the storage, import or export contract because the bundle preserves 16:9 Presentation type for its second item.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l114:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:114 applies to the storage, import or export contract because the Deck's slide data survives inside the mixed-format bundle.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/finishpdfbytes-injects-iso-32000-1-title-author-language-and-clickable-boo-l135:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:135 applies to the storage, import or export contract because the integrated finishing path persists a title built from the fixture's document Identifier and title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/finishpdfbytes-injects-iso-32000-1-title-author-language-and-clickable-boo-l136:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:136 applies to the storage, import or export contract because the integrated PDF finishing path persists the supplied author.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/finishpdfbytes-injects-iso-32000-1-title-author-language-and-clickable-boo-l137:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:137 applies to the storage, import or export contract because the integrated PDF's subject contains the requested controlled version information.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/finishpdfbytes-injects-iso-32000-1-title-author-language-and-clickable-boo-l138:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:138 applies to the storage, import or export contract because the integrated file records the default Pageworks Creator.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/finishpdfbytes-injects-iso-32000-1-title-author-language-and-clickable-boo-l139:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:139 applies to the storage, import or export contract because the integrated finished PDF includes a Catalog Language entry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/finishpdfbytes-injects-iso-32000-1-title-author-language-and-clickable-boo-l140:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:140 applies to the storage, import or export contract because the integrated finished PDF includes requested Outlines.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l225:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:225 applies to the storage, import or export contract because triggering Press print installs its dedicated root print class.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l227:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:227 applies to the storage, import or export contract because the dynamic page stylesheet exists before the queued print call.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l228:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:228 applies to the storage, import or export contract because the injected stylesheet uses the Press proof dimensions.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l229:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:229 applies to the storage, import or export contract because window.print has not run before the animation-frame setup.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l237:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:237 applies to the storage, import or export contract because flushing both animation frames opens the print dialog once.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l238:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:238 applies to the storage, import or export contract because the print class lifecycle does not use the timeout-based cleanup in this fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l240:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:240 applies to the storage, import or export contract because the Press class survives while Print Preview remains open.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l241:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:241 applies to the storage, import or export contract because the dynamic page stylesheet survives while Print Preview remains open.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l248:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:248 applies to the storage, import or export contract because afterprint clears the Press variant class.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l249:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:249 applies to the storage, import or export contract because afterprint removes the dynamic page stylesheet.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l250:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:250 applies to the storage, import or export contract because afterprint unregisters the print completion listeners.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l251:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:251 applies to the storage, import or export contract because afterprint unregisters the media-query listener as well.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l279:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:279 applies to the storage, import or export contract because the pinned JSON export fixture retains both used and preuploaded unreferenced assets.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l287:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:287 applies to the storage, import or export contract because the pinned JSON round-trip restores the original encoded asset values.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l301:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:301 applies to the storage, import or export contract because the Markdown figure uses a readable reference-style link.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l302:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:302 applies to the storage, import or export contract because the figure bytes live in a named CommonMark reference definition rather than inline prose.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l303:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:303 applies to the storage, import or export contract because the Markdown export omits the unreferenced asset from its Figure definitions.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l310:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:310 applies to the storage, import or export contract because an imported Markdown figure document has an editable chapter.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l311:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:311 applies to the storage, import or export contract because the reimported prose points to its figure asset identifier.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l312:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:312 applies to the storage, import or export contract because the reimported prose does not embed the raw Figure data URI.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l313:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at exportFiles.test.ts:313 applies to the storage, import or export contract because the normalized asset map retains the reimported figure bytes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:tests/fixtures/sample-workspace.pageworks.json/pinned-input:a",
+    "status": "applicable",
+    "rationale": "This checked-in sample supplies metadata without items, sections or slides. It is a reachable negative importer fixture for shape recognition; a valid bundle must carry actual payloads.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.ts/contract-downloadblobfile:a",
+    "status": "applicable",
+    "rationale": "downloadBlobFile creates an object URL, assigns the caller's filename to a temporary anchor and schedules revocation after the click. Check both download and cleanup.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.ts/contract-downloadjsonfile:a",
+    "status": "applicable",
+    "rationale": "downloadJsonFile encodes the provided value into UTF-8 JSON and forwards the caller filename. Read the downloaded payload and compare with the original object.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/exportFiles.ts/contract-downloadtextfile:a",
+    "status": "applicable",
+    "rationale": "downloadTextFile encodes the supplied text with the selected MIME type and forwards the filename. Verify the content and filename through the public download path.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "C02-import/json-round-trip:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome exports an items bundle with a shared asset map when present and imports via normalizeImportedWorkspaceItem plus asset migration. Compare distinct format, identity, content and referenced asset resolution on a fresh synthetic workspace.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "C02-import/mixed-notice:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome adds successful imports and uses the first per-file error in a mixed-success notice. Use one accepted synthetic file and one rejected file to verify both outcomes are individually visible.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  },
+  {
+    "rowId": "C02-import/markdown-body:a",
+    "status": "applicable",
+    "rationale": "parseImportedFilesDetailed derives the title from the Markdown H1 and uses extractInlineFiguresFromMarkdown for compact asset references. Compare both the visible imported body and the referenced bytes after persistence.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:34:17Z"
+  }
+]
