@@ -292,7 +292,7 @@ context and authority work. Validate this package in draft mode.
   },
   "roles": {
     "inspector": {
-      "principalId": "codex-pageworks-200-inspector",
+      "principalId": "claude-pageworks-200-inspector",
       "authorityRef": {
         "kind": "artifact",
         "namespace": "standards-pageworks/pilot1",
@@ -313,7 +313,7 @@ context and authority work. Validate this package in draft mode.
       ]
     },
     "reviewer": {
-      "principalId": "claude-pageworks-200-reviewer",
+      "principalId": "owner-pageworks-200-reviewer",
       "authorityRef": {
         "kind": "artifact",
         "namespace": "standards-pageworks/pilot1",

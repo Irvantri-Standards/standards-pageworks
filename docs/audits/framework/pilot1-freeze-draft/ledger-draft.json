@@ -286,7 +286,7 @@
   },
   "roles": {
     "inspector": {
-      "principalId": "codex-pageworks-200-inspector",
+      "principalId": "claude-pageworks-200-inspector",
       "authorityRef": {
         "kind": "artifact",
         "namespace": "standards-pageworks/pilot1",
@@ -307,7 +307,7 @@
       ]
     },
     "reviewer": {
-      "principalId": "claude-pageworks-200-reviewer",
+      "principalId": "owner-pageworks-200-reviewer",
       "authorityRef": {
         "kind": "artifact",
         "namespace": "standards-pageworks/pilot1",
@@ -36531,6 +36531,6 @@
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "plan-draft.md",
-    "sha256": "a7c22ee7271dddf76d2d643537d866f952822eb21d56c40a0cbb8fcd7194e782"
+    "sha256": "e7a234e327b9891a863c54e0baa06e319d05a80fa922f835190db2893c12f5b8"
   }
 }
