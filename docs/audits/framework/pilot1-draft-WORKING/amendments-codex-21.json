@@ -1,0 +1,65 @@
+[
+  {
+    "rowId": "X03-deck/geometry:a",
+    "status": "applicable",
+    "rationale": "E04 §5.2.1 applies to the rendered Deck export. getDynamicPageCss('deck') requests 960×540 CSS px, the application's 16:9 print scale, so inspect actual PDF page dimensions and the widescreen ratio.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X03-deck/order:a",
+    "status": "applicable",
+    "rationale": "PresentationPrintRoot maps the saved slide array in order into SlideSheetFrame pages. The E04 deck fixture needs actual PDF page order and check against distinct slide titles; E04 §5.2.1 governs page shape, while order is a Pageworks output contract.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X03-deck/isolation:a",
+    "status": "applicable",
+    "rationale": "AGENTS.md §3 applies to PresentationPrintRoot as a direct child of .pw-print-shell. Confirm the deck variant excludes editor controls from output and prints only expected slide content.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationExportPanel.tsx/print-again-l129c11-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationExportPanel.tsx:129 because Print again calls the Deck print path from the confirmation state.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationExportPanel.tsx/preflight-l162c15-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationExportPanel.tsx:162 because the Preflight action returns to the Deck's check panel.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationExportPanel.tsx/fix-l180c17-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationExportPanel.tsx:180 because Fix passes the slide ID to the Deck navigation callback from an issue row.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationExportPanel.tsx/btn-print-deck-pdf-l203c9-deck-btn-print-deck-pdf:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationExportPanel.tsx:203 because the enabled Deck Print button invokes the Deck variant after preflight clears.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationExportPanel.tsx/btn-finish-deck-pdf-l228c9-deck-btn-finish-deck-pdf:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationExportPanel.tsx:228 because Choose saved PDF opens the Deck-specific file picker once no export checks remain.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/components/PresentationExportPanel.tsx/btn-export-deck-json-l244c9-deck-btn-export-deck-json:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies at PresentationExportPanel.tsx:244 because Export deck as JSON saves the editable Deck payload separately from print.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  }
+]

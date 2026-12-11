@@ -1,0 +1,1283 @@
+[
+  {
+    "rowId": "X01-rule/cover-fit-title-engine:a",
+    "status": "applicable",
+    "rationale": "addCoverOverflowIssues handles the paired condition where the measured title/subtitle stack exceeds its Cover box. Assert the diagnostic is bound to cov-title and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/cover-fit-title-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-title when the measured title/subtitle stack exceeds its Cover box. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/cover-fit-panel-engine:a",
+    "status": "applicable",
+    "rationale": "addCoverOverflowIssues handles the paired condition where the measured metadata panel overlaps the title region. Assert the diagnostic is bound to cov-owner and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/cover-fit-panel-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-owner when the measured metadata panel overlaps the title region. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/page-overflow-engine:a",
+    "status": "applicable",
+    "rationale": "addPageOverflowIssues handles the paired condition where a particular expanded page remains taller than the available A4 body. Assert the diagnostic is bound to that page's owning section and prose line when available and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/page-overflow-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for that page's owning section and prose line when available when a particular expanded page remains taller than the available A4 body. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/title-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where the saved Cover title is blank after trimming. Assert the diagnostic is bound to cov-title and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/title-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-title when the saved Cover title is blank after trimming. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/identifier-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where the Cover identifier is blank after trimming. Assert the diagnostic is bound to cov-id and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/identifier-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-id when the Cover identifier is blank after trimming. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/version-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where the saved version is missing, outside vMAJOR.MINOR.ERRATA or v0.0.0. Assert the diagnostic is bound to cov-version and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/version-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-version when the saved version is missing, outside vMAJOR.MINOR.ERRATA or v0.0.0. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/status-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where the saved status falls outside Pageworks' permitted lifecycle vocabulary. Assert the diagnostic is bound to cov-status-trigger and compare a valid control. The six values are the Pageworks vocabulary. C02 §5.4.1 assigns statuses by controlled class, so reconcile the class before freezing the citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/status-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-status-trigger when the saved status falls outside Pageworks' permitted lifecycle vocabulary. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair. The six values are the Pageworks vocabulary. C02 §5.4.1 assigns statuses by controlled class, so reconcile the class before freezing the citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/approved-version-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where an Approved folio carries a valid-shaped v0.x.y prerelease version. Assert the diagnostic is bound to cov-version and compare a valid control. Treat the Approved/version combination as a Pageworks guard. Reconcile its C02 citation against E02 version requirements before freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/approved-version-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-version when an Approved folio carries a valid-shaped v0.x.y prerelease version. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair. Treat the Approved/version combination as a Pageworks guard. Reconcile its C02 citation against E02 version requirements before freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/category-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where Cover Category is blank. Assert the diagnostic is bound to cov-category and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/category-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-category when Cover Category is blank. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/issue-date-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where Issue date is missing or an invalid calendar date. Assert the diagnostic is bound to cov-date and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/issue-date-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-date when Issue date is missing or an invalid calendar date. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/review-date-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where a nonempty Next review date is not valid ISO calendar notation. Assert the diagnostic is bound to cov-next-review and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/review-date-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-next-review when a nonempty Next review date is not valid ISO calendar notation. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/review-order-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where both dates are valid but Next review precedes Issue date. Assert the diagnostic is bound to cov-next-review and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/review-order-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-next-review when both dates are valid but Next review precedes Issue date. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/classification-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where Cover Classification is blank. Assert the diagnostic is bound to cov-classification and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/classification-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-classification when Cover Classification is blank. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/owner-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where Owner metadata is blank. Assert the diagnostic is bound to cov-owner and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/owner-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-owner when Owner metadata is blank. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/approver-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where Approver metadata is blank. Assert the diagnostic is bound to cov-approver and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/approver-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-approver when Approver metadata is blank. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/empty-chapter-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where no prose section contains text for the export readiness guard. Assert the diagnostic is bound to the Cover check group and compare a valid control. The implemented guard accepts any nonempty prose section. Reconcile the wording about a chapter and the E01 metadata citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/empty-chapter-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the Cover check group when no prose section contains text for the export readiness guard. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair. The implemented guard accepts any nonempty prose section. Reconcile the wording about a chapter and the E01 metadata citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/recipient-field-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where a PDF-included Distribution List row lacks name, role or organization. Assert the diagnostic is bound to the Distribution List check group and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/recipient-field-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the Distribution List check group when a PDF-included Distribution List row lacks name, role or organization. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/missing-revision-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where included Revision History has zero rows. Assert the diagnostic is bound to the Revision History check group and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/missing-revision-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the Revision History check group when included Revision History has zero rows. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/revision-field-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where an included revision row omits one of the five required values. Assert the diagnostic is bound to the affected Revision History row and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/revision-field-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the affected Revision History row when an included revision row omits one of the five required values. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/revision-version-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where a complete revision row carries an invalid version. Assert the diagnostic is bound to the affected Revision History row and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/revision-version-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the affected Revision History row when a complete revision row carries an invalid version. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/revision-top-version-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where the first complete revision row version differs from the Cover version. Assert the diagnostic is bound to the first Revision History row and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/revision-top-version-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the first Revision History row when the first complete revision row version differs from the Cover version. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/revision-date-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where a complete revision row contains an impossible calendar date. Assert the diagnostic is bound to the affected Revision History row and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/revision-date-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the affected Revision History row when a complete revision row contains an impossible calendar date. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/revision-type-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where a complete revision row uses a type outside Major, Minor, Errata and Pre-Release. Assert the diagnostic is bound to the affected Revision History row and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/revision-type-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the affected Revision History row when a complete revision row uses a type outside Major, Minor, Errata and Pre-Release. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/table-source-engine:a",
+    "status": "applicable",
+    "rationale": "finalizeTableCheck handles the paired condition where a captioned table is missing an immediately following Source or Note. Assert the diagnostic is bound to the table-end line and insert-table-source fix and compare a valid control. The runtime emits E05 §5.5 for this case; reconcile the catalog's E05 §5.4.6 citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/table-source-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the table-end line and insert-table-source fix when a captioned table is missing an immediately following Source or Note. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair. The runtime emits E05 §5.5 for this case; reconcile the catalog's E05 §5.4.6 citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/table-portrait-engine:a",
+    "status": "applicable",
+    "rationale": "finalizeTableCheck handles the paired condition where a parsed portrait table exceeds the 170 mm text block. Assert the diagnostic is bound to the portrait table's first line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/table-portrait-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the portrait table's first line when a parsed portrait table exceeds the 170 mm text block. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/table-landscape-engine:a",
+    "status": "applicable",
+    "rationale": "finalizeTableCheck handles the paired condition where a parsed landscape table exceeds its rotated region even with landscape selected. Assert the diagnostic is bound to the landscape table's first line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/table-landscape-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the landscape table's first line when a parsed landscape table exceeds its rotated region even with landscape selected. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/chapter-h1-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where an unfenced H1 appears inside a chapter or appendix. Assert the diagnostic is bound to the offending heading and demote-h1 fix and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/chapter-h1-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the offending heading and demote-h1 fix when an unfenced H1 appears inside a chapter or appendix. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/summary-position-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where a SUMMARY callout appears in prose outside Opening. Assert the diagnostic is bound to the callout's source line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/summary-position-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the callout's source line when a SUMMARY callout appears in prose outside Opening. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/table-empty-header-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where a Markdown header cell before the delimiter is empty. Assert the diagnostic is bound to the header line and column diagnostic and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/table-empty-header-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the header line and column diagnostic when a Markdown header cell before the delimiter is empty. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/table-empty-cell-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where a data cell after the delimiter is blank. Assert the diagnostic is bound to the body line, row and column diagnostic and compare a valid control. The runtime emits E05 §5.5 for the blank-cell diagnostic; reconcile the catalog citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/table-empty-cell-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the body line, row and column diagnostic when a data cell after the delimiter is blank. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair. The runtime emits E05 §5.5 for the blank-cell diagnostic; reconcile the catalog citation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-count-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where a figure contains more than two side-by-side images. Assert the diagnostic is bound to the figure line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-count-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the figure line when a figure contains more than two side-by-side images. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-alt-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where an embedded image lacks alternative text. Assert the diagnostic is bound to the corresponding figure line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-alt-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the corresponding figure line when an embedded image lacks alternative text. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-missing-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where the asset reference cannot resolve locally. Assert the diagnostic is bound to the unresolved figure's line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-missing-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the unresolved figure's line when the asset reference cannot resolve locally. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-remote-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where the Figure source is a disallowed remote URL. Assert the diagnostic is bound to the remote reference's line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-remote-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the remote reference's line when the Figure source is a disallowed remote URL. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-format-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where the selected figure format is outside supported local PNG, JPEG and SVG inputs. Assert the diagnostic is bound to the unsupported figure's line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-format-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the unsupported figure's line when the selected figure format is outside supported local PNG, JPEG and SVG inputs. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-uri-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where a claimed embedded image URI is malformed. Assert the diagnostic is bound to the malformed image's line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-uri-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the malformed image's line when a claimed embedded image URI is malformed. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-svg-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where an embedded diagram violates the SVG audit. Assert the diagnostic is bound to the issue line with sanitize-svg offered only for repairable SVG and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-svg-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the issue line with sanitize-svg offered only for repairable SVG when an embedded diagram violates the SVG audit. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/footnote-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where the reference has no definition indexed for the document. Assert the diagnostic is bound to the referenced footnote's line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/footnote-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the referenced footnote's line when the reference has no definition indexed for the document. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/xref-missing-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where the reference index lacks the named target. Assert the diagnostic is bound to the missing reference line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/xref-missing-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the missing reference line when the reference index lacks the named target. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/xref-duplicate-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where the reference index records a repeated element ID. Assert the diagnostic is bound to the duplicate definition line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/xref-duplicate-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the duplicate definition line when the reference index records a repeated element ID. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/xref-reserved-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where an authored reference ID collides with an interface identifier. Assert the diagnostic is bound to the reserved ID line and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/xref-reserved-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the reserved ID line when an authored reference ID collides with an interface identifier. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/signoff-engine:a",
+    "status": "applicable",
+    "rationale": "runDocumentPreflight handles the paired condition where the fenced sign-off block lacks a Name or Role. Assert the diagnostic is bound to the owning prose group and compare a valid control. The runtime reports E05 §5.8, while the catalog cites §5.5.7. Check the applicable upstream clause before freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/signoff-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for the owning prose group when the fenced sign-off block lacks a Name or Role. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair. The runtime reports E05 §5.8, while the catalog cites §5.5.7. Check the applicable upstream clause before freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/deck-headline-engine:a",
+    "status": "applicable",
+    "rationale": "runPresentationPreflight handles the paired condition where the bound slide's headline is empty after trimming. Assert the diagnostic is bound to that slide's Headline and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/deck-headline-panel:a",
+    "status": "applicable",
+    "rationale": "Deck WorkbenchPreflightPanel receives the live issue for that slide's Headline when the bound slide's headline is empty after trimming. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/deck-lines-engine:a",
+    "status": "applicable",
+    "rationale": "runPresentationPreflight handles the paired condition where a slide exceeds twelve nonblank body lines. Assert the diagnostic is bound to that slide's Body and compare a valid control. Twelve lines is a Pageworks risk heuristic. Keep it separate from true-size overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/deck-lines-panel:a",
+    "status": "applicable",
+    "rationale": "Deck WorkbenchPreflightPanel receives the live issue for that slide's Body when a slide exceeds twelve nonblank body lines. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair. Twelve lines is a Pageworks risk heuristic. Keep it separate from true-size overflow.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/deck-attribution-engine:a",
+    "status": "applicable",
+    "rationale": "runPresentationPreflight handles the paired condition where neither slide footer note nor deck Owner supplies attribution. Assert the diagnostic is bound to that slide's footer attribution and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/deck-attribution-panel:a",
+    "status": "applicable",
+    "rationale": "Deck WorkbenchPreflightPanel receives the live issue for that slide's footer attribution when neither slide footer note nor deck Owner supplies attribution. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/deck-fit-engine:a",
+    "status": "applicable",
+    "rationale": "addSlideOverflowIssues handles the paired condition where the true-size slide body overflows the measured 16:9 frame. Assert the diagnostic is bound to the corresponding slide group and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/deck-fit-panel:a",
+    "status": "applicable",
+    "rationale": "Deck WorkbenchPreflightPanel receives the live issue for the corresponding slide group when the true-size slide body overflows the measured 16:9 frame. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/waiver-id-engine:a",
+    "status": "applicable",
+    "rationale": "getWaiverIssues handles the paired condition where an active waiver ID is missing or does not fit the controlled A04 pattern. Assert the diagnostic is bound to cov-waiver-id and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/waiver-id-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-waiver-id when an active waiver ID is missing or does not fit the controlled A04 pattern. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/waiver-date-engine:a",
+    "status": "applicable",
+    "rationale": "getWaiverIssues handles the paired condition where an active waiver expiry is missing or not a valid date. Assert the diagnostic is bound to cov-waiver-expiry and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/waiver-date-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-waiver-expiry when an active waiver expiry is missing or not a valid date. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/waiver-expired-engine:a",
+    "status": "applicable",
+    "rationale": "getWaiverIssues handles the paired condition where a valid active waiver ID has a past expiry date. Assert the diagnostic is bound to cov-waiver-expiry and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/waiver-expired-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-waiver-expiry when a valid active waiver ID has a past expiry date. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-title-engine:a",
+    "status": "applicable",
+    "rationale": "getCoverLengthIssues handles the paired condition where an imported Cover Title exceeds its own configured character cap. Assert the diagnostic is bound to cov-title and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-title-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-title when an imported Cover Title exceeds its own configured character cap. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-subtitle-engine:a",
+    "status": "applicable",
+    "rationale": "getCoverLengthIssues handles the paired condition where an imported Cover Subtitle exceeds its own configured character cap. Assert the diagnostic is bound to cov-subtitle and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-subtitle-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-subtitle when an imported Cover Subtitle exceeds its own configured character cap. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-id-engine:a",
+    "status": "applicable",
+    "rationale": "getCoverLengthIssues handles the paired condition where an imported Cover Identifier exceeds its own configured character cap. Assert the diagnostic is bound to cov-id and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-id-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-id when an imported Cover Identifier exceeds its own configured character cap. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-version-engine:a",
+    "status": "applicable",
+    "rationale": "getCoverLengthIssues handles the paired condition where an imported Cover Version exceeds its own configured character cap. Assert the diagnostic is bound to cov-version and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-version-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-version when an imported Cover Version exceeds its own configured character cap. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-category-engine:a",
+    "status": "applicable",
+    "rationale": "getCoverLengthIssues handles the paired condition where an imported Cover Category exceeds its own configured character cap. Assert the diagnostic is bound to cov-category and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-category-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-category when an imported Cover Category exceeds its own configured character cap. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-date-engine:a",
+    "status": "applicable",
+    "rationale": "getCoverLengthIssues handles the paired condition where an imported Cover Issue date exceeds its own configured character cap. Assert the diagnostic is bound to cov-date and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-date-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-date when an imported Cover Issue date exceeds its own configured character cap. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-next-review-engine:a",
+    "status": "applicable",
+    "rationale": "getCoverLengthIssues handles the paired condition where an imported Cover Next review exceeds its own configured character cap. Assert the diagnostic is bound to cov-next-review and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-next-review-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-next-review when an imported Cover Next review exceeds its own configured character cap. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-owner-engine:a",
+    "status": "applicable",
+    "rationale": "getCoverLengthIssues handles the paired condition where an imported Cover Owner exceeds its own configured character cap. Assert the diagnostic is bound to cov-owner and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-owner-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-owner when an imported Cover Owner exceeds its own configured character cap. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-approver-engine:a",
+    "status": "applicable",
+    "rationale": "getCoverLengthIssues handles the paired condition where an imported Cover Approver exceeds its own configured character cap. Assert the diagnostic is bound to cov-approver and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-approver-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-approver when an imported Cover Approver exceeds its own configured character cap. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-classification-engine:a",
+    "status": "applicable",
+    "rationale": "getCoverLengthIssues handles the paired condition where an imported Cover Classification exceeds its own configured character cap. Assert the diagnostic is bound to cov-classification and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-classification-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-classification when an imported Cover Classification exceeds its own configured character cap. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-waiver-id-engine:a",
+    "status": "applicable",
+    "rationale": "getCoverLengthIssues handles the paired condition where an imported Cover Waiver ID exceeds its own configured character cap. Assert the diagnostic is bound to cov-waiver-id and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-waiver-id-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-waiver-id when an imported Cover Waiver ID exceeds its own configured character cap. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-waiver-expiry-engine:a",
+    "status": "applicable",
+    "rationale": "getCoverLengthIssues handles the paired condition where an imported Cover Waiver expiry exceeds its own configured character cap. Assert the diagnostic is bound to cov-waiver-expiry and compare a valid control.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/length-waiver-expiry-panel:a",
+    "status": "applicable",
+    "rationale": "Document WorkbenchPreflightPanel receives the live issue for cov-waiver-expiry when an imported Cover Waiver expiry exceeds its own configured character cap. Verify the named issue and the matching navigation or fix action, then observe reevaluation after repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/document-gate:a",
+    "status": "applicable",
+    "rationale": "AGENTS.md §3 ties print to preflight. DocumentExportPanel computes scoped checks and blocks Digital and Commercial Press through its applicable gate; use paired valid and invalid synthetic output scopes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/deck-gate:a",
+    "status": "applicable",
+    "rationale": "AGENTS.md §3 ties print to Deck preflight. PresentationExportPanel uses the slide issue map and blocks printing while the targeted issue remains.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/table-source-quick-fix:a",
+    "status": "applicable",
+    "rationale": "The Document Fix callback dispatches insert-table-source using the line anchored by preflight. Exercise a captioned table, apply the insertion, then check the same issue clears after valid attribution.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/chapter-h1-quick-fix:a",
+    "status": "applicable",
+    "rationale": "The Document Fix callback dispatches demote-h1 for the anchored prose line. Check that the intended heading changes and the revised file triggers live recomputation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/figure-svg-quick-fix:a",
+    "status": "applicable",
+    "rationale": "The Document Fix callback dispatches sanitize-svg only for a repairable diagram issue. Check the affected asset reference and confirm the original issue is evaluated again after the repair.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "X01-rule/press-raster:a",
+    "status": "applicable",
+    "rationale": "DocumentExportPanel computes hasRasterFigures for the selected export scope and includes it in pressBlocked. A valid Approved custom scope with either a raster or vector figure exercises the E05 §5.6.2 distinction.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/isvalidcalendarisodate-rejects-impossible-calendar-dates-and-accepts-leap--l18:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:18 is applicable because a valid November ISO date passes the calendar validator used by Cover and Revision History preflight. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/isvalidcalendarisodate-rejects-impossible-calendar-dates-and-accepts-leap--l19:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:19 is applicable because a true leap day is accepted by the Gregorian date validator. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/isvalidcalendarisodate-rejects-impossible-calendar-dates-and-accepts-leap--l20:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:20 is applicable because February 29 in a non-leap year is rejected. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/isvalidcalendarisodate-rejects-impossible-calendar-dates-and-accepts-leap--l21:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:21 is applicable because an impossible February day fails before any date ordering comparison. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/isvalidcalendarisodate-rejects-impossible-calendar-dates-and-accepts-leap--l22:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:22 is applicable because a month outside 01–12 fails the date validator. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-rejects-impossible-calendar-dates-in-revision-history-l47:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:47 is applicable because a syntactically valid but impossible Revision History date receives the C04 date check. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-flags-heading-inside-additional-app-appendices-under--l78:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:78 is applicable because the extra appendix ID is included in the H1 rule and the corresponding result retains its appendix section ID. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-4-8-for-wide-portrait-tables-and-lands-l114:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:114 is applicable because a wide portrait table produces a condition-specific landscape guidance issue. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-4-8-for-wide-portrait-tables-and-lands-l136:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:136 is applicable because the fixture that actually fits the landscape region omits the fit issue. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-4-8-for-wide-portrait-tables-and-lands-l161:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:161 is applicable because a still-wide landscape table triggers the split-table guidance. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-7-2-for-missing-targets-duplicate-ids--l194:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:194 is applicable because the broken reference reports its concrete unresolved target ID. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-7-2-for-missing-targets-duplicate-ids--l198:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:198 is applicable because a duplicate heading anchor reports its repeated ID. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-7-2-for-missing-targets-duplicate-ids--l202:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:202 is applicable because the print root is recognized as a reserved interface ID. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-7-2-for-missing-targets-duplicate-ids--l206:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:206 is applicable because fenced code text cannot create false reference or reserved-ID issues. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l236:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:236 is applicable because a conforming SVG fixture emits no diagram-sanitization issue. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l244:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:244 is applicable because a repairable nonconforming SVG produces an E05 diagram issue. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l245:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:245 is applicable because the repairable diagram issue exposes the sanitizer fix type. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l246:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:246 is applicable because the SVG preflight issue is anchored to the correct prose line. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l247:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:247 is applicable because the diagnostic distinguishes the detected issue categories in the synthetic diagram fixture. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l251:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:251 is applicable because an unusable embedded asset still raises a figure issue. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l252:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:252 is applicable because an unreadable figure does not advertise a repair that requires a parseable SVG. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/a-flowed-page-that-still-overflows-becomes-a-blocking-e01-5-2-check-on-its-l271:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:271 is applicable because a single measured page overflow adds exactly one E01 issue. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/a-flowed-page-that-still-overflows-becomes-a-blocking-e01-5-2-check-on-its-l272:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:272 is applicable because the measured overflow issue keeps the expanded page's owning section ID. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/a-flowed-page-that-still-overflows-becomes-a-blocking-e01-5-2-check-on-its-l273:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:273 is applicable because the pagination diagnostic identifies the actual overflowing page number. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/a-flowed-page-that-still-overflows-becomes-a-blocking-e01-5-2-check-on-its-l274:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:274 is applicable because merging measured overflow preserves the base issues and adds just the new condition. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/a-flowed-page-that-still-overflows-becomes-a-blocking-e01-5-2-check-on-its-l275:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:275 is applicable because normally fitted expanded pages leave the preflight result unchanged. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/identical-checks-in-one-section-are-listed-once-defect-audit-l10-l294:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:294 is applicable because identical unresolved-reference checks in one section collapse to a single entry. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/identical-checks-in-one-section-are-listed-once-defect-audit-l10-l295:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:295 is applicable because deduplication keeps a separately anchored check at a different line. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/cover-overflow-measured-on-the-rendered-cover-blocks-export-and-names-the--l308:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:308 is applicable because without rendered cover measurement no cover geometry violation is inferred. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/cover-overflow-measured-on-the-rendered-cover-blocks-export-and-names-the--l309:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:309 is applicable because a measured cover that fits leaves baseline preflight intact. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/cover-overflow-measured-on-the-rendered-cover-blocks-export-and-names-the--l312:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:312 is applicable because the two cover geometry violations produce independent Title and Owner focus targets. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/cover-overflow-measured-on-the-rendered-cover-blocks-export-and-names-the--l313:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:313 is applicable because the measured cover issues belong to the form section. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/cover-checks-include-the-waiver-disclosure-and-field-limits-l327:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:327 is applicable because enabling a waiver without record details feeds the Waiver ID issue into Document preflight. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/cover-checks-include-the-waiver-disclosure-and-field-limits-l328:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:328 is applicable because an incomplete active waiver independently contributes the expiry field issue. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/cover-checks-include-the-waiver-disclosure-and-field-limits-l329:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:329 is applicable because an oversized Cover title independently contributes the bound field-length check. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/export-page-ranges-accept-single-pages-ranges-and-comma-lists-defect-audit-l333:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:333 is applicable because a valid ASCII-hyphen selection maps one-based pages 2–3 to the correct normalized label. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/export-page-ranges-accept-single-pages-ranges-and-comma-lists-defect-audit-l334:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:334 is applicable because whitespace and the en dash are normalized without altering the selected contiguous pages. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/export-page-ranges-accept-single-pages-ranges-and-comma-lists-defect-audit-l335:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:335 is applicable because a comma list keeps the two requested noncontiguous pages. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/export-page-ranges-accept-single-pages-ranges-and-comma-lists-defect-audit-l336:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:336 is applicable because mixed segments are sorted, deduplicated and displayed as normalized ranges. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/export-page-ranges-accept-single-pages-ranges-and-comma-lists-defect-audit-l338:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:338 is applicable because malformed, reversed, zero and out-of-bound page requests are rejected as a group. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/measured-16-9-slide-overflow-adds-a-blocking-e04-5-2-3-issue-even-under-12-l345:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:345 is applicable because a Deck with no measured overflow forwards the original check map. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/measured-16-9-slide-overflow-adds-a-blocking-e04-5-2-3-issue-even-under-12-l349:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:349 is applicable because actual rendered 16:9 overflow independently creates the named Slide issue. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/measured-16-9-slide-overflow-adds-a-blocking-e04-5-2-3-issue-even-under-12-l353:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:353 is applicable because an unaffected slide keeps its original issue count when a different slide overflows. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-validates-asset-id-figures-for-missing-refs-and-unsaf-l389:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:389 is applicable because an unresolved asset reference contributes the E05 missing-figure issue. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-validates-asset-id-figures-for-missing-refs-and-unsaf-l390:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:390 is applicable because the missing asset issue points to that reference's exact line. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-validates-asset-id-figures-for-missing-refs-and-unsaf-l395:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:395 is applicable because a resolvable SVG figure still undergoes content audit and exposes applicable repair. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-validates-asset-id-figures-for-missing-refs-and-unsaf-l396:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:396 is applicable because the SVG report anchors to the line of the figure's asset reference. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.test.ts/rundocumentpreflight-validates-asset-id-figures-for-missing-refs-and-unsaf-l399:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion at preflight.test.ts:399 is applicable because a valid embedded PNG is a negative control that emits no missing or malformed asset issue. Resolve its current source line at freeze.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.ts/contract-countwordsintext:a",
+    "status": "applicable",
+    "rationale": "countWordsInText supplies realized document counts. Punctuation and whitespace input exercise the normalized word matcher used by the preflight summary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.ts/contract-stripmarkdownsyntaxforwords:a",
+    "status": "applicable",
+    "rationale": "The realized-word-count path calls stripMarkdownSyntaxForWords to remove syntactic wrappers while leaving prose labels. Use a synthetic section with link text and heading markup.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/utils/preflight.ts/contract-countrealiseddocumentwords:a",
+    "status": "applicable",
+    "rationale": "countRealisedDocumentWords assembles Cover, prose and supported structured sections. Compare counts with separately observed metadata and body contributions.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchPreflightPanel.tsx/entry-onfix-l74c13-document-deck-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to the shared issue action in WorkbenchPreflightPanel.tsx:74–83. The Document binding focuses or applies the issue fix; the Deck binding opens the affected slide instead.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-document-open-export:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to Open Export in the Document Preflight ready state. WorkbenchPreflightPanel.tsx:112–120 invokes the corresponding host export callback when totalChecks is zero.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-deck-open-export:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies to Open Export in the Deck Preflight ready state. WorkbenchPreflightPanel.tsx:112–120 invokes the corresponding host export callback when totalChecks is zero.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  },
+  {
+    "rowId": "INV:src/components/DocumentSectionChecks.tsx/runtime-reachability:a",
+    "status": "applicable",
+    "rationale": "The subject-local reachability inspection applies to the retained DocumentSectionChecks export. No external import was found in src. DocumentEditor now supplies its groups to WorkbenchPreflightPanel. Reconcile runtime-only exclusion at freeze while retaining the source inventory.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:26:17Z"
+  }
+]

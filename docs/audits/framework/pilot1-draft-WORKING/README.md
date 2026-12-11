@@ -14,7 +14,7 @@ from the committed schema and catalog, then apply the saved amendment batches in
 - `amendments-codex-*.json` — amendment batches as received from the reviewer, kept verbatim
   alongside the manifest they were applied to, for an audit trail of who confirmed what and when.
 
-**Current review state:** 1,313 of 3,047 rows are reviewer-confirmed, with 1,734 at the
+**Current review state:** 1,609 of 3,047 rows are reviewer-confirmed, with 1,438 at the
 mechanical default. Batch 01 confirmed 15 rows, batch 02 completed the 34 active S01 shell
 and routing rows, batch 03 completed the 64 active S02 Launchpad and Topbar rows, and batch
 04 completed the 117 active S03 Folios library rows. Batch 05 confirmed 25 S04 Folio actions
@@ -24,14 +24,22 @@ rows. Batches 09 and 10 completed the remaining shared-control cases in S07 (204
 Batch 11 confirmed 78 more S08 theme, font, and token cases, completing S08. Batch 12
 completed the 11 R02 automated verification gate applicability cases. Batches 13–18
 completed the remaining Document editor, A4 output and Deck editor and preview cases
-(D01–D04, P01–P02). The manifest contains 1,312 applicable decisions and one
-not-applicable decision. The review continues with preflight and export.
+(D01–D04, P01–P02). Batches 19–22 completed Document and Deck preflight, print,
+export scope, and PDF finishing (X01–X04, 296 rows). The manifest contains 1,608
+applicable decisions and one not-applicable decision. Workspace storage, import, and content
+utilities are next.
 
 Batches 04 and 05 record fixture corrections for the empty Folios actions, Reset filters,
 and the empty and multi-selection Preview branches. The selection count is a local behavior
 and needs a citation other than D03 §5.2.5. The S04 Actions → Rename row remains unconfirmed.
 The current Folio menu exposes Open, Duplicate, Export and Delete, so the named rename
 route needs catalog reconciliation before freeze.
+
+Batches 19–22 record source citation differences for Document preflight, the retained but
+unmounted DocumentSectionChecks source, and the distinction between Press preview, browser
+proof output, and PDF finishing. The 230 × 317 mm browser proof has printed crop marks.
+Finishing adds Press TrimBox and BleedBox to a recognized sheet. These applicability
+decisions do not establish PDF/X-4 conformance.
 
 Batches 13–18 record the Chapter menu wording mismatch, the prior source line pins for
 document-frame and flow assertions, and the static Chapter Actions divider. The divider

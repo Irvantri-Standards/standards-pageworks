@@ -1,0 +1,366 @@
+[
+  {
+    "rowId": "X04-press-box/media:a",
+    "status": "applicable",
+    "rationale": "The browser Press variant sets a 230×317 mm @page sheet, and the finisher retains the source MediaBox while adding print boxes. This sheet size is the Pageworks proof contract supporting E03 §5.1 geometry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-press-box/trim:a",
+    "status": "applicable",
+    "rationale": "E03 §5.1.1 requires A4 trim for the formal print deliverable. finishPdfBytes detects a Press-size sheet and sets TrimBox to 210×297 mm at a 10 mm inset. Inspect per-page finished boxes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-press-box/bleed:a",
+    "status": "applicable",
+    "rationale": "E03 §5.1.4 applies to the 3 mm bleed. finishPdfBytes writes a 216×303 mm BleedBox inset 7 mm from the media, putting bleed 3 mm beyond the 10 mm TrimBox on each side.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-press-box/crop:a",
+    "status": "applicable",
+    "rationale": "E03 §5.1.4 applies to the marks rendered by the Press print CSS. Finishing sets boxes but does not generate marks. Inspect the captured page marks against trim and their 3 mm offset, as a separate check from box metadata.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-finish/a4-metadata:a",
+    "status": "applicable",
+    "rationale": "The subject-local Digital A4 finishing case applies because DocumentExportPanel passes locally chosen PDF bytes to finishPdfBytes and the handler supplies code, title, Owner, document lifecycle information and keywords.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-finish/a4-language:a",
+    "status": "applicable",
+    "rationale": "The subject-local Digital A4 finishing case applies because DocumentExportPanel passes locally chosen PDF bytes to finishPdfBytes and the handler passes en-US and finishPdfBytes writes it to the PDF Catalog /Lang entry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-finish/a4-outlines:a",
+    "status": "applicable",
+    "rationale": "The subject-local Digital A4 finishing case applies because DocumentExportPanel passes locally chosen PDF bytes to finishPdfBytes and the handler bookmarks the first printed page of each scoped section using one-based output indexes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-finish/a4-invalid:a",
+    "status": "applicable",
+    "rationale": "The subject-local Digital A4 finishing case applies because DocumentExportPanel passes locally chosen PDF bytes to finishPdfBytes and the handler catches a malformed uploaded PDF, displays an explicit error and does not invoke the finished download.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-finish/press-metadata:a",
+    "status": "applicable",
+    "rationale": "The subject-local Commercial Press proof finishing case applies because DocumentExportPanel passes locally chosen PDF bytes to finishPdfBytes and the handler supplies code, title, Owner, document lifecycle information and keywords.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-finish/press-language:a",
+    "status": "applicable",
+    "rationale": "The subject-local Commercial Press proof finishing case applies because DocumentExportPanel passes locally chosen PDF bytes to finishPdfBytes and the handler passes en-US and finishPdfBytes writes it to the PDF Catalog /Lang entry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-finish/press-outlines:a",
+    "status": "applicable",
+    "rationale": "The subject-local Commercial Press proof finishing case applies because DocumentExportPanel passes locally chosen PDF bytes to finishPdfBytes and the handler bookmarks the first printed page of each scoped section using one-based output indexes.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-finish/press-invalid:a",
+    "status": "applicable",
+    "rationale": "The subject-local Commercial Press proof finishing case applies because DocumentExportPanel passes locally chosen PDF bytes to finishPdfBytes and the handler catches a malformed uploaded PDF, displays an explicit error and does not invoke the finished download.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-finish/deck-metadata:a",
+    "status": "applicable",
+    "rationale": "The subject-local 16:9 Deck finishing case applies because PresentationExportPanel passes locally chosen PDF bytes to finishPdfBytes and the handler supplies Deck code/title, author, status/version subject and Deck keywords.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-finish/deck-language:a",
+    "status": "applicable",
+    "rationale": "The subject-local 16:9 Deck finishing case applies because PresentationExportPanel passes locally chosen PDF bytes to finishPdfBytes and the handler passes en-US and finishPdfBytes writes it to the PDF Catalog /Lang entry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-finish/deck-outlines:a",
+    "status": "applicable",
+    "rationale": "The subject-local 16:9 Deck finishing case applies because PresentationExportPanel passes locally chosen PDF bytes to finishPdfBytes and the handler emits one bookmark per saved slide with its number, display title and one-based output destination.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "X04-finish/deck-invalid:a",
+    "status": "applicable",
+    "rationale": "The subject-local 16:9 Deck finishing case applies because PresentationExportPanel passes locally chosen PDF bytes to finishPdfBytes and the handler catches a malformed uploaded PDF, displays an explicit error and does not invoke the finished download.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l19:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:19 applies to the export pipeline because finishing preserves the input PDF's two-page count.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l20:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:20 applies to the export pipeline because default PDF Title metadata names the Standards Pageworks document.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l21:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:21 applies to the export pipeline because default PDF Author metadata uses Irvantri Standards.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l22:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:22 applies to the export pipeline because default Subject records the controlled Pageworks export description.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l23:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:23 applies to the export pipeline because default Creator identifies Standards Pageworks.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l24:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:24 applies to the export pipeline because default Producer identifies the local pdf-lib finishing path.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l27:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:27 applies to the export pipeline because the Catalog stores /Lang as a PDFHexString.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l28:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:28 applies to the export pipeline because the Catalog default language decodes to en-US.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l31:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:31 applies to the export pipeline because the PDF Catalog includes a ViewerPreferences dictionary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l32:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:32 applies to the export pipeline because DisplayDocTitle is enabled so the finished metadata can appear in the viewer title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l34:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:34 applies to the export pipeline because a file without requested bookmarks does not receive empty Outlines.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l35:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:35 applies to the export pipeline because a file without outlines does not receive outline-specific PageMode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-preserves-custom-unicode-metadata-keywords-and-custom-langu-l49:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:49 applies to the export pipeline because the requested title preserves Unicode punctuation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-preserves-custom-unicode-metadata-keywords-and-custom-langu-l50:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:50 applies to the export pipeline because an explicitly provided Author overrides the default.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-preserves-custom-unicode-metadata-keywords-and-custom-langu-l51:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:51 applies to the export pipeline because an explicitly provided Subject overrides the default.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-preserves-custom-unicode-metadata-keywords-and-custom-langu-l52:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:52 applies to the export pipeline because configured keywords are serialized in the expected order.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-preserves-custom-unicode-metadata-keywords-and-custom-langu-l55:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:55 applies to the export pipeline because the custom /Lang entry remains a PDFHexString.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-preserves-custom-unicode-metadata-keywords-and-custom-langu-l56:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:56 applies to the export pipeline because the explicitly requested id-ID language survives finishing.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-builds-linked-outlines-bookmark-chain-and-sets-pagemode-use-l71:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:71 applies to the export pipeline because a file with bookmarks sets PageMode to UseOutlines.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-builds-linked-outlines-bookmark-chain-and-sets-pagemode-use-l74:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:74 applies to the export pipeline because the root dictionary uses the Outlines type.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-builds-linked-outlines-bookmark-chain-and-sets-pagemode-use-l76:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:76 applies to the export pipeline because the linked bookmark root reports exactly three visible entries.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-builds-linked-outlines-bookmark-chain-and-sets-pagemode-use-l80:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:80 applies to the export pipeline because the linked list exposes both the first and last bookmark references.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-builds-linked-outlines-bookmark-chain-and-sets-pagemode-use-l93:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:93 applies to the export pipeline because decoded bookmark titles, including Unicode punctuation, retain requested order.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-filters-out-invalid-bookmark-entries-cleanly-l111:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:111 applies to the export pipeline because invalid bookmark specifications are filtered without dropping the one valid entry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-filters-out-invalid-bookmark-entries-cleanly-l112:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:112 applies to the export pipeline because when one valid bookmark remains, First and Last point to the same entry.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-rejects-non-pdf-byte-payloads-l117:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:117 applies to the export pipeline because a non-PDF byte payload is rejected before a finished document can be emitted.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l134:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:134 applies to the export pipeline because Press TrimBox has the specified 10 mm left inset.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l135:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:135 applies to the export pipeline because Press TrimBox has the specified 10 mm bottom inset.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l136:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:136 applies to the export pipeline because Press TrimBox width is the A4 210 mm.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l137:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:137 applies to the export pipeline because Press TrimBox height is the A4 297 mm.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l139:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:139 applies to the export pipeline because Press BleedBox has the expected 7 mm left inset.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l140:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:140 applies to the export pipeline because Press BleedBox has the expected 7 mm bottom inset.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l141:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:141 applies to the export pipeline because Press BleedBox width spans 216 mm.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l142:a",
+    "status": "applicable",
+    "rationale": "The pinned assertion in pdfFinish.test.ts:142 applies to the export pipeline because Press BleedBox height spans 303 mm.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.ts/contract-press-sheet-width-pt:a",
+    "status": "applicable",
+    "rationale": "PRESS_SHEET_WIDTH_PT in pdfFinish.ts converts 230 mm to the point width used by per-page Press detection. Inspect agreement with getDynamicPageCss and the recorded PDF MediaBox.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  },
+  {
+    "rowId": "INV:src/utils/pdfFinish.ts/contract-press-sheet-height-pt:a",
+    "status": "applicable",
+    "rationale": "PRESS_SHEET_HEIGHT_PT in pdfFinish.ts converts 317 mm to the point height used with that width for Press detection. Measure height independently from A4 trim and bleed.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T05:28:02Z"
+  }
+]
