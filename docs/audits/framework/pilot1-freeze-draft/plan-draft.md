@@ -29,7 +29,7 @@ context and authority work. Validate this package in draft mode.
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "a5ab682bd2d8e12f2df2fcbd42d62cb76d199a34398e41cf93c3e7ded6a61bf0"
+    "sha256": "46ee6461851a219fae6a3b185f125a0aab2fb4935ba980e3caa9b7c36c592473"
   },
   "pins": {
     "subjectRef": {
@@ -4373,6 +4373,17 @@ context and authority work. Validate this package in draft mode.
         "revision": "approved-deck-r1",
         "objectId": "approved-deck.json",
         "sha256": "828324f61afbe20ffab2760c0110ab5a8ef26dec6a868d82f56e1a41bc85032e"
+      }
+    },
+    {
+      "id": "component-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "component-inputs-r1",
+        "objectId": "component-inputs.json",
+        "sha256": "5c75fbc7f2b51f2ac5878f5368d4f9c4ef63644eed8c5885897ca1099fc3cfe9"
       }
     }
   ],
@@ -32037,7 +32048,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:357:11 in DocumentExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32052,7 +32065,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#export-checks-box >> role=button[name=\"Print again\"]",
         "host": "Document",
         "state": "Open Export with an Approved clean document. Use invalid range, a single bad rule or Press Preview for the named conditional layout. Satisfy source branch confirmedMsg.",
         "browser": "Chromium 156.0.8078.79",
@@ -32061,7 +32074,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32071,7 +32084,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32095,7 +32110,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:390:15 in DocumentExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32110,7 +32127,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#export-checks-box >> role=button[name=\"Preflight\"]",
         "host": "Document",
         "state": "Open Export with an Approved clean document. Use invalid range, a single bad rule or Press Preview for the named conditional layout. Satisfy source branch onOpenPreflight.",
         "browser": "Chromium 156.0.8078.79",
@@ -32119,7 +32136,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32129,7 +32146,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32153,7 +32172,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:411:17 in DocumentExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32168,7 +32189,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#export-checks-box >> role=button[name=\"Fix\"]",
         "host": "Document",
         "state": "Open Export with an Approved clean document. Use invalid range, a single bad rule or Press Preview for the named conditional layout. Satisfy source branch scopedTotal === 0.",
         "browser": "Chromium 156.0.8078.79",
@@ -32177,7 +32198,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32187,7 +32208,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32211,7 +32234,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:463:17 in DocumentExportPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32226,7 +32251,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "role=radio[name=\"All sections\"]",
         "host": "Document",
         "state": "Use the Document Right export state at 1440 CSS px. Open Export with an Approved clean document. Use invalid range, a single bad rule or Press Preview for the named conditional layout.",
         "browser": "Chromium 156.0.8078.79",
@@ -32235,7 +32260,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32245,7 +32270,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32269,7 +32296,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:538:13 in DocumentExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32284,7 +32313,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#export-page-range",
         "host": "Document",
         "state": "Open Export with an Approved clean document. Use invalid range, a single bad rule or Press Preview for the named conditional layout. Satisfy source branch scopeMode === 'pages'.",
         "browser": "Chromium 156.0.8078.79",
@@ -32293,7 +32322,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32303,7 +32332,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32327,7 +32358,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:584:9 in DocumentExportPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32351,7 +32384,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32361,7 +32394,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32385,7 +32420,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:609:9 in DocumentExportPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32409,7 +32446,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32419,7 +32456,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32443,7 +32482,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:636:11 in DocumentExportPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32467,7 +32508,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32477,7 +32518,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32501,7 +32544,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:646:11 in DocumentExportPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32525,7 +32570,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32535,7 +32580,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32559,7 +32606,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:691:21 in DocumentExportPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32574,7 +32623,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#press-preview-panel >> role=button[name=\"Next\"]",
         "host": "Document",
         "state": "Use the Document Press Preview state at 390 CSS px. Open Export with an Approved clean document. Use invalid range, a single bad rule or Press Preview for the named conditional layout.",
         "browser": "Chromium 156.0.8078.79",
@@ -32583,7 +32632,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32593,7 +32642,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32617,7 +32668,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:752:11 in DocumentExportPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32641,7 +32694,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32651,7 +32704,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32675,7 +32730,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/DocumentExportPanel.tsx:760:11 in DocumentExportPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32699,7 +32756,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32709,7 +32766,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32733,7 +32792,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/PresentationExportPanel.tsx:129:11 in PresentationExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32748,7 +32809,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#deck-export-checks-box >> role=button[name=\"Print again\"]",
         "host": "Deck",
         "state": "Open Deck Export. A clean deck exposes Print/Finish; a missing headline exposes the blocking notice. Satisfy source branch exportConfirmed.",
         "browser": "Chromium 156.0.8078.79",
@@ -32757,7 +32818,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32767,7 +32828,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32791,7 +32854,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/PresentationExportPanel.tsx:162:15 in PresentationExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32806,7 +32871,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#deck-export-checks-box >> role=button[name=\"Preflight\"]",
         "host": "Deck",
         "state": "Open Deck Export. A clean deck exposes Print/Finish; a missing headline exposes the blocking notice. Satisfy source branch onOpenPreflight.",
         "browser": "Chromium 156.0.8078.79",
@@ -32815,7 +32880,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32825,7 +32890,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32849,7 +32916,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/PresentationExportPanel.tsx:180:17 in PresentationExportPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32864,7 +32933,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#deck-export-checks-box >> role=button[name=\"Fix\"]",
         "host": "Deck",
         "state": "Open Deck Export. A clean deck exposes Print/Finish; a missing headline exposes the blocking notice. Satisfy source branch !blocked.",
         "browser": "Chromium 156.0.8078.79",
@@ -32873,7 +32942,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32883,7 +32952,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32907,7 +32978,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/PresentationExportPanel.tsx:203:9 in PresentationExportPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32931,7 +33004,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32941,7 +33014,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -32965,7 +33040,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/PresentationExportPanel.tsx:228:9 in PresentationExportPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -32989,7 +33066,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -32999,7 +33076,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -33023,7 +33102,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/PresentationExportPanel.tsx:244:9 in PresentationExportPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -33047,7 +33128,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -33057,7 +33138,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -33081,8 +33164,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/WorkbenchPreflightPanel.tsx:74:13 in WorkbenchPreflightPanel. Source-located conditional control; identify its accessible locator when mounting the branch.",
         "fixtureIds": [
-          "deck",
-          "document"
+          "component-inputs",
+          "approved-document",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -33096,8 +33181,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "TBD",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-approved-document and /#deck/pilot1-approved-deck",
+        "locator": "#pw-doc-preflight-panel >> role=button[name=\"Fix\"]; #pw-deck-preflight-panel >> role=button[name=\"Jump\"]",
         "host": "Document, Deck",
         "state": "Open Preflight and use the named one-rule violation to expose a check or Fix control.",
         "browser": "Chromium 156.0.8078.79",
@@ -33106,7 +33191,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -33116,8 +33201,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck",
-          "document"
+          "component-inputs",
+          "approved-document",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -33141,7 +33228,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/WorkbenchPreflightPanel.tsx:112:11 in WorkbenchPreflightPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -33156,7 +33245,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#pw-doc-preflight-panel >> role=button[name=\"Open Export\"]",
         "host": "Document",
         "state": "Use the Document Right preflight state at 390 CSS px. Open Preflight and use the named one-rule violation to expose a check or Fix control.",
         "browser": "Chromium 156.0.8078.79",
@@ -33165,7 +33254,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -33175,7 +33264,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "component-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -33199,7 +33290,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser keyboard/accessibility trace. Source binding src/components/WorkbenchPreflightPanel.tsx:112:11 in WorkbenchPreflightPanel. Rendered locator observed in discovery.",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -33214,7 +33307,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#pw-deck-preflight-panel >> role=button[name=\"Open Export\"]",
         "host": "Deck",
         "state": "Use the Deck Right preflight state at 390 CSS px. Open Preflight and use the named one-rule violation to expose a check or Fix control.",
         "browser": "Chromium 156.0.8078.79",
@@ -33223,7 +33316,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -33233,7 +33326,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "component-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },

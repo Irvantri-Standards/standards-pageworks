@@ -1,0 +1,283 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "fixtures": {
+    "document": "approved-document",
+    "deck": "approved-deck"
+  },
+  "browserSetup": "browser-runtime-inputs",
+  "seed": "Seed the Workspace library, workspace assets and light theme in a fresh profile before the first navigation, with window.print replaced by a call counter. Routes: Document /#doc/pilot1-approved-document, Deck /#deck/pilot1-approved-deck.",
+  "oneRuleVariants": {
+    "document": "Append the line '# Injected chapter heading' to the body of section ch3 of the Approved Document; the engine reports exactly one issue (E05 §5.2.2).",
+    "deck": "Set slide 1's title to the empty string and the active slide to slide-2 in the Approved Deck; the engine reports exactly one issue (E04 §5.2.1)."
+  },
+  "viewportNote": "The row states name 1440 or 390 CSS px; the ledger context viewport reads 1440×900 for all of them. These recipes use the width in the state text. The Owner decides at freeze whether the context viewport should follow the state text.",
+  "keyboard": "Every row is activated by focusing the control and pressing Enter (Space for the radio); typing uses the keyboard only.",
+  "rows": {
+    "INV:src/components/DocumentExportPanel.tsx/print-again-l357c11-document-source": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#export-checks-box >> role=button[name=\"Print again\"]",
+        "theme": "light"
+      },
+      "setup": "Approved Document, Export tab, click #btn-print-digital-pdf (window.print stubbed to count calls); the confirmation box now holds Print again.",
+      "expect": "Focus the control, press Enter. Accessible name Print again; the print call count rises by one."
+    },
+    "INV:src/components/DocumentExportPanel.tsx/preflight-l390c15-document-source": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#export-checks-box >> role=button[name=\"Preflight\"]",
+        "theme": "light"
+      },
+      "setup": "One-rule Document (Approved Document with the line '# Injected chapter heading' appended to section ch3's body), Export tab; the checks box shows 1 check remaining.",
+      "expect": "Focus the control, press Enter. Accessible name Preflight; the Preflight panel (#pw-doc-preflight-panel) becomes visible and the Export panel hides."
+    },
+    "INV:src/components/DocumentExportPanel.tsx/fix-l411c17-document-source": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#export-checks-box >> role=button[name=\"Fix\"]",
+        "theme": "light"
+      },
+      "setup": "The same one-rule Document, Export tab.",
+      "expect": "Focus the control, press Enter. Accessible name Fix; the editor opens section ch3 (the section title field changes from Purpose and Scope to Verification and Approval)."
+    },
+    "INV:src/components/DocumentExportPanel.tsx/onchangescopemode-opt-id-l463c17-document-all-sections": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "role=radio[name=\"All sections\"]",
+        "theme": "light"
+      },
+      "setup": "Approved Document, Export tab at 1440×900: click Section only, then focus the All sections radio.",
+      "expect": "Press Space. aria-checked on All sections changes from false to true."
+    },
+    "INV:src/components/DocumentExportPanel.tsx/export-page-range-l538c13-document-source": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#export-page-range",
+        "theme": "light"
+      },
+      "setup": "Approved Document, Export tab, click Page(s) only.",
+      "expect": "Focus #export-page-range, press Control+A and type 1-2. The value is 1-2 and the checks box reads All checks pass on pages 1–2."
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-print-digital-pdf-l584c9-document-btn-print-digital-pdf": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Document at 390×844: open #btn-compact-export, then the Export tab.",
+      "expect": "Focus the control, press Enter. Accessible name Print to digital PDF; the print call count rises by one."
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-finish-pdf-l609c9-document-btn-finish-pdf": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Document at 390×844: open #btn-compact-export, then the Export tab.",
+      "expect": "Focus the control, press Enter. Accessible name Choose saved PDF; a file chooser opens."
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-press-preview-l636c11-document-btn-press-preview": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Document at 390×844: open #btn-compact-export, then the Export tab.",
+      "expect": "Focus the control, press Enter. Accessible name Press preview; the name becomes Hide preview, aria-expanded is true and #press-preview-panel is visible."
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-print-press-pdf-l646c11-document-btn-print-press-pdf": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Document at 390×844: open #btn-compact-export, then the Export tab.",
+      "expect": "Focus the control, press Enter. Accessible name Print to press PDF; the print call count rises by one."
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-export-doc-json-l752c11-document-btn-export-doc-json": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Document at 390×844: open #btn-compact-export, then the Export tab.",
+      "expect": "Focus the control, press Enter. Accessible name Export document as JSON; a download named doc-approved-001.pageworks.json starts."
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-export-doc-md-l760c11-document-btn-export-doc-md": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Document at 390×844: open #btn-compact-export, then the Export tab.",
+      "expect": "Focus the control, press Enter. Accessible name Export document as Markdown; a download named doc-approved-001.md starts."
+    },
+    "INV:src/components/DocumentExportPanel.tsx/next-l691c21-document-next": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#press-preview-panel >> role=button[name=\"Next\"]",
+        "theme": "light"
+      },
+      "setup": "Approved Document at 390×844: open #btn-compact-export, the Export tab, then #btn-press-preview.",
+      "expect": "Focus the control, press Enter. Accessible name Next; the page counter changes from 1/10 to 2/10."
+    },
+    "INV:src/components/PresentationExportPanel.tsx/print-again-l129c11-deck-source": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#deck-export-checks-box >> role=button[name=\"Print again\"]",
+        "theme": "light"
+      },
+      "setup": "Approved Deck, Deck Export tab, click #btn-print-deck-pdf (window.print stubbed); the box now holds Print again.",
+      "expect": "Focus the control, press Enter. Accessible name Print again; the print call count rises by one."
+    },
+    "INV:src/components/PresentationExportPanel.tsx/preflight-l162c15-deck-source": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#deck-export-checks-box >> role=button[name=\"Preflight\"]",
+        "theme": "light"
+      },
+      "setup": "One-rule Deck (Approved Deck with slide 1's title emptied, active slide 2), Deck Export tab; the box shows 1 check remaining.",
+      "expect": "Focus the control, press Enter. Accessible name Preflight; #pw-deck-preflight-panel becomes visible and the Export panel hides."
+    },
+    "INV:src/components/PresentationExportPanel.tsx/fix-l180c17-deck-source": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#deck-export-checks-box >> role=button[name=\"Fix\"]",
+        "theme": "light"
+      },
+      "setup": "The same one-rule Deck, Deck Export tab.",
+      "expect": "Focus the control, press Enter. Accessible name Fix; the active slide changes to slide 1 (the Headline field changes from Key Takeaways to empty)."
+    },
+    "INV:src/components/PresentationExportPanel.tsx/btn-print-deck-pdf-l203c9-deck-btn-print-deck-pdf": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 390×844: open #btn-compact-export, then the Deck Export tab.",
+      "expect": "Focus the control, press Enter. Accessible name Print to PDF; the print call count rises by one."
+    },
+    "INV:src/components/PresentationExportPanel.tsx/btn-finish-deck-pdf-l228c9-deck-btn-finish-deck-pdf": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 390×844: open #btn-compact-export, then the Deck Export tab.",
+      "expect": "Focus the control, press Enter. Accessible name Choose saved PDF; a file chooser opens."
+    },
+    "INV:src/components/PresentationExportPanel.tsx/btn-export-deck-json-l244c9-deck-btn-export-deck-json": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 390×844: open #btn-compact-export, then the Deck Export tab.",
+      "expect": "Focus the control, press Enter. Accessible name Export deck as JSON; a download named dck-approved-001.pageworks.json starts."
+    },
+    "INV:src/components/WorkbenchPreflightPanel.tsx/entry-onfix-l74c13-document-deck-source": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-approved-document and /#deck/pilot1-approved-deck",
+        "locator": "#pw-doc-preflight-panel >> role=button[name=\"Fix\"]; #pw-deck-preflight-panel >> role=button[name=\"Jump\"]",
+        "theme": "light"
+      },
+      "setup": "Open the Preflight tab of the one-rule Document (Fix) and of the one-rule Deck, which opens on slide 2 (Jump) at 1440×900.",
+      "expect": "Focus the control, press Enter. Document: the editor opens section ch3. Deck: the active slide changes to slide 1."
+    },
+    "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-document-open-export": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#pw-doc-preflight-panel >> role=button[name=\"Open Export\"]",
+        "theme": "light"
+      },
+      "setup": "Clean Approved Document at 390×844: open #btn-compact-export, then the Preflight tab (#btn-pages-tab-preflight).",
+      "expect": "Focus the control, press Enter. Accessible name Open Export; #pw-doc-export-panel becomes visible and the Preflight panel hides."
+    },
+    "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-deck-open-export": {
+      "fixtureIds": [
+        "component-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#pw-deck-preflight-panel >> role=button[name=\"Open Export\"]",
+        "theme": "light"
+      },
+      "setup": "Clean Approved Deck at 390×844: open #btn-compact-export, then the Deck Preflight tab (#btn-deck-tab-preflight).",
+      "expect": "Focus the control, press Enter. Accessible name Open Export; #pw-deck-export-panel becomes visible and the Preflight panel hides."
+    }
+  }
+}
