@@ -47,6 +47,8 @@ The [component inputs](../pilot1-approved-document-inputs/component-inputs.json)
 buttons, one radio and one input, activated from the keyboard), reducing it to 48.
 The [R01 inputs](../pilot1-approved-document-inputs/r01-inputs.json) bind 15 rows (sticky search, gutter, status-filter End
 key, Deck labels, inline rename, skip link and the Cmd/Ctrl+K shortcut), reducing it to 33.
+The [S07 and S03 inputs](../pilot1-s07-inputs/s07-inputs.json) bind 20 rows (delete confirmations, Cmd/Ctrl+K search, dark
+focus rows and the row-action keyboard row), reducing it to 13.
 The [handoff note](HANDOFF.md) records the batch method, the helper scripts and the remaining families.
 The [freeze checklist](FREEZE-CHECKLIST.md) lists what the Owner must supply before a freeze.
 

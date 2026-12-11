@@ -7051,6 +7051,206 @@
         "approved-deck",
         "browser-runtime-inputs"
       ]
+    },
+    "S07-primitives/workspace-confirm-cancel": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/workspace-confirm-confirm": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-confirm-cancel": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-confirm-confirm": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/deck-confirm-cancel": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/deck-confirm-confirm": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-search-empty": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-search-select": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/document-search-dismiss": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/deck-search-empty": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/deck-search-select": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-primitives/deck-search-dismiss": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S03-row-actions/keyboard": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-focus/workspace-row-action": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-focus/workspace-new": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-focus/document-search": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-focus/deck-preview": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-focus/document-inspect": {
+      "planningFamilies": [
+        "figures"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-focus/deck-status": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ]
+    },
+    "S07-focus/workspace-confirm": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -7164,183 +7364,12 @@
         "theme"
       ]
     },
-    "S07-primitives/workspace-confirm-cancel": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/workspace-confirm-confirm": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/document-confirm-cancel": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/document-confirm-confirm": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/deck-confirm-cancel": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/deck-confirm-confirm": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
     "X01-rule/press-raster": {
       "unboundFixtureIds": [
         "document",
         "figures"
       ],
       "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S03-row-actions/keyboard": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-primitives/document-search-empty": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S07-primitives/document-search-select": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S07-primitives/document-search-dismiss": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S07-primitives/deck-search-empty": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S07-primitives/deck-search-select": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S07-primitives/deck-search-dismiss": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S07-focus/workspace-row-action": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-focus/workspace-new": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-focus/document-search": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S07-focus/deck-preview": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S07-focus/document-inspect": {
-      "unboundFixtureIds": [
-        "figures"
-      ],
-      "unresolvedContextFields": [
-        "theme"
-      ]
-    },
-    "S07-focus/deck-status": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "S07-focus/workspace-confirm": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "locator",
         "theme"
       ]
     },

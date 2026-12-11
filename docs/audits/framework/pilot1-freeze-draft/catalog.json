@@ -952,6 +952,12 @@
       "state": "definition-only",
       "description": "Inputs for the R01 rows: sticky search tab order, gutter trigger fit, status-filter End key, Deck label association, inline rename focus ring, skip link and Cmd/Ctrl+K shortcut.",
       "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "s07-inputs",
+      "state": "definition-only",
+      "description": "Inputs for the S07 confirm, search and focus rows and the S03 row-action keyboard row: delete flows, Cmd/Ctrl+K search steps and dark-theme keyboard focus at 390x844.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
     }
   ],
   "inventory": [
@@ -10688,7 +10694,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "populated"
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10720,7 +10728,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "populated"
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10752,7 +10762,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10784,7 +10796,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10816,7 +10830,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10848,7 +10864,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20553,7 +20571,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "populated"
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20592,7 +20612,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "document"
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20627,7 +20649,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "document"
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20662,7 +20686,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "document"
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20697,7 +20723,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "deck"
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20732,7 +20760,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "deck"
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20767,7 +20797,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "deck"
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20803,7 +20835,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "populated"
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20839,7 +20873,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "populated"
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20874,7 +20910,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "document"
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20910,7 +20948,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "deck"
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20946,7 +20986,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "figures"
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20982,7 +21024,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "deck"
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -21017,7 +21061,9 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "populated"
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",

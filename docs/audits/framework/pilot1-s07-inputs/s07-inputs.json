@@ -1,0 +1,259 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "browserSetup": "browser-runtime-inputs",
+  "seed": "Seed the Workspace library, workspace assets and the stated theme in a fresh profile before the first navigation. Routes: Document /#doc/pilot1-approved-document, Deck /#deck/pilot1-approved-deck. The six Markdown folios are imported through the app, not seeded.",
+  "observationNote": "The draft observations are what the draft probe saw on the approved subject's build; they are not results.",
+  "rows": {
+    "S07-primitives/workspace-confirm-cancel": {
+      "fixtureIds": [
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "button[aria-label=\"Actions for T4 Synthetic Folio 2\"]",
+        "theme": "light"
+      },
+      "setup": "Fresh profile, empty library, 1440×900 (390×844 where stated). Import the six Markdown files t4-folio-1.md to t4-folio-6.md (text '# T4 Synthetic Folio N', a blank line, 'Synthetic regression fixture N.', one LF) through #workspace-file-input; all six rows exist. Click the row of T4 Synthetic Folio 2 so only it is selected. Focus the Actions button and press Enter, focus the Delete menu item and press Enter. The native dialog opens with focus on Cancel (buttons: Close dialog, Cancel, Delete document). Press Enter on Cancel.",
+      "expect": "The dialog closes and all six rows remain with the same selection (draft observation: 6 rows before and after)."
+    },
+    "S07-primitives/workspace-confirm-confirm": {
+      "fixtureIds": [
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "button[aria-label=\"Actions for T4 Synthetic Folio 2\"]",
+        "theme": "light"
+      },
+      "setup": "Fresh profile, empty library, 1440×900 (390×844 where stated). Import the six Markdown files t4-folio-1.md to t4-folio-6.md (text '# T4 Synthetic Folio N', a blank line, 'Synthetic regression fixture N.', one LF) through #workspace-file-input; all six rows exist. Click the row of T4 Synthetic Folio 2 so only it is selected. Focus the Actions button and press Enter, focus the Delete menu item and press Enter. The dialog opens with focus on Cancel. Press Tab until Delete document has focus, then press Enter.",
+      "expect": "Only T4 Synthetic Folio 2 is removed (draft observation: 6 rows before, 5 after, removed title T4 Synthetic Folio 2)."
+    },
+    "S07-primitives/document-confirm-cancel": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "button[aria-label=\"Chapter 2 actions\"]",
+        "theme": "light"
+      },
+      "setup": "Approved Document at 1440×900. Focus the button 'Chapter 2 actions' in the left sidebar and press Enter, focus the Delete menu item and press Enter. The native dialog opens with focus on Cancel (buttons: Close dialog, Cancel, Delete chapter). Press Enter on Cancel.",
+      "expect": "The dialog closes and all three chapters remain (draft observation: 3 actions buttons before and after)."
+    },
+    "S07-primitives/document-confirm-confirm": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "button[aria-label=\"Chapter 2 actions\"]",
+        "theme": "light"
+      },
+      "setup": "Approved Document at 1440×900. Focus the button 'Chapter 2 actions' in the left sidebar and press Enter, focus the Delete menu item and press Enter. The native dialog opens with focus on Cancel (buttons: Close dialog, Cancel, Delete chapter). Press Tab until the Delete chapter button has focus, then press Enter.",
+      "expect": "Only the targeted chapter is removed (draft observation: 3 actions buttons before, 2 after)."
+    },
+    "S07-primitives/deck-confirm-cancel": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "button[aria-label=\"Slide 2 actions\"]",
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900. Focus the button 'Slide 2 actions' in the left sidebar and press Enter, focus the Delete menu item and press Enter. The native dialog opens with focus on Cancel (buttons: Close dialog, Cancel, Delete slide). Press Enter on Cancel.",
+      "expect": "The dialog closes and all three slides remain (draft observation: 3 actions buttons before and after)."
+    },
+    "S07-primitives/deck-confirm-confirm": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "button[aria-label=\"Slide 2 actions\"]",
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900. Focus the button 'Slide 2 actions' in the left sidebar and press Enter, focus the Delete menu item and press Enter. The native dialog opens with focus on Cancel (buttons: Close dialog, Cancel, Delete slide). Press Tab until the Delete slide button has focus, then press Enter.",
+      "expect": "Only the targeted slide is removed (draft observation: 3 actions buttons before, 2 after)."
+    },
+    "S07-primitives/document-search-empty": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Document at 1440×900, no control focused. Press Ctrl+K (Cmd+K on macOS): focus moves to #omnisearch-input. Type 'zzzzqq'.",
+      "expect": "The inline search shows the text 'No matching actions, folios, clauses, or figures.' and focus stays on #omnisearch-input."
+    },
+    "S07-primitives/document-search-select": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Document at 1440×900, no control focused. Press Ctrl+K (Cmd+K on macOS): focus moves to #omnisearch-input. Type 'Onboarding', press Tab until the result button 'Ch 2 Onboarding Workflow' has focus (5 to 6 presses in the draft observation, passing Clear search and the panel tabs), then press Enter.",
+      "expect": "The chapter opens (draft observation: the title field changes to Onboarding Workflow). Focus then rests at the top of the editor, not on the result."
+    },
+    "S07-primitives/document-search-dismiss": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Document at 1440×900, no control focused. Press Ctrl+K (Cmd+K on macOS): focus moves to #omnisearch-input. Press Escape.",
+      "expect": "The search dismisses back to the preceding panel (draft observation: focus moves to the editor's first control and the input remains in the sidebar)."
+    },
+    "S07-primitives/deck-search-empty": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900, no control focused. Press Ctrl+K (Cmd+K on macOS): focus moves to #omnisearch-input. Type 'zzzzqq'.",
+      "expect": "The inline search shows the text 'No matching actions, folios, clauses, or figures.' and focus stays on #omnisearch-input."
+    },
+    "S07-primitives/deck-search-select": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900, no control focused. Press Ctrl+K (Cmd+K on macOS): focus moves to #omnisearch-input. Type 'Second', press Tab until the result button 'Slide 3 Second Takeaways' has focus (5 to 6 presses in the draft observation, passing Clear search and the panel tabs), then press Enter.",
+      "expect": "The slide opens (draft observation: the title field changes to Second Takeaways). Focus then rests at the top of the editor, not on the result."
+    },
+    "S07-primitives/deck-search-dismiss": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Approved Deck at 1440×900, no control focused. Press Ctrl+K (Cmd+K on macOS): focus moves to #omnisearch-input. Press Escape.",
+      "expect": "The search dismisses back to the preceding panel (draft observation: focus moves to the editor's first control and the input remains in the sidebar)."
+    },
+    "S03-row-actions/keyboard": {
+      "fixtureIds": [
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "button[aria-label=\"Actions for T4 Synthetic Folio 1\"]",
+        "theme": "light"
+      },
+      "setup": "Import the six Markdown folios at 390×844 (as in the S07 workspace rows). Click the T4 Synthetic Folio 1 row. Focus its Actions button and press Enter.",
+      "expect": "The row menu (Open in editor, Duplicate, Export as JSON, Delete) opens; Escape closes it; the selection is unchanged (draft observation: 1 selected before and after) and focus stays on the Actions button."
+    },
+    "S07-focus/workspace-row-action": {
+      "fixtureIds": [
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "button[aria-label=\"Actions for T4 Synthetic Folio 1\"]",
+        "theme": "dark"
+      },
+      "setup": "With the dark theme (pageworks-theme-v1 = dark) at 390×844 and keyboard only. Import the six Markdown folios, click T4 Synthetic Folio 1, then press Tab once.",
+      "expect": "The active control has a solid 2px outline, 1px offset and an opaque color. Draft observation: Actions for T4 Synthetic Folio 1, 2px solid, 1px, rgb(102, 178, 255)."
+    },
+    "S07-focus/workspace-new": {
+      "fixtureIds": [
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#btn-new-document-top",
+        "theme": "dark"
+      },
+      "setup": "With the dark theme (pageworks-theme-v1 = dark) at 390×844 and keyboard only. Import the six folios and press Tab from the page start until #btn-new-document-top has focus (four presses).",
+      "expect": "The active control has a solid 2px outline, 1px offset and an opaque color. Draft observation: 2px solid, 1px, opaque oklab color."
+    },
+    "S07-focus/document-search": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "dark"
+      },
+      "setup": "With the dark theme (pageworks-theme-v1 = dark) at 390×844 and keyboard only. Approved Document, open #btn-compact-left-drawer, wait 0.9 s, press Tab until #omnisearch-input has focus (eight presses).",
+      "expect": "The active control has a solid 2px outline, 1px offset and an opaque color. Draft observation: 2px solid, 1px, rgb(248, 250, 252)."
+    },
+    "S07-focus/deck-preview": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "dark"
+      },
+      "setup": "With the dark theme (pageworks-theme-v1 = dark) at 390×844 and keyboard only. Approved Deck, press Tab until #btn-compact-preview has focus (four presses).",
+      "expect": "The active control has a solid 2px outline, 1px offset and an opaque color. Draft observation: 2px solid, 1px, rgb(226, 232, 240)."
+    },
+    "S07-focus/document-inspect": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "dark"
+      },
+      "setup": "With the dark theme (pageworks-theme-v1 = dark) at 390×844 and keyboard only. Approved Document, open the left drawer and the Figure manager, open the Actions menu of pilot1-roundtrip.svg, choose Inspect so #pw-asset-inspect-dialog opens, then press Tab four times, recording each stop.",
+      "expect": "The active control has a solid 2px outline, 1px offset and an opaque color. Draft observation: four stops inside the dialog (Ch. 1, btn-asset-inspect-preset, Copy Markdown, Rename), each 2px solid, 1px, opaque."
+    },
+    "S07-focus/deck-status": {
+      "fixtureIds": [
+        "s07-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "button[aria-label=\"Deck status\"]",
+        "theme": "dark"
+      },
+      "setup": "With the dark theme (pageworks-theme-v1 = dark) at 390×844 and keyboard only. Approved Deck, open the left drawer, press the button Deck properties, then Edit deck metadata, and press Tab until Deck status has focus (three presses).",
+      "expect": "The active control has a solid 2px outline, 1px offset and an opaque color. Draft observation: 2px solid, 1px, rgb(248, 250, 252)."
+    },
+    "S07-focus/workspace-confirm": {
+      "fixtureIds": [
+        "s07-inputs",
+        "populated",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "dialog[open] button:has-text(\"Delete document\")",
+        "theme": "dark"
+      },
+      "setup": "With the dark theme (pageworks-theme-v1 = dark) at 390×844 and keyboard only. Import the six folios, click T4 Synthetic Folio 2, open its Actions menu, choose Delete and press Tab once from Cancel.",
+      "expect": "The active control has a solid 2px outline, 1px offset and an opaque color. Draft observation: Delete document, inside the dialog, 2px solid, 1px, rgb(102, 178, 255)."
+    }
+  }
+}
