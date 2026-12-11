@@ -29,7 +29,7 @@ context and authority work. Validate this package in draft mode.
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "edf3da28391814b76a3366d38f1ba7bff019f509ed48b833f689660a8c572559"
+    "sha256": "42a1a30a85c22028c4e8b382b9ae27386e5ff7bbd25b8c596535cd1b5f5b9035"
   },
   "pins": {
     "subjectRef": {
@@ -4395,6 +4395,17 @@ context and authority work. Validate this package in draft mode.
         "revision": "r01-inputs-r1",
         "objectId": "r01-inputs.json",
         "sha256": "a1bb23a193a925a2e9dc5dd5a2ccc8f612545d20277366316432395db04c6ef0"
+      }
+    },
+    {
+      "id": "s07-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "s07-inputs-r1",
+        "objectId": "s07-inputs.json",
+        "sha256": "508e67cdc0e17117f6a8ca2198f44103a1ff6484f127968958e567e4dbb829da"
       }
     }
   ],
@@ -17356,7 +17367,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "populated"
+          "s07-inputs",
+          "populated",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -17371,7 +17384,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "/",
-        "locator": "TBD",
+        "locator": "button[aria-label=\"Actions for T4 Synthetic Folio 2\"]",
         "host": "Workspace",
         "state": "Open destructive delete for a synthetic specimen and use keyboard to cancel.",
         "browser": "Chromium 156.0.8078.79",
@@ -17380,7 +17393,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -17390,7 +17403,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "s07-inputs",
+          "populated",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -17416,7 +17431,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "populated"
+          "s07-inputs",
+          "populated",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -17431,7 +17448,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "/",
-        "locator": "TBD",
+        "locator": "button[aria-label=\"Actions for T4 Synthetic Folio 2\"]",
         "host": "Workspace",
         "state": "Open destructive delete for a synthetic specimen and use keyboard to confirm.",
         "browser": "Chromium 156.0.8078.79",
@@ -17440,7 +17457,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -17450,7 +17467,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "s07-inputs",
+          "populated",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -17476,7 +17495,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -17491,7 +17512,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "button[aria-label=\"Chapter 2 actions\"]",
         "host": "Document",
         "state": "Open destructive delete for a synthetic specimen and use keyboard to cancel.",
         "browser": "Chromium 156.0.8078.79",
@@ -17500,7 +17521,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -17510,7 +17531,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -17536,7 +17559,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -17551,7 +17576,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "button[aria-label=\"Chapter 2 actions\"]",
         "host": "Document",
         "state": "Open destructive delete for a synthetic specimen and use keyboard to confirm.",
         "browser": "Chromium 156.0.8078.79",
@@ -17560,7 +17585,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -17570,7 +17595,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -17596,7 +17623,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -17611,7 +17640,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "button[aria-label=\"Slide 2 actions\"]",
         "host": "Deck",
         "state": "Open destructive delete for a synthetic specimen and use keyboard to cancel.",
         "browser": "Chromium 156.0.8078.79",
@@ -17620,7 +17649,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -17630,7 +17659,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -17656,7 +17687,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -17671,7 +17704,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "button[aria-label=\"Slide 2 actions\"]",
         "host": "Deck",
         "state": "Open destructive delete for a synthetic specimen and use keyboard to confirm.",
         "browser": "Chromium 156.0.8078.79",
@@ -17680,7 +17713,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -17690,7 +17723,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -34446,7 +34481,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "populated"
+          "s07-inputs",
+          "populated",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34465,7 +34502,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "/",
-        "locator": "TBD",
+        "locator": "button[aria-label=\"Actions for T4 Synthetic Folio 1\"]",
         "host": "Workspace",
         "state": "Select Stage 3 Folio 1 at 390×844 and activate its row Actions trigger by keyboard.",
         "browser": "Chromium 156.0.8078.79",
@@ -34474,7 +34511,7 @@ context and authority work. Validate this package in draft mode.
           "width": 390,
           "height": 844
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -34484,7 +34521,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "s07-inputs",
+          "populated",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -34513,7 +34552,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "document"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34537,7 +34578,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -34547,7 +34588,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -34576,7 +34619,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "document"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34600,7 +34645,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -34610,7 +34655,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -34639,7 +34686,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "document"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34663,7 +34712,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -34673,7 +34722,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -34702,7 +34753,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34726,7 +34779,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -34736,7 +34789,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -34765,7 +34820,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34789,7 +34846,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -34799,7 +34856,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -34828,7 +34887,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34852,7 +34913,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "keyboard"
       },
       "applicability": {
@@ -34862,7 +34923,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -34892,7 +34955,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "populated"
+          "s07-inputs",
+          "populated",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34907,7 +34972,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "/",
-        "locator": "TBD",
+        "locator": "button[aria-label=\"Actions for T4 Synthetic Folio 1\"]",
         "host": "Workspace",
         "state": "Use Dark and keyboard only at 390×844. Select the seeded folio then Tab to Actions.",
         "browser": "Chromium 156.0.8078.79",
@@ -34916,7 +34981,7 @@ context and authority work. Validate this package in draft mode.
           "width": 390,
           "height": 844
         },
-        "theme": "TBD",
+        "theme": "dark",
         "input": "keyboard"
       },
       "applicability": {
@@ -34926,7 +34991,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "s07-inputs",
+          "populated",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -34956,7 +35023,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "populated"
+          "s07-inputs",
+          "populated",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34971,7 +35040,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "/",
-        "locator": "TBD",
+        "locator": "#btn-new-document-top",
         "host": "Workspace",
         "state": "Use Dark and keyboard only at 390×844. Tab to #btn-new-document-top from the launched workspace.",
         "browser": "Chromium 156.0.8078.79",
@@ -34980,7 +35049,7 @@ context and authority work. Validate this package in draft mode.
           "width": 390,
           "height": 844
         },
-        "theme": "TBD",
+        "theme": "dark",
         "input": "keyboard"
       },
       "applicability": {
@@ -34990,7 +35059,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "s07-inputs",
+          "populated",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -35019,7 +35090,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "document"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -35043,7 +35116,7 @@ context and authority work. Validate this package in draft mode.
           "width": 390,
           "height": 844
         },
-        "theme": "TBD",
+        "theme": "dark",
         "input": "keyboard"
       },
       "applicability": {
@@ -35053,7 +35126,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -35083,7 +35158,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -35107,7 +35184,7 @@ context and authority work. Validate this package in draft mode.
           "width": 390,
           "height": 844
         },
-        "theme": "TBD",
+        "theme": "dark",
         "input": "keyboard"
       },
       "applicability": {
@@ -35117,7 +35194,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -35147,7 +35226,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "figures"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -35171,7 +35252,7 @@ context and authority work. Validate this package in draft mode.
           "width": 390,
           "height": 844
         },
-        "theme": "TBD",
+        "theme": "dark",
         "input": "keyboard"
       },
       "applicability": {
@@ -35181,7 +35262,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "figures"
+          "s07-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -35211,7 +35294,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -35226,7 +35311,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "button[aria-label=\"Deck status\"]",
         "host": "Deck",
         "state": "Use Dark and keyboard only at 390×844. Open Deck settings and Tab to the status selector.",
         "browser": "Chromium 156.0.8078.79",
@@ -35235,7 +35320,7 @@ context and authority work. Validate this package in draft mode.
           "width": 390,
           "height": 844
         },
-        "theme": "TBD",
+        "theme": "dark",
         "input": "keyboard"
       },
       "applicability": {
@@ -35245,7 +35330,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "s07-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -35274,7 +35361,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "populated"
+          "s07-inputs",
+          "populated",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -35289,7 +35378,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "/",
-        "locator": "TBD",
+        "locator": "dialog[open] button:has-text(\"Delete document\")",
         "host": "Workspace",
         "state": "Use Dark and keyboard only at 390×844. Open deletion confirmation for a synthetic folio and Tab to the confirm action.",
         "browser": "Chromium 156.0.8078.79",
@@ -35298,7 +35387,7 @@ context and authority work. Validate this package in draft mode.
           "width": 390,
           "height": 844
         },
-        "theme": "TBD",
+        "theme": "dark",
         "input": "keyboard"
       },
       "applicability": {
@@ -35308,7 +35397,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "s07-inputs",
+          "populated",
+          "browser-runtime-inputs"
         ]
       }
     },
