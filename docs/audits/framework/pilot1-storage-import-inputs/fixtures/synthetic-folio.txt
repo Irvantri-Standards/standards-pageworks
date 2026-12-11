@@ -1,0 +1,2 @@
+Synthetic plain-text folio.
+Second line for the imported body.

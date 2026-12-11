@@ -1,0 +1,587 @@
+{
+  "sourceFixture": {
+    "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "path": "docs/audits/framework/pilot1-reconciliation/workspace-roundtrip.pageworks.json",
+    "sha256": "cddfae56f9ec3695eeaca3d8992a27be152d42f0c732c27635bd0224fa55b1af"
+  },
+  "fixedTime": "2026-12-03T17:18:00.000Z",
+  "keys": {
+    "library": "pageworks-workspace-library-v1",
+    "draft": "pageworks-formal-doc-draft-v1",
+    "assets": "pageworks-workspace-assets-v1",
+    "mru": "pageworks-palette-mru-v1"
+  },
+  "sameCodeDocuments": [
+    {
+      "id": "pilot1-roundtrip-document",
+      "code": "DOC-001",
+      "title": "Pilot 1 round-trip Document",
+      "mode": "Formal Document",
+      "status": "Draft",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "updatedAt": "2026-12-01T12:00:00.000Z",
+      "draft": {
+        "docId": "pilot1-roundtrip-document",
+        "createdAt": "2026-12-01T12:00:00.000Z",
+        "updatedAt": "2026-12-01T12:00:00.000Z",
+        "activeId": "ch1",
+        "cover": {
+          "cov-title": "Pilot 1 round-trip Document",
+          "cov-subtitle": "",
+          "cov-id": "DOC-001",
+          "cov-version": "v0.1.0",
+          "cov-status": "Draft",
+          "cov-category": "Procedure",
+          "cov-date": "2026-11-30",
+          "cov-next-review": "2027-11-30",
+          "cov-owner": "Document Owner",
+          "cov-approver": "",
+          "cov-classification": "Internal",
+          "cov-waiver": false
+        },
+        "sections": [
+          {
+            "id": "cover",
+            "group": "front",
+            "label": "Cover",
+            "type": "form",
+            "body": ""
+          },
+          {
+            "id": "dist",
+            "group": "front",
+            "label": "Distribution List",
+            "type": "distribution",
+            "body": ""
+          },
+          {
+            "id": "toc",
+            "group": "front",
+            "label": "Table of Contents",
+            "type": "auto",
+            "body": ""
+          },
+          {
+            "id": "opening",
+            "group": "front",
+            "label": "Opening",
+            "type": "prose",
+            "body": "> [!SUMMARY]\n> This procedure defines mandatory supplier due diligence, sanctions screening, and activation sign-off."
+          },
+          {
+            "id": "ch1",
+            "group": "chapters",
+            "num": "1",
+            "label": "Purpose and Scope",
+            "type": "prose",
+            "body": "Synthetic Document round-trip marker.\n\n![Blue and gray process diagram](asset:pilot1-roundtrip.svg)\nFigure: Pilot 1 round-trip diagram {#fig-pilot1-roundtrip}",
+            "title": "Round-trip chapter"
+          },
+          {
+            "id": "ch2",
+            "group": "chapters",
+            "num": "2",
+            "label": "Onboarding Workflow",
+            "type": "prose",
+            "body": "**2.1.1** Procurement shall verify legal registration, beneficial ownership, and sanctions screening prior to issuing a vendor ID.\n\n> [!NOTE]\n> High-risk suppliers require dual sign-off from Legal and Information Security.\n\nTable: Onboarding SLA targets {#tbl-sla}\n\n| Tier | Target SLA |\n| :--- | ---: |\n| Standard vendor | 5 business days |\n| Critical tier | 12 business days |"
+          },
+          {
+            "id": "ch3",
+            "group": "chapters",
+            "num": "3",
+            "label": "Verification and Approval",
+            "type": "prose",
+            "body": "**3.1.1** Final vendor activation requires documented sign-off in the ERP master."
+          },
+          {
+            "id": "appA",
+            "group": "back",
+            "label": "Appendix A — Checklist",
+            "type": "prose",
+            "body": "- [x] Certificate of incorporation verified\n- [ ] Sanctions screening attached"
+          },
+          {
+            "id": "history",
+            "group": "back",
+            "label": "Revision History",
+            "type": "revisions",
+            "body": ""
+          },
+          {
+            "id": "backpage",
+            "group": "back",
+            "label": "Back Page",
+            "type": "backpage",
+            "body": ""
+          }
+        ],
+        "distributionRows": [
+          {
+            "name": "Procurement Lead",
+            "role": "Owner",
+            "org": "Operations"
+          },
+          {
+            "name": "Risk & Compliance",
+            "role": "Reviewer",
+            "org": "Legal"
+          }
+        ],
+        "revisionRows": [
+          {
+            "version": "v0.3.0",
+            "date": "2026-11-29",
+            "type": "Minor",
+            "summary": "Updated high-risk SLA targets",
+            "approver": "Pending"
+          }
+        ],
+        "distIncludePdf": true,
+        "revIncludePdf": true,
+        "contentsSettings": {
+          "includeToc": true,
+          "tocDepth": "Chapters & H2 sections (E05 default)",
+          "includeTof": true,
+          "includeLot": true
+        },
+        "backpageSettings": {
+          "includeInPdf": true,
+          "notice": "Controlled document — Irvantri Standards. Verify latest revision before print.",
+          "includeColophon": true
+        }
+      }
+    },
+    {
+      "id": "pilot1-roundtrip-document-sibling",
+      "code": "DOC-001",
+      "title": "Pilot 1 round-trip Document sibling",
+      "mode": "Formal Document",
+      "status": "Draft",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "updatedAt": "2026-12-01T12:00:00.000Z",
+      "draft": {
+        "docId": "pilot1-roundtrip-document-sibling",
+        "createdAt": "2026-12-01T12:00:00.000Z",
+        "updatedAt": "2026-12-01T12:00:00.000Z",
+        "activeId": "ch1",
+        "cover": {
+          "cov-title": "Pilot 1 round-trip Document sibling",
+          "cov-subtitle": "",
+          "cov-id": "DOC-001",
+          "cov-version": "v0.1.0",
+          "cov-status": "Draft",
+          "cov-category": "Procedure",
+          "cov-date": "2026-11-30",
+          "cov-next-review": "2027-11-30",
+          "cov-owner": "Document Owner",
+          "cov-approver": "",
+          "cov-classification": "Internal",
+          "cov-waiver": false
+        },
+        "sections": [
+          {
+            "id": "cover",
+            "group": "front",
+            "label": "Cover",
+            "type": "form",
+            "body": ""
+          },
+          {
+            "id": "dist",
+            "group": "front",
+            "label": "Distribution List",
+            "type": "distribution",
+            "body": ""
+          },
+          {
+            "id": "toc",
+            "group": "front",
+            "label": "Table of Contents",
+            "type": "auto",
+            "body": ""
+          },
+          {
+            "id": "opening",
+            "group": "front",
+            "label": "Opening",
+            "type": "prose",
+            "body": "> [!SUMMARY]\n> This procedure defines mandatory supplier due diligence, sanctions screening, and activation sign-off."
+          },
+          {
+            "id": "ch1",
+            "group": "chapters",
+            "num": "1",
+            "label": "Purpose and Scope",
+            "type": "prose",
+            "body": "Synthetic Document round-trip marker.\n\n![Blue and gray process diagram](asset:pilot1-roundtrip.svg)\nFigure: Pilot 1 round-trip diagram {#fig-pilot1-roundtrip}",
+            "title": "Round-trip chapter"
+          },
+          {
+            "id": "ch2",
+            "group": "chapters",
+            "num": "2",
+            "label": "Onboarding Workflow",
+            "type": "prose",
+            "body": "**2.1.1** Procurement shall verify legal registration, beneficial ownership, and sanctions screening prior to issuing a vendor ID.\n\n> [!NOTE]\n> High-risk suppliers require dual sign-off from Legal and Information Security.\n\nTable: Onboarding SLA targets {#tbl-sla}\n\n| Tier | Target SLA |\n| :--- | ---: |\n| Standard vendor | 5 business days |\n| Critical tier | 12 business days |"
+          },
+          {
+            "id": "ch3",
+            "group": "chapters",
+            "num": "3",
+            "label": "Verification and Approval",
+            "type": "prose",
+            "body": "**3.1.1** Final vendor activation requires documented sign-off in the ERP master."
+          },
+          {
+            "id": "appA",
+            "group": "back",
+            "label": "Appendix A — Checklist",
+            "type": "prose",
+            "body": "- [x] Certificate of incorporation verified\n- [ ] Sanctions screening attached"
+          },
+          {
+            "id": "history",
+            "group": "back",
+            "label": "Revision History",
+            "type": "revisions",
+            "body": ""
+          },
+          {
+            "id": "backpage",
+            "group": "back",
+            "label": "Back Page",
+            "type": "backpage",
+            "body": ""
+          }
+        ],
+        "distributionRows": [
+          {
+            "name": "Procurement Lead",
+            "role": "Owner",
+            "org": "Operations"
+          },
+          {
+            "name": "Risk & Compliance",
+            "role": "Reviewer",
+            "org": "Legal"
+          }
+        ],
+        "revisionRows": [
+          {
+            "version": "v0.3.0",
+            "date": "2026-11-29",
+            "type": "Minor",
+            "summary": "Updated high-risk SLA targets",
+            "approver": "Pending"
+          }
+        ],
+        "distIncludePdf": true,
+        "revIncludePdf": true,
+        "contentsSettings": {
+          "includeToc": true,
+          "tocDepth": "Chapters & H2 sections (E05 default)",
+          "includeTof": true,
+          "includeLot": true
+        },
+        "backpageSettings": {
+          "includeInPdf": true,
+          "notice": "Controlled document — Irvantri Standards. Verify latest revision before print.",
+          "includeColophon": true
+        }
+      }
+    }
+  ],
+  "sameCodeDecks": [
+    {
+      "id": "pilot1-roundtrip-deck",
+      "code": "DCK-002",
+      "title": "Pilot 1 round-trip Deck",
+      "mode": "16:9 Presentation",
+      "status": "Draft",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "updatedAt": "2026-12-01T12:00:00.000Z",
+      "presentation": {
+        "docId": "pilot1-roundtrip-deck",
+        "code": "DCK-002",
+        "title": "Pilot 1 round-trip Deck",
+        "status": "Draft",
+        "owner": "Document Owner",
+        "version": "v0.1.0",
+        "date": "2026-12-01",
+        "activeSlideId": "slide-1",
+        "createdAt": "2026-12-01T12:00:00.000Z",
+        "updatedAt": "2026-12-01T12:00:00.000Z",
+        "slides": [
+          {
+            "id": "slide-1",
+            "num": 1,
+            "title": "Synthetic Deck round-trip marker",
+            "layout": "Title Cover",
+            "body": "Synthetic Deck slide body for the Workspace round-trip check.",
+            "speakerNotes": "",
+            "footerNote": "Irvantri Standards"
+          },
+          {
+            "id": "slide-2",
+            "num": 2,
+            "title": "Key Takeaways",
+            "layout": "Executive Summary",
+            "body": "- Primary objective and governance scope\n- Normative compliance status\n- Next review checkpoint",
+            "speakerNotes": "",
+            "footerNote": "Irvantri Standards"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pilot1-roundtrip-deck-sibling",
+      "code": "DCK-002",
+      "title": "Pilot 1 round-trip Deck sibling",
+      "mode": "16:9 Presentation",
+      "status": "Draft",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "updatedAt": "2026-12-01T12:00:00.000Z",
+      "presentation": {
+        "docId": "pilot1-roundtrip-deck-sibling",
+        "code": "DCK-002",
+        "title": "Pilot 1 round-trip Deck sibling",
+        "status": "Draft",
+        "owner": "Document Owner",
+        "version": "v0.1.0",
+        "date": "2026-12-01",
+        "activeSlideId": "slide-1",
+        "createdAt": "2026-12-01T12:00:00.000Z",
+        "updatedAt": "2026-12-01T12:00:00.000Z",
+        "slides": [
+          {
+            "id": "slide-1",
+            "num": 1,
+            "title": "Synthetic Deck round-trip marker",
+            "layout": "Title Cover",
+            "body": "Synthetic Deck slide body for the Workspace round-trip check.",
+            "speakerNotes": "",
+            "footerNote": "Irvantri Standards"
+          },
+          {
+            "id": "slide-2",
+            "num": 2,
+            "title": "Key Takeaways",
+            "layout": "Executive Summary",
+            "body": "- Primary objective and governance scope\n- Normative compliance status\n- Next review checkpoint",
+            "speakerNotes": "",
+            "footerNote": "Irvantri Standards"
+          }
+        ]
+      }
+    }
+  ],
+  "editMarker": "Synthetic Pilot 1 identity retention edit.",
+  "legacyLibrary": [
+    {
+      "id": "pilot1-roundtrip-document",
+      "code": "DOC-001",
+      "title": "Pilot 1 round-trip Document",
+      "mode": "Formal Document",
+      "status": "Draft",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "updatedAt": "2026-12-01T12:00:00.000Z",
+      "draft": {
+        "docId": "pilot1-roundtrip-document",
+        "createdAt": "2026-12-01T12:00:00.000Z",
+        "updatedAt": "2026-12-01T12:00:00.000Z",
+        "activeId": "ch1",
+        "cover": {
+          "cov-title": "Pilot 1 round-trip Document",
+          "cov-subtitle": "",
+          "cov-id": "DOC-001",
+          "cov-version": "v0.1.0",
+          "cov-status": "Draft",
+          "cov-category": "Procedure",
+          "cov-date": "2026-11-30",
+          "cov-next-review": "2027-11-30",
+          "cov-owner": "Document Owner",
+          "cov-approver": "",
+          "cov-classification": "Internal",
+          "cov-waiver": false
+        },
+        "sections": [
+          {
+            "id": "cover",
+            "group": "front",
+            "label": "Cover",
+            "type": "form",
+            "body": ""
+          },
+          {
+            "id": "dist",
+            "group": "front",
+            "label": "Distribution List",
+            "type": "distribution",
+            "body": ""
+          },
+          {
+            "id": "toc",
+            "group": "front",
+            "label": "Contents",
+            "type": "auto",
+            "body": ""
+          },
+          {
+            "id": "opening",
+            "group": "front",
+            "label": "Opening",
+            "type": "prose",
+            "body": "> [!SUMMARY]\n> This procedure defines mandatory supplier due diligence, sanctions screening, and activation sign-off."
+          },
+          {
+            "id": "ch1",
+            "group": "chapters",
+            "num": "1",
+            "label": "Purpose and Scope",
+            "type": "prose",
+            "body": "Synthetic Document round-trip marker.\n\n![Blue and gray process diagram](asset:pilot1-roundtrip.svg)\nFigure: Pilot 1 round-trip diagram {#fig-pilot1-roundtrip}",
+            "title": "Round-trip chapter"
+          },
+          {
+            "id": "ch2",
+            "group": "chapters",
+            "num": "2",
+            "label": "Onboarding Workflow",
+            "type": "prose",
+            "body": "**2.1.1** Procurement shall verify legal registration, beneficial ownership, and sanctions screening prior to issuing a vendor ID.\n\n> [!NOTE]\n> High-risk suppliers require dual sign-off from Legal and Information Security.\n\nTable: Onboarding SLA targets {#tbl-sla}\n\n| Tier | Target SLA |\n| :--- | ---: |\n| Standard vendor | 5 business days |\n| Critical tier | 12 business days |"
+          },
+          {
+            "id": "ch3",
+            "group": "chapters",
+            "num": "3",
+            "label": "Verification and Approval",
+            "type": "prose",
+            "body": "**3.1.1** Final vendor activation requires documented sign-off in the ERP master."
+          },
+          {
+            "id": "appA",
+            "group": "back",
+            "label": "Appendix A — Checklist",
+            "type": "prose",
+            "body": "- [x] Certificate of incorporation verified\n- [ ] Sanctions screening attached"
+          },
+          {
+            "id": "history",
+            "group": "back",
+            "label": "Revision History",
+            "type": "revisions",
+            "body": ""
+          },
+          {
+            "id": "backpage",
+            "group": "back",
+            "label": "Back Page",
+            "type": "backpage",
+            "body": ""
+          }
+        ],
+        "distributionRows": [
+          {
+            "name": "Procurement Lead",
+            "role": "Owner",
+            "org": "Operations"
+          },
+          {
+            "name": "Risk & Compliance",
+            "role": "Reviewer",
+            "org": "Legal"
+          }
+        ],
+        "revisionRows": [
+          {
+            "version": "v0.3.0",
+            "date": "2026-11-29",
+            "type": "Minor",
+            "summary": "Updated high-risk SLA targets",
+            "approver": "Pending"
+          }
+        ],
+        "distIncludePdf": true,
+        "revIncludePdf": true,
+        "contentsSettings": {
+          "includeToc": true,
+          "tocDepth": "Chapters & H2 sections (E05 default)",
+          "includeTof": true,
+          "includeLot": true
+        },
+        "backpageSettings": {
+          "includeInPdf": true,
+          "notice": "Controlled document — Irvantri Standards. Verify latest revision before print.",
+          "includeColophon": true
+        }
+      }
+    }
+  ],
+  "corruptJson": "{\"items\":[",
+  "assetMap": {
+    "pilot1-roundtrip.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMTIwIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjEyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGFuZGFyZHMgUGFnZXdvcmtzIEV4cG9ydCBQaXBlbGluZSBEaWFncmFtIj4KICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI0ZGRkZGRiIgLz4KICA8cmVjdCB4PSIxNiIgeT0iMzQiIHdpZHRoPSIxMTIiIGhlaWdodD0iNTIiIHJ4PSI0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM1RjZDN0UiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogIDx0ZXh0IHg9IjcyIiB5PSI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ik5vdG8gU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzBGMTcyQSI+MS4gQXV0aG9yaW5nPC90ZXh0PgogIDxsaW5lIHgxPSIxMjgiIHkxPSI2MCIgeDI9IjE1NCIgeTI9IjYwIiBzdHJva2U9IiM1RjZDN0UiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogIDxyZWN0IHg9IjE1NCIgeT0iMzQiIHdpZHRoPSIxMTIiIGhlaWdodD0iNTIiIHJ4PSI0IiBmaWxsPSIjMDkyQjU1IiBzdHJva2U9IiMwOTJCNTUiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogIDx0ZXh0IHg9IjIxMCIgeT0iNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNGRkZGRkYiPjIuIFByZWZsaWdodDwvdGV4dD4KICA8bGluZSB4MT0iMjY2IiB5MT0iNjAiIHgyPSIyOTIiIHkyPSI2MCIgc3Ryb2tlPSIjNUY2QzdFIiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICA8cmVjdCB4PSIyOTIiIHk9IjM0IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjUyIiByeD0iNCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjNUY2QzdFIiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICA8dGV4dCB4PSIzNDgiIHk9IjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iTm90byBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMEYxNzJBIj4zLiBTY29wZWQgUERGPC90ZXh0Pgo8L3N2Zz4K",
+    "pilot1-roundtrip-second.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMTIwIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjEyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGFuZGFyZHMgUGFnZXdvcmtzIEV4cG9ydCBQaXBlbGluZSBEaWFncmFtIj4KICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI0ZGRkZGRiIgLz4KICA8cmVjdCB4PSIxNiIgeT0iMzQiIHdpZHRoPSIxMTIiIGhlaWdodD0iNTIiIHJ4PSI0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM1RjZDN0UiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogIDx0ZXh0IHg9IjcyIiB5PSI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ik5vdG8gU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzBGMTcyQSI+MS4gQXV0aG9yaW5nPC90ZXh0PgogIDxsaW5lIHgxPSIxMjgiIHkxPSI2MCIgeDI9IjE1NCIgeTI9IjYwIiBzdHJva2U9IiM1RjZDN0UiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogIDxyZWN0IHg9IjE1NCIgeT0iMzQiIHdpZHRoPSIxMTIiIGhlaWdodD0iNTIiIHJ4PSI0IiBmaWxsPSIjMDkyQjU1IiBzdHJva2U9IiMwOTJCNTUiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogIDx0ZXh0IHg9IjIxMCIgeT0iNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNGRkZGRkYiPjIuIFByZWZsaWdodDwvdGV4dD4KICA8bGluZSB4MT0iMjY2IiB5MT0iNjAiIHgyPSIyOTIiIHkyPSI2MCIgc3Ryb2tlPSIjNUY2QzdFIiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICA8cmVjdCB4PSIyOTIiIHk9IjM0IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjUyIiByeD0iNCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjNUY2QzdFIiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICA8dGV4dCB4PSIzNDgiIHk9IjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iTm90byBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMEYxNzJBIj4zLiBTY29wZWQgUERGPC90ZXh0Pgo8L3N2Zz4K"
+  },
+  "budget": {
+    "seed": {
+      "k1": "alpha",
+      "longer": "βeta"
+    },
+    "cutoffChars": 5242880,
+    "acceptedAdditionalChars": 1024,
+    "rejectedAdditionalChars": 6291456,
+    "fillCharacter": "x"
+  },
+  "quotaFault": {
+    "name": "QuotaExceededError",
+    "message": "Synthetic Pilot 1 storage quota",
+    "failOnlyKey": "pageworks-workspace-library-v1"
+  },
+  "alertMessage": "Synthetic Pilot 1 storage read alert.",
+  "mruInputs": {
+    "valid": [
+      "confirm",
+      "search",
+      "preview"
+    ],
+    "invalid": "{\"ids\":",
+    "record": [
+      "cmd-01",
+      "cmd-02",
+      "cmd-03",
+      "cmd-04",
+      "cmd-05",
+      "cmd-06",
+      "cmd-07",
+      "cmd-08",
+      "cmd-09",
+      "cmd-04"
+    ]
+  },
+  "copyCodes": [
+    "DOC-001",
+    "DOC-001-COPY"
+  ],
+  "coverOverrides": {
+    "cov-title": "Synthetic metadata control",
+    "cov-id": "PILOT1-DOC-CONTROL",
+    "cov-status": "Draft"
+  },
+  "newDeck": {
+    "id": "pilot1-default-deck",
+    "code": "DCK-012",
+    "title": "Synthetic default Deck"
+  },
+  "blobDownload": {
+    "name": "synthetic-blob.txt",
+    "mime": "text/plain;charset=utf-8"
+  },
+  "textDownload": {
+    "name": "synthetic-utf8.md",
+    "mime": "text/markdown;charset=utf-8"
+  },
+  "jsonDownload": {
+    "name": "synthetic-workspace-backup.json",
+    "mime": "application/json;charset=utf-8"
+  }
+}

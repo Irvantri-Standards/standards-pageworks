@@ -21,7 +21,8 @@ fixture catalog in place of broad planning families. The readiness record preser
 sets of IDs.
 
 The [technical fixture bindings](../pilot1-technical-inputs/README.md) record 49 additional
-case bindings. The readiness record now lists 303 rows with remaining fixture or context gaps.
+case bindings. The readiness record initially listed 303 rows with remaining fixture or context gaps. The
+[storage and import inputs](../pilot1-storage-import-inputs/README.md) reduce that count to 260.
 
 ## Verify the draft
 

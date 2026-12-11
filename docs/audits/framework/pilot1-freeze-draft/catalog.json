@@ -778,6 +778,84 @@
       "description": "Approved subject source input at src/types/pageworks.ts.",
       "state": "definition-only",
       "pinRequired": "Resolve and verify this exact input against its pin before the formal run."
+    },
+    {
+      "id": "c01c02-rawdoc",
+      "state": "definition-only",
+      "description": "Synthetic input raw-document.pageworks.json",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-rawdeck",
+      "state": "definition-only",
+      "description": "Synthetic input raw-deck.pageworks.json",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-wrapped",
+      "state": "definition-only",
+      "description": "Synthetic input wrapped-document.pageworks.json",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-html",
+      "state": "definition-only",
+      "description": "Synthetic input synthetic-folio.html",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-md",
+      "state": "definition-only",
+      "description": "Synthetic input synthetic-folio.md",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-text",
+      "state": "definition-only",
+      "description": "Synthetic input synthetic-folio.txt",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-assetmd",
+      "state": "definition-only",
+      "description": "Synthetic input synthetic-figure-folio.md",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-malformed",
+      "state": "definition-only",
+      "description": "Synthetic input malformed.pageworks.json",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-unsupported",
+      "state": "definition-only",
+      "description": "Synthetic input unsupported.csv",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-blob",
+      "state": "definition-only",
+      "description": "Synthetic input synthetic-blob.txt",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-unicode",
+      "state": "definition-only",
+      "description": "Synthetic input synthetic-utf8.md",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "c01c02-storage",
+      "state": "definition-only",
+      "description": "Synthetic input storage-inputs.json",
+      "pinRequired": "Verify the exact proposed storage/import corpus bytes and applicable recipe before freeze."
+    },
+    {
+      "id": "workspace-metadata-control",
+      "state": "definition-only",
+      "description": "Exact repository import input tests/fixtures/sample-workspace.pageworks.json",
+      "pinRequired": "Resolve the exact commit and compare bytes to the catalog digest."
     }
   ],
   "inventory": [
@@ -11093,7 +11171,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11124,7 +11202,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11155,7 +11233,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11186,7 +11264,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11217,7 +11295,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11248,7 +11326,7 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11278,7 +11356,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "workspace-metadata-control",
+        "workspace-roundtrip"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11308,7 +11387,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "c01c02-rawdoc",
+        "workspace-metadata-control"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11338,7 +11418,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "c01c02-rawdeck",
+        "workspace-metadata-control"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11368,7 +11449,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "c01c02-wrapped",
+        "workspace-metadata-control"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11398,7 +11480,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "c01c02-malformed",
+        "c01c02-md"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11428,7 +11511,8 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "c01c02-text",
+        "c01c02-unsupported"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11458,7 +11542,7 @@
       },
       "method": "DOM-enabled deterministic utility assertion; pin runtime and fixture.",
       "fixtureIds": [
-        "imports"
+        "c01c02-html"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11488,7 +11572,9 @@
       },
       "method": "Pinned source and deterministic assertion log",
       "fixtureIds": [
-        "imports"
+        "c01c02-malformed",
+        "c01c02-md",
+        "c01c02-unsupported"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -11582,7 +11668,7 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "imports"
+        "c01c02-html"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -17738,7 +17824,7 @@
       },
       "method": "Verify the fixture SHA-256 and pass its unmodified bytes to the pinned importer with an empty library. Record input identity, errors and accepted folio count.",
       "fixtureIds": [
-        "imports"
+        "workspace-metadata-control"
       ],
       "contextKind": "technical",
       "criticality": "normal",
@@ -17768,7 +17854,8 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "imports"
+        "c01c02-blob",
+        "c01c02-storage"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -17798,7 +17885,8 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "imports"
+        "c01c02-storage",
+        "workspace-roundtrip"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -17828,7 +17916,8 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "imports"
+        "c01c02-storage",
+        "c01c02-unicode"
       ],
       "contextKind": "ui",
       "criticality": "normal",
@@ -18008,7 +18097,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18038,7 +18127,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18068,7 +18157,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18098,7 +18187,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18128,7 +18217,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18158,7 +18247,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18188,7 +18277,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18218,7 +18307,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18248,7 +18337,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "populated"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18278,7 +18367,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18308,7 +18397,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18338,7 +18427,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18368,7 +18457,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18398,7 +18487,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18428,7 +18517,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18458,7 +18547,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "deck"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18488,7 +18577,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "deck"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18518,7 +18607,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18740,7 +18829,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18770,7 +18859,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -18800,7 +18889,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "technical",
       "criticality": "high",
@@ -20562,7 +20651,7 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "storage"
+        "c01c02-storage"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20595,8 +20684,7 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "storage",
-        "document"
+        "c01c02-storage"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20629,8 +20717,7 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "storage",
-        "deck"
+        "c01c02-storage"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20694,7 +20781,8 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "imports"
+        "c01c02-malformed",
+        "c01c02-md"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -20727,8 +20815,8 @@
       },
       "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
       "fixtureIds": [
-        "imports",
-        "figures"
+        "c01c02-assetmd",
+        "workspace-roundtrip"
       ],
       "contextKind": "ui",
       "criticality": "high",

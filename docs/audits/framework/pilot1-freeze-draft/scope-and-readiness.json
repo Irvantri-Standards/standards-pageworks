@@ -4314,6 +4314,390 @@
       "exactFixtureIds": [
         "subject-src-types-pageworks-ts"
       ]
+    },
+    "INV:src/utils/storage.ts/doc-identity": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/deck-identity": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/prune": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/corrupt": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/quota": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/migration": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/wrapped": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "workspace-metadata-control",
+        "workspace-roundtrip"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/raw-doc": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-rawdoc",
+        "workspace-metadata-control"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/raw-deck": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-rawdeck",
+        "workspace-metadata-control"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/wrapped-item": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-wrapped",
+        "workspace-metadata-control"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/markdown": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-malformed",
+        "c01c02-md"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/text": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-text",
+        "c01c02-unsupported"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/html": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-html"
+      ]
+    },
+    "INV:src/utils/workspaceImport.ts/mixed": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-malformed",
+        "c01c02-md",
+        "c01c02-unsupported"
+      ]
+    },
+    "C02-import/html-host": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-html"
+      ]
+    },
+    "INV:tests/fixtures/sample-workspace.pageworks.json/pinned-input": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "workspace-metadata-control"
+      ]
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadblobfile": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-blob",
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadjsonfile": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage",
+        "workspace-roundtrip"
+      ]
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadtextfile": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage",
+        "c01c02-unicode"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-workspace-assets-key": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-corrupt-draft-backup-key": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-corrupt-assets-backup-key": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-local-storage-quota-chars": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-reportstoragealert": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-getlocalstoragebudget": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-loadworkspaceassets": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/contract-saveworkspaceassets": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-generateuniquecopycode": {
+      "planningFamilies": [
+        "populated"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-formattimestamp": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultformalsections": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultcover": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultdistributionrows": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultrevisionrows": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createsampleformaldocument": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createsamplepresentation": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-buildnewpresentationdraft": {
+      "planningFamilies": [
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-buildformaldraftforitem": {
+      "planningFamilies": [
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/dormant-palette-mru-key": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/dormant-getpalettemru": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "INV:src/utils/storage.ts/dormant-recordpalettemru": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "C01-storage/quota-notice": {
+      "planningFamilies": [
+        "storage"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "C01-storage/reload-document": {
+      "planningFamilies": [
+        "storage",
+        "document"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "C01-storage/reload-deck": {
+      "planningFamilies": [
+        "storage",
+        "deck"
+      ],
+      "exactFixtureIds": [
+        "c01c02-storage"
+      ]
+    },
+    "C02-import/json-round-trip": {
+      "planningFamilies": [
+        "workspace-roundtrip"
+      ],
+      "exactFixtureIds": [
+        "workspace-roundtrip"
+      ]
+    },
+    "C02-import/mixed-notice": {
+      "planningFamilies": [
+        "imports"
+      ],
+      "exactFixtureIds": [
+        "c01c02-malformed",
+        "c01c02-md"
+      ]
+    },
+    "C02-import/markdown-body": {
+      "planningFamilies": [
+        "imports",
+        "figures"
+      ],
+      "exactFixtureIds": [
+        "c01c02-assetmd",
+        "workspace-roundtrip"
+      ]
     }
   },
   "pendingRowInputs": {
@@ -6357,132 +6741,6 @@
         "version"
       ]
     },
-    "INV:src/utils/storage.ts/doc-identity": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/deck-identity": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/prune": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/corrupt": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/quota": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/migration": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/wrapped": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/raw-doc": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/raw-deck": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/wrapped-item": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/markdown": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/text": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/html": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceImport.ts/mixed": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "X01-rule/press-raster": {
       "unboundFixtureIds": [
         "document",
@@ -6498,14 +6756,6 @@
       ],
       "unresolvedContextFields": [
         "locator",
-        "theme"
-      ]
-    },
-    "C02-import/html-host": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
         "theme"
       ]
     },
@@ -6545,43 +6795,25 @@
         "version"
       ]
     },
-    "INV:tests/fixtures/sample-workspace.pageworks.json/pinned-input": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
     "INV:src/utils/exportFiles.ts/contract-downloadblobfile": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
+      "unboundFixtureIds": [],
       "unresolvedContextFields": [
         "route",
-        "locator",
-        "theme"
+        "locator"
       ]
     },
     "INV:src/utils/exportFiles.ts/contract-downloadjsonfile": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
+      "unboundFixtureIds": [],
       "unresolvedContextFields": [
         "route",
-        "locator",
-        "theme"
+        "locator"
       ]
     },
     "INV:src/utils/exportFiles.ts/contract-downloadtextfile": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
+      "unboundFixtureIds": [],
       "unresolvedContextFields": [
         "route",
-        "locator",
-        "theme"
+        "locator"
       ]
     },
     "INV:src/utils/pdfFinish.ts/contract-press-sheet-width-pt": {
@@ -6623,195 +6855,6 @@
     "INV:src/utils/preflight.ts/contract-countrealiseddocumentwords": {
       "unboundFixtureIds": [
         "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-workspace-assets-key": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-corrupt-draft-backup-key": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-corrupt-assets-backup-key": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-local-storage-quota-chars": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-reportstoragealert": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-getlocalstoragebudget": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-loadworkspaceassets": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/contract-saveworkspaceassets": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-generateuniquecopycode": {
-      "unboundFixtureIds": [
-        "populated"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-formattimestamp": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultformalsections": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultcover": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultdistributionrows": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultrevisionrows": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-createsampleformaldocument": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-createsamplepresentation": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-buildnewpresentationdraft": {
-      "unboundFixtureIds": [
-        "deck"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/workspaceDefaults.ts/contract-buildformaldraftforitem": {
-      "unboundFixtureIds": [
-        "document"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/dormant-palette-mru-key": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/dormant-getpalettemru": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "INV:src/utils/storage.ts/dormant-recordpalettemru": {
-      "unboundFixtureIds": [
-        "storage"
       ],
       "unresolvedContextFields": [
         "tool",
@@ -7111,61 +7154,6 @@
     "S07-focus/workspace-confirm": {
       "unboundFixtureIds": [
         "populated"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "C01-storage/quota-notice": {
-      "unboundFixtureIds": [
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "C01-storage/reload-document": {
-      "unboundFixtureIds": [
-        "document",
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "C01-storage/reload-deck": {
-      "unboundFixtureIds": [
-        "deck",
-        "storage"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "C02-import/json-round-trip": {
-      "unboundFixtureIds": [],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "C02-import/mixed-notice": {
-      "unboundFixtureIds": [
-        "imports"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
-      ]
-    },
-    "C02-import/markdown-body": {
-      "unboundFixtureIds": [
-        "figures",
-        "imports"
       ],
       "unresolvedContextFields": [
         "locator",

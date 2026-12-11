@@ -29,7 +29,7 @@ context and authority work. Validate this package in draft mode.
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "86060191b55c077c89c70df698721b253cfc5ea0f857e2af883184267d6b7c37"
+    "sha256": "5e30058304510634fa68e9a2beaa0f68cf1fba5e00d60a0998121e41d5d3cee5"
   },
   "pins": {
     "subjectRef": {
@@ -454,36 +454,37 @@ context and authority work. Validate this package in draft mode.
     "allowedContextDigests": [
       "003343c63c8b17de66676f09904763db1f2406132ceb04d605b9ad589e9d0f5f",
       "0043156ed4c4007921be375bb600beec1a65f19426f3d4ef49669fc40ca1fc5f",
+      "0068ff5a8693b6710dc40f20bd84215040be09b83df4740724121df6954e7053",
       "009403ce454d61b9557bb0ea9580f4ca1493c028298d7e3c49298717d40efd7c",
       "0095c986867842fc07a60e1e350a552a72f5b21375011b6f34be6ed3a1142291",
       "0121c30cb3d1026aa34a6e413fb6e598df87a8d3313b3fdd8bd9811bdb23a996",
       "0150a091376055a0d9b89d545369040f5bc5dec4bcaa75735da70497498b04f2",
-      "01da09364ac03f8393d250c2ed22bc07d41bc674889a0a844f71aeff99a4930f",
+      "0153062ba3d928b20dad33e3ba3abee740141d0cf23fa3e5f37bc84aaccc2e21",
       "02346063754fcad90c65fd23546594b4bb3b8dd6a2080e803858c1ce2cf2d526",
+      "02fd14083497b6e392853883ec24ecb11eb7e6b567089b65bd903e5a6deb5df4",
       "03292908641cd96b081e1b60cfaf1932e23cb8911cfd1eb3d4b86d891c4633cd",
-      "047174c5db287e213f54730be6bd31063e0c0876b5eb8b7f89d64fab3bf7eec9",
+      "046420a45031628414a2a0df4df0908c001c815fd3eaf9bacbab2f0d726ae59f",
       "04a39ccc62f808195c3270a5b37cf838d7effde7e3dcbb55743ff4856d551ea2",
       "04c665f998f4911c994854f8a5853189ea89797fc3d61c0bed03fa9db3b88397",
       "04f0c4d83778e548f3de9dca7b4ef7abc1315aa70162d42bd94decade5bce432",
       "051e2315abc31ee053fd077e274624f997680a735459dac4e48c4112466fe4d2",
-      "056f5a5b64d9d32256a512d0bdb79545a6704434f780c9f61ca5fbbb3cbebd9c",
       "059acacb4d6b2e929e6fc993ce66faf02f94bb5d4a4352ffc3a6520e3d686d46",
       "05dde633f2e74ac6f496ad63b3a469a4a9ec5e29ca74491bbc8c2deb8f1b4609",
-      "0650fadb5a98e05857613a1ba802f5aef140a04b5edccb6e0af572cb99f9bdbc",
+      "0657d3a50ec07b21620890437424091dab51e6b4255cd6cfc4814bc0f5f8faa6",
       "0677c0537e81e7136750d604d738f0251c73d8140725d8ea59f1c450deaba886",
       "0770b300fda35bc73e30db16f613104504d7ea63bda879ec406a6d8bd1b667c7",
-      "085e6d85e3a739f3918113d2b5892575329508de9d347f94ecd79f27dd0e216f",
       "08df82317931e6807f0da9335174a155ca8251d0d5b8fef3d1197ce79aa6bdee",
       "091a03ce2c0f6685c02714bc2d665b1a6bccf4b29831292fb4bbaebeff0416a1",
       "092fa5a3ec79ff34aada9c15b72ca6888161d6e7f831de98e79e05e6f92c15fa",
       "09668b55be4caa81cde3df2892c2adee6ac8cb3db96980842311f524c27fd4c0",
-      "0970b6d94999d195d4bef1bc477b966bd99e3ce2d759f0ae1eb761de63d56902",
       "097c116afe4b23e502cbdce72f85b53e461b53b11e0ddeb4c4e5e6e3f4d9e519",
       "0a83b7425b8812898f788afaf5bef0f26d348ff4321931c6c4bc63cf8be3d188",
       "0af76db33917c1c25092435b2fceda53f33d438058fd81b2fc35445744f31663",
       "0c313e1d1440cb6d0e787eed59e0862c85e7e65a7a56190548e8455fd1333d25",
       "0c4f7b58c4a10c186d12d1efd8c2c0b6233dc4801e45b0a22ab6b11e19c78f3d",
+      "0c754524f3c2ae76189f4bdf16864cbc3526650d930a7cc78513facfc2a25ca1",
       "0c872fed7dcb728ff57b4ccddc1f29252acaf705e96747f7d5bc7330cc9721f2",
+      "0dc155d951d072b11004fb94ec91c31fb286139c0aff1c0383dcc46085796319",
       "0dc3e4e81c72851e1fc44538131276bf55dd1f11897e59beade2062169d6c533",
       "0fc593981ac61639b5e119819aef0f6fdf7af642c5dcef73436f3dd32b20a89b",
       "11766d2d8612eb3d3d6618df864534c862a0378d6cea28fd6e508a8acbde77d1",
@@ -493,6 +494,7 @@ context and authority work. Validate this package in draft mode.
       "122ea0b7d2d62f36090a08ecf1414ebf1c2a79eb9272a8070bb0870fd68fa785",
       "12a0aed53cd079b3d8968dc6c9dd9e1ffcf0bd0248223e0c6c11716365fc6f84",
       "12a44ce93004b932428b5aeda2d28784ae4b451e79659a05c226ca5caa573eab",
+      "12fa81725541e9efda3bd018ebf9624e05965b16803859912f5464b59bc18052",
       "134238ff17dc6a8564e0964a9523fcd36b5c56d5233cb0d56f6cb9b0327bb171",
       "13f3112c3df9bbc638afd2b4085408fd38f47dfd66905ffe479c87aa176c0827",
       "13f7023c8cd12cde2c44c451209d0fef989c20a2805faa279ec386106fca32df",
@@ -503,7 +505,6 @@ context and authority work. Validate this package in draft mode.
       "164cf326e729f025746468787bfb22364980e748224e8324d9b462f637362f32",
       "165036700ff198c6277c31a3ef236939d4cb43fea87af3514fdcebe5f6edaf97",
       "173372403b728b9e1e1bf0f75c4176e3ea8b0feaefe16d7ef3873e118cc3c830",
-      "18d276eb52db3be57fabf15591759e7aa9c472bebb85a04cb7251e83d50e0989",
       "190b03d0544c27fd3f3826a836f8aae5794aed9cd123258a635e62b0b85f9646",
       "191e2a765c25509c31397222df841d340f29ac89667f219f2c96e57eae8b7bc6",
       "192075f96a5bafe2ea94bd7e3e207f54929bb1178ecfaafc9ac93d1bc2f2c8ff",
@@ -511,18 +512,16 @@ context and authority work. Validate this package in draft mode.
       "1a5c626244e30b488e7b9387e54d31810e075df7949d08062023012fb42ec9c1",
       "1a64336278f3cdbe7391a626dbdef7e1b56f2fdbf6c6545c2f56a10086e4b04c",
       "1a7df2fe7b616a28c8366d23a921a595e58937682d0709b92e10f6dc75704aaf",
-      "1ad7ad412c54cbcdd59d15fdf9f3a3178b40d8de89cc26e50e12255dad457064",
       "1ae7ce29f8fc4c89f62d72ba6093da4b62cc5489225f82ba33cfc853210e2b4b",
       "1bc109cd089cd0c54538e76e5875edffb6af03ecbf22a727e7f73f221c5a9003",
-      "1bd9a69bebe5891c84e6d0839ea55ff6549d0abfc5b8074f7b20a5e363e0b869",
       "1c4ac656a3c49a049268d1201e4985f3b4259fac442cb64d5139801a7112faf2",
       "1c89a9bf68d06d2e4f08bc6a77d2c7f9fc21de3edbd5e51c72bd6c79690addb8",
       "1c9a1ab3723c4b2c441143d3ee6f849d4e8092547415f32ae9dc41e17903e550",
       "1cce3c547a02206636c84f55b85b195b3ad7f5b70557734d40535d51baa3bc1a",
-      "1d17799461e797a9acf63ab23a3aa78136f533857476302d61d73487820b556c",
       "1dfb572bd20e695b2a6ce28ad0b51c0a25d1c36a7ee957e6be8bba4c36870bb6",
       "1ea68d1a9ea020709ae675deddcae38acf47272b7e96f33e41b22328736a5dae",
       "1efcb5242966878518a87e843996a5447e0280c14aeb65a9306a3f9bd7c90555",
+      "1fe063737f5e05b0920ebec2d0bbe2034a7a79c215ba0c3426168b9bb8fe602c",
       "1ffa54dbd84f799a28c2d9a6288f6ed327f390c8537255739deeff4a96332eb2",
       "2123a353d8311c0909bea4966a6cd6cdc82d667dff10905c0471dbc5cea6a888",
       "21c68da4d777124606e29261c8a8f280234711da251d20c0da901c49c3110286",
@@ -555,23 +554,24 @@ context and authority work. Validate this package in draft mode.
       "2e256d01611a4ca85f752801e4a38f637fb18bf26f926463d1052e6c9879a277",
       "2f38e234de3f57e1ccb2605e84072524170864b92cab3b45c03e17884348c660",
       "2f4d9ba2a2e69a5e7786186a3706c5910a2ed768adf0b11ba67b255151f29ef2",
-      "2f516d32c30edea68d1007ef596733f866ab49ba2d148acf5d143de058db710c",
       "2f599ab1b22dfc1db80567e1a5227a524d057c399350746efadf8b2203e20561",
       "301fbc9fce3940fa41cd900c409067debdf27482415ae2915cab83778d281914",
       "3042540ba9f6e7a73a98ee81a4880e48fedd9d65bf7db92517ba0ecd1ff8dee9",
       "30e59cc293b17d76ee9ae7cf6e82f774b323710a6d1aefe3b0f360e358b5d873",
       "3190ab2d2fac49ed109d0ed2b7c457a6b2e6a6662986981676750591e14748b8",
+      "32aad9e3abf4889adc4e0ac66808fba7616e5d5d658233aa52ee360f21f7a1f4",
       "334dcdf8fef5fc08175b4980918d4daa733d60f0ce05f187fa85883c7d227f49",
       "336326ed58aac59ade016a970f759ea33a9c9fb76cb342737c18242bc70ea729",
       "348f002adb81a8406df077b46d6781314e15c5a7f5ad7a7d5bd8c7f289f2c84f",
       "34a47c8b89254fd020397652b74735aacdac4172860b0fb88df2844d8b7c8540",
       "34fcb7958924368eb066da2edefc76893d0af49fc3d3a23cebe85d7e4f5f735f",
+      "359e4f9280815a354f5d4d3f39f26d4e5a7e8f2c269ed2dc31a84a72cee32af4",
       "36820988b013860db6dd4011fbc9a79837718e159cda900200bec39681b72421",
       "370c3ec3f846729e3d3106fe219f08d2d1798bcd06fe77d529babd6d20ac0710",
+      "3770ebc9c7a3192aa19f12277c7d1e9031284baea185bd2522dc2626ac6cab54",
       "37886bd7eb315a7bf6bbfc04ba1e2bd53db213f34745f72b7dd09b2fec759b9e",
       "37c404947d484a6028e053e2da4cface96b7cb34a6ec2f6d1347dfc771e84490",
       "38450d62783de0422611b9decca429eff4d59d7bc9522e85c737db064ae56da8",
-      "38c75dbfa33696933f1cbd7fca6073ea2adeace3e9d6b7c809978ced473368d5",
       "3a04b36361d9c5f34225506b76b8ecf106a8ac64cce665cbc7733cb190a150e7",
       "3a1e3c8a3061ecdf327b0a3a1c53454e97738011c5a19700f8b4a9c5418d4a31",
       "3a945d3fceb98594bdf1b2ff8ef9407e16f282484825a80d84d9534634d5a823",
@@ -583,8 +583,8 @@ context and authority work. Validate this package in draft mode.
       "3d4e18877f71d8600b96d65657ff205e54c0f3171bc91bd08ebd1ee372a84b30",
       "3d733de44514ba6681b8e2f4322fe9106f2a51c1bf5420206556bbad6a5daed2",
       "3d88b236e99d32aecdb7a457ef58b0e872ab32a626b6036cf7e2f92d92508688",
-      "3f10f16ac873fb9609d4e1d928bdaab5e97f9d0c7f5e80f94bb2023aa25cf8f1",
       "3f42aa9cba7c85aac1acd201a3c91b4bd129260210780d967def0f78b6f17201",
+      "3f6f86661bd6e89510d7d0102a09ba709d095db1419805ad9ae65d74f72e1e96",
       "3fbddf48022815a7971feb18bf183ac91601f2cdbf3fd7133937000df14a27b3",
       "4071ac55f0d9e861aa6e34f72bd5f9909da7d8f384e74fe5a3dbbb32efaf78c6",
       "4149706f15bd338f755d7ae1b083e0ea7707c2e5e0f505975067e771611b38ef",
@@ -600,27 +600,24 @@ context and authority work. Validate this package in draft mode.
       "469cc5982bc049556aa40f581989b3905eafd2840758f5c80a983f47f96440a4",
       "46c3db5a686d7e7640e15c028f90b1b930ca1f5b3c048544e076c43d6d0615a5",
       "474a862fde4aa10914592c57a36f2aaa3874fa0a9688ba333113294906f47696",
-      "478747f9b513736e67e05487878fd4520ad7acc658a33e19e5e30787389a49bd",
+      "47686deccc1c212783fae9738a880b672418dab49b5a3bf2530fe2e4bcd25076",
       "48096e0493959967b4c3f2eaca6472190b73442a53a499d445613d5cb2d71383",
-      "489296750bfc79af2249a17acd14a191f8d2da296e8bcefb9caddc8c1e549877",
       "48b722b1818d952cceca1f8425b456fe6bfd816dd9d17a90ff0e95fcf2843f90",
       "48eddb1e30317a91b50944a1add4e2b3932a0a7bf7457d0e3ab210813fc1819a",
       "4a06c709cf485356155e08c5961ec2d99e46b54b05393d9f27185ef22edfc1ad",
-      "4acc6ef85f00d1e5ee00ab4857da9f9f7cca0bc7d02cac91b4975a00f27eba97",
+      "4b86964fe1dc9ef859af4f5f4410136c0610edae90f8def7abfb7a566efd0dfc",
       "4bb5c3ade83c0464b636d4d78206fc3de3b0eb06ce9ec525bf170e4c79593ef7",
       "4bc6de4df83153913cf3164b39af7a0ee85ee7373a79c812bd3deab78585cbeb",
       "4c531378c320a465c88a449932b214377e7eca1384edc02df1e24980bda2223a",
       "4cc6c99205cc894da60e14ebc1ecb2b9bb406c440b98df3ab60e98ecc462357f",
       "4cc78f71363230ffb1964103984054f6ce3ddca9803c1495e4a953c3461c2151",
       "4cf30fc497d639a5c7e56b11211a48b339c540215bc24b0e39aed327617fc91a",
-      "4d1fac90d300063935a66bd4f15b9c9964faffb19d114f88b52b839a15bf92be",
       "4d6ae63f17bd7df2fa8701bb29f4332bca8750b0f0ea242a073afa4e5a81f652",
       "4df32466815368da201ee542bb60d84c5ec59f22451fef23f85ea22cbdf1b08b",
       "4e387854d174a72cd2881048ca2c377e9868391edf118bf79bb00376676fa341",
       "4e631dd89f886eccd1911221a1e18ffc289e93044eaae3249fda36b424d06ef7",
       "4f7bea5456180981d7d37b0742bdbaaf1230b5915342709fd75889768d9a5d00",
       "4fdd7556dfd7bca23cf0520d6ae01542e9bbb1086e0e644a1d509b215963ffa7",
-      "4ffae98a4a7f3fd19062e7df58c8970e13bc35973f5e68e1b1b1721c670f8753",
       "51b690aa18d46f6fd963c2a00288dcd160a98d52b06a1e4ab80c1fb738537e4d",
       "51fa8db8080e01854f392a7c2d417f00f75e44c4e3686c93114014e1c017f298",
       "5290f63d37710833e716570dd7f73a91671c153bbf09e3c8a8d43820115df69e",
@@ -632,12 +629,12 @@ context and authority work. Validate this package in draft mode.
       "56c44b219cc1a3bf2991808d479e92ad04f96037d090d22b345aeb6459754651",
       "5748be8b6bf83a8dc308a00cadff20bd4880f84204f5eec7efb27e661c677689",
       "575042748be16ca677bdf500b0138aa1df2841a142189950ca5d1e73b74d5fdb",
+      "577344da27b51c2a18658400a94d25a55b1a270db42488ec97410cc90a1ccd24",
       "583873346a2293f1057477866612a4c2816c2af655b1fcdc6a76e2147895eea2",
       "58391491ac96f2c1ec2bc089cfcae89bc01b62e17289b0e69429d1a058a5fc5d",
       "58715b0738987f5f3aa821b62016b982b15f377fdbe648d60034e638bc2c2103",
       "599ce4dd5723596a626d439d16a2395b891c423af552cc11a69810031679a78f",
       "59ddea45421ec463cefb99f1f9375beee1f43703040d1fb65f66334341b9c8c4",
-      "59eb52539b24e016f66e108e7705950ed1d094512cd547602965ec31988e4734",
       "5a45914c4dbad8f53d996ddd7d4f1c60763766199278448c3dab307f6d2d5718",
       "5abfc450b3ddd50f5d3df54f4f0b9f268414dd1adad4a0e39de282a1584f3ff3",
       "5ad6aa33ebf9e681dfd3b7002065c16f6c918e5be28aff9f5c5d82868c1d34a1",
@@ -647,22 +644,23 @@ context and authority work. Validate this package in draft mode.
       "5d1f08d41eb0c5e7e6b4f835a61e3f1fbbd05003065c669272c5b0d5a910de6c",
       "5d41740d2be9755e727403c737887fa11b2038395933b01bd5b82f79cec62d07",
       "5d4557332d0f30e452a7274fdbffe3bb26875cb630ec5a71e6b86999530c198d",
-      "5f0eb90f1720a1dd303aead8ec2f6b56825d0cb1168e9e1ba73b41bb351a6800",
+      "5e1606df0a3fceb47cd153f5b00697417c488c534f8fa37774bc7a5f013461fb",
       "5f701adfc37ccf34db63b5f326b8164d40f945dde263c47ef855b1746f3c89af",
+      "5f811f0474becc1ca5f92a0279e9c8f3e08232c438674f605cda26343bf84687",
       "5fd000c5ff97d9f13bfed6b9bb03c0da7493011f408b3dfed1f53962c90d4745",
       "5feb22a1da59f9a41a3e560f73507d5c51563fd138890e3aa49b82b92558567e",
       "5ff9d5d7e0178683c995f60427a03c322c07841d00a2fb8f61322423a536eeb9",
       "605c04a249b4bd0ebfa325f5b225b5f6d9548d2e0a961ba4d4a11697fd4143ad",
-      "6169eb4562b92d613d5330d530c6108e764e1d6c3b6e105f04d11d137dfd82db",
+      "6096dc379dec7f224583a19524e23647e0c210420c151ce2ecb16c71f9a7b828",
       "61f5aff7ec604282a42a6e727d4170cca3462e01fb0c0554b2c444d81713aa02",
       "62014c2afd07ee096f397b20f9550b686792e4cd37367c5e17b4e56da4fcdb75",
       "62ad9d010a7424ddd9c91fbbac7e180ca5449bea94c88e740cc1bd6a5855b6f5",
       "62b32f86a46751e38384c3ae8459280ae46ba12fdcb5e92a3dc25f0368d1e4c2",
       "62e23bc7cb8c354037765c979d0cc8af3cee3d6e470121f9d43ff313925467af",
+      "6357be55089a65bc9fcbcdc2dbece4106cafae6caa2ed031a1268dba0279115d",
       "63c70bc6a6c4dda9b64863baf96d0c717326a61ed59fa835a7ac0230bd075950",
       "6450608179438dac1ce44b71b96b087dd2290f30c191c1e9d3038c15262bde63",
       "64d56c5008a32cb84b6265d49556eb8f03c894b06ad768035fad358f40b12d69",
-      "64daeed83b59e66557ff878d5cb008f83f3c367b1be220608ff09866bbf9850c",
       "64e08839b3e939a905f25082e5530e6c825cf61b5be6ce2b666fc29cefed3d52",
       "65a3b7c1ee68af669442c9a73aa06d6ff71abc5c9f9b2d1b4f1a39a9ba31f003",
       "65bae8dfa89aff5643096f729797b9318e2ed8644d2aeecdc90740072dc330be",
@@ -672,14 +670,14 @@ context and authority work. Validate this package in draft mode.
       "673dafadd486b292e524e1f4ebbc8f6ad7f2c49cb56315aef62ed1c86c8aa36b",
       "67980034747c7966eb2de7244924d8fbde7dc96ba841e17dc545b61c29a67113",
       "68562778fb1cc9d3bd0b878be678144483e74a605540d70487772114a2d5579a",
-      "687b0bd59c71db1e6a47a62e592949c3b8026f34b57369590a083f266e0e5d4b",
+      "698638437a558781b1171218d0b650a48350c8058f2710bea76681da4c5ced18",
       "6af305f0687a2911acfa888ba5b98e1f070c7808299bed0d00a18c8a5adf5bbd",
       "6b4c29d3f6ff573767c1dfe827d94bd7dde209802a0579001defc050aa497bc9",
       "6b4f913bf2acad5406b813c44dede28726692fa8512e7178d55e1d396af75361",
       "6bab0790b8c9680a1c470f85ae73c117e66e6b1abb24a52339a2a0cef6acf61c",
+      "6bff4ebcb2f3b6c4ded478d52d0af0eccf48a2d9ae539a2ad6089c3b972478b8",
       "6c36d9bdfc3da0fa582dda351f635a5581685c18771deabb5f7d6ece33eb21ec",
       "6c9b0050db2c505ec64ff26dea7a298f2be80c4d858121be0146565af5c1a51f",
-      "6d5d6370bad40756411efa2f83cd8eab71eda71cd72eb1411ecf64faeb2f042d",
       "6dbff4423013728ecfec48ca439ec5bf091d32b2a518a1f4c6f812951fec7be3",
       "6e7c9b6a16179d641a69b991398ddd9db678512dc97b15953875fa9cd28175f8",
       "6ecad8540073a54c7348b27245487c608d346e4cb2ef41c069e0010ef72a17e6",
@@ -689,6 +687,7 @@ context and authority work. Validate this package in draft mode.
       "6ff0e1057f5a085d61fc54ee13d68b87059e2567aecc3db1082f914f8f755f74",
       "6ff740cd7e4d328e15f5338150fc42b4171ae79ae284cf6b4ce7ad35efdad7d5",
       "70e10e459d01bd58ca958c9ce634d32cb35bdf4d8e6fcb8d8f2db16bd605db8e",
+      "712c609b3565cbe4b3002312a8e213ad87e6671d61ab3a56cad87def6f5f37f3",
       "7225304dfaf8ed535e0b9cdb61f820ecc396f32b0586a03051ebc070882d4fcb",
       "7246f62d85adcd51b7933a79a5591185f260758e5ac2d9f7558ec863257b8075",
       "72e6f348a12680a490eeb9efe83c70143a549416335b011f720230830e1107cd",
@@ -699,9 +698,9 @@ context and authority work. Validate this package in draft mode.
       "74a6bdbbcfe0051cecfe6f5c1d3d52ab12715fdc72a68b276972521352ab195b",
       "75361a2d82293e50cc459ab362b62e77c15a981b8d576ff320e1088fd7354903",
       "75364d3930c3fee1cb21cfda071d24f53e9c18f7bbaaf6404cf01a9c3c86d528",
+      "76c0d03997a0e75b118e2376bdd4d2ddcff334459cc89dc203a29157c8acbcb3",
       "7836edf6fa49518a3b3113ade5c73bcb1620be0a23f7a95ddf35d20d718b1bf7",
       "7854963446d0b7f734324e14447524e54ac4612d3baf55bb02bf51f923f5d902",
-      "7867048fa7b1b0befb3b0e04ba612beae6dae3f362919475a69b7282e5bc6dc8",
       "793d283c9c96feb0d7e55f83afa81e91d1d2645ea61132573c536446490af5ca",
       "7945b903e234b07f6d56e5fc1bcb12093cc7f4375a991707d4cce33514afba41",
       "7a43d213366c86b8da952f18c2372b42aa1c1ee993b4d426f0e991381b176f0d",
@@ -712,7 +711,6 @@ context and authority work. Validate this package in draft mode.
       "7bcccc112b8c1ac48ed60ab2dea8facd791827f27cbe70a52e474fe37e7c82a5",
       "7bd49df10b1cd3f1ad52b662954a9f0ac64d7289a5396ee42b227ffbcd562fb7",
       "7c24a65f017675c0fec629389322dce5b708af2dd65963f3c736f30a0218ee77",
-      "7cd2312cb2927efe2593de720ca21a84c21bd492aa2dcc9015675db968603711",
       "7d922ab8dacfe6794d68fce4d8c8cc8980512517f2916c7c998ab1d66b9e7073",
       "7dd7f0f8614f59a8ab74137568eff48f797517a79aed82ce8627dd87bf55981b",
       "7e7869dea593230773ef81f227849b04e7e17b1e40b03e697da823290ea605e8",
@@ -756,7 +754,6 @@ context and authority work. Validate this package in draft mode.
       "90004b4d8a76eda6dc30f74d61a3c514a38b5cd6f0eae687f3cfccdd21c97a38",
       "904b9ae42585429b958ef1261b34fe5ce748a6a540053c4e848bc52f693a6c51",
       "90612a0b4a08cdfe0f4cdf4c1e10c9bdbf039e3074eceb352740a8cdbb003886",
-      "9109da4c917ee9392076f3a6dbc74594a3082b8bcc6579d4b94908bb3771d36f",
       "914ac260d8f4bc78c1b8eb766ed4cf52ae87c65da5c094b04e1cc7da14b07d15",
       "91962e68677e629283246e288412d6ec954e5c451646cb15cbb8ebe33a7c14c9",
       "925007b9f08fc53c2423dd29d4f67b36606d6b95710c5ae5df3d4df948760931",
@@ -782,11 +779,14 @@ context and authority work. Validate this package in draft mode.
       "98c6334822487aa8372c15b17004136a980b4c2bd80554f8fe857c5114e2457b",
       "98f3862c8acbaa4a8897f87883a8244837356325c26c37f961ecc232eb73c201",
       "99853727dd2d9e8929d07ccf49785c919c4d9fec1229f21ddf28d716a1a9a740",
+      "99ff0bbd768bc14d3ea34893a6c74b53a3e4226ea1f93b03172ff72654b368da",
       "9b2199a5e6a7ed2ada209a3cf7b9343972fc4803074efd9f07265edbeb5fbeae",
       "9b4314216a25a44fdf3648c39b583d9eb5875c8d62da43fd6df5c4bd622c75b9",
       "9b561339a63f78de6eee2cc4d102ecd56364035ac2904f44c5264c43d0a7407f",
       "9c6fe421982fe3fbf87d6340a02441cb30f996ff76ba7c08f20fe98c0857b266",
+      "9ca3394d87f9d5c47d0d8c51a25f185c7caf56b9c7ca76251114c9f58722d225",
       "9cc6c85d716f659929563df8f09f8c98ff99ebdbc999289f6e2301a82ae9e4cf",
+      "9d00cc6e24738966d86d484275cbbc81d48ba77e9ec802d118308ac54c58a9e6",
       "9d5d007f124419d88216933edb47252879f72bb737c845d0fed82783bf44305c",
       "a00d1b2591542543d729a401134eaf23d05fbe48e676b9dedd9646c2219ad3e4",
       "a1096556934ffc156cdfb72c04c412eb64619efd467a4fdcd38eebecb37cef12",
@@ -803,18 +803,17 @@ context and authority work. Validate this package in draft mode.
       "a6c6bcafdfd3c790d64a33f4c15f07984579de20d1c51138b16c1ecfe0ff9132",
       "a8c28089f86d990c4b2ca74d1deb1c91afe56145d9b3719ebb6ebf4aaaf304fd",
       "a8f89217a7a645932213caf6cce5cca6449bd964acb00975733cfccc40f1d62a",
-      "a9788647c50078d4ea096ab86b51d42e4ea5250554d5a3f11d251fbe287c9a38",
       "a97b46d8b0cdc54d41555d005b9e4a5e97df661fb8ac54043f6291c495d27325",
       "a9cfd2ff2886cfd8cb3e3ba92fa698eba7ff8a04d4fa4200c11181f28ab29d03",
-      "a9f130f0c0ae2dae884a9e300eb492106ff200b8edffbd122e83cc2426e39d49",
       "acbc499715734637b537e539a92e58e9316b9c46a685876da55b6531740cd106",
-      "ad0e34799079055c1cc3ee6fec4bd6374dc22f60322f03229531567a763c1d03",
       "ad0f4ad80f43a3e9e1556ab50214c586a65d7da94c04b6c1ccbdcf53940e1084",
       "ad46f55be5cdcf456c2a1c41ac3cef135383058127c6307572a89a5d930a0b13",
       "adb8ddd2a23fd56b581cfbd053880ab49fb5d30b555a043a4c246c279e2faa78",
       "add8f7c3df0b4bce515eca97855cb0b6e22028d82ba1a62e79ef0839c275ae18",
+      "aea5c12a2fb52d63b780bd644a4088b60f42b3583efea063d8a75ccdca6e2395",
       "af08fff8fa8d4a15d1a8865e99ea91808a664493285a4bfb815912d9d62c1c37",
       "af532d0fea3ebd87b7f193a71d40c3441e6f619da465d5004c21aa1d51859ce1",
+      "b0dfdca8705d88e714ca82087e9208c59bde65eeb098237ed0cca950d9597321",
       "b1192dbd9c1c4303f49f5375f0a1bb8d4a600c9638854bfd99925043f2d96b56",
       "b29bc5c193e3de4e184ae187517c30e83a84179b28f19d075f90eef3552b44bb",
       "b2d3cfc619040c050d6e6ba9bd375fcbbe14d516f4fcfeda0774e087c52f9223",
@@ -823,7 +822,6 @@ context and authority work. Validate this package in draft mode.
       "b4fcc135d417cbd14f6f314ea2cb821e895bf31abb1eb4a81f37b56eb620ca56",
       "b54bd600aadd5f383756098d0a312e229a8bd3ca0b1a13d6d945c784083f8dca",
       "b55a4517e878e788a9fa2537cdff01804a53f6aed83b7f9358108dce61fda5bf",
-      "b5f1489366bb1082fae9d3e032f88e29480aeb9796f2eed3cb2a5996ab94c35c",
       "b68cae6929503d9b2a34aeb0f8548fec9769b9d5cfdba6afc23db24c75aeeff6",
       "b7a1d32caca85089ed63ab788f09e53961222d116850001545aa56a96410074e",
       "b828d546a8edf3009f249fe52de06f18fccf61dae9ee46b3d7bb70391b629619",
@@ -835,7 +833,6 @@ context and authority work. Validate this package in draft mode.
       "bb593183e9c3beb2abbbd77ca9e69febe5679b8d03ef2e344f66b672f751c16c",
       "bb6951cbb4580dfabddaa9003ce237e3b5ec19e1f92c0dcf3cd2ceb6c17913c3",
       "bcce3ce2e5b31904bb9a0212fa48398bd98f46b91333532fdd4e4d6a4d2c1455",
-      "bd5381204fe79c1d3b1efda16502cacf90952fbfb1c19c9b09e0793097b28d85",
       "be47e6ba0d3b1968bff7f14882fdba4cc4bd2f6ff13e8aa870c21ae7a24b95db",
       "beb5685a5a48648feb43977f787f3027d45c09d7880b5a714d89c305b6d0691f",
       "beeed0560fb3a3ce2f7c4b5514f99d0ab49766bc186cf455a1092eac8640f08b",
@@ -843,10 +840,9 @@ context and authority work. Validate this package in draft mode.
       "c02bac4c29cc0d59d52fb3f5e6c24a9ebc497d10c05accd3c1eee4dd0afe86f6",
       "c0307972e97b72101d0c72adbc8b5d79bb1d1c5dbcbb581ca41bcadc4a7d0765",
       "c08f442c6b04c6c35cbd48a515f002bc37c1707df27a3a44b117c18ec752b242",
+      "c0c3d39e833531840957bf9eb86ac10ccea447b958e65f3c2114edca84d0552c",
       "c139ad6c6e7be0122563359e9f5e3d13115e8a047298d393b71838e4cf25455b",
-      "c1bd17c8134f335fb84d7cc2ee11bc8094f7e63c2ea43664101f9ee77ee0d125",
       "c28947529ee3a8ec3e653dfd38f0824ef111bf375430bc1d777adbf589ca89d2",
-      "c28d6e5d027836d8855409ca9a089aa954bba4efb8222a2a47e71f3be67a4c0b",
       "c35766def2b57e56cbe0d3040e3ff53e2cff5a833bca3b8bd0f7a4454b64143b",
       "c3c23beda2287d275c55bdd9df9eb4c83629974d23deae3918d0c00aec68590e",
       "c3d452ee52df2d05e275f32842c0264c9df8f6c668692711b1202273df280637",
@@ -859,6 +855,7 @@ context and authority work. Validate this package in draft mode.
       "c5f8491093fe6ad2bdb7dece5f9e16fb96aa648646bcc4ac21292b1627e3dd13",
       "c61dab37c769fbc52718fbea8b7096fd9dad8bc2217ddb9139acb4c5203141f2",
       "c68d0f1ab4a588a020bd6ee1110a6d46bbca1338f35a435313a07b5e6d0cfd96",
+      "c6ef1deddb76b90ade0c1ad63a84389ceab3efc4ead5806c912c21529acf96aa",
       "c70cafe632d41204bac32fc32a89607f42340ca2ba4f7c3071d036e357d296a2",
       "c71a09117b7bb2ee85708fbc0b9f1401b107cf603e0105e0ba6f10807a59c536",
       "c74f986fcbedae20e067f39fb26ea1eff5a32054f62415b07d0dca07658c94dd",
@@ -868,7 +865,6 @@ context and authority work. Validate this package in draft mode.
       "c8d3e4b6577abb47874cf6d10e332d01bd658c6d5a943fa4ed74cd4d489b6c86",
       "c8d99ef8190f1388bb47fb16a7f79f07ce588435a6546a32340fdc42fef75ad3",
       "c93d3fc08f3876f3c492e1d5371bf8b32aa370afbc0eb9f9fa86cffaae5f7449",
-      "ca67e1ab740d5f5459d9513ad41ebae06c6f92d59e2e2effa0a9ca0ed8105cf7",
       "ca9f0137d043884407e52b5109414ba5de19acf04547192f39601ff62235add7",
       "cabec483c4a48a4e6df9514d0dfed4786002f01796b0809d05a29a9138771066",
       "cb7b9518d68a35973313ac574a1b9dc617f6d7ee59149e2611f745dd1b073ca3",
@@ -880,7 +876,6 @@ context and authority work. Validate this package in draft mode.
       "ce37342950ee438cda874df6cf0f4eb7d0f5a71d000545675cee6570fd397ed0",
       "ce60bd851781283039245d31acaf8002569f5e5bbbc7c791f22144a1ddd3d7dc",
       "ce70fc208a7fb4a6e3c8183a9d6b7e15cd6dcd9091f945c7730fe4e68975dff8",
-      "cfb2bd7e782121a5586cc1582814023f667331643786c9d878ede9bd88ec92a1",
       "cfc3798173fa417c22f29e2f58684f54539bbf4cea828e139313f5f9aca6b782",
       "cfe4273f7d992fb9e8cda3de32b777954ea82508c4f5763ad43e92b14d393292",
       "d2027d67aaccae5b73c57ea423fc6febc9549a0ad4ddfca27ceb65fc99607215",
@@ -893,8 +888,10 @@ context and authority work. Validate this package in draft mode.
       "d4630b12a1b3fa760d140768a5b592bc4cbc94a57d31658d191b6e5611344b9f",
       "d479bbb167a35e66360e68cffe69513571d00e3afeabd1968978f8ade1c66b9f",
       "d4d3ded0f9957a8a2dba23eccf3b89d4da6a9bc9c259dac88e8925b462ca437c",
+      "d4dd8d989648d23b10be6e0f52399db988808dad06d98354db1486578299301c",
       "d5077c986a826277a6ea5199dad7b130cf7d71817d467b8b1c5af81f35d2281e",
       "d5ff1eea115848754b01bdc3a17b482be9a31d3c697172e91836a0a3a35484f7",
+      "d657fb44fb1af67b77ed35a9899a6b4489fad84d572474fa98d665323b845b79",
       "d679c30f7d94388cce77d41a0cf4288658978400d47757b5824545389b4d9cc1",
       "d68847043d405d33a349c12872b50bd639d85710fb400e9357cab815ea98fc0d",
       "d6f2647dc81d456a6fb418bbeda97ab893cd0ca034bdd95322a76154d74def52",
@@ -911,18 +908,18 @@ context and authority work. Validate this package in draft mode.
       "de08f71cc2144ffbaf1fef29f55cb1c019a5d56266d26a2a6b6110b6140d7a55",
       "de90bdbf913c7ca071deb0ad5c769df78f163fb0cb72b7d3205e76c09ac5ea87",
       "df0570211a8868a9d74f3eb3dbcdcda8074c84ebc00fde9a301825ef250d7d5e",
+      "dffdf369694ac61ad1edca23cb0704d10c10004ec09b52086e7eeaecdcf359fd",
       "e0c1a32d37fda7280b7d09d3d429d84e5aa90f142ecccbf17f19a95b6d50bdfa",
       "e154e8197ddbb3e4d7246e7bce8ec9f01e4944c54006f1f5713e53c1be4415ff",
       "e1639d73feb2cc29603647dd07aaf3d15898d653f1396c47d2114071135b8ee3",
       "e2656212d619314bb4220eb72bb583007b282892685e624996fc8b40ac5dd9ee",
-      "e276e5fb7218e0a8734e3ee2dc0bfd9e9b5700e990b37a3b061ac745cd7b22fc",
+      "e2f29644c2e4d9c30e0830a2bf2e45a9073e68c3901ab68bc14756a94f58bfb5",
       "e387fef93e2844fdcd95fa3bb3d25a5f61b5d8b2d4858bfbd242b06c88eea5b5",
       "e401f24754f6ca1aa63e64140b2fd38b00896a0c7d56f344f2bb1cfcc26ae4d8",
       "e4b75ca10ce4d5ae9c2d7fbc2a65d21df6a380c19202184d8a0fc9d0b0722454",
       "e502b6882c6c12dbc2452d2dd68c9b60eb3f8a9b41df9639684dee246257aa94",
       "e5eb88650ef5aefcf14b76fdc64677b9184c1fb79514390607a83807b4066d7e",
       "e62552e7ebbe98b07e3eb054d4cda691d4a8f9c20c2a1cfa04fa8025a483a85c",
-      "e66fce685056788f4b4de0d2c26d4009ac403f01595ec91d22527f465c46c30a",
       "e88df3683b16eda6628e0c5b8395ad149036472da59d2cfb9a819de50b8735d0",
       "e93c4779b25f43833a2301bb19315582cff40553e67ed8794a58bc652adf951b",
       "ea1a944d0c17e6256a523d7fa763b99c8ceee6b66ab2d41f5314e254ba413192",
@@ -937,8 +934,10 @@ context and authority work. Validate this package in draft mode.
       "eeadc6cc33bb108f6c99e4f8b4562bd6e0b20149568806bec53df84620fb71df",
       "eebc100611c46bc994697619d17f03e199be4d2e59a8d9d6f751b66943519683",
       "f0090173d877a72d438cc5a9aa2f2d89ef978a92056da25b92006f114c30750b",
+      "f0a2f2f90324b419eff23bbc2c6f127f6b63c91c67f740a6bc4f3911d990baab",
       "f0f2dcdcea73aeb0c89498aafa9cf0f7e5a9325562f95aa5c5fee68ec151eb1b",
       "f16b9f08aeadc4350d58f103064f53922e0af852fcb0573ffa7fc6f9b35597d6",
+      "f208bb35a8b85bf03f9f8cba4889a704e48d1c3ec8e7cf017c6c2e404d3a16f0",
       "f3f138e5cf4940a616ddb2e4342a89f2e0584740218b9af7a47f33f369d1042d",
       "f40ab239d32346a0b2dfaca43907d4a527f917ba93e76a43e908420483c7af85",
       "f41338f5a66d97ea65624a57d37543ef01f8152925ac2f465c6ed086faf8351d",
@@ -946,6 +945,7 @@ context and authority work. Validate this package in draft mode.
       "f57154a72bfec6ad657f84ef2ed4f3c5e883232821c224996e1841ceda2233c5",
       "f58159a1d49bf2f1415c85ed3991cc1980a6a295c681fa86adf1b98243aa4cee",
       "f72833b35dbef8a8a8c7517bb940a8ead7cccfc4500dfd69d6128d812d9c341c",
+      "f7d2e13f77291e96bf6ad4d420153fb88241f5074681bbe4ab208c5fff3d5853",
       "f7e2389bbbe8c2f70fd09d95285edb98c79cd241615caa4ed3db97a8512b8cd7",
       "f83913d5e8c6fe713806576d35aa674cc50824cdca467ea1eb1937890b2d6be3",
       "f8528365c08dc7be721e3faf5644b5b8a6708cf15966ec74d8ccc9507014ac21",
@@ -964,7 +964,8 @@ context and authority work. Validate this package in draft mode.
       "fd58af446f12cd70c93db84b2ea57200b346e5e44b5fc6764d1623772635439b",
       "fdba14acddad4bfe729105b5f42f55660b2843b670a1fde9b478e17a6f876437",
       "fdba258c5c1677579548e7970d188023054885e254b6abaaf59aa6079b7f176b",
-      "fe26a4ef2475f1cb816364910dfcdfef77c88788b29a62da545eeb4f98c61cde"
+      "fe26a4ef2475f1cb816364910dfcdfef77c88788b29a62da545eeb4f98c61cde",
+      "ff4dffd1e136043aa1554bfc02ee2608c1cb98b5e0c8d7b76e7efb57c394a54a"
     ],
     "evidenceRequirements": "Use exact sanitized evidence bytes and traceable per-row observations under ADR 0026. Final trust bindings are pending.",
     "accessRequirements": "Claude verified the 16 draft fixture bytes through the restricted route. Independent runtime evidence retrieval, custody and exact trust receipts remain pending.",
@@ -4086,6 +4087,138 @@ context and authority work. Validate this package in draft mode.
         "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
         "path": "src/types/pageworks.ts",
         "sha256": "57f7a9690c56a3a3ddb8f4600fbcc6b4ec3791cbbcc001ae3c87eddf050c52e5"
+      }
+    },
+    {
+      "id": "c01c02-rawdoc",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "raw-document.pageworks.json",
+        "sha256": "71bebf7cbce3b74a9740cc138a3697c59232d4b5d96c4df26628e24a90f36e22"
+      }
+    },
+    {
+      "id": "c01c02-rawdeck",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "raw-deck.pageworks.json",
+        "sha256": "780d06d46eda2f40886f7359a43c23782a56428cc777b15d985dbbfd26e2c51a"
+      }
+    },
+    {
+      "id": "c01c02-wrapped",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "wrapped-document.pageworks.json",
+        "sha256": "cb5510690966284a81eeab9374ec16a9bafe7a06ffa7132addba99abe2fe1b3a"
+      }
+    },
+    {
+      "id": "c01c02-html",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "synthetic-folio.html",
+        "sha256": "e3052b90cacbfc78e25f841ff6c196653d9d3a66d3738824187c5b095a414e2a"
+      }
+    },
+    {
+      "id": "c01c02-md",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "synthetic-folio.md",
+        "sha256": "45ab66b5f037e1eae38c84855958638a3e525e98da7a39bfbbaec742092c2ead"
+      }
+    },
+    {
+      "id": "c01c02-text",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "synthetic-folio.txt",
+        "sha256": "19f77a9f24cb352a390c1beb5ed258ccf397b6d09211044bb678c368574beca5"
+      }
+    },
+    {
+      "id": "c01c02-assetmd",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "synthetic-figure-folio.md",
+        "sha256": "05744a523fc16ae3bc7c3619acc0d858860d70a86a3c04c8571f4aca7cd75fb6"
+      }
+    },
+    {
+      "id": "c01c02-malformed",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "malformed.pageworks.json",
+        "sha256": "fbb64197b17c4ad6c4a1460e69c40ea71c9d0edbef15fae2d488a80affe81c32"
+      }
+    },
+    {
+      "id": "c01c02-unsupported",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "unsupported.csv",
+        "sha256": "ebfc569eaaf17011bb10bb5d179b7710dec4835fab615ba996941b69bd36bfa1"
+      }
+    },
+    {
+      "id": "c01c02-blob",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "synthetic-blob.txt",
+        "sha256": "a9c457cd598da7cce49959cc599689df88c25a28ef042229224995b9e1412cb3"
+      }
+    },
+    {
+      "id": "c01c02-unicode",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "synthetic-utf8.md",
+        "sha256": "174d2eb889714d8937f969ea12c8e86ba518e898b96b46386ed273d3927c59b8"
+      }
+    },
+    {
+      "id": "c01c02-storage",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "storage-inputs.json",
+        "sha256": "d854576367dda52e6df6f961813395a698a98f88be3890278b2ac5a111f32251"
       }
     }
   ],
@@ -18018,7 +18151,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18034,9 +18167,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "src/utils/storage.ts · saveActiveFormalDraft",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18045,7 +18178,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -18070,7 +18203,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18086,9 +18219,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "src/utils/storage.ts · savePresentationItem",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18097,7 +18230,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -18122,7 +18255,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18138,9 +18271,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "src/utils/storage.ts · saveWorkspaceLibrary",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18149,7 +18282,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -18174,7 +18307,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18190,9 +18323,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "src/utils/storage.ts · loadWorkspaceLibrary",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18201,7 +18334,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -18226,7 +18359,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18242,9 +18375,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "src/utils/storage.ts · checkLocalStorageBudgetForChars / saveWorkspaceLibrary",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18253,7 +18386,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -18278,7 +18411,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18294,9 +18427,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "src/utils/storage.ts · loadWorkspaceLibrary",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18305,7 +18438,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -18329,7 +18462,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "imports"
+          "workspace-metadata-control",
+          "workspace-roundtrip"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18345,9 +18479,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceImport.ts",
         "symbol": "src/utils/workspaceImport.ts · parseImportedFilesDetailed",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18356,7 +18490,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "workspace-metadata-control",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -18380,7 +18515,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "imports"
+          "c01c02-rawdoc",
+          "workspace-metadata-control"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18396,9 +18532,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceImport.ts",
         "symbol": "src/utils/workspaceImport.ts · parseImportedFilesDetailed",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18407,7 +18543,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "c01c02-rawdoc",
+          "workspace-metadata-control"
         ]
       }
     },
@@ -18431,7 +18568,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "imports"
+          "c01c02-rawdeck",
+          "workspace-metadata-control"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18447,9 +18585,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceImport.ts",
         "symbol": "src/utils/workspaceImport.ts · parseImportedFilesDetailed",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18458,7 +18596,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "c01c02-rawdeck",
+          "workspace-metadata-control"
         ]
       }
     },
@@ -18482,7 +18621,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "imports"
+          "c01c02-wrapped",
+          "workspace-metadata-control"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18498,9 +18638,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceImport.ts",
         "symbol": "src/utils/workspaceImport.ts · parseImportedFilesDetailed",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18509,7 +18649,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "c01c02-wrapped",
+          "workspace-metadata-control"
         ]
       }
     },
@@ -18533,7 +18674,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "imports"
+          "c01c02-malformed",
+          "c01c02-md"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18549,9 +18691,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceImport.ts",
         "symbol": "src/utils/workspaceImport.ts · parseImportedFilesDetailed",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18560,7 +18702,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "c01c02-malformed",
+          "c01c02-md"
         ]
       }
     },
@@ -18584,7 +18727,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "imports"
+          "c01c02-text",
+          "c01c02-unsupported"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18600,9 +18744,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceImport.ts",
         "symbol": "src/utils/workspaceImport.ts · parseImportedFilesDetailed",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18611,7 +18755,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "c01c02-text",
+          "c01c02-unsupported"
         ]
       }
     },
@@ -18635,7 +18780,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "DOM-enabled deterministic utility assertion; pin runtime and fixture.",
         "fixtureIds": [
-          "imports"
+          "c01c02-html"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18651,9 +18796,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceImport.ts",
         "symbol": "src/utils/workspaceImport.ts · parseImportedFilesDetailed",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 and the pinned source DOMParser path",
+        "tool": "Playwright Chromium DOM harness",
+        "version": "Playwright 1.62.1 and Chromium 156.0.8078.79"
       },
       "applicability": {
         "status": "applicable",
@@ -18662,7 +18807,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "c01c02-html"
         ]
       }
     },
@@ -18686,7 +18831,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Pinned source and deterministic assertion log",
         "fixtureIds": [
-          "imports"
+          "c01c02-malformed",
+          "c01c02-md",
+          "c01c02-unsupported"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -18702,9 +18849,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceImport.ts",
         "symbol": "src/utils/workspaceImport.ts · parseImportedFilesDetailed",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -18713,7 +18860,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "c01c02-malformed",
+          "c01c02-md",
+          "c01c02-unsupported"
         ]
       }
     },
@@ -18858,7 +19007,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "imports"
+          "c01c02-html"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -18882,8 +19031,8 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
-        "input": "none"
+        "theme": "Light",
+        "input": "pointer"
       },
       "applicability": {
         "status": "applicable",
@@ -18892,7 +19041,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "c01c02-html"
         ]
       }
     },
@@ -29389,7 +29538,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Verify the fixture SHA-256 and pass its unmodified bytes to the pinned importer with an empty library. Record input identity, errors and accepted folio count.",
         "fixtureIds": [
-          "imports"
+          "workspace-metadata-control"
         ],
         "contextKind": "technical",
         "criticality": "normal",
@@ -29405,9 +29554,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "tests/fixtures/sample-workspace.pageworks.json",
         "symbol": "tests/fixtures/sample-workspace.pageworks.json",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -29416,7 +29565,6 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports",
           "workspace-metadata-control"
         ]
       }
@@ -29441,7 +29589,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "imports"
+          "c01c02-blob",
+          "c01c02-storage"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -29457,7 +29606,7 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "route": "TBD",
         "locator": "TBD",
-        "host": "exportFiles.downloadBlobFile",
+        "host": "Isolated browser export helper harness",
         "state": "Download a harmless text Blob from a button gesture; observe filename, mime type and object URL teardown.",
         "browser": "Chromium 156.0.8078.79",
         "os": "Debian 13 Linux x86_64",
@@ -29465,8 +29614,8 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
-        "input": "none"
+        "theme": "Light",
+        "input": "pointer"
       },
       "applicability": {
         "status": "applicable",
@@ -29475,7 +29624,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "c01c02-blob",
+          "c01c02-storage"
         ]
       }
     },
@@ -29499,7 +29649,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "imports"
+          "c01c02-storage",
+          "workspace-roundtrip"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -29515,7 +29666,7 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "route": "TBD",
         "locator": "TBD",
-        "host": "exportFiles.downloadJsonFile",
+        "host": "Isolated browser export helper harness",
         "state": "Download synthetic workspace backup JSON and parse the received file.",
         "browser": "Chromium 156.0.8078.79",
         "os": "Debian 13 Linux x86_64",
@@ -29523,8 +29674,8 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
-        "input": "none"
+        "theme": "Light",
+        "input": "pointer"
       },
       "applicability": {
         "status": "applicable",
@@ -29533,7 +29684,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "c01c02-storage",
+          "workspace-roundtrip"
         ]
       }
     },
@@ -29557,7 +29709,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "imports"
+          "c01c02-storage",
+          "c01c02-unicode"
         ],
         "contextKind": "ui",
         "criticality": "normal",
@@ -29573,7 +29726,7 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "route": "TBD",
         "locator": "TBD",
-        "host": "exportFiles.downloadTextFile",
+        "host": "Isolated browser export helper harness",
         "state": "Download UTF-8 synthetic Markdown with non-ASCII text.",
         "browser": "Chromium 156.0.8078.79",
         "os": "Debian 13 Linux x86_64",
@@ -29581,8 +29734,8 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
-        "input": "none"
+        "theme": "Light",
+        "input": "pointer"
       },
       "applicability": {
         "status": "applicable",
@@ -29591,7 +29744,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "c01c02-storage",
+          "c01c02-unicode"
         ]
       }
     },
@@ -29870,7 +30024,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -29886,9 +30040,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "storage.WORKSPACE_ASSETS_KEY · src/utils/storage.ts:34",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -29897,7 +30051,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -29921,7 +30075,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -29937,9 +30091,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "storage.CORRUPT_DRAFT_BACKUP_KEY · src/utils/storage.ts:37",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -29948,7 +30102,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -29972,7 +30126,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -29988,9 +30142,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "storage.CORRUPT_ASSETS_BACKUP_KEY · src/utils/storage.ts:38",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -29999,7 +30153,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -30023,7 +30177,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30039,9 +30193,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "storage.LOCAL_STORAGE_QUOTA_CHARS · src/utils/storage.ts:41",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30050,7 +30204,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -30074,7 +30228,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30090,9 +30244,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "storage.reportStorageAlert · src/utils/storage.ts:72",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30101,7 +30255,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -30125,7 +30279,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30141,9 +30295,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "storage.getLocalStorageBudget · src/utils/storage.ts:77",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30152,7 +30306,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -30176,7 +30330,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30192,9 +30346,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "storage.loadWorkspaceAssets · src/utils/storage.ts:376",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30203,7 +30357,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -30227,7 +30381,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30243,9 +30397,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "storage.saveWorkspaceAssets · src/utils/storage.ts:398",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30254,7 +30408,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -30278,7 +30432,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "populated"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30294,9 +30448,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceDefaults.ts",
         "symbol": "workspaceDefaults.generateUniqueCopyCode · src/utils/workspaceDefaults.ts:17",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30305,7 +30459,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "populated"
+          "c01c02-storage"
         ]
       }
     },
@@ -30329,7 +30483,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30345,9 +30499,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceDefaults.ts",
         "symbol": "workspaceDefaults.formatTimestamp · src/utils/workspaceDefaults.ts:37",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30356,7 +30510,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -30380,7 +30534,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "document"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30396,9 +30550,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceDefaults.ts",
         "symbol": "workspaceDefaults.createDefaultFormalSections · src/utils/workspaceDefaults.ts:49",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30407,7 +30561,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "c01c02-storage"
         ]
       }
     },
@@ -30431,7 +30585,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "document"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30447,9 +30601,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceDefaults.ts",
         "symbol": "workspaceDefaults.createDefaultCover · src/utils/workspaceDefaults.ts:97",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30458,7 +30612,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "c01c02-storage"
         ]
       }
     },
@@ -30482,7 +30636,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "document"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30498,9 +30652,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceDefaults.ts",
         "symbol": "workspaceDefaults.createDefaultDistributionRows · src/utils/workspaceDefaults.ts:115",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30509,7 +30663,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "c01c02-storage"
         ]
       }
     },
@@ -30533,7 +30687,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "document"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30549,9 +30703,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceDefaults.ts",
         "symbol": "workspaceDefaults.createDefaultRevisionRows · src/utils/workspaceDefaults.ts:122",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30560,7 +30714,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "c01c02-storage"
         ]
       }
     },
@@ -30584,7 +30738,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "document"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30600,9 +30754,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceDefaults.ts",
         "symbol": "workspaceDefaults.createSampleFormalDocument · src/utils/workspaceDefaults.ts:134",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30611,7 +30765,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "c01c02-storage"
         ]
       }
     },
@@ -30635,7 +30789,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "deck"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30651,9 +30805,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceDefaults.ts",
         "symbol": "workspaceDefaults.createSamplePresentation · src/utils/workspaceDefaults.ts:220",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30662,7 +30816,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "c01c02-storage"
         ]
       }
     },
@@ -30686,7 +30840,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "deck"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30702,9 +30856,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceDefaults.ts",
         "symbol": "workspaceDefaults.buildNewPresentationDraft · src/utils/workspaceDefaults.ts:276",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30713,7 +30867,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck"
+          "c01c02-storage"
         ]
       }
     },
@@ -30737,7 +30891,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "document"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -30753,9 +30907,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/workspaceDefaults.ts",
         "symbol": "workspaceDefaults.buildFormalDraftForItem · src/utils/workspaceDefaults.ts:316",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -30764,7 +30918,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document"
+          "c01c02-storage"
         ]
       }
     },
@@ -31112,7 +31266,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -31128,9 +31282,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "src/utils/storage.ts:35 · PALETTE_MRU_KEY",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -31139,7 +31293,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -31163,7 +31317,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -31179,9 +31333,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "src/utils/storage.ts:413 · getPaletteMru",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -31190,7 +31344,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -31214,7 +31368,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -31230,9 +31384,9 @@ context and authority work. Validate this package in draft mode.
       "context": {
         "path": "src/utils/storage.ts",
         "symbol": "src/utils/storage.ts:423 · recordPaletteMru",
-        "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "environment": "Isolated Debian 13 Linux x86_64 approved subject checkout, Bun 1.4.5 frozen dependencies, UTC",
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -31241,7 +31395,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -34400,7 +34554,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34415,7 +34569,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "/",
-        "locator": "TBD",
+        "locator": "[role=\"alert\"]",
         "host": "Workspace",
         "state": "Use disposable localStorage with an intentionally failing quota write; then try Dismiss.",
         "browser": "Chromium 156.0.8078.79",
@@ -34424,8 +34578,8 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
-        "input": "none"
+        "theme": "Light",
+        "input": "pointer"
       },
       "applicability": {
         "status": "applicable",
@@ -34434,7 +34588,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -34461,8 +34615,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "storage",
-          "document"
+          "c01c02-storage"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34476,8 +34629,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#doc",
-        "locator": "TBD",
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#writing-surface",
         "host": "Document",
         "state": "Save an edit with a known synthetic docId, reload exact route.",
         "browser": "Chromium 156.0.8078.79",
@@ -34486,8 +34639,8 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
-        "input": "none"
+        "theme": "Light",
+        "input": "pointer"
       },
       "applicability": {
         "status": "applicable",
@@ -34496,8 +34649,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -34524,8 +34676,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "storage",
-          "deck"
+          "c01c02-storage"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34539,8 +34690,8 @@ context and authority work. Validate this package in draft mode.
       },
       "overrides": [],
       "context": {
-        "route": "#deck",
-        "locator": "TBD",
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "#writing-surface",
         "host": "Deck",
         "state": "Edit and reload the same synthetic Deck while a same-code sibling exists.",
         "browser": "Chromium 156.0.8078.79",
@@ -34549,8 +34700,8 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
-        "input": "none"
+        "theme": "Light",
+        "input": "pointer"
       },
       "applicability": {
         "status": "applicable",
@@ -34559,8 +34710,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck",
-          "storage"
+          "c01c02-storage"
         ]
       }
     },
@@ -34601,7 +34751,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "/",
-        "locator": "TBD",
+        "locator": "#btn-import-file",
         "host": "Workspace",
         "state": "Import the exact Workspace round-trip bundle into one fresh disposable profile. Export Workspace JSON, then import that output into a second fresh profile.",
         "browser": "Chromium 156.0.8078.79",
@@ -34610,8 +34760,8 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
-        "input": "none"
+        "theme": "Light",
+        "input": "pointer"
       },
       "applicability": {
         "status": "applicable",
@@ -34646,7 +34796,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "imports"
+          "c01c02-malformed",
+          "c01c02-md"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34661,7 +34812,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "/",
-        "locator": "TBD",
+        "locator": "#btn-import-file",
         "host": "Workspace",
         "state": "Choose a valid Markdown file and one malformed JSON together.",
         "browser": "Chromium 156.0.8078.79",
@@ -34670,8 +34821,8 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
-        "input": "none"
+        "theme": "Light",
+        "input": "pointer"
       },
       "applicability": {
         "status": "applicable",
@@ -34680,7 +34831,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "imports"
+          "c01c02-malformed",
+          "c01c02-md"
         ]
       }
     },
@@ -34707,8 +34859,8 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Use the named locator on the SHA-pinned browser build and capture the expected interaction or DOM evidence.",
         "fixtureIds": [
-          "imports",
-          "figures"
+          "c01c02-assetmd",
+          "workspace-roundtrip"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -34723,7 +34875,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "/",
-        "locator": "TBD",
+        "locator": "#btn-import-file",
         "host": "Workspace",
         "state": "Import one Markdown fixture with heading and a local figure reference, then open the newly visible Document.",
         "browser": "Chromium 156.0.8078.79",
@@ -34732,8 +34884,8 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
-        "input": "none"
+        "theme": "Light",
+        "input": "pointer"
       },
       "applicability": {
         "status": "applicable",
@@ -34742,10 +34894,8 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "figures",
-          "imports",
-          "safe-diagram",
-          "sample-formal-md"
+          "c01c02-assetmd",
+          "workspace-roundtrip"
         ]
       }
     },
