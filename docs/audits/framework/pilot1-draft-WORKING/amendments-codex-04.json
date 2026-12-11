@@ -1,0 +1,821 @@
+[
+  {
+    "rowId": "INV:src/utils/workspaceSelection.ts/single:a",
+    "status": "applicable",
+    "rationale": "applyRowSelection in workspaceSelection.ts handles the no-modifier branch used by WorkspaceHome.tsx:312–326. Verify exclusive selection and a new anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.ts/toggle:a",
+    "status": "applicable",
+    "rationale": "applyRowSelection treats Ctrl and Meta as toggle inputs passed by WorkspaceHome.tsx:322–326. The local contract applies to retaining other selected identities.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.ts/range:a",
+    "status": "applicable",
+    "rationale": "applyRowSelection computes Shift ranges from the ordered visibleIds supplied by WorkspaceHome.tsx:204,314. Both endpoints and the intervening visible identities matter.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.ts/add-range:a",
+    "status": "applicable",
+    "rationale": "applyRowSelection has an additive modifier branch using current selection and visible order. WorkspaceHome.tsx:312–326 sends Ctrl or Meta together with Shift.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.ts/filter:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome.tsx:193–209 calls reconcileSelection after deriving filtered visibleIds. The hidden selection case exercises a live guard before row actions.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-filter-empty/empty:a",
+    "status": "applicable",
+    "rationale": "D03 §5.4.2 applies to the zero-stored-folio branch of WorkspaceLibraryTable.tsx:131–167. A truly empty library exposes starter sample actions and the Launchpad creation route.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-filter-empty/search-miss:a",
+    "status": "applicable",
+    "rationale": "D03 §5.4.2 applies when query filters hide all stored folios. WorkspaceHome.tsx:193–202 filters search separately from stored count, and WorkspaceLibraryTable.tsx:131–179 offers recovery for the populated branch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-filter-empty/filter-reset:a",
+    "status": "applicable",
+    "rationale": "D03 §5.4.2 applies to the recovery action in WorkspaceLibraryTable.tsx:169–177. Use a populated library with filtered-out rows to distinguish restoring visibility from modifying storage.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/filterandsortworkspaceitems-filters-by-mode-status-query-and-sorts-reliabl-l25:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:25 covers a subject-local Folios behavior: the newer presentation appears first under updated-desc.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/filterandsortworkspaceitems-filters-by-mode-status-query-and-sorts-reliabl-l26:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:26 covers a subject-local Folios behavior: the older document remains in the second slot under updated-desc.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/filterandsortworkspaceitems-filters-by-mode-status-query-and-sorts-reliabl-l34:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:34 covers a subject-local Folios behavior: the document sorts first by ascending title even though it has an older updated time.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/filterandsortworkspaceitems-filters-by-mode-status-query-and-sorts-reliabl-l42:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:42 covers a subject-local Folios behavior: combining the governance query, presentation mode, and In Review status leaves one record.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/filterandsortworkspaceitems-filters-by-mode-status-query-and-sorts-reliabl-l43:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:43 covers a subject-local Folios behavior: the survivor of the combined query, mode, and status filters is the requested presentation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/filterandsortworkspaceitems-filters-by-mode-status-query-and-sorts-reliabl-l51:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:51 covers a subject-local Folios behavior: a search term in slide content yields exactly one result.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/filterandsortworkspaceitems-filters-by-mode-status-query-and-sorts-reliabl-l52:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:52 covers a subject-local Folios behavior: the slide-body search identifies DCK-004.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l60:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:60 covers a subject-local Folios behavior: a conforming document sample contributes zero checks to its row summary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l61:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:61 covers a subject-local Folios behavior: the document row summary exposes the fixture's cover version.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l64:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:64 covers a subject-local Folios behavior: a conforming presentation fixture contributes zero checks to its row summary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l65:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:65 covers a subject-local Folios behavior: the deck row unit label counts its three slides.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l72:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:72 covers a subject-local Folios behavior: removing the document approver yields one live issue in the document summary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l75:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:75 covers a subject-local Folios behavior: the toolbar's total counts both records regardless of format.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l76:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:76 covers a subject-local Folios behavior: the format count separates one document from the deck.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l77:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:77 covers a subject-local Folios behavior: the format count separates one deck from the document.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l78:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:78 covers a subject-local Folios behavior: the toolbar's Approved count follows the fixture's lifecycle data.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l79:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:79 covers a subject-local Folios behavior: the issue total includes the missing approver across the two folios.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l80:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:80 covers a subject-local Folios behavior: the Approved filter's bucket contains one record.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l81:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:81 covers a subject-local Folios behavior: the In Review filter's bucket contains one record.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/getworkspaceitemsummary-and-computelibrarystats-compute-real-preflight-and-l82:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:82 covers a subject-local Folios behavior: the Draft filter's bucket is zero for this library fixture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l89:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:89 covers a subject-local Folios behavior: the document factory numbers a new row DOC-005 when four items already exist.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l90:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:90 covers a subject-local Folios behavior: the new document uses the expected default title displayed by the library.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l91:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:91 covers a subject-local Folios behavior: a new document is initially Draft, which determines its status display and filter bucket.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l92:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:92 covers a subject-local Folios behavior: the document payload links to its new library identity.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l93:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:93 covers a subject-local Folios behavior: the default active location for a newly created document is its cover.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l94:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:94 covers a subject-local Folios behavior: the document cover identifier mirrors the newly assigned library code.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l95:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:95 covers a subject-local Folios behavior: the document cover title mirrors the default library title.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l96:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:96 covers a subject-local Folios behavior: the new document has starter sections for a usable editor and row unit summary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l97:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:97 covers a subject-local Folios behavior: the document factory leaves the presentation payload absent for format-specific dispatch.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l100:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:100 covers a subject-local Folios behavior: the first deck receives the presentation code DCK-001.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l101:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:101 covers a subject-local Folios behavior: the new deck uses its own default title displayed by the library.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l102:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:102 covers a subject-local Folios behavior: the deck payload keeps the supplied new identity for editor navigation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l103:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:103 covers a subject-local Folios behavior: the blank deck has the two-slide starter structure used in its row summary.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/buildnewworkspaceitem-creates-numbered-blank-formal-document-and-16-9-draf-l104:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:104 covers a subject-local Folios behavior: the deck factory leaves the formal-document payload absent.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l112:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:112 covers a subject-local Folios behavior: the cloned document has a new item ID for row selection.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l113:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:113 covers a subject-local Folios behavior: an already reserved COPY code advances the clone to COPY-2.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l114:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:114 covers a subject-local Folios behavior: the allocated COPY-2 code is added to the used-code set for later duplicates.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l115:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:115 covers a subject-local Folios behavior: the resulting library title distinguishes the copy from its source.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l116:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:116 covers a subject-local Folios behavior: the cloned document's top-level lifecycle is reset to Draft.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l117:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:117 covers a subject-local Folios behavior: the cloned item uses the supplied creation timestamp for library ordering and provenance.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l118:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:118 covers a subject-local Folios behavior: the cloned document payload is rebound to the clone identity used to open it.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l119:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:119 covers a subject-local Folios behavior: the cloned cover's identifier mirrors the new clone code.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l120:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:120 covers a subject-local Folios behavior: the clone's embedded cover status is reset to Draft along with the library item.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l121:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:121 covers a subject-local Folios behavior: the cloned section array is distinct from source sections so edits do not share that array.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l122:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:122 covers a subject-local Folios behavior: cloning leaves the source document's payload identity intact.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l126:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:126 covers a subject-local Folios behavior: the deck clone's presentation payload carries its new identity.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l127:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:127 covers a subject-local Folios behavior: the deck clone's embedded code uses the allocated COPY suffix.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspace.test.ts/cloneworkspaceitem-deep-copies-as-a-draft-with-a-unique-copy-code-l128:a",
+    "status": "applicable",
+    "rationale": "workspace.test.ts:128 covers a subject-local Folios behavior: the deck clone's embedded title uses the copy title convention.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/applyrowselection-handles-single-click-ctrl-cmd-toggle-shift-range-and-ctr-l21:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:21 covers a subject-local Folios behavior: a plain click selects exactly b.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/applyrowselection-handles-single-click-ctrl-cmd-toggle-shift-range-and-ctr-l22:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:22 covers a subject-local Folios behavior: the plain click makes b the new range anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/applyrowselection-handles-single-click-ctrl-cmd-toggle-shift-range-and-ctr-l26:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:26 covers a subject-local Folios behavior: forward Shift selection includes b, c and d.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/applyrowselection-handles-single-click-ctrl-cmd-toggle-shift-range-and-ctr-l27:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:27 covers a subject-local Folios behavior: forward Shift selection leaves the anchor at b.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/applyrowselection-handles-single-click-ctrl-cmd-toggle-shift-range-and-ctr-l31:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:31 covers a subject-local Folios behavior: a reverse Shift adjustment replaces the earlier range with a and b.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/applyrowselection-handles-single-click-ctrl-cmd-toggle-shift-range-and-ctr-l32:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:32 covers a subject-local Folios behavior: a reverse Shift adjustment preserves the original b anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/applyrowselection-handles-single-click-ctrl-cmd-toggle-shift-range-and-ctr-l36:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:36 covers a subject-local Folios behavior: Ctrl adds a nonadjacent e without dropping a and b.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/applyrowselection-handles-single-click-ctrl-cmd-toggle-shift-range-and-ctr-l37:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:37 covers a subject-local Folios behavior: Ctrl updates the range anchor to e.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/applyrowselection-handles-single-click-ctrl-cmd-toggle-shift-range-and-ctr-l41:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:41 covers a subject-local Folios behavior: Ctrl+Shift adds the e-to-d interval while preserving the a and b selection.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/applyrowselection-handles-single-click-ctrl-cmd-toggle-shift-range-and-ctr-l42:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:42 covers a subject-local Folios behavior: the additive range keeps e as its anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/applyrowselection-handles-single-click-ctrl-cmd-toggle-shift-range-and-ctr-l46:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:46 covers a subject-local Folios behavior: Meta toggles the selected b off without discarding a, d or e.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/applyrowselection-handles-single-click-ctrl-cmd-toggle-shift-range-and-ctr-l47:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:47 covers a subject-local Folios behavior: the Meta toggle records b as the latest anchor even though it was removed.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/marquee-geometry-and-selection-modes-match-desktop-file-explorer-behavior-l52:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:52 covers a subject-local Folios behavior: the upward-left drag normalizes to ordered viewport edges.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/marquee-geometry-and-selection-modes-match-desktop-file-explorer-behavior-l54:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:54 covers a subject-local Folios behavior: a row overlapping the rectangle counts as a marquee hit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/marquee-geometry-and-selection-modes-match-desktop-file-explorer-behavior-l58:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:58 covers a subject-local Folios behavior: a row below the rectangle produces no marquee hit.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/marquee-geometry-and-selection-modes-match-desktop-file-explorer-behavior-l63:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:63 covers a subject-local Folios behavior: a drag without modifiers selects in replace mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/marquee-geometry-and-selection-modes-match-desktop-file-explorer-behavior-l64:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:64 covers a subject-local Folios behavior: Shift uses the additive marquee mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/marquee-geometry-and-selection-modes-match-desktop-file-explorer-behavior-l65:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:65 covers a subject-local Folios behavior: Ctrl uses the toggle marquee mode.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/marquee-geometry-and-selection-modes-match-desktop-file-explorer-behavior-l66:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:66 covers a subject-local Folios behavior: Meta uses the same toggle marquee mode on macOS.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/marquee-geometry-and-selection-modes-match-desktop-file-explorer-behavior-l69:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:69 covers a subject-local Folios behavior: replace mode drops the old non-hit and selects exactly b and c.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/marquee-geometry-and-selection-modes-match-desktop-file-explorer-behavior-l70:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:70 covers a subject-local Folios behavior: add mode preserves a and includes both hits b and c.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/marquee-geometry-and-selection-modes-match-desktop-file-explorer-behavior-l72:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:72 covers a subject-local Folios behavior: toggle mode flips the existing b off and c on while keeping a.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/selectallvisible-and-reconcileselection-prune-hidden-items-cleanly-l77:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:77 covers a subject-local Folios behavior: Select All captures all five visible items.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/selectallvisible-and-reconcileselection-prune-hidden-items-cleanly-l78:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:78 covers a subject-local Folios behavior: Select All uses the first visible ID as its anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/selectallvisible-and-reconcileselection-prune-hidden-items-cleanly-l81:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:81 covers a subject-local Folios behavior: reconciliation retains exactly c and e when only those rows remain visible.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/selectallvisible-and-reconcileselection-prune-hidden-items-cleanly-l82:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:82 covers a subject-local Folios behavior: reconciliation replaces the hidden anchor with c.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/selectallvisible-and-reconcileselection-prune-hidden-items-cleanly-l85:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:85 covers a subject-local Folios behavior: an empty visible set removes all selected IDs.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/utils/workspaceSelection.test.ts/selectallvisible-and-reconcileselection-prune-hidden-items-cleanly-l86:a",
+    "status": "applicable",
+    "rationale": "workspaceSelection.test.ts:86 covers a subject-local Folios behavior: an empty visible set clears the range anchor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryTable.tsx/open-l98c15-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the Open strip button renders with exactly one selection and opens that selected item (WorkspaceLibraryTable.tsx:98).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryTable.tsx/duplicate-l106c13-workspace-duplicate:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the populated strip's Duplicate button dispatches the current selection (WorkspaceLibraryTable.tsx:106).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryTable.tsx/delete-l113c13-workspace-delete:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the populated strip's Delete button initiates confirmation for the current selection (WorkspaceLibraryTable.tsx:113).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryTable.tsx/clear-l120c13-workspace-clear:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the populated strip's Clear button clears selection instead of changing folio records (WorkspaceLibraryTable.tsx:120).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryTable.tsx/load-governance-guide-document-l148c15-workspace-load-governance-guide-document:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the initial-empty branch exposes the Governance guide Document loader. Use an empty library; the catalog's six-import setup would hide this branch (WorkspaceLibraryTable.tsx:148).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryTable.tsx/load-governance-briefing-deck-l161c15-workspace-load-governance-briefing-deck:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the initial-empty branch exposes the Governance briefing Deck loader. Keep the library empty so this sample action remains present (WorkspaceLibraryTable.tsx:161).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryTable.tsx/reset-filters-l170c13-workspace-source:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the Reset filters control is in the populated-but-filtered branch. Seed stored folios, then filter them out; the catalog's totalItemsCount === 0 branch instead renders samples (WorkspaceLibraryTable.tsx:170).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryTable.tsx/e-setfocusedrowid-item-id-onrowclick-e-i-l221c19-workspace-imp-001-draft-stage-3-folio-1-docume:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the populated focusable row must support keyboard selection and opening at 390 CSS px. Use the synthetic item's rendered accessible name because compact and desktop cells contribute differently (WorkspaceLibraryTable.tsx:221).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryTable.tsx/e-setfocusedrowid-item-id-onrowclick-e-i-l221c19-workspace-imp-001-stage-3-folio-1-document-6-s:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the populated focusable row must support keyboard selection and opening at 1440 CSS px. Use the synthetic item's rendered accessible name because compact and desktop cells contribute differently (WorkspaceLibraryTable.tsx:221).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryTable.tsx/actions-for-item-title-getuntitledfoliot-l354c23-workspace-actions-for-stage-3-folio-1:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies because the named per-row Actions button opens the menu with the row's own item ID and accessible name (WorkspaceLibraryTable.tsx:354).",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryToolbar.tsx/format:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the Format CustomSelect in WorkspaceLibraryToolbar.tsx:86–96. Keyboard selection changes filterMode, consumed by WorkspaceHome.tsx:193–202.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryToolbar.tsx/status:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the Status CustomSelect at WorkspaceLibraryToolbar.tsx:99–109. Exercise Arrow/Enter to commit and Escape from a reopened listbox without changing the selected status.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryToolbar.tsx/sort:a",
+    "status": "applicable",
+    "rationale": "D03 §5.2.5 applies to the sort CustomSelect at WorkspaceLibraryToolbar.tsx:112–122. The chosen sortBy feeds WorkspaceHome.tsx:193–202, giving a visible order to check against synthetic timestamps or tie data.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/components/WorkspaceLibraryToolbar.tsx/count:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryToolbar.tsx:51–80 displays persisted folio total separately from selectedCount. Keep the count check as a subject-local selection invariant. D03 §5.2.5 governs the CustomSelect controls, so the count row needs citation reconciliation.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "INV:src/hooks/useWorkspaceMarquee.ts/runtime:a",
+    "status": "applicable",
+    "rationale": "useWorkspaceMarquee.ts owns the blank-surface drag threshold, viewport clamping and teardown. WorkspaceHome.tsx:298–310 binds it to the visible folio set. These runtime lifecycle checks extend beyond utility rectangle assertions.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-selection/multiple:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryTable.tsx:90–128 has a selected-items strip and an exactly-one branch for Open. With two compact rows selected, Duplicate, Delete and Clear remain separate applicable controls.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-selection-target/open-one:a",
+    "status": "applicable",
+    "rationale": "B04 §5.1.4 applies at 390 CSS px because exactly one selected folio exposes the only Open strip branch (WorkspaceLibraryTable.tsx:90–128). Measure the actual Open button against the compact 44×44 CSS px floor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-selection-target/duplicate-one:a",
+    "status": "applicable",
+    "rationale": "B04 §5.1.4 applies at 390 CSS px because one selected folio exposes the compact strip's single-item copy action (WorkspaceLibraryTable.tsx:90–128). Measure the actual Duplicate button against the compact 44×44 CSS px floor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-selection-target/duplicate-two:a",
+    "status": "applicable",
+    "rationale": "B04 §5.1.4 applies at 390 CSS px because two selected folios keep the copy action present in the bulk-width layout (WorkspaceLibraryTable.tsx:90–128). Measure the actual Duplicate button against the compact 44×44 CSS px floor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-selection-target/delete-one:a",
+    "status": "applicable",
+    "rationale": "B04 §5.1.4 applies at 390 CSS px because one selected folio exposes the strip's single-record confirmation trigger (WorkspaceLibraryTable.tsx:90–128). Measure the actual Delete button against the compact 44×44 CSS px floor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-selection-target/delete-two:a",
+    "status": "applicable",
+    "rationale": "B04 §5.1.4 applies at 390 CSS px because two selected folios expose the strip's bulk confirmation trigger beside other visible actions (WorkspaceLibraryTable.tsx:90–128). Measure the actual Delete button against the compact 44×44 CSS px floor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-selection-target/clear-one:a",
+    "status": "applicable",
+    "rationale": "B04 §5.1.4 applies at 390 CSS px because one selected folio keeps Clear visible beside Open (WorkspaceLibraryTable.tsx:90–128). Measure the actual Clear button against the compact 44×44 CSS px floor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-selection-target/clear-two:a",
+    "status": "applicable",
+    "rationale": "B04 §5.1.4 applies at 390 CSS px because two selected folios keep Clear visible with Open omitted (WorkspaceLibraryTable.tsx:90–128). Measure the actual Clear button against the compact 44×44 CSS px floor.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-row-actions/pointer:a",
+    "status": "applicable",
+    "rationale": "WorkspaceLibraryTable.tsx:354–361 exposes a native row Actions button, and WorkspaceHome.tsx:339–350 keeps row target IDs distinct from selection. The pointer case supplies the local baseline for the D04 §5.2.1 keyboard counterpart.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-row-actions/keyboard:a",
+    "status": "applicable",
+    "rationale": "D04 §5.2.1 applies directly to the Actions button at WorkspaceLibraryTable.tsx:354–361 and its row keyboard menu path at lines 279–282. Verify targeting and dismissal with an actual keyboard gesture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-row-actions/touch:a",
+    "status": "applicable",
+    "rationale": "The same row Actions button at WorkspaceLibraryTable.tsx:354–361 exposes a compact hit target and routes its click to the selected folio. This touch case is a local cross-input check paired with D04 §5.2.1 keyboard coverage.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-filter-empty/status-miss:a",
+    "status": "applicable",
+    "rationale": "D03 §5.4.2 applies when the Approved filter hides a stored Draft-only set. The status CustomSelect (WorkspaceLibraryToolbar.tsx:99–108) and table reset branch provide this specific recovery path.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-select-state/single:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome.tsx:312–326 routes a plain row 2 click through applyRowSelection and updates selection and Preview. The UI must preserve the single selected identity shown in the table.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-select-state/range:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome.tsx:204,312–326 uses visible sort order and the Shift modifier for the row 2 to row 5 range. The browser case checks that the UI forwards the intended gesture.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-select-state/toggle:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome.tsx:322–326 forwards both Ctrl and Meta to the selection model. Adding row 4 and then toggling row 2 off exercises preservation of the non-clicked selected row.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-select-state/add-range:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome.tsx:312–326 feeds the current selected set and both additive modifiers to applyRowSelection. This browser case applies to the anchored range with independent selected rows outside it.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-select-state/filter:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome.tsx:193–215 recomputes visible IDs and prunes selected identities when filter state changes. The two-status fixture checks that the hidden item drops while the visible one remains selected.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  },
+  {
+    "rowId": "S03-select-state/marquee:a",
+    "status": "applicable",
+    "rationale": "WorkspaceHome.tsx:298–310 uses useWorkspaceMarquee for a drag started outside rows. The named three-row rectangle case covers the UI hit set and overlay cleanup after release.",
+    "reviewer": "Codex",
+    "confirmedAt": "2026-12-11T04:58:46Z"
+  }
+]
