@@ -35,7 +35,13 @@ The [Deck rule inputs](../pilot1-deck-rule-inputs/deck-rule-inputs.json) bind 8 
 and a panel row), reducing it to 141.
 The [technical utility inputs](../pilot1-technical-util-inputs/technical-util-inputs.json) bind 10 rows (export scope,
 press sheet constants, word counts and the service-worker cache name), reducing it to 131.
+The [select interaction inputs](../pilot1-select-inputs/select-inputs.json) bind 24 rows (eight select controls, each
+with open, select and escape cases), reducing it to 107.
+The [Approved-document inputs](../pilot1-approved-document-inputs/approved-document-inputs.json) bind 17 rows (press
+status ×6, digital and press ranges, section scope and Press Preview geometry) to a second pinned fixture, the clean
+Approved document, reducing it to 90.
 The [handoff note](HANDOFF.md) records the batch method, the helper scripts and the remaining families.
+The [freeze checklist](FREEZE-CHECKLIST.md) lists what the Owner must supply before a freeze.
 
 The effective criterion and fixture pins for `exportFiles.test.ts` and `preflight.test.ts`
 now point to the approved subject. The readiness record preserves the historical line crosswalk.
@@ -58,8 +64,9 @@ Plan facts with the Ledger scope projection, verify all changed fixture pins aga
 bytes, and check that the 562 selections and exclusions still reflect the approved scope.
 Escalate a preparation blocker only on an explicit Owner order for that work or when the
 same blocker remains unresolved after two recorded self-re-review passes. Claude’s earlier
-review verified the 16 accepted fixture bytes. Claude is the designated independent reviewer
-for the formal inspection.
+review verified the 16 accepted fixture bytes. Under the Owner's recorded confirmation on #200 (2026-12-11), Claude is the proposed
+Inspector and the Repository Owner is the proposed independent Reviewer for the formal inspection.
+The Owner remains the Approver. Authority and capability receipts for all three roles are still pending.
 
 ## Before freeze
 

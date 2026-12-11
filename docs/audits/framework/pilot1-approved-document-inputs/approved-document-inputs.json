@@ -1,0 +1,219 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "approvedDocumentFixture": "approved-document",
+  "documentId": "pilot1-approved-document",
+  "route": "/#doc/pilot1-approved-document",
+  "browserSetup": "browser-runtime-inputs",
+  "seed": "Seed the Workspace library with the bundle's items, the bundle's workspace assets and the light theme before the first navigation, in a fresh profile, at 1440×900.",
+  "note": "The Approved document is the pinned Workspace round-trip document with status Approved, version v1.0.0, one Revision History row (v1.0.0, 2026-11-29, Major) and a source line under its table. Its engine preflight is clean and it has 10 pages.",
+  "statusRows": {
+    "setup": "Open the Cover tab, open #cov-status-trigger, choose the named status; keep the version v1.0.0; open the Export tab (#btn-pages-tab-export) with All sections.",
+    "expect": {
+      "Planned": "locked",
+      "Draft": "locked",
+      "In Review": "locked",
+      "Approved": "enabled",
+      "Sync Required": "locked",
+      "Deprecated": "locked"
+    },
+    "observe": "#btn-print-press-pdf is disabled and reads Locked, or is enabled and reads Print to press PDF; the checks box reads All preflight checks pass."
+  },
+  "rangeRows": {
+    "setup": "Open the Export tab. Whole: choose All sections. Custom: choose Page(s) only and enter 1-2 in #export-page-range. Invalid: choose Page(s) only and enter 99 (the page count is 10); a second malformed value is abc.",
+    "expect": {
+      "whole": "All pages in order; #btn-print-digital-pdf, #btn-print-press-pdf and #btn-press-preview are enabled; the checks box reads All preflight checks pass.",
+      "custom": "Pages 1–2 only; the three buttons are enabled; the checks box reads All checks pass on pages 1–2.",
+      "invalid": "The checks box reads Enter valid pages (1–10) to run scoped checks.; the three buttons are disabled."
+    }
+  },
+  "sectionScope": {
+    "setup": "Open the Export tab, choose Section only, open #export-section-trigger and choose Cover.",
+    "expect": "Print scope is the Cover (p. 1) only; the checks box reads All checks pass in Cover (p. 1); the buttons are enabled."
+  },
+  "pressPreview": {
+    "setup": "Open the Export tab and click #btn-press-preview. Expect #press-preview-panel with a .pw-press-preview sheet.",
+    "scope": "The button is discoverable in the Export tab and enabled for the Approved document.",
+    "trim": "Normalize by the rendered sheet width divided by 230 mm. The .pw-doc-trim rectangle is 210×297 mm, inset 10 mm from each sheet edge.",
+    "bleed": "The sheet is 230×317 mm and the panel label reads 230 × 317 mm · 3 mm bleed; the zone from each trim edge outward is 10 mm, so 3 mm of bleed lies inside the sheet.",
+    "crop": "Eight .pw-cm marks are displayed. Each horizontal mark is 5 mm × 0.2 mm, spans 2–7 mm from the sheet edge and sits on the trim line at 10 mm; each vertical mark is 0.2 mm × 5 mm, spans 2–7 mm from the sheet edge and sits on the trim line at 10 mm; so each ends 3 mm before the trim edge."
+  },
+  "rows": {
+    "X02-press/status-1": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      }
+    },
+    "X02-press/status-2": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      }
+    },
+    "X02-press/status-3": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      }
+    },
+    "X02-press/status-4": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      }
+    },
+    "X02-press/status-5": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      }
+    },
+    "X02-press/status-6": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      }
+    },
+    "X02-digital/digital-whole": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-approved-document",
+        "theme": "light"
+      }
+    },
+    "X02-digital/digital-custom": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-approved-document",
+        "theme": "light"
+      }
+    },
+    "X02-digital/digital-invalid": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-approved-document",
+        "theme": "light"
+      }
+    },
+    "X02-preview/press-whole": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-approved-document",
+        "theme": "light"
+      }
+    },
+    "X02-preview/press-custom": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-approved-document",
+        "theme": "light"
+      }
+    },
+    "X02-preview/press-invalid": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-approved-document",
+        "theme": "light"
+      }
+    },
+    "X02-preview/preview-scope": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      }
+    },
+    "X02-preview/preview-trim": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      }
+    },
+    "X02-preview/preview-bleed": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      }
+    },
+    "X02-preview/preview-crop": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      }
+    },
+    "X02-digital/section-scope": {
+      "fixtureIds": [
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#export-section-trigger",
+        "theme": "light"
+      }
+    }
+  }
+}

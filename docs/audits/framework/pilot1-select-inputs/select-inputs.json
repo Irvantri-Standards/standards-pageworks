@@ -1,0 +1,424 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "baseFixture": "workspace-roundtrip",
+  "browserSetup": "browser-runtime-inputs",
+  "seed": "Seed the Workspace library with the fixture items, the workspace assets and the light theme before the first navigation, in a fresh profile.",
+  "viewports": {
+    "wide": {
+      "width": 1440,
+      "height": 900
+    },
+    "compact": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "keyboard": {
+    "open": "Focus the closed trigger and press Enter. Expect aria-expanded true, a visible listbox and exactly one option with aria-selected true.",
+    "select": "Open, press ArrowDown, press Enter. Expect the listbox closed and the trigger text different from the initial text.",
+    "escape": "Open, press Escape. Expect the listbox closed, the trigger text unchanged and the trigger as the active element."
+  },
+  "controls": {
+    "workspace-status": {
+      "route": "/",
+      "prepare": [],
+      "trigger": "#filter-status-trigger",
+      "host": "Workspace"
+    },
+    "workspace-format": {
+      "route": "/",
+      "prepare": [],
+      "trigger": "#filter-format-trigger",
+      "host": "Workspace"
+    },
+    "workspace-sort": {
+      "route": "/",
+      "prepare": [],
+      "trigger": "#sort-library-trigger",
+      "host": "Workspace"
+    },
+    "document-status": {
+      "route": "/#doc/pilot1-roundtrip-document",
+      "prepare": [
+        {
+          "clickText": "Cover",
+          "exact": true
+        }
+      ],
+      "trigger": "#cov-status-trigger",
+      "host": "Document",
+      "compactPrepare": [
+        {
+          "click": "#btn-compact-left-drawer"
+        },
+        {
+          "clickText": "Cover",
+          "exact": true
+        }
+      ]
+    },
+    "document-contents": {
+      "route": "/#doc/pilot1-roundtrip-document",
+      "prepare": [
+        {
+          "clickText": "Table of Contents",
+          "exact": true
+        }
+      ],
+      "trigger": "#toc-depth-trigger",
+      "host": "Document",
+      "compactPrepare": [
+        {
+          "click": "#btn-compact-left-drawer"
+        },
+        {
+          "clickText": "Table of Contents",
+          "exact": true
+        }
+      ]
+    },
+    "document-export": {
+      "route": "/#doc/pilot1-roundtrip-document",
+      "prepare": [
+        {
+          "click": "#btn-pages-tab-export"
+        },
+        {
+          "clickRole": "radio",
+          "name": "Section only"
+        }
+      ],
+      "trigger": "#export-section-trigger",
+      "host": "Document",
+      "compactPrepare": [
+        {
+          "click": "#btn-compact-export"
+        }
+      ],
+      "compactTrigger": "#export-scope-menu-trigger"
+    },
+    "deck-status": {
+      "route": "/#deck/pilot1-roundtrip-deck",
+      "prepare": [
+        {
+          "clickRole": "button",
+          "name": "Edit deck metadata"
+        }
+      ],
+      "trigger": "button[aria-label=\"Deck status\"]",
+      "host": "Deck",
+      "compactPrepare": [
+        {
+          "click": "#btn-compact-left-drawer"
+        },
+        {
+          "clickRole": "button",
+          "name": "Deck properties"
+        },
+        {
+          "clickRole": "button",
+          "name": "Edit deck metadata"
+        }
+      ]
+    },
+    "deck-layout": {
+      "route": "/#deck/pilot1-roundtrip-deck",
+      "prepare": [],
+      "trigger": "button[aria-label=\"Layout\"]",
+      "host": "Deck"
+    }
+  },
+  "rows": {
+    "S07-primitives/workspace-status-open": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/",
+        "locator": "#filter-status-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/workspace-status-select": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/",
+        "locator": "#filter-status-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/workspace-status-escape": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/",
+        "locator": "#filter-status-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/workspace-format-open": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/",
+        "locator": "#filter-format-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/workspace-format-select": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/",
+        "locator": "#filter-format-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/workspace-format-escape": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/",
+        "locator": "#filter-format-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/workspace-sort-open": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/",
+        "locator": "#sort-library-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/workspace-sort-select": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/",
+        "locator": "#sort-library-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/workspace-sort-escape": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/",
+        "locator": "#sort-library-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/document-status-open": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#cov-status-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/document-status-select": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#cov-status-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/document-status-escape": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#cov-status-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/document-contents-open": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#toc-depth-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/document-contents-select": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#toc-depth-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/document-contents-escape": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#toc-depth-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/document-export-open": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#export-section-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/document-export-select": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#export-section-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/document-export-escape": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#doc/pilot1-roundtrip-document",
+        "locator": "#export-section-trigger",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/deck-status-open": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "button[aria-label=\"Deck status\"]",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/deck-status-select": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "button[aria-label=\"Deck status\"]",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/deck-status-escape": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "button[aria-label=\"Deck status\"]",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/deck-layout-open": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "button[aria-label=\"Layout\"]",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/deck-layout-select": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "button[aria-label=\"Layout\"]",
+        "theme": "light"
+      }
+    },
+    "S07-primitives/deck-layout-escape": {
+      "fixtureIds": [
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "route": "/#deck/pilot1-roundtrip-deck",
+        "locator": "button[aria-label=\"Layout\"]",
+        "theme": "light"
+      }
+    }
+  },
+  "panel": {
+    "theme": "light"
+  }
+}

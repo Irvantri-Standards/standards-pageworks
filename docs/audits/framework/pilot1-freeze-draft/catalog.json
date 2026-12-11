@@ -910,6 +910,24 @@
       "state": "definition-only",
       "description": "Synthetic contract inputs and independent expectations for export scope, press sheet constants, word counts and the service-worker cache name.",
       "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "select-inputs",
+      "state": "definition-only",
+      "description": "Synthetic keyboard recipe for the eight Workspace, Document and Deck select controls: setup steps, triggers and expected open, select and escape behavior at wide and compact viewports.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "approved-document-inputs",
+      "state": "definition-only",
+      "description": "Inputs for the Approved-document export and Press Preview rows: status, range, section-scope and press-preview geometry setup, expectations and observation steps for the approved subject.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "approved-document",
+      "state": "definition-only",
+      "description": "Clean synthetic Approved Document (status Approved, v1.0.0, one Revision History row, 10 pages, clean preflight) as a Pageworks bundle.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
     }
   ],
   "inventory": [
@@ -8034,7 +8052,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8065,7 +8085,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8096,7 +8118,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8127,7 +8151,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8158,7 +8184,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8189,7 +8217,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8512,7 +8542,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8543,7 +8575,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8574,7 +8608,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8605,7 +8641,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8636,7 +8674,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -8667,7 +8707,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9775,7 +9817,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "populated"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9806,7 +9850,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "populated"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9837,7 +9883,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "populated"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9868,7 +9916,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "populated"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9899,7 +9949,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "populated"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9930,7 +9982,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "populated"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9961,7 +10015,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "populated"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -9992,7 +10048,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "populated"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10023,7 +10081,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "populated"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10054,7 +10114,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10085,7 +10147,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10116,7 +10180,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10147,7 +10213,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10178,7 +10246,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10209,7 +10279,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10240,7 +10312,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10271,7 +10345,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10302,7 +10378,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10333,7 +10411,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10364,7 +10444,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10395,7 +10477,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10426,7 +10510,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10457,7 +10543,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10488,7 +10576,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "deck"
+        "select-inputs",
+        "workspace-roundtrip",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10712,7 +10802,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10744,7 +10836,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10776,7 +10870,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -10808,7 +10904,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
@@ -11804,7 +11902,9 @@
       },
       "method": "Browser DOM and interaction trace on manifest-pinned build",
       "fixtureIds": [
-        "document"
+        "approved-document-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ],
       "contextKind": "ui",
       "criticality": "high",
