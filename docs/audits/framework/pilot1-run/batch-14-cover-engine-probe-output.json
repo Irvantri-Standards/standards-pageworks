@@ -1,0 +1,266 @@
+{
+ "control": [
+  "|undefined",
+  "|undefined",
+  "|undefined",
+  "E05 §5.6.2|Embedded figure asset \"asset:pilot1-roundtrip.svg\" was not found in this document; re-embed the image or fix the reference.",
+  "E05 §5.5|Table 1 is missing a Source: line underneath.",
+  "E01 §5.1.4|Top revision version (\"v0.3.0\") must match document version (\"v0.1.0\")."
+ ],
+ "fields": {
+  "title": [
+   {
+    "value": "",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "identifier": [
+   {
+    "value": "",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "version": [
+   {
+    "value": "",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   },
+   {
+    "value": "1.2",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   },
+   {
+    "value": "v0.0.0",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "category": [
+   {
+    "value": "",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "issue-date": [
+   {
+    "value": "",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   },
+   {
+    "value": "2026-02-30",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "review-date": [
+   {
+    "value": "2027-02-30",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "review-order": [
+   {
+    "value": "2026-11-29",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "classification": [
+   {
+    "value": "",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "owner": [
+   {
+    "value": "",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "approver": [
+   {
+    "value": "",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ]
+ },
+ "length": {
+  "title": {
+   "max": 120,
+   "atMaxLen": 120,
+   "overLen": 121,
+   "atMaxLines": [],
+   "overLines": [
+    "E01 §5.5.4|Title is 121 characters; it fits 120. Shorten it."
+   ]
+  },
+  "subtitle": {
+   "max": 200,
+   "atMaxLen": 200,
+   "overLen": 201,
+   "atMaxLines": [],
+   "overLines": [
+    "E01 §5.5.4|Subtitle is 201 characters; it fits 200. Shorten it."
+   ]
+  },
+  "id": {
+   "max": 24,
+   "atMaxLen": 24,
+   "overLen": 25,
+   "atMaxLines": [],
+   "overLines": [
+    "E01 §5.5.4|Identifier is 25 characters; it fits 24. Shorten it."
+   ]
+  },
+  "version": {
+   "max": 16,
+   "atMaxLen": 16,
+   "overLen": 17,
+   "atMaxLines": [],
+   "overLines": [
+    "E01 §5.5.4|Version is 17 characters; it fits 16. Shorten it."
+   ]
+  },
+  "category": {
+   "max": 40,
+   "atMaxLen": 40,
+   "overLen": 41,
+   "atMaxLines": [],
+   "overLines": [
+    "E01 §5.5.4|Category is 41 characters; it fits 40. Shorten it."
+   ]
+  },
+  "date": {
+   "max": 10,
+   "atMaxLen": 10,
+   "overLen": 11,
+   "atMaxLines": [],
+   "overLines": [
+    "E01 §5.5.4|Issue date is 11 characters; it fits 10. Shorten it."
+   ]
+  },
+  "next-review": {
+   "max": 10,
+   "atMaxLen": 10,
+   "overLen": 11,
+   "atMaxLines": [],
+   "overLines": [
+    "E01 §5.5.4|Next review is 11 characters; it fits 10. Shorten it."
+   ]
+  },
+  "owner": {
+   "max": 60,
+   "atMaxLen": 60,
+   "overLen": 61,
+   "atMaxLines": [],
+   "overLines": [
+    "E01 §5.5.4|Owner is 61 characters; it fits 60. Shorten it."
+   ]
+  },
+  "approver": {
+   "max": 60,
+   "atMaxLen": 60,
+   "overLen": 61,
+   "atMaxLines": [],
+   "overLines": [
+    "E01 §5.5.4|Approver is 61 characters; it fits 60. Shorten it."
+   ]
+  },
+  "classification": {
+   "max": 40,
+   "atMaxLen": 40,
+   "overLen": 41,
+   "atMaxLines": [],
+   "overLines": [
+    "E01 §5.5.4|Classification is 41 characters; it fits 40. Shorten it."
+   ]
+  },
+  "waiver-id": {
+   "max": 11,
+   "atMaxLen": 11,
+   "overLen": 12,
+   "atMaxLines": [],
+   "overLines": [
+    "E01 §5.5.4|Waiver identifier is 12 characters; it fits 11. Shorten it."
+   ]
+  },
+  "waiver-expiry": {
+   "max": 10,
+   "atMaxLen": 10,
+   "overLen": 11,
+   "atMaxLines": [],
+   "overLines": [
+    "E01 §5.5.4|Waiver expiry date is 11 characters; it fits 10. Shorten it."
+   ]
+  }
+ },
+ "waiver": {
+  "waiver-id": [
+   {
+    "value": "",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   },
+   {
+    "value": "REC-A04-000",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "waiver-date": [
+   {
+    "value": "",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   },
+   {
+    "value": "2027-02-30",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "waiver-expired": [
+   {
+    "value": "2026-11-29",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ]
+ },
+ "fieldControl": [
+  "|undefined",
+  "|undefined",
+  "|undefined",
+  "E05 §5.6.2|Embedded figure asset \"asset:pilot1-roundtrip.svg\" was not found in this document; re-embed the image or fix the reference.",
+  "E05 §5.5|Table 1 is missing a Source: line underneath.",
+  "E01 §5.1.4|Top revision version (\"v0.3.0\") must match document version (\"v0.1.0\")."
+ ]
+}

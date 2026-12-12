@@ -106,3 +106,17 @@ Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions rema
 [batch-13-cache-update-results.json](batch-13-cache-update-results.json) was computed by [evaluate_cache_update.py](evaluate_cache_update.py) from [batch-13-cache-update-probe-output.json](batch-13-cache-update-probe-output.json) (`probe-cache-update.cjs`; approved build and the Owner-approved candidate differing only in `build-info.json` and `sw.js`). `C04-offline/cache-update` Pass: the new worker activated, the old cache was deleted, the new cache `pageworks-cand001-33850aca` is present, the saved folio is retained and an offline reload opens it.
 
 Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 14: cover engine rows (25)
+
+[batch-14-cover-engine-results.json](batch-14-cover-engine-results.json) was computed by [evaluate_cover_engine.py](evaluate_cover_engine.py) from [batch-14-cover-engine-probe-output.json](batch-14-cover-engine-probe-output.json) (new draft `probe-cover-engine.mjs`: `runDocumentPreflight` through `tsx` on the approved subject, Node 22.24.0). It is the engine side of the batch 12 panel rows: 10 cover-field rules, 12 length boundaries and 3 waiver rules, 25 Pass, each paired control clean of the case's own line. The draft probe was added under the run authorization; accepting it is a freeze decision.
+
+Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 15: status, approved-version, empty-chapter and table rows (10)
+
+[batch-15-fixture-rules-results.json](batch-15-fixture-rules-results.json) was computed by [evaluate_fixture_rules.py](evaluate_fixture_rules.py) from [batch-15-fixture-rules-probe-output.json](batch-15-fixture-rules-probe-output.json) (new draft `probe-fixture-rules.mjs`). It runs the engine through `tsx` on the approved subject and the live Preflight panel in Chromium 156.0.8078.79, Node 22.24.0, on the freeze package's trigger and control fixture drafts (`pilot1-freeze-package/fixtures/`, SHA-256s recorded in the results), each swapped into the pinned round-trip Document.
+
+8 Pass, 2 Fail. Status, approved-version and empty-chapter pass in engine and panel (the rows pin no clause; the subject tags them `C02 §5.4.1`, `C02 §5.4.1` and `E01 §5.1.3`). The two table engine rows fail on the clause, as the sign-off rows did in batch 08: the missing-Source check is pinned to `E05 5.4.6` and the blank-cell check to `E05 5.4.5`, but both are tagged `E05 §5.5` ("Code, Quotations, Callouts & Blocks"). Finding `PW-INSP-20261207-X01-TABLE`, issue [#275](https://github.com/Irvantri-Standards/standards-pageworks/issues/275) (R2). The two table panel rows pass: the panel names Ch. 1 and the control clears it, and the panel does not display the clause tag for these checks. That reading of the panel rows is a judgement for the Owner to confirm when signing.
+
+Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
