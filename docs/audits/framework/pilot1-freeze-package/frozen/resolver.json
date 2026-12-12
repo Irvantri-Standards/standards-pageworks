@@ -1,0 +1,2150 @@
+{
+  "entries": [
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "docs/audits/framework/ledger.schema.json",
+        "sha256": "192139a8128d24fa2e4e5fddf428eb84a75f198f4b6cac6ee3e06fa309558c45"
+      },
+      "relativePath": "m/1.bin",
+      "proofRefs": [
+        "r1"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "draft-r1",
+        "objectId": "catalog.json",
+        "sha256": "2891544bba4fa6fb8d35582f2157c77118e81c4923f78860c3ff45d0b29d982d"
+      },
+      "relativePath": "m/2.bin",
+      "proofRefs": [
+        "r2"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "draft-r1",
+        "objectId": "plan-draft.md",
+        "sha256": "d3cc10ac7390b4a3627d4f98b4c2df51e05c967285d0080aae0a764861badb2b"
+      },
+      "relativePath": "m/3.bin",
+      "proofRefs": [
+        "r3"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-commit",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf"
+      },
+      "relativePath": "m/4.bin",
+      "proofRefs": [
+        "r4"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-design",
+        "revision": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "commit": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "path": "01_Standards/G_Processes-and-Delivery/G02_Release-Deploy-and-Rollback.md",
+        "sha256": "c6d31a24629e81d259a776a439f479ea62ffe331a8a04276f8c18a089133ee60"
+      },
+      "relativePath": "m/5.bin",
+      "proofRefs": [
+        "r5"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "scripts/check-static.mjs",
+        "sha256": "ba2c985db97249a7470754169294402e2a88c999d32f5c1de7c8ca255ecf23ac"
+      },
+      "relativePath": "m/6.bin",
+      "proofRefs": [
+        "r6"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "scripts/e2e/verify-pageworks.mjs",
+        "sha256": "3cc744e58f3dd2f9062cbcc84845a66883bdf1731a11bae589cb2bbd7cbe5668"
+      },
+      "relativePath": "m/7.bin",
+      "proofRefs": [
+        "r7"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-design",
+        "revision": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "commit": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "path": "01_Standards/E_Documents-and-Print/E01_Formal-Document-Layout.md",
+        "sha256": "80aed012ac4f940d0526adf93e3e0f77288efd0d1796c8a11ddface931c309dd"
+      },
+      "relativePath": "m/8.bin",
+      "proofRefs": [
+        "r8"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-design",
+        "revision": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "commit": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "path": "01_Standards/E_Documents-and-Print/E02_Versioning-and-Draft-Marking.md",
+        "sha256": "bf99fa37822e47ddcdb8547b3de14a71a99884aec6a710278ccbebbe4e1fca26"
+      },
+      "relativePath": "m/9.bin",
+      "proofRefs": [
+        "r9"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "src/utils/preflight.ts",
+        "sha256": "6608ad9a9f78767f19dab8b7b1f828ebc908f2c1f11cd3703556ef4c1e34e694"
+      },
+      "relativePath": "m/10.bin",
+      "proofRefs": [
+        "r10"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-design",
+        "revision": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "commit": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "path": "01_Standards/C_Information-and-Verbal/C04_Data-Dates-and-Citations.md",
+        "sha256": "307a0fbadadc82956745205182e46c6e025f82f9be1cf38a728bb1f8fde01207"
+      },
+      "relativePath": "m/11.bin",
+      "proofRefs": [
+        "r11"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-design",
+        "revision": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "commit": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "path": "01_Standards/E_Documents-and-Print/E05_Document-Body-Elements.md",
+        "sha256": "9c787a346f6bf21a2dc16b8386c4bad346d68e9711ed65bfd556325d657d5c38"
+      },
+      "relativePath": "m/12.bin",
+      "proofRefs": [
+        "r12"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "AGENTS.md",
+        "sha256": "385ebedbcfcae006406770c6f39e2cb8f16440595a81ad72db5c7fb34ed0d972"
+      },
+      "relativePath": "m/13.bin",
+      "proofRefs": [
+        "r13"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "ARCHITECTURE.md",
+        "sha256": "eefe751dbfb945f85a9ca28a702952b30669e91576c43505cf72884a89f99f16"
+      },
+      "relativePath": "m/14.bin",
+      "proofRefs": [
+        "r14"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-design",
+        "revision": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "commit": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "path": "01_Standards/D_Digital-Systems/D04_Accessibility-and-Usability.md",
+        "sha256": "19373204b9220c356416ad4828801a02eef5716b26eeaea11c673fb73e0976cb"
+      },
+      "relativePath": "m/15.bin",
+      "proofRefs": [
+        "r15"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-design",
+        "revision": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "commit": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "path": "01_Standards/E_Documents-and-Print/E04_Correspondence-and-Presentations.md",
+        "sha256": "e5a082e81034cc6a69c7a96ec4f42cf6b471b3af3b8366628edccd3bf7acd350"
+      },
+      "relativePath": "m/16.bin",
+      "proofRefs": [
+        "r16"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-design",
+        "revision": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "commit": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "path": "01_Standards/E_Documents-and-Print/E03_Print-and-Production-Specifications.md",
+        "sha256": "6b27f59faaa57dc3710861d10eb75d3d3aeea54bd91687a54719b4938d5c69b6"
+      },
+      "relativePath": "m/17.bin",
+      "proofRefs": [
+        "r17"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-design",
+        "revision": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "commit": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "path": "01_Standards/D_Digital-Systems/D02_Responsive-Shells-and-Navigation.md",
+        "sha256": "fa7c8c12372973dec3da8bbfa1d854cc0228f47fc0d77e09957ebc85da267446"
+      },
+      "relativePath": "m/18.bin",
+      "proofRefs": [
+        "r18"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-design",
+        "revision": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "commit": "3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b",
+        "path": "01_Standards/D_Digital-Systems/D03_Interface-Components.md",
+        "sha256": "dc39f54d4a12ba2b52564ee81c5ca742f12559b880ec6f5e269699f86fea7aa6"
+      },
+      "relativePath": "m/19.bin",
+      "proofRefs": [
+        "r19"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+        "sha256": "f42ee6a33d264d14b7be0dacc07292bf6574b56d8c202facee1b0a2ea9360189"
+      },
+      "relativePath": "m/20.bin",
+      "proofRefs": [
+        "r20"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/exportFiles.test.ts",
+        "sha256": "6d68093bfa24ae3657c96bd9c2d8507467589bbc39b4fe065a6a7463fedeaa30"
+      },
+      "relativePath": "m/21.bin",
+      "proofRefs": [
+        "r21"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "src/utils/exportScope.test.ts",
+        "sha256": "df7a99358303da1da1eaad93ccf391fe757070812af708ff5d26f955844096aa"
+      },
+      "relativePath": "m/22.bin",
+      "proofRefs": [
+        "r22"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "src/utils/pdfFinish.test.ts",
+        "sha256": "8729fb98d19987a9d7ed8e26ac0d3647c166c867dc437ea26ea0231d26786dcd"
+      },
+      "relativePath": "m/23.bin",
+      "proofRefs": [
+        "r23"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/preflight.test.ts",
+        "sha256": "a8d31135c1963857240538373de8df08ad1de0d21f6016c85bc696e94a5ccce4"
+      },
+      "relativePath": "m/24.bin",
+      "proofRefs": [
+        "r24"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "src/utils/storage.test.ts",
+        "sha256": "614399b1c37a61dc26caac4331a15a2a08c7a9b506a8d0bffbee522d109813e9"
+      },
+      "relativePath": "m/25.bin",
+      "proofRefs": [
+        "r25"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "scripts/baselines/grid-spacing.json",
+        "sha256": "68994c19508d681c7d77548d70cd2fb2b30db1735ce6db8de3122e6912e19e0b"
+      },
+      "relativePath": "m/26.bin",
+      "proofRefs": [
+        "r26"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "scripts/baselines/retired-nomenclature.json",
+        "sha256": "2ae34a3c392570d03bc33b7bbc01531b559cf56c096b6fb478daebd4dd8b26a0"
+      },
+      "relativePath": "m/27.bin",
+      "proofRefs": [
+        "r27"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "scripts/baselines/theme-contrast.json",
+        "sha256": "b33ae00b5fde0aebac4ebc37b6027d7a9b2e58f0b13658113ced1e59481354aa"
+      },
+      "relativePath": "m/28.bin",
+      "proofRefs": [
+        "r28"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "src/utils/exportFiles.ts",
+        "sha256": "4946e32e2b8910eec8d69354942e67e9839668d6e36cf21c48b15fc6bf264a35"
+      },
+      "relativePath": "m/29.bin",
+      "proofRefs": [
+        "r29"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "src/utils/pdfFinish.ts",
+        "sha256": "2b4438b8b97f4181768f3e4ee9c3e330f8ce11bdb1d5420c5e7bc2683cfd6f99"
+      },
+      "relativePath": "m/30.bin",
+      "proofRefs": [
+        "r30"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "src/utils/storage.ts",
+        "sha256": "4bb9c27d7071961ef9b395c90fa0a1a6f6cd06622633b7709f02576bd1eacc5a"
+      },
+      "relativePath": "m/31.bin",
+      "proofRefs": [
+        "r31"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "src/utils/workspaceDefaults.ts",
+        "sha256": "36447a4a7b8653edf9a10dab87da585d8f6f4109a6903a5d5b9550e9f259cb09"
+      },
+      "relativePath": "m/32.bin",
+      "proofRefs": [
+        "r32"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "commit": "3ceb4ba3391fc8a498c305738962a6823b21d855",
+        "path": "src/types/pageworks.ts",
+        "sha256": "993cdee07025e0b1e4c5b09fe41083eb7a2f51962e91d952b80d7dfdd4be8b8a"
+      },
+      "relativePath": "m/33.bin",
+      "proofRefs": [
+        "r33"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "docs/adr/0026-pilot-inspection-scope-assurance-and-evidence-policy.md",
+        "sha256": "1977746c68712ae27c6f1c126d8aa42b2e179f8b59e37e35c5f89ab3967e69df"
+      },
+      "relativePath": "m/34.bin",
+      "proofRefs": [
+        "r34"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "status-trigger.pageworks.json",
+        "sha256": "1d2e650f2a480ec4513c33ff9071c56054d488c50da5e6f80cf05b9e2fd4b852"
+      },
+      "relativePath": "m/35.bin",
+      "proofRefs": [
+        "r35"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "status-control.pageworks.json",
+        "sha256": "b087f1df7a1aa969d87d967f6eb46087555a853fbc1315652d7b2899a8f49f06"
+      },
+      "relativePath": "m/36.bin",
+      "proofRefs": [
+        "r36"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "approved-version-trigger.pageworks.json",
+        "sha256": "0210df8cc23c40106fd1143953211297a593ccdbfdc1867ce36be47d7f78b9f4"
+      },
+      "relativePath": "m/37.bin",
+      "proofRefs": [
+        "r37"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "approved-version-control.pageworks.json",
+        "sha256": "7ff02d8121dbf507fa50a2a8b798e4f3656e460a0ffb87179370fae04a06bf43"
+      },
+      "relativePath": "m/38.bin",
+      "proofRefs": [
+        "r38"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "empty-chapter-trigger.pageworks.json",
+        "sha256": "a583823bedc655b4330c9405902f8936c92402f0df4bd1fb9b3abe1ce87bbde4"
+      },
+      "relativePath": "m/39.bin",
+      "proofRefs": [
+        "r39"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "empty-chapter-control.pageworks.json",
+        "sha256": "effd10be82582b3720d13455609e6f0dd8d6cc75914d4d80f2ef3b3df1860bee"
+      },
+      "relativePath": "m/40.bin",
+      "proofRefs": [
+        "r40"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "table-source-trigger.pageworks.json",
+        "sha256": "e3739e6128c0ea6f5418c83fbe0632cef81487d61505f5040340d682672f3f00"
+      },
+      "relativePath": "m/41.bin",
+      "proofRefs": [
+        "r41"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "table-source-control.pageworks.json",
+        "sha256": "14d3d734e8ec037802222b329478220602f7a5ba84dcb0dc73618a121c3933b7"
+      },
+      "relativePath": "m/42.bin",
+      "proofRefs": [
+        "r42"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "table-empty-cell-trigger.pageworks.json",
+        "sha256": "10b127cf55c37b8351cd16850b246802f94dd1ef1b9a6cf3e7256ab3424cf533"
+      },
+      "relativePath": "m/43.bin",
+      "proofRefs": [
+        "r43"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "table-empty-cell-control.pageworks.json",
+        "sha256": "c243b6e32b720e2c325ce29834d9d42965f60c4bda97351c267116170b21d8a4"
+      },
+      "relativePath": "m/44.bin",
+      "proofRefs": [
+        "r44"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "t4-synthetic-folio-1.md",
+        "sha256": "3532ec4a274fdc139cefd3c41406f20b109b653b8e05120ab85a0300e60a8194"
+      },
+      "relativePath": "m/45.bin",
+      "proofRefs": [
+        "r45"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "t4-synthetic-folio-2.md",
+        "sha256": "010c5dc876827a0a0b35db07f4d7b56d2b316589f847343585fb8d698721b7ee"
+      },
+      "relativePath": "m/46.bin",
+      "proofRefs": [
+        "r46"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "t4-synthetic-folio-3.md",
+        "sha256": "e07a7f462c309f0e089dd91d044adb6732ea477f3d7420113cb3ef91770d8193"
+      },
+      "relativePath": "m/47.bin",
+      "proofRefs": [
+        "r47"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "t4-synthetic-folio-4.md",
+        "sha256": "4c29a35b1ad6c8a6400e6a7f52b8bb3f7d821609f2001168e4beeec0afcdfb8f"
+      },
+      "relativePath": "m/48.bin",
+      "proofRefs": [
+        "r48"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "t4-synthetic-folio-5.md",
+        "sha256": "c4520f6f60e6f24fe4f3882407f6726c5f6a3ad8e523afd0b72946f8e502696e"
+      },
+      "relativePath": "m/49.bin",
+      "proofRefs": [
+        "r49"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "fixture-catalog-9498cd0",
+        "objectId": "t4-synthetic-folio-6.md",
+        "sha256": "0b55ec3e372d968a445affc545b6ba4c4545f3f2afa470da599c0dce73e5139c"
+      },
+      "relativePath": "m/50.bin",
+      "proofRefs": [
+        "r50"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "docs/audits/framework/pilot1-reconciliation/workspace-roundtrip.pageworks.json",
+        "sha256": "cddfae56f9ec3695eeaca3d8992a27be152d42f0c732c27635bd0224fa55b1af"
+      },
+      "relativePath": "m/51.bin",
+      "proofRefs": [
+        "r51"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "tests/fixtures/sample-workspace.pageworks.json",
+        "sha256": "cd43bd293d9ea1d960a786b09af8bdd6c092a14172aa40be9280ad0d4d3d5635"
+      },
+      "relativePath": "m/52.bin",
+      "proofRefs": [
+        "r52"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "tests/fixtures/sample-formal-doc.md",
+        "sha256": "267012574dd6ca57a79c45f94f26fbe1e8bea4b07a0ab152c08f8a7692ad7040"
+      },
+      "relativePath": "m/53.bin",
+      "proofRefs": [
+        "r53"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "tests/fixtures/sample-diagram.svg",
+        "sha256": "c1eca73ac86e2d4699256fb76291b2df58f73db9df2cf570fa618f2dfbef1cd2"
+      },
+      "relativePath": "m/54.bin",
+      "proofRefs": [
+        "r54"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "draft-r1",
+        "objectId": "build-info-observed.json",
+        "sha256": "b674e1478452ebfe420675668c9dc40fcf4fdfe5125bc64ebed17a33b146ffb0"
+      },
+      "relativePath": "m/55.bin",
+      "proofRefs": [
+        "r55"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "technical-inputs-r1",
+        "objectId": "generated-sw.txt",
+        "sha256": "10b384e2916f1c072a950c961c4a061b23cffc97e36011b588053377a7e55cb9"
+      },
+      "relativePath": "m/56.bin",
+      "proofRefs": [
+        "r56"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "scripts/write-build-info.mjs",
+        "sha256": "1091785bad9166ee4b698d524a8a04d6043cf4b79559d18c79062924fe9d083b"
+      },
+      "relativePath": "m/57.bin",
+      "proofRefs": [
+        "r57"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": ".github/workflows/live-smoke.yml",
+        "sha256": "be4b55bccb8a08f8e2aba39f0b6e4bb5ca02c43144d35aca2573c2b03a11725e"
+      },
+      "relativePath": "m/58.bin",
+      "proofRefs": [
+        "r58"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "scripts/check-static.mjs",
+        "sha256": "ba2c985db97249a7470754169294402e2a88c999d32f5c1de7c8ca255ecf23ac"
+      },
+      "relativePath": "m/59.bin",
+      "proofRefs": [
+        "r59"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "scripts/baselines/grid-spacing.json",
+        "sha256": "68994c19508d681c7d77548d70cd2fb2b30db1735ce6db8de3122e6912e19e0b"
+      },
+      "relativePath": "m/60.bin",
+      "proofRefs": [
+        "r60"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "scripts/baselines/theme-contrast.json",
+        "sha256": "b33ae00b5fde0aebac4ebc37b6027d7a9b2e58f0b13658113ced1e59481354aa"
+      },
+      "relativePath": "m/61.bin",
+      "proofRefs": [
+        "r61"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "scripts/e2e/verify-pageworks.mjs",
+        "sha256": "3cc744e58f3dd2f9062cbcc84845a66883bdf1731a11bae589cb2bbd7cbe5668"
+      },
+      "relativePath": "m/62.bin",
+      "proofRefs": [
+        "r62"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "scripts/baselines/retired-nomenclature.json",
+        "sha256": "2ae34a3c392570d03bc33b7bbc01531b559cf56c096b6fb478daebd4dd8b26a0"
+      },
+      "relativePath": "m/63.bin",
+      "proofRefs": [
+        "r63"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "public/manifest.webmanifest",
+        "sha256": "4035c6f165e2a5267a03dd648d185cbf6786574ba47ff089f6de9765ca7dc01e"
+      },
+      "relativePath": "m/64.bin",
+      "proofRefs": [
+        "r64"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "public/icons/app-icon-192.png",
+        "sha256": "5d8c60bc66e9716aefde5cc6f19ec68cf036e31c09a2d3b577650263608922f0"
+      },
+      "relativePath": "m/65.bin",
+      "proofRefs": [
+        "r65"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "public/icons/app-icon-512.png",
+        "sha256": "73872c7dccd6519634354b381b0838e988c6b81446d5f1b6a2184eae75befeeb"
+      },
+      "relativePath": "m/66.bin",
+      "proofRefs": [
+        "r66"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "public/icons/app-icon.svg",
+        "sha256": "f268132f51c94eb02f250f368fbddd761c6790eb2ad3eb0983fe6a53c7670f02"
+      },
+      "relativePath": "m/67.bin",
+      "proofRefs": [
+        "r67"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "scripts/report-regression.sh",
+        "sha256": "9fb030e22c89f94cb95070e81537e292fff9a71400198c773640a96395dce2b8"
+      },
+      "relativePath": "m/68.bin",
+      "proofRefs": [
+        "r68"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "scripts/write-sw.mjs",
+        "sha256": "76d2f0b32afd579dff944b34eb3bb266fe6383b8c60bf908ae62e2f846ebe6da"
+      },
+      "relativePath": "m/69.bin",
+      "proofRefs": [
+        "r69"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/storage.ts",
+        "sha256": "4bb9c27d7071961ef9b395c90fa0a1a6f6cd06622633b7709f02576bd1eacc5a"
+      },
+      "relativePath": "m/70.bin",
+      "proofRefs": [
+        "r70"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/workspaceDefaults.ts",
+        "sha256": "36447a4a7b8653edf9a10dab87da585d8f6f4109a6903a5d5b9550e9f259cb09"
+      },
+      "relativePath": "m/71.bin",
+      "proofRefs": [
+        "r71"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/DocumentSectionChecks.tsx",
+        "sha256": "815bdd8e06da4c52442e1fe4c9ed8cf1b4d619e79093eb75f6631c4dc20a9d43"
+      },
+      "relativePath": "m/72.bin",
+      "proofRefs": [
+        "r72"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/DocumentEditor.tsx",
+        "sha256": "4eec85193f1c776a72d61732099b2d5778008c2bd0db5be8afff23132d8f4639"
+      },
+      "relativePath": "m/73.bin",
+      "proofRefs": [
+        "r73"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/WorkbenchPreflightPanel.tsx",
+        "sha256": "4d8538898bd7c11631f70a830fc7b939fefa292b55a5a916e2779c68d05560b4"
+      },
+      "relativePath": "m/74.bin",
+      "proofRefs": [
+        "r74"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/types/pageworks.ts",
+        "sha256": "57f7a9690c56a3a3ddb8f4600fbcc6b4ec3791cbbcc001ae3c87eddf050c52e5"
+      },
+      "relativePath": "m/75.bin",
+      "proofRefs": [
+        "r75"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "raw-document.pageworks.json",
+        "sha256": "71bebf7cbce3b74a9740cc138a3697c59232d4b5d96c4df26628e24a90f36e22"
+      },
+      "relativePath": "m/76.bin",
+      "proofRefs": [
+        "r76"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "raw-deck.pageworks.json",
+        "sha256": "780d06d46eda2f40886f7359a43c23782a56428cc777b15d985dbbfd26e2c51a"
+      },
+      "relativePath": "m/77.bin",
+      "proofRefs": [
+        "r77"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "wrapped-document.pageworks.json",
+        "sha256": "cb5510690966284a81eeab9374ec16a9bafe7a06ffa7132addba99abe2fe1b3a"
+      },
+      "relativePath": "m/78.bin",
+      "proofRefs": [
+        "r78"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "synthetic-folio.html",
+        "sha256": "e3052b90cacbfc78e25f841ff6c196653d9d3a66d3738824187c5b095a414e2a"
+      },
+      "relativePath": "m/79.bin",
+      "proofRefs": [
+        "r79"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "synthetic-folio.md",
+        "sha256": "45ab66b5f037e1eae38c84855958638a3e525e98da7a39bfbbaec742092c2ead"
+      },
+      "relativePath": "m/80.bin",
+      "proofRefs": [
+        "r80"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "synthetic-folio.txt",
+        "sha256": "19f77a9f24cb352a390c1beb5ed258ccf397b6d09211044bb678c368574beca5"
+      },
+      "relativePath": "m/81.bin",
+      "proofRefs": [
+        "r81"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "synthetic-figure-folio.md",
+        "sha256": "05744a523fc16ae3bc7c3619acc0d858860d70a86a3c04c8571f4aca7cd75fb6"
+      },
+      "relativePath": "m/82.bin",
+      "proofRefs": [
+        "r82"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "malformed.pageworks.json",
+        "sha256": "fbb64197b17c4ad6c4a1460e69c40ea71c9d0edbef15fae2d488a80affe81c32"
+      },
+      "relativePath": "m/83.bin",
+      "proofRefs": [
+        "r83"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "unsupported.csv",
+        "sha256": "ebfc569eaaf17011bb10bb5d179b7710dec4835fab615ba996941b69bd36bfa1"
+      },
+      "relativePath": "m/84.bin",
+      "proofRefs": [
+        "r84"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "synthetic-blob.txt",
+        "sha256": "a9c457cd598da7cce49959cc599689df88c25a28ef042229224995b9e1412cb3"
+      },
+      "relativePath": "m/85.bin",
+      "proofRefs": [
+        "r85"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "synthetic-utf8.md",
+        "sha256": "174d2eb889714d8937f969ea12c8e86ba518e898b96b46386ed273d3927c59b8"
+      },
+      "relativePath": "m/86.bin",
+      "proofRefs": [
+        "r86"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-import-inputs-r1",
+        "objectId": "storage-inputs.json",
+        "sha256": "d854576367dda52e6df6f961813395a698a98f88be3890278b2ac5a111f32251"
+      },
+      "relativePath": "m/87.bin",
+      "proofRefs": [
+        "r87"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "browser-runtime-inputs-r1",
+        "objectId": "browser-runtime-inputs.json",
+        "sha256": "2e717d068b59fdd52f5a4b0873d5c98bca793ea97954dd53bfa5d050d41fb8c5"
+      },
+      "relativePath": "m/88.bin",
+      "proofRefs": [
+        "r88"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "browser-runtime-inputs-r1",
+        "objectId": "download-harness.html",
+        "sha256": "0c8df332e9e2806a1f687e6390ea3da448ff0402ade0b0a4f60cdbb2682bb439"
+      },
+      "relativePath": "m/89.bin",
+      "proofRefs": [
+        "r89"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "browser-runtime-inputs-r1",
+        "objectId": "cover-preflight-inputs.json",
+        "sha256": "737a2d02483b5bfe68d3e222180b638e64dc0df1d2a7823f62e8c560efd94b93"
+      },
+      "relativePath": "m/90.bin",
+      "proofRefs": [
+        "r90"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "cover-boundary-inputs-r1",
+        "objectId": "cover-boundary-inputs.json",
+        "sha256": "713e9c66465826007e78e509c73d67c8ba0c1154dd9c8cd79e0ffe8f46ce9ff5"
+      },
+      "relativePath": "m/91.bin",
+      "proofRefs": [
+        "r91"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "cover-panel-inputs-r1",
+        "objectId": "cover-panel-inputs.json",
+        "sha256": "eb43ddaf8b0f54eb6aeffcc5b575189e99c8943d914e98539450ed8f8c712783"
+      },
+      "relativePath": "m/92.bin",
+      "proofRefs": [
+        "r92"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "structure-preflight-inputs-r1",
+        "objectId": "structure-preflight-inputs.json",
+        "sha256": "66428fcd6de0f704f5d32277026db50e6f28a9ce255426b76a82bef30c6530bb"
+      },
+      "relativePath": "m/93.bin",
+      "proofRefs": [
+        "r93"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "body-rule-inputs-r1",
+        "objectId": "body-rule-inputs.json",
+        "sha256": "95bd97a182ad8720419687dd1ceac429a5e9a69b396af18cb8cbc3d93f404d4c"
+      },
+      "relativePath": "m/94.bin",
+      "proofRefs": [
+        "r94"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "deck-rule-inputs-r1",
+        "objectId": "deck-rule-inputs.json",
+        "sha256": "774976a161c91932a9d130d30a10b69d9acfc1cac3b4fcdd53084ffff65c1d3b"
+      },
+      "relativePath": "m/95.bin",
+      "proofRefs": [
+        "r95"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "technical-util-inputs-r1",
+        "objectId": "technical-util-inputs.json",
+        "sha256": "48f064094ae0e0e96f2df4a1765ae4524742406b412a15ca135cb976933c8870"
+      },
+      "relativePath": "m/96.bin",
+      "proofRefs": [
+        "r96"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "select-inputs-r1",
+        "objectId": "select-inputs.json",
+        "sha256": "afd125e1df58aa672130e9e44c39fb36945e767b3721e98d13de1e4f20bd3adb"
+      },
+      "relativePath": "m/97.bin",
+      "proofRefs": [
+        "r97"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "approved-document-inputs-r1",
+        "objectId": "approved-document-inputs.json",
+        "sha256": "41153faf13e64936a8b11b16d24c56ff9f6c9b7bb3a84734180839d48b7708aa"
+      },
+      "relativePath": "m/98.bin",
+      "proofRefs": [
+        "r98"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "approved-document-r1",
+        "objectId": "approved-document.json",
+        "sha256": "882f1ac042ab86db1f750cfdcb85ee48030adabceb111b34f738f50ee926ab12"
+      },
+      "relativePath": "m/99.bin",
+      "proofRefs": [
+        "r99"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "pdf-inputs-r1",
+        "objectId": "pdf-inputs.json",
+        "sha256": "adf0b9db5656a90d7a827644089103f0c69195c9787e4de85206261a678ce97d"
+      },
+      "relativePath": "m/100.bin",
+      "proofRefs": [
+        "r100"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "approved-deck-r1",
+        "objectId": "approved-deck.json",
+        "sha256": "828324f61afbe20ffab2760c0110ab5a8ef26dec6a868d82f56e1a41bc85032e"
+      },
+      "relativePath": "m/101.bin",
+      "proofRefs": [
+        "r101"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "component-inputs-r1",
+        "objectId": "component-inputs.json",
+        "sha256": "5c75fbc7f2b51f2ac5878f5368d4f9c4ef63644eed8c5885897ca1099fc3cfe9"
+      },
+      "relativePath": "m/102.bin",
+      "proofRefs": [
+        "r102"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "r01-inputs-r1",
+        "objectId": "r01-inputs.json",
+        "sha256": "a1bb23a193a925a2e9dc5dd5a2ccc8f612545d20277366316432395db04c6ef0"
+      },
+      "relativePath": "m/103.bin",
+      "proofRefs": [
+        "r103"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "s07-inputs-r1",
+        "objectId": "s07-inputs.json",
+        "sha256": "508e67cdc0e17117f6a8ca2198f44103a1ff6484f127968958e567e4dbb829da"
+      },
+      "relativePath": "m/104.bin",
+      "proofRefs": [
+        "r104"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "x01-inputs-r1",
+        "objectId": "x01-inputs.json",
+        "sha256": "d8837f2fd582c37e19a92fb42a13d31fa35117c0cb0c4cb695337065a26fcc97"
+      },
+      "relativePath": "m/105.bin",
+      "proofRefs": [
+        "r105"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "cache-update-inputs-r1",
+        "objectId": "cache-update-inputs.json",
+        "sha256": "47a407c19f61f9a5245d2caaa244b2aafc1f65c02d1f520377f68df010298880"
+      },
+      "relativePath": "m/106.bin",
+      "proofRefs": [
+        "r106"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "populated-r1",
+        "objectId": "populated.json",
+        "sha256": "5152f70fbf5d23c366ad662fc005ad80105ae6d0fbcd2e735bfeecd2d97b8ee8"
+      },
+      "relativePath": "m/107.bin",
+      "proofRefs": [
+        "r107"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "figures-r1",
+        "objectId": "figures.json",
+        "sha256": "0c0e952db92a207b7865b82c7a8f348fbf87d5af604c80abb2afb61250a3ffa1"
+      },
+      "relativePath": "m/108.bin",
+      "proofRefs": [
+        "r108"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "storage-r1",
+        "objectId": "storage.json",
+        "sha256": "f02ff7bacee8efd9846bf824071bff24d15ba7505fdf6f44880e00353be7f7c3"
+      },
+      "relativePath": "m/109.bin",
+      "proofRefs": [
+        "r109"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+        "sha256": "f42ee6a33d264d14b7be0dacc07292bf6574b56d8c202facee1b0a2ea9360189"
+      },
+      "relativePath": "m/110.bin",
+      "proofRefs": [
+        "r110"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/App.tsx",
+        "sha256": "14eb5873dcfd2bba6e8baddc756a2d8e5a932fc03432f499a9ca74012c0f9c81"
+      },
+      "relativePath": "m/111.bin",
+      "proofRefs": [
+        "r111"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/A4PageFrame.tsx",
+        "sha256": "e310bae3d53dd566570014d0c1bf51e3ebe859847c4c38fca244e0acd6c976d5"
+      },
+      "relativePath": "m/112.bin",
+      "proofRefs": [
+        "r112"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/AssetInspectDialog.tsx",
+        "sha256": "a080f92feb8606a57ea1f46ce936748ed4401660be338f7b6c6ce15f93c47dff"
+      },
+      "relativePath": "m/113.bin",
+      "proofRefs": [
+        "r113"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/CommandPaletteDialog.tsx",
+        "sha256": "d03887ae0031ba68a48d33a370d84861f183226ee92e037d22f244964d4639f9"
+      },
+      "relativePath": "m/114.bin",
+      "proofRefs": [
+        "r114"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/CompactSelectMenu.tsx",
+        "sha256": "8b6da71b681fbc20836ef9343cea9dee4560418b253c3dbc63c861b2a99ccc04"
+      },
+      "relativePath": "m/115.bin",
+      "proofRefs": [
+        "r115"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/ConfirmDialog.tsx",
+        "sha256": "fcbddb95453c5631a9cdcea9cee38b8f03c77790744b204fcc9dbe0415cbb0e7"
+      },
+      "relativePath": "m/116.bin",
+      "proofRefs": [
+        "r116"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/CustomSelect.tsx",
+        "sha256": "e6884f5bfe8c01a5fd11a37a5bf6a9ffecd7036ce7296cf6292d847b52d75d41"
+      },
+      "relativePath": "m/117.bin",
+      "proofRefs": [
+        "r117"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/DocumentAssetsPanel.tsx",
+        "sha256": "cefaebf414f01e3d9ec0ccef5c8f03e4f85d5481047b94f8f861f55071e7330b"
+      },
+      "relativePath": "m/118.bin",
+      "proofRefs": [
+        "r118"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/DocumentCoverPanel.tsx",
+        "sha256": "221900a41619bdd5e415d9ba65ee6cda46fe6ffb77a98307fdf64717f18d2b09"
+      },
+      "relativePath": "m/119.bin",
+      "proofRefs": [
+        "r119"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/DocumentExportPanel.tsx",
+        "sha256": "f01a531bf3211036dd084d770b1d86d0f116537b47126e22816c15854be67cdb"
+      },
+      "relativePath": "m/120.bin",
+      "proofRefs": [
+        "r120"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/DocumentSectionPanels.tsx",
+        "sha256": "0cb10392d348e53fe732281a73ac104c4e0948e6aa71a52d27126bfb57a30fa0"
+      },
+      "relativePath": "m/121.bin",
+      "proofRefs": [
+        "r121"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/DocumentStructuredPanels.tsx",
+        "sha256": "00b38d18724771807302cc55fa967ec16e4f18cb79d4008c7791d8873d7b838b"
+      },
+      "relativePath": "m/122.bin",
+      "proofRefs": [
+        "r122"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/EditorSidebarChrome.tsx",
+        "sha256": "699b911aef2f27731c5c7b640036defca67cc10d01c68434edafe33b22d500a8"
+      },
+      "relativePath": "m/123.bin",
+      "proofRefs": [
+        "r123"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/PresentationEditor.tsx",
+        "sha256": "be18206e18cd7f1b12fc082fed296fd69c41005065f1c2872d600a04e21fc5c5"
+      },
+      "relativePath": "m/124.bin",
+      "proofRefs": [
+        "r124"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/PresentationExportPanel.tsx",
+        "sha256": "3e2d00773b97a2d741799675f2f3a195449d1967ba94a68485ff8b809cdde1b9"
+      },
+      "relativePath": "m/125.bin",
+      "proofRefs": [
+        "r125"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/SlideSheetFrame.tsx",
+        "sha256": "0a0ae1e109792d333accd11acd9cb04a1c2623ea25c3e98715947f874a9f6eb1"
+      },
+      "relativePath": "m/126.bin",
+      "proofRefs": [
+        "r126"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/WorkbenchSidebar.tsx",
+        "sha256": "4aa5a427befbc1516f4b52f179cf44cddfdddf186ea56960038c88cfae30c187"
+      },
+      "relativePath": "m/127.bin",
+      "proofRefs": [
+        "r127"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/WorkspaceAssetsView.tsx",
+        "sha256": "5c4f6031a42781b9845f44901568eb804ecf7e4043239fc5c71c3f5be9323320"
+      },
+      "relativePath": "m/128.bin",
+      "proofRefs": [
+        "r128"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/WorkspaceContextMenu.tsx",
+        "sha256": "6eae34d69f6e1a5c5c22653e1b1f6bb5bbecf4088a89de237fa3ac826ef26654"
+      },
+      "relativePath": "m/129.bin",
+      "proofRefs": [
+        "r129"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/WorkspaceHome.tsx",
+        "sha256": "59159caf18fab8cd9c61ebac38864a84faf904649a18b7902dd9e47c8f6eae7c"
+      },
+      "relativePath": "m/130.bin",
+      "proofRefs": [
+        "r130"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/WorkspaceLaunchpadHeader.tsx",
+        "sha256": "165b2da141cb63aac1c24db59a838d6f97030c006248e247b2275f0097f3c83f"
+      },
+      "relativePath": "m/131.bin",
+      "proofRefs": [
+        "r131"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/WorkspaceLibraryTable.tsx",
+        "sha256": "a665c48d67d23972aafebdc3a0827cd42661f00cf12fbade8ef46b278941c7f0"
+      },
+      "relativePath": "m/132.bin",
+      "proofRefs": [
+        "r132"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/components/WorkspaceLibraryToolbar.tsx",
+        "sha256": "2b44192b5626eb7e7d2220230b818f3c20ea9a35a7c46c98d99a78889f1044df"
+      },
+      "relativePath": "m/133.bin",
+      "proofRefs": [
+        "r133"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/index.css",
+        "sha256": "a9e0487ec0d1a63c1c976bfccfd96722aca2d4d2c653eafd050a52bc850bedc4"
+      },
+      "relativePath": "m/134.bin",
+      "proofRefs": [
+        "r134"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/main.tsx",
+        "sha256": "b85e49b388deedce6c26af15ecf4270d401afe55b0c44f1e1f7470965d2af68f"
+      },
+      "relativePath": "m/135.bin",
+      "proofRefs": [
+        "r135"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/coverFields.ts",
+        "sha256": "bfd278767dc1ee8302283320b1232b150602fcd2f6039c39bef4672a1e7ed06e"
+      },
+      "relativePath": "m/136.bin",
+      "proofRefs": [
+        "r136"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/diagramSvg.ts",
+        "sha256": "3b7018c25a38f3edfc9931b21340333a9ae4a13c1a42c2a3043b57e6d09535fd"
+      },
+      "relativePath": "m/137.bin",
+      "proofRefs": [
+        "r137"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/documentSections.ts",
+        "sha256": "19e6582ac479f34c7b98453422d873f9d27d617822a9c975069afd04f3855b17"
+      },
+      "relativePath": "m/138.bin",
+      "proofRefs": [
+        "r138"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/exportFiles.ts",
+        "sha256": "4946e32e2b8910eec8d69354942e67e9839668d6e36cf21c48b15fc6bf264a35"
+      },
+      "relativePath": "m/139.bin",
+      "proofRefs": [
+        "r139"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/exportScope.test.ts",
+        "sha256": "df7a99358303da1da1eaad93ccf391fe757070812af708ff5d26f955844096aa"
+      },
+      "relativePath": "m/140.bin",
+      "proofRefs": [
+        "r140"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/exportScope.ts",
+        "sha256": "2ee9f1c3a555169b6bbca39936b6cc3be1efa7922e1d44084fd952fa97e57716"
+      },
+      "relativePath": "m/141.bin",
+      "proofRefs": [
+        "r141"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/figures.ts",
+        "sha256": "ce2fc9b3d543f5e93e0316792d0cecf0324f8126542a7b51ca3c228ee412979c"
+      },
+      "relativePath": "m/142.bin",
+      "proofRefs": [
+        "r142"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/launchpadMorph.ts",
+        "sha256": "f2bbda773839f0c2ea4ec880370405629a2c7eb7f6da901de39326b23a680bf7"
+      },
+      "relativePath": "m/143.bin",
+      "proofRefs": [
+        "r143"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/markdownTable.ts",
+        "sha256": "687b735409611e61ae38f7bfceeb52758f79ac2fcb9d9fca8b6161fe2ac5ec6f"
+      },
+      "relativePath": "m/144.bin",
+      "proofRefs": [
+        "r144"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/pdfFinish.test.ts",
+        "sha256": "8729fb98d19987a9d7ed8e26ac0d3647c166c867dc437ea26ea0231d26786dcd"
+      },
+      "relativePath": "m/145.bin",
+      "proofRefs": [
+        "r145"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/pdfFinish.ts",
+        "sha256": "2b4438b8b97f4181768f3e4ee9c3e330f8ce11bdb1d5420c5e7bc2683cfd6f99"
+      },
+      "relativePath": "m/146.bin",
+      "proofRefs": [
+        "r146"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/preflight.ts",
+        "sha256": "1fe62e7839f4d4a4b196dd80bcaf1baddff26f085f1dcf19131c1865fe6ebdb9"
+      },
+      "relativePath": "m/147.bin",
+      "proofRefs": [
+        "r147"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/storage.test.ts",
+        "sha256": "614399b1c37a61dc26caac4331a15a2a08c7a9b506a8d0bffbee522d109813e9"
+      },
+      "relativePath": "m/148.bin",
+      "proofRefs": [
+        "r148"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/workbenchSidebar.ts",
+        "sha256": "8f76118b60271c6dac6ca240e1a367eb37f3612df4b36a538477986c5c87d86f"
+      },
+      "relativePath": "m/149.bin",
+      "proofRefs": [
+        "r149"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "git-file",
+        "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+        "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+        "path": "src/utils/workspaceImport.ts",
+        "sha256": "4331b76507742f94a48a2fd8135d3cf57ef5050ae34c9f092d3e9cc7d15b2d39"
+      },
+      "relativePath": "m/150.bin",
+      "proofRefs": [
+        "r150"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "freeze-r1",
+        "objectId": "inspector-authority.md",
+        "sha256": "c0d640d2905971fe4468fd0f113e0c1b8b71068ae690a3437f030ee2a13e7f22",
+        "label": "inspector authority record (Owner process)"
+      },
+      "relativePath": "m/151.bin",
+      "proofRefs": [
+        "r151"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "freeze-r1",
+        "objectId": "inspector-capability.md",
+        "sha256": "a60df2de9013243f17186a4f5460fe46c3bf62af3ae9c5d19f216f2bd0c76b35",
+        "label": "inspector capability record"
+      },
+      "relativePath": "m/152.bin",
+      "proofRefs": [
+        "r152"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "freeze-r1",
+        "objectId": "reviewer-authority.md",
+        "sha256": "4404fe72896534c1ba0866d6b51ff11038c40b732361ff8352692ad917a66a09",
+        "label": "reviewer authority record (Owner process)"
+      },
+      "relativePath": "m/153.bin",
+      "proofRefs": [
+        "r153"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "freeze-r1",
+        "objectId": "reviewer-capability.md",
+        "sha256": "d66fe7d8cf36f638f1c2750e3e91af1303fc4303d8313e6395cc203d8d227d93",
+        "label": "reviewer capability record"
+      },
+      "relativePath": "m/154.bin",
+      "proofRefs": [
+        "r154"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "freeze-r1",
+        "objectId": "approver-authority.md",
+        "sha256": "db5f6b6e280b0086ca6d065e1618c045365638a591a4a680441629819510d312",
+        "label": "approver authority record (Owner process)"
+      },
+      "relativePath": "m/155.bin",
+      "proofRefs": [
+        "r155"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "freeze-r1",
+        "objectId": "approver-capability.md",
+        "sha256": "9545ae2015c396c730143de0494a60d17e50ad28ec4050a3e2950091dfd3f7f8",
+        "label": "approver capability record"
+      },
+      "relativePath": "m/156.bin",
+      "proofRefs": [
+        "r156"
+      ]
+    },
+    {
+      "identity": {
+        "kind": "attestation",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "freeze-r1",
+        "objectId": "freeze-attestation.json",
+        "sha256": "5cd45ae414d3a1786cf36e42d416eda8169381e5ac085ba0c0aa7ba9e75c567f",
+        "label": "Owner freeze attestation"
+      },
+      "relativePath": "m/157.bin",
+      "proofRefs": [
+        "r157"
+      ]
+    }
+  ],
+  "gitObjects": {
+    "github.com/Irvantri-Standards/standards-pageworks": "g/standards-pageworks",
+    "github.com/Irvantri-Standards/standards-design": "g/standards-design"
+  }
+}

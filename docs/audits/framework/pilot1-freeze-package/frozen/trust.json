@@ -1,0 +1,2240 @@
+{
+  "process": "owner-bootstrap-process",
+  "verifiers": [
+    {
+      "id": "owner-bootstrap-process",
+      "method": "Repository Owner written assertion (Claude working session, 2026-12-12) under ADR 0030",
+      "from": "2026-12-11T00:00:00+00:00",
+      "until": "2027-12-31T00:00:00+00:00"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "r1",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "404a5e620c385d2f50792c953935ae1d50bb5f4a14a92bf1fe975ccdb890bcba",
+      "byteDigest": "192139a8128d24fa2e4e5fddf428eb84a75f198f4b6cac6ee3e06fa309558c45",
+      "checks": [
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r2",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "a22e690ac55918f447721170b84dd5dd6bfc40b95d2e320aa5adb6badea27510",
+      "byteDigest": "2891544bba4fa6fb8d35582f2157c77118e81c4923f78860c3ff45d0b29d982d",
+      "checks": [
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r3",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "4dea2733b9e7384e4c67f25fb80b473adca09a7e79ea6107f0604b8ad2255e75",
+      "byteDigest": "d3cc10ac7390b4a3627d4f98b4c2df51e05c967285d0080aae0a764861badb2b",
+      "checks": [
+        "approved-plan",
+        "immutable",
+        "inventory-reconciliation",
+        "narrative"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r4",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "5ad362cbb4df0acc97963a7790f8c1cd068c6774901aff7b966853c65049162a",
+      "byteDigest": "222d1e734d9f99abfafa08e3be64d172a2913d8a29b2b6f4048a621efad8ca5c",
+      "checks": [
+        "actual-subject",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r5",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "453d00c88b58336c736ee25dd184ad2ff416bed446b59e5e154d5dc393456a44",
+      "byteDigest": "c6d31a24629e81d259a776a439f479ea62ffe331a8a04276f8c18a089133ee60",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r6",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "c9238fb8a0ce0ba230f5a8f882ff46b542bca9ba9c174f4a091565be9f58e74d",
+      "byteDigest": "ba2c985db97249a7470754169294402e2a88c999d32f5c1de7c8ca255ecf23ac",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r7",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "c4d02aedffad8b6578b66d3684eb4f4490ad4583ddd14bbfb55e5739bdb96409",
+      "byteDigest": "3cc744e58f3dd2f9062cbcc84845a66883bdf1731a11bae589cb2bbd7cbe5668",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r8",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "8c0442877f388932283f713a35d27a9f2e2f68231672181d48fced67d01caf9c",
+      "byteDigest": "80aed012ac4f940d0526adf93e3e0f77288efd0d1796c8a11ddface931c309dd",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r9",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "fe4ed6c7884559c7d6ec807304b8b0058f7fe81b99276334b4abedee4043c9e4",
+      "byteDigest": "bf99fa37822e47ddcdb8547b3de14a71a99884aec6a710278ccbebbe4e1fca26",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r10",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "694d0c4df63a1f1a32104772db8b3485bb812efc6260a91981d5feb8dc70e925",
+      "byteDigest": "6608ad9a9f78767f19dab8b7b1f828ebc908f2c1f11cd3703556ef4c1e34e694",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r11",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "27069645894ca8220e2280b1a8f57082666793d7ed909d2d534ae3ebb82b43bc",
+      "byteDigest": "307a0fbadadc82956745205182e46c6e025f82f9be1cf38a728bb1f8fde01207",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r12",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "934450dbcd2fef425bffaa9f03b45e5498a3ea5b573d73a86bb18417adac66af",
+      "byteDigest": "9c787a346f6bf21a2dc16b8386c4bad346d68e9711ed65bfd556325d657d5c38",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r13",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "a03b4b31bd2802e543df00db22c85bd2aab5c4500cea3629ed52244818862ce3",
+      "byteDigest": "385ebedbcfcae006406770c6f39e2cb8f16440595a81ad72db5c7fb34ed0d972",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r14",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "cab7311000b40e9eca23ab1396069c988954a5adde84f00a9e2d5de6e393a071",
+      "byteDigest": "eefe751dbfb945f85a9ca28a702952b30669e91576c43505cf72884a89f99f16",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r15",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "d5bb5d9298b6224b8a73275cafef1dbf20540be8ab75ae595011ab67a874f554",
+      "byteDigest": "19373204b9220c356416ad4828801a02eef5716b26eeaea11c673fb73e0976cb",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r16",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "3f19cfb6cee8d32b73fbbf6530059cd3d5bdb02f6c04dec6f7fe12d9e748e477",
+      "byteDigest": "e5a082e81034cc6a69c7a96ec4f42cf6b471b3af3b8366628edccd3bf7acd350",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r17",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "a4e5caead4609eec66733b63cb9f2ece0bc4a363e8f737b7e7e927efa23fa22c",
+      "byteDigest": "6b27f59faaa57dc3710861d10eb75d3d3aeea54bd91687a54719b4938d5c69b6",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r18",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "d66aedffcb9211b33a538ac60f41441c80c0480f737143172fb4e8213eda69e4",
+      "byteDigest": "fa7c8c12372973dec3da8bbfa1d854cc0228f47fc0d77e09957ebc85da267446",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r19",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "6be6a66dcb20a3e1dd7f103f8a9e8001b04d3f1f12b9ed569731793cc009a152",
+      "byteDigest": "dc39f54d4a12ba2b52564ee81c5ca742f12559b880ec6f5e269699f86fea7aa6",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r20",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "7b45339432eb0881fcfadd9a67b9465859d4736e79d33df3276d23deb24df125",
+      "byteDigest": "f42ee6a33d264d14b7be0dacc07292bf6574b56d8c202facee1b0a2ea9360189",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r21",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "ba0935527b44d21c0258758713087b141a0c4d689a73d1a78e0735abb5bf3ef1",
+      "byteDigest": "6d68093bfa24ae3657c96bd9c2d8507467589bbc39b4fe065a6a7463fedeaa30",
+      "checks": [
+        "actual-fixture",
+        "criterion-status",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r22",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "ddcbc198a79a1a7a24f51889fe9a3a07e1721c18c335546bcb459c3e11e71533",
+      "byteDigest": "df7a99358303da1da1eaad93ccf391fe757070812af708ff5d26f955844096aa",
+      "checks": [
+        "actual-fixture",
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r23",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "1e4f2232e36ca305c9f6818ef3c71efb87f1a85db3c8c4a2719fa5bf3a725492",
+      "byteDigest": "8729fb98d19987a9d7ed8e26ac0d3647c166c867dc437ea26ea0231d26786dcd",
+      "checks": [
+        "actual-fixture",
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r24",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "c63fc80b5d94ff2469ce16532c57478791bdb89dbecb995da8a49508898e32c3",
+      "byteDigest": "a8d31135c1963857240538373de8df08ad1de0d21f6016c85bc696e94a5ccce4",
+      "checks": [
+        "actual-fixture",
+        "criterion-status",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r25",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "bbc56951993b602daf2868de95b1c5ee195dfb48502c3876db2c328b3b6a6d07",
+      "byteDigest": "614399b1c37a61dc26caac4331a15a2a08c7a9b506a8d0bffbee522d109813e9",
+      "checks": [
+        "actual-fixture",
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r26",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "fddbfa70f37b0ad1a6efe8d280b827c4df0a1d46edc8e32209f7808b2dfe14c2",
+      "byteDigest": "68994c19508d681c7d77548d70cd2fb2b30db1735ce6db8de3122e6912e19e0b",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r27",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "ae0efcf9c95408bba29cd10d58425d39e5ebe44d441ec0d8d5e94c15b417ee33",
+      "byteDigest": "2ae34a3c392570d03bc33b7bbc01531b559cf56c096b6fb478daebd4dd8b26a0",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r28",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "fb135073ef48dff93b485c2e4eb06c76ff68cf1cf2fb547a87aedd26a7ec9224",
+      "byteDigest": "b33ae00b5fde0aebac4ebc37b6027d7a9b2e58f0b13658113ced1e59481354aa",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r29",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "40d7f7ba1275765b5708e5f3e5488dcfb2ab6a379e83ceedcfd8471851aa7bda",
+      "byteDigest": "4946e32e2b8910eec8d69354942e67e9839668d6e36cf21c48b15fc6bf264a35",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r30",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "cc4e13f93529994849769accc4f4ca94bb65d7d3f3d3f120ae56f70fb8ec2621",
+      "byteDigest": "2b4438b8b97f4181768f3e4ee9c3e330f8ce11bdb1d5420c5e7bc2683cfd6f99",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r31",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "eceb7dac8feb44a7a05839b67736d90c37e6a95957380ef3a5af39b76f10b9ff",
+      "byteDigest": "4bb9c27d7071961ef9b395c90fa0a1a6f6cd06622633b7709f02576bd1eacc5a",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r32",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "3dddcc8fa0ad3d4de79338955b3c6557aab25eff2de6674b9e9b2cee8f548ccf",
+      "byteDigest": "36447a4a7b8653edf9a10dab87da585d8f6f4109a6903a5d5b9550e9f259cb09",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r33",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "50c578e31ee61084204d1deb17ced8f08b73b717485e1f14b615160958221f01",
+      "byteDigest": "993cdee07025e0b1e4c5b09fe41083eb7a2f51962e91d952b80d7dfdd4be8b8a",
+      "checks": [
+        "criterion-status",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r34",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "66b7241b710d497021abeb4f6d3471407bc25b9f2061f3040fb8915644dda71b",
+      "byteDigest": "1977746c68712ae27c6f1c126d8aa42b2e179f8b59e37e35c5f89ab3967e69df",
+      "checks": [
+        "approved-policy",
+        "immutable"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r35",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "94d49284c87f4f430b8255adad53cab7198ea079710a4730a94cf83ca0c1cf99",
+      "byteDigest": "1d2e650f2a480ec4513c33ff9071c56054d488c50da5e6f80cf05b9e2fd4b852",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r36",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "3bb74bdbb73615365660c97098ee2982b2418d182931a290b4556563afe2120d",
+      "byteDigest": "b087f1df7a1aa969d87d967f6eb46087555a853fbc1315652d7b2899a8f49f06",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r37",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "c74964402ac168326ca485be61bc40f1c85ecaee58cd2193008ed91061453515",
+      "byteDigest": "0210df8cc23c40106fd1143953211297a593ccdbfdc1867ce36be47d7f78b9f4",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r38",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "8f376bb1972476127a00d2852552eabc0d7be13f302c941575ba602fe4f60c31",
+      "byteDigest": "7ff02d8121dbf507fa50a2a8b798e4f3656e460a0ffb87179370fae04a06bf43",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r39",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "d7f15f1d3f1775ac3d976bcd0f33aaff16f9b28e82be5a8dc54b9789ce08c8b8",
+      "byteDigest": "a583823bedc655b4330c9405902f8936c92402f0df4bd1fb9b3abe1ce87bbde4",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r40",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "46e99fe5c73a0fa74724a83f3a90ad1def15f1f2ee56e1989823561ca9be7c4f",
+      "byteDigest": "effd10be82582b3720d13455609e6f0dd8d6cc75914d4d80f2ef3b3df1860bee",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r41",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "6ffa01e4e035dd5493a81a1836a41cb1e58e7d90dacd8a7ec6ed79b166e09e2a",
+      "byteDigest": "e3739e6128c0ea6f5418c83fbe0632cef81487d61505f5040340d682672f3f00",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r42",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "3c551e7df1bde6a69e7bba0ff7a702cf6c0f8b443b9b4024f7aac1bfea0510c8",
+      "byteDigest": "14d3d734e8ec037802222b329478220602f7a5ba84dcb0dc73618a121c3933b7",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r43",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "eb4181cdd309e5358ddb593d3ccb20d08b131d014b1d9f762d087fb0e90a4f36",
+      "byteDigest": "10b127cf55c37b8351cd16850b246802f94dd1ef1b9a6cf3e7256ab3424cf533",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r44",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "d69be19ab260e0fd238b229132b1b3c92dfccef2248c0c546921c405b6c6e8df",
+      "byteDigest": "c243b6e32b720e2c325ce29834d9d42965f60c4bda97351c267116170b21d8a4",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r45",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "b988cd3ba9021fbfb1d56ab1cc797c9f916ad34f2c354455a05467ce3f5e6a2e",
+      "byteDigest": "3532ec4a274fdc139cefd3c41406f20b109b653b8e05120ab85a0300e60a8194",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r46",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "95943f5739c80dbd5da4453adcff8fcb9dc0e3b929906e1bed6207f02ae44565",
+      "byteDigest": "010c5dc876827a0a0b35db07f4d7b56d2b316589f847343585fb8d698721b7ee",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r47",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "ccb49dab278466ada010e7d75c23fbdde5717149d44e5c16b324d87099855323",
+      "byteDigest": "e07a7f462c309f0e089dd91d044adb6732ea477f3d7420113cb3ef91770d8193",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r48",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "f243a5e4f3842ec31c4bc8dfa152f7b53821bb448a6bcc262e31cace3880fe22",
+      "byteDigest": "4c29a35b1ad6c8a6400e6a7f52b8bb3f7d821609f2001168e4beeec0afcdfb8f",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r49",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "859be8dd187123164f18e2fbe675427c294de3c27ae79cb3c22302bc0d1351f8",
+      "byteDigest": "c4520f6f60e6f24fe4f3882407f6726c5f6a3ad8e523afd0b72946f8e502696e",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r50",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "2e224106d264c06508700a9b5fbea2d13f0e34653c0c8cd50bd0c5f3171c0878",
+      "byteDigest": "0b55ec3e372d968a445affc545b6ba4c4545f3f2afa470da599c0dce73e5139c",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r51",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "e6ae9a90c73a97342bbfbc9a0c37e9e1cf2a34973f972c2e5345bcad103f8993",
+      "byteDigest": "cddfae56f9ec3695eeaca3d8992a27be152d42f0c732c27635bd0224fa55b1af",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r52",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "3a37b9d19f9f7098469622f84bf4e7d32778a0febe7757c9dd7a599fe02a822a",
+      "byteDigest": "cd43bd293d9ea1d960a786b09af8bdd6c092a14172aa40be9280ad0d4d3d5635",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r53",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "9125f4ef33710cfcdc13dca76abb353c939a5fc548d1dcaa4d73c999ade8654e",
+      "byteDigest": "267012574dd6ca57a79c45f94f26fbe1e8bea4b07a0ab152c08f8a7692ad7040",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r54",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "5fd872035bb2a87428f95c83c1ae7451f46420a0368994e31de52d355ba5bf94",
+      "byteDigest": "c1eca73ac86e2d4699256fb76291b2df58f73db9df2cf570fa618f2dfbef1cd2",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r55",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "9f36f2e5a5f7b276ba27b159db9a9c0ba91477a29c7e662a28b8cb50434cad82",
+      "byteDigest": "b674e1478452ebfe420675668c9dc40fcf4fdfe5125bc64ebed17a33b146ffb0",
+      "checks": [
+        "actual-fixture",
+        "build-parity",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r56",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "74a944ddd3c37e9f60e38b3dc603639a18814c272b00eadb1ddb4654db880548",
+      "byteDigest": "10b384e2916f1c072a950c961c4a061b23cffc97e36011b588053377a7e55cb9",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r57",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "68d2452d2c620a2fef8582db3be93bb9e8e76a7c72bfac66449ab819582549a5",
+      "byteDigest": "1091785bad9166ee4b698d524a8a04d6043cf4b79559d18c79062924fe9d083b",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r58",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "d9ecbd1b39187b631e037d4efb997dfc5d11803c1988a9203ebb46e1dbee1d59",
+      "byteDigest": "be4b55bccb8a08f8e2aba39f0b6e4bb5ca02c43144d35aca2573c2b03a11725e",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r59",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "348726d22dac773b725306aca3dffd0406379f2947a5f066378adcef9fa11690",
+      "byteDigest": "ba2c985db97249a7470754169294402e2a88c999d32f5c1de7c8ca255ecf23ac",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r60",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "cb1972ecb94ae85c5109c4dc36b6e78c813aa195c5ed0da9369f0eaf7698f6f7",
+      "byteDigest": "68994c19508d681c7d77548d70cd2fb2b30db1735ce6db8de3122e6912e19e0b",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r61",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "502a995447a2dc5a7faec16bfba93154ffcb63ff48067adf4a5bef84f89f40bb",
+      "byteDigest": "b33ae00b5fde0aebac4ebc37b6027d7a9b2e58f0b13658113ced1e59481354aa",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r62",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "019eaa51522565598db9a75363226d01495e116ee7f77d8db7638e22d68ed65a",
+      "byteDigest": "3cc744e58f3dd2f9062cbcc84845a66883bdf1731a11bae589cb2bbd7cbe5668",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r63",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "f85c176a47b18092a3b2fac4f8fa26f33230fb025437d0664779c4a2305e4103",
+      "byteDigest": "2ae34a3c392570d03bc33b7bbc01531b559cf56c096b6fb478daebd4dd8b26a0",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r64",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "eaa016bdc21f8c81aeba89e8ac1d7bef93532f79add5c0b6c6d86090c4971fe2",
+      "byteDigest": "4035c6f165e2a5267a03dd648d185cbf6786574ba47ff089f6de9765ca7dc01e",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r65",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "ba3dc7e28aa172e4f62410949257161bb3baf0e11c62b24da41976de0d85cba3",
+      "byteDigest": "5d8c60bc66e9716aefde5cc6f19ec68cf036e31c09a2d3b577650263608922f0",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r66",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "4c19e1d003539f7dbf9494710d1dfbfd9fad012061c7af857ac6ab5102615328",
+      "byteDigest": "73872c7dccd6519634354b381b0838e988c6b81446d5f1b6a2184eae75befeeb",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r67",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "d880a56e2511322deac6ac4ed690a57aa4d19b3b6f20b19bcc26c7a5de9550bc",
+      "byteDigest": "f268132f51c94eb02f250f368fbddd761c6790eb2ad3eb0983fe6a53c7670f02",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r68",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "165d27daad70a4030d4f25c377ade9fd760298e63e2ac5195caad84a73d923c7",
+      "byteDigest": "9fb030e22c89f94cb95070e81537e292fff9a71400198c773640a96395dce2b8",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r69",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "ff6aa4c35c33be2f12f55597803eec6a23e551e1c2842422e898925d35e854f9",
+      "byteDigest": "76d2f0b32afd579dff944b34eb3bb266fe6383b8c60bf908ae62e2f846ebe6da",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r70",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "5df9ece208c8354c81a9295cabaa6386f333bce07f6e3da34d42709af30699bf",
+      "byteDigest": "4bb9c27d7071961ef9b395c90fa0a1a6f6cd06622633b7709f02576bd1eacc5a",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r71",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "02465765767d5f9868c0bf41edef22f2484355066e684f13de6ac12922e511e9",
+      "byteDigest": "36447a4a7b8653edf9a10dab87da585d8f6f4109a6903a5d5b9550e9f259cb09",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r72",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "c7956a794ee91fb05c417f372e272a594169c0029e6763dca138106f5dd36337",
+      "byteDigest": "815bdd8e06da4c52442e1fe4c9ed8cf1b4d619e79093eb75f6631c4dc20a9d43",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r73",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "0badb4bb70d6e371bf92ee108436b625ccaa494d44ca7a0b66bcdc4fe16534e5",
+      "byteDigest": "4eec85193f1c776a72d61732099b2d5778008c2bd0db5be8afff23132d8f4639",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r74",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "26f266bc44b5399e62941b9df6a4e658aceb05d552b6abda1f6136b06f55e2fa",
+      "byteDigest": "4d8538898bd7c11631f70a830fc7b939fefa292b55a5a916e2779c68d05560b4",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r75",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "fe8e5013f66f97e641775086ee1fb356349331d0034a3b7d44d0fcb9a54fd011",
+      "byteDigest": "57f7a9690c56a3a3ddb8f4600fbcc6b4ec3791cbbcc001ae3c87eddf050c52e5",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r76",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "9491d937280307af5995856ac361a1a3199949611850fcc506fd27046a3b4ae1",
+      "byteDigest": "71bebf7cbce3b74a9740cc138a3697c59232d4b5d96c4df26628e24a90f36e22",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r77",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "aabf9da2487ea17419c3863be3252cc79782f076854ca046b05521827d842ad0",
+      "byteDigest": "780d06d46eda2f40886f7359a43c23782a56428cc777b15d985dbbfd26e2c51a",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r78",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "a1853f2587364ca41a79f1ac636db8390c472695f94873f6bffdc338b49348dc",
+      "byteDigest": "cb5510690966284a81eeab9374ec16a9bafe7a06ffa7132addba99abe2fe1b3a",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r79",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "f8ac68e6338521c852bcf9b91470eab74cd5db61b244bf9ca9b53b938cb11053",
+      "byteDigest": "e3052b90cacbfc78e25f841ff6c196653d9d3a66d3738824187c5b095a414e2a",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r80",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "7a8452393e54a6f9a148827acad869e58afd490fb8b1bc6eb922d84b029f16ea",
+      "byteDigest": "45ab66b5f037e1eae38c84855958638a3e525e98da7a39bfbbaec742092c2ead",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r81",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "73c9f96993dc29a17f01c74bf6910483c079b85dc5eedc12c9d536ff8358be65",
+      "byteDigest": "19f77a9f24cb352a390c1beb5ed258ccf397b6d09211044bb678c368574beca5",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r82",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "67d6c7aba54a8b610dc00e0fe05c569d3a5979f69bf7c5a288a2c63d292bab46",
+      "byteDigest": "05744a523fc16ae3bc7c3619acc0d858860d70a86a3c04c8571f4aca7cd75fb6",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r83",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "87f307c7363ca2e012af208bfc68ba594491d1f8d9fd32f63ce4e11c3ba06822",
+      "byteDigest": "fbb64197b17c4ad6c4a1460e69c40ea71c9d0edbef15fae2d488a80affe81c32",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r84",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "2a4d2ab08b9ff56cb797b736f77d4e7a8e640df14348909c3af1824b3b01cfbf",
+      "byteDigest": "ebfc569eaaf17011bb10bb5d179b7710dec4835fab615ba996941b69bd36bfa1",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r85",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "685c8e1192571847d6ce13de73250754d7493f20bb76aa87165c9c7910fa7837",
+      "byteDigest": "a9c457cd598da7cce49959cc599689df88c25a28ef042229224995b9e1412cb3",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r86",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "7fa9fad6ae071fd7788d8c369b7ea8f2d2dd3ee65c9af46b58fbf471f74d67bd",
+      "byteDigest": "174d2eb889714d8937f969ea12c8e86ba518e898b96b46386ed273d3927c59b8",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r87",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "bb5177aa34b75170ac3bba788471228f0b9129522681e74dd71f8e375002540c",
+      "byteDigest": "d854576367dda52e6df6f961813395a698a98f88be3890278b2ac5a111f32251",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r88",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "eb26fcec031cb913c3cd131b50b3f9a6fb4d131167bccb15383371971a089115",
+      "byteDigest": "2e717d068b59fdd52f5a4b0873d5c98bca793ea97954dd53bfa5d050d41fb8c5",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r89",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "8b4c0994fb7d73a2d2544a9fed1bd8d5f3ab7e049d35a11432895bff68768feb",
+      "byteDigest": "0c8df332e9e2806a1f687e6390ea3da448ff0402ade0b0a4f60cdbb2682bb439",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r90",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "20b6a78cfe9346d0a1b2b5d0485b510025eac520526ef5bae98bb2e9f1076761",
+      "byteDigest": "737a2d02483b5bfe68d3e222180b638e64dc0df1d2a7823f62e8c560efd94b93",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r91",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "3cc4f5d2056ff04f6c033e96bb724d4889a1f37366844ce961df099173369190",
+      "byteDigest": "713e9c66465826007e78e509c73d67c8ba0c1154dd9c8cd79e0ffe8f46ce9ff5",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r92",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "13359ec5ef4bd632dc7fd288e7834b06945de65727e5d3de0d00d51c0345d3be",
+      "byteDigest": "eb43ddaf8b0f54eb6aeffcc5b575189e99c8943d914e98539450ed8f8c712783",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r93",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "d27b118ece99552e3347cb619c3e99eabe6cd4e185dfecf3e5c3822700741660",
+      "byteDigest": "66428fcd6de0f704f5d32277026db50e6f28a9ce255426b76a82bef30c6530bb",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r94",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "5c86e1f61110ff1a048ed180c4936debb52a60b6cfd9a04fde763e5c74c908e7",
+      "byteDigest": "95bd97a182ad8720419687dd1ceac429a5e9a69b396af18cb8cbc3d93f404d4c",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r95",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "831a532172ce426ae5e752e5c2a99c35dd8236bd3766393c03d256bac4380b5c",
+      "byteDigest": "774976a161c91932a9d130d30a10b69d9acfc1cac3b4fcdd53084ffff65c1d3b",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r96",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "0c49c62096df942becf6fdd52a07e75d5189568ba12d3e4a36907b83a1afaf29",
+      "byteDigest": "48f064094ae0e0e96f2df4a1765ae4524742406b412a15ca135cb976933c8870",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r97",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "39d1a28d8291f896e88534f1957c93e5943a63ef8a8791c206d3a8a357115205",
+      "byteDigest": "afd125e1df58aa672130e9e44c39fb36945e767b3721e98d13de1e4f20bd3adb",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r98",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "8c7695a1e210805bdf5a2ec1ba8b68e8f8636bfc21df1f91b8efad26c02d22ea",
+      "byteDigest": "41153faf13e64936a8b11b16d24c56ff9f6c9b7bb3a84734180839d48b7708aa",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r99",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "71944e5a81307baa1932c852a7b6f8e133b3e17a912a383bdfda0f77333ad40c",
+      "byteDigest": "882f1ac042ab86db1f750cfdcb85ee48030adabceb111b34f738f50ee926ab12",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r100",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "99dfbe75443b70d2beca4afd179af6612c6e43aa6b1db9abe492c4a0c329aa98",
+      "byteDigest": "adf0b9db5656a90d7a827644089103f0c69195c9787e4de85206261a678ce97d",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r101",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "1e3abfe98962e1f7d52efd074efee4fecfc98aa876fa53346e772521a9d55620",
+      "byteDigest": "828324f61afbe20ffab2760c0110ab5a8ef26dec6a868d82f56e1a41bc85032e",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r102",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "af3ac67480325b2bbb4dd80ab973c2711cec290ffd248c91b5dbddd47cda08bf",
+      "byteDigest": "5c75fbc7f2b51f2ac5878f5368d4f9c4ef63644eed8c5885897ca1099fc3cfe9",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r103",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "b4e505ade6254f982b5f4db54db85abdd334872d1ca22c78a40a6588219f121e",
+      "byteDigest": "a1bb23a193a925a2e9dc5dd5a2ccc8f612545d20277366316432395db04c6ef0",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r104",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "bdd9d30d0c4aa7d0876fa640e17d4580953773b758c6446f1ce1f5f56fb25681",
+      "byteDigest": "508e67cdc0e17117f6a8ca2198f44103a1ff6484f127968958e567e4dbb829da",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r105",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "f5393386b550dc2c724c3763e794f3ff2eaf1517c9e8fdce5d6c731e92421bf1",
+      "byteDigest": "d8837f2fd582c37e19a92fb42a13d31fa35117c0cb0c4cb695337065a26fcc97",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r106",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "95f4c368f8a8710865a8040f99f0815d15450c21e9922f805e05885e929dce06",
+      "byteDigest": "47a407c19f61f9a5245d2caaa244b2aafc1f65c02d1f520377f68df010298880",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r107",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "67975519ec7d4b8fc11b1519e4018c38ae899d4939c2d0507d0cdef176287fc7",
+      "byteDigest": "5152f70fbf5d23c366ad662fc005ad80105ae6d0fbcd2e735bfeecd2d97b8ee8",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r108",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "45a01e4e0984f04c270c4f1cd71d7ff4780f5656da043e6964adfd6b8817ae3e",
+      "byteDigest": "0c0e952db92a207b7865b82c7a8f348fbf87d5af604c80abb2afb61250a3ffa1",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r109",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "3953783b4f975c98088e038651a5e36805fff4c6aea2c58806b4e24d732b7f0e",
+      "byteDigest": "f02ff7bacee8efd9846bf824071bff24d15ba7505fdf6f44880e00353be7f7c3",
+      "checks": [
+        "actual-fixture",
+        "immutable",
+        "provenance"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r110",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "829faad6ea07c1081e8060e80c668a44c3efe6b9c0fb403b903c1e6388b5ca7e",
+      "byteDigest": "f42ee6a33d264d14b7be0dacc07292bf6574b56d8c202facee1b0a2ea9360189",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r111",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "7f4348b2c8d84a8a6ebc4ce1bb950b04918c747348972a138730dff101bb9d9f",
+      "byteDigest": "14eb5873dcfd2bba6e8baddc756a2d8e5a932fc03432f499a9ca74012c0f9c81",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r112",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "ff3b5aed3d98df1ed6b624954b8201d1cc378ad7fa0fe6a35e0ab82fbffde8f5",
+      "byteDigest": "e310bae3d53dd566570014d0c1bf51e3ebe859847c4c38fca244e0acd6c976d5",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r113",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "874d05f1cf2e3c4c694befaf4230aa1b4eeba692635f7cccb033ce10ee022091",
+      "byteDigest": "a080f92feb8606a57ea1f46ce936748ed4401660be338f7b6c6ce15f93c47dff",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r114",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "f8015e536c20f1369d2bc09847bd1575597b00e0a52e827e852947615a7b2d34",
+      "byteDigest": "d03887ae0031ba68a48d33a370d84861f183226ee92e037d22f244964d4639f9",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r115",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "30e198106092ef878d6a857fc0338121eeb7e8b53b358bb74b9db1b66b92a314",
+      "byteDigest": "8b6da71b681fbc20836ef9343cea9dee4560418b253c3dbc63c861b2a99ccc04",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r116",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "16312ade073917633ed8cb5fb7643272b3bdb9f6c95b6559cabc203412b31618",
+      "byteDigest": "fcbddb95453c5631a9cdcea9cee38b8f03c77790744b204fcc9dbe0415cbb0e7",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r117",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "51adf584fd043e926a0edef90936e78a028ac26685ac250e6f4f1c349269a8ca",
+      "byteDigest": "e6884f5bfe8c01a5fd11a37a5bf6a9ffecd7036ce7296cf6292d847b52d75d41",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r118",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "7d62fac044995c2c7bf29438adfdd27031997fc7d443c83a8a68d077bd5018f7",
+      "byteDigest": "cefaebf414f01e3d9ec0ccef5c8f03e4f85d5481047b94f8f861f55071e7330b",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r119",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "9d24b2c27fbb21c9a351499bb23cf0349d69f8ab4d91d8496dc785c1a075731a",
+      "byteDigest": "221900a41619bdd5e415d9ba65ee6cda46fe6ffb77a98307fdf64717f18d2b09",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r120",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "411eb30db9bf7ca243e9ccb5fe9d6968b8ac5759f7c7795f9bda883fcd456b6f",
+      "byteDigest": "f01a531bf3211036dd084d770b1d86d0f116537b47126e22816c15854be67cdb",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r121",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "d5311bc89d535cd3f80b46490766474a4928e46336f30e12f0376617f78d981f",
+      "byteDigest": "0cb10392d348e53fe732281a73ac104c4e0948e6aa71a52d27126bfb57a30fa0",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r122",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "c14db92b8741b5dad50981b2a2575a6f68d80e26cd8ef598d9d756f286ecdf98",
+      "byteDigest": "00b38d18724771807302cc55fa967ec16e4f18cb79d4008c7791d8873d7b838b",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r123",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "5dc0713260687f28587bbd76a057ffd147c787f1500f910b3120be4f6c35b3eb",
+      "byteDigest": "699b911aef2f27731c5c7b640036defca67cc10d01c68434edafe33b22d500a8",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r124",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "b3a1eb135356fba6afde479cb6e7be4490f7e8db5279b3d23508a464e01e0c54",
+      "byteDigest": "be18206e18cd7f1b12fc082fed296fd69c41005065f1c2872d600a04e21fc5c5",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r125",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "f2a4cd96a089fb4ba8f3edabff39d999d76fbb9d1a39c620e44bf9a35cb30e6e",
+      "byteDigest": "3e2d00773b97a2d741799675f2f3a195449d1967ba94a68485ff8b809cdde1b9",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r126",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "0b62d37f0e5af419994ab1e64964c6a7d327844c990caaaaa78498be47244b5b",
+      "byteDigest": "0a0ae1e109792d333accd11acd9cb04a1c2623ea25c3e98715947f874a9f6eb1",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r127",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "6cb8eef350648c6d594dca394800c39812390e9156ca575ac5d074c76174af99",
+      "byteDigest": "4aa5a427befbc1516f4b52f179cf44cddfdddf186ea56960038c88cfae30c187",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r128",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "174ebe84a86e9d62728252cfca16de788f553a5c742ae409fe56ddd9a4c7f71f",
+      "byteDigest": "5c4f6031a42781b9845f44901568eb804ecf7e4043239fc5c71c3f5be9323320",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r129",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "6413d0f763c94f99fd8bdcdb353b54580a9f4c564670ee74d659a7a369735be5",
+      "byteDigest": "6eae34d69f6e1a5c5c22653e1b1f6bb5bbecf4088a89de237fa3ac826ef26654",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r130",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "562f8338a266a524aac079c471fef79369eb6cf68e94ca4ec6ee50a4cffbf892",
+      "byteDigest": "59159caf18fab8cd9c61ebac38864a84faf904649a18b7902dd9e47c8f6eae7c",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r131",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "068ba7cdb2cbb2fcca484583715910b10073d201fd8c71ad75ad9aa7f3e09056",
+      "byteDigest": "165b2da141cb63aac1c24db59a838d6f97030c006248e247b2275f0097f3c83f",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r132",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "37907f0c83c6b6d6109e29894e581d0d0c7aabc9d6246fdd6d5ad47dc1949e3d",
+      "byteDigest": "a665c48d67d23972aafebdc3a0827cd42661f00cf12fbade8ef46b278941c7f0",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r133",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "2fa7b240e76cdf121c748ce0892a874b4aca42d36faf13eb741d1ff46737dc9f",
+      "byteDigest": "2b44192b5626eb7e7d2220230b818f3c20ea9a35a7c46c98d99a78889f1044df",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r134",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "d163dafc62eb8f659b0d1a220768adf3e694122d5e58ab7b0c622c7abe0b1dba",
+      "byteDigest": "a9e0487ec0d1a63c1c976bfccfd96722aca2d4d2c653eafd050a52bc850bedc4",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r135",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "dbf2d3d8d93a16a8eba3aaec15a2f5620be20741a4fb351ee4d971e1b793f434",
+      "byteDigest": "b85e49b388deedce6c26af15ecf4270d401afe55b0c44f1e1f7470965d2af68f",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r136",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "682c8f73b74e02af768e1cbeb33690d54ea9597c87daa459d381562642623a23",
+      "byteDigest": "bfd278767dc1ee8302283320b1232b150602fcd2f6039c39bef4672a1e7ed06e",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r137",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "ab424445ec59488db485a6e01d046fb224d3564b94e36f60f8c5e70851defe1e",
+      "byteDigest": "3b7018c25a38f3edfc9931b21340333a9ae4a13c1a42c2a3043b57e6d09535fd",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r138",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "03d007cc0f697b4752bb60ed73357d8b1d02467a82efadadae0b5d83fa7f6268",
+      "byteDigest": "19e6582ac479f34c7b98453422d873f9d27d617822a9c975069afd04f3855b17",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r139",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "b35ec4ba71b4e4fc6ed7d04329ac110090a86ac2b0ca0fd977facc629dd8c051",
+      "byteDigest": "4946e32e2b8910eec8d69354942e67e9839668d6e36cf21c48b15fc6bf264a35",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r140",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "fac83748a386829184810a7c0a83be44c02d181b9fd495530493e866e2b90066",
+      "byteDigest": "df7a99358303da1da1eaad93ccf391fe757070812af708ff5d26f955844096aa",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r141",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "7648d053adae197b0e4e4096938d42b70f7d76317c03fb9561b7329a46713aa2",
+      "byteDigest": "2ee9f1c3a555169b6bbca39936b6cc3be1efa7922e1d44084fd952fa97e57716",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r142",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "04876e8efba2003a6f54fdc46519b48705cd890d666d993803d84f67dbf08ebc",
+      "byteDigest": "ce2fc9b3d543f5e93e0316792d0cecf0324f8126542a7b51ca3c228ee412979c",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r143",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "c1792864bc379e2d0129a771b6693a9be04bd30fc7b1a7faeaa8b7fe29673808",
+      "byteDigest": "f2bbda773839f0c2ea4ec880370405629a2c7eb7f6da901de39326b23a680bf7",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r144",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "644065641ea03bb469d420efba330bd238145c4e10729220fd874c6f9164fbe8",
+      "byteDigest": "687b735409611e61ae38f7bfceeb52758f79ac2fcb9d9fca8b6161fe2ac5ec6f",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r145",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "cbf252ba3d67a37e6187f8d9d82a95c4341f27682ef0f9fe95a34934a54cdd52",
+      "byteDigest": "8729fb98d19987a9d7ed8e26ac0d3647c166c867dc437ea26ea0231d26786dcd",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r146",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "79a7812a2697dddfceed37e2d484ae43a88d80a9bf0a58a36ef91d17f7bd5c06",
+      "byteDigest": "2b4438b8b97f4181768f3e4ee9c3e330f8ce11bdb1d5420c5e7bc2683cfd6f99",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r147",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "166af08059976c60589670b809555eb0dac65804facd602271c360066cea5d0e",
+      "byteDigest": "1fe62e7839f4d4a4b196dd80bcaf1baddff26f085f1dcf19131c1865fe6ebdb9",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r148",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "89b1a6843cc542ed35dc1b8a71861c55350c9bd0269488b242e225f6eb836673",
+      "byteDigest": "614399b1c37a61dc26caac4331a15a2a08c7a9b506a8d0bffbee522d109813e9",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r149",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "35de06ce17428a690a53e9a16e6b06ac21ec5010dc83ef0b6d1ea025a84b8068",
+      "byteDigest": "8f76118b60271c6dac6ca240e1a367eb37f3612df4b36a538477986c5c87d86f",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r150",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "bbc0a9626c84b31350d038230cca310b6a16cd6e9d475076330ee32e4113ce18",
+      "byteDigest": "4331b76507742f94a48a2fd8135d3cf57ef5050ae34c9f092d3e9cc7d15b2d39",
+      "checks": [
+        "immutable",
+        "provenance",
+        "subject-inventory"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r151",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "f969583e880c7e969922406ba15324a2322ddd5c9028a3d0b874918dd433a0c6",
+      "byteDigest": "c0d640d2905971fe4468fd0f113e0c1b8b71068ae690a3437f030ee2a13e7f22",
+      "checks": [
+        "authority",
+        "immutable",
+        "inspector"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r152",
+      "verifier": "owner-bootstrap-process",
+      "principal": "claude-pageworks-200-inspector",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "f1e99a0a52cd95ff0c9087aa3637c3d0689fb097b95d856bd3bce50d753bf7b1",
+      "byteDigest": "a60df2de9013243f17186a4f5460fe46c3bf62af3ae9c5d19f216f2bd0c76b35",
+      "checks": [
+        "capability",
+        "immutable"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r153",
+      "verifier": "owner-bootstrap-process",
+      "principal": "owner-pageworks-200-reviewer",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "8ee1b3cd58bbd33e5570da97b2a80b71438c2cba10a63dd478d9a78ff798537b",
+      "byteDigest": "4404fe72896534c1ba0866d6b51ff11038c40b732361ff8352692ad917a66a09",
+      "checks": [
+        "authority",
+        "immutable",
+        "reviewer"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r154",
+      "verifier": "owner-bootstrap-process",
+      "principal": "owner-pageworks-200-reviewer",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "2672cae43ae6102e14de05700d0687a1544df436d549cb242f25c154b2b9d80d",
+      "byteDigest": "d66fe7d8cf36f638f1c2750e3e91af1303fc4303d8313e6395cc203d8d227d93",
+      "checks": [
+        "capability",
+        "immutable"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r155",
+      "verifier": "owner-bootstrap-process",
+      "principal": "haryirfantri",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "52a2a8cfa75d4b343773d0940dfdd79bea30e5aac906898197c0236aafeaab04",
+      "byteDigest": "db5f6b6e280b0086ca6d065e1618c045365638a591a4a680441629819510d312",
+      "checks": [
+        "approver",
+        "authority",
+        "immutable"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r156",
+      "verifier": "owner-bootstrap-process",
+      "principal": "haryirfantri",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "e532142947ca66fa9c08ba6d93223a150425c34dd87eedd9c9d75b0d902f2906",
+      "byteDigest": "9545ae2015c396c730143de0494a60d17e50ad28ec4050a3e2950091dfd3f7f8",
+      "checks": [
+        "capability",
+        "immutable"
+      ],
+      "binding": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf"
+    },
+    {
+      "id": "r157",
+      "verifier": "owner-bootstrap-process",
+      "principal": "haryirfantri",
+      "time": "2026-12-12T01:06:05+00:00",
+      "identityDigest": "8c98a1280582f81f02aa0d975c8142e541c4aa7c47d9555bf920da41c3ebe465",
+      "byteDigest": "5cd45ae414d3a1786cf36e42d416eda8169381e5ac085ba0c0aa7ba9e75c567f",
+      "checks": [
+        "authority",
+        "freeze",
+        "immutable",
+        "independence"
+      ],
+      "binding": "367f2507dc98e9f1c41cf15cd50271a48c0897a7916eaf700d7e14976ddc3d1c"
+    }
+  ],
+  "history": [
+    {
+      "runId": "PAGEWORKS-PILOT1-200",
+      "scopeRevision": 1,
+      "workingHead": null,
+      "finalizedHead": null
+    }
+  ]
+}
