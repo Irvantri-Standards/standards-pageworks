@@ -160,6 +160,10 @@ jobs:
             echo
             echo "The patch changes \`package.json\` (one line) and \`bun.lock\` only. The frozen install and the full repository check passed in a read-only job; this PR's own required checks run as usual. Review the lockfile diff and the package's release notes. It is never merged automatically."
           } > out/body.md
-          gh pr create --base main --head "$BRANCH" --title "chore(deps): upgrade ${PKG} to ${VER}" --label "risk:R2" --label "dependencies" --body-file out/body.md
+          if ! gh pr create --base main --head "$BRANCH" --title "chore(deps): upgrade ${PKG} to ${VER}" --label "risk:R2" --label "dependencies" --body-file out/body.md 2> out/pr-create.err; then
+            # Logs are not always readable by agents; an annotation is. The branch stays pushed for a manual PR.
+            echo "::error title=Pull request creation failed::$(tr '\n' ' ' < out/pr-create.err | cut -c1-500)"
+            exit 1
+          fi
           gh workflow run ci.yml --ref "$BRANCH"
           gh workflow run e2e.yml --ref "$BRANCH"
