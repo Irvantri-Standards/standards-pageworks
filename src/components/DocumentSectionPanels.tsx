@@ -1028,7 +1028,7 @@ export function DocumentSectionPanels({
             isPointerInEditorRef.current = false;
             updateActiveLineTrigger('cursor');
           }}
-          className={`relative flex-1 min-h-0 flex items-stretch gap-space-4 rounded-md transition-colors duration-state-change ${
+          className={`relative flex-1 min-h-0 flex items-stretch gap-space-4 rounded-md pl-7 sm:pl-0 transition-colors duration-state-change ${
             isDraggingFigure
               ? 'outline-2 outline-dashed outline-light-primary dark:outline-dark-primary -outline-offset-2 bg-light-surface-tint/40 dark:bg-dark-surface-tint/40'
               : ''
@@ -1082,7 +1082,7 @@ export function DocumentSectionPanels({
               setSlashQuery('');
               setSlashOpen((prev) => !prev);
             }}
-            className={`absolute -left-7 z-20 w-6 h-6 rounded-sm bg-transparent focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] items-center justify-center transition-colors duration-state-change ${
+            className={`absolute left-0 sm:-left-7 z-20 w-6 h-6 rounded-sm bg-transparent focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] items-center justify-center transition-colors duration-state-change ${
               slashOpen
                 ? 'inline-flex text-light-primary dark:text-dark-primary bg-light-surface-tint/70 dark:bg-dark-surface-tint/70'
                 : showSlashBtn
