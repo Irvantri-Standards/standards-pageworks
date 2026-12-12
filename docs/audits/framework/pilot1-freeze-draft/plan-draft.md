@@ -296,19 +296,19 @@ context and authority work. Validate this package in draft mode.
       "authorityRef": {
         "kind": "artifact",
         "namespace": "standards-pageworks/pilot1",
-        "revision": "draft-r1",
-        "objectId": "inspector-authority-pending",
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "label": "Independent authority receipt pending"
+        "revision": "freeze-r1",
+        "objectId": "inspector-authority.md",
+        "sha256": "c0d640d2905971fe4468fd0f113e0c1b8b71068ae690a3437f030ee2a13e7f22",
+        "label": "inspector authority record (Owner process)"
       },
       "capabilityRefs": [
         {
           "kind": "artifact",
           "namespace": "standards-pageworks/pilot1",
-          "revision": "draft-r1",
-          "objectId": "inspector-capability-pending",
-          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-          "label": "Independently bound capability receipt pending"
+          "revision": "freeze-r1",
+          "objectId": "inspector-capability.md",
+          "sha256": "a60df2de9013243f17186a4f5460fe46c3bf62af3ae9c5d19f216f2bd0c76b35",
+          "label": "inspector capability record"
         }
       ]
     },
@@ -317,19 +317,19 @@ context and authority work. Validate this package in draft mode.
       "authorityRef": {
         "kind": "artifact",
         "namespace": "standards-pageworks/pilot1",
-        "revision": "draft-r1",
-        "objectId": "reviewer-authority-pending",
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "label": "Independent authority receipt pending"
+        "revision": "freeze-r1",
+        "objectId": "reviewer-authority.md",
+        "sha256": "4404fe72896534c1ba0866d6b51ff11038c40b732361ff8352692ad917a66a09",
+        "label": "reviewer authority record (Owner process)"
       },
       "capabilityRefs": [
         {
           "kind": "artifact",
           "namespace": "standards-pageworks/pilot1",
-          "revision": "draft-r1",
-          "objectId": "reviewer-capability-pending",
-          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-          "label": "Independently bound capability receipt pending"
+          "revision": "freeze-r1",
+          "objectId": "reviewer-capability.md",
+          "sha256": "d66fe7d8cf36f638f1c2750e3e91af1303fc4303d8313e6395cc203d8d227d93",
+          "label": "reviewer capability record"
         }
       ]
     },
@@ -338,19 +338,19 @@ context and authority work. Validate this package in draft mode.
       "authorityRef": {
         "kind": "artifact",
         "namespace": "standards-pageworks/pilot1",
-        "revision": "draft-r1",
-        "objectId": "approver-authority-pending",
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "label": "Independent authority receipt pending"
+        "revision": "freeze-r1",
+        "objectId": "approver-authority.md",
+        "sha256": "db5f6b6e280b0086ca6d065e1618c045365638a591a4a680441629819510d312",
+        "label": "approver authority record (Owner process)"
       },
       "capabilityRefs": [
         {
           "kind": "artifact",
           "namespace": "standards-pageworks/pilot1",
-          "revision": "draft-r1",
-          "objectId": "approver-capability-pending",
-          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-          "label": "Independently bound capability receipt pending"
+          "revision": "freeze-r1",
+          "objectId": "approver-capability.md",
+          "sha256": "9545ae2015c396c730143de0494a60d17e50ad28ec4050a3e2950091dfd3f7f8",
+          "label": "approver capability record"
         }
       ]
     }
