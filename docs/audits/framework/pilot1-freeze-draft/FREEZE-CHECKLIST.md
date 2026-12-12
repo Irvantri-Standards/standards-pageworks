@@ -16,4 +16,6 @@ produced or signed by an agent. This file records no authority; it is not a free
 | 9 | Run authorization naming the run, the build and the toolchain (#168 execution needs separate authorization) | **Owner** | Pending |
 | 10 | Pinned toolchain: Node 22.24.0 and tsx 4.23.15 in the recipes versus the Node in the execution environment | Claude to reconcile, Owner to accept | Open |
 
+Under [ADR 0030](../../../adr/0030-pilot1-freeze-roles-follow-self-re-review.md) no independent Reviewer is required; the Owner is the bootstrap process, items 3 to 5 become the Owner's own process records, and the digest in item 5 and the acts in items 7 and 9 stay the Owner's.
+
 Nothing here is frozen, executed or uploaded.
