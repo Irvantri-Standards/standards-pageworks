@@ -29,7 +29,7 @@ context and authority work. Validate this package in draft mode.
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "537477ed2139cf30221845f8ddb9d98c4c3dbe2815b4bcadf12317cfda547c71"
+    "sha256": "2891544bba4fa6fb8d35582f2157c77118e81c4923f78860c3ff45d0b29d982d"
   },
   "pins": {
     "subjectRef": {
@@ -4417,6 +4417,17 @@ context and authority work. Validate this package in draft mode.
         "revision": "x01-inputs-r1",
         "objectId": "x01-inputs.json",
         "sha256": "d8837f2fd582c37e19a92fb42a13d31fa35117c0cb0c4cb695337065a26fcc97"
+      }
+    },
+    {
+      "id": "cache-update-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "cache-update-inputs-r1",
+        "objectId": "cache-update-inputs.json",
+        "sha256": "47a407c19f61f9a5245d2caaa244b2aafc1f65c02d1f520377f68df010298880"
       }
     }
   ],
@@ -35818,6 +35829,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
         "fixtureIds": [
+          "cache-update-inputs",
           "storage"
         ],
         "contextKind": "technical",
@@ -35835,8 +35847,8 @@ context and authority work. Validate this package in draft mode.
         "path": "scripts/write-sw.mjs",
         "symbol": "Built origin · refreshed service-worker manifest and cache",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node",
+        "version": "Node 22.24.0"
       },
       "applicability": {
         "status": "applicable",
@@ -35845,6 +35857,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
+          "cache-update-inputs",
           "storage"
         ]
       }

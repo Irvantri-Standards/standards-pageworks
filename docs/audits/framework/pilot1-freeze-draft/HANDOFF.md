@@ -34,56 +34,10 @@ fails the same way on `main`.
 
 ## Remaining unbound rows
 
-The table below was written when 131 rows remained; `S07-primitives` select rows (24) the 17 `X02` press, digital-range and preview rows, the 21 PDF rows (`X02` geometry and isolation, `X03`, `X04`) the 21 `INV:src` component rows the 15 `R01` rows and the 20 `S07`/`S03` rows and the 12 `X01` rows have since been bound. Recount from `scope-and-readiness.json`.
-
-Each row lists its unresolved context fields in `scope-and-readiness.json` under `pendingRowInputs`.
-
-| Family | Rows | Example |
-| --- | --- | --- |
-| `X01-rule/cover` | 4 | `X01-rule/cover-fit-title-engine` |
-| `X01-rule/page` | 2 | `X01-rule/page-overflow-engine` |
-| `X01-rule/document` | 1 | `X01-rule/document-gate` |
-| `X01-rule/deck` | 1 | `X01-rule/deck-gate` |
-| `X01-rule/table` | 1 | `X01-rule/table-source-quick-fix` |
-| `X01-rule/chapter` | 1 | `X01-rule/chapter-h1-quick-fix` |
-| `X01-rule/figure` | 1 | `X01-rule/figure-svg-quick-fix` |
-| `X02-press/status` | 6 | `X02-press/status-1` |
-| `X02-digital/geometry` | 1 | `X02-digital/geometry` |
-| `X02-digital/isolation` | 1 | `X02-digital/isolation` |
-| `X03-deck` | 3 | `X03-deck/geometry` |
-| `X04-press-box/media` | 1 | `X04-press-box/media` |
-| `X04-press-box/trim` | 1 | `X04-press-box/trim` |
-| `X04-press-box/bleed` | 1 | `X04-press-box/bleed` |
-| `X04-press-box/crop` | 1 | `X04-press-box/crop` |
-| `X02-digital/digital` | 3 | `X02-digital/digital-whole` |
-| `X02-preview/press` | 3 | `X02-preview/press-whole` |
-| `X04-finish/a4` | 4 | `X04-finish/a4-metadata` |
-| `X04-finish/press` | 4 | `X04-finish/press-metadata` |
-| `X04-finish/deck` | 4 | `X04-finish/deck-metadata` |
-| `R01-F02/sticky` | 1 | `R01-F02/sticky-tab` |
-| `R01-F03/gutter` | 1 | `R01-F03/gutter` |
-| `R01-F05/deprecated` | 1 | `R01-F05/deprecated` |
-| `R01-F10/label` | 8 | `R01-F10/label-title` |
-| `R01-F10/rename` | 2 | `R01-F10/rename-workspace` |
-| `R01-O03/skip` | 1 | `R01-O03/skip` |
-| `R01-O07/shortcut` | 1 | `R01-O07/shortcut` |
-| `S07-primitives/workspace` | 11 | `S07-primitives/workspace-status-open` |
-| `S07-primitives/document` | 14 | `S07-primitives/document-status-open` |
-| `S07-primitives/deck` | 11 | `S07-primitives/deck-status-open` |
-| `X02-preview/preview` | 4 | `X02-preview/preview-scope` |
-| `X01-rule/press` | 1 | `X01-rule/press-raster` |
-| `X02-digital/section` | 1 | `X02-digital/section-scope` |
-| `INV:src/components` | 21 | `INV:src/components/DocumentExportPanel.tsx/print-again-l357c11-document-source` |
-| `S03-row-actions` | 1 | `S03-row-actions/keyboard` |
-| `S07-focus/workspace` | 3 | `S07-focus/workspace-row-action` |
-| `S07-focus/document` | 2 | `S07-focus/document-search` |
-| `S07-focus/deck` | 2 | `S07-focus/deck-preview` |
-| `C04-offline` | 1 | `C04-offline/cache-update` |
-
-Total 131
-
-Suggested order: `S07-primitives` and `S07-focus` (dropdown, focus and confirm interactions), `INV:src/components` (named buttons in the
-export panels), `R01-*`, `X01-rule` layout and gate rows, then `X02`, `X03` and `X04` print and PDF rows, which need PDF fixtures.
+None. Every row now has exact inputs: `pendingRowInputs` in `scope-and-readiness.json` is empty and the pinned validator reports 0 diagnostics.
+The batches are in `pilot1-reconciliation`, `pilot1-approved-document-inputs`, `pilot1-s07-inputs`, `pilot1-x01-inputs` and
+`pilot1-cache-update-inputs`; each README says what the draft probes observed. Binding inputs is not freezing: every Ledger disposition is
+still Pending and the items below stay the Owner's.
 
 ## Still the Owner's
 

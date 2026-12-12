@@ -7378,19 +7378,18 @@
         "figures",
         "browser-runtime-inputs"
       ]
-    }
-  },
-  "pendingRowInputs": {
+    },
     "C04-offline/cache-update": {
-      "unboundFixtureIds": [
+      "planningFamilies": [
         "storage"
       ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
+      "exactFixtureIds": [
+        "cache-update-inputs",
+        "storage"
       ]
     }
   },
+  "pendingRowInputs": {},
   "historicalCriterionSourceDrift": {
     "src/utils/preflight.ts@3ceb4ba3391fc8a498c305738962a6823b21d855": [
       "X01-rule/status-engine",
