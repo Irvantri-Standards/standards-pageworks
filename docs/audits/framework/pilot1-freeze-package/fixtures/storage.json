@@ -1,0 +1,12 @@
+{
+  "fixture": "storage",
+  "creation": "A disposable Chromium profile per case: clean (empty storage), legacy (older stored shape), corruption (invalid JSON under pageworks-workspace-library-v1) and quota (storage filled until a write is refused), each with an active draft whose id matches the stored item. For the cache-update row the profile starts clean, seeds the Approved Document bundle and warms the approved build.",
+  "keys": [
+    "pageworks-workspace-library-v1",
+    "pageworks-workspace-assets-v1",
+    "pageworks-theme-v1"
+  ],
+  "expectedState": "Per case: reload and reconnect keep or discard data exactly as the row states; saved folios remain after a cache update",
+  "storageIsolation": "Loopback origin, one profile per case, never the Owner profile",
+  "cleanup": "Close the context and delete the profile; remove any filled storage with it"
+}

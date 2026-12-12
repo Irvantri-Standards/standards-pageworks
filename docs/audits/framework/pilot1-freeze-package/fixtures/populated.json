@@ -1,0 +1,33 @@
+{
+  "fixture": "populated",
+  "creation": "Fresh Chromium profile with an empty Workspace library; import the six synthetic Markdown files below through #workspace-file-input so six rows exist. The Workspace S07 and S03 rows then select, act on and delete only rows inside this profile.",
+  "files": [
+    {
+      "name": "t4-synthetic-folio-1.md",
+      "sha256": "3532ec4a274fdc139cefd3c41406f20b109b653b8e05120ab85a0300e60a8194"
+    },
+    {
+      "name": "t4-synthetic-folio-2.md",
+      "sha256": "010c5dc876827a0a0b35db07f4d7b56d2b316589f847343585fb8d698721b7ee"
+    },
+    {
+      "name": "t4-synthetic-folio-3.md",
+      "sha256": "e07a7f462c309f0e089dd91d044adb6732ea477f3d7420113cb3ef91770d8193"
+    },
+    {
+      "name": "t4-synthetic-folio-4.md",
+      "sha256": "4c29a35b1ad6c8a6400e6a7f52b8bb3f7d821609f2001168e4beeec0afcdfb8f"
+    },
+    {
+      "name": "t4-synthetic-folio-5.md",
+      "sha256": "c4520f6f60e6f24fe4f3882407f6726c5f6a3ad8e523afd0b72946f8e502696e"
+    },
+    {
+      "name": "t4-synthetic-folio-6.md",
+      "sha256": "0b55ec3e372d968a445affc545b6ba4c4545f3f2afa470da599c0dce73e5139c"
+    }
+  ],
+  "expectedState": "Six folio rows titled T4 Synthetic Folio 1 to 6",
+  "storageIsolation": "One disposable profile per row; discard it afterwards",
+  "cleanup": "Close the context and delete the profile directory"
+}
