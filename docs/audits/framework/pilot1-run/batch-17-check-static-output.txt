@@ -1,0 +1,18 @@
+  [info] T3/theme-contrast: failing pairs shrank from 2 to 1; tighten scripts/baselines/theme-contrast.json.
+Standards Pageworks Static Checks
+---------------------------------
+TSX files scanned        : 43
+Disallowed inline <svg>  : 0
+Disallowed icon imports  : 0
+Disallowed window dialogs: 0
+Static lazy-module errors: 0
+Metadata, shims & skills : checked (5 repo skill(s))
+Doc references & CSS     : OK
+Retired UI nomenclature  : 0
+T1 spacing tokens        : OK (10 tokens)
+T2 off-4px grid ratchet  : 272 (baseline 272)
+T3 theme contrast pairs  : 78 checked (OK)
+T6 nomenclature ratchet  : 18 (baseline 18)
+Dist JS (gzipped)        : entry 132.5 kB; 8 chunk(s) checked
+
+PASS: all static checks passed.

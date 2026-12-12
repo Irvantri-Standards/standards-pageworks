@@ -1,6 +1,6 @@
 # What the Owner (or the named verifier) must set before outcomes become Ledger attempts
 
-Status after batch 16: 276 of 562 rows executed (266 Pass, 10 Fail). [attempts-draft.json](attempts-draft.json) holds one unsigned draft attempt per executed row, built by [build_attempt_drafts.py](build_attempt_drafts.py) from the batch result files. It is not a Ledger edit and is not schema-valid on purpose. Nothing in it is a disposition: every row stays `Pending` in the frozen Ledger (editing it would change the scope digest `8cef6dd0…`).
+Status after batch 17: 282 of 562 rows executed (272 Pass, 10 Fail). [attempts-draft.json](attempts-draft.json) holds one unsigned draft attempt per executed row, built by [build_attempt_drafts.py](build_attempt_drafts.py) from the batch result files. It is not a Ledger edit and is not schema-valid on purpose. Nothing in it is a disposition: every row stays `Pending` in the frozen Ledger (editing it would change the scope digest `8cef6dd0…`).
 
 ## What the draft already carries, per row
 `expected`, `actual`, `measurement`, `grade: Measured`, a reproduction pointer, the evidence files with their Drive object ID and SHA-256 (private folder, owner-only), the Fail rows' finding ID and issue link, and a candidate recorded-at time (the commit time of the batch record).
@@ -19,7 +19,8 @@ Status after batch 16: 276 of 562 rows executed (266 Pass, 10 Fail). [attempts-d
 
 ## Known caveats to weigh when signing
 - Batch 02 is recorded under the ±0.5 mm press tolerance you set (`OWNER-DECISIONS.md`); the Drive copy `batch-02-pdf-results-v2.json` is the one the draft cites, and the file `batch-02-pdf-results.json` (pre-tolerance) is also in the folder.
+- Batch 17 ran the subject's own `check-static.mjs` and `e2e/verify-pageworks.mjs`; the e2e needed `axe-core`, which the subject does not carry, so I installed 4.14.1 (the version `.github/workflows/e2e.yml` pins) in a separate directory and left the approved tree unchanged.
 - The probes are draft harnesses, not accepted ones; accepting them is a freeze decision.
 - Batch 12 added `probe-cover-boundary-panel.cjs` for the 12 length and 3 waiver rows.
 - Ten Fail outcomes stand against `5370befa`; fixes are open PRs (#266, #269, #270; #268 by another contributor; none yet for #275) and a re-run on a fixed build needs your separate authorization.
-- 286 rows are not executed (242 `INV:src/utils`, 19 `INV:src/types`, and a few `R02`, scripts, workflow and manifest rows). They need new probes or source-inspection records.
+- 280 rows are not executed (242 `INV:src/utils`, 19 `INV:src/types`, and a few scripts, workflow and manifest rows). They need new probes or source-inspection records.

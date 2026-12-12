@@ -132,3 +132,13 @@ The three `S01` Fails are the defect already filed as [#230](https://github.com/
 Note: the `C02` JSON round-trip compares the Deck's slide titles and bodies read from the stored `presentation` or `draft` field, whichever the item carries.
 
 Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 17: R02 gate rows (6)
+
+[batch-17-gates-results.json](batch-17-gates-results.json) was computed by [evaluate_gates.py](evaluate_gates.py) from the captured output of the subject's own gates: [batch-17-check-static-output.txt](batch-17-check-static-output.txt) (`node scripts/check-static.mjs --check-dist`, the script behind `npm run check:static`) and [batch-17-e2e-output.txt](batch-17-e2e-output.txt) (`node scripts/e2e/verify-pageworks.mjs`, which serves the subject's `dist` through `vite preview`). Both ran in the approved subject checkout on Node 22.24.0 with Chromium 156.0.8078.79.
+
+6 Pass. T1: 10 spacing tokens resolved. T2: 272 off-grid uses against a frozen baseline of 272 (the deviations stay findings). T3: 78 pairs checked, gate OK; the gate also reported that failing pairs shrank from 2 to 1 and that the baseline should be tightened. That is compliance with the ratchet, not normative colour conformance, and the remaining failing pair stays finding `PW-INSP-20261207-F09`. T6: 0 hard-fail retired terms; extended nomenclature 18 against a baseline of 18. T4: all four populated-Workspace groups at 320, 359, 360, 479 and 480 px passed, and the editor and workspace reflow checks passed. T5: the AssetInspectDialog traps Tab over 7 stops and restores focus on Escape. The whole e2e run exited 0.
+
+Setup note: the subject's checkout does not carry `axe-core`, which the e2e script requires. I installed `axe-core@4.14.1` (the version `.github/workflows/e2e.yml` pins) into a separate scratch directory and put it on `NODE_PATH`, so the approved tree is unchanged. Playwright is the one the earlier batches used, not the workflow's pinned version. The first attempt, without `axe-core`, stopped on a module error before any check ran and is not a result.
+
+Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
