@@ -1,0 +1,98 @@
+name: Inspection execution (prototype)
+
+# Issue #245. Executes ONE authorized batch of fixed, non-sensitive inspection rows against ONE
+# exact subject commit and uploads raw evidence plus a manifest. It does not accept evidence,
+# record a disposition, or touch docs/audits/ (the frozen Pilot 1 ledger, trust and dispositions).
+#
+# Authorization, execution and acceptance are separate: the named authorization is a reference
+# inside the request (checked, never created here); this workflow is execution; acceptance is not
+# implemented and stays with the independently pinned reviewers and the Owner.
+# Design, recovery and limits: docs/adr/0036-inspection-execution-prototype.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "Request JSON (see scripts/inspection-exec/README.md). Validated, never executed."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: inspection-exec
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      subject_sha: ${{ steps.read.outputs.subject_sha }}
+    env:
+      REQUEST: ${{ inputs.request }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+      - id: read
+        name: Read the subject SHA from the request (format-checked)
+        run: |
+          printf '%s' "$REQUEST" > request.json
+          SHA=$(node -e 'const r=JSON.parse(require("fs").readFileSync("request.json","utf8"));if(!/^[0-9a-f]{40}$/.test(r.subject_sha))process.exit(1);console.log(r.subject_sha)')
+          echo "subject_sha=$SHA" >> "$GITHUB_OUTPUT"
+
+  execute:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      REQUEST: ${{ inputs.request }}
+      SUBJECT: ${{ needs.authorize.outputs.subject_sha }}
+    steps:
+      - name: Tool checkout (main, the code that validates and executes)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Subject checkout (full history, to prove the subject is on main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+          path: subject
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+      - name: Install pinned Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version-file: package.json
+      - name: Pin the subject commit and install its dependencies
+        working-directory: subject
+        run: |
+          git merge-base --is-ancestor "$SUBJECT" origin/main
+          git checkout --detach "$SUBJECT"
+          bun install --frozen-lockfile
+      - name: Validate the request (digests, authorization, toolchain)
+        run: |
+          printf '%s' "$REQUEST" > request.json
+          node scripts/inspection-exec/run.mjs validate --request request.json --root subject
+      - name: Execute the authorized rows
+        run: node scripts/inspection-exec/run.mjs execute --request request.json --root subject --out "$RUNNER_TEMP/evidence"
+      - name: Stage evidence for upload
+        run: |
+          mkdir -p evidence
+          cp -r "$RUNNER_TEMP/evidence/." evidence/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: inspection-evidence-${{ github.run_id }}
+          path: evidence/
+          retention-days: 30
