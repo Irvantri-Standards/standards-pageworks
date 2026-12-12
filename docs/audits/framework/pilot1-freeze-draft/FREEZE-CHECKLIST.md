@@ -6,7 +6,7 @@ produced or signed by an agent. This file records no authority; it is not a free
 | # | Item | Who | State |
 | --- | --- | --- | --- |
 | 1 | Row inputs: every selected row has exact fixture inputs and its context fields | Claude (binding batches) | In progress, see the unbound-row count in `scope-and-readiness.json` |
-| 2 | Role change: Inspector Claude, independent Reviewer the Repository Owner, Approver the Owner (principal IDs in this draft) | Owner confirmed on #200 (2026-12-11); merge of this change needs the Owner | Drafted in the PR that adds this file |
+| 2 | Role change: Inspector Claude, Reviewer the Repository Owner (self-re-review default, ADR 0030), Approver the Owner (principal IDs in this draft) | Owner confirmed on #200 (2026-12-11); merge of this change needs the Owner | Drafted in the PR that adds this file |
 | 3 | Independent authority receipt for each of the three roles (the all-zero placeholders in `roles` must be replaced with real, independently obtained references) | **Owner** | Pending |
 | 4 | Independent capability receipt for each role | **Owner** with Claude supplying a capability demonstration | Pending |
 | 5 | Independent trust anchor and accessible resolver material for `--mode freeze` (`--root`, `--resolver`, `--trust`, `--trust-sha256`) | **Owner** | Pending |
