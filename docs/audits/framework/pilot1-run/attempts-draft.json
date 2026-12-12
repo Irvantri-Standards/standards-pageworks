@@ -2,9 +2,9 @@
  "_status": "DRAFT: unsigned, not a Ledger edit, not schema-valid. Fields marked OWNER-SET are Owner or verifier acts (evidence receipts: integrity, access, retention, sanitization; executor identity; timestamps; fixture and build references; dispositions).",
  "runId": "PAGEWORKS-PILOT1-200",
  "counts": {
-  "rows": 257,
-  "Pass": 250,
-  "Fail": 7
+  "rows": 276,
+  "Pass": 266,
+  "Fail": 10
  },
  "evidenceFiles": {
   "01": [
@@ -233,6 +233,26 @@
     "title": "batch-15-fixture-rules-results.json",
     "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
     "repoFile": "batch-15-fixture-rules-results.json"
+   }
+  ],
+  "16": [
+   {
+    "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+    "title": "batch-16-storage-import-probe-output.json",
+    "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+    "repoFile": "batch-16-storage-import-probe-output.json"
+   },
+   {
+    "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+    "title": "batch-16-keyboard-runtime-probe-output.json",
+    "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+    "repoFile": "batch-16-keyboard-runtime-probe-output.json"
+   },
+   {
+    "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+    "title": "batch-16-storage-import-results.json",
+    "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+    "repoFile": "batch-16-storage-import-results.json"
    }
   ]
  },
@@ -11898,7 +11918,7 @@
    "attemptId": "X01-rule/status-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:29:05+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11943,7 +11963,7 @@
    "attemptId": "X01-rule/status-panel#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:29:05+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11988,7 +12008,7 @@
    "attemptId": "X01-rule/approved-version-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:29:05+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12033,7 +12053,7 @@
    "attemptId": "X01-rule/approved-version-panel#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:29:05+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12078,7 +12098,7 @@
    "attemptId": "X01-rule/empty-chapter-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:29:05+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12123,7 +12143,7 @@
    "attemptId": "X01-rule/empty-chapter-panel#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:29:05+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12168,7 +12188,7 @@
    "attemptId": "X01-rule/table-source-engine#1",
    "kind": "execution",
    "outcome": "Fail",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:29:05+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12217,7 +12237,7 @@
    "attemptId": "X01-rule/table-source-panel#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:29:05+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12262,7 +12282,7 @@
    "attemptId": "X01-rule/table-empty-cell-engine#1",
    "kind": "execution",
    "outcome": "Fail",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:29:05+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12311,7 +12331,7 @@
    "attemptId": "X01-rule/table-empty-cell-panel#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:29:05+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12342,6 +12362,1044 @@
       "title": "batch-15-fixture-rules-results.json",
       "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
       "repoFile": "batch-15-fixture-rules-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "C02-import/html-host": {
+   "attemptId": "C02-import/html-host#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "DOMParser-backed import preserves expected text and imports the Document visibly.",
+    "actual": "1 folio 'Synthetic HTML folio' (Formal Document); body holds the marker: True; notice names it: True; visible on open: True",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "C02-import/json-round-trip": {
+   "attemptId": "C02-import/json-round-trip#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Both folios retain their identifiers, types, titles, Document body, Deck slide title and body, and the referenced local SVG.",
+    "actual": "export held 2 folios; reimport in a fresh profile gave 2 with ids ['pilot1-roundtrip-deck', 'pilot1-roundtrip-document']; id/type/title equal: True; Document bodies equal: True; Deck slide titles and bodies equal: True; ch1 asset reference kept: True; SVG bytes equal to source: True",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "C02-import/mixed-notice": {
+   "attemptId": "C02-import/mixed-notice#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "The accepted synthetic folio and rejected fixture are individually identifiable in library/notice state.",
+    "actual": "library holds ['Synthetic Markdown folio']; notice: Imported \"Synthetic Markdown folio\" into workspace. \"malformed.pageworks.json\" is not valid JSON.",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "C02-import/markdown-body": {
+   "attemptId": "C02-import/markdown-body#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "The document title/body and applicable references match the imported content.",
+    "actual": "title 'Synthetic local Figure folio'; body marker: True; asset reference kept: True; local SVG present: True; visible: True; external requests: 0",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "C01-storage/reload-document": {
+   "attemptId": "C01-storage/reload-document#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "The correct document restores the edit without overwriting a same-code sibling.",
+    "actual": "edit restored on the matching Document after reload: True; same-code sibling carries it: False; sibling draft unchanged: True",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "C01-storage/reload-deck": {
+   "attemptId": "C01-storage/reload-deck#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Only matching Deck identity restores the change.",
+    "actual": "edit restored on the matching Deck after reload: True; same-code sibling carries it: False; sibling unchanged: True",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "C01-storage/quota-notice": {
+   "attemptId": "C01-storage/quota-notice#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "The write failure is shown as an actionable notice, keeps the previous saved state and dismisses only on the named action.",
+    "actual": "alert: 'Browser storage is full — latest changes could not be saved locally. Export workspace as JSON or delete older folios.\nDismiss'; stored library bytes unchanged by the failed write: True; still shown after 3 s without action: True; gone after Dismiss: True",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "S01-skip/workspace-visible": {
+   "attemptId": "S01-skip/workspace-visible#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "First relevant Tab reveals the skip link with visible focus.",
+    "actual": "skip link in DOM: True; first Tab stop: 'Skip to workspace' (A); visible: True; focus-visible: True; outline solid 2px",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "S01-skip/workspace-activate": {
+   "attemptId": "S01-skip/workspace-activate#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Enter on the skip link sends keyboard focus to the main content region.",
+    "actual": "after Enter focus is on MAIN#main-workspace (inside main: True); location hash #main-workspace",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "S01-skip/document-visible": {
+   "attemptId": "S01-skip/document-visible#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "First relevant Tab reveals the skip link with visible focus.",
+    "actual": "skip link in DOM: True; first Tab stop: 'Skip to writing surface' (A); visible: True; focus-visible: True; outline solid 2px",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "S01-skip/document-activate": {
+   "attemptId": "S01-skip/document-activate#1",
+   "kind": "execution",
+   "outcome": "Fail",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Enter on the skip link sends keyboard focus to the main content region.",
+    "actual": "after Enter focus is on BODY (inside main: False); location hash #writing-surface",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [
+     "PW-INSP-20261207-O03"
+    ],
+    "issueRefs": [
+     "https://github.com/Irvantri-Standards/standards-pageworks/issues/230"
+    ]
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "S01-skip/deck-visible": {
+   "attemptId": "S01-skip/deck-visible#1",
+   "kind": "execution",
+   "outcome": "Fail",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "First relevant Tab reveals the skip link with visible focus.",
+    "actual": "skip link in DOM: False; first Tab stop: 'deck-left-resizer' (DIV); visible: True; focus-visible: True; outline solid 2px",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [
+     "PW-INSP-20261207-O03"
+    ],
+    "issueRefs": [
+     "https://github.com/Irvantri-Standards/standards-pageworks/issues/230"
+    ]
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "S01-skip/deck-activate": {
+   "attemptId": "S01-skip/deck-activate#1",
+   "kind": "execution",
+   "outcome": "Fail",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Enter on the skip link sends keyboard focus to the main content region.",
+    "actual": "Enter was not pressed because the first Tab stop was not the skip link",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [
+     "PW-INSP-20261207-O03"
+    ],
+    "issueRefs": [
+     "https://github.com/Irvantri-Standards/standards-pageworks/issues/230"
+    ]
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "S02-sticky/import-479": {
+   "attemptId": "S02-sticky/import-479#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "At the 479 CSS px sticky endpoint Tab skips the hidden Import. After returning to the expanded endpoint Tab reaches Import and keyboard activation opens the file picker.",
+    "actual": "collapsed Tab stops ['', 'library-search', 'btn-new-document-top', 'btn-theme-toggle']; collapsed activation None; expanded Tab stops ['', 'library-search', 'btn-new-document-top', 'btn-import-file', 'btn-backup-json', 'btn-theme-toggle']; expanded activation {'expandedChooserOpened': True}; six folios present: True",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "S02-sticky/import-480": {
+   "attemptId": "S02-sticky/import-480#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "At 480 CSS px Tab reaches the visible sticky Import action and keyboard activation opens the file picker.",
+    "actual": "collapsed Tab stops ['', 'library-search', 'btn-new-document-top', 'btn-import-file', 'btn-theme-toggle']; collapsed activation {'collapsedChooserOpened': True}; expanded Tab stops ['', 'library-search', 'btn-new-document-top', 'btn-import-file', 'btn-backup-json', 'btn-theme-toggle']; expanded activation {'expandedChooserOpened': True}; six folios present: True",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "C04-offline/register": {
+   "attemptId": "C04-offline/register#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Production boot registers the service worker and opens the cache named for the pinned build.",
+    "actual": "worker registered and activated; controlled after warm reload: True; caches ['pageworks-5370bef-33850aca']; expected pageworks-5370bef-33850aca",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "C04-offline/reload": {
+   "attemptId": "C04-offline/reload#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Warm offline reload opens the previously available shell without fetching network assets.",
+    "actual": "offline reload opened the shell and the Document title: True; failed network requests: 0",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "C04-offline/edit": {
+   "attemptId": "C04-offline/edit#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "A synthetic edit made offline remains visible after reload on the same browser profile.",
+    "actual": "stored title 'Pilot 1 offline synthetic title'; visible after offline reload: True",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "C04-offline/reconnect": {
+   "attemptId": "C04-offline/reconnect#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "After reconnect, the saved draft remains and the shell can fetch fresh uncached manifest data.",
+    "actual": "after reconnect build-info.json?probe=reconnected returned 200 with sha 5370befa4c5236036cdce9fa3c8fe098252de9cf; saved title retained: True; visible: True",
+    "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 16 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "15l_R0zsLlBhiPDbiHs4xhhM7QKnqJfaM",
+      "title": "batch-16-storage-import-probe-output.json",
+      "sha256": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+      "repoFile": "batch-16-storage-import-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "10jA0AhjTPuSIC3U5j9SC43Rs8dOwrQnW",
+      "title": "batch-16-keyboard-runtime-probe-output.json",
+      "sha256": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038",
+      "repoFile": "batch-16-keyboard-runtime-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1LmzFEEjn8itPVo0O0U2HY-qAp2zf6adw",
+      "title": "batch-16-storage-import-results.json",
+      "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
+      "repoFile": "batch-16-storage-import-results.json",
       "classification": "OWNER-SET",
       "sanitization": "OWNER-SET",
       "retention": "OWNER-SET"

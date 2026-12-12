@@ -1,0 +1,148 @@
+{
+  "probes": [
+    "pilot1-storage-import-inputs/probe-storage-import.cjs",
+    "pilot1-storage-import-inputs/probe-keyboard-runtime.cjs"
+  ],
+  "probeOutputSha256": {
+    "storage": "d8071fc423dffd86d999a9c5569549561140b9ad9f4c4a7691de4296bdf789fa",
+    "keyboard": "896a41b72a8896c653a7c17f1db3a2be8ad6a9861e5d1384203ba00a6ebfd038"
+  },
+  "rows": {
+    "C02-import/html-host": {
+      "outcome": "Pass",
+      "expected": "DOMParser-backed import preserves expected text and imports the Document visibly.",
+      "actual": "1 folio 'Synthetic HTML folio' (Formal Document); body holds the marker: True; notice names it: True; visible on open: True",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "C02-import/json-round-trip": {
+      "outcome": "Pass",
+      "expected": "Both folios retain their identifiers, types, titles, Document body, Deck slide title and body, and the referenced local SVG.",
+      "actual": "export held 2 folios; reimport in a fresh profile gave 2 with ids ['pilot1-roundtrip-deck', 'pilot1-roundtrip-document']; id/type/title equal: True; Document bodies equal: True; Deck slide titles and bodies equal: True; ch1 asset reference kept: True; SVG bytes equal to source: True",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "C02-import/mixed-notice": {
+      "outcome": "Pass",
+      "expected": "The accepted synthetic folio and rejected fixture are individually identifiable in library/notice state.",
+      "actual": "library holds ['Synthetic Markdown folio']; notice: Imported \"Synthetic Markdown folio\" into workspace. \"malformed.pageworks.json\" is not valid JSON.",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "C02-import/markdown-body": {
+      "outcome": "Pass",
+      "expected": "The document title/body and applicable references match the imported content.",
+      "actual": "title 'Synthetic local Figure folio'; body marker: True; asset reference kept: True; local SVG present: True; visible: True; external requests: 0",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "C01-storage/reload-document": {
+      "outcome": "Pass",
+      "expected": "The correct document restores the edit without overwriting a same-code sibling.",
+      "actual": "edit restored on the matching Document after reload: True; same-code sibling carries it: False; sibling draft unchanged: True",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "C01-storage/reload-deck": {
+      "outcome": "Pass",
+      "expected": "Only matching Deck identity restores the change.",
+      "actual": "edit restored on the matching Deck after reload: True; same-code sibling carries it: False; sibling unchanged: True",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "C01-storage/quota-notice": {
+      "outcome": "Pass",
+      "expected": "The write failure is shown as an actionable notice, keeps the previous saved state and dismisses only on the named action.",
+      "actual": "alert: 'Browser storage is full — latest changes could not be saved locally. Export workspace as JSON or delete older folios.\nDismiss'; stored library bytes unchanged by the failed write: True; still shown after 3 s without action: True; gone after Dismiss: True",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "S01-skip/workspace-visible": {
+      "outcome": "Pass",
+      "expected": "First relevant Tab reveals the skip link with visible focus.",
+      "actual": "skip link in DOM: True; first Tab stop: 'Skip to workspace' (A); visible: True; focus-visible: True; outline solid 2px",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "S01-skip/workspace-activate": {
+      "outcome": "Pass",
+      "expected": "Enter on the skip link sends keyboard focus to the main content region.",
+      "actual": "after Enter focus is on MAIN#main-workspace (inside main: True); location hash #main-workspace",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "S01-skip/document-visible": {
+      "outcome": "Pass",
+      "expected": "First relevant Tab reveals the skip link with visible focus.",
+      "actual": "skip link in DOM: True; first Tab stop: 'Skip to writing surface' (A); visible: True; focus-visible: True; outline solid 2px",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "S01-skip/document-activate": {
+      "outcome": "Fail",
+      "expected": "Enter on the skip link sends keyboard focus to the main content region.",
+      "actual": "after Enter focus is on BODY (inside main: False); location hash #writing-surface",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+      "findingIds": [
+        "PW-INSP-20261207-O03"
+      ],
+      "issueRefs": [
+        "https://github.com/Irvantri-Standards/standards-pageworks/issues/230"
+      ]
+    },
+    "S01-skip/deck-visible": {
+      "outcome": "Fail",
+      "expected": "First relevant Tab reveals the skip link with visible focus.",
+      "actual": "skip link in DOM: False; first Tab stop: 'deck-left-resizer' (DIV); visible: True; focus-visible: True; outline solid 2px",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+      "findingIds": [
+        "PW-INSP-20261207-O03"
+      ],
+      "issueRefs": [
+        "https://github.com/Irvantri-Standards/standards-pageworks/issues/230"
+      ]
+    },
+    "S01-skip/deck-activate": {
+      "outcome": "Fail",
+      "expected": "Enter on the skip link sends keyboard focus to the main content region.",
+      "actual": "Enter was not pressed because the first Tab stop was not the skip link",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output",
+      "findingIds": [
+        "PW-INSP-20261207-O03"
+      ],
+      "issueRefs": [
+        "https://github.com/Irvantri-Standards/standards-pageworks/issues/230"
+      ]
+    },
+    "S02-sticky/import-479": {
+      "outcome": "Pass",
+      "expected": "At the 479 CSS px sticky endpoint Tab skips the hidden Import. After returning to the expanded endpoint Tab reaches Import and keyboard activation opens the file picker.",
+      "actual": "collapsed Tab stops ['', 'library-search', 'btn-new-document-top', 'btn-theme-toggle']; collapsed activation None; expanded Tab stops ['', 'library-search', 'btn-new-document-top', 'btn-import-file', 'btn-backup-json', 'btn-theme-toggle']; expanded activation {'expandedChooserOpened': True}; six folios present: True",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "S02-sticky/import-480": {
+      "outcome": "Pass",
+      "expected": "At 480 CSS px Tab reaches the visible sticky Import action and keyboard activation opens the file picker.",
+      "actual": "collapsed Tab stops ['', 'library-search', 'btn-new-document-top', 'btn-import-file', 'btn-theme-toggle']; collapsed activation {'collapsedChooserOpened': True}; expanded Tab stops ['', 'library-search', 'btn-new-document-top', 'btn-import-file', 'btn-backup-json', 'btn-theme-toggle']; expanded activation {'expandedChooserOpened': True}; six folios present: True",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "C04-offline/register": {
+      "outcome": "Pass",
+      "expected": "Production boot registers the service worker and opens the cache named for the pinned build.",
+      "actual": "worker registered and activated; controlled after warm reload: True; caches ['pageworks-5370bef-33850aca']; expected pageworks-5370bef-33850aca",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "C04-offline/reload": {
+      "outcome": "Pass",
+      "expected": "Warm offline reload opens the previously available shell without fetching network assets.",
+      "actual": "offline reload opened the shell and the Document title: True; failed network requests: 0",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "C04-offline/edit": {
+      "outcome": "Pass",
+      "expected": "A synthetic edit made offline remains visible after reload on the same browser profile.",
+      "actual": "stored title 'Pilot 1 offline synthetic title'; visible after offline reload: True",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    },
+    "C04-offline/reconnect": {
+      "outcome": "Pass",
+      "expected": "After reconnect, the saved draft remains and the shell can fetch fresh uncached manifest data.",
+      "actual": "after reconnect build-info.json?probe=reconnected returned 200 with sha 5370befa4c5236036cdce9fa3c8fe098252de9cf; saved title retained: True; visible: True",
+      "measurement": "Chromium 156.0.8078.79 on the approved subject build, fresh isolated profile, real file chooser input and keyboard events; raw observations in the probe output"
+    }
+  },
+  "counts": {
+    "Pass": 16,
+    "Fail": 3
+  }
+}

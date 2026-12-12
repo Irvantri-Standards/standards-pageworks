@@ -120,3 +120,15 @@ Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions rema
 8 Pass, 2 Fail. Status, approved-version and empty-chapter pass in engine and panel (the rows pin no clause; the subject tags them `C02 §5.4.1`, `C02 §5.4.1` and `E01 §5.1.3`). The two table engine rows fail on the clause, as the sign-off rows did in batch 08: the missing-Source check is pinned to `E05 5.4.6` and the blank-cell check to `E05 5.4.5`, but both are tagged `E05 §5.5` ("Code, Quotations, Callouts & Blocks"). Finding `PW-INSP-20261207-X01-TABLE`, issue [#275](https://github.com/Irvantri-Standards/standards-pageworks/issues/275) (R2). The two table panel rows pass: the panel names Ch. 1 and the control clears it, and the panel does not display the clause tag for these checks. That reading of the panel rows is a judgement for the Owner to confirm when signing.
 
 Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 16: storage, import, skip-link, sticky Import and offline rows (19)
+
+[batch-16-storage-import-results.json](batch-16-storage-import-results.json) was computed by [evaluate_storage_import.py](evaluate_storage_import.py) from two new draft probes: [batch-16-storage-import-probe-output.json](batch-16-storage-import-probe-output.json) (`probe-storage-import.cjs`: 4 `C02` import rows and 3 `C01` storage rows) and [batch-16-keyboard-runtime-probe-output.json](batch-16-keyboard-runtime-probe-output.json) (`probe-keyboard-runtime.cjs`: 6 `S01` skip-link rows, 2 `S02` sticky Import rows and 4 `C04` offline rows). Chromium 156.0.8078.79, Node 22.24.0, approved build `5370befa…` served from loopback, a fresh profile per case.
+
+16 Pass, 3 Fail. All 7 storage and import rows pass, including the injected quota failure (alert with Dismiss, stored library bytes unchanged, persists until dismissed) and the same-code sibling cases. Both `S02` sticky Import rows pass (hidden from Tab at 479 collapsed, reachable and keyboard-activated at 480 and expanded). The four `C04` rows pass: cache `pageworks-5370bef-33850aca`, offline reload without failed requests, an offline edit that survives reload and reconnect, and a fresh manifest at the pinned SHA.
+
+The three `S01` Fails are the defect already filed as [#230](https://github.com/Irvantri-Standards/standards-pageworks/issues/230) (finding `PW-INSP-20261207-O03`): `document-activate` (Enter on the skip link leaves focus on `BODY` and rewrites the hash to `#writing-surface`), and `deck-visible` and `deck-activate` (the Deck has no skip link). The Workspace skip link passes both rows. #230 is being fixed by [#268](https://github.com/Irvantri-Standards/standards-pageworks/pull/268).
+
+Note: the `C02` JSON round-trip compares the Deck's slide titles and bodies read from the stored `presentation` or `draft` field, whichever the item carries.
+
+Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.

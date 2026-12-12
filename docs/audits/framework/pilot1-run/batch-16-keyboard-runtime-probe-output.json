@@ -1,0 +1,130 @@
+{
+ "S01-skip/workspace": {
+  "linkPresentInDom": true,
+  "firstTab": {
+   "tag": "A",
+   "id": "",
+   "text": "Skip to workspace",
+   "visible": true,
+   "outline": "solid 2px",
+   "focusVisible": true
+  },
+  "revealedWithVisibleFocus": true,
+  "afterEnter": {
+   "tag": "MAIN",
+   "id": "main-workspace",
+   "insideMain": true,
+   "hash": "#main-workspace"
+  }
+ },
+ "S01-skip/document": {
+  "linkPresentInDom": true,
+  "firstTab": {
+   "tag": "A",
+   "id": "",
+   "text": "Skip to writing surface",
+   "visible": true,
+   "outline": "solid 2px",
+   "focusVisible": true
+  },
+  "revealedWithVisibleFocus": true,
+  "afterEnter": {
+   "tag": "BODY",
+   "id": "",
+   "insideMain": false,
+   "hash": "#writing-surface"
+  }
+ },
+ "S01-skip/deck": {
+  "linkPresentInDom": false,
+  "firstTab": {
+   "tag": "DIV",
+   "id": "deck-left-resizer",
+   "text": "",
+   "visible": true,
+   "outline": "solid 2px",
+   "focusVisible": true
+  },
+  "revealedWithVisibleFocus": false,
+  "afterEnter": null
+ },
+ "S02-sticky/479": {
+  "width": 479,
+  "folioCount": 6,
+  "collapsedStops": [
+   "",
+   "library-search",
+   "btn-new-document-top",
+   "btn-theme-toggle"
+  ],
+  "collapsedActivation": null,
+  "expandedStops": [
+   "",
+   "library-search",
+   "btn-new-document-top",
+   "btn-import-file",
+   "btn-backup-json",
+   "btn-theme-toggle"
+  ],
+  "expandedActivation": {
+   "expandedChooserOpened": true
+  }
+ },
+ "S02-sticky/480": {
+  "width": 480,
+  "folioCount": 6,
+  "collapsedStops": [
+   "",
+   "library-search",
+   "btn-new-document-top",
+   "btn-import-file",
+   "btn-theme-toggle"
+  ],
+  "collapsedActivation": {
+   "collapsedChooserOpened": true
+  },
+  "expandedStops": [
+   "",
+   "library-search",
+   "btn-new-document-top",
+   "btn-import-file",
+   "btn-backup-json",
+   "btn-theme-toggle"
+  ],
+  "expandedActivation": {
+   "expandedChooserOpened": true
+  }
+ },
+ "C04-offline": {
+  "expectedCache": "pageworks-5370bef-33850aca",
+  "register": {
+   "registered": true,
+   "active": true,
+   "state": "activated",
+   "controlled": true,
+   "caches": [
+    "pageworks-5370bef-33850aca"
+   ]
+  },
+  "warm": {
+   "controlled": true
+  },
+  "reload": {
+   "shellOpened": true,
+   "hasTitle": true,
+   "failedRequests": 0,
+   "failedSample": []
+  },
+  "edit": {
+   "storedTitle": "Pilot 1 offline synthetic title",
+   "visibleAfterReload": true
+  },
+  "reconnect": {
+   "manifestStatus": 200,
+   "manifestShortSha": "5370bef",
+   "manifestSha": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+   "savedTitleRetained": true,
+   "visibleAfterReconnect": true
+  }
+ }
+}
