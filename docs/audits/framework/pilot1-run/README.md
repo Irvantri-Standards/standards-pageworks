@@ -86,3 +86,23 @@ Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions rema
 [batch-10-structure-results.json](batch-10-structure-results.json) was computed by [evaluate_structure.py](evaluate_structure.py) from [batch-10-structure-probe-output.json](batch-10-structure-probe-output.json) (`probe-structure.mjs`: engine through `tsx`, panel in Chromium 156.0.8078.79, Node 22.24.0). Seven rules (recipient field, missing revision, revision field, revision version, top version, date, type), each as an engine row and a Preflight panel row, 14 input values in all. Outcomes: 14 Pass, 0 Fail. Every input produced its message and the pinned clause in both paths, and the unmodified control produced none. The missing-revision message is tagged `E01 §5.1.4 / E05 §5.8`, which includes the pinned `E01 5.1.4`.
 
 Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 11: technical utility rows (10)
+
+[batch-11-technical-results.json](batch-11-technical-results.json) was computed by [evaluate_technical.py](evaluate_technical.py) from [batch-11-technical-probe-output.json](batch-11-technical-probe-output.json) (`probe-technical.mjs` through `tsx` on the approved subject, Node 22.24.0; the cache name against its production build). All 10 rows Pass: exportScope full, section, pages and invalid; the two press sheet constants; word counting, markdown stripping and realised word counts (whole and split); and the service worker cache name `pageworks-5370bef-33850aca`. Unlike the capability check (Node 22.23.5), this run used Node 22.24.0.
+
+Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 12: cover Preflight panel rows (25)
+
+[batch-12-cover-panel-results.json](batch-12-cover-panel-results.json) was computed by [evaluate_cover_panel.py](evaluate_cover_panel.py) from two probe outputs: [batch-12-cover-fields-probe-output.json](batch-12-cover-fields-probe-output.json) (`probe-preflight-panel.cjs`, 10 cover-field rules, 13 values) and [batch-12-cover-boundary-probe-output.json](batch-12-cover-boundary-probe-output.json) (new `probe-cover-boundary-panel.cjs`, 12 length boundaries and 3 waiver rules). All 25 rows Pass in the live panel in Chromium 156.0.8078.79 on the approved build; each paired control was clean of the case's own line.
+
+Note: `probe-preflight-panel.cjs` serves its argument as the web root, so pass `<subject>/dist`. The boundary probe is a draft added for this batch because the existing probe covers only the field rules; accepting it is a freeze decision, recorded here as a harness addition under the run authorization. The three baseline issues in the control panel are unrelated.
+
+Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 13: C04 cache update (1)
+
+[batch-13-cache-update-results.json](batch-13-cache-update-results.json) was computed by [evaluate_cache_update.py](evaluate_cache_update.py) from [batch-13-cache-update-probe-output.json](batch-13-cache-update-probe-output.json) (`probe-cache-update.cjs`; approved build and the Owner-approved candidate differing only in `build-info.json` and `sw.js`). `C04-offline/cache-update` Pass: the new worker activated, the old cache was deleted, the new cache `pageworks-cand001-33850aca` is present, the saved folio is retained and an offline reload opens it.
+
+Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.

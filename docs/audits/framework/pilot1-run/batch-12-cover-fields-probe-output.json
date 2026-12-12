@@ -1,0 +1,68 @@
+{
+ "control": "3 sections need attention before PDF export.\n\nCurrent section\nCh. 1 · Purpose and Scope\n1\nE05 §5.6.2\nEmbedded figure asset \"asset:pilot1-roundtrip.svg\" was not found in this document; re-embed the image or fix the reference.\nFix\nOther sections\nCh. 2 · Onboarding Workflow\n1\nE05 §5.5\nTable 1 is missing a Source: line underneath.\nFix\nRevision History\n1\nE01 §5.1.4\nTop revision version (\"v0.3.0\") must match document version (\"v0.1.0\").\nFix",
+ "title=\"\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ },
+ "identifier=\"\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ },
+ "version=\"\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ },
+ "version=\"1.2\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ },
+ "version=\"v0.0.0\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ },
+ "category=\"\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ },
+ "issue-date=\"\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ },
+ "issue-date=\"2026-02-30\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ },
+ "review-date=\"2027-02-30\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ },
+ "review-order=\"2026-11-29\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ },
+ "classification=\"\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ },
+ "owner=\"\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ },
+ "approver=\"\"": {
+  "hit": true,
+  "tag": true,
+  "ctl": false
+ }
+}

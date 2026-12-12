@@ -1,0 +1,164 @@
+{
+ "control": "3 sections need attention before PDF export.\n\nCurrent section\nCh. 1 · Purpose and Scope\n1\nE05 §5.6.2\nEmbedded figure asset \"asset:pilot1-roundtrip.svg\" was not found in this document; re-embed the image or fix the reference.\nFix\nOther sections\nCh. 2 · Onboarding Workflow\n1\nE05 §5.5\nTable 1 is missing a Source: line underneath.\nFix\nRevision History\n1\nE01 §5.1.4\nTop revision version (\"v0.3.0\") must match document version (\"v0.1.0\").\nFix",
+ "length": {
+  "title": {
+   "max": 120,
+   "atMaxLen": 120,
+   "overLen": 121,
+   "atMaxLines": [],
+   "overLines": [
+    "Title is 121 characters; it fits 120. Shorten it."
+   ],
+   "overHasTag": true
+  },
+  "subtitle": {
+   "max": 200,
+   "atMaxLen": 200,
+   "overLen": 201,
+   "atMaxLines": [],
+   "overLines": [
+    "Subtitle is 201 characters; it fits 200. Shorten it."
+   ],
+   "overHasTag": true
+  },
+  "id": {
+   "max": 24,
+   "atMaxLen": 24,
+   "overLen": 25,
+   "atMaxLines": [],
+   "overLines": [
+    "Identifier is 25 characters; it fits 24. Shorten it."
+   ],
+   "overHasTag": true
+  },
+  "version": {
+   "max": 16,
+   "atMaxLen": 16,
+   "overLen": 17,
+   "atMaxLines": [],
+   "overLines": [
+    "Version is 17 characters; it fits 16. Shorten it."
+   ],
+   "overHasTag": true
+  },
+  "category": {
+   "max": 40,
+   "atMaxLen": 40,
+   "overLen": 41,
+   "atMaxLines": [],
+   "overLines": [
+    "Category is 41 characters; it fits 40. Shorten it."
+   ],
+   "overHasTag": true
+  },
+  "date": {
+   "max": 10,
+   "atMaxLen": 10,
+   "overLen": 11,
+   "atMaxLines": [],
+   "overLines": [
+    "Issue date is 11 characters; it fits 10. Shorten it."
+   ],
+   "overHasTag": true
+  },
+  "next-review": {
+   "max": 10,
+   "atMaxLen": 10,
+   "overLen": 11,
+   "atMaxLines": [],
+   "overLines": [
+    "Next review is 11 characters; it fits 10. Shorten it."
+   ],
+   "overHasTag": true
+  },
+  "owner": {
+   "max": 60,
+   "atMaxLen": 60,
+   "overLen": 61,
+   "atMaxLines": [],
+   "overLines": [
+    "Owner is 61 characters; it fits 60. Shorten it."
+   ],
+   "overHasTag": true
+  },
+  "approver": {
+   "max": 60,
+   "atMaxLen": 60,
+   "overLen": 61,
+   "atMaxLines": [],
+   "overLines": [
+    "Approver is 61 characters; it fits 60. Shorten it."
+   ],
+   "overHasTag": true
+  },
+  "classification": {
+   "max": 40,
+   "atMaxLen": 40,
+   "overLen": 41,
+   "atMaxLines": [],
+   "overLines": [
+    "Classification is 41 characters; it fits 40. Shorten it."
+   ],
+   "overHasTag": true
+  },
+  "waiver-id": {
+   "max": 11,
+   "atMaxLen": 11,
+   "overLen": 12,
+   "atMaxLines": [],
+   "overLines": [
+    "Waiver identifier is 12 characters; it fits 11. Shorten it."
+   ],
+   "overHasTag": true
+  },
+  "waiver-expiry": {
+   "max": 10,
+   "atMaxLen": 10,
+   "overLen": 11,
+   "atMaxLines": [],
+   "overLines": [
+    "Waiver expiry date is 11 characters; it fits 10. Shorten it."
+   ],
+   "overHasTag": true
+  }
+ },
+ "waiver": {
+  "waiver-id": [
+   {
+    "value": "",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   },
+   {
+    "value": "REC-A04-000",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "waiver-date": [
+   {
+    "value": "",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   },
+   {
+    "value": "2027-02-30",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ],
+  "waiver-expired": [
+   {
+    "value": "2026-11-29",
+    "hit": true,
+    "tag": true,
+    "ctl": false
+   }
+  ]
+ },
+ "controlLengthLines": []
+}

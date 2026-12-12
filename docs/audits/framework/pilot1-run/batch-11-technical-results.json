@@ -1,0 +1,80 @@
+{
+  "probe": "pilot1-technical-util-inputs/probe-technical.mjs",
+  "probeOutputSha256": "1dff5f6f9d72a9744cccd288a5d0fb7c283784a807ec0df4d91991502875c543",
+  "rows": {
+    "INV:src/utils/exportScope.ts/full": {
+      "outcome": "Pass",
+      "expected": "Full scope includes printable sections and filters issues to those sections.",
+      "actual": "probe check full: True (document pages 10)",
+      "measurement": "Pure function or build artifact on the approved subject, expectation computed independently by the probe (recipe technical-util-inputs.json)",
+      "criterion": "ARCHITECTURE.md §3–4"
+    },
+    "INV:src/utils/exportScope.ts/section": {
+      "outcome": "Pass",
+      "expected": "Selected section scope includes only that section and its pages and blocking issues.",
+      "actual": "probe check section: True (document pages 10)",
+      "measurement": "Pure function or build artifact on the approved subject, expectation computed independently by the probe (recipe technical-util-inputs.json)",
+      "criterion": "ARCHITECTURE.md §3–4"
+    },
+    "INV:src/utils/exportScope.ts/pages": {
+      "outcome": "Pass",
+      "expected": "Valid custom page range returns selected physical pages and only their sections’ issues.",
+      "actual": "probe check pages: True (document pages 10)",
+      "measurement": "Pure function or build artifact on the approved subject, expectation computed independently by the probe (recipe technical-util-inputs.json)",
+      "criterion": "ARCHITECTURE.md §3–4"
+    },
+    "INV:src/utils/exportScope.ts/invalid": {
+      "outcome": "Pass",
+      "expected": "Invalid or empty range returns an invalid scope with no printable pages.",
+      "actual": "probe check invalid: True (document pages 10)",
+      "measurement": "Pure function or build artifact on the approved subject, expectation computed independently by the probe (recipe technical-util-inputs.json)",
+      "criterion": "ARCHITECTURE.md §3–4"
+    },
+    "INV:src/utils/pdfFinish.ts/contract-press-sheet-width-pt": {
+      "outcome": "Pass",
+      "expected": "Press media width constant equals 230 mm expressed in PDF points.",
+      "actual": "probe check pdfWidth: True (document pages 10)",
+      "measurement": "Pure function or build artifact on the approved subject, expectation computed independently by the probe (recipe technical-util-inputs.json)",
+      "criterion": "src/utils/pdfFinish.ts §PRESS_SHEET_WIDTH_PT at L10"
+    },
+    "INV:src/utils/pdfFinish.ts/contract-press-sheet-height-pt": {
+      "outcome": "Pass",
+      "expected": "Press media height constant equals 317 mm expressed in PDF points.",
+      "actual": "probe check pdfHeight: True (document pages 10)",
+      "measurement": "Pure function or build artifact on the approved subject, expectation computed independently by the probe (recipe technical-util-inputs.json)",
+      "criterion": "src/utils/pdfFinish.ts §PRESS_SHEET_HEIGHT_PT at L11"
+    },
+    "INV:src/utils/preflight.ts/contract-countwordsintext": {
+      "outcome": "Pass",
+      "expected": "Returns zero and three respectively.",
+      "actual": "probe check countWords: True (document pages 10)",
+      "measurement": "Pure function or build artifact on the approved subject, expectation computed independently by the probe (recipe technical-util-inputs.json)",
+      "criterion": "src/utils/preflight.ts §countWordsInText at L663"
+    },
+    "INV:src/utils/preflight.ts/contract-stripmarkdownsyntaxforwords": {
+      "outcome": "Pass",
+      "expected": "Visible words are preserved while markup syntax is removed according to the implemented rules.",
+      "actual": "probe check strip: True (document pages 10)",
+      "measurement": "Pure function or build artifact on the approved subject, expectation computed independently by the probe (recipe technical-util-inputs.json)",
+      "criterion": "src/utils/preflight.ts §stripMarkdownSyntaxForWords at L668"
+    },
+    "INV:src/utils/preflight.ts/contract-countrealiseddocumentwords": {
+      "outcome": "Pass",
+      "expected": "Counts cover fields plus the named prose, distribution and revision data from the supplied logical sections; the helper takes no generated-page input.",
+      "actual": "probe check realisedSingle: True; probe check realisedSplit: True (document pages 10)",
+      "measurement": "Pure function or build artifact on the approved subject, expectation computed independently by the probe (recipe technical-util-inputs.json)",
+      "criterion": "src/utils/preflight.ts §countRealisedDocumentWords at L683"
+    },
+    "INV:scripts/write-sw.mjs/cache": {
+      "outcome": "Pass",
+      "expected": "Cache identity changes with build or asset-list changes.",
+      "actual": "probe check cacheName: True (document pages 10)",
+      "measurement": "Pure function or build artifact on the approved subject, expectation computed independently by the probe (recipe technical-util-inputs.json)",
+      "criterion": "E01 §5.5.12"
+    }
+  },
+  "counts": {
+    "Pass": 10,
+    "Fail": 0
+  }
+}
