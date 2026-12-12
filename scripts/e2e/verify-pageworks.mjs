@@ -614,6 +614,36 @@ async function verifyPopulatedWorkspaceReflow(browser) {
   }
 }
 
+// Issue #230: the first Tab stop in each editor is a skip link that moves focus to the writing
+// surface without changing the route hash, with the solid 2px focus ring (D04 §5.2.4).
+async function verifySkipLink(page, label) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const hashBefore = await page.evaluate(() => location.hash);
+  // Tab order is DOM order for tabindex >= 0, so the first tabbable element is the first Tab stop.
+  const first = await page.evaluate(() => {
+    const el = [...document.querySelectorAll('a[href], button, input, textarea, select, [tabindex]')].find(
+      (e) => e.tabIndex >= 0 && !e.hasAttribute('disabled')
+    );
+    return { text: el?.textContent?.trim() ?? '', href: el?.getAttribute('href') ?? '' };
+  });
+  assert.equal(first.text, 'Skip to writing surface', `${label}: the first Tab stop must be the skip link (got "${first.text}")`);
+  assert.equal(first.href, '#writing-surface', `${label}: skip link target`);
+  // Keyboard focus on the link: solid ring of at least 2px (D04 §5.2.4), then Enter activates it.
+  await page.keyboard.press('Shift+Tab');
+  await page.evaluate(() => document.querySelector('a[href="#writing-surface"]').focus());
+  const ring = await page.evaluate(() => {
+    const cs = getComputedStyle(document.activeElement);
+    return { style: cs.outlineStyle, width: cs.outlineWidth };
+  });
+  assert.equal(ring.style, 'solid', `${label}: skip link focus ring must be solid`);
+  assert.ok(parseFloat(ring.width) >= 2, `${label}: skip link focus ring must be >= 2px (got ${ring.width})`);
+  await page.keyboard.press('Enter');
+  const after = await page.evaluate(() => ({ id: document.activeElement?.id ?? '', hash: location.hash }));
+  assert.equal(after.id, 'writing-surface', `${label}: Enter on the skip link must focus #writing-surface (got "${after.id}")`);
+  assert.equal(after.hash, hashBefore, `${label}: the skip link must not change the route hash`);
+  console.log(`PASS [a11y] ${label} skip link is the first Tab stop, has a solid 2px focus ring, focuses #writing-surface and keeps the route hash`);
+}
+
 // T4 (D02 v2.1.0 §5.1.2): 320px compact reflow floor vs. WCAG 2.2 1.4.10 two-dimensional
 // exceptions (A4/.a4-sheet and 16:9/.slide-sheet print canvases and wide tables inside overflow
 // containers remain scrollable without triggering page-level horizontal overflow).
@@ -874,6 +904,7 @@ async function runE2eChecks() {
   });
   await page.waitForTimeout(150);
   await auditEditorThemes(page, 'Document Editor');
+  await verifySkipLink(page, 'Document Editor');
   await verifyEditorResponsive(page, 'Document Editor');
 
   // Drive real inline Export panel & on-screen Press preview control (E01 §5.5.7)
@@ -921,6 +952,7 @@ async function runE2eChecks() {
   console.log(`PASS [brand] Vector Parent-Endorsed Lockup present on ${lockupCount} rendered slide(s)`);
 
   await auditEditorThemes(page, 'Deck Editor');
+  await verifySkipLink(page, 'Deck Editor');
   await verifyEditorResponsive(page, 'Deck Editor');
 
   // Verify slide overflow blocks export even with < 12 lines (H4 / E04 §5.2.3)
