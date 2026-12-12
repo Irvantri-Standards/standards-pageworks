@@ -1,0 +1,200 @@
+{
+  "probe": "pilot1-approved-document-inputs/probe-components.cjs",
+  "probeOutputSha256": "3d89c3eaddcb066f17c9852ef62fb07c3685c0f7fedb8d128b3d78d6f72d92d1",
+  "rows": {
+    "INV:src/components/DocumentExportPanel.tsx/print-again-l357c11-document-source": {
+      "outcome": "Pass",
+      "expected": "Accessible name Print again; the print call count rises by one",
+      "actual": "name 'Print again'; print calls 1 → 2",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "doc-print-again"
+      ]
+    },
+    "INV:src/components/PresentationExportPanel.tsx/print-again-l129c11-deck-source": {
+      "outcome": "Pass",
+      "expected": "Accessible name Print again; the print call count rises by one",
+      "actual": "name 'Print again'; print calls 1 → 2",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "deck-print-again"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-print-digital-pdf-l584c9-document-btn-print-digital-pdf": {
+      "outcome": "Pass",
+      "expected": "Accessible name Print to digital PDF; the print call count rises by one",
+      "actual": "name 'Print to digital PDF'; print calls 0 → 1",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "doc-print-digital"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-print-press-pdf-l646c11-document-btn-print-press-pdf": {
+      "outcome": "Pass",
+      "expected": "Accessible name Print to press PDF; the print call count rises by one",
+      "actual": "name 'Print to press PDF'; print calls 0 → 1",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "doc-print-press"
+      ]
+    },
+    "INV:src/components/PresentationExportPanel.tsx/btn-print-deck-pdf-l203c9-deck-btn-print-deck-pdf": {
+      "outcome": "Pass",
+      "expected": "Accessible name Print to PDF; the print call count rises by one",
+      "actual": "name 'Print to PDF'; print calls 0 → 1",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "deck-print"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-finish-pdf-l609c9-document-btn-finish-pdf": {
+      "outcome": "Pass",
+      "expected": "Accessible name Choose saved PDF; a file chooser opens",
+      "actual": "name 'Choose saved PDF'; file chooser opened: True",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "doc-finish"
+      ]
+    },
+    "INV:src/components/PresentationExportPanel.tsx/btn-finish-deck-pdf-l228c9-deck-btn-finish-deck-pdf": {
+      "outcome": "Pass",
+      "expected": "Accessible name Choose saved PDF; a file chooser opens",
+      "actual": "name 'Choose saved PDF'; file chooser opened: True",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "deck-finish"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-export-doc-json-l752c11-document-btn-export-doc-json": {
+      "outcome": "Pass",
+      "expected": "Accessible name Export document as JSON; a download named doc-approved-001.pageworks.json starts",
+      "actual": "name 'Export document as JSON'; download 'doc-approved-001.pageworks.json'",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "doc-json"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-export-doc-md-l760c11-document-btn-export-doc-md": {
+      "outcome": "Pass",
+      "expected": "Accessible name Export document as Markdown; a download named doc-approved-001.md starts",
+      "actual": "name 'Export document as Markdown'; download 'doc-approved-001.md'",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "doc-md"
+      ]
+    },
+    "INV:src/components/PresentationExportPanel.tsx/btn-export-deck-json-l244c9-deck-btn-export-deck-json": {
+      "outcome": "Pass",
+      "expected": "Accessible name Export deck as JSON; a download named dck-approved-001.pageworks.json starts",
+      "actual": "name 'Export deck as JSON'; download 'dck-approved-001.pageworks.json'",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "deck-json"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/preflight-l390c15-document-source": {
+      "outcome": "Pass",
+      "expected": "Accessible name Preflight; the Preflight panel becomes visible and the Export panel hides",
+      "actual": "name 'Preflight'; preflight panel visible True; export panel visible False",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "doc-preflight"
+      ]
+    },
+    "INV:src/components/PresentationExportPanel.tsx/preflight-l162c15-deck-source": {
+      "outcome": "Pass",
+      "expected": "Accessible name Preflight; the Preflight panel becomes visible and the Export panel hides",
+      "actual": "name 'Preflight'; preflight panel visible True; export panel visible False",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "deck-preflight"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/fix-l411c17-document-source": {
+      "outcome": "Pass",
+      "expected": "Accessible name Fix; the editor opens section ch3 (title changes from Purpose and Scope to Verification and Approval)",
+      "actual": "name 'Fix'; section title 'Purpose and Scope' → 'Verification and Approval'",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "doc-fix"
+      ]
+    },
+    "INV:src/components/PresentationExportPanel.tsx/fix-l180c17-deck-source": {
+      "outcome": "Pass",
+      "expected": "Accessible name Fix; the active slide changes to slide 1 (Headline changes from Key Takeaways to empty)",
+      "actual": "name 'Fix'; headline 'Key Takeaways' → ''",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "deck-fix"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/onchangescopemode-opt-id-l463c17-document-all-sections": {
+      "outcome": "Pass",
+      "expected": "aria-checked on All sections changes from false to true",
+      "actual": "name 'All sections'; aria-checked false → true",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "doc-scope-all"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/export-page-range-l538c13-document-source": {
+      "outcome": "Pass",
+      "expected": "Value is 1-2 and the checks box reads All checks pass on pages 1–2",
+      "actual": "value '1-2'; checks 'All checks pass on pages 1–2 — ready for excerpt export'",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "doc-page-range"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/btn-press-preview-l636c11-document-btn-press-preview": {
+      "outcome": "Pass",
+      "expected": "Name Press preview becomes Hide preview, aria-expanded true, #press-preview-panel visible",
+      "actual": "name 'Press preview' → 'Hide preview'; aria-expanded true; panel visible True",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "doc-press-preview"
+      ]
+    },
+    "INV:src/components/DocumentExportPanel.tsx/next-l691c21-document-next": {
+      "outcome": "Pass",
+      "expected": "Accessible name Next; page counter changes from 1/10 to 2/10",
+      "actual": "name 'Next'; counter 1/10 → 2/10",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "doc-next"
+      ]
+    },
+    "INV:src/components/WorkbenchPreflightPanel.tsx/entry-onfix-l74c13-document-deck-source": {
+      "outcome": "Pass",
+      "expected": "Document Fix opens section ch3; Deck control (named Jump while another slide is active) opens slide 1",
+      "actual": "Document 'Fix': 'Purpose and Scope' → 'Verification and Approval'; Deck 'Jump': headline 'Key Takeaways' → ''",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "wb-fix-document",
+        "wb-fix-deck"
+      ]
+    },
+    "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-document-open-export": {
+      "outcome": "Pass",
+      "expected": "Accessible name Open Export; #pw-doc-export-panel becomes visible and the Preflight panel hides",
+      "actual": "name 'Open Export'; export panel visible True; preflight panel visible False",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "wb-open-export-document"
+      ]
+    },
+    "INV:src/components/WorkbenchPreflightPanel.tsx/open-export-l112c11-deck-open-export": {
+      "outcome": "Pass",
+      "expected": "Accessible name Open Export; #pw-deck-export-panel becomes visible and the Preflight panel hides",
+      "actual": "name 'Open Export'; export panel visible True; preflight panel visible False",
+      "measurement": "Keyboard focus and Enter (Space for the radio, typed text for the input); accessible name and resulting state captured",
+      "observations": [
+        "wb-open-export-deck"
+      ]
+    }
+  },
+  "counts": {
+    "Pass": 21,
+    "Fail": 0
+  }
+}

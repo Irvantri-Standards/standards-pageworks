@@ -19,3 +19,11 @@ These outcomes are not yet entered as attempts in the frozen Ledger; that step n
 - `X04-finish/*-metadata` compares keywords ignoring comma separators, because pdf-lib stores them as one space-separated string.
 
 Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 03: component rows (21)
+
+[batch-03-components-results.json](batch-03-components-results.json) was computed by [evaluate_components.py](evaluate_components.py) from [batch-03-components-probe-output.json](batch-03-components-probe-output.json) (`probe-components.cjs`, keyboard activation, Chromium 156.0.8078.79, Node 22.24.0). Outcomes: 21 Pass, 0 Fail. Each row checks the accessible name and the resulting state the recipe names.
+
+Open note for the Owner (unchanged from the input binding): rows whose state text says 390 CSS px carry a ledger context viewport of 1440×900; the probe used the width in the state text. The Deck control reads Fix in the Export panel and Jump in the Preflight panel; the recipe names it by the state it is in.
+
+Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.

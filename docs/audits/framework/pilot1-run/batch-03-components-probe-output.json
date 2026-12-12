@@ -1,0 +1,107 @@
+{
+ "doc-print-again": {
+  "name": "Print again",
+  "printsBefore": 1,
+  "printsAfter": 2
+ },
+ "doc-preflight": {
+  "name": "Preflight",
+  "preflightPanelVisible": true,
+  "exportPanelVisible": false
+ },
+ "doc-fix": {
+  "name": "Fix",
+  "sectionBefore": "Purpose and Scope",
+  "sectionAfter": "Verification and Approval"
+ },
+ "doc-scope-all": {
+  "name": "All sections",
+  "before": "false",
+  "after": "true"
+ },
+ "doc-page-range": {
+  "value": "1-2",
+  "checks": "All checks pass on pages 1–2 — ready for excerpt export"
+ },
+ "doc-print-digital": {
+  "name": "Print to digital PDF",
+  "printsBefore": 0,
+  "printsAfter": 1
+ },
+ "doc-finish": {
+  "name": "Choose saved PDF",
+  "fileChooserOpened": true
+ },
+ "doc-press-preview": {
+  "nameBefore": "Press preview",
+  "nameAfter": "Hide preview",
+  "expanded": "true",
+  "panelVisible": true
+ },
+ "doc-print-press": {
+  "name": "Print to press PDF",
+  "printsBefore": 0,
+  "printsAfter": 1
+ },
+ "doc-next": {
+  "name": "Next",
+  "counterBefore": "1/10",
+  "counterAfter": "2/10"
+ },
+ "doc-json": {
+  "name": "Export document as JSON",
+  "download": "doc-approved-001.pageworks.json"
+ },
+ "doc-md": {
+  "name": "Export document as Markdown",
+  "download": "doc-approved-001.md"
+ },
+ "deck-print-again": {
+  "name": "Print again",
+  "printsBefore": 1,
+  "printsAfter": 2
+ },
+ "deck-preflight": {
+  "name": "Preflight",
+  "preflightPanelVisible": true,
+  "exportPanelVisible": false
+ },
+ "deck-fix": {
+  "name": "Fix",
+  "activeSlideHeadlineBefore": "Key Takeaways",
+  "activeSlideHeadlineAfter": ""
+ },
+ "deck-print": {
+  "name": "Print to PDF",
+  "printsBefore": 0,
+  "printsAfter": 1
+ },
+ "deck-finish": {
+  "name": "Choose saved PDF",
+  "fileChooserOpened": true
+ },
+ "deck-json": {
+  "name": "Export deck as JSON",
+  "download": "dck-approved-001.pageworks.json"
+ },
+ "wb-fix-document": {
+  "name": "Fix",
+  "sectionBefore": "Purpose and Scope",
+  "sectionAfter": "Verification and Approval"
+ },
+ "wb-fix-deck": {
+  "name": "Jump",
+  "activeSlideHeadlineBefore": "Key Takeaways",
+  "activeSlideHeadlineAfter": ""
+ },
+ "wb-open-export-document": {
+  "name": "Open Export",
+  "exportPanelVisible": true,
+  "preflightPanelVisible": false
+ },
+ "wb-open-export-deck": {
+  "name": "Open Export",
+  "exportPanelVisible": true,
+  "preflightPanelVisible": false
+ }
+}
