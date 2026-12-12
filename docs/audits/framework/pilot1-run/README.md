@@ -27,3 +27,13 @@ Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions rema
 Open note for the Owner (unchanged from the input binding): rows whose state text says 390 CSS px carry a ledger context viewport of 1440×900; the probe used the width in the state text. The Deck control reads Fix in the Export panel and Jump in the Preflight panel; the recipe names it by the state it is in.
 
 Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 04: R01 rows (15)
+
+[batch-04-r01-results.json](batch-04-r01-results.json) was computed by [evaluate_r01.py](evaluate_r01.py) from [batch-04-r01-probe-output.json](batch-04-r01-probe-output.json) (`probe-labels.cjs`, Chromium 156.0.8078.79, Node 22.24.0). Outcomes: 13 Pass, 2 Fail.
+
+- `R01-F03/gutter` Fails (finding `PW-INSP-20261207-F03`, issue [#229](https://github.com/Irvantri-Standards/standards-pageworks/issues/229)): the insert trigger's left edge is at x = -12 at 320, 390 and 639 px, outside the viewport and its clipping ancestors; it fits at 640 px. The menu opens at all four widths.
+- `R01-O03/skip` Fails (finding `PW-INSP-20261207-O03`, issue [#230](https://github.com/Irvantri-Standards/standards-pageworks/issues/230)): the Document skip link is the first Tab stop but activation leaves focus on the body; the Deck has no skip link.
+- The other 13 rows pass: sticky search Tab order at five widths, status-filter End key, eight Deck label associations, two dark-theme rename outlines (solid 2px), and the Cmd/Ctrl+K shortcut in both editors with no dialog mounted.
+
+Both Fails were already filed as product issues when the inputs were bound; they are not fixed and are not closed by this record. Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.

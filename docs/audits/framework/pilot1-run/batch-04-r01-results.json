@@ -1,0 +1,112 @@
+{
+  "probe": "pilot1-approved-document-inputs/probe-labels.cjs",
+  "probeOutputSha256": "333317b952d8f86789796470b6d95a537b5cc5de97584e02e24425bc19f132f4",
+  "rows": {
+    "R01-F02/sticky-tab": {
+      "outcome": "Pass",
+      "expected": "Tab reaches #library-search, typing Folio 3 works, it sits in a sticky ancestor and one row remains",
+      "actual": "widths ['320', '359', '360', '479', '480']: reached with [2] Tab presses, typed text kept, position sticky, one row",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    },
+    "R01-F05/deprecated": {
+      "outcome": "Pass",
+      "expected": "End reaches Deprecated fully in the listbox; Enter sets the trigger text and returns focus to #filter-status-trigger",
+      "actual": "last option ''Deprecated\\n0'' fully visible True; trigger text 'Deprecated'; focus on trigger True",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    },
+    "R01-F10/label-title": {
+      "outcome": "Pass",
+      "expected": "Label 'Title' is for #deck-meta-title, resolves to exactly one control, and clicking it focuses it",
+      "actual": "for=deck-meta-title; controls=1; focus after click=deck-meta-title",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    },
+    "R01-F10/label-identifier": {
+      "outcome": "Pass",
+      "expected": "Label 'Identifier' is for #deck-meta-code, resolves to exactly one control, and clicking it focuses it",
+      "actual": "for=deck-meta-code; controls=1; focus after click=deck-meta-code",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    },
+    "R01-F10/label-owner": {
+      "outcome": "Pass",
+      "expected": "Label 'Owner' is for #deck-meta-owner, resolves to exactly one control, and clicking it focuses it",
+      "actual": "for=deck-meta-owner; controls=1; focus after click=deck-meta-owner",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    },
+    "R01-F10/label-version": {
+      "outcome": "Pass",
+      "expected": "Label 'Version' is for #deck-meta-version, resolves to exactly one control, and clicking it focuses it",
+      "actual": "for=deck-meta-version; controls=1; focus after click=deck-meta-version",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    },
+    "R01-F10/label-date": {
+      "outcome": "Pass",
+      "expected": "Label 'Issue date' is for #deck-meta-date, resolves to exactly one control, and clicking it focuses it",
+      "actual": "for=deck-meta-date; controls=1; focus after click=deck-meta-date",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    },
+    "R01-F10/label-attribution": {
+      "outcome": "Pass",
+      "expected": "Label 'Footer attribution' is for #slide-footer-note, resolves to exactly one control, and clicking it focuses it",
+      "actual": "for=slide-footer-note; controls=1; focus after click=slide-footer-note",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    },
+    "R01-F10/label-body": {
+      "outcome": "Pass",
+      "expected": "Label 'Body' is for #slide-body-input, resolves to exactly one control, and clicking it focuses it",
+      "actual": "for=slide-body-input; controls=1; focus after click=slide-body-input",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    },
+    "R01-F10/label-notes": {
+      "outcome": "Pass",
+      "expected": "Label 'Speaker notes' is for #slide-speaker-notes, resolves to exactly one control, and clicking it focuses it",
+      "actual": "for=slide-speaker-notes; controls=1; focus after click=slide-speaker-notes",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    },
+    "R01-F10/rename-workspace": {
+      "outcome": "Pass",
+      "expected": "The New figure name input has focus with a solid 2px outline (dark theme)",
+      "actual": "focused input 'New figure name', outline 2px solid rgb(102, 178, 255); Tabs to editor 0",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    },
+    "R01-F10/rename-document": {
+      "outcome": "Pass",
+      "expected": "The New figure name input has focus with a solid 2px outline (dark theme)",
+      "actual": "focused input 'New figure name', outline 2px solid rgb(102, 178, 255); Tabs to editor 0",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    },
+    "R01-F03/gutter": {
+      "outcome": "Fail",
+      "expected": "The trigger lies inside every clipping ancestor and its menu opens at 320, 390, 639 and 640 px",
+      "actual": "left edge x=-12 (outside viewport and clipping ancestors) at 320, 390, 639 px; x=4 and fits at 640 px; the menu opens at all four widths",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back",
+      "findingIds": [
+        "PW-INSP-20261207-F03"
+      ],
+      "issueRefs": [
+        "Irvantri-Standards/standards-pageworks#229"
+      ]
+    },
+    "R01-O03/skip": {
+      "outcome": "Fail",
+      "expected": "Tab exposes a skip link and activation focuses the writing surface in each host",
+      "actual": "Document: skip link is the first stop but focus after Enter is BODY; Deck: no skip link (first stops ['deck-left-resizer|', 'Pageworks|', 'btn-theme-toggle|'])",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back",
+      "findingIds": [
+        "PW-INSP-20261207-O03"
+      ],
+      "issueRefs": [
+        "Irvantri-Standards/standards-pageworks#230"
+      ]
+    },
+    "R01-O07/shortcut": {
+      "outcome": "Pass",
+      "expected": "Focus moves to #omnisearch-input in each editor and no dialog is mounted",
+      "actual": "Document focus omnisearch-input, dialogs 0; Deck focus omnisearch-input, dialogs 0",
+      "measurement": "Keyboard and click interaction in Chromium; DOM and computed style read back"
+    }
+  },
+  "counts": {
+    "Pass": 13,
+    "Fail": 2
+  }
+}
