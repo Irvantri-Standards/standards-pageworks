@@ -461,7 +461,7 @@ export function runDocumentPreflight(params: {
         if (hasTableCaption && !foundSource) {
           items.push({
             msg: `Table ${currentTableNum} is missing a Source: line underneath.`,
-            standard: 'E05 §5.5',
+            standard: 'E05 §5.4.6',
             fixType: 'insert-table-source',
             lineIdx: tableEndLine,
           });
@@ -563,7 +563,7 @@ export function runDocumentPreflight(params: {
               if (!c)
                 items.push({
                   msg: `Table ${currentTableNum} row ${i - tableStartLine - 1}, column ${colIdx + 1} is blank (use "—" if not applicable).`,
-                  standard: 'E05 §5.5',
+                  standard: 'E05 §5.4.5',
                   lineIdx: i,
                 });
             });

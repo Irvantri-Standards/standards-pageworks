@@ -525,3 +525,34 @@ test('an incomplete Sign-Off Block blocks export under E05 §5.5.7 (not the §5.
     assert.equal(hits[0].item.standard, 'E05 §5.5.7');
   }
 });
+
+test('table Source-line and blank-cell checks cite E05 §5.4.6 and §5.4.5 (not §5.5)', () => {
+  const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const draft = sample.draft!;
+  const target = draft.sections.find((s) => s.type === 'prose' && s.id.startsWith('ch'))!.id;
+  const run = (table: string) =>
+    runDocumentPreflight({
+      cover: draft.cover,
+      sections: draft.sections.map((s) => (s.id === target ? { ...s, body: `${s.body}\n\n${table}` } : s)),
+      distributionRows: draft.distributionRows,
+      revisionRows: draft.revisionRows,
+      distIncludePdf: true,
+      revIncludePdf: true,
+    }).allIssues.map(({ item }) => item);
+  const caption = 'Table: Clause Probe {#tbl-clause-probe}';
+
+  const missingSource = run([caption, '', '| A | B |', '| :--- | :--- |', '| 1 | 2 |'].join('\n')).filter((it) =>
+    /^Table \d+ is missing a Source: line underneath\.$/.test(it.msg)
+  );
+  assert.equal(missingSource.length, 1);
+  assert.equal(missingSource[0].standard, 'E05 §5.4.6');
+
+  const blankCell = run([caption, '', '| A | B |', '| :--- | :--- |', '| 1 |  |', '', 'Source: Probe.'].join('\n'));
+  const blankHits = blankCell.filter((it) => /^Table \d+ row 1, column 2 is blank/.test(it.msg));
+  assert.equal(blankHits.length, 1);
+  assert.equal(blankHits[0].standard, 'E05 §5.4.5');
+  assert.equal(blankCell.some((it) => it.msg.includes('is missing a Source: line')), false);
+
+  const control = run([caption, '', '| A | B |', '| :--- | :--- |', '| 1 | — |', '', 'Source: Probe.'].join('\n'));
+  assert.equal(control.some((it) => it.standard === 'E05 §5.4.5' || it.standard === 'E05 §5.4.6'), false);
+});
