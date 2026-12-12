@@ -644,6 +644,46 @@ async function verifySkipLink(page, label) {
   console.log(`PASS [a11y] ${label} skip link is the first Tab stop, has a solid 2px focus ring, focuses #writing-surface and keeps the route hash`);
 }
 
+// Issue #229: the Document gutter "Insert block" trigger must lie inside the viewport and every
+// clipping ancestor at 320, 390, 639 and 640 px, and stay keyboard operable (Enter opens, Escape closes).
+async function verifyGutterTrigger(page, label) {
+  // Select a chapter at desktop width so the Markdown textarea is mounted; the selection survives resizing.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  if (!(await page.locator('#section-textarea').count())) {
+    const outlines = page.locator('[aria-label="Outlines"]').first();
+    if ((await outlines.getAttribute('aria-selected')) !== 'true' && (await outlines.getAttribute('aria-pressed')) !== 'true') await outlines.click();
+    await page.click('#btn-add-section');
+    if (!(await page.locator('#section-textarea').count())) await page.locator('section[aria-label="Chapters"] button').first().click();
+    await page.waitForSelector('#section-textarea', { state: 'attached', timeout: 5000 });
+  }
+  for (const width of [320, 390, 639, 640]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.locator('#section-textarea').click();
+    await page.waitForSelector('#btn-slash-trigger', { state: 'visible', timeout: 5000 });
+    const fit = await page.evaluate(() => {
+      const el = document.getElementById('btn-slash-trigger');
+      const r = el.getBoundingClientRect();
+      const problems = [];
+      if (r.left < 0 || r.right > window.innerWidth) problems.push(`viewport (left ${r.left}, right ${r.right}, width ${window.innerWidth})`);
+      for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+        const o = getComputedStyle(a);
+        if (o.overflowX === 'visible' && o.overflowY === 'visible') continue;
+        const c = a.getBoundingClientRect();
+        if (r.left < c.left - 0.5 || r.right > c.right + 0.5) problems.push(`clipping ancestor ${a.tagName.toLowerCase()}${a.id ? `#${a.id}` : ''} (${c.left}..${c.right})`);
+      }
+      return { left: r.left, right: r.right, problems };
+    });
+    assert.deepEqual(fit.problems, [], `${label} gutter trigger at ${width}px is clipped: ${JSON.stringify(fit)}`);
+    await page.focus('#btn-slash-trigger');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.getElementById('btn-slash-trigger')?.getAttribute('aria-expanded') === 'true', null, { timeout: 5000 });
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => document.getElementById('btn-slash-trigger')?.getAttribute('aria-expanded') !== 'true', null, { timeout: 5000 });
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  console.log(`PASS [a11y] ${label} gutter trigger fits the viewport and clipping ancestors at 320/390/639/640 px and opens and closes by keyboard`);
+}
+
 // T4 (D02 v2.1.0 §5.1.2): 320px compact reflow floor vs. WCAG 2.2 1.4.10 two-dimensional
 // exceptions (A4/.a4-sheet and 16:9/.slide-sheet print canvases and wide tables inside overflow
 // containers remain scrollable without triggering page-level horizontal overflow).
@@ -906,6 +946,7 @@ async function runE2eChecks() {
   await auditEditorThemes(page, 'Document Editor');
   await verifySkipLink(page, 'Document Editor');
   await verifyEditorResponsive(page, 'Document Editor');
+  await verifyGutterTrigger(page, 'Document Editor');
 
   // Drive real inline Export panel & on-screen Press preview control (E01 §5.5.7)
   await page.click('#btn-pages-tab-export');
