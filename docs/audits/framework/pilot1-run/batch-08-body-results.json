@@ -1,0 +1,228 @@
+{
+  "probe": "pilot1-body-rule-inputs/probe-body.mjs",
+  "probeOutputSha256": "c07adc69f731e7e325014a1c614bc5b240223147687e4ea00cafec59cc43dfd7",
+  "rows": {
+    "X01-rule/chapter-h1-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'starts a new chapter' present in the engine output for all; paired control clean: True; clause shown E05 §5.2.2, row pins E05 §5.2.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/chapter-h1-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'starts a new chapter' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.2.2, row pins E05 §5.2.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/summary-position-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'Summary callout ([!SUMMARY]) must appear in Opening' present in the engine output for all; paired control clean: True; clause shown E05 §5.8, row pins E05 §5.8",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/summary-position-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'Summary callout ([!SUMMARY]) must appear in Opening' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.8, row pins E05 §5.8",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/table-portrait-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'exceeds the 170 mm portrait text block' present in the engine output for all; paired control clean: True; clause shown E05 §5.4.8, row pins E05 §5.4.8",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/table-portrait-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'exceeds the 170 mm portrait text block' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.4.8, row pins E05 §5.4.8",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/table-landscape-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'exceeds the 222 mm' present in the engine output for all; paired control clean: True; clause shown E05 §5.4.8, row pins E05 §5.4.8",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/table-landscape-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'exceeds the 222 mm' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.4.8, row pins E05 §5.4.8",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/table-empty-header-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'has an empty header cell' present in the engine output for all; paired control clean: True; clause shown E05 §5.5, row pins no standard clause (implemented rule)",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input",
+      "note": "The row pins no standard clause (implemented rule); the subject tags it E05 §5.5."
+    },
+    "X01-rule/table-empty-header-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'has an empty header cell' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.5, row pins no standard clause (implemented rule)",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input",
+      "note": "The row pins no standard clause (implemented rule); the subject tags it E05 §5.5."
+    },
+    "X01-rule/figure-count-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'contains 3 images' present in the engine output for all; paired control clean: True; clause shown E05 §5.6.3, row pins E05 §5.6.3",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-count-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'contains 3 images' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.6.3, row pins E05 §5.6.3",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-alt-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'is missing alternative text' present in the engine output for all; paired control clean: True; clause shown E05 §5.6.1, row pins E05 §5.6.1",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-alt-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'is missing alternative text' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.6.1, row pins E05 §5.6.1",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-missing-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'was not found in this document' present in the engine output for all; paired control clean: True; clause shown E05 §5.6.2, row pins E05 §5.6.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-missing-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'was not found in this document' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.6.2, row pins E05 §5.6.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-remote-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'is forbidden; embed PNG, JPEG, or SVG locally' present in the engine output for all; paired control clean: True; clause shown E05 §5.6.2, row pins E05 §5.6.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-remote-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'is forbidden; embed PNG, JPEG, or SVG locally' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.6.2, row pins E05 §5.6.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-format-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'Unsupported figure format' present in the engine output for all; paired control clean: True; clause shown E05 §5.6.2, row pins E05 §5.6.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-format-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'Unsupported figure format' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.6.2, row pins E05 §5.6.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-uri-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'Malformed embedded image URI' present in the engine output for all; paired control clean: True; clause shown E05 §5.6.2, row pins E05 §5.6.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-uri-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'Malformed embedded image URI' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.6.2, row pins E05 §5.6.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-svg-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "2 violating input(s): message 'Diagram SVG' present in the engine output for all; paired control clean: True; clause shown E05 §5.6.4, row pins E05 §5.6.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/figure-svg-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "2 violating input(s): message 'Diagram SVG' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.6.4, row pins E05 §5.6.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/footnote-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'Missing footnote definition for [^pilot1-fn]' present in the engine output for all; paired control clean: True; clause shown E05 §5.7.1, row pins E05 §5.7.1",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/footnote-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'Missing footnote definition for [^pilot1-fn]' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.7.1, row pins E05 §5.7.1",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/xref-missing-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'Broken internal reference \"#pilot1-absent-target\"' present in the engine output for all; paired control clean: True; clause shown E05 §5.7.2, row pins E05 §5.7.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/xref-missing-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'Broken internal reference \"#pilot1-absent-target\"' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.7.2, row pins E05 §5.7.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/xref-duplicate-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'Duplicate element ID \"#pilot1-dup\"' present in the engine output for all; paired control clean: True; clause shown E05 §5.7.2, row pins E05 §5.7.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/xref-duplicate-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'Duplicate element ID \"#pilot1-dup\"' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.7.2, row pins E05 §5.7.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/xref-reserved-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "1 violating input(s): message 'collides with a reserved interface DOM identifier' present in the engine output for all; paired control clean: True; clause shown E05 §5.7.2, row pins E05 §5.7.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/xref-reserved-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "1 violating input(s): message 'collides with a reserved interface DOM identifier' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.7.2, row pins E05 §5.7.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/signoff-engine": {
+      "outcome": "Fail",
+      "expected": "Violating input adds the matching clause/message at the affected section; the paired control omits that issue",
+      "actual": "2 violating input(s): message 'Sign-off block entry must specify both Name and Role' present in the engine output for all; paired control clean: True; clause shown E05 §5.8, row pins E05 §5.5.7; the shown clause E05 §5.8 is not the pinned clause E05 §5.5.7",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input",
+      "findingIds": [
+        "PW-INSP-20261207-X01-SIGNOFF"
+      ],
+      "issueRefs": [
+        "Irvantri-Standards/standards-pageworks#255"
+      ]
+    },
+    "X01-rule/signoff-panel": {
+      "outcome": "Fail",
+      "expected": "The live Preflight panel names the affected section with the matching clause/message and the paired control omits it",
+      "actual": "2 violating input(s): message 'Sign-off block entry must specify both Name and Role' present in the Preflight panel for all; paired control clean: True; clause shown E05 §5.8, row pins E05 §5.5.7; the shown clause E05 §5.8 is not the pinned clause E05 §5.5.7",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input",
+      "findingIds": [
+        "PW-INSP-20261207-X01-SIGNOFF"
+      ],
+      "issueRefs": [
+        "Irvantri-Standards/standards-pageworks#255"
+      ]
+    }
+  },
+  "counts": {
+    "Pass": 32,
+    "Fail": 2
+  }
+}
