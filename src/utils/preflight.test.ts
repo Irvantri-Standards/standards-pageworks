@@ -504,3 +504,24 @@ test('runDocumentPreflight only raises the E02 §5.3.4 watermark contrast check 
     false
   );
 });
+
+test('an incomplete Sign-Off Block blocks export under E05 §5.5.7 (not the §5.8 part order)', () => {
+  const sample = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const draft = sample.draft!;
+  const cases = ['```signoff\nRole: Reviewer\n```', '```signoff\nName: A. Signer\n```'];
+  for (const block of cases) {
+    const target = draft.sections.find((s) => s.type === 'prose' && s.id.startsWith('ch'))!.id;
+    const sections = draft.sections.map((s) => (s.id === target ? { ...s, body: `${s.body}\n\n${block}` } : s));
+    const result = runDocumentPreflight({
+      cover: draft.cover,
+      sections,
+      distributionRows: draft.distributionRows,
+      revisionRows: draft.revisionRows,
+      distIncludePdf: true,
+      revIncludePdf: true,
+    });
+    const hits = result.allIssues.filter(({ item }) => item.msg === 'Sign-off block entry must specify both Name and Role.');
+    assert.equal(hits.length, 1);
+    assert.equal(hits[0].item.standard, 'E05 §5.5.7');
+  }
+});
