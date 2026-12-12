@@ -106,3 +106,9 @@ Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions rema
 [batch-13-cache-update-results.json](batch-13-cache-update-results.json) was computed by [evaluate_cache_update.py](evaluate_cache_update.py) from [batch-13-cache-update-probe-output.json](batch-13-cache-update-probe-output.json) (`probe-cache-update.cjs`; approved build and the Owner-approved candidate differing only in `build-info.json` and `sw.js`). `C04-offline/cache-update` Pass: the new worker activated, the old cache was deleted, the new cache `pageworks-cand001-33850aca` is present, the saved folio is retained and an offline reload opens it.
 
 Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 14: cover engine rows (25)
+
+[batch-14-cover-engine-results.json](batch-14-cover-engine-results.json) was computed by [evaluate_cover_engine.py](evaluate_cover_engine.py) from [batch-14-cover-engine-probe-output.json](batch-14-cover-engine-probe-output.json) (new draft `probe-cover-engine.mjs`: `runDocumentPreflight` through `tsx` on the approved subject, Node 22.24.0). It is the engine side of the batch 12 panel rows: 10 cover-field rules, 12 length boundaries and 3 waiver rules, 25 Pass, each paired control clean of the case's own line. The draft probe was added under the run authorization; accepting it is a freeze decision.
+
+Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.

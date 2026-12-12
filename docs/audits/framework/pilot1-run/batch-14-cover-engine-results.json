@@ -1,0 +1,160 @@
+{
+  "probe": "pilot1-cover-panel-inputs/probe-cover-engine.mjs",
+  "probeOutputSha256": "b1bc5dd4eb3742dddd5ca147facf202dbbd2a66a081f994d08b433bb29dc3a5d",
+  "rows": {
+    "X01-rule/title-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'Title is required before export.' tagged E01 §5.1.3; the control does not",
+      "actual": "1 of 1 values: message and tag present 1; control showed it 0",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/identifier-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'Identifier is required before export.' tagged E01 §5.1.3; the control does not",
+      "actual": "1 of 1 values: message and tag present 1; control showed it 0",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/version-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'must follow vMAJOR.MINOR.ERRATA' tagged E02 §5.1; the control does not",
+      "actual": "3 of 3 values: message and tag present 3; control showed it 0",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/category-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'Category is required before export.' tagged E01 §5.1.3; the control does not",
+      "actual": "1 of 1 values: message and tag present 1; control showed it 0",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/issue-date-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'must be a valid ISO 8601 date' tagged C04 §5.2; the control does not",
+      "actual": "2 of 2 values: message and tag present 2; control showed it 0",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/review-date-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'must be a valid ISO 8601 date' tagged C04 §5.2; the control does not",
+      "actual": "1 of 1 values: message and tag present 1; control showed it 0",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/review-order-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'cannot be earlier than the issue date' tagged C04 §5.2; the control does not",
+      "actual": "1 of 1 values: message and tag present 1; control showed it 0",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/classification-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'Classification is required before export.' tagged E01 §5.1.3; the control does not",
+      "actual": "1 of 1 values: message and tag present 1; control showed it 0",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/owner-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'Owner is required before export.' tagged E01 §5.1.3; the control does not",
+      "actual": "1 of 1 values: message and tag present 1; control showed it 0",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/approver-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'Approver is required before export.' tagged E01 §5.1.3; the control does not",
+      "actual": "1 of 1 values: message and tag present 1; control showed it 0",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/length-title-engine": {
+      "outcome": "Pass",
+      "expected": "120 characters adds no E01 §5.5.4 line; 121 adds '<Field> is 121 characters; it fits 120. Shorten it.'",
+      "actual": "at 120: 0 line(s); at 121: ['E01 §5.5.4|Title is 121 characters; it fits 120. Shorten it.']",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/length-subtitle-engine": {
+      "outcome": "Pass",
+      "expected": "200 characters adds no E01 §5.5.4 line; 201 adds '<Field> is 201 characters; it fits 200. Shorten it.'",
+      "actual": "at 200: 0 line(s); at 201: ['E01 §5.5.4|Subtitle is 201 characters; it fits 200. Shorten it.']",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/length-id-engine": {
+      "outcome": "Pass",
+      "expected": "24 characters adds no E01 §5.5.4 line; 25 adds '<Field> is 25 characters; it fits 24. Shorten it.'",
+      "actual": "at 24: 0 line(s); at 25: ['E01 §5.5.4|Identifier is 25 characters; it fits 24. Shorten it.']",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/length-version-engine": {
+      "outcome": "Pass",
+      "expected": "16 characters adds no E01 §5.5.4 line; 17 adds '<Field> is 17 characters; it fits 16. Shorten it.'",
+      "actual": "at 16: 0 line(s); at 17: ['E01 §5.5.4|Version is 17 characters; it fits 16. Shorten it.']",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/length-category-engine": {
+      "outcome": "Pass",
+      "expected": "40 characters adds no E01 §5.5.4 line; 41 adds '<Field> is 41 characters; it fits 40. Shorten it.'",
+      "actual": "at 40: 0 line(s); at 41: ['E01 §5.5.4|Category is 41 characters; it fits 40. Shorten it.']",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/length-date-engine": {
+      "outcome": "Pass",
+      "expected": "10 characters adds no E01 §5.5.4 line; 11 adds '<Field> is 11 characters; it fits 10. Shorten it.'",
+      "actual": "at 10: 0 line(s); at 11: ['E01 §5.5.4|Issue date is 11 characters; it fits 10. Shorten it.']",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/length-next-review-engine": {
+      "outcome": "Pass",
+      "expected": "10 characters adds no E01 §5.5.4 line; 11 adds '<Field> is 11 characters; it fits 10. Shorten it.'",
+      "actual": "at 10: 0 line(s); at 11: ['E01 §5.5.4|Next review is 11 characters; it fits 10. Shorten it.']",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/length-owner-engine": {
+      "outcome": "Pass",
+      "expected": "60 characters adds no E01 §5.5.4 line; 61 adds '<Field> is 61 characters; it fits 60. Shorten it.'",
+      "actual": "at 60: 0 line(s); at 61: ['E01 §5.5.4|Owner is 61 characters; it fits 60. Shorten it.']",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/length-approver-engine": {
+      "outcome": "Pass",
+      "expected": "60 characters adds no E01 §5.5.4 line; 61 adds '<Field> is 61 characters; it fits 60. Shorten it.'",
+      "actual": "at 60: 0 line(s); at 61: ['E01 §5.5.4|Approver is 61 characters; it fits 60. Shorten it.']",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/length-classification-engine": {
+      "outcome": "Pass",
+      "expected": "40 characters adds no E01 §5.5.4 line; 41 adds '<Field> is 41 characters; it fits 40. Shorten it.'",
+      "actual": "at 40: 0 line(s); at 41: ['E01 §5.5.4|Classification is 41 characters; it fits 40. Shorten it.']",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/length-waiver-id-engine": {
+      "outcome": "Pass",
+      "expected": "11 characters adds no E01 §5.5.4 line; 12 adds '<Field> is 12 characters; it fits 11. Shorten it.'",
+      "actual": "at 11: 0 line(s); at 12: ['E01 §5.5.4|Waiver identifier is 12 characters; it fits 11. Shorten it.']",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/length-waiver-expiry-engine": {
+      "outcome": "Pass",
+      "expected": "10 characters adds no E01 §5.5.4 line; 11 adds '<Field> is 11 characters; it fits 10. Shorten it.'",
+      "actual": "at 10: 0 line(s); at 11: ['E01 §5.5.4|Waiver expiry date is 11 characters; it fits 10. Shorten it.']",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/waiver-id-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'must be an A04 record' tagged E02 §5.3.5 for each value; the control does not",
+      "actual": "2 values ['', 'REC-A04-000']: all hit with tag True",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/waiver-date-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'must be a valid ISO 8601 date' tagged E02 §5.3.5 for each value; the control does not",
+      "actual": "2 values ['', '2027-02-30']: all hit with tag True",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    },
+    "X01-rule/waiver-expired-engine": {
+      "outcome": "Pass",
+      "expected": "Engine output holds 'before the issue date' tagged E02 §5.3.5 for each value; the control does not",
+      "actual": "1 values ['2026-11-29']: all hit with tag True",
+      "measurement": "Engine runDocumentPreflight through tsx on the approved subject source, same fixture and inputs as the panel rows, paired control"
+    }
+  },
+  "counts": {
+    "Pass": 25,
+    "Fail": 0
+  }
+}

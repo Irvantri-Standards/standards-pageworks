@@ -1,6 +1,6 @@
 # What the Owner (or the named verifier) must set before outcomes become Ledger attempts
 
-Status after batch 13: 222 of 562 rows executed (217 Pass, 5 Fail). [attempts-draft.json](attempts-draft.json) holds one unsigned draft attempt per executed row, built by [build_attempt_drafts.py](build_attempt_drafts.py) from the batch result files. It is not a Ledger edit and is not schema-valid on purpose. Nothing in it is a disposition: every row stays `Pending` in the frozen Ledger (editing it would change the scope digest `8cef6dd0…`).
+Status after batch 14: 247 of 562 rows executed (242 Pass, 5 Fail). [attempts-draft.json](attempts-draft.json) holds one unsigned draft attempt per executed row, built by [build_attempt_drafts.py](build_attempt_drafts.py) from the batch result files. It is not a Ledger edit and is not schema-valid on purpose. Nothing in it is a disposition: every row stays `Pending` in the frozen Ledger (editing it would change the scope digest `8cef6dd0…`).
 
 ## What the draft already carries, per row
 `expected`, `actual`, `measurement`, `grade: Measured`, a reproduction pointer, the evidence files with their Drive object ID and SHA-256 (private folder, owner-only), the Fail rows' finding ID and issue link, and a candidate recorded-at time (the commit time of the batch record).
@@ -22,4 +22,4 @@ Status after batch 13: 222 of 562 rows executed (217 Pass, 5 Fail). [attempts-dr
 - The probes are draft harnesses, not accepted ones; accepting them is a freeze decision.
 - Batch 12 added `probe-cover-boundary-panel.cjs` for the 12 length and 3 waiver rows.
 - Five Fail outcomes stand against `5370befa`; fixes are open PRs (#266, #269, #270; #268 by another contributor) and a re-run on a fixed build needs your separate authorization.
-- 340 rows are not executed (242 `INV:src/utils`, 19 `INV:src/types`, 35 `X01-rule`, and a few `C01`, `C02`, `C04`, `S01`, `S02`, `R02`, scripts and workflow rows). They need new probes or source-inspection records.
+- 315 rows are not executed (242 `INV:src/utils`, 19 `INV:src/types`, 10 `X01-rule`, and a few `C01`, `C02`, `C04`, `S01`, `S02`, `R02`, scripts and workflow rows). They need new probes or source-inspection records.
