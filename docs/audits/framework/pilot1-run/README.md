@@ -62,3 +62,13 @@ The issue is not fixed. Outcomes are not yet entered as attempts in the frozen L
 One judgment is stated in the results. `X01-rule/cover-fit-panel-panel` passes as its row describes: the metadata-panel overlap message appears only when the Owner and Approver values are 539 characters (limit 60) together with an over-tall title, so the same input also lists the two length checks and the title-box check. The overlap could not be isolated with in-limit values. If the Owner wants that row read as requiring an isolated overlap, it is not met by this input.
 
 These are the 12 rows in the X01 input set. The other `X01` rows come from the body-rule, deck-rule, structure, cover-panel, technical and related input sets and are later batches. Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 08: X01 body-rule rows (34)
+
+[batch-08-body-results.json](batch-08-body-results.json) was computed by [evaluate_body.py](evaluate_body.py) from [batch-08-body-probe-output.json](batch-08-body-probe-output.json) (`probe-body.mjs`: engine through `tsx` on the approved subject source, panel in Chromium 156.0.8078.79 on its build, Node 22.24.0). Seventeen rules, each as an engine row and a Preflight panel row. Outcomes: 32 Pass, 2 Fail.
+
+- `X01-rule/signoff-engine` and `X01-rule/signoff-panel` Fail (finding `PW-INSP-20261207-X01-SIGNOFF`, issue [#255](https://github.com/Irvantri-Standards/standards-pageworks/issues/255), opened with this batch). A Sign-Off Block with no Name, or no Role, is reported and blocks export as required, but the check cites `E05 §5.8` (order of document parts). The rows pin `E05 §5.5.7`, which is the sign-off requirement. Only the clause tag is wrong.
+- `X01-rule/table-empty-header-*` pass. The rows pin no standard clause (implemented rule); the subject tags the message `E05 §5.5`. This is recorded as a note.
+- The other 15 rules pass in both paths: each trigger input produces the message and the pinned clause, and each paired control produces neither. The fixture's own baseline missing-Source issue was ignored, as the input recipe states.
+
+The issue is not fixed. Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.

@@ -1,0 +1,97 @@
+{
+ "chapter-h1#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "summary-position#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "table-portrait#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "table-landscape#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "table-empty-header#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "figure-count#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "figure-alt#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "figure-missing#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "figure-remote#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "figure-format#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "figure-uri#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "figure-svg#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "figure-svg#2": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "footnote#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "xref-missing#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "xref-duplicate#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "xref-reserved#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "signoff#1": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ },
+ "signoff#2": {
+  "engine": true,
+  "panel": true,
+  "controlClean": true
+ }
+}
