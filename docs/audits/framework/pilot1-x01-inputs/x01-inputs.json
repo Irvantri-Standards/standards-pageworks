@@ -1,0 +1,148 @@
+{
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "browserSetup": "browser-runtime-inputs",
+  "observationNote": "The draft observations are what the draft probes saw on the approved subject's build; they are not results.",
+  "rows": {
+    "X01-rule/cover-fit-title-engine": {
+      "fixtureIds": [
+        "x01-inputs"
+      ],
+      "kind": "tsx",
+      "setup": "Call addCoverOverflowIssues with a result holding a cover form section and fit {titlesOverflow:true,panelOverlap:false}; control fit {titlesOverflow:false,panelOverlap:false}. See probe-engine.ts.",
+      "expect": "Violating input adds one cov-title issue tagged E01 §5.5.5 on the cover section; control and a null fit add none (draft observation: 1 / 0 / 0)."
+    },
+    "X01-rule/cover-fit-panel-engine": {
+      "fixtureIds": [
+        "x01-inputs"
+      ],
+      "kind": "tsx",
+      "setup": "Call addCoverOverflowIssues with fit {titlesOverflow:false,panelOverlap:true}; control with both false.",
+      "expect": "Violating input adds one cov-owner issue tagged E01 §5.5.5 on the cover section; control adds none (draft observation: 1 / 0)."
+    },
+    "X01-rule/page-overflow-engine": {
+      "fixtureIds": [
+        "x01-inputs"
+      ],
+      "kind": "tsx",
+      "setup": "Call addPageOverflowIssues with two pages of chapter ch1 (page 2 overflow:true, slice prose startLine 3); control with neither page overflowing.",
+      "expect": "Violating input adds one issue tagged E01 §5.2 on ch1 with lineIdx 3 naming page 2; control adds none (draft observation: 1 / 0)."
+    },
+    "X01-rule/cover-fit-title-panel": {
+      "fixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#export-checks-box",
+        "theme": "light"
+      },
+      "setup": "Seed the Workspace library (and workspace assets) with the Approved Document bundle plus the stated change, light theme, in a fresh 1440×900 profile before the first navigation; open /#doc/pilot1-approved-document and the Export tab. The change is applied to the bundle JSON (probe-x01.cjs), not typed. Violating: cover title 'WWWWWWWWWW ' ×10 as the title and ×18 as the subtitle (within the 120/200 field limits). Control: the original title and an empty subtitle.",
+      "expect": "The Export checks list names the Cover with the title-box clipping message and print is blocked; the control reads all checks pass and print is eligible (draft observation)."
+    },
+    "X01-rule/cover-fit-panel-panel": {
+      "fixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#export-checks-box",
+        "theme": "light"
+      },
+      "setup": "Seed the Workspace library (and workspace assets) with the Approved Document bundle plus the stated change, light theme, in a fresh 1440×900 profile before the first navigation; open /#doc/pilot1-approved-document and the Export tab. The change is applied to the bundle JSON (probe-x01.cjs), not typed. Violating: the same long title and subtitle plus a 539-character Owner and Approver (injected beyond the 60-character field limit; no in-limit value overlapped in the draft run). Control: the original cover.",
+      "expect": "The Export checks list names the Cover with the metadata-panel overlap message; the draft run also lists the two length checks and the title-box check for the same input; the control passes. Overlap cannot be isolated from those checks with in-limit values."
+    },
+    "X01-rule/page-overflow-panel": {
+      "fixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#export-checks-box",
+        "theme": "light"
+      },
+      "setup": "Seed the Workspace library (and workspace assets) with the Approved Document bundle plus the stated change, light theme, in a fresh 1440×900 profile before the first navigation; open /#doc/pilot1-approved-document and the Export tab. The change is applied to the bundle JSON (probe-x01.cjs), not typed. Violating: append a 90-line fenced code block to chapter 1. Control: the original chapter 1.",
+      "expect": "The Export checks list names Ch. 1 with the page-overflow message (draft observation: Page 6) and print is blocked; the control passes."
+    },
+    "X01-rule/document-gate": {
+      "fixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#btn-print-digital-pdf",
+        "theme": "light"
+      },
+      "setup": "Seed the Workspace library (and workspace assets) with the Approved Document bundle plus the stated change, light theme, in a fresh 1440×900 profile before the first navigation; open /#doc/pilot1-approved-document and the Export tab. The change is applied to the bundle JSON (probe-x01.cjs), not typed. Append '# Injected chapter heading' to chapter 2 and make chapter 1 the active section. Check All sections, then Section only (the Cover), then All sections again, then use Fix on the issue.",
+      "expect": "In All sections print is blocked by the Ch. 2 issue; in Section only the issue is outside scope and print is eligible; back in All sections it is blocked; after Fix it is eligible (draft observation)."
+    },
+    "X01-rule/deck-gate": {
+      "fixtureIds": [
+        "x01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#btn-print-deck-pdf",
+        "theme": "light"
+      },
+      "setup": "Seed the Approved Deck bundle with slide 1 title set to empty, light theme, 1440×900; open /#deck/pilot1-approved-deck and the Export tab. Control: the original deck, then the title restored.",
+      "expect": "Print is disabled and the checks name Slide 1 as missing a headline; with the title restored print is eligible (draft observation)."
+    },
+    "X01-rule/table-source-quick-fix": {
+      "fixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#export-checks-box button:has-text(\"Fix\")",
+        "theme": "light"
+      },
+      "setup": "Seed the Workspace library (and workspace assets) with the Approved Document bundle plus the stated change, light theme, in a fresh 1440×900 profile before the first navigation; open /#doc/pilot1-approved-document and the Export tab. The change is applied to the bundle JSON (probe-x01.cjs), not typed. Append a captioned table (Table: Synthetic register {#tbl-synth}, 2×2) with no Source line to chapter 1. Press Fix on the issue.",
+      "expect": "Only chapter 1 changes (10 → 12 lines: a blank line and 'Source: Internal register.'), and the missing-Source issue clears (draft observation)."
+    },
+    "X01-rule/chapter-h1-quick-fix": {
+      "fixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#export-checks-box button:has-text(\"Fix\")",
+        "theme": "light"
+      },
+      "setup": "Seed the Workspace library (and workspace assets) with the Approved Document bundle plus the stated change, light theme, in a fresh 1440×900 profile before the first navigation; open /#doc/pilot1-approved-document and the Export tab. The change is applied to the bundle JSON (probe-x01.cjs), not typed. Append '# Injected chapter heading' to chapter 2. Press Fix on the issue.",
+      "expect": "Only chapter 2 changes (same line count, the heading becomes ##), and the chapter-start issue clears (draft observation)."
+    },
+    "X01-rule/figure-svg-quick-fix": {
+      "fixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "locator": "#export-checks-box button:has-text(\"Fix\")",
+        "theme": "light"
+      },
+      "setup": "Seed the Workspace library (and workspace assets) with the Approved Document bundle plus the stated change, light theme, in a fresh 1440×900 profile before the first navigation; open /#doc/pilot1-approved-document and the Export tab. The change is applied to the bundle JSON (probe-x01.cjs), not typed. Add workspace asset dirty-diagram.svg (the pinned round-trip SVG with a <script> element inserted) and reference it from chapter 1 as a captioned figure. Press Fix on the issue.",
+      "expect": "The workspace asset is rewritten, the chapter body is unchanged, and the Diagram SVG issue clears (draft observation)."
+    },
+    "X01-rule/press-raster": {
+      "fixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "figures",
+        "browser-runtime-inputs"
+      ],
+      "context": {
+        "theme": "light"
+      },
+      "setup": "Seed the Workspace library (and workspace assets) with the Approved Document bundle plus the stated change, light theme, in a fresh 1440×900 profile before the first navigation; open /#doc/pilot1-approved-document and the Export tab. The change is applied to the bundle JSON (probe-x01.cjs), not typed. Variants: clean bundle; chapter 1 with a 1×1 PNG workspace asset as a captioned figure; chapter 1 with the pinned valid SVG instead.",
+      "expect": "Clean: Press and Digital eligible. With the PNG: Press shows Blocked while Digital stays eligible. With the valid SVG: both eligible (draft observation)."
+    }
+  }
+}

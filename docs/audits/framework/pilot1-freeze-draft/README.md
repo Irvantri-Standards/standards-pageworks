@@ -52,6 +52,10 @@ focus rows and the row-action keyboard row), reducing it to 13.
 The [handoff note](HANDOFF.md) records the batch method, the helper scripts and the remaining families.
 The [freeze checklist](FREEZE-CHECKLIST.md) lists what the Owner must supply before a freeze.
 
+The [X01 inputs](../pilot1-x01-inputs/x01-inputs.json) bind 12 rows (cover-fit and page-overflow engine and panel rows, the Document and Deck
+print gates, three Preflight quick fixes and the Press raster guard) using the pinned Approved Document and Deck; 1 row remains
+unbound (`C04-offline/cache-update`, which needs a candidate build).
+
 The effective criterion and fixture pins for `exportFiles.test.ts` and `preflight.test.ts`
 now point to the approved subject. The readiness record preserves the historical line crosswalk.
 For all 107 assertions, the mapped line and its full test callback match the historical bytes.
