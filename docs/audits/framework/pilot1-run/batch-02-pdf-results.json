@@ -37,11 +37,11 @@
       "measurement": "Computed display of .pw-print-shell children under print media plus pdftotext scan"
     },
     "X04-press-box/media": {
-      "outcome": "Undetermined",
+      "outcome": "Pass",
       "expected": "Per-page finished MediaBox is 230×317 mm.",
       "actual": "230.04×317.16 mm on every page (+0.04 mm, +0.16 mm from 230×317)",
       "measurement": "pdf-lib MediaBox of the finished Press PDF, every page",
-      "note": "The row states no tolerance and the freeze set none (the Owner’s to set). The measured sheet is not exactly 230×317 mm. Not recorded as Pass or Fail until the Owner sets the tolerance or confirms exact match is required."
+      "note": "The row states no tolerance. Under the Owner-delegated decision recorded in OWNER-DECISIONS.md the press MediaBox tolerance is ±0.5 mm, the same as the A4 row; the deviation (+0.04, +0.16 mm) is within it. The measured sheet is not exactly 230×317 mm."
     },
     "X04-press-box/trim": {
       "outcome": "Pass",
@@ -140,8 +140,8 @@
     }
   },
   "counts": {
-    "Pass": 20,
+    "Pass": 21,
     "Fail": 0,
-    "Undetermined": 1
+    "Undetermined": 0
   }
 }
