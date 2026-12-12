@@ -1,0 +1,134 @@
+{
+  "probe": "pilot1-s07-inputs/probe-s07.cjs",
+  "probeOutputSha256": "8b2aab5b9b43a8570eacd60464a15b1ebf2646f35a8c5abf983416e9fd234bf5",
+  "rows": {
+    "S07-primitives/workspace-confirm-cancel": {
+      "outcome": "Pass",
+      "expected": "Cancel keeps all rows",
+      "actual": "dialog opened with focus on Cancel; rows count 6 → 6",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-primitives/workspace-confirm-confirm": {
+      "outcome": "Pass",
+      "expected": "Only the targeted rows is removed",
+      "actual": "dialog opened with focus on Cancel; rows count 6 → 5; removed ['T4 Synthetic Folio 2']",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-primitives/document-confirm-cancel": {
+      "outcome": "Pass",
+      "expected": "Cancel keeps all chapters",
+      "actual": "dialog opened with focus on Cancel; chapters count 3 → 3",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-primitives/document-confirm-confirm": {
+      "outcome": "Pass",
+      "expected": "Only the targeted chapters is removed",
+      "actual": "dialog opened with focus on Cancel; chapters count 3 → 2",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-primitives/deck-confirm-cancel": {
+      "outcome": "Pass",
+      "expected": "Cancel keeps all slides",
+      "actual": "dialog opened with focus on Cancel; slides count 3 → 3",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-primitives/deck-confirm-confirm": {
+      "outcome": "Pass",
+      "expected": "Only the targeted slides is removed",
+      "actual": "dialog opened with focus on Cancel; slides count 3 → 2",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-primitives/document-search-empty": {
+      "outcome": "Pass",
+      "expected": "Text 'No matching actions, folios, clauses, or figures.' is shown and focus stays on #omnisearch-input",
+      "actual": "text shown: 'No matching actions, folios, clauses, or figures.'; focus omnisearch-input",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-primitives/document-search-select": {
+      "outcome": "Pass",
+      "expected": "The selected result opens and is reached by keyboard; focus then rests at the top of the editor",
+      "actual": "result reached with 6 Tab presses, opened 'Onboarding Workflow'; focus afterwards on 'Skip to writing surface'",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back",
+      "note": "Focus rests at the top of the editor rather than on the result; the row allows the implemented interaction and this is recorded as observed."
+    },
+    "S07-primitives/document-search-dismiss": {
+      "outcome": "Pass",
+      "expected": "The search dismisses back to the preceding panel (implemented interaction)",
+      "actual": "focus moved from omnisearch-input to 'Skip to writing surface'; input still visible: True",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back",
+      "note": "Escape moves focus into the editor while the search input stays visible in the sidebar; this matches the interaction the row describes and is recorded as observed."
+    },
+    "S07-primitives/deck-search-empty": {
+      "outcome": "Pass",
+      "expected": "Text 'No matching actions, folios, clauses, or figures.' is shown and focus stays on #omnisearch-input",
+      "actual": "text shown: 'No matching actions, folios, clauses, or figures.'; focus omnisearch-input",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-primitives/deck-search-select": {
+      "outcome": "Pass",
+      "expected": "The selected result opens and is reached by keyboard; focus then rests at the top of the editor",
+      "actual": "result reached with 5 Tab presses, opened 'Second Takeaways'; focus afterwards on 'Pageworks\n⌘K\nDeck proper'",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back",
+      "note": "Focus rests at the top of the editor rather than on the result; the row allows the implemented interaction and this is recorded as observed."
+    },
+    "S07-primitives/deck-search-dismiss": {
+      "outcome": "Pass",
+      "expected": "The search dismisses back to the preceding panel (implemented interaction)",
+      "actual": "focus moved from omnisearch-input to 'Pageworks\n⌘K\nDeck proper'; input still visible: True",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back",
+      "note": "Escape moves focus into the editor while the search input stays visible in the sidebar; this matches the interaction the row describes and is recorded as observed."
+    },
+    "S03-row-actions/keyboard": {
+      "outcome": "Pass",
+      "expected": "Menu items Open in editor, Duplicate, Export as JSON, Delete; Escape closes it; selection unchanged; focus stays on the Actions button",
+      "actual": "items ['Open in editor', 'Duplicate', 'Export as JSON', 'Delete']; items after Escape 0; selected 1 → 1; focus Actions for T4 Synthetic Folio 1",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-focus/workspace-row-action": {
+      "outcome": "Pass",
+      "expected": "Solid 2 px outline, 1 px offset, opaque colour (dark theme, 390×844)",
+      "actual": "Actions for T4 Synthetic Folio 1: 2px solid, offset 1px, colour rgb(102, 178, 255), opaque True",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-focus/workspace-new": {
+      "outcome": "Pass",
+      "expected": "Solid 2 px outline, 1 px offset, opaque colour (dark theme, 390×844)",
+      "actual": "btn-new-document-top: 2px solid, offset 1px, colour oklab(0.746839 -0.0454112 -0.127362), opaque True",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-focus/document-search": {
+      "outcome": "Pass",
+      "expected": "Solid 2 px outline, 1 px offset, opaque colour (dark theme, 390×844)",
+      "actual": "omnisearch-input: 2px solid, offset 1px, colour rgb(248, 250, 252), opaque True",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-focus/deck-preview": {
+      "outcome": "Pass",
+      "expected": "Solid 2 px outline, 1 px offset, opaque colour (dark theme, 390×844)",
+      "actual": "btn-compact-preview: 2px solid, offset 1px, colour rgb(226, 232, 240), opaque True",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-focus/deck-status": {
+      "outcome": "Pass",
+      "expected": "Solid 2 px outline, 1 px offset, opaque colour (dark theme, 390×844)",
+      "actual": "Deck status: 2px solid, offset 1px, colour rgb(248, 250, 252), opaque True",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-focus/workspace-confirm": {
+      "outcome": "Pass",
+      "expected": "Solid 2 px outline, 1 px offset, opaque colour (dark theme, 390×844)",
+      "actual": "Delete document: 2px solid, offset 1px, colour rgb(102, 178, 255), opaque True",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    },
+    "S07-focus/document-inspect": {
+      "outcome": "Pass",
+      "expected": "Solid 2 px outline, 1 px offset, opaque colour on each of four stops inside the dialog (dark theme, 390×844)",
+      "actual": "Ch. 1: 2px solid, offset 1px, colour rgb(102, 178, 255), opaque True; btn-asset-inspect-preset: 2px solid, offset 1px, colour rgb(248, 250, 252), opaque True; Copy Markdown: 2px solid, offset 1px, colour rgb(102, 178, 255), opaque True; Rename: 2px solid, offset 1px, colour rgb(102, 178, 255), opaque True",
+      "measurement": "Keyboard interaction in Chromium; DOM, focus and computed style read back"
+    }
+  },
+  "counts": {
+    "Pass": 20,
+    "Fail": 0
+  }
+}

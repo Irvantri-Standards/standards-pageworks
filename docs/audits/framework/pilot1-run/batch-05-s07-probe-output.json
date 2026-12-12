@@ -1,0 +1,225 @@
+{
+ "workspace-confirm-cancel": {
+  "dialog": {
+   "open": true,
+   "focus": "Cancel",
+   "buttons": [
+    "Close dialog",
+    "Cancel",
+    "Delete document"
+   ]
+  },
+  "rowsBefore": 6,
+  "rowsAfter": 6,
+  "removed": []
+ },
+ "workspace-confirm-confirm": {
+  "dialog": {
+   "open": true,
+   "focus": "Cancel",
+   "buttons": [
+    "Close dialog",
+    "Cancel",
+    "Delete document"
+   ]
+  },
+  "rowsBefore": 6,
+  "rowsAfter": 5,
+  "removed": [
+   "T4 Synthetic Folio 2"
+  ]
+ },
+ "document-confirm-cancel": {
+  "dialog": {
+   "open": true,
+   "focus": "Cancel",
+   "buttons": [
+    "Close dialog",
+    "Cancel",
+    "Delete chapter"
+   ]
+  },
+  "actionsBefore": 3,
+  "actionsAfter": 3
+ },
+ "document-confirm-confirm": {
+  "dialog": {
+   "open": true,
+   "focus": "Cancel",
+   "buttons": [
+    "Close dialog",
+    "Cancel",
+    "Delete chapter"
+   ]
+  },
+  "actionsBefore": 3,
+  "actionsAfter": 2
+ },
+ "deck-confirm-cancel": {
+  "dialog": {
+   "open": true,
+   "focus": "Cancel",
+   "buttons": [
+    "Close dialog",
+    "Cancel",
+    "Delete slide"
+   ]
+  },
+  "actionsBefore": 3,
+  "actionsAfter": 3
+ },
+ "deck-confirm-confirm": {
+  "dialog": {
+   "open": true,
+   "focus": "Cancel",
+   "buttons": [
+    "Close dialog",
+    "Cancel",
+    "Delete slide"
+   ]
+  },
+  "actionsBefore": 3,
+  "actionsAfter": 2
+ },
+ "document-search-empty": {
+  "focus": "omnisearch-input",
+  "noResult": "No matching actions, folios, clauses, or figures."
+ },
+ "document-search-select": {
+  "tabsToResult": 6,
+  "picked": "Ch 2\nOnboarding Workflow",
+  "afterFocus": "Skip to writing surface\n",
+  "activeTitle": "Onboarding Workflow"
+ },
+ "document-search-dismiss": {
+  "before": "omnisearch-input",
+  "afterFocus": "Skip to writing surface\n",
+  "inputVisible": true
+ },
+ "deck-search-empty": {
+  "focus": "omnisearch-input",
+  "noResult": "No matching actions, folios, clauses, or figures."
+ },
+ "deck-search-select": {
+  "tabsToResult": 5,
+  "picked": "Slide 3\nSecond Takeaways",
+  "afterFocus": "Pageworks\n⌘K\nDeck proper",
+  "activeTitle": "Second Takeaways"
+ },
+ "deck-search-dismiss": {
+  "before": "omnisearch-input",
+  "afterFocus": "Pageworks\n⌘K\nDeck proper",
+  "inputVisible": true
+ },
+ "S03-row-actions-keyboard": {
+  "trigger": "Actions for T4 Synthetic Folio 1",
+  "menuItemsAfterEnter": [
+   "Open in editor",
+   "Duplicate",
+   "Export as JSON",
+   "Delete"
+  ],
+  "menuItemsAfterEscape": 0,
+  "selectedBefore": 1,
+  "selectedAfter": 1,
+  "focusAfter": "Actions for T4 Synthetic Folio 1"
+ },
+ "focus-workspace-row-action": {
+  "tabs": 1,
+  "inDialog": false,
+  "el": "Actions for T4 Synthetic Folio 1",
+  "outlineWidth": "2px",
+  "outlineStyle": "solid",
+  "outlineOffset": "1px",
+  "outlineColor": "rgb(102, 178, 255)",
+  "opaque": true
+ },
+ "focus-workspace-new": {
+  "tabs": 4,
+  "inDialog": false,
+  "el": "btn-new-document-top",
+  "outlineWidth": "2px",
+  "outlineStyle": "solid",
+  "outlineOffset": "1px",
+  "outlineColor": "oklab(0.746839 -0.0454112 -0.127362)",
+  "opaque": true
+ },
+ "focus-document-search": {
+  "tabs": 8,
+  "inDialog": false,
+  "el": "omnisearch-input",
+  "outlineWidth": "2px",
+  "outlineStyle": "solid",
+  "outlineOffset": "1px",
+  "outlineColor": "rgb(248, 250, 252)",
+  "opaque": true
+ },
+ "focus-deck-preview": {
+  "tabs": 4,
+  "inDialog": false,
+  "el": "btn-compact-preview",
+  "outlineWidth": "2px",
+  "outlineStyle": "solid",
+  "outlineOffset": "1px",
+  "outlineColor": "rgb(226, 232, 240)",
+  "opaque": true
+ },
+ "focus-document-inspect": [
+  {
+   "inDialog": true,
+   "el": "Ch. 1",
+   "outlineWidth": "2px",
+   "outlineStyle": "solid",
+   "outlineOffset": "1px",
+   "outlineColor": "rgb(102, 178, 255)",
+   "opaque": true
+  },
+  {
+   "inDialog": true,
+   "el": "btn-asset-inspect-preset",
+   "outlineWidth": "2px",
+   "outlineStyle": "solid",
+   "outlineOffset": "1px",
+   "outlineColor": "rgb(248, 250, 252)",
+   "opaque": true
+  },
+  {
+   "inDialog": true,
+   "el": "Copy Markdown",
+   "outlineWidth": "2px",
+   "outlineStyle": "solid",
+   "outlineOffset": "1px",
+   "outlineColor": "rgb(102, 178, 255)",
+   "opaque": true
+  },
+  {
+   "inDialog": true,
+   "el": "Rename",
+   "outlineWidth": "2px",
+   "outlineStyle": "solid",
+   "outlineOffset": "1px",
+   "outlineColor": "rgb(102, 178, 255)",
+   "opaque": true
+  }
+ ],
+ "focus-deck-status": {
+  "tabs": 3,
+  "inDialog": false,
+  "el": "Deck status",
+  "outlineWidth": "2px",
+  "outlineStyle": "solid",
+  "outlineOffset": "1px",
+  "outlineColor": "rgb(248, 250, 252)",
+  "opaque": true
+ },
+ "focus-workspace-confirm": {
+  "tabs": 1,
+  "inDialog": true,
+  "el": "Delete document",
+  "outlineWidth": "2px",
+  "outlineStyle": "solid",
+  "outlineOffset": "1px",
+  "outlineColor": "rgb(102, 178, 255)",
+  "opaque": true
+ }
+}
