@@ -964,6 +964,12 @@
       "state": "definition-only",
       "description": "Pilot 1 X01 preflight rule, gate, quick-fix and press-raster row inputs: the recipe in x01-inputs.json plus draft probes.",
       "pinRequired": "Verify the file bytes against the fixture pin before freeze."
+    },
+    {
+      "id": "cache-update-inputs",
+      "state": "definition-only",
+      "description": "Pilot 1 C04 cache-update row input: the recipe in cache-update-inputs.json describing the candidate build, plus the draft candidate script and probe.",
+      "pinRequired": "Verify the file bytes against the fixture pin before freeze."
     }
   ],
   "inventory": [
@@ -21306,6 +21312,7 @@
       },
       "method": "Execute the named contract or inspect the pinned source and record the asserted result.",
       "fixtureIds": [
+        "cache-update-inputs",
         "storage"
       ],
       "contextKind": "technical",

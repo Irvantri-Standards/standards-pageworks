@@ -53,8 +53,9 @@ The [handoff note](HANDOFF.md) records the batch method, the helper scripts and 
 The [freeze checklist](FREEZE-CHECKLIST.md) lists what the Owner must supply before a freeze.
 
 The [X01 inputs](../pilot1-x01-inputs/x01-inputs.json) bind 12 rows (cover-fit and page-overflow engine and panel rows, the Document and Deck
-print gates, three Preflight quick fixes and the Press raster guard) using the pinned Approved Document and Deck; 1 row remains
-unbound (`C04-offline/cache-update`, which needs a candidate build).
+print gates, three Preflight quick fixes and the Press raster guard) using the pinned Approved Document and Deck.
+The [cache-update input](../pilot1-cache-update-inputs/cache-update-inputs.json) binds the last row (`C04-offline/cache-update`) and records the
+candidate build, reducing the unbound count to 0.
 
 The effective criterion and fixture pins for `exportFiles.test.ts` and `preflight.test.ts`
 now point to the approved subject. The readiness record preserves the historical line crosswalk.
