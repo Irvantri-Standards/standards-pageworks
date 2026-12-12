@@ -2,9 +2,9 @@
  "_status": "DRAFT: unsigned, not a Ledger edit, not schema-valid. Fields marked OWNER-SET are Owner or verifier acts (evidence receipts: integrity, access, retention, sanitization; executor identity; timestamps; fixture and build references; dispositions).",
  "runId": "PAGEWORKS-PILOT1-200",
  "counts": {
-  "rows": 247,
-  "Pass": 242,
-  "Fail": 5
+  "rows": 257,
+  "Pass": 250,
+  "Fail": 7
  },
  "evidenceFiles": {
   "01": [
@@ -219,6 +219,20 @@
     "title": "batch-14-cover-engine-results.json",
     "sha256": "76c7e9039c9580406716143d3334b9bd3c614d703f8053cb4dc5960d7f9b8867",
     "repoFile": "batch-14-cover-engine-results.json"
+   }
+  ],
+  "15": [
+   {
+    "driveObjectId": "1EuzV_J6PDAIi4LqVgpJ0ZRYBD1hU3PIX",
+    "title": "batch-15-fixture-rules-probe-output.json",
+    "sha256": "833e4d0f7a9ce5344504223fb37845936d03fdfc9710cb6200261e0fd420c4cc",
+    "repoFile": "batch-15-fixture-rules-probe-output.json"
+   },
+   {
+    "driveObjectId": "1vHBp3fr-4bd4wyOMENU6yv-0AqWYHEdE",
+    "title": "batch-15-fixture-rules-results.json",
+    "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
+    "repoFile": "batch-15-fixture-rules-results.json"
    }
   ]
  },
@@ -3651,7 +3665,7 @@
      "PW-INSP-20261207-F03"
     ],
     "issueRefs": [
-     "https://github.com/Irvantri-Standards/standards-pageworks/issues/229"
+     "Irvantri-Standards/standards-pageworks#229"
     ]
    },
    "dispositionProposal": "OWNER-SET"
@@ -3700,7 +3714,7 @@
      "PW-INSP-20261207-O03"
     ],
     "issueRefs": [
-     "https://github.com/Irvantri-Standards/standards-pageworks/issues/230"
+     "Irvantri-Standards/standards-pageworks#230"
     ]
    },
    "dispositionProposal": "OWNER-SET"
@@ -5549,7 +5563,7 @@
      "PW-INSP-20261207-S07"
     ],
     "issueRefs": [
-     "https://github.com/Irvantri-Standards/standards-pageworks/issues/248"
+     "Irvantri-Standards/standards-pageworks#248"
     ]
    },
    "dispositionProposal": "OWNER-SET"
@@ -7866,7 +7880,7 @@
      "PW-INSP-20261207-X01-SIGNOFF"
     ],
     "issueRefs": [
-     "https://github.com/Irvantri-Standards/standards-pageworks/issues/255"
+     "Irvantri-Standards/standards-pageworks#255"
     ]
    },
    "dispositionProposal": "OWNER-SET"
@@ -7915,7 +7929,7 @@
      "PW-INSP-20261207-X01-SIGNOFF"
     ],
     "issueRefs": [
-     "https://github.com/Irvantri-Standards/standards-pageworks/issues/255"
+     "Irvantri-Standards/standards-pageworks#255"
     ]
    },
    "dispositionProposal": "OWNER-SET"
@@ -10759,7 +10773,7 @@
    "attemptId": "X01-rule/title-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -10804,7 +10818,7 @@
    "attemptId": "X01-rule/identifier-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -10849,7 +10863,7 @@
    "attemptId": "X01-rule/version-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -10894,7 +10908,7 @@
    "attemptId": "X01-rule/category-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -10939,7 +10953,7 @@
    "attemptId": "X01-rule/issue-date-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -10984,7 +10998,7 @@
    "attemptId": "X01-rule/review-date-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11029,7 +11043,7 @@
    "attemptId": "X01-rule/review-order-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11074,7 +11088,7 @@
    "attemptId": "X01-rule/classification-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11119,7 +11133,7 @@
    "attemptId": "X01-rule/owner-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11164,7 +11178,7 @@
    "attemptId": "X01-rule/approver-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11209,7 +11223,7 @@
    "attemptId": "X01-rule/length-title-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11254,7 +11268,7 @@
    "attemptId": "X01-rule/length-subtitle-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11299,7 +11313,7 @@
    "attemptId": "X01-rule/length-id-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11344,7 +11358,7 @@
    "attemptId": "X01-rule/length-version-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11389,7 +11403,7 @@
    "attemptId": "X01-rule/length-category-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11434,7 +11448,7 @@
    "attemptId": "X01-rule/length-date-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11479,7 +11493,7 @@
    "attemptId": "X01-rule/length-next-review-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11524,7 +11538,7 @@
    "attemptId": "X01-rule/length-owner-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11569,7 +11583,7 @@
    "attemptId": "X01-rule/length-approver-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11614,7 +11628,7 @@
    "attemptId": "X01-rule/length-classification-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11659,7 +11673,7 @@
    "attemptId": "X01-rule/length-waiver-id-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11704,7 +11718,7 @@
    "attemptId": "X01-rule/length-waiver-expiry-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11749,7 +11763,7 @@
    "attemptId": "X01-rule/waiver-id-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11794,7 +11808,7 @@
    "attemptId": "X01-rule/waiver-date-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11839,7 +11853,7 @@
    "attemptId": "X01-rule/waiver-expired-engine#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:24:44+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -11870,6 +11884,464 @@
       "title": "batch-14-cover-engine-results.json",
       "sha256": "76c7e9039c9580406716143d3334b9bd3c614d703f8053cb4dc5960d7f9b8867",
       "repoFile": "batch-14-cover-engine-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "X01-rule/status-engine": {
+   "attemptId": "X01-rule/status-engine#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Violating input adds the matching clause/message at the affected field, section or slide; paired control omits that issue",
+    "actual": "trigger adds 1 line(s) with 'must be one of: Planned' (['cover:C02 §5.4.1|Status \"Synthetic unknown status\" must be one of: Planned, Draft, In Review, Approved, Sync Required, Deprecated.']); control adds 0; clause shown C02 §5.4.1, row pins none (implemented rule)",
+    "measurement": "Engine runDocumentPreflight through tsx on the approved subject source; trigger and control fixture drafts from the freeze package swapped into the round-trip Document",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 15 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1EuzV_J6PDAIi4LqVgpJ0ZRYBD1hU3PIX",
+      "title": "batch-15-fixture-rules-probe-output.json",
+      "sha256": "833e4d0f7a9ce5344504223fb37845936d03fdfc9710cb6200261e0fd420c4cc",
+      "repoFile": "batch-15-fixture-rules-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1vHBp3fr-4bd4wyOMENU6yv-0AqWYHEdE",
+      "title": "batch-15-fixture-rules-results.json",
+      "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
+      "repoFile": "batch-15-fixture-rules-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "X01-rule/status-panel": {
+   "attemptId": "X01-rule/status-panel#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Live check identifies the affected section or slide and clears when the condition is repaired",
+    "actual": "trigger panel shows the message: True; control shows it: False",
+    "measurement": "Live Preflight panel in Chromium on the approved subject build; same fixtures, trigger and control",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 15 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1EuzV_J6PDAIi4LqVgpJ0ZRYBD1hU3PIX",
+      "title": "batch-15-fixture-rules-probe-output.json",
+      "sha256": "833e4d0f7a9ce5344504223fb37845936d03fdfc9710cb6200261e0fd420c4cc",
+      "repoFile": "batch-15-fixture-rules-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1vHBp3fr-4bd4wyOMENU6yv-0AqWYHEdE",
+      "title": "batch-15-fixture-rules-results.json",
+      "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
+      "repoFile": "batch-15-fixture-rules-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "X01-rule/approved-version-engine": {
+   "attemptId": "X01-rule/approved-version-engine#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Violating input adds the matching clause/message at the affected field, section or slide; paired control omits that issue",
+    "actual": "trigger adds 1 line(s) with 'Approved status requires a v1.0.0+ release version' (['cover:C02 §5.4.1|Approved status requires a v1.0.0+ release version (current: v0.2.0).']); control adds 0; clause shown C02 §5.4.1, row pins none (implemented rule)",
+    "measurement": "Engine runDocumentPreflight through tsx on the approved subject source; trigger and control fixture drafts from the freeze package swapped into the round-trip Document",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 15 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1EuzV_J6PDAIi4LqVgpJ0ZRYBD1hU3PIX",
+      "title": "batch-15-fixture-rules-probe-output.json",
+      "sha256": "833e4d0f7a9ce5344504223fb37845936d03fdfc9710cb6200261e0fd420c4cc",
+      "repoFile": "batch-15-fixture-rules-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1vHBp3fr-4bd4wyOMENU6yv-0AqWYHEdE",
+      "title": "batch-15-fixture-rules-results.json",
+      "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
+      "repoFile": "batch-15-fixture-rules-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "X01-rule/approved-version-panel": {
+   "attemptId": "X01-rule/approved-version-panel#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Live check identifies the affected section or slide and clears when the condition is repaired",
+    "actual": "trigger panel shows the message: True; control shows it: False",
+    "measurement": "Live Preflight panel in Chromium on the approved subject build; same fixtures, trigger and control",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 15 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1EuzV_J6PDAIi4LqVgpJ0ZRYBD1hU3PIX",
+      "title": "batch-15-fixture-rules-probe-output.json",
+      "sha256": "833e4d0f7a9ce5344504223fb37845936d03fdfc9710cb6200261e0fd420c4cc",
+      "repoFile": "batch-15-fixture-rules-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1vHBp3fr-4bd4wyOMENU6yv-0AqWYHEdE",
+      "title": "batch-15-fixture-rules-results.json",
+      "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
+      "repoFile": "batch-15-fixture-rules-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "X01-rule/empty-chapter-engine": {
+   "attemptId": "X01-rule/empty-chapter-engine#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Violating input adds the matching clause/message at the affected field, section or slide; paired control omits that issue",
+    "actual": "trigger adds 1 line(s) with 'Write the text of at least one chapter before export.' (['cover:E01 §5.1.3|Write the text of at least one chapter before export.']); control adds 0; clause shown E01 §5.1.3, row pins none (implemented rule)",
+    "measurement": "Engine runDocumentPreflight through tsx on the approved subject source; trigger and control fixture drafts from the freeze package swapped into the round-trip Document",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 15 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1EuzV_J6PDAIi4LqVgpJ0ZRYBD1hU3PIX",
+      "title": "batch-15-fixture-rules-probe-output.json",
+      "sha256": "833e4d0f7a9ce5344504223fb37845936d03fdfc9710cb6200261e0fd420c4cc",
+      "repoFile": "batch-15-fixture-rules-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1vHBp3fr-4bd4wyOMENU6yv-0AqWYHEdE",
+      "title": "batch-15-fixture-rules-results.json",
+      "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
+      "repoFile": "batch-15-fixture-rules-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "X01-rule/empty-chapter-panel": {
+   "attemptId": "X01-rule/empty-chapter-panel#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Live check identifies the affected section or slide and clears when the condition is repaired",
+    "actual": "trigger panel shows the message: True; control shows it: False",
+    "measurement": "Live Preflight panel in Chromium on the approved subject build; same fixtures, trigger and control",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 15 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1EuzV_J6PDAIi4LqVgpJ0ZRYBD1hU3PIX",
+      "title": "batch-15-fixture-rules-probe-output.json",
+      "sha256": "833e4d0f7a9ce5344504223fb37845936d03fdfc9710cb6200261e0fd420c4cc",
+      "repoFile": "batch-15-fixture-rules-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1vHBp3fr-4bd4wyOMENU6yv-0AqWYHEdE",
+      "title": "batch-15-fixture-rules-results.json",
+      "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
+      "repoFile": "batch-15-fixture-rules-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "X01-rule/table-source-engine": {
+   "attemptId": "X01-rule/table-source-engine#1",
+   "kind": "execution",
+   "outcome": "Fail",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Violating input adds the matching clause/message at the affected field, section or slide; paired control omits that issue",
+    "actual": "trigger adds 1 line(s) with 'is missing a Source: line' (['ch1:E05 §5.5|Table 1 is missing a Source: line underneath.']); control adds 0; clause shown E05 §5.5, row pins E05 §5.4.6; the shown clause E05 §5.5 is not the pinned clause E05 §5.4.6",
+    "measurement": "Engine runDocumentPreflight through tsx on the approved subject source; trigger and control fixture drafts from the freeze package swapped into the round-trip Document",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 15 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1EuzV_J6PDAIi4LqVgpJ0ZRYBD1hU3PIX",
+      "title": "batch-15-fixture-rules-probe-output.json",
+      "sha256": "833e4d0f7a9ce5344504223fb37845936d03fdfc9710cb6200261e0fd420c4cc",
+      "repoFile": "batch-15-fixture-rules-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1vHBp3fr-4bd4wyOMENU6yv-0AqWYHEdE",
+      "title": "batch-15-fixture-rules-results.json",
+      "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
+      "repoFile": "batch-15-fixture-rules-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [
+     "PW-INSP-20261207-X01-TABLE"
+    ],
+    "issueRefs": [
+     "https://github.com/Irvantri-Standards/standards-pageworks/issues/275"
+    ]
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "X01-rule/table-source-panel": {
+   "attemptId": "X01-rule/table-source-panel#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Live check identifies the affected section or slide and clears when the condition is repaired",
+    "actual": "trigger panel shows the message: True; control shows it: False; the panel names the affected section Ch. 1 and the control clears it: True; the panel does not display the clause tag for this check (engine tag is checked in the engine row)",
+    "measurement": "Live Preflight panel in Chromium on the approved subject build; same fixtures, trigger and control",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 15 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1EuzV_J6PDAIi4LqVgpJ0ZRYBD1hU3PIX",
+      "title": "batch-15-fixture-rules-probe-output.json",
+      "sha256": "833e4d0f7a9ce5344504223fb37845936d03fdfc9710cb6200261e0fd420c4cc",
+      "repoFile": "batch-15-fixture-rules-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1vHBp3fr-4bd4wyOMENU6yv-0AqWYHEdE",
+      "title": "batch-15-fixture-rules-results.json",
+      "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
+      "repoFile": "batch-15-fixture-rules-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "X01-rule/table-empty-cell-engine": {
+   "attemptId": "X01-rule/table-empty-cell-engine#1",
+   "kind": "execution",
+   "outcome": "Fail",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Violating input adds the matching clause/message at the affected field, section or slide; paired control omits that issue",
+    "actual": "trigger adds 1 line(s) with 'is blank (use' (['ch1:E05 §5.5|Table 1 row 1, column 2 is blank (use \"—\" if not applicable).']); control adds 0; clause shown E05 §5.5, row pins E05 §5.4.5; the shown clause E05 §5.5 is not the pinned clause E05 §5.4.5",
+    "measurement": "Engine runDocumentPreflight through tsx on the approved subject source; trigger and control fixture drafts from the freeze package swapped into the round-trip Document",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 15 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1EuzV_J6PDAIi4LqVgpJ0ZRYBD1hU3PIX",
+      "title": "batch-15-fixture-rules-probe-output.json",
+      "sha256": "833e4d0f7a9ce5344504223fb37845936d03fdfc9710cb6200261e0fd420c4cc",
+      "repoFile": "batch-15-fixture-rules-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1vHBp3fr-4bd4wyOMENU6yv-0AqWYHEdE",
+      "title": "batch-15-fixture-rules-results.json",
+      "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
+      "repoFile": "batch-15-fixture-rules-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [
+     "PW-INSP-20261207-X01-TABLE"
+    ],
+    "issueRefs": [
+     "https://github.com/Irvantri-Standards/standards-pageworks/issues/275"
+    ]
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "X01-rule/table-empty-cell-panel": {
+   "attemptId": "X01-rule/table-empty-cell-panel#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Live check identifies the affected section or slide and clears when the condition is repaired",
+    "actual": "trigger panel shows the message: True; control shows it: False; the panel names the affected section Ch. 1 and the control clears it: True; the panel does not display the clause tag for this check (engine tag is checked in the engine row)",
+    "measurement": "Live Preflight panel in Chromium on the approved subject build; same fixtures, trigger and control",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 15 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1EuzV_J6PDAIi4LqVgpJ0ZRYBD1hU3PIX",
+      "title": "batch-15-fixture-rules-probe-output.json",
+      "sha256": "833e4d0f7a9ce5344504223fb37845936d03fdfc9710cb6200261e0fd420c4cc",
+      "repoFile": "batch-15-fixture-rules-probe-output.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1vHBp3fr-4bd4wyOMENU6yv-0AqWYHEdE",
+      "title": "batch-15-fixture-rules-results.json",
+      "sha256": "4acf77f64cb83b12c7616e02526748aace074dcec92303df6ff3660a4a6cf304",
+      "repoFile": "batch-15-fixture-rules-results.json",
       "classification": "OWNER-SET",
       "sanitization": "OWNER-SET",
       "retention": "OWNER-SET"

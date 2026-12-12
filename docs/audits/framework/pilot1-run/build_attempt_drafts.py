@@ -9,7 +9,7 @@ EV={'01':['batch-01-x02-export-probe-output.json'],'02':['batch-02-pdf-probe-out
  '04':['batch-04-r01-probe-output.json'],'05':['batch-05-s07-probe-output.json'],'06':['batch-06-select-probe-output.json'],
  '07':['batch-07-x01-engine-output.json','batch-07-x01-browser-output.json'],'08':['batch-08-body-probe-output.json'],'09':['batch-09-deck-probe-output.json'],
  '10':['batch-10-structure-probe-output.json'],'11':['batch-11-technical-probe-output.json'],'12':['batch-12-cover-fields-probe-output.json','batch-12-cover-boundary-probe-output.json'],
- '13':['batch-13-cache-update-probe-output.json'],'14':['batch-14-cover-engine-probe-output.json']}
+ '13':['batch-13-cache-update-probe-output.json'],'14':['batch-14-cover-engine-probe-output.json'],'15':['batch-15-fixture-rules-probe-output.json']}
 FIND={'R01-F03/gutter':('PW-INSP-20261207-F03',229),'R01-O03/skip':('PW-INSP-20261207-O03',230),'S07-primitives/deck-status-select':('PW-INSP-20261207-S07',248),
  'X01-rule/signoff-engine':('PW-INSP-20261207-X01-SIGNOFF',255),'X01-rule/signoff-panel':('PW-INSP-20261207-X01-SIGNOFF',255)}
 L={r['id'][:-2]:r for r in json.load(open('../pilot1-freeze-package/frozen/ledger-frozen.json'))['rows']}
@@ -32,6 +32,8 @@ for f in sorted(glob.glob('batch-*-results.json')):
            'findingIds':[],'issueRefs':[]},'dispositionProposal':OWN}
         if rid in FIND:
             fi,n=FIND[rid]; a['result']['findingIds']=[fi]; a['result']['issueRefs']=[f'https://github.com/Irvantri-Standards/standards-pageworks/issues/{n}']
+        if r.get('findingIds'):
+            a['result']['findingIds']=r['findingIds']; a['result']['issueRefs']=r['issueRefs']
         rows[rid]=a
 out={'_status':'DRAFT: unsigned, not a Ledger edit, not schema-valid. Fields marked OWNER-SET are Owner or verifier acts (evidence receipts: integrity, access, retention, sanitization; executor identity; timestamps; fixture and build references; dispositions).',
  'runId':'PAGEWORKS-PILOT1-200','counts':{'rows':len(rows),'Pass':sum(a['outcome']=='Pass' for a in rows.values()),'Fail':sum(a['outcome']=='Fail' for a in rows.values())},
