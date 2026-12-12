@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { canonicalPlatforms, checkBody, isAutomation } from './pr-body-check.mjs';
+import {
+  canonicalPlatforms, checkBody, COMBINED_RETIRED_FROM, isAutomation, policyFor, SURFACE_NAMES,
+} from './pr-body-check.mjs';
 
-const PLATFORMS = ['Claude (Code / Web)', 'Codex', 'Codex (Multica)', 'ChatGPT (Codex / Work / Web)'];
+const PLATFORMS = ['Claude (Code / Web)', 'Codex', 'Codex (Multica)', 'ChatGPT (Codex / Work / Web)', ...SURFACE_NAMES];
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GOOD = `Platform: Claude (Code / Web)
 
 ## Self-re-review (ADR 0027)
@@ -63,4 +68,106 @@ test('the required form and other platforms pass; the cutoff exempts earlier PRs
     assert.deepEqual(checkBody(GOOD.replace('Claude (Code / Web)', ok), PLATFORMS), []);
   }
   assert.deepEqual(checkBody(GOOD.replace('Claude (Code / Web)', 'Codex'), PLATFORMS, false), []);
+});
+
+// --- Surface transition (issue #241, ADR 0031; mirrors standards-design REC-A04-051) ---
+const STATUS = '\nSelf-re-review: checked.\nDone: x\nNot done and why: none\nNext: review\n';
+const surface = (fields) => checkBody(fields + STATUS, PLATFORMS, true, true);
+
+test('surface names and field forms pass after the cutoff', () => {
+  const forms = ['Platform: %', '- **Platform:** %', '**Platform**: %', '> Platform: %', '* _Platform:_ %', '  platform: %',
+    'Platform: % (Sonnet 5.5)'];
+  for (const name of [...SURFACE_NAMES, 'Claude (Code / Web)', 'human author']) {
+    for (const form of forms) assert.deepEqual(surface(form.replace('%', name)), [], `${form} ${name}`);
+  }
+});
+
+test('retired labels are rejected after the cutoff, with or without context', () => {
+  for (const name of ['Codex', 'Codex (Multica)', 'Codex (custom)', 'ChatGPT (Codex / Work / Web)',
+    'ChatGPT (Codex / Work / Web) (Web)', 'ChatGPT (Codex / Work / Web) (ChatGPT (Web))']) {
+    const problems = surface(`Platform: ${name}`);
+    assert.equal(problems.length, 1, name);
+    assert.match(problems[0], /retired/, name);
+  }
+});
+
+test('duplicate, empty, missing and malformed fields fail after the cutoff', () => {
+  for (const fields of ['Platform: ChatGPT (Web)\nPlatform: ChatGPT (Web)', 'Platform: Codex\nPlatform: ChatGPT (Web)',
+    'Platform: unknown\nPlatform: ChatGPT (Web)', 'Platform: \nPlatform: ChatGPT (Web)', 'Platform: ', '',
+    'Platform ChatGPT (Web)', 'Platform: ChatGPT', 'Platform: ChatGPT (Web) suffix', 'Platform: ChatGPT (Web) (',
+    'Platform: ChatGPT (Web) ()', 'Platform: ChatGPT(Web)', 'Platform: <exact canonical Platform table name>']) {
+    assert.ok(surface(fields).length > 0, JSON.stringify(fields));
+  }
+});
+
+test('comments and code fences are not fields after the cutoff', () => {
+  const ok = 'Platform: ChatGPT (Web)';
+  for (const hidden of ['<!-- Platform: Codex -->', '<!--\nPlatform: ChatGPT (Web)\n-->', '```\nPlatform: Codex\n```',
+    '~~~text\nPlatform: ChatGPT (Web)\n~~~']) assert.deepEqual(surface(`${hidden}\n${ok}`), [], hidden);
+  assert.ok(surface('<!-- Platform: ChatGPT (Web) -->').length > 0);
+});
+
+test('Status and self-re-review are still required after the cutoff', () => {
+  assert.equal(checkBody('Platform: ChatGPT (Web)\n', PLATFORMS, true, true).length, 4);
+  assert.ok(checkBody('Platform: ChatGPT (Web)\n', PLATFORMS, true, true).every((m) => !m.startsWith('Platform')));
+});
+
+test('historical policy is unchanged before the cutoff', () => {
+  const body = (v) => GOOD.replace('Claude (Code / Web)', v);
+  assert.deepEqual(checkBody(body('Codex'), PLATFORMS, false, false), []);
+  assert.ok(checkBody(body('Codex'), PLATFORMS, true, false).length > 0);
+  assert.deepEqual(checkBody(body('ChatGPT (Codex / Work / Web)'), PLATFORMS, true, false), []);
+  assert.deepEqual(checkBody(body('ChatGPT (Web)'), PLATFORMS, true, false), []);
+  assert.deepEqual(checkBody('Platform: Claude (Code / Web)\nPlatform: unknown\n' + STATUS, PLATFORMS, true, false), []);
+});
+
+test('policyFor applies the Codex cutoff and the surface cutoff independently', () => {
+  assert.equal(COMBINED_RETIRED_FROM, '2026-12-19');
+  assert.deepEqual(policyFor('2026-12-10'), [false, false]);
+  assert.deepEqual(policyFor('2026-12-11'), [true, false]);
+  assert.deepEqual(policyFor('2026-12-18'), [true, false]);
+  assert.deepEqual(policyFor('2026-12-19'), [true, true]);
+  assert.deepEqual(policyFor('9999'), [true, true]);
+  assert.deepEqual(policyFor('2099-01-01', null), [true, false]);
+});
+
+function run(args, env = {}) {
+  return spawnSync(process.execPath, [join(ROOT, 'scripts/pr-body-check.mjs'), ...args],
+    { encoding: 'utf8', env: { ...process.env, ...env } }).status;
+}
+
+test('event and --body-file entry points apply the policy of the creation date', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pbc-'));
+  const event = (created_at, platform, type = 'User') => {
+    const path = join(dir, 'event.json');
+    writeFileSync(path, JSON.stringify({ pull_request: { user: { login: 'x', type }, body: `Platform: ${platform}${STATUS}`, created_at } }));
+    return run([], { GITHUB_EVENT_PATH: path });
+  };
+  assert.equal(event('2026-12-10T23:59:59Z', 'Codex'), 0);
+  assert.equal(event('2026-12-11T00:00:00Z', 'Codex'), 1);
+  assert.equal(event('2026-12-18T23:59:59Z', 'ChatGPT (Codex / Work / Web)'), 0);
+  assert.equal(event('2026-12-19T00:00:00Z', 'ChatGPT (Codex / Work / Web)'), 1);
+  assert.equal(event('2026-12-19T00:00:00Z', 'ChatGPT (Web)'), 0);
+  assert.equal(event('2026-12-19T00:00:00Z', 'unknown', 'Bot'), 0);
+  const file = join(dir, 'body.md');
+  writeFileSync(file, `Platform: ChatGPT (Codex / Work / Web)${STATUS}`);
+  assert.equal(run(['--body-file', file, '--as-of', '2026-12-18']), 0);
+  assert.equal(run(['--body-file', file, '--as-of', '2026-12-19']), 1);
+  assert.equal(run(['--body-file', file, '--as-of', '20261219']), 2);
+});
+
+test('AGENTS.md registers the surfaces, marks the combined name historical and states the cutoffs', () => {
+  const agents = readFileSync(join(ROOT, 'AGENTS.md'), 'utf8');
+  const rows = new Map(agents.split('\n').filter((l) => l.startsWith('| ')).map((l) => [l.split('|')[1].trim(), l]));
+  for (const name of SURFACE_NAMES) {
+    assert.ok(rows.has(name), name);
+    assert.ok(!rows.get(name).includes('Historical only'), name);
+  }
+  assert.ok(rows.get('ChatGPT (Codex / Work / Web)').includes('Historical only'));
+  for (const name of ['ChatGPT (Codex)', 'ChatGPT (Work)']) {
+    assert.ok(rows.get(name).includes('No Capability Code verified'), name);
+    assert.ok(!/`(PATCH|EXEC|GH|WEB|PREVIEW)`/.test(rows.get(name).split('|')[3].split('—')[0]), name);
+  }
+  assert.ok(agents.includes(COMBINED_RETIRED_FROM));
+  assert.ok(agents.includes('2026-12-11'));
 });

@@ -36,3 +36,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0028](0028-page-foot-footnote-placement.md) | Page-foot footnote placement by reference, not source position | Accepted |
 | [0029](0029-adopt-g01-v23-agent-response-form.md) | Adopt G01 v2.3.0 and the Agent Response form | Accepted |
 | [0030](0030-pilot1-freeze-roles-follow-self-re-review.md) | Pilot 1 freeze roles follow the self-re-review default | Accepted |
+| [0031](0031-adopt-chatgpt-surface-registrations.md) | Adopt separate ChatGPT surface registrations and the attribution transition | Accepted |
