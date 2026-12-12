@@ -1,0 +1,46 @@
+{
+  "factsVersion": "0.2.0-pilot",
+  "decision": "freeze",
+  "runId": "PAGEWORKS-PILOT1-200",
+  "scopeRevision": 1,
+  "revision": 1,
+  "actorId": "haryirfantri",
+  "role": "approver",
+  "decidedAt": "2026-12-12T01:06:05+00:00",
+  "subjectRef": {
+    "kind": "git-commit",
+    "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+    "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf"
+  },
+  "planRef": {
+    "kind": "artifact",
+    "namespace": "standards-pageworks/pilot1",
+    "revision": "draft-r1",
+    "objectId": "plan-draft.md",
+    "sha256": "d3cc10ac7390b4a3627d4f98b4c2df51e05c967285d0080aae0a764861badb2b"
+  },
+  "schemaRef": {
+    "kind": "git-file",
+    "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+    "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "path": "docs/audits/framework/ledger.schema.json",
+    "sha256": "192139a8128d24fa2e4e5fddf428eb84a75f198f4b6cac6ee3e06fa309558c45"
+  },
+  "definitionRef": {
+    "kind": "artifact",
+    "namespace": "standards-pageworks/pilot1",
+    "revision": "draft-r1",
+    "objectId": "catalog.json",
+    "sha256": "2891544bba4fa6fb8d35582f2157c77118e81c4923f78860c3ff45d0b29d982d"
+  },
+  "scopeDigest": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf",
+  "targetType": "freeze-v1",
+  "targetDigest": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf",
+  "coveredIds": [
+    "PAGEWORKS-PILOT1-200"
+  ],
+  "evidenceRefs": [],
+  "statement": "Repository Owner, Claude working session 2026-12-12 (recorded at the time above): \"approve freeze at 8cef6dd0 and adopt 08f0c729\". Scope digest 8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf. Earlier assertion as bootstrap process owner-bootstrap-process recorded in the role records. Decision under ADR 0030; the Owner is Approver."
+}
