@@ -1,0 +1,49 @@
+{
+  "probe": "npm run check:static equivalent (node scripts/check-static.mjs --check-dist) and node scripts/e2e/verify-pageworks.mjs",
+  "probeOutputSha256": {
+    "checkStatic": "d3c0b417092a625c1dd113d0b9e8943b062f70af7502fd8fa21b9217e9c3de43",
+    "e2e": "f7e858aa7ba58dd1d82ba147a48347669d5f40a163dc32256dce9ca25206d440"
+  },
+  "rows": {
+    "R02-T1": {
+      "outcome": "Pass",
+      "expected": "Zero unresolved spacing utility tokens; actual executed output.",
+      "actual": "line: T1 spacing tokens        : OK (10 tokens); gate verdict PASS",
+      "measurement": "scripts/check-static.mjs --check-dist run in the approved subject checkout on Node 22.24.0; captured output"
+    },
+    "R02-T2": {
+      "outcome": "Pass",
+      "expected": "Observed off-grid count no greater than frozen shrinking baseline; underlying deviations remain findings.",
+      "actual": "observed 272 off-grid uses, frozen baseline 272; the underlying deviations remain findings (PW-INSP-20261207-F14)",
+      "measurement": "scripts/check-static.mjs --check-dist run in the approved subject checkout on Node 22.24.0; captured output"
+    },
+    "R02-T3": {
+      "outcome": "Pass",
+      "expected": "Actual pairs and per-pair floor comply with frozen ratchet; existing failing pair not a normative Pass.",
+      "actual": "78 pairs checked, gate OK. The gate also reported: '[info] T3/theme-contrast: failing pairs shrank from 2 to 1; tighten scripts/baselines/theme-contrast.json.'. One failing pair remains within its per-pair floor; that is gate compliance with the ratchet, not normative colour conformance (PW-INSP-20261207-F09)",
+      "measurement": "scripts/check-static.mjs --check-dist run in the approved subject checkout on Node 22.24.0; captured output"
+    },
+    "R02-T6": {
+      "outcome": "Pass",
+      "expected": "Zero hard-fail retired UI terms and observed extended nomenclature no greater than frozen shrinking baseline.",
+      "actual": "hard-fail retired UI terms 0; extended nomenclature observed 18, frozen baseline 18",
+      "measurement": "scripts/check-static.mjs --check-dist run in the approved subject checkout on Node 22.24.0; captured output"
+    },
+    "R02-T4": {
+      "outcome": "Pass",
+      "expected": "Execute populated F02 four groups × five widths with zero violations; existing editor reflow checks execute.",
+      "actual": "all 20 group x width checks present and passed: True; the F02 summary line passed; 10 editor and workspace reflow checks passed; run exit code 0",
+      "measurement": "scripts/e2e/verify-pageworks.mjs run in the approved subject checkout against its dist, Chromium 156.0.8078.79, Node 22.24.0, axe-core 4.14.1 (the version the workflow pins); captured output"
+    },
+    "R02-T5": {
+      "outcome": "Pass",
+      "expected": "Actual modal Tab/Shift+Tab containment and Escape restoration.",
+      "actual": "PASS [dialog] AssetInspectDialog traps Tab focus (7 stops) and restores trigger focus on Escape (T5)",
+      "measurement": "scripts/e2e/verify-pageworks.mjs run in the approved subject checkout against its dist, Chromium 156.0.8078.79, Node 22.24.0, axe-core 4.14.1 (the version the workflow pins); captured output"
+    }
+  },
+  "counts": {
+    "Pass": 6,
+    "Fail": 0
+  }
+}

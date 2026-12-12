@@ -2,8 +2,8 @@
  "_status": "DRAFT: unsigned, not a Ledger edit, not schema-valid. Fields marked OWNER-SET are Owner or verifier acts (evidence receipts: integrity, access, retention, sanitization; executor identity; timestamps; fixture and build references; dispositions).",
  "runId": "PAGEWORKS-PILOT1-200",
  "counts": {
-  "rows": 276,
-  "Pass": 266,
+  "rows": 282,
+  "Pass": 272,
   "Fail": 10
  },
  "evidenceFiles": {
@@ -253,6 +253,26 @@
     "title": "batch-16-storage-import-results.json",
     "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
     "repoFile": "batch-16-storage-import-results.json"
+   }
+  ],
+  "17": [
+   {
+    "driveObjectId": "1s7bZGgpZX75mhhRNuoFEgytVr_UT3JSy",
+    "title": "batch-17-check-static-output.txt",
+    "sha256": "d3c0b417092a625c1dd113d0b9e8943b062f70af7502fd8fa21b9217e9c3de43",
+    "repoFile": "batch-17-check-static-output.txt"
+   },
+   {
+    "driveObjectId": "1Jf8ibQcfSO_1Y1Pt9h09tlmFhbioaUUY",
+    "title": "batch-17-e2e-output.txt",
+    "sha256": "f7e858aa7ba58dd1d82ba147a48347669d5f40a163dc32256dce9ca25206d440",
+    "repoFile": "batch-17-e2e-output.txt"
+   },
+   {
+    "driveObjectId": "1p3dMnrhXyAG0hUj5rJEoJKq8y3o9-eDu",
+    "title": "batch-17-gates-results.json",
+    "sha256": "63db025906d7a8d6f7175f9a9a97974664e09c40cc75e0297365948c7640542e",
+    "repoFile": "batch-17-gates-results.json"
    }
   ]
  },
@@ -12376,7 +12396,7 @@
    "attemptId": "C02-import/html-host#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12430,7 +12450,7 @@
    "attemptId": "C02-import/json-round-trip#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12484,7 +12504,7 @@
    "attemptId": "C02-import/mixed-notice#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12538,7 +12558,7 @@
    "attemptId": "C02-import/markdown-body#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12592,7 +12612,7 @@
    "attemptId": "C01-storage/reload-document#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12646,7 +12666,7 @@
    "attemptId": "C01-storage/reload-deck#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12700,7 +12720,7 @@
    "attemptId": "C01-storage/quota-notice#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12754,7 +12774,7 @@
    "attemptId": "S01-skip/workspace-visible#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12808,7 +12828,7 @@
    "attemptId": "S01-skip/workspace-activate#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12862,7 +12882,7 @@
    "attemptId": "S01-skip/document-visible#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12916,7 +12936,7 @@
    "attemptId": "S01-skip/document-activate#1",
    "kind": "execution",
    "outcome": "Fail",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -12974,7 +12994,7 @@
    "attemptId": "S01-skip/deck-visible#1",
    "kind": "execution",
    "outcome": "Fail",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -13032,7 +13052,7 @@
    "attemptId": "S01-skip/deck-activate#1",
    "kind": "execution",
    "outcome": "Fail",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -13090,7 +13110,7 @@
    "attemptId": "S02-sticky/import-479#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -13144,7 +13164,7 @@
    "attemptId": "S02-sticky/import-480#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -13198,7 +13218,7 @@
    "attemptId": "C04-offline/register#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -13252,7 +13272,7 @@
    "attemptId": "C04-offline/reload#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -13306,7 +13326,7 @@
    "attemptId": "C04-offline/edit#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -13360,7 +13380,7 @@
    "attemptId": "C04-offline/reconnect#1",
    "kind": "execution",
    "outcome": "Pass",
-   "recordedAtCandidate": null,
+   "recordedAtCandidate": "2026-12-12T05:49:02+00:00",
    "execution": {
     "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
     "executorId": "OWNER-SET",
@@ -13400,6 +13420,330 @@
       "title": "batch-16-storage-import-results.json",
       "sha256": "ce0ba4cca1ba48c68b7bd6f89153f9fda329b7801ee6a23884ee8920e6e3f90d",
       "repoFile": "batch-16-storage-import-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "R02-T1": {
+   "attemptId": "R02-T1#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Zero unresolved spacing utility tokens; actual executed output.",
+    "actual": "line: T1 spacing tokens        : OK (10 tokens); gate verdict PASS",
+    "measurement": "scripts/check-static.mjs --check-dist run in the approved subject checkout on Node 22.24.0; captured output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 17 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1s7bZGgpZX75mhhRNuoFEgytVr_UT3JSy",
+      "title": "batch-17-check-static-output.txt",
+      "sha256": "d3c0b417092a625c1dd113d0b9e8943b062f70af7502fd8fa21b9217e9c3de43",
+      "repoFile": "batch-17-check-static-output.txt",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1Jf8ibQcfSO_1Y1Pt9h09tlmFhbioaUUY",
+      "title": "batch-17-e2e-output.txt",
+      "sha256": "f7e858aa7ba58dd1d82ba147a48347669d5f40a163dc32256dce9ca25206d440",
+      "repoFile": "batch-17-e2e-output.txt",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1p3dMnrhXyAG0hUj5rJEoJKq8y3o9-eDu",
+      "title": "batch-17-gates-results.json",
+      "sha256": "63db025906d7a8d6f7175f9a9a97974664e09c40cc75e0297365948c7640542e",
+      "repoFile": "batch-17-gates-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "R02-T2": {
+   "attemptId": "R02-T2#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Observed off-grid count no greater than frozen shrinking baseline; underlying deviations remain findings.",
+    "actual": "observed 272 off-grid uses, frozen baseline 272; the underlying deviations remain findings (PW-INSP-20261207-F14)",
+    "measurement": "scripts/check-static.mjs --check-dist run in the approved subject checkout on Node 22.24.0; captured output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 17 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1s7bZGgpZX75mhhRNuoFEgytVr_UT3JSy",
+      "title": "batch-17-check-static-output.txt",
+      "sha256": "d3c0b417092a625c1dd113d0b9e8943b062f70af7502fd8fa21b9217e9c3de43",
+      "repoFile": "batch-17-check-static-output.txt",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1Jf8ibQcfSO_1Y1Pt9h09tlmFhbioaUUY",
+      "title": "batch-17-e2e-output.txt",
+      "sha256": "f7e858aa7ba58dd1d82ba147a48347669d5f40a163dc32256dce9ca25206d440",
+      "repoFile": "batch-17-e2e-output.txt",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1p3dMnrhXyAG0hUj5rJEoJKq8y3o9-eDu",
+      "title": "batch-17-gates-results.json",
+      "sha256": "63db025906d7a8d6f7175f9a9a97974664e09c40cc75e0297365948c7640542e",
+      "repoFile": "batch-17-gates-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "R02-T3": {
+   "attemptId": "R02-T3#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Actual pairs and per-pair floor comply with frozen ratchet; existing failing pair not a normative Pass.",
+    "actual": "78 pairs checked, gate OK. The gate also reported: '[info] T3/theme-contrast: failing pairs shrank from 2 to 1; tighten scripts/baselines/theme-contrast.json.'. One failing pair remains within its per-pair floor; that is gate compliance with the ratchet, not normative colour conformance (PW-INSP-20261207-F09)",
+    "measurement": "scripts/check-static.mjs --check-dist run in the approved subject checkout on Node 22.24.0; captured output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 17 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1s7bZGgpZX75mhhRNuoFEgytVr_UT3JSy",
+      "title": "batch-17-check-static-output.txt",
+      "sha256": "d3c0b417092a625c1dd113d0b9e8943b062f70af7502fd8fa21b9217e9c3de43",
+      "repoFile": "batch-17-check-static-output.txt",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1Jf8ibQcfSO_1Y1Pt9h09tlmFhbioaUUY",
+      "title": "batch-17-e2e-output.txt",
+      "sha256": "f7e858aa7ba58dd1d82ba147a48347669d5f40a163dc32256dce9ca25206d440",
+      "repoFile": "batch-17-e2e-output.txt",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1p3dMnrhXyAG0hUj5rJEoJKq8y3o9-eDu",
+      "title": "batch-17-gates-results.json",
+      "sha256": "63db025906d7a8d6f7175f9a9a97974664e09c40cc75e0297365948c7640542e",
+      "repoFile": "batch-17-gates-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "R02-T6": {
+   "attemptId": "R02-T6#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Zero hard-fail retired UI terms and observed extended nomenclature no greater than frozen shrinking baseline.",
+    "actual": "hard-fail retired UI terms 0; extended nomenclature observed 18, frozen baseline 18",
+    "measurement": "scripts/check-static.mjs --check-dist run in the approved subject checkout on Node 22.24.0; captured output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 17 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1s7bZGgpZX75mhhRNuoFEgytVr_UT3JSy",
+      "title": "batch-17-check-static-output.txt",
+      "sha256": "d3c0b417092a625c1dd113d0b9e8943b062f70af7502fd8fa21b9217e9c3de43",
+      "repoFile": "batch-17-check-static-output.txt",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1Jf8ibQcfSO_1Y1Pt9h09tlmFhbioaUUY",
+      "title": "batch-17-e2e-output.txt",
+      "sha256": "f7e858aa7ba58dd1d82ba147a48347669d5f40a163dc32256dce9ca25206d440",
+      "repoFile": "batch-17-e2e-output.txt",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1p3dMnrhXyAG0hUj5rJEoJKq8y3o9-eDu",
+      "title": "batch-17-gates-results.json",
+      "sha256": "63db025906d7a8d6f7175f9a9a97974664e09c40cc75e0297365948c7640542e",
+      "repoFile": "batch-17-gates-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "R02-T4": {
+   "attemptId": "R02-T4#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Execute populated F02 four groups × five widths with zero violations; existing editor reflow checks execute.",
+    "actual": "all 20 group x width checks present and passed: True; the F02 summary line passed; 10 editor and workspace reflow checks passed; run exit code 0",
+    "measurement": "scripts/e2e/verify-pageworks.mjs run in the approved subject checkout against its dist, Chromium 156.0.8078.79, Node 22.24.0, axe-core 4.14.1 (the version the workflow pins); captured output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 17 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1s7bZGgpZX75mhhRNuoFEgytVr_UT3JSy",
+      "title": "batch-17-check-static-output.txt",
+      "sha256": "d3c0b417092a625c1dd113d0b9e8943b062f70af7502fd8fa21b9217e9c3de43",
+      "repoFile": "batch-17-check-static-output.txt",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1Jf8ibQcfSO_1Y1Pt9h09tlmFhbioaUUY",
+      "title": "batch-17-e2e-output.txt",
+      "sha256": "f7e858aa7ba58dd1d82ba147a48347669d5f40a163dc32256dce9ca25206d440",
+      "repoFile": "batch-17-e2e-output.txt",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1p3dMnrhXyAG0hUj5rJEoJKq8y3o9-eDu",
+      "title": "batch-17-gates-results.json",
+      "sha256": "63db025906d7a8d6f7175f9a9a97974664e09c40cc75e0297365948c7640542e",
+      "repoFile": "batch-17-gates-results.json",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     }
+    ],
+    "findingIds": [],
+    "issueRefs": []
+   },
+   "dispositionProposal": "OWNER-SET"
+  },
+  "R02-T5": {
+   "attemptId": "R02-T5#1",
+   "kind": "execution",
+   "outcome": "Pass",
+   "recordedAtCandidate": null,
+   "execution": {
+    "subjectRef": "git-commit 5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "executorId": "OWNER-SET",
+    "tool": "node + Playwright Chromium + tsx (draft probes)",
+    "toolVersion": "Node 22.24.0; Chromium 156.0.8078.79",
+    "timestamp": "OWNER-SET",
+    "fixturePins": "OWNER-SET",
+    "build": "OWNER-SET"
+   },
+   "result": {
+    "expected": "Actual modal Tab/Shift+Tab containment and Escape restoration.",
+    "actual": "PASS [dialog] AssetInspectDialog traps Tab focus (7 stops) and restores trigger focus on Escape (T5)",
+    "measurement": "scripts/e2e/verify-pageworks.mjs run in the approved subject checkout against its dist, Chromium 156.0.8078.79, Node 22.24.0, axe-core 4.14.1 (the version the workflow pins); captured output",
+    "grade": "Measured",
+    "reproduction": "See pilot1-run/README.md batch 17 and the named probe",
+    "evidence": [
+     {
+      "driveObjectId": "1s7bZGgpZX75mhhRNuoFEgytVr_UT3JSy",
+      "title": "batch-17-check-static-output.txt",
+      "sha256": "d3c0b417092a625c1dd113d0b9e8943b062f70af7502fd8fa21b9217e9c3de43",
+      "repoFile": "batch-17-check-static-output.txt",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1Jf8ibQcfSO_1Y1Pt9h09tlmFhbioaUUY",
+      "title": "batch-17-e2e-output.txt",
+      "sha256": "f7e858aa7ba58dd1d82ba147a48347669d5f40a163dc32256dce9ca25206d440",
+      "repoFile": "batch-17-e2e-output.txt",
+      "classification": "OWNER-SET",
+      "sanitization": "OWNER-SET",
+      "retention": "OWNER-SET"
+     },
+     {
+      "driveObjectId": "1p3dMnrhXyAG0hUj5rJEoJKq8y3o9-eDu",
+      "title": "batch-17-gates-results.json",
+      "sha256": "63db025906d7a8d6f7175f9a9a97974664e09c40cc75e0297365948c7640542e",
+      "repoFile": "batch-17-gates-results.json",
       "classification": "OWNER-SET",
       "sanitization": "OWNER-SET",
       "retention": "OWNER-SET"
