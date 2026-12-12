@@ -1,3 +1,4 @@
+import { activateSkipLink } from '../utils/skipLink';
 import { coverText } from '../utils/coverFields';
 import { listXrefTargets } from '../utils/snippets';
 import { getUntitledFolioTitle } from '../utils/nomenclature';
@@ -751,6 +752,7 @@ export function DocumentEditor({
 
       <a
         href="#writing-surface"
+        onClick={(e) => activateSkipLink(e, 'writing-surface')}
         className="sr-only focus:not-sr-only focus:fixed focus:top-space-2 focus:left-space-2 focus:z-50 focus:px-space-4 focus:py-space-2 focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm"
       >
         Skip to writing surface
@@ -873,7 +875,8 @@ export function DocumentEditor({
         {/* Center Writing Surface */}
         <main
           id="writing-surface"
-          className="flex-1 min-w-0 min-h-0 overflow-hidden px-space-4 sm:px-space-8 py-space-5 sm:py-space-6 flex flex-col bg-light-surface dark:bg-dark-canvas"
+          tabIndex={-1}
+          className="focus:outline-none flex-1 min-w-0 min-h-0 overflow-hidden px-space-4 sm:px-space-8 py-space-5 sm:py-space-6 flex flex-col bg-light-surface dark:bg-dark-canvas"
         >
           <div
             className={`w-full flex-1 min-h-0 writing-column flex flex-col gap-space-4 sm:gap-space-5 ${

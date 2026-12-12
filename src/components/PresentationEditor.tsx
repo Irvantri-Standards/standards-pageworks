@@ -15,6 +15,7 @@ import {
   countWordsInText,
   runPresentationPreflight,
 } from '../utils/preflight';
+import { activateSkipLink } from '../utils/skipLink';
 import { formatTimestamp, savePresentationItem } from '../utils/storage';
 import {
   computePreviewStageLayout,
@@ -545,6 +546,14 @@ export function PresentationEditor({
 
   return (
     <div className="pw-print-shell flex-1 min-h-0 overflow-hidden flex flex-col bg-light-canvas text-light-on-canvas dark:bg-dark-canvas dark:text-dark-on-canvas font-body transition-colors duration-state-change ease-state-change">
+
+      <a
+        href="#writing-surface"
+        onClick={(e) => activateSkipLink(e, 'writing-surface')}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-space-2 focus:left-space-2 focus:z-50 focus:px-space-4 focus:py-space-2 focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm"
+      >
+        Skip to writing surface
+      </a>
       <div
         className="irvantri-accent-bar h-0.5 w-full bg-brand-accent shrink-0"
         aria-hidden="true"
@@ -644,7 +653,8 @@ export function PresentationEditor({
         {/* Center Slide Authoring Surface */}
         <main
           id="writing-surface"
-          className="flex-1 min-w-0 min-h-0 overflow-y-auto px-space-4 sm:px-space-8 py-space-5 sm:py-space-6 flex flex-col gap-space-4 bg-light-surface dark:bg-dark-canvas"
+          tabIndex={-1}
+          className="focus:outline-none flex-1 min-w-0 min-h-0 overflow-y-auto px-space-4 sm:px-space-8 py-space-5 sm:py-space-6 flex flex-col gap-space-4 bg-light-surface dark:bg-dark-canvas"
         >
           {deckSettingsOpen && (
             <section
