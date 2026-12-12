@@ -1,0 +1,147 @@
+{
+  "probes": [
+    "pilot1-approved-document-inputs/probe-pdf.cjs",
+    "pilot1-approved-document-inputs/measure-crop.py"
+  ],
+  "probeOutputSha256": "88a394c3f81c90857dc50f27dd3c0bcb97300d88aba8d80027299fb682ed7de1",
+  "cropOutputSha256": "3d2b5e1a34c4b54c058946da18a35863af22be82c263f12591e40d31729c68c1",
+  "rows": {
+    "X02-digital/geometry": {
+      "outcome": "Pass",
+      "expected": "Every MediaBox is 210×297 mm within ±0.5 mm.",
+      "actual": "10 pages, all ['209.89x297.01'] mm",
+      "measurement": "pdf-lib MediaBox of the printed Digital PDF, every page"
+    },
+    "X02-digital/isolation": {
+      "outcome": "Pass",
+      "expected": "Only descendants of #print-export-root appear in print, and the root is a direct child of .pw-print-shell.",
+      "actual": "root is a direct child; siblings under print: ['irvantri-accent-bar:none:0', 'sr-only:none:0', 'flex-1:none:0', 'print-export-root:block:11225']; app control labels in PDF text: False",
+      "measurement": "Computed display of .pw-print-shell children under print media plus pdftotext scan for control labels"
+    },
+    "X03-deck/geometry": {
+      "outcome": "Pass",
+      "expected": "Each PDF page is 16:9, with one slide in deck order per page.",
+      "actual": "3 pages at ['254x142.83'] mm, ratios [1.778, 1.778, 1.778]",
+      "measurement": "pdf-lib MediaBox of every page; page count against the 3 slides"
+    },
+    "X03-deck/order": {
+      "outcome": "Pass",
+      "expected": "PDF extracted headlines match the full deck’s ordered slides.",
+      "actual": "all 3 slide headlines found in text order at offsets [139, 509, 802]",
+      "measurement": "pdftotext extraction searched for each slide headline in deck order"
+    },
+    "X03-deck/isolation": {
+      "outcome": "Pass",
+      "expected": "Only the deck print root appears in print, as a direct child of .pw-print-shell.",
+      "actual": "siblings under print: ['irvantri-accent-bar:none:0', 'flex-1:none:0', 'pw-flow-measurer:none:0', 'print-export-root:block:1620']; app control labels in PDF text: False",
+      "measurement": "Computed display of .pw-print-shell children under print media plus pdftotext scan"
+    },
+    "X04-press-box/media": {
+      "outcome": "Undetermined",
+      "expected": "Per-page finished MediaBox is 230×317 mm.",
+      "actual": "230.04×317.16 mm on every page (+0.04 mm, +0.16 mm from 230×317)",
+      "measurement": "pdf-lib MediaBox of the finished Press PDF, every page",
+      "note": "The row states no tolerance and the freeze set none (the Owner’s to set). The measured sheet is not exactly 230×317 mm. Not recorded as Pass or Fail until the Owner sets the tolerance or confirms exact match is required."
+    },
+    "X04-press-box/trim": {
+      "outcome": "Pass",
+      "expected": "Per-page finished TrimBox is 210×297 mm centered on the media.",
+      "actual": "TrimBox 210×297 mm at (10,10) on a 230.04×317.16 mm MediaBox; one distinct box set across all pages",
+      "measurement": "pdf-lib TrimBox against MediaBox, every page",
+      "note": "Centered within the media rounding: the margin is 10 mm left and bottom, with 10.04/10.16 mm right and top."
+    },
+    "X04-press-box/bleed": {
+      "outcome": "Pass",
+      "expected": "Per-page finished BleedBox extends 3 mm on each side of trim.",
+      "actual": "BleedBox 216×303 mm at (7,7); 3 mm outside TrimBox on each side",
+      "measurement": "pdf-lib BleedBox against TrimBox, every page"
+    },
+    "X04-press-box/crop": {
+      "outcome": "Pass",
+      "expected": "Crop marks locate trim at the specified offset in captured output.",
+      "actual": "All eight mark lines sit on the 10 mm trim lines: centre offsets from trim {'tl-v': 0.2, 'bl-v': 0.2, 'tr-v': 0.0, 'br-v': 0.0, 'tl-h': 0.2, 'tr-h': 0.2, 'bl-h': 0.05, 'br-h': 0.05} mm; raster 230.1×317.2 mm",
+      "measurement": "Page 1 of the finished Press PDF rasterised at 254 dpi (0.1 mm per pixel); line extents measured per corner",
+      "note": "Offsets are within 0.25 mm (line width 0.2 mm, pixel 0.1 mm). The row states no tolerance; the judgment is recorded here for the Owner."
+    },
+    "X04-finish/a4-metadata": {
+      "outcome": "Pass",
+      "expected": "Title, author, subject and keywords match the pinned fixture values.",
+      "actual": "title 'DOC-APPROVED-001 · Pilot 1 Approved Document', author 'Document Owner', subject 'Approved · v1.0.0 · Internal', keywords 'Irvantri Standards DOC-APPROVED-001 v1.0.0 Approved'",
+      "measurement": "pdf-lib getTitle/getAuthor/getSubject/getKeywords on the finished PDF",
+      "note": "pdf-lib stores keywords as one space-separated string, so the comparison ignores the comma separators in the fixture list."
+    },
+    "X04-finish/a4-language": {
+      "outcome": "Pass",
+      "expected": "Catalog /Lang matches the expected language.",
+      "actual": "/Lang en-US",
+      "measurement": "pdf-lib catalog /Lang"
+    },
+    "X04-finish/a4-outlines": {
+      "outcome": "Pass",
+      "expected": "Bookmarks match selected headings or slide titles and destinations.",
+      "actual": "10 bookmarks, titles and destination pages match in order: ('Cover', 1) … ('Back Page', 10)",
+      "measurement": "pdf-lib outline tree resolved to page numbers"
+    },
+    "X04-finish/a4-invalid": {
+      "outcome": "Pass",
+      "expected": "Malformed synthetic PDF produces an explicit failure and no download.",
+      "actual": "notice 'Could not read that PDF file. Please choose a PDF saved from the Print dialog.'; download started: False",
+      "measurement": "Attach malformed.pdf to the file chooser; observe notice and download event"
+    },
+    "X04-finish/press-metadata": {
+      "outcome": "Pass",
+      "expected": "Title, author, subject and keywords match the pinned fixture values.",
+      "actual": "title 'DOC-APPROVED-001 · Pilot 1 Approved Document', author 'Document Owner', subject 'Approved · v1.0.0 · Internal', keywords 'Irvantri Standards DOC-APPROVED-001 v1.0.0 Approved'",
+      "measurement": "pdf-lib getTitle/getAuthor/getSubject/getKeywords on the finished PDF",
+      "note": "pdf-lib stores keywords as one space-separated string, so the comparison ignores the comma separators in the fixture list."
+    },
+    "X04-finish/press-language": {
+      "outcome": "Pass",
+      "expected": "Catalog /Lang matches the expected language.",
+      "actual": "/Lang en-US",
+      "measurement": "pdf-lib catalog /Lang"
+    },
+    "X04-finish/press-outlines": {
+      "outcome": "Pass",
+      "expected": "Bookmarks match selected headings or slide titles and destinations.",
+      "actual": "10 bookmarks, titles and destination pages match in order: ('Cover', 1) … ('Back Page', 10)",
+      "measurement": "pdf-lib outline tree resolved to page numbers"
+    },
+    "X04-finish/press-invalid": {
+      "outcome": "Pass",
+      "expected": "Malformed synthetic PDF produces an explicit failure and no download.",
+      "actual": "notice 'Could not read that PDF file. Please choose a PDF saved from the Print dialog.'; download started: False",
+      "measurement": "Attach malformed.pdf to the file chooser; observe notice and download event"
+    },
+    "X04-finish/deck-metadata": {
+      "outcome": "Pass",
+      "expected": "Title, author, subject and keywords match the pinned fixture values.",
+      "actual": "title 'DCK-APPROVED-001 · Pilot 1 Approved Deck', author 'Synthetic owner', subject '16:9 Presentation · Approved · v1.0.0', keywords 'Irvantri Standards 16:9 Presentation DCK-APPROVED-001 v1.0.0'",
+      "measurement": "pdf-lib getTitle/getAuthor/getSubject/getKeywords on the finished PDF",
+      "note": "pdf-lib stores keywords as one space-separated string, so the comparison ignores the comma separators in the fixture list."
+    },
+    "X04-finish/deck-language": {
+      "outcome": "Pass",
+      "expected": "Catalog /Lang matches the expected language.",
+      "actual": "/Lang en-US",
+      "measurement": "pdf-lib catalog /Lang"
+    },
+    "X04-finish/deck-outlines": {
+      "outcome": "Pass",
+      "expected": "Bookmarks match selected headings or slide titles and destinations.",
+      "actual": "3 bookmarks, titles and destination pages match in order: ('Slide 1: Synthetic approved deck marker', 1) … ('Slide 3: Second Takeaways', 3)",
+      "measurement": "pdf-lib outline tree resolved to page numbers"
+    },
+    "X04-finish/deck-invalid": {
+      "outcome": "Pass",
+      "expected": "Malformed synthetic PDF produces an explicit failure and no download.",
+      "actual": "notice 'Could not read that PDF file. Please choose a PDF saved from the Print dialog.'; download started: False",
+      "measurement": "Attach malformed.pdf to the file chooser; observe notice and download event"
+    }
+  },
+  "counts": {
+    "Pass": 20,
+    "Fail": 0,
+    "Undetermined": 1
+  }
+}
