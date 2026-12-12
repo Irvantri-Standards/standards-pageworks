@@ -1,0 +1,160 @@
+{
+  "probe": "pilot1-select-inputs/probe-select.cjs",
+  "probeOutputSha256": "045f6932d50f19435ad62eb0b4460108ea76862d29bb89ad42ef1069afb8be12",
+  "rows": {
+    "S07-primitives/workspace-status-open": {
+      "outcome": "Pass",
+      "expected": "Focus the trigger and press Enter: aria-expanded true, a visible listbox and exactly one selected option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/workspace-status-select": {
+      "outcome": "Pass",
+      "expected": "Open, ArrowDown, Enter: the list closes and the trigger text changes to the committed option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/workspace-status-escape": {
+      "outcome": "Pass",
+      "expected": "Open, Escape: the list closes, the trigger text is unchanged and focus is on the trigger",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/workspace-format-open": {
+      "outcome": "Pass",
+      "expected": "Focus the trigger and press Enter: aria-expanded true, a visible listbox and exactly one selected option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/workspace-format-select": {
+      "outcome": "Pass",
+      "expected": "Open, ArrowDown, Enter: the list closes and the trigger text changes to the committed option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/workspace-format-escape": {
+      "outcome": "Pass",
+      "expected": "Open, Escape: the list closes, the trigger text is unchanged and focus is on the trigger",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/workspace-sort-open": {
+      "outcome": "Pass",
+      "expected": "Focus the trigger and press Enter: aria-expanded true, a visible listbox and exactly one selected option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/workspace-sort-select": {
+      "outcome": "Pass",
+      "expected": "Open, ArrowDown, Enter: the list closes and the trigger text changes to the committed option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/workspace-sort-escape": {
+      "outcome": "Pass",
+      "expected": "Open, Escape: the list closes, the trigger text is unchanged and focus is on the trigger",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/document-status-open": {
+      "outcome": "Pass",
+      "expected": "Focus the trigger and press Enter: aria-expanded true, a visible listbox and exactly one selected option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/document-status-select": {
+      "outcome": "Pass",
+      "expected": "Open, ArrowDown, Enter: the list closes and the trigger text changes to the committed option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/document-status-escape": {
+      "outcome": "Pass",
+      "expected": "Open, Escape: the list closes, the trigger text is unchanged and focus is on the trigger",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/document-contents-open": {
+      "outcome": "Pass",
+      "expected": "Focus the trigger and press Enter: aria-expanded true, a visible listbox and exactly one selected option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/document-contents-select": {
+      "outcome": "Pass",
+      "expected": "Open, ArrowDown, Enter: the list closes and the trigger text changes to the committed option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/document-contents-escape": {
+      "outcome": "Pass",
+      "expected": "Open, Escape: the list closes, the trigger text is unchanged and focus is on the trigger",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/document-export-open": {
+      "outcome": "Pass",
+      "expected": "Focus the trigger and press Enter: aria-expanded true, a visible listbox and exactly one selected option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/document-export-select": {
+      "outcome": "Pass",
+      "expected": "Open, ArrowDown, Enter: the list closes and the trigger text changes to the committed option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/document-export-escape": {
+      "outcome": "Pass",
+      "expected": "Open, Escape: the list closes, the trigger text is unchanged and focus is on the trigger",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/deck-status-open": {
+      "outcome": "Pass",
+      "expected": "Focus the trigger and press Enter: aria-expanded true, a visible listbox and exactly one selected option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/deck-status-select": {
+      "outcome": "Fail",
+      "expected": "Open, ArrowDown, Enter: the list closes and the trigger text changes to the committed option",
+      "actual": "1440×900: as expected; 390×844: not as expected; at 390×844 one ArrowDown then Enter closes the list without committing (the status stays Draft); a second ArrowDown, or a mouse click, commits. Reproduced on three consecutive runs.",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back",
+      "findingIds": [
+        "PW-INSP-20261207-S07"
+      ],
+      "issueRefs": [
+        "Irvantri-Standards/standards-pageworks#248"
+      ]
+    },
+    "S07-primitives/deck-status-escape": {
+      "outcome": "Pass",
+      "expected": "Open, Escape: the list closes, the trigger text is unchanged and focus is on the trigger",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/deck-layout-open": {
+      "outcome": "Pass",
+      "expected": "Focus the trigger and press Enter: aria-expanded true, a visible listbox and exactly one selected option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/deck-layout-select": {
+      "outcome": "Pass",
+      "expected": "Open, ArrowDown, Enter: the list closes and the trigger text changes to the committed option",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    },
+    "S07-primitives/deck-layout-escape": {
+      "outcome": "Pass",
+      "expected": "Open, Escape: the list closes, the trigger text is unchanged and focus is on the trigger",
+      "actual": "1440×900: as expected; 390×844: as expected",
+      "measurement": "Keyboard script in Chromium; aria-expanded, visible listbox, trigger text and active element read back"
+    }
+  },
+  "counts": {
+    "Pass": 23,
+    "Fail": 1
+  }
+}
