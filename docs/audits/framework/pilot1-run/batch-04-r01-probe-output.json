@@ -1,0 +1,220 @@
+{
+ "F02-sticky-tab": {
+  "320": {
+   "reached": true,
+   "tabs": 2,
+   "typed": "Folio 3",
+   "position": "sticky",
+   "rows": 1
+  },
+  "359": {
+   "reached": true,
+   "tabs": 2,
+   "typed": "Folio 3",
+   "position": "sticky",
+   "rows": 1
+  },
+  "360": {
+   "reached": true,
+   "tabs": 2,
+   "typed": "Folio 3",
+   "position": "sticky",
+   "rows": 1
+  },
+  "479": {
+   "reached": true,
+   "tabs": 2,
+   "typed": "Folio 3",
+   "position": "sticky",
+   "rows": 1
+  },
+  "480": {
+   "reached": true,
+   "tabs": 2,
+   "typed": "Folio 3",
+   "position": "sticky",
+   "rows": 1
+  }
+ },
+ "F05-deprecated": {
+  "options": 7,
+  "last": "Deprecated\n0",
+  "fullyVisible": true,
+  "triggerText": "Deprecated",
+  "focusOnTrigger": true
+ },
+ "F10-deck-labels": {
+  "Title": {
+   "for": "deck-meta-title",
+   "labelledControls": 1,
+   "controlId": "deck-meta-title",
+   "focusAfterLabelClick": "deck-meta-title"
+  },
+  "Identifier": {
+   "for": "deck-meta-code",
+   "labelledControls": 1,
+   "controlId": "deck-meta-code",
+   "focusAfterLabelClick": "deck-meta-code"
+  },
+  "Owner": {
+   "for": "deck-meta-owner",
+   "labelledControls": 1,
+   "controlId": "deck-meta-owner",
+   "focusAfterLabelClick": "deck-meta-owner"
+  },
+  "Version": {
+   "for": "deck-meta-version",
+   "labelledControls": 1,
+   "controlId": "deck-meta-version",
+   "focusAfterLabelClick": "deck-meta-version"
+  },
+  "Issue date": {
+   "for": "deck-meta-date",
+   "labelledControls": 1,
+   "controlId": "deck-meta-date",
+   "focusAfterLabelClick": "deck-meta-date"
+  },
+  "Footer attribution": {
+   "for": "slide-footer-note",
+   "labelledControls": 1,
+   "controlId": "slide-footer-note",
+   "focusAfterLabelClick": "slide-footer-note"
+  },
+  "Body": {
+   "for": "slide-body-input",
+   "labelledControls": 1,
+   "controlId": "slide-body-input",
+   "focusAfterLabelClick": "slide-body-input"
+  },
+  "Speaker notes": {
+   "for": "slide-speaker-notes",
+   "labelledControls": 1,
+   "controlId": "slide-speaker-notes",
+   "focusAfterLabelClick": "slide-speaker-notes"
+  }
+ },
+ "F10-rename-workspace": {
+  "afterEnter": {
+   "tag": "INPUT",
+   "id": "New figure name",
+   "outlineWidth": "2px",
+   "outlineStyle": "solid",
+   "outlineColor": "rgb(102, 178, 255)"
+  },
+  "tabsToEditor": 0,
+  "editor": {
+   "tag": "INPUT",
+   "id": "New figure name",
+   "outlineWidth": "2px",
+   "outlineStyle": "solid",
+   "outlineColor": "rgb(102, 178, 255)"
+  }
+ },
+ "F10-rename-document": {
+  "menuItems": [
+   "Insert at cursor",
+   "Inspect",
+   "Copy Markdown",
+   "Rename",
+   "Replace figure",
+   "Apply normative vector preset",
+   "Download figure",
+   "Delete"
+  ],
+  "afterEnter": {
+   "tag": "INPUT",
+   "id": "New figure name",
+   "outlineWidth": "2px",
+   "outlineStyle": "solid",
+   "outlineColor": "rgb(102, 178, 255)"
+  },
+  "tabsToEditor": 0,
+  "editor": {
+   "tag": "INPUT",
+   "id": "New figure name",
+   "outlineWidth": "2px",
+   "outlineStyle": "solid",
+   "outlineColor": "rgb(102, 178, 255)"
+  }
+ },
+ "F03-gutter": {
+  "320": {
+   "present": true,
+   "ok": false,
+   "rect": [
+    -12,
+    435,
+    24,
+    24
+   ],
+   "clippingAncestors": 5,
+   "expandedAfterEnter": "true",
+   "menuVisible": 1
+  },
+  "390": {
+   "present": true,
+   "ok": false,
+   "rect": [
+    -12,
+    336,
+    24,
+    24
+   ],
+   "clippingAncestors": 5,
+   "expandedAfterEnter": "true",
+   "menuVisible": 1
+  },
+  "639": {
+   "present": true,
+   "ok": false,
+   "rect": [
+    -12,
+    288,
+    24,
+    24
+   ],
+   "clippingAncestors": 5,
+   "expandedAfterEnter": "true",
+   "menuVisible": 1
+  },
+  "640": {
+   "present": true,
+   "ok": true,
+   "rect": [
+    4,
+    296,
+    24,
+    24
+   ],
+   "clippingAncestors": 5,
+   "expandedAfterEnter": "true",
+   "menuVisible": 1
+  }
+ },
+ "O03-skip-document": {
+  "firstStops": [
+   "Skip to writing surface|#writing-surface",
+   "outline-resizer|",
+   "Pageworks|"
+  ],
+  "skipLinkFirst": true,
+  "focusAfterEnter": "BODY"
+ },
+ "O07-shortcut-document": {
+  "active": "omnisearch-input",
+  "dialogs": 0
+ },
+ "O03-skip-deck": {
+  "firstStops": [
+   "deck-left-resizer|",
+   "Pageworks|",
+   "btn-theme-toggle|"
+  ],
+  "skipLinkFirst": false,
+  "focusAfterEnter": null
+ },
+ "O07-shortcut-deck": {
+  "active": "omnisearch-input",
+  "dialogs": 0
+ }
+}
