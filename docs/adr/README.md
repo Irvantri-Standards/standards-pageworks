@@ -42,3 +42,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0034](0034-adopt-ci-evidence-manifest.md) | Adopt SHA-bound CI evidence manifests for CI and browser E2E | Accepted |
 | [0035](0035-controlled-dependency-upgrade.md) | Prototype a controlled single-package dependency upgrade workflow | Accepted |
 | [0036](0036-inspection-execution-prototype.md) | Prototype repository-owned inspection execution for future inspections | Accepted |
+| [0037](0037-adopt-g01-v400-progressive-capability.md) | Adopt G01 v4.0.0 platform-neutral tasks and progressive capability checks | Accepted |
