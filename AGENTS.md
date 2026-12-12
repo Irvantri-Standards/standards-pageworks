@@ -2,7 +2,7 @@
 
 **Standards Pageworks** is an offline-first React + TypeScript authoring workspace for controlled A4 formal documents (`Formal Document`) and 16:9 presentations (`16:9 Presentation`) with live normative preflight verification.
 
-These rules bind every AI platform and human contributor under Standards Design `G01` (`v2.3.0`, [ADR 0025](docs/adr/0025-adopt-g01-v21-canonical-platform-naming.md), [ADR 0027](docs/adr/0027-self-re-review-default-upstream-activation.md), [ADR 0029](docs/adr/0029-adopt-g01-v23-agent-response-form.md)), `G02`, `H01`, `H02` (`v2.0.0`, [ADR 0019](docs/adr/0019-adopt-series-g-h-v2.md)), and `G03` (`v1.1.0`, [ADR 0023](docs/adr/0023-standardize-inspection-audit-review.md), [ADR 0027](docs/adr/0027-self-re-review-default-upstream-activation.md)). This file stays under 150 lines (enforced by `npm run check:static`); put detail in `ARCHITECTURE.md`, `DESIGN.md`, or `docs/adr/`.
+These rules bind every AI platform and human contributor under Standards Design `G01` (`v3.0.0`, [ADR 0025](docs/adr/0025-adopt-g01-v21-canonical-platform-naming.md), [ADR 0027](docs/adr/0027-self-re-review-default-upstream-activation.md), [ADR 0029](docs/adr/0029-adopt-g01-v23-agent-response-form.md), [ADR 0032](docs/adr/0032-adopt-g01-v300-capability-based-routing.md)), `G02`, `H01`, `H02` (`v2.0.0`, [ADR 0019](docs/adr/0019-adopt-series-g-h-v2.md)), and `G03` (`v1.1.0`, [ADR 0023](docs/adr/0023-standardize-inspection-audit-review.md), [ADR 0027](docs/adr/0027-self-re-review-default-upstream-activation.md)). This file stays under 150 lines (enforced by `npm run check:static`); put detail in `ARCHITECTURE.md`, `DESIGN.md`, or `docs/adr/`.
 
 ## 1. Before You Edit
 1. Read the GitHub issue, any existing PR and Handoff Note comment (`TPL-G01-05`), and the ADRs it links ([index](docs/adr/README.md)). Read live state from GitHub, never from memory (`G01 §5.5.1`).
@@ -66,7 +66,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 
 ### Platforms
 
-Name the surface you work on (`ChatGPT (Web)`, `ChatGPT (Codex)` or `ChatGPT (Work)`) in PRs opened from 2026-12-19 UTC ([ADR 0031](docs/adr/0031-adopt-chatgpt-surface-registrations.md)). The three legacy rows (`Codex`, `Codex (Multica)`, `ChatGPT (Codex / Work / Web)`) support earlier PRs only. A surface lists only Capability Codes observed on that surface; none is carried over from another.
+Name the surface you work on (`ChatGPT (Web)`, `ChatGPT (Codex)` or `ChatGPT (Work)`) in PRs opened from 2026-12-19 UTC ([ADR 0031](docs/adr/0031-adopt-chatgpt-surface-registrations.md)). The three legacy rows (`Codex`, `Codex (Multica)`, `ChatGPT (Codex / Work / Web)`) support earlier PRs only. A surface lists only Capability Codes observed on that surface; none is carried over from another. Routing follows `G01 §5.2` (nine codes with qualifiers, modes and assurance, [ADR 0032](docs/adr/0032-adopt-g01-v300-capability-based-routing.md)): the five legacy codes in the table below stay readable until `2027-03-05` and are read as `unverified`; a row moves to the new form when its assessment report is accepted.
 
 Canonical names: `Product` or `Product (Surface)` only (`G01 §5.2.5`); no model, runtime, infrastructure or colon in the Platform cell. Put runtime/harness details in Capabilities & role; model names only in PR attribution or commit trailers.
 | Platform | Entry file | Capabilities & role | Why we use it | Last verified |
@@ -103,7 +103,7 @@ Canonical names: `Product` or `Product (Surface)` only (`G01 §5.2.5`); no model
 ### Conformance
 | Field | Value |
 | --- | --- |
-| Standards and versions conformed to | `G01 (v2.3.0)`, `G02 (v2.0.0)`, `G03 (v1.1.0)`, `H01 (v2.0.0)`, `H02 (v2.0.0)` |
+| Standards and versions conformed to | `G01 (v3.0.0)`, `G02 (v2.0.0)`, `G03 (v1.1.0)`, `H01 (v2.0.0)`, `H02 (v2.0.0)` |
 | Inspection cadence | `annually` (registered in `standards-design/tools/product-inspections.json`; baseline [`docs/audits/2026-12-07-ui-ux-inspection-report.md`](docs/audits/2026-12-07-ui-ux-inspection-report.md)) |
 | Deployed-app clauses marked `N/A` | `none` |
 | Active waivers | `none` |

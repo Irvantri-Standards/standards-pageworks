@@ -4,7 +4,7 @@ Closes #
 Files changed and why (one line each). Explain anything outside the issue's scope.
 
 ## Verification
-Commands run and their results (`npm run check`, E2E, manual checks), or "not run locally — no EXEC; relying on CI".
+Commands run and their results (`npm run check`, E2E, manual checks), or "not run locally — no EXEC:local; relying on CI" and name any delegated run with its exact commit SHA.
 Evidence for each acceptance criterion in the issue.
 
 ## Self-re-review (ADR 0027)
