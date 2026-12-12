@@ -1,0 +1,22 @@
+{
+ "deck-headline#1": {
+  "engine": true,
+  "panel": true,
+  "controlsClean": true
+ },
+ "deck-lines#1": {
+  "engine": true,
+  "panel": true,
+  "controlsClean": true
+ },
+ "deck-attribution#1": {
+  "engine": true,
+  "panel": true,
+  "controlsClean": true
+ },
+ "deck-fit#1": {
+  "engine": true,
+  "panel": true,
+  "controlsClean": true
+ }
+}
