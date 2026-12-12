@@ -684,7 +684,7 @@ export function runDocumentPreflight(params: {
         if (!hasName || !hasRole) {
           items.push({
             msg: 'Sign-off block entry must specify both Name and Role.',
-            standard: 'E05 §5.8',
+            standard: 'E05 §5.5.7',
           });
         }
       }
