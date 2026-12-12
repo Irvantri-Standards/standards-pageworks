@@ -38,3 +38,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0030](0030-pilot1-freeze-roles-follow-self-re-review.md) | Pilot 1 freeze roles follow the self-re-review default | Accepted |
 | [0031](0031-adopt-chatgpt-surface-registrations.md) | Adopt separate ChatGPT surface registrations and the attribution transition | Accepted |
 | [0032](0032-adopt-g01-v300-capability-based-routing.md) | Adopt G01 v3.0.0 capability-based routing and the assessment templates | Accepted |
+| [0033](0033-pin-upstream-token-sync-to-exact-commit.md) | Pin the upstream token sync to an exact commit | Accepted |
