@@ -37,3 +37,11 @@ Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions rema
 - The other 13 rows pass: sticky search Tab order at five widths, status-filter End key, eight Deck label associations, two dark-theme rename outlines (solid 2px), and the Cmd/Ctrl+K shortcut in both editors with no dialog mounted.
 
 Both Fails were already filed as product issues when the inputs were bound; they are not fixed and are not closed by this record. Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 05: S07 confirm, search, focus and S03 rows (20)
+
+[batch-05-s07-results.json](batch-05-s07-results.json) was computed by [evaluate_s07.py](evaluate_s07.py) from [batch-05-s07-probe-output.json](batch-05-s07-probe-output.json) (`probe-s07.cjs`, dark theme at 390×844 for the focus rows, Chromium 156.0.8078.79, Node 22.24.0). Outcomes: 20 Pass, 0 Fail: six delete confirmations (focus opens on Cancel; Cancel keeps everything; Delete removes only the target), six Cmd/Ctrl+K search rows, seven focus rows (each 2px solid, 1px offset, opaque) and the row-actions keyboard row.
+
+Two judgments are stated in the results: after a search result is chosen, and after Escape, focus rests at the top of the editor (the skip link or sidebar header) and the search input stays visible. The rows allow the implemented interaction, so these are recorded as observed.
+
+The 23 `S07-primitives` open/select/escape rows come from `pilot1-select-inputs` and are a later batch. Outcomes are not yet entered as Ledger attempts. Dispositions remain Pending.
