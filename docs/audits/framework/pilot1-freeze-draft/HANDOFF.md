@@ -3,6 +3,8 @@
 Working notes for continuing the unbound-row work on [issue #200](https://github.com/Irvantri-Standards/standards-pageworks/issues/200)
 in a fresh session. This is a procedure, not an authority record. It does not freeze, authorize or run anything.
 
+> **Superseded for the run phase.** Row binding is finished, the run is frozen and authorized, and execution has begun. Read [`../pilot1-run/CONTINUE.md`](../pilot1-run/CONTINUE.md) for the current state and for how another platform continues. The limits below describe the binding phase; the Owner's freeze, run and evidence-folder authorizations on #200 (2026-12-12) replace "never freeze, execute or upload" for this run only.
+
 ## Standing limits
 
 - Never freeze, execute, upload or change settings. Never create authority, capability or attestation artifacts.
