@@ -1,0 +1,70 @@
+{
+ "C02-import/html-host": {
+  "count": 1,
+  "title": "Synthetic HTML folio",
+  "mode": "Formal Document",
+  "bodyHasMarker": true,
+  "noticeHasImported": true,
+  "visibleHasMarker": true
+ },
+ "C02-import/json-round-trip": {
+  "exportedItemCount": 2,
+  "importedCount": 2,
+  "ids": [
+   "pilot1-roundtrip-deck",
+   "pilot1-roundtrip-document"
+  ],
+  "srcIds": [
+   "pilot1-roundtrip-deck",
+   "pilot1-roundtrip-document"
+  ],
+  "identity": true,
+  "docBodiesEqual": true,
+  "deckSlidesEqual": true,
+  "ch1Ref": true,
+  "assetKeys": [
+   "pilot1-roundtrip.svg"
+  ],
+  "assetEqualsSource": true
+ },
+ "C02-import/mixed-notice": {
+  "count": 1,
+  "titles": [
+   "Synthetic Markdown folio"
+  ],
+  "noticeLine": "Imported \"Synthetic Markdown folio\" into workspace. \"malformed.pageworks.json\" is not valid JSON.",
+  "noticeNamesAccepted": true,
+  "noticeHasError": true
+ },
+ "C02-import/markdown-body": {
+  "count": 3,
+  "title": "Synthetic local Figure folio",
+  "bodyHasMarker": true,
+  "bodyHasAssetRef": true,
+  "assetPresent": true,
+  "visibleHasMarker": true,
+  "externalRequests": []
+ },
+ "C01-storage/reload-document": {
+  "firstHasMarker": true,
+  "siblingHasMarker": false,
+  "siblingDraftUnchanged": true,
+  "count": 2,
+  "visibleHasMarkerAfterReload": true
+ },
+ "C01-storage/reload-deck": {
+  "firstHasMarker": true,
+  "siblingHasMarker": false,
+  "siblingUnchanged": true,
+  "count": 2,
+  "visibleAfterReload": true
+ },
+ "C01-storage/quota-notice": {
+  "alertShown": 1,
+  "alertText": "Browser storage is full — latest changes could not be saved locally. Export workspace as JSON or delete older folios.\nDismiss",
+  "hasDismissAction": true,
+  "retainedBytesUnchanged": true,
+  "persistsWithoutAction": 1,
+  "goneAfterDismiss": true
+ }
+}
