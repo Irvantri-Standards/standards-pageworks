@@ -1,0 +1,66 @@
+{
+  "probe": "pilot1-deck-rule-inputs/probe-deck.mjs",
+  "probeOutputSha256": "305163a82ee0862c68e4be7fd6313b11e8fe1eeb8c7f86b373b93b8435f525e0",
+  "rows": {
+    "X01-rule/deck-headline-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected slide; the paired control omits that issue",
+      "actual": "message 'Slide 1 is missing a headline.' present in the engine output; paired control(s) clean: True; clause shown E04 §5.2.1, row pins no standard clause (implemented rule)",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input",
+      "note": "The row pins no standard clause (implemented rule); the subject tags it E04 §5.2.1."
+    },
+    "X01-rule/deck-headline-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected slide with the matching clause/message and the paired controls omit it",
+      "actual": "message 'Slide 1 is missing a headline.' present in the Preflight panel; paired control(s) clean: True; clause shown E04 §5.2.1, row pins no standard clause (implemented rule)",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input",
+      "note": "The row pins no standard clause (implemented rule); the subject tags it E04 §5.2.1."
+    },
+    "X01-rule/deck-lines-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected slide; the paired control omits that issue",
+      "actual": "message 'Slide 2 exceeds 12 content lines (13 lines)' present in the engine output; paired control(s) clean: True; clause shown E04 §5.2.3, row pins no standard clause (implemented rule)",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input",
+      "note": "The row pins no standard clause (implemented rule); the subject tags it E04 §5.2.3."
+    },
+    "X01-rule/deck-lines-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected slide with the matching clause/message and the paired controls omit it",
+      "actual": "message 'Slide 2 exceeds 12 content lines (13 lines)' present in the Preflight panel; paired control(s) clean: True; clause shown E04 §5.2.3, row pins no standard clause (implemented rule)",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input",
+      "note": "The row pins no standard clause (implemented rule); the subject tags it E04 §5.2.3."
+    },
+    "X01-rule/deck-attribution-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected slide; the paired control omits that issue",
+      "actual": "message 'Slide 1 is missing a footer attribution.' present in the engine output; paired control(s) clean: True; clause shown E04 §5.2.4, row pins no standard clause (implemented rule)",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input",
+      "note": "The row pins no standard clause (implemented rule); the subject tags it E04 §5.2.4."
+    },
+    "X01-rule/deck-attribution-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected slide with the matching clause/message and the paired controls omit it",
+      "actual": "message 'Slide 1 is missing a footer attribution.' present in the Preflight panel; paired control(s) clean: True; clause shown E04 §5.2.4, row pins no standard clause (implemented rule)",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input",
+      "note": "The row pins no standard clause (implemented rule); the subject tags it E04 §5.2.4."
+    },
+    "X01-rule/deck-fit-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected slide; the paired control omits that issue",
+      "actual": "message 'Slide 2 content overflows the 16:9 frame' present in the engine output; paired control(s) clean: True; clause shown E04 §5.2.3, row pins no standard clause (implemented rule)",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input",
+      "note": "The row pins no standard clause (implemented rule); the subject tags it E04 §5.2.3. The overflow slide set is supplied to the engine as the recipe states, because the real overflow set comes from the browser render; the panel row observed the real render."
+    },
+    "X01-rule/deck-fit-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected slide with the matching clause/message and the paired controls omit it",
+      "actual": "message 'Slide 2 content overflows the 16:9 frame' present in the Preflight panel; paired control(s) clean: True; clause shown E04 §5.2.3, row pins no standard clause (implemented rule)",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input",
+      "note": "The row pins no standard clause (implemented rule); the subject tags it E04 §5.2.3."
+    }
+  },
+  "counts": {
+    "Pass": 8,
+    "Fail": 0
+  }
+}

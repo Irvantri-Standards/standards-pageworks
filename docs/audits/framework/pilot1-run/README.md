@@ -72,3 +72,11 @@ These are the 12 rows in the X01 input set. The other `X01` rows come from the b
 - The other 15 rules pass in both paths: each trigger input produces the message and the pinned clause, and each paired control produces neither. The fixture's own baseline missing-Source issue was ignored, as the input recipe states.
 
 The issue is not fixed. Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 09: X01 deck-rule rows (8)
+
+[batch-09-deck-results.json](batch-09-deck-results.json) was computed by [evaluate_deck.py](evaluate_deck.py) from [batch-09-deck-probe-output.json](batch-09-deck-probe-output.json) (`probe-deck.mjs`: engine through `tsx`, panel in Chromium 156.0.8078.79, Node 22.24.0). Four rules (headline, line count, footer attribution, slide fit), each as an engine row and a Preflight panel row. Outcomes: 8 Pass, 0 Fail. Each trigger produced its message in both paths and no paired control did.
+
+The rows pin no standard clause (implemented rules); the subject tags them `E04 §5.2.1`, `§5.2.3` and `§5.2.4`, recorded as notes. For slide fit, the engine row is given the overflow slide IDs as the recipe states, because the real overflow set comes from the browser render; the panel row observed the real render.
+
+Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
