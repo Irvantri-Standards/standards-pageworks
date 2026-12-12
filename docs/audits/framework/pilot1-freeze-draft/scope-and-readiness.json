@@ -7251,128 +7251,136 @@
         "populated",
         "browser-runtime-inputs"
       ]
-    }
-  },
-  "pendingRowInputs": {
-    "X01-rule/cover-fit-title-engine": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
     },
-    "X01-rule/cover-fit-title-panel": {
-      "unboundFixtureIds": [
+    "X01-rule/cover-fit-title-engine": {
+      "planningFamilies": [
         "document",
         "invalid"
       ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
+      "exactFixtureIds": [
+        "x01-inputs"
       ]
     },
     "X01-rule/cover-fit-panel-engine": {
-      "unboundFixtureIds": [
+      "planningFamilies": [
         "document",
         "invalid"
       ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
-      ]
-    },
-    "X01-rule/cover-fit-panel-panel": {
-      "unboundFixtureIds": [
-        "document",
-        "invalid"
-      ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
+      "exactFixtureIds": [
+        "x01-inputs"
       ]
     },
     "X01-rule/page-overflow-engine": {
-      "unboundFixtureIds": [
+      "planningFamilies": [
         "document",
         "invalid"
       ],
-      "unresolvedContextFields": [
-        "tool",
-        "version"
+      "exactFixtureIds": [
+        "x01-inputs"
+      ]
+    },
+    "X01-rule/cover-fit-title-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
+      ]
+    },
+    "X01-rule/cover-fit-panel-panel": {
+      "planningFamilies": [
+        "document",
+        "invalid"
+      ],
+      "exactFixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ]
     },
     "X01-rule/page-overflow-panel": {
-      "unboundFixtureIds": [
+      "planningFamilies": [
         "document",
         "invalid"
       ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
+      "exactFixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ]
     },
     "X01-rule/document-gate": {
-      "unboundFixtureIds": [
+      "planningFamilies": [
         "document",
         "invalid"
       ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
+      "exactFixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ]
     },
     "X01-rule/deck-gate": {
-      "unboundFixtureIds": [
+      "planningFamilies": [
         "deck",
         "invalid"
       ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
+      "exactFixtureIds": [
+        "x01-inputs",
+        "approved-deck",
+        "browser-runtime-inputs"
       ]
     },
     "X01-rule/table-source-quick-fix": {
-      "unboundFixtureIds": [
+      "planningFamilies": [
         "document",
         "invalid"
       ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
+      "exactFixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ]
     },
     "X01-rule/chapter-h1-quick-fix": {
-      "unboundFixtureIds": [
+      "planningFamilies": [
         "document",
         "invalid"
       ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
+      "exactFixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ]
     },
     "X01-rule/figure-svg-quick-fix": {
-      "unboundFixtureIds": [
+      "planningFamilies": [
         "document",
         "invalid"
       ],
-      "unresolvedContextFields": [
-        "locator",
-        "theme"
+      "exactFixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "browser-runtime-inputs"
       ]
     },
     "X01-rule/press-raster": {
-      "unboundFixtureIds": [
+      "planningFamilies": [
         "document",
         "figures"
       ],
-      "unresolvedContextFields": [
-        "theme"
+      "exactFixtureIds": [
+        "x01-inputs",
+        "approved-document",
+        "figures",
+        "browser-runtime-inputs"
       ]
-    },
+    }
+  },
+  "pendingRowInputs": {
     "C04-offline/cache-update": {
       "unboundFixtureIds": [
         "storage"

@@ -29,7 +29,7 @@ context and authority work. Validate this package in draft mode.
     "namespace": "standards-pageworks/pilot1",
     "revision": "draft-r1",
     "objectId": "catalog.json",
-    "sha256": "42a1a30a85c22028c4e8b382b9ae27386e5ff7bbd25b8c596535cd1b5f5b9035"
+    "sha256": "537477ed2139cf30221845f8ddb9d98c4c3dbe2815b4bcadf12317cfda547c71"
   },
   "pins": {
     "subjectRef": {
@@ -4407,6 +4407,17 @@ context and authority work. Validate this package in draft mode.
         "objectId": "s07-inputs.json",
         "sha256": "508e67cdc0e17117f6a8ca2198f44103a1ff6484f127968958e567e4dbb829da"
       }
+    },
+    {
+      "id": "x01-inputs",
+      "variant": "pilot1-r1",
+      "reference": {
+        "kind": "artifact",
+        "namespace": "standards-pageworks/pilot1",
+        "revision": "x01-inputs-r1",
+        "objectId": "x01-inputs.json",
+        "sha256": "d8837f2fd582c37e19a92fb42a13d31fa35117c0cb0c4cb695337065a26fcc97"
+      }
     }
   ],
   "rows": [
@@ -4825,8 +4836,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:93; compare actual tag E01 §5.5.5 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -4843,8 +4853,8 @@ context and authority work. Validate this package in draft mode.
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#addCoverOverflowIssues (rule message near L92) · cov-title",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -4853,8 +4863,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs"
         ]
       }
     },
@@ -4880,8 +4889,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -4896,7 +4906,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#export-checks-box",
         "host": "Document",
         "state": "Cover title/subtitle exceed the measured box in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -4905,7 +4915,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -4915,8 +4925,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -4940,8 +4951,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:100; compare actual tag E01 §5.5.5 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -4958,8 +4968,8 @@ context and authority work. Validate this package in draft mode.
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#addCoverOverflowIssues (rule message near L99) · cov-owner",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -4968,8 +4978,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs"
         ]
       }
     },
@@ -4995,8 +5004,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -5011,7 +5021,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#export-checks-box",
         "host": "Document",
         "state": "Cover title and metadata panel overlap in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -5020,7 +5030,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -5030,8 +5040,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -5055,8 +5066,7 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Execute the named pure rule with paired synthetic inputs and match the emitted message, target and rule tag from source. Rule emitted at src/utils/preflight.ts:122; compare actual tag E01 §5.2 independently of the normative reference.",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs"
         ],
         "contextKind": "technical",
         "criticality": "high",
@@ -5073,8 +5083,8 @@ context and authority work. Validate this package in draft mode.
         "path": "src/utils/preflight.ts",
         "symbol": "src/utils/preflight.ts#addPageOverflowIssues (rule message near L121) · body overflow page",
         "environment": "Pinned source or build as specified by the definition",
-        "tool": "TBD",
-        "version": "TBD"
+        "tool": "node --import tsx",
+        "version": "Node 22.24.0 and tsx 4.23.15"
       },
       "applicability": {
         "status": "applicable",
@@ -5083,8 +5093,7 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs"
         ]
       }
     },
@@ -5110,8 +5119,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -5126,7 +5136,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#export-checks-box",
         "host": "Document",
         "state": "A flowed prose block cannot fit the body box in an isolated draft (inject through supported fixture hydration when the control prevents entry).",
         "browser": "Chromium 156.0.8078.79",
@@ -5135,7 +5145,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -5145,8 +5155,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -12088,8 +12099,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -12104,7 +12116,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#btn-print-digital-pdf",
         "host": "Document",
         "state": "Toggle a scoped blocking issue with all other inputs and range valid; for Document also put the same issue outside the selected export scope.",
         "browser": "Chromium 156.0.8078.79",
@@ -12113,7 +12125,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -12123,8 +12135,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -12149,8 +12162,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "deck",
-          "invalid"
+          "x01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -12165,7 +12179,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#deck",
-        "locator": "TBD",
+        "locator": "#btn-print-deck-pdf",
         "host": "Deck",
         "state": "Toggle a scoped blocking issue with all other inputs and range valid; for Document also put the same issue outside the selected export scope.",
         "browser": "Chromium 156.0.8078.79",
@@ -12174,7 +12188,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -12184,8 +12198,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "deck",
-          "invalid"
+          "x01-inputs",
+          "approved-deck",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -12211,8 +12226,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -12227,7 +12243,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#export-checks-box button:has-text(\"Fix\")",
         "host": "Document",
         "state": "Invoke Fix for insert Source: in an otherwise valid body.",
         "browser": "Chromium 156.0.8078.79",
@@ -12236,7 +12252,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -12246,8 +12262,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -12273,8 +12290,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -12289,7 +12307,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#export-checks-box button:has-text(\"Fix\")",
         "host": "Document",
         "state": "Invoke Fix for demote H1 in an otherwise valid body.",
         "browser": "Chromium 156.0.8078.79",
@@ -12298,7 +12316,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -12308,8 +12326,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -12335,8 +12354,9 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -12351,7 +12371,7 @@ context and authority work. Validate this package in draft mode.
       "overrides": [],
       "context": {
         "route": "#doc",
-        "locator": "TBD",
+        "locator": "#export-checks-box button:has-text(\"Fix\")",
         "host": "Document",
         "state": "Invoke Fix for sanitize a benign repairable SVG in an otherwise valid body.",
         "browser": "Chromium 156.0.8078.79",
@@ -12360,7 +12380,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -12370,8 +12390,9 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "invalid"
+          "x01-inputs",
+          "approved-document",
+          "browser-runtime-inputs"
         ]
       }
     },
@@ -19592,8 +19613,10 @@ context and authority work. Validate this package in draft mode.
         },
         "method": "Browser DOM and interaction trace on manifest-pinned build",
         "fixtureIds": [
-          "document",
-          "figures"
+          "x01-inputs",
+          "approved-document",
+          "figures",
+          "browser-runtime-inputs"
         ],
         "contextKind": "ui",
         "criticality": "high",
@@ -19617,7 +19640,7 @@ context and authority work. Validate this package in draft mode.
           "width": 1440,
           "height": 900
         },
-        "theme": "TBD",
+        "theme": "light",
         "input": "none"
       },
       "applicability": {
@@ -19627,8 +19650,10 @@ context and authority work. Validate this package in draft mode.
       "fixtureVariant": {
         "id": "pilot1-r1",
         "fixtureIds": [
-          "document",
-          "figures"
+          "x01-inputs",
+          "approved-document",
+          "figures",
+          "browser-runtime-inputs"
         ]
       }
     },
