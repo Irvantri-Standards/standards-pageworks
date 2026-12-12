@@ -6,8 +6,8 @@ Standards Design exists so that cross-platform AI-assisted work can pass from on
 
 - **Frozen:** scope digest `8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf`, trust digest `1e5d25f606ea6221116b3452b4f058059668f610512ae0db74943612b5da100b`, frozen Ledger, resolver, attestation and trust file in `docs/audits/framework/pilot1-freeze-package/frozen/`. Confirm with `--mode freeze` after `pilot1-freeze-package/tools/build.py` regenerates the material root.
 - **Authorized by the Owner on 2026-12-12 (issue #200):** the run, the build `5370befa4c5236036cdce9fa3c8fe098252de9cf`, Node 22.24.0, and the private Drive evidence folder (ID in the #200 comment; owner-only, no sharing links).
-- **Executed:** batch 01, the 17 `X02` export rows, 17 Pass (`batch-01-*`). Everything else is not executed; all frozen dispositions are Pending and no outcome is yet entered as a Ledger attempt.
-- **Order of work:** PDF rows, components, `R01`, `S07`, `X01`, `C04`, then the source-inspection and criterion rows (these need new probes). Report after each batch; record each batch as a PR with an evaluator script and results file, and upload raw evidence to the Drive folder.
+- **Executed:** batch 01, the 17 `X02` export rows, 17 Pass (`batch-01-*`); batch 02, the 21 PDF rows, 20 Pass and 1 Undetermined (`X04-press-box/media`, waiting on the Owner's tolerance; `batch-02-*`). Everything else is not executed; all frozen dispositions are Pending and no outcome is yet entered as a Ledger attempt.
+- **Order of work (PDF rows done):** components, `R01`, `S07`, `X01`, `C04`, then the source-inspection and criterion rows (these need new probes). Report after each batch; record each batch as a PR with an evaluator script and results file, and upload raw evidence to the Drive folder.
 
 ## What a platform needs
 

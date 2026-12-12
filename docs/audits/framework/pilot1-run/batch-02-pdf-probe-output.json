@@ -1,0 +1,267 @@
+{
+ "document-digital": {
+  "iso": {
+   "rootExists": true,
+   "rootParent": "pw-print-shell flex-1 min-h-0 overflow-hidden flex flex-col bg-light-canvas text-light-on-canvas dark:bg-dark-canvas dark:text-dark-on-canvas font-body transition-colors duration-state-change ease-state-change",
+   "shellChildren": [
+    "irvantri-accent-bar h-0.5 w-full bg-brand-accent shrink-0",
+    "sr-only focus:not-sr-only focus:fixed focus:top-space-2 focus:left-space-2 focus:z-50 focus:px-space-4 focus:py-space-2 focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm",
+    "flex-1 flex min-h-0 overflow-x-clip overflow-y-hidden relative",
+    "print-export-root"
+   ]
+  },
+  "shellChildrenUnderPrint": [
+   "irvantri-accent-bar:none:0",
+   "sr-only:none:0",
+   "flex-1:none:0",
+   "print-export-root:block:11225"
+  ],
+  "pageCount": 10,
+  "firstPage": {
+   "media": {
+    "x": 0,
+    "y": 0,
+    "w": 209.89,
+    "h": 297.01
+   },
+   "trim": null,
+   "bleed": null
+  },
+  "allMedia": [
+   "209.89x297.01"
+  ],
+  "finished": {
+   "name": "doc-approved-001-v1.0.0-finished.pdf",
+   "title": "DOC-APPROVED-001 · Pilot 1 Approved Document",
+   "author": "Document Owner",
+   "subject": "Approved · v1.0.0 · Internal",
+   "keywords": "Irvantri Standards DOC-APPROVED-001 v1.0.0 Approved",
+   "lang": "en-US",
+   "outlines": [
+    {
+     "title": "Cover",
+     "page": 1
+    },
+    {
+     "title": "Distribution List",
+     "page": 2
+    },
+    {
+     "title": "Table of Contents",
+     "page": 3
+    },
+    {
+     "title": "Opening",
+     "page": 4
+    },
+    {
+     "title": "1. Purpose and Scope",
+     "page": 5
+    },
+    {
+     "title": "2. Onboarding Workflow",
+     "page": 6
+    },
+    {
+     "title": "3. Verification and Approval",
+     "page": 7
+    },
+    {
+     "title": "Appendix A — Checklist",
+     "page": 8
+    },
+    {
+     "title": "Revision History",
+     "page": 9
+    },
+    {
+     "title": "Back Page",
+     "page": 10
+    }
+   ],
+   "firstPage": {
+    "media": {
+     "x": 0,
+     "y": 0,
+     "w": 209.89,
+     "h": 297.01
+    },
+    "trim": null,
+    "bleed": null
+   },
+   "boxesAllPages": 1
+  },
+  "malformed": {
+   "downloaded": false,
+   "notice": "Could not read that PDF file. Please choose a PDF saved from the Print dialog."
+  },
+  "chromeTextInPdf": false
+ },
+ "document-press": {
+  "iso": {
+   "rootExists": true,
+   "rootParent": "pw-print-shell flex-1 min-h-0 overflow-hidden flex flex-col bg-light-canvas text-light-on-canvas dark:bg-dark-canvas dark:text-dark-on-canvas font-body transition-colors duration-state-change ease-state-change",
+   "shellChildren": [
+    "irvantri-accent-bar h-0.5 w-full bg-brand-accent shrink-0",
+    "sr-only focus:not-sr-only focus:fixed focus:top-space-2 focus:left-space-2 focus:z-50 focus:px-space-4 focus:py-space-2 focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm",
+    "flex-1 flex min-h-0 overflow-x-clip overflow-y-hidden relative",
+    "print-export-root"
+   ]
+  },
+  "shellChildrenUnderPrint": [
+   "irvantri-accent-bar:none:0",
+   "sr-only:none:0",
+   "flex-1:none:0",
+   "print-export-root:block:11981"
+  ],
+  "pageCount": 10,
+  "firstPage": {
+   "media": {
+    "x": 0,
+    "y": 0,
+    "w": 230.04,
+    "h": 317.16
+   },
+   "trim": null,
+   "bleed": null
+  },
+  "allMedia": [
+   "230.04x317.16"
+  ],
+  "finished": {
+   "name": "doc-approved-001-v1.0.0-finished.pdf",
+   "title": "DOC-APPROVED-001 · Pilot 1 Approved Document",
+   "author": "Document Owner",
+   "subject": "Approved · v1.0.0 · Internal",
+   "keywords": "Irvantri Standards DOC-APPROVED-001 v1.0.0 Approved",
+   "lang": "en-US",
+   "outlines": [
+    {
+     "title": "Cover",
+     "page": 1
+    },
+    {
+     "title": "Distribution List",
+     "page": 2
+    },
+    {
+     "title": "Table of Contents",
+     "page": 3
+    },
+    {
+     "title": "Opening",
+     "page": 4
+    },
+    {
+     "title": "1. Purpose and Scope",
+     "page": 5
+    },
+    {
+     "title": "2. Onboarding Workflow",
+     "page": 6
+    },
+    {
+     "title": "3. Verification and Approval",
+     "page": 7
+    },
+    {
+     "title": "Appendix A — Checklist",
+     "page": 8
+    },
+    {
+     "title": "Revision History",
+     "page": 9
+    },
+    {
+     "title": "Back Page",
+     "page": 10
+    }
+   ],
+   "firstPage": {
+    "media": {
+     "x": 0,
+     "y": 0,
+     "w": 230.04,
+     "h": 317.16
+    },
+    "trim": {
+     "x": 10,
+     "y": 10,
+     "w": 210,
+     "h": 297
+    },
+    "bleed": {
+     "x": 7,
+     "y": 7,
+     "w": 216,
+     "h": 303
+    }
+   },
+   "boxesAllPages": 1
+  },
+  "malformed": {
+   "downloaded": false,
+   "notice": "Could not read that PDF file. Please choose a PDF saved from the Print dialog."
+  },
+  "chromeTextInPdf": false
+ },
+ "deck": {
+  "iso": {
+   "rootExists": true,
+   "rootParent": "pw-print-shell flex-1 min-h-0 overflow-hidden flex flex-col bg-light-canvas text-light-on-canvas dark:bg-dark-canvas dark:text-dark-on-canvas font-body transition-colors duration-state-change ease-state-change",
+   "shellChildren": [
+    "irvantri-accent-bar h-0.5 w-full bg-brand-accent shrink-0",
+    "flex-1 flex min-h-0 overflow-x-clip overflow-y-hidden relative",
+    "pw-flow-measurer pw-flow-measurer--slide",
+    "print-export-root"
+   ]
+  },
+  "shellChildrenUnderPrint": [
+   "irvantri-accent-bar:none:0",
+   "flex-1:none:0",
+   "pw-flow-measurer:none:0",
+   "print-export-root:block:1620"
+  ],
+  "pageCount": 3,
+  "media": [
+   "254x142.83"
+  ],
+  "ratio": [
+   1.778,
+   1.778,
+   1.778
+  ],
+  "chromeTextInPdf": false,
+  "headlinesInOrder": [
+   139,
+   509,
+   802
+  ],
+  "finished": {
+   "name": "dck-approved-001-v1.0.0-finished.pdf",
+   "title": "DCK-APPROVED-001 · Pilot 1 Approved Deck",
+   "author": "Synthetic owner",
+   "subject": "16:9 Presentation · Approved · v1.0.0",
+   "keywords": "Irvantri Standards 16:9 Presentation DCK-APPROVED-001 v1.0.0",
+   "lang": "en-US",
+   "outlines": [
+    {
+     "title": "Slide 1: Synthetic approved deck marker",
+     "page": 1
+    },
+    {
+     "title": "Slide 2: Key Takeaways",
+     "page": 2
+    },
+    {
+     "title": "Slide 3: Second Takeaways",
+     "page": 3
+    }
+   ]
+  },
+  "malformed": {
+   "downloaded": false,
+   "notice": "Could not read that PDF file. Please choose a PDF saved from the Print dialog."
+  }
+ }
+}
