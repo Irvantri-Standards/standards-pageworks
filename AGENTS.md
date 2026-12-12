@@ -38,7 +38,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 | Exact `bun` pin in `package.json` `packageManager` + `bun.lock`; `package-lock.json` untracked | Reproducible Cloudflare & CI frozen installs | `check:static`; CI; `.gitignore` |
 | Exact `wrangler` version in `devDependencies`; upgrade in its own PR | Deterministic Workers Builds deploy (`G02 §5.1.3`) | `check:static` |
 | Write every PR body with a canonical `Platform`, a Status (Done / Not done and why / Next), and a recorded self-re-review | Lets the Owner read every PR the same way (`G01 §5.5.8`–`§5.5.10`, [ADR 0029](docs/adr/0029-adopt-g01-v23-agent-response-form.md)) | `scripts/pr-body-check.mjs` (`pr-body-check` workflow) |
-| Attribute Codex work as `ChatGPT (Codex / Work / Web)`; the labels `Codex` and `Codex (Multica)` are retired for pull requests opened from 2026-12-11 (history is unchanged) | Owner decision (issue `#213`): one registered form, no tolerance going forward | `scripts/pr-body-check.mjs` (`pr-body-check` workflow) |
+| Name the ChatGPT surface you work on: `ChatGPT (Web)`, `ChatGPT (Codex)` or `ChatGPT (Work)`. `Codex` and `Codex (Multica)` are retired for pull requests opened from 2026-12-11, and `ChatGPT (Codex / Work / Web)` from 2026-12-19 UTC; exactly one `Platform` field (history is unchanged) | Owner decisions (issues `#213`, `#241`, [ADR 0031](docs/adr/0031-adopt-chatgpt-surface-registrations.md)): one registered form per surface; no capability is inferred from another surface | `scripts/pr-body-check.mjs` (`pr-body-check` workflow) |
 
 ## 4. Verification Commands
 - `npm run check` (`tsc --noEmit` + `npm test` + `npm run build` + `check:static -- --check-dist`) · `npm test` (`tsx --test src/utils/*.test.ts`) · `npm run sync:tokens -- --check` · `npm run sync:skills`
@@ -66,7 +66,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 
 ### Platforms
 
-Use **ChatGPT (Codex / Work / Web)** for all Codex work. The two legacy rows support PRs opened before 2026-12-11.
+Name the surface you work on (`ChatGPT (Web)`, `ChatGPT (Codex)` or `ChatGPT (Work)`) in PRs opened from 2026-12-19 UTC ([ADR 0031](docs/adr/0031-adopt-chatgpt-surface-registrations.md)). The three legacy rows (`Codex`, `Codex (Multica)`, `ChatGPT (Codex / Work / Web)`) support earlier PRs only. A surface lists only Capability Codes observed on that surface; none is carried over from another.
 
 Canonical names: `Product` or `Product (Surface)` only (`G01 §5.2.5`); no model, runtime, infrastructure or colon in the Platform cell. Put runtime/harness details in Capabilities & role; model names only in PR attribution or commit trailers.
 | Platform | Entry file | Capabilities & role | Why we use it | Last verified |
@@ -75,7 +75,10 @@ Canonical names: `Product` or `Product (Surface)` only (`G01 §5.2.5`); no model
 | Claude (Code / Web) | `CLAUDE.md` → `@AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local `npm run check`, PRs | Usage-limit fallback | `2026-12-08` |
 | Codex | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — T3 Code harness; local `npm run check` (Node 26; pinned `bun@1.4.5` unavailable) and GitHub PRs | Historical only | `2026-12-09` |
 | Codex (Multica) | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — Multica local runtime; repository checks and PR workflow subject to assigned role and Owner authorization | Historical only | `2026-12-08` |
-| ChatGPT (Codex / Work / Web) | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local/cloud `npm run check`, PRs | Standalone platform & usage-limit fallback | `2026-12-08` |
+| ChatGPT (Codex / Work / Web) | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — combined registration; not evidence for any single surface | Historical only | `2026-12-08` |
+| ChatGPT (Web) | `AGENTS.md` | `GH` — issue and CI-log operations observed 2026-12-12; branch, commit and PR writes, `PATCH`, `EXEC` (sandbox without pinned `bun@1.4.5`), `WEB` and `PREVIEW` not verified | GitHub triage, review and governance that need only issue and CI-log access | `2026-12-12` |
+| ChatGPT (Codex) | `AGENTS.md` | No Capability Code verified; not eligible for any issue until assessed | Surface-specific attribution registered ahead of its assessment | `2026-12-12` |
+| ChatGPT (Work) | `AGENTS.md` | No Capability Code verified; not eligible for any issue until assessed | Surface-specific attribution registered ahead of its assessment | `2026-12-12` |
 | GitHub Copilot | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local/cloud `npm run check`, PRs | Standalone platform & usage-limit fallback | `2026-12-08` |
 | Grok | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local/cloud `npm run check`, PRs | Standalone platform & usage-limit fallback | `2026-12-08` |
 | DeepSeek Harness | `AGENTS.md` | `PATCH`, `EXEC`, `GH`, `WEB` — local/cloud `npm run check`, PRs | Standalone platform & usage-limit fallback | `2026-12-08` |
