@@ -195,7 +195,13 @@ export function CustomSelect({
                 role="option"
                 aria-selected={isSelected}
                 onClick={() => handleSelect(opt)}
-                onMouseEnter={() => setActiveIdx(idx)}
+                onMouseMove={(e) => {
+                  // Follow the pointer only when it really moves: the browser fires
+                  // synthetic mouse events when the list opens under a still pointer,
+                  // which would otherwise undo a keyboard highlight.
+                  if (e.movementX === 0 && e.movementY === 0) return;
+                  setActiveIdx(idx);
+                }}
                 className={`min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm text-body-md cursor-pointer flex items-center justify-between gap-space-3 whitespace-nowrap transition-colors duration-state-change ${
                   isSelected
                     ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary font-medium'
