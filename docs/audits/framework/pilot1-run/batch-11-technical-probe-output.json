@@ -1,0 +1,14 @@
+{
+ "full": true,
+ "section": true,
+ "pages": true,
+ "invalid": true,
+ "pdfWidth": true,
+ "pdfHeight": true,
+ "countWords": true,
+ "strip": true,
+ "realisedSingle": true,
+ "realisedSplit": true,
+ "cacheName": true,
+ "_pages": 10
+}
