@@ -1,0 +1,12 @@
+{
+  "fixture": "figures",
+  "creation": "Add workspace assets to the Approved Document bundle: a 1x1 PNG (raster) and the pinned valid SVG round-trip diagram. Reference one from chapter 1 as a captioned figure.",
+  "pngDataUri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+  "validSvg": {
+    "assetName": "pilot1-roundtrip.svg",
+    "dataUriSha256": "8c32df5e142ba45e3deee16332bca97dddcf93b2b658ac4041ccb75c4fcb6c3f"
+  },
+  "expectedState": "With the PNG figure Press is blocked and Digital stays eligible; with the valid SVG both are eligible",
+  "storageIsolation": "One disposable profile per variant",
+  "cleanup": "Close the context and delete the profile directory"
+}

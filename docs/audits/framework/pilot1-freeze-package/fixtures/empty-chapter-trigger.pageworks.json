@@ -1,0 +1,130 @@
+{
+  "docId": "pilot1-roundtrip-document",
+  "createdAt": "2026-12-01T12:00:00.000Z",
+  "updatedAt": "2026-12-01T12:00:00.000Z",
+  "activeId": "ch1",
+  "cover": {
+    "cov-title": "Pilot 1 round-trip Document",
+    "cov-subtitle": "",
+    "cov-id": "DOC-001",
+    "cov-version": "v0.1.0",
+    "cov-status": "Draft",
+    "cov-category": "Procedure",
+    "cov-date": "2026-11-30",
+    "cov-next-review": "2027-11-30",
+    "cov-owner": "Document Owner",
+    "cov-approver": "",
+    "cov-classification": "Internal",
+    "cov-waiver": false
+  },
+  "sections": [
+    {
+      "id": "cover",
+      "group": "front",
+      "label": "Cover",
+      "type": "form",
+      "body": ""
+    },
+    {
+      "id": "dist",
+      "group": "front",
+      "label": "Distribution List",
+      "type": "distribution",
+      "body": ""
+    },
+    {
+      "id": "toc",
+      "group": "front",
+      "label": "Table of Contents",
+      "type": "auto",
+      "body": ""
+    },
+    {
+      "id": "opening",
+      "group": "front",
+      "label": "Opening",
+      "type": "prose",
+      "body": ""
+    },
+    {
+      "id": "ch1",
+      "group": "chapters",
+      "num": "1",
+      "label": "Purpose and Scope",
+      "type": "prose",
+      "body": "",
+      "title": "Round-trip chapter"
+    },
+    {
+      "id": "ch2",
+      "group": "chapters",
+      "num": "2",
+      "label": "Onboarding Workflow",
+      "type": "prose",
+      "body": ""
+    },
+    {
+      "id": "ch3",
+      "group": "chapters",
+      "num": "3",
+      "label": "Verification and Approval",
+      "type": "prose",
+      "body": ""
+    },
+    {
+      "id": "appA",
+      "group": "back",
+      "label": "Appendix A — Checklist",
+      "type": "prose",
+      "body": ""
+    },
+    {
+      "id": "history",
+      "group": "back",
+      "label": "Revision History",
+      "type": "revisions",
+      "body": ""
+    },
+    {
+      "id": "backpage",
+      "group": "back",
+      "label": "Back Page",
+      "type": "backpage",
+      "body": ""
+    }
+  ],
+  "distributionRows": [
+    {
+      "name": "Procurement Lead",
+      "role": "Owner",
+      "org": "Operations"
+    },
+    {
+      "name": "Risk & Compliance",
+      "role": "Reviewer",
+      "org": "Legal"
+    }
+  ],
+  "revisionRows": [
+    {
+      "version": "v0.3.0",
+      "date": "2026-11-29",
+      "type": "Minor",
+      "summary": "Updated high-risk SLA targets",
+      "approver": "Pending"
+    }
+  ],
+  "distIncludePdf": true,
+  "revIncludePdf": true,
+  "contentsSettings": {
+    "includeToc": true,
+    "tocDepth": "Chapters & H2 sections (E05 default)",
+    "includeTof": true,
+    "includeLot": true
+  },
+  "backpageSettings": {
+    "includeInPdf": true,
+    "notice": "Controlled document — Irvantri Standards. Verify latest revision before print.",
+    "includeColophon": true
+  }
+}
