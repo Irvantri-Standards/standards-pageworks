@@ -1,9 +1,9 @@
 # Handoff for run PAGEWORKS-PILOT1-200 (Handoff Note, `TPL-G01-05`)
 
-Written 2026-12-12 by Claude (Code / Web) for the Owner to direct ChatGPT (Codex), or any registered platform, to continue. Read [CONTINUE.md](CONTINUE.md), [README.md](README.md), [OWNER-DECISIONS.md](OWNER-DECISIONS.md) and [OWNER-RECEIPTS.md](OWNER-RECEIPTS.md) with this note, and `AGENTS.md` before any work. Check live GitHub state; do not trust this note over it.
+Written 2026-12-12 by Claude (Code / Web) and updated by ChatGPT (Codex) after #280 and #282 for the Owner to direct ChatGPT (Codex), or any registered platform, to continue. Read [CONTINUE.md](CONTINUE.md), [README.md](README.md), [OWNER-DECISIONS.md](OWNER-DECISIONS.md) and [OWNER-RECEIPTS.md](OWNER-RECEIPTS.md) with this note, and `AGENTS.md` before any work. Check live GitHub state; do not trust this note over it.
 
 ## Who may do what
-- `AGENTS.md` lists `ChatGPT (Codex)` with no verified Capability Codes ("not eligible for any issue until assessed"). Running the Inspector role on another platform is a role change that the Owner decides and the platform records (`CONTINUE.md`).
+- Under [ADR 0037](../../../adr/0037-adopt-g01-v400-progressive-capability.md), registered platforms can prepare work after an operation-level preflight. Claude remains the named Inspector. For ChatGPT (Codex) to execute rows, first obtain accepted capability scope under [Standards Design #148](https://github.com/Irvantri-Standards/standards-design/issues/148) and record a separate Owner appointment on [#200](https://github.com/Irvantri-Standards/standards-pageworks/issues/200).
 - Merge authority given to Claude in the earlier session does not transfer. Without an Owner Authorization naming a PR (`AGENTS.md` §2), open PRs and leave them for the Owner.
 - Owner-only acts, for every platform: signing, evidence receipts (integrity, access, retention, sanitization, classification), executor identity and timestamps in attempts, fixture and build references, dispositions, the Ledger state change, the trust digest, attestations, and closure confirmation of any finding the same platform fixed (`G03 §5.7.5`).
 
@@ -18,15 +18,21 @@ Written 2026-12-12 by Claude (Code / Web) for the Owner to direct ChatGPT (Codex
 | `R01-O03/skip`, `S01-skip/document-activate`, `S01-skip/deck-visible`, `S01-skip/deck-activate` | `PW-INSP-20261207-O03` | #230 | Fixed (#268), closed |
 | `S07-primitives/deck-status-select` | `PW-INSP-20261207-S07` | #248 | Fixed (#270), closed |
 | `X01-rule/signoff-engine`, `X01-rule/signoff-panel` | `PW-INSP-20261207-X01-SIGNOFF` | #255 | Fixed (#266), closed |
-| `X01-rule/table-source-engine`, `X01-rule/table-empty-cell-engine` | `PW-INSP-20261207-X01-TABLE` | #275 | Closed by the Owner with no fix: `preflight.ts` still tags `E05 §5.5` (lines 464, 557, 566); the standard says `§5.4.6` and `§5.4.5` |
+| `X01-rule/table-source-engine`, `X01-rule/table-empty-cell-engine` | `PW-INSP-20261207-X01-TABLE` | #275 | Fixed on `main` by [#280](https://github.com/Irvantri-Standards/standards-pageworks/pull/280) (E05 §5.4.6 and §5.4.5), closed |
 
 - `attempts-draft.json` holds 282 unsigned draft attempts (not schema-valid on purpose; Owner-set fields read `OWNER-SET`). Rebuild it with `build_attempt_drafts.py <drive-ids.json> <out>` after each batch. The Drive ID map was a scratch file; rebuild it by listing the Drive folder.
-- Open questions for the Owner: the receipts; whether the two table panel rows (batch 15) may stand as Pass because the panel does not show the clause tag; whether #275 needs a fix; whether to authorize a re-run of the Fail rows on the fixed build.
+- Open questions for the Owner: the receipts; whether the two table panel rows (batch 15) may stand as Pass because the panel does not show the clause tag; whether to authorize a re-run of the Fail rows on the fixed build.
 
 ## Remaining 280 rows
-Run the evaluators or diff the frozen Ledger row IDs against the `rows` keys of every `batch-*-results.json` to list them exactly.
-- 242 `INV:src/utils` and 19 `INV:src/types`: source-inspection rows. They need inspection records (pinned source, deterministic assertion log), not browser probes. Ask the Owner how to batch them before starting.
+Compare each frozen row’s `definition.id` with the `rows` keys of all `batch-*-results.json` files. The full frozen row ID also has a context suffix (`:a` in this run).
+- 19 `INV:src/types` rows and 242 `INV:src/utils` rows. Agree the grouping with the Owner before execution. The utility rows include 198 assertions in five Node test files, 40 source or contract checks, one DOM-based HTML import and three Chromium download checks.
 - 19 scripts, workflow and manifest rows: `INV:.github/workflows/live-smoke.yml` (manifest, failure, timeout), `INV:public/manifest.webmanifest` (install, icons), `INV:scripts/report-regression.sh/route`, `INV:scripts/write-build-info.mjs` (sha, branch, built-at), `INV:scripts/write-sw.mjs` (precache, manifest), `C04-provenance`, the five gate-binding rows (`INV:scripts/baselines/*`, `check-static.mjs`, `e2e/verify-pageworks.mjs`), `INV:tests/fixtures/sample-workspace.pageworks.json/pinned-input`, and `INV:src/components/DocumentSectionChecks.tsx/runtime-reachability`.
+
+### Evidence to prepare before execution
+
+- For `C04-provenance`, locate the manifest and actual smoke log for `5370befa`. The commit changed only documentation and audit files, outside the live-smoke push paths. The [CI run](https://github.com/Irvantri-Standards/standards-pageworks/actions/runs/48742284034) covers the verification job. A search of push and manual runs for that SHA found no live-smoke run. Flag the gap under ADR 0026 if matching evidence is unavailable.
+- For the metadata-only workspace fixture, verify its SHA-256 and use its original bytes with an empty library. Capture both the import error and the accepted folio count.
+- For the 198 Node assertions, group by file and test name (42 callbacks). Keep a result for each pinned assertion. If an earlier assertion stops a callback, isolate the remaining assertions before assigning outcomes.
 
 ## How to run a batch
 1. Make a worktree of the subject at `5370befa`, build it (`dist/`), put Node 22.24.0 first on `PATH`, and use the global Playwright through `NODE_PATH`. The e2e script also needs `axe-core@4.14.1` (the workflow's pin); install it in a separate directory on `NODE_PATH`, never in the subject tree.
@@ -44,6 +50,6 @@ Run the evaluators or diff the frozen Ledger row IDs against the `rows` keys of 
 - Environment notes: GraphQL is blocked (create PRs by REST with `gh api ... -F body=@file`, never `-f body=@file`); delete the generated `__pycache__` folder under the inspection scripts before committing; the Stop hook claims unpushed commits after a merge deletes the branch, so check `git ls-remote` and the PR's `merged` flag instead.
 
 ## Done / Not done and why / Next
-**Done:** Batches 01 to 17; the four product fixes (merged by the Owner); the unsigned attempt drafts; the receipt list; this note.
-**Not done and why:** 280 rows unexecuted; no Ledger attempts, receipts or dispositions (Owner acts); #275 unfixed.
+**Done:** Batches 01 to 17; five merged product fixes; the unsigned attempt drafts; the receipt list; this note.
+**Not done and why:** 280 rows unexecuted; no Ledger attempts, receipts or dispositions (Owner acts).
 **Next:** The 19 scripts, workflow and manifest rows; agree the source-inspection plan with the Owner; keep `CONTINUE.md` current.
