@@ -54,3 +54,11 @@ The 23 `S07-primitives` open/select/escape rows come from `pilot1-select-inputs`
 - The first run of the probe timed out on every control because it was given the wrong root. `probe-select.cjs` serves its root directly, so it needs the `dist` folder. That run is not a result.
 
 The issue is not fixed. Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 07: X01 rule, gate, quick-fix and press-raster rows (12)
+
+[batch-07-x01-results.json](batch-07-x01-results.json) was computed by [evaluate_x01.py](evaluate_x01.py) from [batch-07-x01-engine-output.json](batch-07-x01-engine-output.json) (`probe-engine.ts` under `node --import tsx`) and [batch-07-x01-browser-output.json](batch-07-x01-browser-output.json) (`probe-x01.cjs`, Chromium 156.0.8078.79, Node 22.24.0). Outcomes: 12 Pass, 0 Fail: three pure rules with their controls, three Export-check rows, the Document and Deck print gates, three Preflight quick fixes and the Press raster guard.
+
+One judgment is stated in the results. `X01-rule/cover-fit-panel-panel` passes as its row describes: the metadata-panel overlap message appears only when the Owner and Approver values are 539 characters (limit 60) together with an over-tall title, so the same input also lists the two length checks and the title-box check. The overlap could not be isolated with in-limit values. If the Owner wants that row read as requiring an isolated overlap, it is not met by this input.
+
+These are the 12 rows in the X01 input set. The other `X01` rows come from the body-rule, deck-rule, structure, cover-panel, technical and related input sets and are later batches. Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.

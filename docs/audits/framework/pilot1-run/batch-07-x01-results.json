@@ -1,0 +1,87 @@
+{
+  "probes": [
+    "pilot1-x01-inputs/probe-engine.ts",
+    "pilot1-x01-inputs/probe-x01.cjs"
+  ],
+  "engineOutputSha256": "34280e55247551da0812f51c7b74f287b07486a7277cc070311ae6efda939099",
+  "browserOutputSha256": "80193e269d40b4ac6c99f07e4d9fa7209578a0550b84badb576e7db50a26a5a9",
+  "rows": {
+    "X01-rule/cover-fit-title-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds one cov-title issue tagged E01 §5.5.5 on the cover; control and a null fit add none",
+      "actual": "violating 1 issue (cov-title, E01 §5.5.5, section cover); control 0; null fit 0",
+      "measurement": "Pure rule function called under tsx on the approved subject source"
+    },
+    "X01-rule/cover-fit-panel-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds one cov-owner issue tagged E01 §5.5.5 on the cover; control adds none",
+      "actual": "violating 1 issue (cov-owner, E01 §5.5.5, section cover); control 0",
+      "measurement": "Pure rule function called under tsx on the approved subject source"
+    },
+    "X01-rule/page-overflow-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds one issue tagged E01 §5.2 on ch1 with lineIdx 3 naming page 2; control adds none",
+      "actual": "violating 1 issue (E01 §5.2, lineIdx 3, 'Page 2 ', section ch1); control 0",
+      "measurement": "Pure rule function called under tsx on the approved subject source"
+    },
+    "X01-rule/cover-fit-title-panel": {
+      "outcome": "Pass",
+      "expected": "Export checks name the Cover with the title-box clipping message and print is blocked; the control passes and print is eligible",
+      "actual": "violating: 1 check remaining Preflight Cover: Title and subtitle are taller than the cover title box and would be clipped. Shorten the title or the subtitle. Fix; Digital eligible False, Press 'Blocked'. Control: All preflight checks pass — ready to print to digital PDF; Digital eligible True, Press 'Print to press PDF'",
+      "measurement": "Browser run on the approved subject build; Export checks, button state and bundle diff read back"
+    },
+    "X01-rule/cover-fit-panel-panel": {
+      "outcome": "Pass",
+      "expected": "Export checks name the Cover with the metadata-panel overlap message; the control passes",
+      "actual": "violating: 4 checks remaining Preflight Cover: Owner is 539 characters; it fits 60. Shorten it. Fix Cover: Approver is 539 characters; it fits 60. Shorten it. Fix Cover: Title and subtitle are taller than the cover title box and would be clipped. Shorten the title or the; Digital eligible False, Press 'Blocked'. Control: All preflight checks pass — ready to print to digital PDF; Digital eligible True, Press 'Print to press PDF'",
+      "measurement": "Browser run on the approved subject build; Export checks, button state and bundle diff read back",
+      "note": "The overlap message appears only with Owner and Approver values of 539 characters (field limit 60) and an over-tall title, so the same input also lists the two length checks and the title-box check. The row text states this. The overlap could not be isolated with in-limit values."
+    },
+    "X01-rule/page-overflow-panel": {
+      "outcome": "Pass",
+      "expected": "Export checks name Ch. 1 with the page-overflow message and print is blocked; the control passes",
+      "actual": "violating: 1 check remaining Preflight Ch. 1: Page 6 is taller than the 170 × 225 mm body box and would be clipped. Split or shorten the block that starts the overflow. Fix; Digital eligible False, Press 'Blocked'. Control: All preflight checks pass — ready to print to digital PDF; Digital eligible True, Press 'Print to press PDF'",
+      "measurement": "Browser run on the approved subject build; Export checks, button state and bundle diff read back"
+    },
+    "X01-rule/document-gate": {
+      "outcome": "Pass",
+      "expected": "All sections: blocked by the Ch. 2 issue; Section only (Cover): eligible; All sections again: blocked; after Fix: eligible",
+      "actual": "clean eligible; with issue: blocked ('1 check remaining Preflight Ch. 2: This line starts a new chapter (# H…'); Section only Cover: eligible ('All checks pass in Cover (p. 1) — ready for excerpt export'); All sections again: blocked; after Fix: eligible",
+      "measurement": "Browser run on the approved subject build; Export checks, button state and bundle diff read back"
+    },
+    "X01-rule/deck-gate": {
+      "outcome": "Pass",
+      "expected": "Print is disabled and the checks name Slide 1 as missing a headline; with the title restored print is eligible",
+      "actual": "clean eligible; blocked: '1 check remaining Preflight Slide 1: Slide 1 is missing a headline. Fix', print disabled; restored: eligible",
+      "measurement": "Browser run on the approved subject build; Export checks, button state and bundle diff read back"
+    },
+    "X01-rule/table-source-quick-fix": {
+      "outcome": "Pass",
+      "expected": "Only chapter 1 changes (10 → 12 lines: a blank line and 'Source: Internal register.') and the missing-Source issue clears",
+      "actual": "issue before True, after False; one section changed ([4]), lines [[10, 12]]; assets changed False",
+      "measurement": "Browser run on the approved subject build; Export checks, button state and bundle diff read back"
+    },
+    "X01-rule/chapter-h1-quick-fix": {
+      "outcome": "Pass",
+      "expected": "Only chapter 2 changes (same line count, the heading becomes ##) and the chapter-start issue clears",
+      "actual": "issue before True, after False; one section changed ([5]), lines [[15, 15]]; assets changed False",
+      "measurement": "Browser run on the approved subject build; Export checks, button state and bundle diff read back"
+    },
+    "X01-rule/figure-svg-quick-fix": {
+      "outcome": "Pass",
+      "expected": "The workspace asset is rewritten, the chapter body is unchanged and the Diagram SVG issue clears",
+      "actual": "issue before True, after False; chapter bodies changed []; asset rewritten True",
+      "measurement": "Browser run on the approved subject build; Export checks, button state and bundle diff read back"
+    },
+    "X01-rule/press-raster": {
+      "outcome": "Pass",
+      "expected": "Clean: Press and Digital eligible. With a PNG: Press Blocked, Digital eligible. With a valid SVG: both eligible",
+      "actual": "clean: both eligible; PNG: Press 'Blocked', Digital eligible True; SVG: both eligible",
+      "measurement": "Browser run on the approved subject build; Export checks, button state and bundle diff read back"
+    }
+  },
+  "counts": {
+    "Pass": 12,
+    "Fail": 0
+  }
+}
