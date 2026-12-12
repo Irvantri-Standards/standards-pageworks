@@ -1,0 +1,168 @@
+{
+ "titleViolating": {
+  "perSection": [
+   [
+    "cover",
+    1
+   ],
+   [
+    "ch1",
+    0
+   ]
+  ],
+  "all": [
+   {
+    "sec": {
+     "id": "cover",
+     "group": "front",
+     "label": "Cover",
+     "type": "form",
+     "body": "",
+     "checkItems": [
+      {
+       "msg": "Title and subtitle are taller than the cover title box and would be clipped. Shorten the title or the subtitle.",
+       "standard": "E01 §5.5.5",
+       "fieldId": "cov-title"
+      }
+     ],
+     "checks": [
+      "Title and subtitle are taller than the cover title box and would be clipped. Shorten the title or the subtitle."
+     ]
+    },
+    "item": {
+     "msg": "Title and subtitle are taller than the cover title box and would be clipped. Shorten the title or the subtitle.",
+     "standard": "E01 §5.5.5",
+     "fieldId": "cov-title"
+    }
+   }
+  ]
+ },
+ "titleControl": {
+  "perSection": [
+   [
+    "cover",
+    0
+   ],
+   [
+    "ch1",
+    0
+   ]
+  ],
+  "all": []
+ },
+ "panelViolating": {
+  "perSection": [
+   [
+    "cover",
+    1
+   ],
+   [
+    "ch1",
+    0
+   ]
+  ],
+  "all": [
+   {
+    "sec": {
+     "id": "cover",
+     "group": "front",
+     "label": "Cover",
+     "type": "form",
+     "body": "",
+     "checkItems": [
+      {
+       "msg": "Cover metadata panel overlaps the title. Shorten the Owner, Approver or Identifier value, or the title.",
+       "standard": "E01 §5.5.5",
+       "fieldId": "cov-owner"
+      }
+     ],
+     "checks": [
+      "Cover metadata panel overlaps the title. Shorten the Owner, Approver or Identifier value, or the title."
+     ]
+    },
+    "item": {
+     "msg": "Cover metadata panel overlaps the title. Shorten the Owner, Approver or Identifier value, or the title.",
+     "standard": "E01 §5.5.5",
+     "fieldId": "cov-owner"
+    }
+   }
+  ]
+ },
+ "panelControl": {
+  "perSection": [
+   [
+    "cover",
+    0
+   ],
+   [
+    "ch1",
+    0
+   ]
+  ],
+  "all": []
+ },
+ "nullFit": {
+  "perSection": [
+   [
+    "cover",
+    0
+   ],
+   [
+    "ch1",
+    0
+   ]
+  ],
+  "all": []
+ },
+ "pageViolating": {
+  "perSection": [
+   [
+    "cover",
+    0
+   ],
+   [
+    "ch1",
+    1
+   ]
+  ],
+  "all": [
+   {
+    "sec": {
+     "id": "ch1",
+     "group": "chapters",
+     "label": "One",
+     "type": "prose",
+     "body": "",
+     "checkItems": [
+      {
+       "msg": "Page 2 is taller than the 170 × 225 mm body box and would be clipped. Split or shorten the block that starts the overflow.",
+       "standard": "E01 §5.2",
+       "lineIdx": 3
+      }
+     ],
+     "checks": [
+      "Page 2 is taller than the 170 × 225 mm body box and would be clipped. Split or shorten the block that starts the overflow."
+     ]
+    },
+    "item": {
+     "msg": "Page 2 is taller than the 170 × 225 mm body box and would be clipped. Split or shorten the block that starts the overflow.",
+     "standard": "E01 §5.2",
+     "lineIdx": 3
+    }
+   }
+  ]
+ },
+ "pageControl": {
+  "perSection": [
+   [
+    "cover",
+    0
+   ],
+   [
+    "ch1",
+    0
+   ]
+  ],
+  "all": []
+ }
+}

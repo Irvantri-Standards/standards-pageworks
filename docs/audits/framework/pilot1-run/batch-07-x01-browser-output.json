@@ -1,0 +1,152 @@
+{
+ "cover-fit-title-panel": {
+  "violating": {
+   "preflight": "1 check remaining Preflight Cover: Title and subtitle are taller than the cover title box and would be clipped. Shorten the title or the subtitle. Fix",
+   "digital": false,
+   "press": false,
+   "pressText": "Blocked"
+  },
+  "repaired": {
+   "preflight": "All preflight checks pass — ready to print to digital PDF",
+   "digital": true,
+   "press": true,
+   "pressText": "Print to press PDF"
+  }
+ },
+ "cover-fit-panel-panel": {
+  "violating": {
+   "preflight": "4 checks remaining Preflight Cover: Owner is 539 characters; it fits 60. Shorten it. Fix Cover: Approver is 539 characters; it fits 60. Shorten it. Fix Cover: Title and subtitle are taller than the cover title box and would be clipped. Shorten the title or the subtitle. Fix Cover: Cover metadata panel overlaps the title. Shorten the Owner, Approver or Identifier value, or the title. Fix",
+   "digital": false,
+   "press": false,
+   "pressText": "Blocked"
+  },
+  "repaired": {
+   "preflight": "All preflight checks pass — ready to print to digital PDF",
+   "digital": true,
+   "press": true,
+   "pressText": "Print to press PDF"
+  }
+ },
+ "page-overflow-panel": {
+  "violating": {
+   "preflight": "1 check remaining Preflight Ch. 1: Page 6 is taller than the 170 × 225 mm body box and would be clipped. Split or shorten the block that starts the overflow. Fix",
+   "digital": false,
+   "press": false,
+   "pressText": "Blocked"
+  },
+  "repaired": {
+   "preflight": "All preflight checks pass — ready to print to digital PDF",
+   "digital": true,
+   "press": true,
+   "pressText": "Print to press PDF"
+  }
+ },
+ "document-gate": {
+  "clean": {
+   "digital": true,
+   "press": true,
+   "pressText": "Print to press PDF",
+   "checks": "All preflight checks pass — ready to print to digital PDF"
+  },
+  "issueInWholeDocument": {
+   "digital": false,
+   "press": false,
+   "pressText": "Blocked",
+   "checks": "1 check remaining Preflight Ch. 2: This line starts a new chapter (# Heading). Demote to ## or split into a new section. Fix"
+  },
+  "issueOutsideSectionScope": {
+   "digital": true,
+   "press": true,
+   "pressText": "Print to press PDF",
+   "checks": "All checks pass in Cover (p. 1) — ready for excerpt export"
+  },
+  "backToWholeDocument": {
+   "digital": false,
+   "press": false,
+   "pressText": "Blocked",
+   "checks": "1 check remaining Preflight Ch. 2: This line starts a new chapter (# Heading). Demote to ## or split into a new section. Fix"
+  },
+  "afterRepair": {
+   "digital": true,
+   "press": true,
+   "pressText": "Print to press PDF",
+   "checks": "All preflight checks pass — ready to print to digital PDF"
+  }
+ },
+ "deck-gate": {
+  "clean": {
+   "print": true,
+   "checks": "All checks pass — ready for 16:9 PDF export"
+  },
+  "blocked": {
+   "print": false,
+   "checks": "1 check remaining Preflight Slide 1: Slide 1 is missing a headline. Fix"
+  },
+  "afterJump": {
+   "print": null,
+   "checks": ""
+  },
+  "repaired": {
+   "print": true,
+   "checks": "All checks pass — ready for 16:9 PDF export"
+  }
+ },
+ "table-source-quick-fix": {
+  "fixButtons": 1,
+  "issueBefore": true,
+  "issueAfter": false,
+  "changedSectionIdx": [
+   4
+  ],
+  "diff": [
+   [
+    10,
+    12
+   ]
+  ],
+  "assetsChanged": false,
+  "issueTextBefore": "1 check remaining Preflight Ch. 1: Table 1 is missing a Source: line underneath. Fix"
+ },
+ "chapter-h1-quick-fix": {
+  "fixButtons": 1,
+  "issueBefore": true,
+  "issueAfter": false,
+  "changedSectionIdx": [
+   5
+  ],
+  "diff": [
+   [
+    15,
+    15
+   ]
+  ],
+  "assetsChanged": false,
+  "issueTextBefore": "1 check remaining Preflight Ch. 2: This line starts a new chapter (# Heading). Demote to ## or split into a new section. Fix"
+ },
+ "figure-svg-quick-fix": {
+  "fixButtons": 1,
+  "issueBefore": true,
+  "issueAfter": false,
+  "changedSectionIdx": [],
+  "diff": [],
+  "assetsChanged": true,
+  "issueTextBefore": "1 check remaining Preflight Ch. 1: Diagram SVG \"Dirty diagram\" contains 1 active script; it is stripped in preview and blocks export until sanitized. Fix"
+ },
+ "press-raster": {
+  "clean": {
+   "digital": true,
+   "press": true,
+   "pressText": "Print to press PDF"
+  },
+  "withRaster": {
+   "digital": true,
+   "press": false,
+   "pressText": "Blocked"
+  },
+  "withSvg": {
+   "digital": true,
+   "press": true,
+   "pressText": "Print to press PDF"
+  }
+ }
+}
