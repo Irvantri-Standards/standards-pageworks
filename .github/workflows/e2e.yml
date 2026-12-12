@@ -80,6 +80,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Verify Standards Pageworks E2E, WCAG 2.2 AA & @media print
+        id: e2e
         if: steps.changes.outputs.run == 'true'
         run: |
           set -o pipefail
@@ -94,3 +95,26 @@ jobs:
             cat /tmp/e2e-pageworks.log >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      # Evidence is built only when the browser actually ran; a skipped run has nothing to bind.
+      - name: Build and verify the evidence manifest (issue 243)
+        if: always() && steps.changes.outputs.run == 'true'
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          E2E_OUTCOME: ${{ steps.e2e.outcome }}
+        run: |
+          mkdir -p evidence
+          cp /tmp/e2e-pageworks.log evidence/e2e.log 2>/dev/null || true
+          code() { [ "$1" = "success" ] && echo 0 || echo 1; }
+          BUN_VERSION=$(bun --version) PLAYWRIGHT_VERSION=1.65.2 node scripts/ci-evidence.mjs build --dir evidence --mode browser \
+            --command "node scripts/e2e/verify-pageworks.mjs=$(code "$E2E_OUTCOME")"
+          node scripts/ci-evidence.mjs verify --manifest evidence/evidence-manifest.json --dir evidence \
+            --expect-sha "$GITHUB_SHA" --expect-run-id "$GITHUB_RUN_ID"
+
+      - name: Upload E2E evidence (transient; not a retention guarantee)
+        if: always() && steps.changes.outputs.run == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: e2e-evidence-${{ github.sha }}
+          path: evidence/
+          retention-days: 30

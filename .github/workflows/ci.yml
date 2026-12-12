@@ -36,17 +36,24 @@ jobs:
           fi
 
       - name: Type-check (tsc --noEmit)
+        id: lint
         run: npm run lint
 
       - name: Run unit tests (node:test)
+        id: unit
         run: |
           set -o pipefail
           npm test 2>&1 | tee /tmp/unit-tests.log
 
+      - name: Test the CI evidence helper
+        run: node --test scripts/ci-evidence.test.mjs
+
       - name: Build production bundle (vite build + build-info.json)
+        id: build
         run: npm run build
 
       - name: Run static checks & chunk budget gate
+        id: static
         run: |
           set -o pipefail
           npm run check:static -- --check-dist 2>&1 | tee /tmp/static-checks.log
@@ -60,3 +67,31 @@ jobs:
             cat /tmp/static-checks.log >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Build and verify the evidence manifest (issue 243)
+        if: always()
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          LINT_OUTCOME: ${{ steps.lint.outcome }}
+          UNIT_OUTCOME: ${{ steps.unit.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          STATIC_OUTCOME: ${{ steps.static.outcome }}
+        run: |
+          mkdir -p evidence
+          cp /tmp/unit-tests.log /tmp/static-checks.log evidence/ 2>/dev/null || true
+          code() { [ "$1" = "success" ] && echo 0 || echo 1; }
+          BUN_VERSION=$(bun --version) node scripts/ci-evidence.mjs build --dir evidence --mode full \
+            --command "npm run lint=$(code "$LINT_OUTCOME")" \
+            --command "npm test=$(code "$UNIT_OUTCOME")" \
+            --command "npm run build=$(code "$BUILD_OUTCOME")" \
+            --command "npm run check:static -- --check-dist=$(code "$STATIC_OUTCOME")"
+          node scripts/ci-evidence.mjs verify --manifest evidence/evidence-manifest.json --dir evidence \
+            --expect-sha "$GITHUB_SHA" --expect-run-id "$GITHUB_RUN_ID"
+
+      - name: Upload CI evidence (transient; not a retention guarantee)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ci-evidence-${{ github.sha }}
+          path: evidence/
+          retention-days: 30
