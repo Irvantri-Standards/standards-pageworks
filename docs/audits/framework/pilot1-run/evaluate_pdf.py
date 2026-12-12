@@ -25,8 +25,10 @@ row('X03-deck/isolation','Pass' if iso(dk) else 'Fail','Only the deck print root
 # X04 press boxes
 fp=dp['finished']['firstPage']; m=fp['media']; tr=fp['trim']; bl=fp['bleed']
 dw,dh=round(m['w']-230,2),round(m['h']-317,2)
-row('X04-press-box/media','Undetermined','Per-page finished MediaBox is 230×317 mm.',f"{m['w']}×{m['h']} mm on every page ({dw:+} mm, {dh:+} mm from 230×317)",'pdf-lib MediaBox of the finished Press PDF, every page',
-    'The row states no tolerance and the freeze set none (the Owner’s to set). The measured sheet is not exactly 230×317 mm. Not recorded as Pass or Fail until the Owner sets the tolerance or confirms exact match is required.')
+TOL=0.5  # Owner-delegated decision (pilot1-run/OWNER-DECISIONS.md): press MediaBox tolerance +-0.5 mm, as the A4 row
+ok_media=abs(dw)<=TOL and abs(dh)<=TOL
+row('X04-press-box/media','Pass' if ok_media else 'Fail','Per-page finished MediaBox is 230×317 mm.',f"{m['w']}×{m['h']} mm on every page ({dw:+} mm, {dh:+} mm from 230×317)",'pdf-lib MediaBox of the finished Press PDF, every page',
+    'The row states no tolerance. Under the Owner-delegated decision recorded in OWNER-DECISIONS.md the press MediaBox tolerance is ±0.5 mm, the same as the A4 row; the deviation (+0.04, +0.16 mm) is within it. The measured sheet is not exactly 230×317 mm.')
 ok=tr and tr['x']==10 and tr['y']==10 and tr['w']==210 and tr['h']==297 and abs((m['w']-tr['w'])/2-tr['x'])<0.1 and dp['finished']['boxesAllPages']==1
 row('X04-press-box/trim','Pass' if ok else 'Fail','Per-page finished TrimBox is 210×297 mm centered on the media.',f"TrimBox {tr['w']}×{tr['h']} mm at ({tr['x']},{tr['y']}) on a {m['w']}×{m['h']} mm MediaBox; one distinct box set across all pages",'pdf-lib TrimBox against MediaBox, every page',
     'Centered within the media rounding: the margin is 10 mm left and bottom, with 10.04/10.16 mm right and top.')

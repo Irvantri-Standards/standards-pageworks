@@ -12,9 +12,9 @@ These outcomes are not yet entered as attempts in the frozen Ledger; that step n
 
 ## Batch 02: PDF rows (21)
 
-[batch-02-pdf-results.json](batch-02-pdf-results.json) was computed by [evaluate_pdf.py](evaluate_pdf.py) from [batch-02-pdf-probe-output.json](batch-02-pdf-probe-output.json) (`probe-pdf.cjs`) and [batch-02-crop-output.json](batch-02-crop-output.json) (`measure-crop.py`), on Node 22.24.0 and Chromium 156.0.8078.79 against the approved subject. Outcomes: 20 Pass, 0 Fail, 1 Undetermined.
+[batch-02-pdf-results.json](batch-02-pdf-results.json) was computed by [evaluate_pdf.py](evaluate_pdf.py) from [batch-02-pdf-probe-output.json](batch-02-pdf-probe-output.json) (`probe-pdf.cjs`) and [batch-02-crop-output.json](batch-02-crop-output.json) (`measure-crop.py`), on Node 22.24.0 and Chromium 156.0.8078.79 against the approved subject. Outcomes: 21 Pass, 0 Fail after the Owner-delegated tolerance decision in [OWNER-DECISIONS.md](OWNER-DECISIONS.md) (first version: 20 Pass, 1 Undetermined).
 
-- `X04-press-box/media` is Undetermined. The finished MediaBox is 230.04 × 317.16 mm on every page (+0.04 and +0.16 mm). The row states no tolerance and the freeze set none; the tolerance is the Owner's to set. If the Owner requires an exact match it is a Fail and needs a finding and an issue; if the Owner sets a tolerance of at least 0.2 mm it is a Pass.
+- `X04-press-box/media` is Pass under the press tolerance of ±0.5 mm set in OWNER-DECISIONS.md. The finished MediaBox is 230.04 × 317.16 mm on every page (+0.04 and +0.16 mm); the row itself states no tolerance.
 - `X04-press-box/crop` passes on a judgment: all eight mark lines sit within 0.25 mm of the 10 mm trim lines (line width 0.2 mm, pixel 0.1 mm), and the row states no tolerance.
 - `X04-finish/*-metadata` compares keywords ignoring comma separators, because pdf-lib stores them as one space-separated string.
 
@@ -78,5 +78,11 @@ The issue is not fixed. Outcomes are not yet entered as attempts in the frozen L
 [batch-09-deck-results.json](batch-09-deck-results.json) was computed by [evaluate_deck.py](evaluate_deck.py) from [batch-09-deck-probe-output.json](batch-09-deck-probe-output.json) (`probe-deck.mjs`: engine through `tsx`, panel in Chromium 156.0.8078.79, Node 22.24.0). Four rules (headline, line count, footer attribution, slide fit), each as an engine row and a Preflight panel row. Outcomes: 8 Pass, 0 Fail. Each trigger produced its message in both paths and no paired control did.
 
 The rows pin no standard clause (implemented rules); the subject tags them `E04 §5.2.1`, `§5.2.3` and `§5.2.4`, recorded as notes. For slide fit, the engine row is given the overflow slide IDs as the recipe states, because the real overflow set comes from the browser render; the panel row observed the real render.
+
+Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 10: X01 Distribution and Revision History rows (14)
+
+[batch-10-structure-results.json](batch-10-structure-results.json) was computed by [evaluate_structure.py](evaluate_structure.py) from [batch-10-structure-probe-output.json](batch-10-structure-probe-output.json) (`probe-structure.mjs`: engine through `tsx`, panel in Chromium 156.0.8078.79, Node 22.24.0). Seven rules (recipient field, missing revision, revision field, revision version, top version, date, type), each as an engine row and a Preflight panel row, 14 input values in all. Outcomes: 14 Pass, 0 Fail. Every input produced its message and the pinned clause in both paths, and the unmodified control produced none. The missing-revision message is tagged `E01 §5.1.4 / E05 §5.8`, which includes the pinned `E01 5.1.4`.
 
 Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
