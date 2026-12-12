@@ -46,7 +46,7 @@ jobs:
           npm test 2>&1 | tee /tmp/unit-tests.log
 
       - name: Test the CI evidence helper
-        run: node --test scripts/ci-evidence.test.mjs scripts/dependency-upgrade.test.mjs
+        run: node --test scripts/ci-evidence.test.mjs scripts/dependency-upgrade.test.mjs scripts/inspection-exec/run.test.mjs
 
       - name: Build production bundle (vite build + build-info.json)
         id: build
