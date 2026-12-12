@@ -42,5 +42,5 @@ still Pending and the items below stay the Owner's.
 ## Still the Owner's
 
 Exact scope digest and freeze attestation; independent authority and capability references; independent trust anchor and resolver
-material; acceptance of the companion harnesses; the role change (Inspector Claude, independent Reviewer the Owner, recorded on #200);
+material; acceptance of the companion harnesses; the role change (Inspector Claude, Reviewer the Owner (self-re-review default, ADR 0030), recorded on #200);
 run authorization; the private Drive evidence folder (synthetic data, owner-only, no sharing links).

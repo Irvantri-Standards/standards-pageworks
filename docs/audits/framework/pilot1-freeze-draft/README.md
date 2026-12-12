@@ -79,7 +79,7 @@ bytes, and check that the 562 selections and exclusions still reflect the approv
 Escalate a preparation blocker only on an explicit Owner order for that work or when the
 same blocker remains unresolved after two recorded self-re-review passes. Claude’s earlier
 review verified the 16 accepted fixture bytes. Under the Owner's recorded confirmation on #200 (2026-12-11), Claude is the proposed
-Inspector and the Repository Owner is the proposed independent Reviewer for the formal inspection.
+Inspector and the Repository Owner is the proposed Reviewer for the formal inspection; review depth follows the self-re-review default ([ADR 0030](../../../adr/0030-pilot1-freeze-roles-follow-self-re-review.md)).
 The Owner remains the Approver. Authority and capability receipts for all three roles are still pending.
 
 ## Before freeze

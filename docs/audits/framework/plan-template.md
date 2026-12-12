@@ -245,7 +245,7 @@ Complete before freeze; placeholders are not assertions. Keep inline fixtures, n
 | Subject source pin | exact commit/version and inventory digest; compare base planning pin and historical branch inventory observation, then account for actual current subject paths; approve proposed exclusions |
 | Build and deployed URL | repository-backed UI and every requiresBuild row: actual manifest SHA, branch, builtAt, timestamp, URL; mismatch Blocked, no substituted planning pin; static/no-build applicability explicit and reviewed |
 | Criteria | Approved version/commit + exact clause; local criteria pinned; proposed pilot criteria explicitly agreed. ADR 0025 resolves the G01 version discrepancy on main: G01 v2.1.0 at Design `3d81f13b4d2ac60dfa33bbda03c21d05d6a3ea5b`; current Pageworks governance at `3ceb4ba3391fc8a498c305738962a6823b21d855`. Distinguish historical subject-local references from the actual selected source and refresh them at scope freeze. |
-| Roles | named Inspector, independent Inspection Reviewer or Owner, Owner Approver; no agent Approver |
+| Roles | named Inspector, Inspection Reviewer (self-re-review by default, G03 5.7.6; Owner or independent agent per G03 5.7.3), Owner Approver; no agent Approver |
 | Methods / tools | versions, OS, browser(s), actual supported-browser policy, PDF tools, actual test commands, CI run IDs |
 | Scope in/out | exact inventory IDs, routes/elements, states, criteria, dimensions; exclusions and rationale; high-risk approval reference |
 | Assurance thresholds | apply ADR 0026 E3; approve actual mandatory and high-criticality applicability, specific permitted nonmandatory normal/low gaps and evidence sufficiency; record Approver reference |
