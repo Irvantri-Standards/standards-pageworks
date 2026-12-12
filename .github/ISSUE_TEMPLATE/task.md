@@ -17,5 +17,5 @@ labels: []
 - R0: docs, copy, comments, test-only changes
 - R1: ordinary code changes
 - R2: any path in `.github/CODEOWNERS`, dependencies, CI, storage, file import/parsing, `AGENTS.md` rules
-**Required operations:** READ / EDIT / EXEC / GIT / GH / CI / PREVIEW / WEB / INT, with a qualifier where the task needs one (for example `EXEC:delegated`, `CI:github-actions:dispatch`); acceptable modes (direct / delegated / assisted); minimum assurance (verified unless stated)
+**Required operations** (for the complete outcome; no platform is named): READ / EDIT / EXEC / GIT / GH / CI / PREVIEW / WEB / INT, with a qualifier where the task needs one (for example `EXEC:delegated`, `CI:github-actions:dispatch`); acceptable modes (direct / delegated / assisted); formal assurance required, if any
 **Related ADRs:**
