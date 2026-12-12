@@ -1,0 +1,48 @@
+{
+ "filesDifferingBetweenBuilds": [
+  "build-info.json",
+  "sw.js"
+ ],
+ "treeDigestApproved": "86435c7fd84c64de821af97a272fac49fde2129643fa6ab13150f3890bb4cde3",
+ "treeDigestCandidate": "5d5a7c37af03dac76c9459dd4323301e5ed40a26592536580e54eb9322048953",
+ "warm": {
+  "caches": [
+   "pageworks-5370bef-33850aca"
+  ],
+  "sw": {
+   "active": true,
+   "waiting": false,
+   "url": "http://127.0.0.1:41661/sw.js",
+   "state": "activated"
+  },
+  "controlled": true,
+  "folios": [
+   "Pilot 1 Approved Document"
+  ]
+ },
+ "updateCall": {
+  "installing": true,
+  "waiting": false
+ },
+ "afterUpdate": {
+  "caches": [
+   "pageworks-cand001-33850aca"
+  ],
+  "sw": {
+   "active": true,
+   "waiting": false,
+   "url": "http://127.0.0.1:41661/sw.js",
+   "state": "activated"
+  },
+  "folios": [
+   "Pilot 1 Approved Document"
+  ]
+ },
+ "offlineAfterUpdate": {
+  "loaded": true,
+  "folios": [
+   "Pilot 1 Approved Document"
+  ],
+  "route": "#doc/pilot1-approved-document"
+ }
+}

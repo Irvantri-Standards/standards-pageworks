@@ -1,0 +1,16 @@
+{
+  "probe": "pilot1-cache-update-inputs/probe-cache-update.cjs",
+  "probeOutputSha256": "e89e3f9e220583f8c0e49d38a431723a2093144828b5ffca84776b35e876378d",
+  "rows": {
+    "C04-offline/cache-update": {
+      "outcome": "Pass",
+      "expected": "A changed manifest enables the intended service worker cache update path; previously saved folios remain available.",
+      "actual": "builds differ only in build-info.json and sw.js: True; approved build active, controlling, one cache: True; saved folio present before update: True; update found the new worker: True; new cache present and old cache deleted: True; new worker activated: True; saved folio retained after update: True; offline reload opens the saved folio: True; caches ['pageworks-5370bef-33850aca'] -> ['pageworks-cand001-33850aca']",
+      "measurement": "Approved build and the Owner-approved candidate (distinct manifest identity only) served from one loopback origin in Chromium; registration.update(), then offline reload"
+    }
+  },
+  "counts": {
+    "Pass": 1,
+    "Fail": 0
+  }
+}
