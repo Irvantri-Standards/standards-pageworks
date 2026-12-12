@@ -1,0 +1,181 @@
+{
+ "status": {
+  "Planned": {
+   "digital": true,
+   "press": false,
+   "pressText": "Locked",
+   "preview": true,
+   "checks": "All preflight checks pass — ready to print to digital PDF"
+  },
+  "Draft": {
+   "digital": true,
+   "press": false,
+   "pressText": "Locked",
+   "preview": true,
+   "checks": "All preflight checks pass — ready to print to digital PDF"
+  },
+  "In Review": {
+   "digital": true,
+   "press": false,
+   "pressText": "Locked",
+   "preview": true,
+   "checks": "All preflight checks pass — ready to print to digital PDF"
+  },
+  "Approved": {
+   "digital": true,
+   "press": true,
+   "pressText": "Print to press PDF",
+   "preview": true,
+   "checks": "All preflight checks pass — ready to print to digital PDF"
+  },
+  "Sync Required": {
+   "digital": true,
+   "press": false,
+   "pressText": "Locked",
+   "preview": true,
+   "checks": "All preflight checks pass — ready to print to digital PDF"
+  },
+  "Deprecated": {
+   "digital": true,
+   "press": false,
+   "pressText": "Locked",
+   "preview": true,
+   "checks": "All preflight checks pass — ready to print to digital PDF"
+  }
+ },
+ "range": {
+  "whole": {
+   "digital": true,
+   "press": true,
+   "pressText": "Print to press PDF",
+   "preview": true,
+   "checks": "All preflight checks pass — ready to print to digital PDF"
+  },
+  "custom": {
+   "digital": true,
+   "press": true,
+   "pressText": "Print to press PDF",
+   "preview": true,
+   "checks": "All checks pass on pages 1–2 — ready for excerpt export"
+  },
+  "invalid": {
+   "digital": false,
+   "press": false,
+   "pressText": "Blocked",
+   "preview": false,
+   "checks": "Enter valid pages (1–10) to run scoped checks."
+  },
+  "malformed": {
+   "digital": false,
+   "press": false,
+   "pressText": "Blocked",
+   "preview": false,
+   "checks": "Enter valid pages (1–10) to run scoped checks."
+  }
+ },
+ "section": {
+  "whole": "All preflight checks pass — ready to print to digital PDF",
+  "sections": "Section only Page(s) only Section to export Cover (p. 1) Original page numbers are preserved. Step 1 · Print document to digital PDF Prints Cover only with original page numbers. Print to digital PDF Step 2 ",
+  "state": {
+   "digital": true,
+   "press": true,
+   "pressText": "Print to press PDF",
+   "preview": true,
+   "checks": "All checks pass in Cover (p. 1) — ready for excerpt export"
+  }
+ },
+ "preview": {
+  "label": "230 × 317 mm · 3 mm bleed",
+  "pageMm": {
+   "w": 230,
+   "h": 317
+  },
+  "trimMm": {
+   "w": 210,
+   "h": 297,
+   "l": 10,
+   "t": 10
+  },
+  "bleedAroundTrimMm": {
+   "l": 10,
+   "t": 10,
+   "r": 10,
+   "b": 10
+  },
+  "marksDisplayed": "block",
+  "marks": [
+   {
+    "c": "pw-cm-tl-h",
+    "l": 2,
+    "t": 10,
+    "r": 223,
+    "b": 306.81,
+    "w": 5,
+    "h": 0.2
+   },
+   {
+    "c": "pw-cm-tl-v",
+    "l": 10,
+    "t": 2,
+    "r": 219.81,
+    "b": 310.01,
+    "w": 0.2,
+    "h": 5
+   },
+   {
+    "c": "pw-cm-tr-h",
+    "l": 223.01,
+    "t": 10,
+    "r": 2,
+    "b": 306.81,
+    "w": 5,
+    "h": 0.2
+   },
+   {
+    "c": "pw-cm-tr-v",
+    "l": 219.81,
+    "t": 2,
+    "r": 10,
+    "b": 310.01,
+    "w": 0.2,
+    "h": 5
+   },
+   {
+    "c": "pw-cm-bl-h",
+    "l": 2,
+    "t": 306.81,
+    "r": 223,
+    "b": 10,
+    "w": 5,
+    "h": 0.2
+   },
+   {
+    "c": "pw-cm-bl-v",
+    "l": 10,
+    "t": 310.01,
+    "r": 219.81,
+    "b": 2,
+    "w": 0.2,
+    "h": 5
+   },
+   {
+    "c": "pw-cm-br-h",
+    "l": 223.01,
+    "t": 306.81,
+    "r": 2,
+    "b": 10,
+    "w": 5,
+    "h": 0.2
+   },
+   {
+    "c": "pw-cm-br-v",
+    "l": 219.81,
+    "t": 310.01,
+    "r": 10,
+    "b": 2,
+    "w": 0.2,
+    "h": 5
+   }
+  ]
+ }
+}

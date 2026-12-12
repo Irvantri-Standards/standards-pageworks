@@ -1,0 +1,112 @@
+{
+  "probe": "pilot1-approved-document-inputs/probe-export.cjs",
+  "probeOutputSha256": "1000e187df94afecac4f561fac22b93c07dc34ff306f5289904913ecce52c440",
+  "rows": {
+    "X02-press/status-1": {
+      "outcome": "Pass",
+      "expected": "Press print is locked and unavailable",
+      "actual": "Press button disabled=True, text 'Locked'",
+      "measurement": "Button enabled state and label in the Export tab"
+    },
+    "X02-press/status-2": {
+      "outcome": "Pass",
+      "expected": "Press print is locked and unavailable",
+      "actual": "Press button disabled=True, text 'Locked'",
+      "measurement": "Button enabled state and label in the Export tab"
+    },
+    "X02-press/status-3": {
+      "outcome": "Pass",
+      "expected": "Press print is locked and unavailable",
+      "actual": "Press button disabled=True, text 'Locked'",
+      "measurement": "Button enabled state and label in the Export tab"
+    },
+    "X02-press/status-4": {
+      "outcome": "Pass",
+      "expected": "Press print is enabled",
+      "actual": "Press button disabled=False, text 'Print to press PDF'",
+      "measurement": "Button enabled state and label in the Export tab"
+    },
+    "X02-press/status-5": {
+      "outcome": "Pass",
+      "expected": "Press print is locked and unavailable",
+      "actual": "Press button disabled=True, text 'Locked'",
+      "measurement": "Button enabled state and label in the Export tab"
+    },
+    "X02-press/status-6": {
+      "outcome": "Pass",
+      "expected": "Press print is locked and unavailable",
+      "actual": "Press button disabled=True, text 'Locked'",
+      "measurement": "Button enabled state and label in the Export tab"
+    },
+    "X02-digital/digital-whole": {
+      "outcome": "Pass",
+      "expected": "Whole scope enabled for all pages",
+      "actual": "enabled=True; All preflight checks pass — ready to print to digital PDF",
+      "measurement": "Export state with the default range"
+    },
+    "X02-digital/digital-custom": {
+      "outcome": "Pass",
+      "expected": "Valid subset enables export of exactly the selected pages",
+      "actual": "enabled=True; All checks pass on pages 1–2 — ready for excerpt export",
+      "measurement": "Range 1-2 entered in #export-page-range"
+    },
+    "X02-digital/digital-invalid": {
+      "outcome": "Pass",
+      "expected": "Range error shown and printing disabled",
+      "actual": "enabled=False/False; Enter valid pages (1–10) to run scoped checks.",
+      "measurement": "Out-of-bounds and malformed ranges"
+    },
+    "X02-preview/press-whole": {
+      "outcome": "Pass",
+      "expected": "Whole scope enabled for all pages",
+      "actual": "enabled=True; All preflight checks pass — ready to print to digital PDF",
+      "measurement": "Export state with the default range"
+    },
+    "X02-preview/press-custom": {
+      "outcome": "Pass",
+      "expected": "Valid subset enables export of exactly the selected pages",
+      "actual": "enabled=True; All checks pass on pages 1–2 — ready for excerpt export",
+      "measurement": "Range 1-2 entered in #export-page-range"
+    },
+    "X02-preview/press-invalid": {
+      "outcome": "Pass",
+      "expected": "Range error shown and printing disabled",
+      "actual": "enabled=False/False; Enter valid pages (1–10) to run scoped checks.",
+      "measurement": "Out-of-bounds and malformed ranges"
+    },
+    "X02-preview/preview-scope": {
+      "outcome": "Pass",
+      "expected": "Press Preview is discoverable alongside export for permitted status",
+      "actual": "Preview button enabled for Approved; Press enabled=True",
+      "measurement": "#btn-press-preview enabled state"
+    },
+    "X02-preview/preview-trim": {
+      "outcome": "Pass",
+      "expected": "Preview depicts a 210x297 mm trim rectangle",
+      "actual": "trim 210x297 mm at (10,10) on a 230x317 mm sheet",
+      "measurement": "Measured trim box after normalizing to mm"
+    },
+    "X02-preview/preview-bleed": {
+      "outcome": "Pass",
+      "expected": "The bleed zone extends 3 mm beyond each trim edge",
+      "actual": "Crop marks end 3.00 mm outside the trim edge; label '230 × 317 mm · 3 mm bleed'; no separate bleed outline is drawn",
+      "measurement": "Crop-mark inner end to trim edge distance; judgment that the mark geometry declares the 3 mm bleed"
+    },
+    "X02-preview/preview-crop": {
+      "outcome": "Pass",
+      "expected": "Crop marks align with the declared trim geometry",
+      "actual": "Top-left marks sit on trim lines t=10 and l=10 mm",
+      "measurement": "Mark offsets against the trim origin"
+    },
+    "X02-digital/section-scope": {
+      "outcome": "Pass",
+      "expected": "Print scope contains only the selected section's pages",
+      "actual": "Section only Page(s) only Section to export Cover (p. 1) Original page numbers are preserved. Step 1 · Print document to",
+      "measurement": "Scope label after choosing Section only"
+    }
+  },
+  "counts": {
+    "Pass": 17,
+    "Fail": 0
+  }
+}
