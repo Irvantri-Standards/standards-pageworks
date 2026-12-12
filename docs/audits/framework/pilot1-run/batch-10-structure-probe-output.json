@@ -1,0 +1,62 @@
+{
+ "control": {
+  "engineHasStructureIssue": false,
+  "panelHasStructureIssue": false
+ },
+ "recipient-field distributionRows.0.name=\"\"": {
+  "engine": true,
+  "panel": true
+ },
+ "recipient-field distributionRows.0.role=\"\"": {
+  "engine": true,
+  "panel": true
+ },
+ "recipient-field distributionRows.0.org=\"\"": {
+  "engine": true,
+  "panel": true
+ },
+ "missing-revision revisionRows=[]": {
+  "engine": true,
+  "panel": true
+ },
+ "revision-field revisionRows.0.version=\"\"": {
+  "engine": true,
+  "panel": true
+ },
+ "revision-field revisionRows.0.date=\"\"": {
+  "engine": true,
+  "panel": true
+ },
+ "revision-field revisionRows.0.type=\"\"": {
+  "engine": true,
+  "panel": true
+ },
+ "revision-field revisionRows.0.summary=\"\"": {
+  "engine": true,
+  "panel": true
+ },
+ "revision-field revisionRows.0.approver=\"\"": {
+  "engine": true,
+  "panel": true
+ },
+ "revision-version revisionRows.0.version=\"1.2\"": {
+  "engine": true,
+  "panel": true
+ },
+ "revision-version revisionRows.0.version=\"v0.0.0\"": {
+  "engine": true,
+  "panel": true
+ },
+ "revision-top-version revisionRows.0.version=\"v0.4.0\"": {
+  "engine": true,
+  "panel": true
+ },
+ "revision-date revisionRows.0.date=\"2026-02-30\"": {
+  "engine": true,
+  "panel": true
+ },
+ "revision-type revisionRows.0.type=\"Draft\"": {
+  "engine": true,
+  "panel": true
+ }
+}

@@ -1,0 +1,94 @@
+{
+  "probe": "pilot1-structure-inputs/probe-structure.mjs",
+  "probeOutputSha256": "b0eb1ccf4fe5cb4518282dd10480c9894437dafcf895a84167d60424e681586d",
+  "rows": {
+    "X01-rule/recipient-field-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected row; the unmodified control omits it",
+      "actual": "3 input value(s) (distributionRows.0.name, distributionRows.0.role, distributionRows.0.org): message 'Distribution row 1 needs a name, role, and organization.' present in the engine output for 3 of 3; control clean: True; clause shown E01 §5.1.4, row pins E01 §5.1.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/recipient-field-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected row with the matching clause/message and the unmodified control omits it",
+      "actual": "3 input value(s) (distributionRows.0.name, distributionRows.0.role, distributionRows.0.org): message 'Distribution row 1 needs a name, role, and organization.' present in the Preflight panel for 3 of 3; control clean: True; clause shown E01 §5.1.4, row pins E01 §5.1.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/missing-revision-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected row; the unmodified control omits it",
+      "actual": "1 input value(s) (revisionRows): message 'Add at least one revision history row.' present in the engine output for 1 of 1; control clean: True; clause shown E01 §5.1.4 / E05 §5.8, row pins E01 §5.1.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/missing-revision-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected row with the matching clause/message and the unmodified control omits it",
+      "actual": "1 input value(s) (revisionRows): message 'Add at least one revision history row.' present in the Preflight panel for 1 of 1; control clean: True; clause shown E01 §5.1.4 / E05 §5.8, row pins E01 §5.1.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/revision-field-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected row; the unmodified control omits it",
+      "actual": "5 input value(s) (revisionRows.0.version, revisionRows.0.date, revisionRows.0.type, revisionRows.0.summary, revisionRows.0.approver): message 'Revision history row 1 needs a version, date, type, summary, and approver.' present in the engine output for 5 of 5; control clean: True; clause shown E01 §5.1.4, row pins E01 §5.1.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/revision-field-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected row with the matching clause/message and the unmodified control omits it",
+      "actual": "5 input value(s) (revisionRows.0.version, revisionRows.0.date, revisionRows.0.type, revisionRows.0.summary, revisionRows.0.approver): message 'Revision history row 1 needs a version, date, type, summary, and approver.' present in the Preflight panel for 5 of 5; control clean: True; clause shown E01 §5.1.4, row pins E01 §5.1.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/revision-version-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected row; the unmodified control omits it",
+      "actual": "2 input value(s) (revisionRows.0.version): message 'has invalid version' present in the engine output for 2 of 2; control clean: True; clause shown E01 §5.1.4, row pins E01 §5.1.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/revision-version-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected row with the matching clause/message and the unmodified control omits it",
+      "actual": "2 input value(s) (revisionRows.0.version): message 'has invalid version' present in the Preflight panel for 2 of 2; control clean: True; clause shown E01 §5.1.4, row pins E01 §5.1.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/revision-top-version-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected row; the unmodified control omits it",
+      "actual": "1 input value(s) (revisionRows.0.version): message 'must match document version' present in the engine output for 1 of 1; control clean: True; clause shown E01 §5.1.4, row pins E01 §5.1.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/revision-top-version-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected row with the matching clause/message and the unmodified control omits it",
+      "actual": "1 input value(s) (revisionRows.0.version): message 'must match document version' present in the Preflight panel for 1 of 1; control clean: True; clause shown E01 §5.1.4, row pins E01 §5.1.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/revision-date-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected row; the unmodified control omits it",
+      "actual": "1 input value(s) (revisionRows.0.date): message 'has invalid ISO 8601 date' present in the engine output for 1 of 1; control clean: True; clause shown C04 §5.2, row pins C04 §5.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/revision-date-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected row with the matching clause/message and the unmodified control omits it",
+      "actual": "1 input value(s) (revisionRows.0.date): message 'has invalid ISO 8601 date' present in the Preflight panel for 1 of 1; control clean: True; clause shown C04 §5.2, row pins C04 §5.2",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/revision-type-engine": {
+      "outcome": "Pass",
+      "expected": "Violating input adds the matching clause/message at the affected row; the unmodified control omits it",
+      "actual": "1 input value(s) (revisionRows.0.type): message 'must be Major, Minor, Errata, or Pre-Release' present in the engine output for 1 of 1; control clean: True; clause shown E01 §5.1.4, row pins E01 §5.1.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    },
+    "X01-rule/revision-type-panel": {
+      "outcome": "Pass",
+      "expected": "The live Preflight panel names the affected row with the matching clause/message and the unmodified control omits it",
+      "actual": "1 input value(s) (revisionRows.0.type): message 'must be Major, Minor, Errata, or Pre-Release' present in the Preflight panel for 1 of 1; control clean: True; clause shown E01 §5.1.4, row pins E01 §5.1.4",
+      "measurement": "Engine through tsx on the approved subject source and the live panel in Chromium on its build, same input"
+    }
+  },
+  "counts": {
+    "Pass": 14,
+    "Fail": 0
+  }
+}

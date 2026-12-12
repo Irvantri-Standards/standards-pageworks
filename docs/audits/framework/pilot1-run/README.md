@@ -80,3 +80,9 @@ The issue is not fixed. Outcomes are not yet entered as attempts in the frozen L
 The rows pin no standard clause (implemented rules); the subject tags them `E04 §5.2.1`, `§5.2.3` and `§5.2.4`, recorded as notes. For slide fit, the engine row is given the overflow slide IDs as the recipe states, because the real overflow set comes from the browser render; the panel row observed the real render.
 
 Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
+
+## Batch 10: X01 Distribution and Revision History rows (14)
+
+[batch-10-structure-results.json](batch-10-structure-results.json) was computed by [evaluate_structure.py](evaluate_structure.py) from [batch-10-structure-probe-output.json](batch-10-structure-probe-output.json) (`probe-structure.mjs`: engine through `tsx`, panel in Chromium 156.0.8078.79, Node 22.24.0). Seven rules (recipient field, missing revision, revision field, revision version, top version, date, type), each as an engine row and a Preflight panel row, 14 input values in all. Outcomes: 14 Pass, 0 Fail. Every input produced its message and the pinned clause in both paths, and the unmodified control produced none. The missing-revision message is tagged `E01 §5.1.4 / E05 §5.8`, which includes the pinned `E01 5.1.4`.
+
+Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
