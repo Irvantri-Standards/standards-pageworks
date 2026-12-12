@@ -2,6 +2,8 @@
 
 Standards Design exists so that cross-platform AI-assisted work can pass from one registered platform to another. This note lets a platform with enough capability pick up exactly where the last one stopped. It is a procedure, not an authority record. Read `AGENTS.md`, then the live state on GitHub, never memory.
 
+**Handing over to another platform? Read [HANDOFF.md](HANDOFF.md) first.**
+
 ## State (update this section at every batch)
 
 - **Frozen:** scope digest `8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf`, trust digest `1e5d25f606ea6221116b3452b4f058059668f610512ae0db74943612b5da100b`, frozen Ledger, resolver, attestation and trust file in `docs/audits/framework/pilot1-freeze-package/frozen/`. Confirm with `--mode freeze` after `pilot1-freeze-package/tools/build.py` regenerates the material root.

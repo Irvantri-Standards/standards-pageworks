@@ -22,5 +22,5 @@ Status after batch 17: 282 of 562 rows executed (272 Pass, 10 Fail). [attempts-d
 - Batch 17 ran the subject's own `check-static.mjs` and `e2e/verify-pageworks.mjs`; the e2e needed `axe-core`, which the subject does not carry, so I installed 4.14.1 (the version `.github/workflows/e2e.yml` pins) in a separate directory and left the approved tree unchanged.
 - The probes are draft harnesses, not accepted ones; accepting them is a freeze decision.
 - Batch 12 added `probe-cover-boundary-panel.cjs` for the 12 length and 3 waiver rows.
-- Ten Fail outcomes stand against `5370befa`; fixes are open PRs (#266, #269, #270; #268 by another contributor; none yet for #275) and a re-run on a fixed build needs your separate authorization.
+- Ten Fail outcomes stand against `5370befa`; fixes for #229, #230, #248 and #255 are merged (#269, #268, #270, #266; checked 2026-12-12), #275 is closed with no fix on `main`, and a re-run on a fixed build needs your separate authorization.
 - 280 rows are not executed (242 `INV:src/utils`, 19 `INV:src/types`, and a few scripts, workflow and manifest rows). They need new probes or source-inspection records.
