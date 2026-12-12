@@ -45,3 +45,12 @@ Both Fails were already filed as product issues when the inputs were bound; they
 Two judgments are stated in the results: after a search result is chosen, and after Escape, focus rests at the top of the editor (the skip link or sidebar header) and the search input stays visible. The rows allow the implemented interaction, so these are recorded as observed.
 
 The 23 `S07-primitives` open/select/escape rows come from `pilot1-select-inputs` and are a later batch. Outcomes are not yet entered as Ledger attempts. Dispositions remain Pending.
+
+## Batch 06: S07 select rows (24)
+
+[batch-06-select-results.json](batch-06-select-results.json) was computed by [evaluate_select.py](evaluate_select.py) from [batch-06-select-probe-output.json](batch-06-select-probe-output.json) (`probe-select.cjs` at 1440×900 and 390×844, Chromium 156.0.8078.79, Node 22.24.0). Each row covers eight controls across both viewports (open, select, escape) and passes only when both pass. Outcomes: 23 Pass, 1 Fail.
+
+- `S07-primitives/deck-status-select` Fails (finding `PW-INSP-20261207-S07`, issue [#248](https://github.com/Irvantri-Standards/standards-pageworks/issues/248), opened with this batch). At 390×844, with the status at Draft, open then ArrowDown then Enter closes the list without committing; the stored status stays Draft. A second ArrowDown, or a mouse click, commits. At 1440×900 the same keys commit In Review. It reproduced on three consecutive runs and with a one-second wait after opening. The other seven controls pass at both widths.
+- The first run of the probe timed out on every control because it was given the wrong root. `probe-select.cjs` serves its root directly, so it needs the `dist` folder. That run is not a result.
+
+The issue is not fixed. Outcomes are not yet entered as attempts in the frozen Ledger. Dispositions remain Pending.
