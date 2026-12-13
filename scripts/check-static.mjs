@@ -512,7 +512,11 @@ let docParityIssues = 0;
     }
   }
   if (fs.existsSync(path.join(ROOT, '.agents', 'skills'))) {
-    for (const file of walkFiles(path.join(ROOT, '.agents', 'skills'), ['.md'])) livingDocs.push(rel(file));
+    // Vendored third-party skills (pinned by digest in AGENTS.md) are not this repository's living docs.
+    const VENDORED_SKILLS = /^\.agents\/skills\/archify(?:-pr)?\//;
+    for (const file of walkFiles(path.join(ROOT, '.agents', 'skills'), ['.md'])) {
+      if (!VENDORED_SKILLS.test(rel(file))) livingDocs.push(rel(file));
+    }
   }
   const docBodies = Object.fromEntries(livingDocs.map((d) => [d, readDoc(d)]));
 

@@ -93,12 +93,13 @@ Canonical names: `Product` or `Product (Surface)` only (`G01 §5.2.5`); no model
 | --- | --- | --- | --- |
 | `wrangler` | `package.json` (`devDependencies`) | `4.171.0` | Cloudflare Workers deploy tool (`G02 §5.1.3`) |
 | Cloudflare MCP | `https://mcp.cloudflare.com/mcp` | `remote` | Workers Builds & deployment diagnostics |
-| Repo skills (5) | `.agents/skills/` → `.claude/skills/` | repo HEAD | `ai-studio-pr-handoff`, `add-normative-rule`, `inspection-report`, `sync-standards-tokens`, `verify-print-and-deploy` |
+| Repo skills (7) | `.agents/skills/` → `.claude/skills/` | repo HEAD | `ai-studio-pr-handoff`, `add-normative-rule`, `inspection-report`, `sync-standards-tokens`, `verify-print-and-deploy`, `archify`, `archify-pr` (vendored third-party, unmodified; pins below) |
 | `modern-web-guidance` | `github.com/GoogleChrome/modern-web-guidance` (`v0.0.194`) | `b31dc0a43ff5d19bcf386a3476a216f3b39a6f55` | React 19, WCAG 2.2 AA, SVG/HTML, `@media print` |
 | `verification-before-completion` | `github.com/obra/superpowers` (`v7.0.2`) | `22f0b463e7a5e579904dd6211a520321035526f7` | Pre-completion command evidence |
 | `mattpocock/skills` (6) | `github.com/mattpocock/skills` | `72188b29f453b07d5759c56e303e1542cb1cea92` | `domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents` |
 | `security-audit` | `github.com/cloudflare/security-audit-skill` | `c1c8a8c1471069fb0e188eeaff69b8e8db6564a8` | Guidance mode on import parsing, SVG, `localStorage` |
-| `archify` / `archify-pr` | `archify.si` (`~/.agents/.skill-lock.json`) | `3.3.4` (`sha256:7607f794…`, `49fb4562…`) | Internal diagrams/PR walkthroughs only (`ARCHIFY_UPDATE_CHECK_DISABLED=1`, `ARCHIFY_UPDATE_NOTICE_DISABLED=1`); never replace `irvantri-standards` tokens |
+| `archify` (`3.3.5`, Apache-2.0) | `archify.si` (`.well-known/agent-skills`), vendored in `.agents/skills/archify/` | `sha256:4a17373c724aec1ee821e07f3516941d7c378639f82d75253091805aee0e1877` | Internal diagrams only (`ARCHIFY_UPDATE_CHECK_DISABLED=1`, `ARCHIFY_UPDATE_NOTICE_DISABLED=1`); never replace `irvantri-standards` tokens |
+| `archify-pr` (`3.3.5`, Apache-2.0) | `archify.si` (`.well-known/agent-skills`), vendored in `.agents/skills/archify-pr/` | `sha256:f3217ea7b1e1e46b5a12bc0439a25482a22b9e952e90a52ef85593fe6d3f5a3f` | PR walkthroughs only; same limits as `archify` |
 - [archify explainer: on-demand]
 - [archify pr: on-demand]
 
