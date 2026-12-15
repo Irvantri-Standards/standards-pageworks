@@ -2,6 +2,8 @@ import React, { useRef, useState } from 'react';
 import { handleMenuTriggerKeyDown } from '../hooks/useMenuFocus';
 import { DocumentSection } from '../types/pageworks';
 import { ChapterAction } from '../utils/documentSections';
+import { MenuInitialFocus } from '../utils/menuFocus';
+import { ActionMenu } from './ActionMenu';
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -27,8 +29,6 @@ interface DocumentOutlineRailProps {
 
 const FOCUS_RING =
   'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
-
-const CHAPTER_MENU_ITEM_CLASS = `${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer`;
 
 export function DocumentOutlineRail({
   sections,
@@ -62,8 +62,8 @@ export function DocumentOutlineRail({
   ) => {
     const rect = triggerEl.getBoundingClientRect();
     const left = Math.min(window.innerWidth - 220, Math.max(12, rect.left));
-    const openAbove = rect.bottom + 180 > window.innerHeight;
-    const top = openAbove ? Math.max(12, rect.top - 180) : rect.bottom + 4;
+    const openAbove = rect.bottom + 250 > window.innerHeight;
+    const top = openAbove ? Math.max(12, rect.top - 250) : rect.bottom + 4;
     setChapterMenu({ id: secId, left, top, initialFocus, triggerEl });
   };
 
@@ -218,13 +218,12 @@ export function DocumentOutlineRail({
                         setChapterMenu(null);
                         return;
                       }
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const left = Math.min(window.innerWidth - 220, Math.max(12, rect.left));
-                      const openAbove = rect.bottom + 250 > window.innerHeight;
-                      const top = openAbove
-                        ? Math.max(12, rect.top - 250)
-                        : rect.bottom + 4;
-                      setChapterMenu({ id: sec.id, left, top });
+                      openChapterMenu(sec.id, e.currentTarget, 'first');
+                    }}
+                    onKeyDown={(e) => {
+                      handleMenuTriggerKeyDown(e, isMenuOpen, (initialFocus) => {
+                        openChapterMenu(sec.id, e.currentTarget, initialFocus);
+                      });
                     }}
                     className={`${FOCUS_RING} inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control-hover dark:hover:bg-dark-control-hover hover:text-light-on-control dark:hover:text-dark-on-control transition-all duration-state-change cursor-pointer overflow-hidden ${
                       isMenuOpen
@@ -357,49 +356,39 @@ export function DocumentOutlineRail({
               setChapterMenu(null);
               onChapterAction('move-top', target);
             }}
-            className={CHAPTER_MENU_ITEM_CLASS}
           >
             <ArrowUpIcon className="w-4 h-4 text-text-muted" />
             <span>Move to top</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
+          </ActionMenu.Item>
+          <ActionMenu.Item
             disabled={isFirstChapter}
             onClick={() => {
               const target = chapterMenu.id;
               setChapterMenu(null);
               onChapterAction('move-up', target);
             }}
-            className={CHAPTER_MENU_ITEM_CLASS}
           >
             <ArrowUpIcon className="w-4 h-4 text-text-muted" />
             <span>Move up</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
+          </ActionMenu.Item>
+          <ActionMenu.Item
             disabled={isLastChapter}
             onClick={() => {
               const target = chapterMenu.id;
               setChapterMenu(null);
               onChapterAction('move-down', target);
             }}
-            className={CHAPTER_MENU_ITEM_CLASS}
           >
             <ArrowDownIcon className="w-4 h-4 text-text-muted" />
             <span>Move down</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
+          </ActionMenu.Item>
+          <ActionMenu.Item
             disabled={isLastChapter}
             onClick={() => {
               const target = chapterMenu.id;
               setChapterMenu(null);
               onChapterAction('move-bottom', target);
             }}
-            className={CHAPTER_MENU_ITEM_CLASS}
           >
             <ArrowDownIcon className="w-4 h-4 text-text-muted" />
             <span>Move to bottom</span>
