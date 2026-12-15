@@ -212,7 +212,6 @@ export function WorkbenchRightSidebar({
             ? 'Preview panel'
             : 'Slide preview panel'
       }
-      aria-pressed={previewOpen}
       aria-expanded={previewOpen}
       aria-controls={previewOpen ? previewPanelId : undefined}
       onClick={(e) => handleRailClick('preview', e)}
@@ -233,7 +232,6 @@ export function WorkbenchRightSidebar({
         type="button"
         data-right-rail-btn="preflight"
         aria-label={preflightAriaLabel}
-        aria-pressed={preflightOpen}
         aria-expanded={preflightOpen}
         aria-controls={preflightOpen ? preflightPanelId : undefined}
         onClick={(e) => handleRailClick('preflight', e)}
@@ -257,7 +255,6 @@ export function WorkbenchRightSidebar({
         type="button"
         data-right-rail-btn="export"
         aria-label={exportAriaLabel}
-        aria-pressed={exportOpen}
         aria-expanded={exportOpen}
         aria-controls={exportOpen ? exportPanelId : undefined}
         onClick={(e) => handleRailClick('export', e)}
