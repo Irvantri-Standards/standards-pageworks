@@ -11,6 +11,10 @@
 //   fewer than 2 lines (`orphans`/`widows: 2`) on either side; otherwise it moves
 //   whole, same as any other unit (issue #183)
 
+import { MAIN_BODY_HEIGHT_MM } from './documentFrame';
+import { computeFootnoteFooterHeightMm, footnoteIdsReferencedOn } from './footnotes';
+import { ProsePageSlice, splitProseSliceAtBreaks } from './markdownTable';
+
 export interface FlowTableRow {
   /** Slice-relative line of the table's header row. */
   headerLine: number;
@@ -18,6 +22,13 @@ export interface FlowTableRow {
   delimiterLine: number;
   /** Height of the repeated header in mm. */
   headerHeight: number;
+}
+
+export interface ParagraphSplitResult {
+  /** Raw Markdown offset (within the paragraph's own joined source text) where the tail fragment begins. */
+  sourceOffset: number;
+  /** Height (mm) of the head fragment that remains on the current page. */
+  headHeightMm: number;
 }
 
 export interface FlowUnit {
@@ -43,6 +54,12 @@ export interface FlowUnit {
    * (within this paragraph's own joined source text) where rendered line `i + 2` begins.
    */
   breakOffsets?: number[];
+  /**
+   * Optional lazy resolver for overflowing plain paragraphs: invoked by `layoutFlow()`
+   * only when this unit exceeds the current page limit, given the mm remaining on the
+   * current page. Requires `endLine` to be set.
+   */
+  resolveParagraphSplit?: (availableMm: number) => ParagraphSplitResult | null;
   /** Slice-relative Markdown line (exclusive) where this paragraph's source ends. */
   endLine?: number;
 }
@@ -68,7 +85,7 @@ export interface FlowBreak {
  * (fewer than 4 lines total, or not enough room for 2 lines), so the caller falls back
  * to moving the whole paragraph to the next page.
  */
-function findParagraphSplit(
+export function findParagraphSplit(
   lineHeights: readonly number[],
   availableMm: number
 ): { headCount: number; headHeightMm: number } | null {
@@ -151,20 +168,31 @@ export function layoutFlow(
       continue;
     }
 
-    if (unit.lineHeights && unit.breakOffsets && unit.endLine !== undefined) {
+    if (unit.endLine !== undefined) {
       const availableMm = limit - (unit.top - pageTop) - extra;
-      const split = findParagraphSplit(unit.lineHeights, availableMm);
-      if (split) {
+      let resolved: ParagraphSplitResult | null = null;
+      if (unit.resolveParagraphSplit) {
+        resolved = unit.resolveParagraphSplit(availableMm);
+      } else if (unit.lineHeights && unit.breakOffsets) {
+        const split = findParagraphSplit(unit.lineHeights, availableMm);
+        if (split) {
+          resolved = {
+            sourceOffset: unit.breakOffsets[split.headCount - 1],
+            headHeightMm: split.headHeightMm,
+          };
+        }
+      }
+      if (resolved) {
         breaks.push({
           line: unit.line,
           paragraphSplit: {
-            sourceOffset: unit.breakOffsets[split.headCount - 1],
+            sourceOffset: resolved.sourceOffset,
             endLine: unit.endLine,
           },
         });
         // The tail becomes a fresh (and no longer splittable) unit at the top of the
         // next page; re-check it against the new page in the next iteration.
-        const tailTop = unit.top + split.headHeightMm;
+        const tailTop = unit.top + resolved.headHeightMm;
         pageStart = idx;
         pageTop = tailTop;
         extra = 0;
@@ -192,4 +220,53 @@ export function layoutFlow(
   }
 
   return { breaks, overflowPages: [...overflow].sort((a, c) => a - c) };
+}
+
+/** Bounds the footnote-reservation iteration (issue #184): footnote height depends on
+ * which page a reference lands on, which depends on the reservation. Real documents
+ * converge in one or two passes (footnote text is normally much shorter than the body
+ * content around it); this caps the rare pathological case rather than looping forever. */
+const MAX_FOOTNOTE_PASSES = 4;
+
+function reserveMmEqual(a: readonly number[], b: readonly number[]): boolean {
+  return a.length === b.length && a.every((v, idx) => Math.abs(v - b[idx]) < 0.01);
+}
+
+/**
+ * Lays out one prose slice's units, reserving page-foot footnote footer height so a
+ * footnote at the bottom of a nearly-full page is never clipped (issue #184). Each pass
+ * re-derives, from the previous pass's own breaks, which footnote ids land on which
+ * page (`splitProseSliceAtBreaks` + `footnoteIdsReferencedOn`) and the mm that page's
+ * footer then needs; it stops once a pass asks for the same reservation as the last.
+ *
+ * Short-circuits immediately when the prose slice references zero resolvable footnotes,
+ * avoiding a redundant second `layoutFlow()` pass.
+ */
+export function layoutFlowWithFootnotes(
+  units: FlowUnit[],
+  slice: Extract<ProsePageSlice, { kind: 'prose' }> | undefined,
+  footnoteDefsById: ReadonlyMap<string, string>,
+  footnoteHeightById: ReadonlyMap<string, number>,
+  footnoteRuleOverheadMm: number,
+  capacityMm: number = MAIN_BODY_HEIGHT_MM
+): FlowLayoutResult {
+  let result = layoutFlow(units, capacityMm);
+  if (!slice || footnoteDefsById.size === 0) return result;
+  if (footnoteIdsReferencedOn(slice.markdown, footnoteDefsById).length === 0) return result;
+
+  let reserve: number[] = [];
+  for (let pass = 0; pass < MAX_FOOTNOTE_PASSES; pass += 1) {
+    const parts = splitProseSliceAtBreaks(slice, result.breaks);
+    const nextReserve = parts.map((part) =>
+      computeFootnoteFooterHeightMm(
+        footnoteIdsReferencedOn(part.markdown, footnoteDefsById),
+        footnoteHeightById,
+        footnoteRuleOverheadMm
+      )
+    );
+    if (reserveMmEqual(reserve, nextReserve)) break;
+    reserve = nextReserve;
+    result = layoutFlow(units, capacityMm, reserve);
+  }
+  return result;
 }

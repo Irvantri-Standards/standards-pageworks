@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   BackpageSettings,
   DistributionRow,
@@ -8,6 +9,11 @@ import {
 } from '../types/pageworks';
 import { ContentsRow, getContentsRows, getCopyrightLine, getCoverMetaFields } from '../utils/documentFrame';
 import { CrossReferenceIndex, getAppendixLetter } from '../utils/crossReferences';
+import {
+  serializeReferencedAssets,
+  serializeReferencedXrefs,
+  serializeSliceCounters,
+} from '../utils/flowCache';
 import { ExpandedA4Page, findPageNumForLine } from '../utils/markdownTable';
 import {
   InlineRenderContext,
@@ -21,22 +27,7 @@ import { coverDisplay, coverText, getWaiverDisclosure } from '../utils/coverFiel
 // back page). Used by `A4PreviewPane`, `ExportDialog` print output, and the
 // Workspace preview rail.
 
-export function A4SheetContent({
-  sec,
-  sections,
-  cover,
-  distributionRows,
-  revisionRows,
-  backpageSettings,
-  assets,
-  pageSlice,
-  pageKey,
-  expandedPages,
-  xrefIndex,
-  isPrintMode = false,
-  onSelectSection,
-  trackLines = false,
-}: {
+interface A4SheetContentProps {
   sec: DocumentSection;
   sections: DocumentSection[];
   cover: DocumentCover;
@@ -52,7 +43,104 @@ export function A4SheetContent({
   onSelectSection?: (sectionId: string) => void;
   /** Flow measurer only: tag Markdown blocks with their source lines. */
   trackLines?: boolean;
-}) {
+}
+
+function areA4SheetContentPropsEqual(prev: A4SheetContentProps, next: A4SheetContentProps): boolean {
+  if (
+    prev.sec.type !== next.sec.type ||
+    prev.isPrintMode !== next.isPrintMode ||
+    prev.trackLines !== next.trackLines ||
+    prev.onSelectSection !== next.onSelectSection
+  ) {
+    return false;
+  }
+
+  if (next.sec.type === 'prose') {
+    if (
+      prev.sec.group !== next.sec.group ||
+      prev.sec.num !== next.sec.num ||
+      prev.sec.label !== next.sec.label ||
+      prev.pageKey !== next.pageKey
+    ) {
+      return false;
+    }
+    const prevSlice = prev.pageSlice;
+    const nextSlice = next.pageSlice;
+    if (prevSlice?.kind !== nextSlice?.kind) return false;
+    if (nextSlice?.kind === 'landscape-table') {
+      return prevSlice === nextSlice && prev.xrefIndex === next.xrefIndex;
+    }
+    const prevMd = prevSlice?.kind === 'prose' ? prevSlice.markdown : prev.sec.body;
+    const nextMd = nextSlice?.kind === 'prose' ? nextSlice.markdown : next.sec.body;
+    if (prevMd !== nextMd) return false;
+    if (prevSlice?.kind === 'prose' && nextSlice?.kind === 'prose') {
+      if (
+        prevSlice.showSectionHeading !== nextSlice.showSectionHeading ||
+        prevSlice.tableStartIndex !== nextSlice.tableStartIndex ||
+        prevSlice.startLine !== nextSlice.startLine ||
+        Boolean(prevSlice.continuesTable) !== Boolean(nextSlice.continuesTable)
+      ) {
+        return false;
+      }
+    }
+    if (prev.xrefIndex !== next.xrefIndex) {
+      const prevCounters = serializeSliceCounters(
+        prev.pageKey ? prev.xrefIndex?.sliceCounters.get(prev.pageKey) : undefined
+      );
+      const nextCounters = serializeSliceCounters(
+        next.pageKey ? next.xrefIndex?.sliceCounters.get(next.pageKey) : undefined
+      );
+      if (prevCounters !== nextCounters) return false;
+      if (serializeReferencedXrefs(prevMd, prev.xrefIndex) !== serializeReferencedXrefs(nextMd, next.xrefIndex)) {
+        return false;
+      }
+    }
+    if (prev.assets !== next.assets) {
+      if (serializeReferencedAssets(prevMd, prev.assets) !== serializeReferencedAssets(nextMd, next.assets)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  if (next.sec.type === 'form') {
+    return prev.cover === next.cover;
+  }
+  if (next.sec.type === 'distribution') {
+    return prev.sec.label === next.sec.label && prev.distributionRows === next.distributionRows;
+  }
+  if (next.sec.type === 'revisions') {
+    return prev.sec.label === next.sec.label && prev.revisionRows === next.revisionRows;
+  }
+  if (next.sec.type === 'backpage') {
+    return prev.cover === next.cover && prev.backpageSettings === next.backpageSettings;
+  }
+  if (next.sec.type === 'auto') {
+    return (
+      prev.sec.label === next.sec.label &&
+      prev.sections === next.sections &&
+      prev.expandedPages === next.expandedPages
+    );
+  }
+  return prev.sec.label === next.sec.label;
+}
+
+function A4SheetContentImpl({
+  sec,
+  sections,
+  cover,
+  distributionRows,
+  revisionRows,
+  backpageSettings,
+  assets,
+  pageSlice,
+  pageKey,
+  expandedPages,
+  xrefIndex,
+  isPrintMode = false,
+  onSelectSection,
+  trackLines = false,
+}: A4SheetContentProps) {
   // Blank values render as the explicit empty marker, never a sample value (defect audit M3).
   const covTitle = coverDisplay(cover, 'cov-title');
   const covSubtitle = coverText(cover, 'cov-subtitle');
@@ -270,3 +358,5 @@ export function A4SheetContent({
     </>
   );
 }
+
+export const A4SheetContent = memo(A4SheetContentImpl, areA4SheetContentPropsEqual);
