@@ -17,6 +17,7 @@ import {
   WorkbenchSidebarPanel,
   WorkbenchSidebarState,
 } from '../utils/workbenchSidebar';
+import { FormInput } from './FormInput';
 import {
   CloseIcon,
   DocumentIcon,
@@ -687,10 +688,12 @@ export function WorkbenchSidebar({
           <div className="shrink-0 mt-space-3 px-space-4">
             <div className="relative">
               <SearchIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
+              <FormInput
                 ref={searchInputRef}
                 id="omnisearch-input"
                 type="text"
+                surface="muted"
+                density="none"
                 value={searchQuery}
                 onFocus={() => {
                   if (effectiveActivePanel !== 'search') {
@@ -724,7 +727,7 @@ export function WorkbenchSidebar({
                     ? 'Search actions, folios, clauses…'
                     : 'Search actions, folios, slides…'
                 }
-                className={`${FOCUS_RING} w-full h-9 pl-9 pr-10 rounded-sm bg-light-surface-muted dark:bg-dark-canvas border border-border-structural text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted focus:bg-light-surface dark:focus:bg-dark-canvas focus:border-light-primary dark:focus:border-dark-primary transition-colors duration-state-change`}
+                className="h-9 pl-9 pr-10"
               />
               {searchQuery ? (
                 <button

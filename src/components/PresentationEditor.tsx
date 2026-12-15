@@ -37,6 +37,8 @@ import {
 import { formatSlideLayoutLabel, getUntitledFolioTitle } from '../utils/nomenclature';
 import { useCompactViewport } from '../hooks/useCompactViewport';
 import { CustomSelect } from './CustomSelect';
+import { FormInput } from './FormInput';
+import { FormTextarea } from './FormTextarea';
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -663,26 +665,27 @@ export function PresentationEditor({
             >
               <div className="sm:col-span-2 flex flex-col gap-space-1">
                 <label htmlFor="deck-meta-title" className="text-label-sm text-text-muted">Title</label>
-                <input
+                <FormInput
                   id="deck-meta-title"
                   type="text"
+                  surface="surface"
                   value={deck.title}
                   onChange={(e) =>
                     updateDeck((prev) => ({ ...prev, title: e.target.value }))
                   }
-                  className="min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md"
                 />
               </div>
               <div className="flex flex-col gap-space-1">
                 <label htmlFor="deck-meta-code" className="text-label-sm text-text-muted">Identifier</label>
-                <input
+                <FormInput
                   id="deck-meta-code"
                   type="text"
+                  surface="surface"
+                  mono
                   value={deck.code}
                   onChange={(e) =>
                     updateDeck((prev) => ({ ...prev, code: e.target.value }))
                   }
-                  className="min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md"
                 />
               </div>
               <div className="flex flex-col gap-space-1">
@@ -699,38 +702,40 @@ export function PresentationEditor({
               </div>
               <div className="sm:col-span-2 flex flex-col gap-space-1">
                 <label htmlFor="deck-meta-owner" className="text-label-sm text-text-muted">Owner</label>
-                <input
+                <FormInput
                   id="deck-meta-owner"
                   type="text"
+                  surface="surface"
                   value={deck.owner}
                   onChange={(e) =>
                     updateDeck((prev) => ({ ...prev, owner: e.target.value }))
                   }
-                  className="min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md"
                 />
               </div>
               <div className="flex flex-col gap-space-1">
                 <label htmlFor="deck-meta-version" className="text-label-sm text-text-muted">Version</label>
-                <input
+                <FormInput
                   id="deck-meta-version"
                   type="text"
+                  surface="surface"
+                  mono
                   value={deck.version}
                   onChange={(e) =>
                     updateDeck((prev) => ({ ...prev, version: e.target.value }))
                   }
-                  className="min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md"
                 />
               </div>
               <div className="flex flex-col gap-space-1">
                 <label htmlFor="deck-meta-date" className="text-label-sm text-text-muted">Issue date</label>
-                <input
+                <FormInput
                   id="deck-meta-date"
                   type="text"
+                  surface="surface"
+                  mono
                   value={deck.date}
                   onChange={(e) =>
                     updateDeck((prev) => ({ ...prev, date: e.target.value }))
                   }
-                  className="min-h-space-11 px-space-3 bg-light-surface dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md"
                 />
               </div>
             </section>
@@ -792,9 +797,10 @@ export function PresentationEditor({
                 <label htmlFor="slide-footer-note" className="text-[12px] font-medium text-text-muted dark:text-dark-on-surface-muted">
                   Footer attribution
                 </label>
-                <input
+                <FormInput
                   id="slide-footer-note"
                   type="text"
+                  surface="surface-dark"
                   value={activeSlide.footerNote || ''}
                   placeholder="Irvantri Standards · Owner"
                   onChange={(e) => {
@@ -806,7 +812,6 @@ export function PresentationEditor({
                       ),
                     }));
                   }}
-                  className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-surface border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md"
                 />
               </div>
             </div>
@@ -815,9 +820,10 @@ export function PresentationEditor({
               <label htmlFor="slide-body-input" className="text-[12px] font-medium text-text-muted dark:text-dark-on-surface-muted">
                 Body
               </label>
-              <textarea
+              <FormTextarea
                 id="slide-body-input"
                 rows={9}
+                mono
                 value={activeSlide.body}
                 onChange={(e) => {
                   const body = e.target.value;
@@ -829,7 +835,7 @@ export function PresentationEditor({
                   }));
                 }}
                 placeholder="Write up to 12 concise lines for 16:9 compliance, or Value | Label pairs for Metric Grid and Comparison Table."
-                className="w-full p-space-3 bg-light-canvas dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md font-code text-[13px] leading-6 resize-y focus:border-light-primary dark:focus:border-dark-primary"
+                className="resize-y"
               />
             </div>
 
@@ -837,7 +843,7 @@ export function PresentationEditor({
               <label htmlFor="slide-speaker-notes" className="text-[12px] font-medium text-text-muted dark:text-dark-on-surface-muted">
                 Speaker notes
               </label>
-              <textarea
+              <FormTextarea
                 id="slide-speaker-notes"
                 rows={3}
                 value={activeSlide.speakerNotes}
@@ -851,7 +857,7 @@ export function PresentationEditor({
                   }));
                 }}
                 placeholder="Optional speaker notes…"
-                className="w-full p-space-3 bg-light-canvas dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md text-body-md resize-y"
+                className="resize-y"
               />
             </div>
           </div>

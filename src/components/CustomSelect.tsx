@@ -161,14 +161,14 @@ export function CustomSelect({
           setOpen((prev) => !prev);
         }}
         onKeyDown={handleKeyDown}
-        className={`w-full min-h-space-11 px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface text-body-md border border-border-default dark:border-dark-surface-muted rounded-sm flex items-center justify-between gap-space-2 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed ${
+        className={`w-full min-h-space-11 px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface text-body-md border border-border-default enabled:hover:border-[var(--is-focus-ring-color)] rounded-sm flex items-center justify-between gap-space-2 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-[var(--is-focus-ring-color)] focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed ${
           isValueHighlighted
             ? 'text-light-primary dark:text-dark-primary'
             : 'text-light-on-surface dark:text-dark-on-surface'
         } ${triggerClassName}`}
       >
         <span className="truncate">{displayLabel}</span>
-        <ChevronDownIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
+        <ChevronDownIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted shrink-0" />
       </button>
 
       {open && (
