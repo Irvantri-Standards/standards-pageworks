@@ -309,8 +309,8 @@ export function A4PreviewPane({
   return (
     <div
       id="pw-pages-panel-preview"
-      role="tabpanel"
-      aria-labelledby="btn-pages-tab-preview"
+      role="region"
+      aria-labelledby="right-panel-title"
       className="flex-1 min-h-0 flex flex-col"
     >
       {/* Preview Stage Controls */}

@@ -32,6 +32,7 @@ import {
 import { findRasterFiguresInSections } from '../utils/figures';
 import { extractFootnoteDefinitions } from '../utils/footnotes';
 import { ExpandedA4Page } from '../utils/markdownTable';
+import { FieldError } from './FieldError';
 import { FormInput } from './FormInput';
 import {
   ControlPresentation,
@@ -331,8 +332,8 @@ export function DocumentExportPanel({
   return (
     <div
       id="pw-doc-export-panel"
-      role="tabpanel"
-      aria-labelledby="btn-pages-tab-export"
+      role="region"
+      aria-labelledby="right-panel-title"
       className="flex-1 min-h-0 overflow-y-auto px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-3"
     >
       <input
@@ -572,14 +573,16 @@ export function DocumentExportPanel({
               onChange={(e) => onChangePageRangeInput(e.target.value)}
               className="md:min-h-[36px]"
             />
-            {invalidRange && (
-              <p
-                id="export-pages-error"
-                className="text-[11px] leading-[16px] text-status-danger dark:text-dark-danger"
-              >
-                Enter pages between 1 and {totalPages} (e.g. 1, 2–4).
-              </p>
-            )}
+            <FieldError
+              as="p"
+              id="export-pages-error"
+              message={
+                invalidRange
+                  ? `Enter pages between 1 and ${totalPages} (e.g. 1, 2–4).`
+                  : null
+              }
+              className="text-[11px] leading-[16px] text-status-danger dark:text-dark-danger"
+            />
           </div>
         )}
       </div>

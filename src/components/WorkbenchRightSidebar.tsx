@@ -191,6 +191,15 @@ export function WorkbenchRightSidebar({
       ? `Export panel (${preflightCheckCount} check${preflightCheckCount === 1 ? '' : 's'} remaining)`
       : 'Export panel';
 
+  const previewOpen = drawerExpanded && effectiveActivePanel === 'preview';
+  const preflightOpen = drawerExpanded && effectiveActivePanel === 'preflight';
+  const exportOpen = drawerExpanded && effectiveActivePanel === 'export';
+
+  const previewPanelId = kind === 'document' ? 'pw-pages-panel-preview' : 'pw-deck-panel-preview';
+  const preflightPanelId =
+    kind === 'document' ? 'pw-doc-preflight-panel' : 'pw-deck-preflight-panel';
+  const exportPanelId = kind === 'document' ? 'pw-doc-export-panel' : 'pw-deck-export-panel';
+
   const renderPreviewButton = (collapsed: boolean) => (
     <button
       id={kind === 'document' ? 'btn-pages-tab-preview' : 'btn-deck-tab-preview'}
@@ -203,10 +212,12 @@ export function WorkbenchRightSidebar({
             ? 'Preview panel'
             : 'Slide preview panel'
       }
-      aria-pressed={drawerExpanded && effectiveActivePanel === 'preview'}
+      aria-pressed={previewOpen}
+      aria-expanded={previewOpen}
+      aria-controls={previewOpen ? previewPanelId : undefined}
       onClick={(e) => handleRailClick('preview', e)}
       onDoubleClick={(e) => handleRailDoubleClick('preview', e)}
-      className={railBtnClass(drawerExpanded && effectiveActivePanel === 'preview')}
+      className={railBtnClass(previewOpen)}
     >
       <EyeIcon className="w-5 h-5" />
       <span role="tooltip" className={tooltipClass}>
@@ -222,10 +233,12 @@ export function WorkbenchRightSidebar({
         type="button"
         data-right-rail-btn="preflight"
         aria-label={preflightAriaLabel}
-        aria-pressed={drawerExpanded && effectiveActivePanel === 'preflight'}
+        aria-pressed={preflightOpen}
+        aria-expanded={preflightOpen}
+        aria-controls={preflightOpen ? preflightPanelId : undefined}
         onClick={(e) => handleRailClick('preflight', e)}
         onDoubleClick={(e) => handleRailDoubleClick('preflight', e)}
-        className={railBtnClass(drawerExpanded && effectiveActivePanel === 'preflight')}
+        className={railBtnClass(preflightOpen)}
       >
         <ShieldCheckIcon className="w-5 h-5" />
         {preflightCheckCount > 0 && (
@@ -244,10 +257,12 @@ export function WorkbenchRightSidebar({
         type="button"
         data-right-rail-btn="export"
         aria-label={exportAriaLabel}
-        aria-pressed={drawerExpanded && effectiveActivePanel === 'export'}
+        aria-pressed={exportOpen}
+        aria-expanded={exportOpen}
+        aria-controls={exportOpen ? exportPanelId : undefined}
         onClick={(e) => handleRailClick('export', e)}
         onDoubleClick={(e) => handleRailDoubleClick('export', e)}
-        className={railBtnClass(drawerExpanded && effectiveActivePanel === 'export')}
+        className={railBtnClass(exportOpen)}
       >
         <ArrowDownTrayIcon className="w-5 h-5" />
         {preflightCheckCount > 0 && (

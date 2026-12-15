@@ -23,6 +23,10 @@
  *      - T2 (`grid-4px-ratchet`): off-4px spacing utilities bounded by `scripts/baselines/grid-spacing.json`
  *      - T3 (`theme-contrast-pairs`): Light/Irvantri/Dark CSS token pairs bounded by `scripts/baselines/theme-contrast.json`
  *      - T6 (`retired-nomenclature-ext`): active UI copy drift bounded by `scripts/baselines/retired-nomenclature.json`
+ *  14. ARIA contract guard (WCAG 2.2 SC 4.1.2 / SC 4.1.3):
+ *      - `aria-selected` on `<tr>` requires an enclosing `<table role="grid">` (or `role="treegrid"`)
+ *      - `StatusBadge.tsx` must not declare unconditional `role="status"`
+ *      - `role="tabpanel"` elements must reference an `aria-labelledby` ID owned by a `role="tab"` control
  */
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -792,6 +796,42 @@ let t3Failures = 0;
   }
 }
 
+function extractJsxOpeningTags(source, tagNames) {
+  const out = [];
+  const pattern = tagNames ? `<(${tagNames.join('|')})(?=[\\s/>])` : '<([A-Za-z][A-Za-z0-9_.-]*)(?=[\\s/>])';
+  const tagRe = new RegExp(pattern, 'g');
+  let m;
+  while ((m = tagRe.exec(source)) !== null) {
+    const start = m.index;
+    const tag = m[1];
+    let i = start + m[0].length;
+    let braceDepth = 0;
+    let inStr = null;
+    while (i < source.length) {
+      const ch = source[i];
+      if (inStr) {
+        if (ch === '\\') {
+          i += 2;
+          continue;
+        }
+        if (ch === inStr) inStr = null;
+      } else if (ch === '"' || ch === "'" || ch === '`') {
+        inStr = ch;
+      } else if (ch === '{') {
+        braceDepth++;
+      } else if (ch === '}') {
+        braceDepth = Math.max(0, braceDepth - 1);
+      } else if (ch === '>' && braceDepth === 0) {
+        i++;
+        break;
+      }
+      i++;
+    }
+    out.push({ tag, index: start, snippet: source.slice(start, i) });
+  }
+  return out;
+}
+
 // 13b. Form control border contrast guard (WCAG 2.2 SC 1.4.11):
 //      Fail if any form control uses low-contrast border utility overrides instead of
 //      `border-border-default` (`--is-input-border`) via `FormInput` / `FormTextarea` / `CustomSelect` / `CompactSelectMenu`.
@@ -815,41 +855,6 @@ let t3FormBorderFailures = 0;
   const LOW_CONTRAST_FORM_BORDERS =
     /\b(?:dark:border-dark-surface-muted|border-border-subtle|border-border-structural)\b/g;
   const COMBOBOX_ROLE_RE = /\brole\s*=\s*(?:["']combobox["']|\{\s*["']combobox["']\s*\})/;
-
-  function extractJsxOpeningTags(source, tagNames) {
-    const out = [];
-    const tagRe = new RegExp(`<(${tagNames.join('|')})(?=[\\s/>])`, 'g');
-    let m;
-    while ((m = tagRe.exec(source)) !== null) {
-      const start = m.index;
-      const tag = m[1];
-      let i = start + m[0].length;
-      let braceDepth = 0;
-      let inStr = null;
-      while (i < source.length) {
-        const ch = source[i];
-        if (inStr) {
-          if (ch === '\\') {
-            i += 2;
-            continue;
-          }
-          if (ch === inStr) inStr = null;
-        } else if (ch === '"' || ch === "'" || ch === '`') {
-          inStr = ch;
-        } else if (ch === '{') {
-          braceDepth++;
-        } else if (ch === '}') {
-          braceDepth = Math.max(0, braceDepth - 1);
-        } else if (ch === '>' && braceDepth === 0) {
-          i++;
-          break;
-        }
-        i++;
-      }
-      out.push({ tag, index: start, snippet: source.slice(start, i) });
-    }
-    return out;
-  }
 
   for (const file of tsxFiles) {
     const source = fs.readFileSync(file, 'utf8');
@@ -876,6 +881,152 @@ let t3FormBorderFailures = 0;
         failures.push(
           `[T3/form-border-contrast] ${r}:${lineNumberAt(source, item.index + bm.index)} (<${item.tag}> uses low-contrast border class "${bm[0]}"; use border-border-default via FormInput/FormTextarea/CustomSelect/CompactSelectMenu)`
         );
+      }
+    }
+  }
+}
+
+// 14. Deterministic ARIA contract guard (WCAG 2.2 SC 4.1.2 / SC 4.1.3):
+//     - `aria-selected` on `<tr>` requires an enclosing `<table role="grid">` or `role="treegrid"`.
+//     - `StatusBadge.tsx` must not set unconditional `role="status"`.
+//     - `role="tabpanel"` elements must declare `aria-labelledby` matching a `role="tab"` control.
+let ariaContractChecked = 0;
+let ariaContractFailures = 0;
+{
+  const GRID_ROLE_RE = /\brole\s*=\s*(?:["'](?:grid|treegrid)["']|\{\s*["'](?:grid|treegrid)["']\s*\})/;
+  const TAB_ROLE_RE = /\brole\s*=\s*(?:["']tab["']|\{\s*["']tab["']\s*\})/;
+  const TABPANEL_ROLE_RE = /\brole\s*=\s*(?:["']tabpanel["']|\{\s*["']tabpanel["']\s*\})/;
+  const UNCONDITIONAL_STATUS_ROLE_RE = /\brole\s*=\s*(?:["']status["']|\{\s*["']status["']\s*\})/g;
+
+  function extractAttrStaticLiterals(snippet, attrName) {
+    const directRe = new RegExp(`\\b${attrName}\\s*=\\s*(["'])([^"']*)\\1`);
+    const directMatch = directRe.exec(snippet);
+    if (directMatch) {
+      return { present: true, literals: directMatch[2].trim().split(/\s+/).filter(Boolean) };
+    }
+    const exprRe = new RegExp(`\\b${attrName}\\s*=\\s*\\{`);
+    const exprMatch = exprRe.exec(snippet);
+    if (!exprMatch) return { present: false, literals: [] };
+    let i = exprMatch.index + exprMatch[0].length;
+    let depth = 1;
+    let inStr = null;
+    while (i < snippet.length && depth > 0) {
+      const ch = snippet[i];
+      if (inStr) {
+        if (ch === '\\') {
+          i += 2;
+          continue;
+        }
+        if (ch === inStr) inStr = null;
+      } else if (ch === '"' || ch === "'" || ch === '`') {
+        inStr = ch;
+      } else if (ch === '{') {
+        depth++;
+      } else if (ch === '}') {
+        depth--;
+      }
+      i++;
+    }
+    const exprBody = snippet.slice(exprMatch.index + exprMatch[0].length, i - 1);
+    const literals = [];
+    const litRe = /(["'])([^"'\\]+)\1/g;
+    let lm;
+    while ((lm = litRe.exec(exprBody)) !== null) {
+      // Ignore comparison operands like `kind === 'document'`
+      const before = exprBody.slice(0, lm.index).trimEnd();
+      if (/(?:===|!==|==|!=)$/.test(before)) continue;
+      for (const token of lm[2].trim().split(/\s+/)) {
+        if (token) literals.push(token);
+      }
+    }
+    return { present: true, literals };
+  }
+
+  const tsxEntries = tsxFiles.map((file) => {
+    const source = fs.readFileSync(file, 'utf8');
+    const codeText = maskCommentsPreserveLines(source);
+    return { r: rel(file), codeText, tags: extractJsxOpeningTags(codeText, null) };
+  });
+
+  // Pass 1: collect all static IDs owned by `role="tab"` controls (including `<Tab>` primitive usages).
+  const knownTabControlIds = new Set();
+  for (const { tags } of tsxEntries) {
+    for (const item of tags) {
+      if (item.tag === 'Tab' || TAB_ROLE_RE.test(item.snippet)) {
+        const { literals } = extractAttrStaticLiterals(item.snippet, 'id');
+        for (const id of literals) knownTabControlIds.add(id);
+      }
+    }
+  }
+
+  // Pass 2: validate table/tr aria-selected, StatusBadge role="status", and tabpanel aria-labelledby.
+  for (const { r, codeText, tags } of tsxEntries) {
+    // 14a. `aria-selected` on `<tr>` inside tables without `role="grid"` / `role="treegrid"`.
+    const tableEvents = [];
+    for (const item of tags) {
+      if (item.tag === 'table') {
+        tableEvents.push({ type: 'open', index: item.index, isGrid: GRID_ROLE_RE.test(item.snippet) });
+      }
+    }
+    const closeTableRe = /<\/table\s*>/g;
+    let cm;
+    while ((cm = closeTableRe.exec(codeText)) !== null) {
+      tableEvents.push({ type: 'close', index: cm.index });
+    }
+    tableEvents.sort((a, b) => a.index - b.index);
+
+    const trTags = tags.filter((t) => t.tag === 'tr' && /\baria-selected\s*=/.test(t.snippet));
+    for (const tr of trTags) {
+      ariaContractChecked++;
+      const stack = [];
+      for (const ev of tableEvents) {
+        if (ev.index > tr.index) break;
+        if (ev.type === 'open') stack.push(ev.isGrid);
+        else if (stack.length > 0) stack.pop();
+      }
+      const enclosingTableIsGrid = stack.length > 0 ? stack[stack.length - 1] : false;
+      if (!enclosingTableIsGrid) {
+        ariaContractFailures++;
+        failures.push(
+          `[aria-contract] ${r}:${lineNumberAt(codeText, tr.index)} (<tr> sets aria-selected inside a <table> without role="grid" or role="treegrid"; SC 4.1.2)`
+        );
+      }
+    }
+
+    // 14b. Unconditional `role="status"` in StatusBadge.tsx.
+    if (r === 'src/components/StatusBadge.tsx') {
+      ariaContractChecked++;
+      UNCONDITIONAL_STATUS_ROLE_RE.lastIndex = 0;
+      let sm;
+      while ((sm = UNCONDITIONAL_STATUS_ROLE_RE.exec(codeText)) !== null) {
+        ariaContractFailures++;
+        failures.push(
+          `[aria-contract] ${r}:${lineNumberAt(codeText, sm.index)} (unconditional role="status" in StatusBadge; gate behind opt-in live prop per ARIA22 / SC 4.1.3)`
+        );
+      }
+    }
+
+    // 14c. `role="tabpanel"` elements must match a `role="tab"` control via `aria-labelledby`.
+    if (r !== 'src/components/Tabs.tsx') {
+      for (const item of tags) {
+        if (!TABPANEL_ROLE_RE.test(item.snippet)) continue;
+        ariaContractChecked++;
+        const { present, literals } = extractAttrStaticLiterals(item.snippet, 'aria-labelledby');
+        if (!present) {
+          ariaContractFailures++;
+          failures.push(
+            `[aria-contract] ${r}:${lineNumberAt(codeText, item.index)} (role="tabpanel" is missing aria-labelledby matching a role="tab" control; SC 4.1.2)`
+          );
+          continue;
+        }
+        for (const refId of literals) {
+          if (!knownTabControlIds.has(refId)) {
+            ariaContractFailures++;
+            failures.push(
+              `[aria-contract] ${r}:${lineNumberAt(codeText, item.index)} (role="tabpanel" aria-labelledby="${refId}" does not match any role="tab" control; SC 4.1.2)`
+            );
+          }
+        }
       }
     }
   }
@@ -951,6 +1102,7 @@ console.log(`T1 spacing tokens        : ${t1SpacingErrors === 0 ? `OK (${DEFINED
 console.log(`T2 off-4px grid ratchet  : ${t2OffGridTotal} (baseline ${t2Baseline?.total ?? '?'})`);
 console.log(`T3 theme contrast pairs  : ${t3CheckedPairs} checked (${t3Failures === 0 ? 'OK' : `${t3Failures} regression(s)`})`);
 console.log(`T3 form control borders  : ${t3FormBorderControls} control(s) checked (${t3FormBorderFailures === 0 ? 'OK' : `${t3FormBorderFailures} violation(s)`})`);
+console.log(`ARIA role contracts      : ${ariaContractChecked} check(s) (${ariaContractFailures === 0 ? 'OK' : `${ariaContractFailures} violation(s)`})`);
 console.log(`T6 nomenclature ratchet  : ${t6NomenclatureTotal} (baseline ${t6Baseline?.total ?? '?'})`);
 if (CHECK_DIST) {
   console.log(`Dist JS (gzipped)        : entry ${(entryGzipBytes / 1024).toFixed(1)} kB; ${checkedChunks} chunk(s) checked`);

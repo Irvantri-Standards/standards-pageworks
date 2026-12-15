@@ -25,14 +25,22 @@ export function getStatusToneClasses(status?: string): { cls: string; dot: strin
   return TONE_CLASSES[getStatusTone(String(status || 'Draft'))];
 }
 
-export function StatusBadge({ id, status }: { id?: string; status?: string }) {
+export function StatusBadge({
+  id,
+  status,
+  live = false,
+}: {
+  id?: string;
+  status?: string;
+  live?: boolean;
+}) {
   const s = String(status || 'Draft').trim();
   const { cls, dot } = getStatusToneClasses(s);
 
   return (
     <span
       id={id}
-      role="status"
+      role={live ? 'status' : undefined}
       className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm border ${cls} text-label-sm whitespace-nowrap shrink-0`}
     >
       <span className={`w-1.5 h-1.5 ${dot} rounded-none shrink-0`} aria-hidden="true" />
