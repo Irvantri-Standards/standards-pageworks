@@ -844,10 +844,139 @@ async function verifyScopedPrintPdf(page, { variant, pageCss, sheetSelector, exp
   }
 }
 
+async function assertValidMenuStructure(page, menuSelector, label) {
+  const result = await page.evaluate((sel) => {
+    const menu = document.querySelector(sel);
+    if (!menu) return { ok: false, reason: `Menu ${sel} not found` };
+    if (menu.getAttribute('role') !== 'menu') {
+      return { ok: false, reason: `Expected role="menu" on ${sel}` };
+    }
+    const validTopRoles = new Set(['menuitem', 'menuitemcheckbox', 'menuitemradio', 'group', 'separator']);
+    for (const child of Array.from(menu.children)) {
+      const role = child.getAttribute('role');
+      if (!role || !validTopRoles.has(role)) {
+        return {
+          ok: false,
+          reason: `Invalid direct child <${child.tagName.toLowerCase()}> with role="${role}" inside ${sel}`,
+        };
+      }
+      if (role === 'group') {
+        const labelledBy = child.getAttribute('aria-labelledby');
+        if (!labelledBy || !document.getElementById(labelledBy)) {
+          return { ok: false, reason: `role="group" inside ${sel} missing valid aria-labelledby` };
+        }
+      }
+    }
+    return { ok: true };
+  }, menuSelector);
+  assert.equal(result.ok, true, `${label}: ${result.reason || 'invalid ARIA menu structure'}`);
+}
+
+async function verifyActionMenuKeyboardCycle(page, { triggerLocator, menuSelector, label, openKey = 'Enter', expectSeparator = false, expectGroups = 0 }) {
+  assert.equal(await triggerLocator.getAttribute('aria-haspopup'), 'menu', `${label}: trigger missing aria-haspopup="menu"`);
+  assert.equal(await triggerLocator.getAttribute('aria-expanded'), 'false', `${label}: trigger aria-expanded should be false when closed`);
+
+  await triggerLocator.focus();
+  await page.keyboard.press(openKey);
+  await page.waitForSelector(menuSelector, { timeout: 5000 });
+
+  const menuId = await page.locator(menuSelector).getAttribute('id');
+  assert.equal(await triggerLocator.getAttribute('aria-expanded'), 'true', `${label}: trigger aria-expanded should be true when open`);
+  if (menuId) {
+    assert.equal(await triggerLocator.getAttribute('aria-controls'), menuId, `${label}: trigger aria-controls must match open menu id`);
+  }
+
+  await assertValidMenuStructure(page, menuSelector, label);
+  if (expectSeparator) {
+    const sepCount = await page.locator(`${menuSelector} [role="separator"]`).count();
+    assert.ok(sepCount >= 1, `${label}: expected at least one role="separator"`);
+  }
+  if (expectGroups > 0) {
+    const grpCount = await page.locator(`${menuSelector} [role="group"][aria-labelledby]`).count();
+    assert.equal(grpCount, expectGroups, `${label}: expected ${expectGroups} labeled role="group" elements`);
+  }
+
+  // Verify focus landed on first enabled menuitem with roving tabIndex=0
+  const initialFocusState = await page.evaluate((sel) => {
+    const menu = document.querySelector(sel);
+    const items = Array.from(menu.querySelectorAll('[role="menuitem"]'));
+    const enabled = items.filter((el) => !el.disabled && el.getAttribute('aria-disabled') !== 'true');
+    const active = document.activeElement;
+    const tabZeroCount = items.filter((el) => el.tabIndex === 0).length;
+    return {
+      isFirstEnabled: enabled.length > 0 && active === enabled[0],
+      activeText: (active?.textContent || '').trim(),
+      firstEnabledText: (enabled[0]?.textContent || '').trim(),
+      lastEnabledText: (enabled[enabled.length - 1]?.textContent || '').trim(),
+      enabledCount: enabled.length,
+      tabZeroCount,
+    };
+  }, menuSelector);
+  assert.equal(
+    initialFocusState.isFirstEnabled,
+    true,
+    `${label}: expected focus on first enabled menuitem "${initialFocusState.firstEnabledText}", got "${initialFocusState.activeText}"`
+  );
+  assert.equal(initialFocusState.tabZeroCount, 1, `${label}: expected exactly one item with roving tabIndex=0`);
+
+  // Let hover/focus-within CSS width transitions settle before axe-core target-size audit
+  await page.waitForTimeout(200);
+  await runAxe(page, `${label} (Open)`);
+
+  // ArrowDown moves to next enabled item; End jumps to last; Home jumps to first; ArrowUp wraps to last
+  if (initialFocusState.enabledCount > 1) {
+    await page.keyboard.press('ArrowDown');
+    const afterDown = await page.evaluate(() => (document.activeElement?.textContent || '').trim());
+    assert.notEqual(afterDown, initialFocusState.firstEnabledText, `${label}: ArrowDown did not advance focus`);
+
+    await page.keyboard.press('End');
+    const afterEnd = await page.evaluate(() => (document.activeElement?.textContent || '').trim());
+    assert.equal(afterEnd, initialFocusState.lastEnabledText, `${label}: End did not focus last enabled item`);
+
+    await page.keyboard.press('ArrowDown');
+    const afterWrap = await page.evaluate(() => (document.activeElement?.textContent || '').trim());
+    assert.equal(afterWrap, initialFocusState.firstEnabledText, `${label}: ArrowDown did not wrap to first enabled item`);
+
+    await page.keyboard.press('ArrowUp');
+    const afterUpWrap = await page.evaluate(() => (document.activeElement?.textContent || '').trim());
+    assert.equal(afterUpWrap, initialFocusState.lastEnabledText, `${label}: ArrowUp did not wrap to last enabled item`);
+
+    await page.keyboard.press('Home');
+    const afterHome = await page.evaluate(() => (document.activeElement?.textContent || '').trim());
+    assert.equal(afterHome, initialFocusState.firstEnabledText, `${label}: Home did not focus first enabled item`);
+  }
+
+  // Escape closes menu and restores focus to exact trigger button
+  await page.keyboard.press('Escape');
+  await page.waitForSelector(menuSelector, { state: 'detached', timeout: 5000 });
+  assert.equal(await triggerLocator.getAttribute('aria-expanded'), 'false', `${label}: aria-expanded did not reset after Escape`);
+  const focusRestored = await triggerLocator.evaluate((el) => document.activeElement === el);
+  assert.equal(focusRestored, true, `${label}: Escape did not restore focus to exact trigger button`);
+
+  // ArrowUp on trigger opens with focus on last enabled item
+  await page.keyboard.press('ArrowUp');
+  await page.waitForSelector(menuSelector, { timeout: 5000 });
+  const openedLast = await page.evaluate((sel) => {
+    const items = Array.from(document.querySelectorAll(`${sel} [role="menuitem"]`));
+    const enabled = items.filter((el) => !el.disabled && el.getAttribute('aria-disabled') !== 'true');
+    return enabled.length > 0 && document.activeElement === enabled[enabled.length - 1];
+  }, menuSelector);
+  assert.equal(openedLast, true, `${label}: ArrowUp on trigger did not focus last enabled item`);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector(menuSelector, { state: 'detached', timeout: 5000 });
+
+  console.log(`PASS [menu] ${label}: keyboard focus, roving tabIndex, ARIA roles, axe-core, and Escape restore verified`);
+}
+
 async function runE2eChecks() {
   let browser;
   try {
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({
+      headless: true,
+      ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+        ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
+        : {}),
+    });
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
 
@@ -930,6 +1059,47 @@ async function runE2eChecks() {
     console.log('PASS [import] Markdown fixture imported cleanly into local workspace');
   }
 
+  // 4b. ActionMenu keyboard, focus, ARIA & axe-core verification on Workspace menus
+  await verifyActionMenuKeyboardCycle(page, {
+    triggerLocator: page.locator('#btn-new-document-top'),
+    menuSelector: '#new-document-popover',
+    label: 'WorkspaceNewMenu',
+    openKey: 'Enter',
+    expectSeparator: true,
+    expectGroups: 2,
+  });
+
+  // Type-ahead check on WorkspaceNewMenu ('g' -> Governance guide)
+  await page.locator('#btn-new-document-top').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#new-document-popover');
+  await page.keyboard.press('g');
+  const typeAheadText = await page.evaluate(() => (document.activeElement?.textContent || '').trim());
+  assert.match(typeAheadText, /^Governance guide/i, `WorkspaceNewMenu: type-ahead 'g' expected Governance guide, got "${typeAheadText}"`);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#new-document-popover', { state: 'detached' });
+  console.log('PASS [menu] WorkspaceNewMenu: first-letter type-ahead verified');
+
+  // Row actions button & right-click context menu on WorkspaceLibraryTable
+  const firstRowActionTrigger = page.locator('#workspace-library button[aria-haspopup="menu"][aria-label^="Actions for "]').first();
+  if ((await firstRowActionTrigger.count()) > 0) {
+    await verifyActionMenuKeyboardCycle(page, {
+      triggerLocator: firstRowActionTrigger,
+      menuSelector: '#workspace-row-context-menu',
+      label: 'WorkspaceContextMenu (Row trigger)',
+      openKey: 'Space',
+      expectSeparator: true,
+    });
+    const firstRow = page.locator('#workspace-library tbody tr').first();
+    await firstRow.click({ button: 'right' });
+    await page.waitForSelector('#workspace-row-context-menu');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#workspace-row-context-menu', { state: 'detached' });
+    const rightClickFocusTag = await page.evaluate(() => document.activeElement?.tagName || '');
+    assert.notEqual(rightClickFocusTag, 'BODY', 'WorkspaceContextMenu (right-click): Escape left focus on document.body');
+    console.log('PASS [menu] WorkspaceContextMenu: right-click Escape focus restoration verified');
+  }
+
   // 5. Document Editor + 3-theme WCAG 2.2 AA + 768/390px responsive + Export Press preview + Print PDF
   await page.click('#btn-new-document-top');
   await page.waitForSelector('#new-document-popover');
@@ -947,6 +1117,46 @@ async function runE2eChecks() {
   await verifySkipLink(page, 'Document Editor');
   await verifyEditorResponsive(page, 'Document Editor');
   await verifyGutterTrigger(page, 'Document Editor');
+
+  // 5b. DocumentOutlineRail & WorkbenchSidebar ActionMenu keyboard checks
+  // Wait for #outline-rail to remount after verifyGutterTrigger restores the desktop viewport.
+  const firstChapterTrigger = page.locator('#outline-rail button[aria-haspopup="menu"][aria-label^="Chapter "]').first();
+  await firstChapterTrigger.waitFor({ state: 'attached', timeout: 5000 });
+  assert.ok((await firstChapterTrigger.count()) >= 1, 'Expected Chapter actions trigger in #outline-rail');
+  await verifyActionMenuKeyboardCycle(page, {
+    triggerLocator: firstChapterTrigger,
+    menuSelector: '#chapter-actions-menu',
+    label: 'DocumentOutlineRail Chapter actions',
+    openKey: 'Enter',
+    expectSeparator: true,
+  });
+  await verifyActionMenuKeyboardCycle(page, {
+    triggerLocator: page.locator('#btn-add-section'),
+    menuSelector: '#add-section-menu',
+    label: 'DocumentOutlineRail Add section',
+    openKey: 'Enter',
+  });
+  const foliosRailBtn = page.locator('button[data-rail-btn="folios"]').first();
+  assert.ok((await foliosRailBtn.count()) >= 1, 'Expected Folio manager rail button in WorkbenchSidebar');
+  await foliosRailBtn.click();
+  await page.waitForSelector('#btn-create-folio-sidebar', { timeout: 5000 });
+  await verifyActionMenuKeyboardCycle(page, {
+    triggerLocator: page.locator('#btn-create-folio-sidebar'),
+    menuSelector: '#sidebar-create-folio-menu',
+    label: 'WorkbenchSidebar Create folio',
+    openKey: 'Enter',
+  });
+  const sidebarFolioTrigger = page.locator('[data-rail-panel="folios"] button[aria-haspopup="menu"][aria-label^="Actions for "]').first();
+  assert.ok((await sidebarFolioTrigger.count()) >= 1, 'Expected folio row actions trigger in WorkbenchSidebar');
+  await verifyActionMenuKeyboardCycle(page, {
+    triggerLocator: sidebarFolioTrigger,
+    menuSelector: '#workspace-row-context-menu',
+    label: 'WorkbenchSidebar Folio actions',
+    openKey: 'Enter',
+    expectSeparator: true,
+  });
+  const outlineRailBtn = page.locator('button[data-rail-btn="outline"]').first();
+  if ((await outlineRailBtn.count()) > 0) await outlineRailBtn.click();
 
   // Drive real inline Export panel & on-screen Press preview control (E01 §5.5.7)
   await page.click('#btn-pages-tab-export');
@@ -995,6 +1205,17 @@ async function runE2eChecks() {
   await auditEditorThemes(page, 'Deck Editor');
   await verifySkipLink(page, 'Deck Editor');
   await verifyEditorResponsive(page, 'Deck Editor');
+
+  // 6b. PresentationOutlineRail Slide actions ActionMenu keyboard check
+  const firstSlideTrigger = page.locator('#slide-outline-rail button[aria-haspopup="menu"][aria-label="Slide 1 actions"]').first();
+  await firstSlideTrigger.waitFor({ state: 'attached', timeout: 5000 });
+  await verifyActionMenuKeyboardCycle(page, {
+    triggerLocator: firstSlideTrigger,
+    menuSelector: '#slide-actions-menu',
+    label: 'PresentationOutlineRail Slide actions',
+    openKey: 'Enter',
+    expectSeparator: true,
+  });
 
   // Verify slide overflow blocks export even with < 12 lines (H4 / E04 §5.2.3)
   const slideBodyTextarea = page.locator('#writing-surface textarea').first();

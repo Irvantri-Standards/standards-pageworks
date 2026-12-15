@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { AuthoringMode, FigureAssetMap, WorkspaceItem } from '../types/pageworks';
+import { handleMenuTriggerKeyDown } from '../hooks/useMenuFocus';
+import { MenuInitialFocus } from '../utils/menuFocus';
 import { formatFolioFormatLabel, getUntitledFolioTitle } from '../utils/nomenclature';
 import { formatTimestamp } from '../utils/storage';
 import { getWorkspaceItemSummary } from '../utils/workspace';
@@ -28,7 +30,18 @@ interface WorkspaceLibraryTableProps {
   onRowKeySelect: (id: string, mods: SelectionModifiers) => void;
   onRowDoubleClick: (e: React.MouseEvent<HTMLTableRowElement>, item: WorkspaceItem) => void;
   onRowContextMenu: (e: React.MouseEvent<HTMLTableRowElement>, item: WorkspaceItem) => void;
-  onOpenRowMenuAt: (clientX: number, clientY: number, item: WorkspaceItem) => void;
+  activeMenuRowId?: string | null;
+  onOpenRowMenuAt: (
+    clientX: number,
+    clientY: number,
+    item: WorkspaceItem,
+    options?: {
+      triggerRowId?: string;
+      initialFocus?: MenuInitialFocus;
+      returnFocusTo?: HTMLElement | null;
+      toggle?: boolean;
+    }
+  ) => void;
   onOpenItem: (item: WorkspaceItem) => void;
   onDuplicateSelected: () => void;
   onDeleteSelected: () => void;
@@ -54,6 +67,7 @@ export function WorkspaceLibraryTable({
   onRowKeySelect,
   onRowDoubleClick,
   onRowContextMenu,
+  activeMenuRowId,
   onOpenRowMenuAt,
   onOpenItem,
   onDuplicateSelected,
@@ -365,13 +379,36 @@ export function WorkspaceLibraryTable({
                         type="button"
                         aria-label={`Actions for ${item.title || getUntitledFolioTitle(item.mode)}`}
                         aria-haspopup="menu"
+                        aria-expanded={activeMenuRowId === item.id}
+                        aria-controls={
+                          activeMenuRowId === item.id ? 'workspace-row-context-menu' : undefined
+                        }
                         title="More actions (or right-click row)"
                         onClick={(e) => {
                           const rect = e.currentTarget.getBoundingClientRect();
-                          onOpenRowMenuAt(rect.right - 208, rect.bottom + 4, item);
+                          onOpenRowMenuAt(rect.right - 208, rect.bottom + 4, item, {
+                            triggerRowId: item.id,
+                            initialFocus: 'first',
+                            returnFocusTo: e.currentTarget,
+                            toggle: true,
+                          });
+                        }}
+                        onKeyDown={(e) => {
+                          handleMenuTriggerKeyDown(
+                            e,
+                            activeMenuRowId === item.id,
+                            (initialFocus) => {
+                              const rect = e.currentTarget.getBoundingClientRect();
+                              onOpenRowMenuAt(rect.right - 208, rect.bottom + 4, item, {
+                                triggerRowId: item.id,
+                                initialFocus,
+                                returnFocusTo: e.currentTarget,
+                              });
+                            }
+                          );
                         }}
                         className={`${FOCUS_RING} min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-opacity duration-state-change ${
-                          isSelected
+                          isSelected || activeMenuRowId === item.id
                             ? 'opacity-100'
                             : 'opacity-100 sm:opacity-60 sm:group-hover:opacity-100 sm:focus-visible:opacity-100'
                         }`}

@@ -1,6 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { handleMenuTriggerKeyDown } from '../hooks/useMenuFocus';
 import { DocumentSection } from '../types/pageworks';
 import { ChapterAction } from '../utils/documentSections';
+import { MenuInitialFocus } from '../utils/menuFocus';
+import { ActionMenu } from './ActionMenu';
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -27,8 +30,6 @@ interface DocumentOutlineRailProps {
 const FOCUS_RING =
   'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
 
-const CHAPTER_MENU_ITEM_CLASS = `${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer`;
-
 export function DocumentOutlineRail({
   sections,
   activeId,
@@ -42,37 +43,29 @@ export function DocumentOutlineRail({
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [dragOverId, setDragOverId] = useState<string | null>(null);
   const [addMenuOpen, setAddMenuOpen] = useState(false);
+  const [addMenuInitialFocus, setAddMenuInitialFocus] = useState<MenuInitialFocus>('first');
   const [chapterMenu, setChapterMenu] = useState<{
     id: string;
     left: number;
     top: number;
+    initialFocus: MenuInitialFocus;
+    triggerEl: HTMLButtonElement | null;
   } | null>(null);
 
-  const addMenuRef = useRef<HTMLDivElement>(null);
+  const addMenuTriggerRef = useRef<HTMLButtonElement>(null);
   const chapterMenuRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      if (addMenuRef.current && !addMenuRef.current.contains(e.target as Node)) {
-        setAddMenuOpen(false);
-      }
-      if (chapterMenuRef.current && !chapterMenuRef.current.contains(e.target as Node)) {
-        setChapterMenu(null);
-      }
-    };
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setAddMenuOpen(false);
-        setChapterMenu(null);
-      }
-    };
-    document.addEventListener('mousedown', handleClick);
-    document.addEventListener('keydown', handleEsc);
-    return () => {
-      document.removeEventListener('mousedown', handleClick);
-      document.removeEventListener('keydown', handleEsc);
-    };
-  }, []);
+  const openChapterMenu = (
+    secId: string,
+    triggerEl: HTMLButtonElement,
+    initialFocus: MenuInitialFocus
+  ) => {
+    const rect = triggerEl.getBoundingClientRect();
+    const left = Math.min(window.innerWidth - 220, Math.max(12, rect.left));
+    const openAbove = rect.bottom + 250 > window.innerHeight;
+    const top = openAbove ? Math.max(12, rect.top - 250) : rect.bottom + 4;
+    setChapterMenu({ id: secId, left, top, initialFocus, triggerEl });
+  };
 
   const frontSections = sections.filter((s) => s.group === 'front');
   const chapterSections = sections.filter((s) => s.group === 'chapters');
@@ -216,6 +209,7 @@ export function DocumentOutlineRail({
                     type="button"
                     aria-haspopup="menu"
                     aria-expanded={isMenuOpen}
+                    aria-controls={isMenuOpen ? 'chapter-actions-menu' : undefined}
                     aria-label={`Chapter ${sec.num ? `${sec.num} ` : ''}actions`}
                     title="Chapter actions"
                     onClick={(e) => {
@@ -224,13 +218,12 @@ export function DocumentOutlineRail({
                         setChapterMenu(null);
                         return;
                       }
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const left = Math.min(window.innerWidth - 220, Math.max(12, rect.left));
-                      const openAbove = rect.bottom + 250 > window.innerHeight;
-                      const top = openAbove
-                        ? Math.max(12, rect.top - 250)
-                        : rect.bottom + 4;
-                      setChapterMenu({ id: sec.id, left, top });
+                      openChapterMenu(sec.id, e.currentTarget, 'first');
+                    }}
+                    onKeyDown={(e) => {
+                      handleMenuTriggerKeyDown(e, isMenuOpen, (initialFocus) => {
+                        openChapterMenu(sec.id, e.currentTarget, initialFocus);
+                      });
                     }}
                     className={`${FOCUS_RING} inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control-hover dark:hover:bg-dark-control-hover hover:text-light-on-control dark:hover:text-dark-on-control transition-all duration-state-change cursor-pointer overflow-hidden ${
                       isMenuOpen
@@ -272,51 +265,59 @@ export function DocumentOutlineRail({
       </div>
 
       {/* Sticky Bottom Action: Add section (matches Upload figures) */}
-      <div ref={addMenuRef} className="relative shrink-0 px-space-4 pt-space-2">
+      <div className="relative shrink-0 px-space-4 pt-space-2">
         <button
+          ref={addMenuTriggerRef}
           id="btn-add-section"
           type="button"
           aria-expanded={addMenuOpen}
           aria-haspopup="menu"
-          onClick={() => setAddMenuOpen((prev) => !prev)}
+          aria-controls={addMenuOpen ? 'add-section-menu' : undefined}
+          onClick={() => {
+            setAddMenuInitialFocus('first');
+            setAddMenuOpen((prev) => !prev);
+          }}
+          onKeyDown={(e) => {
+            handleMenuTriggerKeyDown(e, addMenuOpen, (initialFocus) => {
+              setAddMenuInitialFocus(initialFocus);
+              setAddMenuOpen(true);
+            });
+          }}
           className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-control dark:bg-dark-control text-light-on-control dark:text-dark-on-control rounded-sm hover:bg-light-control-hover dark:hover:bg-dark-control-hover active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
         >
           <PlusIcon className="w-4 h-4" />
           <span className="text-label-lg">Add section</span>
         </button>
 
-        {addMenuOpen && (
-          <div
-            role="menu"
-            aria-label="Add section"
-            className="absolute inset-x-space-4 bottom-full mb-1 z-30 bg-light-surface dark:bg-dark-surface border border-border-structural rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+        <ActionMenu
+          id="add-section-menu"
+          open={addMenuOpen}
+          onClose={() => setAddMenuOpen(false)}
+          ariaLabel="Add section"
+          initialFocus={addMenuInitialFocus}
+          returnFocusTo={addMenuTriggerRef}
+          ignoreOutsideRefs={[addMenuTriggerRef]}
+          className="absolute inset-x-space-4 bottom-full mb-1 z-30 border-border-structural"
+        >
+          <ActionMenu.Item
+            onClick={() => {
+              setAddMenuOpen(false);
+              onAddSection('chapter');
+            }}
           >
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setAddMenuOpen(false);
-                onAddSection('chapter');
-              }}
-              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
-            >
-              <DocumentIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-              <span>New chapter</span>
-            </button>
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setAddMenuOpen(false);
-                onAddSection('appendix');
-              }}
-              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
-            >
-              <ListBulletIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-              <span>New appendix</span>
-            </button>
-          </div>
-        )}
+            <DocumentIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+            <span>New chapter</span>
+          </ActionMenu.Item>
+          <ActionMenu.Item
+            onClick={() => {
+              setAddMenuOpen(false);
+              onAddSection('appendix');
+            }}
+          >
+            <ListBulletIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+            <span>New appendix</span>
+          </ActionMenu.Item>
+        </ActionMenu>
       </div>
 
       {/* Subtle Updated Timestamp Footer */}
@@ -335,101 +336,87 @@ export function DocumentOutlineRail({
       </div>
 
       {chapterMenu && (
-        <div
-          ref={chapterMenuRef}
-          role="menu"
-          aria-label="Chapter actions"
+        <ActionMenu
+          id="chapter-actions-menu"
+          open={true}
+          onClose={() => setChapterMenu(null)}
+          menuRef={chapterMenuRef}
+          ariaLabel="Chapter actions"
+          initialFocus={chapterMenu.initialFocus}
+          returnFocusTo={chapterMenu.triggerEl}
+          ignoreOutsideRefs={chapterMenu.triggerEl ? [chapterMenu.triggerEl] : undefined}
+          focusKey={chapterMenu.id}
           style={{ left: `${chapterMenu.left}px`, top: `${chapterMenu.top}px` }}
-          className="fixed z-40 w-52 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+          className="fixed z-40 w-52 max-w-[calc(100vw-16px)]"
         >
-          <button
-            type="button"
-            role="menuitem"
+          <ActionMenu.Item
             disabled={isFirstChapter}
             onClick={() => {
               const target = chapterMenu.id;
               setChapterMenu(null);
               onChapterAction('move-top', target);
             }}
-            className={CHAPTER_MENU_ITEM_CLASS}
           >
             <ArrowUpIcon className="w-4 h-4 text-text-muted" />
             <span>Move to top</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
+          </ActionMenu.Item>
+          <ActionMenu.Item
             disabled={isFirstChapter}
             onClick={() => {
               const target = chapterMenu.id;
               setChapterMenu(null);
               onChapterAction('move-up', target);
             }}
-            className={CHAPTER_MENU_ITEM_CLASS}
           >
             <ArrowUpIcon className="w-4 h-4 text-text-muted" />
             <span>Move up</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
+          </ActionMenu.Item>
+          <ActionMenu.Item
             disabled={isLastChapter}
             onClick={() => {
               const target = chapterMenu.id;
               setChapterMenu(null);
               onChapterAction('move-down', target);
             }}
-            className={CHAPTER_MENU_ITEM_CLASS}
           >
             <ArrowDownIcon className="w-4 h-4 text-text-muted" />
             <span>Move down</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
+          </ActionMenu.Item>
+          <ActionMenu.Item
             disabled={isLastChapter}
             onClick={() => {
               const target = chapterMenu.id;
               setChapterMenu(null);
               onChapterAction('move-bottom', target);
             }}
-            className={CHAPTER_MENU_ITEM_CLASS}
           >
             <ArrowDownIcon className="w-4 h-4 text-text-muted" />
             <span>Move to bottom</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
+          </ActionMenu.Item>
+          <ActionMenu.Item
             onClick={() => {
               const target = chapterMenu.id;
               setChapterMenu(null);
               onChapterAction('duplicate', target);
             }}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
           >
             <DuplicateIcon className="w-4 h-4 text-text-muted" />
             <span>Duplicate chapter</span>
-          </button>
-          <div
-            className="border-t border-border-subtle dark:border-dark-surface-muted my-space-1"
-            role="separator"
-          />
-          <button
-            type="button"
-            role="menuitem"
+          </ActionMenu.Item>
+          <ActionMenu.Separator />
+          <ActionMenu.Item
+            variant="danger"
             disabled={!canDeleteChapter}
             onClick={() => {
               const target = chapterMenu.id;
               setChapterMenu(null);
               onChapterAction('delete', target);
             }}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer`}
           >
             <TrashIcon className="w-4 h-4" />
             <span>Delete chapter</span>
-          </button>
-        </div>
+          </ActionMenu.Item>
+        </ActionMenu>
       )}
     </div>
   );
