@@ -1086,7 +1086,7 @@ export function DocumentSectionPanels({
               slashOpen
                 ? 'inline-flex text-light-primary dark:text-dark-primary bg-light-surface-tint/70 dark:bg-dark-surface-tint/70'
                 : showSlashBtn
-                  ? 'inline-flex text-text-muted/40 dark:text-dark-on-surface-muted/40 hover:text-light-on-surface/75 dark:hover:text-dark-on-surface/75 hover:bg-light-surface-muted/60 dark:hover:bg-dark-surface-muted/60'
+                  ? 'inline-flex text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-muted/60 dark:hover:bg-dark-surface-muted/60'
                   : 'hidden'
             }`}
           >
@@ -1098,7 +1098,7 @@ export function DocumentSectionPanels({
               ref={lineNumbersRef}
               id="editor-line-numbers"
               aria-hidden="true"
-              className="w-6 select-none text-right font-code text-[12px] leading-6 text-text-muted/80 dark:text-dark-on-surface-muted/70 shrink-0 tabular-nums overflow-hidden flex flex-col"
+              className="w-6 select-none text-right font-code text-[12px] leading-6 text-text-muted dark:text-dark-on-surface-muted shrink-0 tabular-nums overflow-hidden flex flex-col"
             >
               {activeSection.body.split('\n').map((_, idx) => (
                 <div

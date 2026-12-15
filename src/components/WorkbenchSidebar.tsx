@@ -1167,7 +1167,13 @@ export function WorkbenchSidebar({
                               <span className="text-[12px] font-medium text-light-deep dark:text-dark-deep truncate">
                                 {item.title || getUntitledFolioTitle(item.mode)}
                               </span>
-                              <span className="text-[11px] text-text-muted dark:text-dark-on-surface-muted flex items-center gap-1.5">
+                              <span
+                                className={`text-[11px] flex items-center gap-1.5 ${
+                                  isSelected || isCurrent
+                                    ? 'text-status-neutral dark:text-dark-on-surface-muted'
+                                    : 'text-text-muted dark:text-dark-on-surface-muted'
+                                }`}
+                              >
                                 <span className="truncate">
                                   {kindLabel} · {version}
                                 </span>

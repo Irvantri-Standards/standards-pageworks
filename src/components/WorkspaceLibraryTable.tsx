@@ -313,7 +313,13 @@ export function WorkspaceLibraryTable({
                         >
                           {item.title || getUntitledFolioTitle(item.mode)}
                         </span>
-                        <span className="text-code-md text-text-muted dark:text-dark-on-surface-muted truncate">
+                        <span
+                          className={`text-code-md truncate ${
+                            isSelected
+                              ? 'text-status-neutral dark:text-dark-on-surface-muted'
+                              : 'text-text-muted dark:text-dark-on-surface-muted'
+                          }`}
+                        >
                           {formatFolioFormatLabel(item.mode)} · {itemSummary.unitCountLabel}
                         </span>
                       </div>
@@ -339,7 +345,11 @@ export function WorkspaceLibraryTable({
                     <td
                       className={`${
                         hasSelection ? 'hidden 2xl:table-cell' : 'hidden lg:table-cell'
-                      } px-space-3 py-2 text-body-md text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap`}
+                      } px-space-3 py-2 text-body-md ${
+                        isSelected
+                          ? 'text-status-neutral dark:text-dark-on-surface-muted'
+                          : 'text-text-muted dark:text-dark-on-surface-muted'
+                      } tabular-nums whitespace-nowrap`}
                       title={item.createdAt ? `Created: ${item.createdAt}` : undefined}
                     >
                       {formatTimestamp(item.updatedAt || item.createdAt)}
