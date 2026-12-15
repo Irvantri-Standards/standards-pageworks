@@ -93,8 +93,8 @@ export function PresentationExportPanel({
   return (
     <div
       id="pw-deck-export-panel"
-      role="tabpanel"
-      aria-labelledby="btn-deck-tab-export"
+      role="region"
+      aria-labelledby="right-panel-title"
       className="flex-1 min-h-0 overflow-y-auto px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-3"
     >
       <input

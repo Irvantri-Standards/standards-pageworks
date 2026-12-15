@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { DocumentCover, PreflightIssue } from '../types/pageworks';
 import { COVER_FIELDS, CoverTextKey } from '../utils/coverFields';
 import { CustomSelect } from './CustomSelect';
+import { FieldError } from './FieldError';
 import { FormInput } from './FormInput';
 
 const STATUS_OPTIONS = [
@@ -66,11 +67,7 @@ export function DocumentCoverPanel({
           onChange={(e) => onChangeCover({ ...cover, [key]: e.target.value })}
           onBlur={() => setTouched((prev) => (prev.has(key) ? prev : new Set(prev).add(key)))}
         />
-        {errors.length > 0 && (
-          <span id={errorId} className="text-label-lg text-status-danger dark:text-dark-danger">
-            {errors.join(' ')}
-          </span>
-        )}
+        <FieldError id={errorId} message={errors.length > 0 ? errors.join(' ') : null} />
       </div>
     );
   };

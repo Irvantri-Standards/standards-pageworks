@@ -52,6 +52,7 @@ import { MenuInitialFocus } from '../utils/menuFocus';
 import { SelectOption } from './CustomSelect';
 import { ChevronLeftIcon, PhotoIcon, UploadIcon } from './Icons';
 import { getStatusToneClasses } from './StatusBadge';
+import { Tab, TabList, TabPanel, Tabs } from './Tabs';
 import { WorkspaceContextMenu, WorkspaceRowContextMenu } from './WorkspaceContextMenu';
 
 const WorkspaceAssetsView = React.lazy(() =>
@@ -749,60 +750,62 @@ export function WorkspaceHome({
               aria-label={homeTab === 'documents' ? 'Workspace folios' : 'Workspace figures'}
               className="min-h-[320px] irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-clip flex flex-col"
             >
-              {/* Workspace Section Tabs: Documents | Assets */}
-              <div className="px-space-4 py-space-2 bg-light-canvas/60 dark:bg-dark-canvas/60 border-b border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center justify-between gap-space-2">
-                <div
-                  role="tablist"
-                  aria-label="Workspace views"
-                  className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
-                >
-                  <button
-                    id="btn-home-tab-documents"
-                    type="button"
-                    role="tab"
-                    aria-selected={homeTab === 'documents'}
-                    onClick={() => setHomeTab('documents')}
-                    className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm text-label-lg inline-flex items-center gap-1.5 transition-colors duration-state-change whitespace-nowrap ${
-                      homeTab === 'documents'
-                        ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
-                        : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                    }`}
+              <Tabs
+                value={homeTab}
+                onValueChange={(nextTab) => {
+                  const next = nextTab === 'assets' ? 'assets' : 'documents';
+                  setHomeTab(next);
+                  if (next === 'assets') {
+                    setPreviewOpen(false);
+                    setContextMenu(null);
+                  }
+                }}
+              >
+                {/* Workspace Section Tabs: Documents | Assets */}
+                <div className="px-space-4 py-space-2 bg-light-canvas/60 dark:bg-dark-canvas/60 border-b border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center justify-between gap-space-2">
+                  <TabList
+                    aria-label="Workspace views"
+                    className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
                   >
-                    <span>Folios</span>
-                    <span className="text-[11px] opacity-75 tabular-nums">{items.length}</span>
-                  </button>
-                  <button
-                    id="btn-home-tab-assets"
-                    type="button"
-                    role="tab"
-                    aria-selected={homeTab === 'assets'}
-                    aria-controls="workspace-assets-manager"
-                    onClick={() => {
-                      setHomeTab('assets');
-                      setPreviewOpen(false);
-                      setContextMenu(null);
-                    }}
-                    className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm text-label-lg inline-flex items-center gap-1.5 transition-colors duration-state-change whitespace-nowrap ${
-                      homeTab === 'assets'
-                        ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
-                        : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                    }`}
-                  >
-                    <PhotoIcon className="w-3.5 h-3.5" />
-                    <span>Figures</span>
-                    <span className="text-[11px] opacity-75 tabular-nums">{workspaceAssetCount}</span>
-                  </button>
+                    <Tab
+                      id="btn-home-tab-documents"
+                      value="documents"
+                      className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm text-label-lg inline-flex items-center gap-1.5 transition-colors duration-state-change whitespace-nowrap ${
+                        homeTab === 'documents'
+                          ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                          : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                      }`}
+                    >
+                      <span>Folios</span>
+                      <span className="text-[11px] opacity-75 tabular-nums">{items.length}</span>
+                    </Tab>
+                    <Tab
+                      id="btn-home-tab-assets"
+                      value="assets"
+                      className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm text-label-lg inline-flex items-center gap-1.5 transition-colors duration-state-change whitespace-nowrap ${
+                        homeTab === 'assets'
+                          ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
+                          : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                      }`}
+                    >
+                      <PhotoIcon className="w-3.5 h-3.5" />
+                      <span>Figures</span>
+                      <span className="text-[11px] opacity-75 tabular-nums">{workspaceAssetCount}</span>
+                    </Tab>
+                  </TabList>
+
+                  {homeTab === 'assets' && (
+                    <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+                      Shared across all folios
+                    </span>
+                  )}
                 </div>
 
-                {homeTab === 'assets' && (
-                  <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                    Shared across all folios
-                  </span>
-                )}
-              </div>
-
-              {homeTab === 'documents' ? (
-                <>
+                <TabPanel
+                  value="documents"
+                  id="workspace-folios-panel"
+                  className="flex-1 flex flex-col min-h-0"
+                >
                   <WorkspaceLibraryToolbar
                     itemCount={items.length}
                     stats={stats}
@@ -847,22 +850,28 @@ export function WorkspaceHome({
                       setFilterStatus('all');
                     }}
                   />
-                </>
-              ) : (
-                <React.Suspense fallback={null}>
-                  <WorkspaceAssetsView
-                    items={items}
-                    workspaceAssets={workspaceAssets}
-                    searchQuery={searchQuery}
-                    onUpdateWorkspaceAssets={onUpdateWorkspaceAssets}
-                    onUpdateItems={onUpdateItems}
-                    onOpenItem={onOpenItem}
-                    onRequestConfirm={onRequestConfirm}
-                    onNotice={showNotice}
-                    onResetSearch={() => setSearchQuery('')}
-                  />
-                </React.Suspense>
-              )}
+                </TabPanel>
+
+                <TabPanel
+                  value="assets"
+                  id="workspace-assets-manager"
+                  className="flex-1 flex flex-col min-h-[320px]"
+                >
+                  <React.Suspense fallback={null}>
+                    <WorkspaceAssetsView
+                      items={items}
+                      workspaceAssets={workspaceAssets}
+                      searchQuery={searchQuery}
+                      onUpdateWorkspaceAssets={onUpdateWorkspaceAssets}
+                      onUpdateItems={onUpdateItems}
+                      onOpenItem={onOpenItem}
+                      onRequestConfirm={onRequestConfirm}
+                      onNotice={showNotice}
+                      onResetSearch={() => setSearchQuery('')}
+                    />
+                  </React.Suspense>
+                </TabPanel>
+              </Tabs>
             </section>
           </div>
           </div>

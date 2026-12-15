@@ -570,12 +570,7 @@ export function WorkspaceAssetsView({
   };
 
   return (
-    <div
-      id="workspace-assets-manager"
-      role="tabpanel"
-      aria-labelledby="btn-home-tab-assets"
-      className="flex-1 flex flex-col min-h-[320px]"
-    >
+    <div className="flex-1 flex flex-col min-h-[320px]">
       <input
         ref={uploadInputRef}
         id="workspace-assets-upload-input"

@@ -197,7 +197,12 @@ export function WorkspaceLibraryTable({
           onMouseDown={onLibraryMouseDown}
           className="flex-1 relative select-none"
         >
-          <table className="w-full table-fixed text-left border-collapse">
+          <table
+            role="grid"
+            aria-multiselectable="true"
+            aria-label="Workspace folios"
+            className="w-full table-fixed text-left border-collapse"
+          >
             <thead className="sticky top-[56px] z-10 bg-light-canvas dark:bg-dark-canvas rounded-t-md">
               <tr className="border-b border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                 <th scope="col" className="hidden sm:table-cell w-36 pl-space-4 pr-space-3 py-2">

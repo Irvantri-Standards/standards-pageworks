@@ -881,8 +881,8 @@ export function PresentationEditor({
           previewPanel={
             <div
               id="pw-deck-panel-preview"
-              role="tabpanel"
-              aria-labelledby="btn-deck-tab-preview"
+              role="region"
+              aria-labelledby="right-panel-title"
               className="flex-1 min-h-0 flex flex-col"
             >
               {/* Deck Preview Stage Controls */}
