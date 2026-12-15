@@ -8,6 +8,7 @@ import {
   RevisionRow,
 } from '../types/pageworks';
 import { CustomSelect } from './CustomSelect';
+import { FormInput } from './FormInput';
 import { ListBulletIcon, PlusIcon, TrashIcon } from './Icons';
 
 const TOC_DEPTH_OPTIONS = [
@@ -78,8 +79,9 @@ export function DistributionListPanel({
               {distributionRows.map((row, idx) => (
                 <tr key={idx}>
                   <td className="px-space-2 py-space-2">
-                    <input
+                    <FormInput
                       type="text"
+                      density="table"
                       value={row.name}
                       placeholder="Full name"
                       aria-label="Recipient name"
@@ -88,12 +90,12 @@ export function DistributionListPanel({
                         next[idx] = { ...next[idx], name: e.target.value };
                         onChangeDistributionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2">
-                    <input
+                    <FormInput
                       type="text"
+                      density="table"
                       value={row.role}
                       placeholder="Role"
                       aria-label="Recipient role"
@@ -102,12 +104,12 @@ export function DistributionListPanel({
                         next[idx] = { ...next[idx], role: e.target.value };
                         onChangeDistributionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2">
-                    <input
+                    <FormInput
                       type="text"
+                      density="table"
                       value={row.org}
                       placeholder="Organization"
                       aria-label="Recipient organization"
@@ -116,7 +118,6 @@ export function DistributionListPanel({
                         next[idx] = { ...next[idx], org: e.target.value };
                         onChangeDistributionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2 text-right w-10">
@@ -352,8 +353,10 @@ export function RevisionHistoryPanel({
               {revisionRows.map((row, idx) => (
                 <tr key={idx}>
                   <td className="px-space-2 py-space-2 w-24">
-                    <input
+                    <FormInput
                       type="text"
+                      density="table"
+                      mono
                       value={row.version}
                       placeholder="v0.1.0"
                       aria-label="Revision version"
@@ -362,12 +365,13 @@ export function RevisionHistoryPanel({
                         next[idx] = { ...next[idx], version: e.target.value };
                         onChangeRevisionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2 w-32">
-                    <input
+                    <FormInput
                       type="text"
+                      density="table"
+                      mono
                       value={row.date}
                       placeholder="YYYY-MM-DD"
                       aria-label="Revision date"
@@ -376,12 +380,12 @@ export function RevisionHistoryPanel({
                         next[idx] = { ...next[idx], date: e.target.value };
                         onChangeRevisionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2 w-24">
-                    <input
+                    <FormInput
                       type="text"
+                      density="table"
                       value={row.type}
                       placeholder="Minor"
                       aria-label="Revision type"
@@ -390,12 +394,12 @@ export function RevisionHistoryPanel({
                         next[idx] = { ...next[idx], type: e.target.value };
                         onChangeRevisionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2">
-                    <input
+                    <FormInput
                       type="text"
+                      density="table"
                       value={row.summary}
                       placeholder="Summary of changes"
                       aria-label="Summary of changes"
@@ -404,12 +408,12 @@ export function RevisionHistoryPanel({
                         next[idx] = { ...next[idx], summary: e.target.value };
                         onChangeRevisionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2 w-28">
-                    <input
+                    <FormInput
                       type="text"
+                      density="table"
                       value={row.approver}
                       placeholder="Approver"
                       aria-label="Revision approver"
@@ -418,7 +422,6 @@ export function RevisionHistoryPanel({
                         next[idx] = { ...next[idx], approver: e.target.value };
                         onChangeRevisionRows(next);
                       }}
-                      className="w-full min-w-0 min-h-space-11 md:min-h-9 px-space-2 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface"
                     />
                   </td>
                   <td className="px-space-2 py-space-2 text-right w-10">
@@ -525,7 +528,7 @@ export function BackpageSettingsPanel({
             >
               Notice
             </label>
-            <input
+            <FormInput
               id="back-notice"
               type="text"
               disabled={!backpageSettings.includeInPdf}
@@ -533,7 +536,6 @@ export function BackpageSettingsPanel({
               onChange={(e) =>
                 onChangeBackpageSettings({ ...backpageSettings, notice: e.target.value })
               }
-              className="min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border border-border-default dark:border-dark-surface-muted rounded-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
             />
           </div>
 

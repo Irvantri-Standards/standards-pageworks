@@ -792,6 +792,95 @@ let t3Failures = 0;
   }
 }
 
+// 13b. Form control border contrast guard (WCAG 2.2 SC 1.4.11):
+//      Fail if any form control uses low-contrast border utility overrides instead of
+//      `border-border-default` (`--is-input-border`) via `FormInput` / `FormTextarea` / `CustomSelect` / `CompactSelectMenu`.
+let t3FormBorderControls = 0;
+let t3FormBorderFailures = 0;
+{
+  const FORM_CONTROL_TAGS = [
+    'input',
+    'textarea',
+    'select',
+    'FormInput',
+    'FormTextarea',
+    'CustomSelect',
+    'CompactSelectMenu',
+    'button',
+  ];
+  const FORM_PRIMITIVE_FILES = new Set([
+    'src/components/FormInput.tsx',
+    'src/components/FormTextarea.tsx',
+  ]);
+  const LOW_CONTRAST_FORM_BORDERS =
+    /\b(?:dark:border-dark-surface-muted|border-border-subtle|border-border-structural)\b/g;
+  const COMBOBOX_ROLE_RE = /\brole\s*=\s*(?:["']combobox["']|\{\s*["']combobox["']\s*\})/;
+
+  function extractJsxOpeningTags(source, tagNames) {
+    const out = [];
+    const tagRe = new RegExp(`<(${tagNames.join('|')})(?=[\\s/>])`, 'g');
+    let m;
+    while ((m = tagRe.exec(source)) !== null) {
+      const start = m.index;
+      const tag = m[1];
+      let i = start + m[0].length;
+      let braceDepth = 0;
+      let inStr = null;
+      while (i < source.length) {
+        const ch = source[i];
+        if (inStr) {
+          if (ch === '\\') {
+            i += 2;
+            continue;
+          }
+          if (ch === inStr) inStr = null;
+        } else if (ch === '"' || ch === "'" || ch === '`') {
+          inStr = ch;
+        } else if (ch === '{') {
+          braceDepth++;
+        } else if (ch === '}') {
+          braceDepth = Math.max(0, braceDepth - 1);
+        } else if (ch === '>' && braceDepth === 0) {
+          i++;
+          break;
+        }
+        i++;
+      }
+      out.push({ tag, index: start, snippet: source.slice(start, i) });
+    }
+    return out;
+  }
+
+  for (const file of tsxFiles) {
+    const source = fs.readFileSync(file, 'utf8');
+    const r = rel(file);
+
+    if (FORM_PRIMITIVE_FILES.has(r)) {
+      let pm;
+      LOW_CONTRAST_FORM_BORDERS.lastIndex = 0;
+      while ((pm = LOW_CONTRAST_FORM_BORDERS.exec(source)) !== null) {
+        t3FormBorderFailures++;
+        failures.push(
+          `[T3/form-border-contrast] ${r}:${lineNumberAt(source, pm.index)} (shared form primitive uses low-contrast border class "${pm[0]}"; use border-border-default)`
+        );
+      }
+    }
+
+    for (const item of extractJsxOpeningTags(source, FORM_CONTROL_TAGS)) {
+      if (item.tag === 'button' && !COMBOBOX_ROLE_RE.test(item.snippet)) continue;
+      t3FormBorderControls++;
+      let bm;
+      LOW_CONTRAST_FORM_BORDERS.lastIndex = 0;
+      while ((bm = LOW_CONTRAST_FORM_BORDERS.exec(item.snippet)) !== null) {
+        t3FormBorderFailures++;
+        failures.push(
+          `[T3/form-border-contrast] ${r}:${lineNumberAt(source, item.index + bm.index)} (<${item.tag}> uses low-contrast border class "${bm[0]}"; use border-border-default via FormInput/FormTextarea/CustomSelect/CompactSelectMenu)`
+        );
+      }
+    }
+  }
+}
+
 // 12. Optional gzipped JS budgets (#47): initial entry in total, each lazy chunk on its own
 let checkedChunks = 0;
 let entryGzipBytes = 0;
@@ -861,6 +950,7 @@ console.log(`Retired UI nomenclature  : ${retiredNomenclatureCount}`);
 console.log(`T1 spacing tokens        : ${t1SpacingErrors === 0 ? `OK (${DEFINED_SPACE_TOKENS.size} tokens)` : `${t1SpacingErrors} error(s)`}`);
 console.log(`T2 off-4px grid ratchet  : ${t2OffGridTotal} (baseline ${t2Baseline?.total ?? '?'})`);
 console.log(`T3 theme contrast pairs  : ${t3CheckedPairs} checked (${t3Failures === 0 ? 'OK' : `${t3Failures} regression(s)`})`);
+console.log(`T3 form control borders  : ${t3FormBorderControls} control(s) checked (${t3FormBorderFailures === 0 ? 'OK' : `${t3FormBorderFailures} violation(s)`})`);
 console.log(`T6 nomenclature ratchet  : ${t6NomenclatureTotal} (baseline ${t6Baseline?.total ?? '?'})`);
 if (CHECK_DIST) {
   console.log(`Dist JS (gzipped)        : entry ${(entryGzipBytes / 1024).toFixed(1)} kB; ${checkedChunks} chunk(s) checked`);

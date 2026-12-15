@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { DocumentSection } from '../types/pageworks';
+import { ChapterAction } from '../utils/documentSections';
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -17,10 +18,7 @@ interface DocumentOutlineRailProps {
   activeId: string;
   onSelectSection: (id: string) => void;
   onReorderChapter: (draggedId: string, targetId: string) => void;
-  onChapterAction: (
-    action: 'move-top' | 'move-bottom' | 'duplicate' | 'delete',
-    chapterId: string
-  ) => void;
+  onChapterAction: (action: ChapterAction, chapterId: string) => void;
   onAddSection: (kind: 'chapter' | 'appendix') => void;
   createdAtLabel: string;
   updatedAtLabel: string;
@@ -28,6 +26,8 @@ interface DocumentOutlineRailProps {
 
 const FOCUS_RING =
   'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
+
+const CHAPTER_MENU_ITEM_CLASS = `${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer`;
 
 export function DocumentOutlineRail({
   sections,
@@ -226,9 +226,9 @@ export function DocumentOutlineRail({
                       }
                       const rect = e.currentTarget.getBoundingClientRect();
                       const left = Math.min(window.innerWidth - 220, Math.max(12, rect.left));
-                      const openAbove = rect.bottom + 180 > window.innerHeight;
+                      const openAbove = rect.bottom + 250 > window.innerHeight;
                       const top = openAbove
-                        ? Math.max(12, rect.top - 180)
+                        ? Math.max(12, rect.top - 250)
                         : rect.bottom + 4;
                       setChapterMenu({ id: sec.id, left, top });
                     }}
@@ -351,10 +351,38 @@ export function DocumentOutlineRail({
               setChapterMenu(null);
               onChapterAction('move-top', target);
             }}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer`}
+            className={CHAPTER_MENU_ITEM_CLASS}
           >
             <ArrowUpIcon className="w-4 h-4 text-text-muted" />
             <span>Move to top</span>
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            disabled={isFirstChapter}
+            onClick={() => {
+              const target = chapterMenu.id;
+              setChapterMenu(null);
+              onChapterAction('move-up', target);
+            }}
+            className={CHAPTER_MENU_ITEM_CLASS}
+          >
+            <ArrowUpIcon className="w-4 h-4 text-text-muted" />
+            <span>Move up</span>
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            disabled={isLastChapter}
+            onClick={() => {
+              const target = chapterMenu.id;
+              setChapterMenu(null);
+              onChapterAction('move-down', target);
+            }}
+            className={CHAPTER_MENU_ITEM_CLASS}
+          >
+            <ArrowDownIcon className="w-4 h-4 text-text-muted" />
+            <span>Move down</span>
           </button>
           <button
             type="button"
@@ -365,7 +393,7 @@ export function DocumentOutlineRail({
               setChapterMenu(null);
               onChapterAction('move-bottom', target);
             }}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer`}
+            className={CHAPTER_MENU_ITEM_CLASS}
           >
             <ArrowDownIcon className="w-4 h-4 text-text-muted" />
             <span>Move to bottom</span>
