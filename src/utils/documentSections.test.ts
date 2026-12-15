@@ -9,6 +9,7 @@ import {
   insertAppendix,
   insertNewChapter,
   isBodyLineFix,
+  moveChapter,
   moveSection,
   nextAppendixLetter,
   removeSection,
@@ -59,6 +60,41 @@ test('reorderSections returns null for unknown or identical ids', () => {
   assert.equal(reorderSections(fixture(), 'ch1', 'ch1'), null);
   assert.equal(reorderSections(fixture(), 'nope', 'ch1'), null);
   assert.equal(reorderSections(fixture(), 'ch1', 'nope'), null);
+});
+
+test('moveChapter moves chapters up, down, to top, and to bottom while preserving front and back matter', () => {
+  const movedUp = moveChapter(fixture(), 'ch3', 'move-up');
+  assert.deepEqual(ids(movedUp), ['cover', 'toc', 'ch1', 'ch3', 'ch2', 'history', 'backpage']);
+  assert.deepEqual(chapterNums(movedUp), ['ch1:1', 'ch3:2', 'ch2:3']);
+
+  const movedDown = moveChapter(fixture(), 'ch1', 'move-down');
+  assert.deepEqual(ids(movedDown), ['cover', 'toc', 'ch2', 'ch1', 'ch3', 'history', 'backpage']);
+  assert.deepEqual(chapterNums(movedDown), ['ch2:1', 'ch1:2', 'ch3:3']);
+
+  const movedTop = moveChapter(fixture(), 'ch3', 'move-top');
+  assert.deepEqual(ids(movedTop), ['cover', 'toc', 'ch3', 'ch1', 'ch2', 'history', 'backpage']);
+  assert.deepEqual(chapterNums(movedTop), ['ch3:1', 'ch1:2', 'ch2:3']);
+
+  const movedBottom = moveChapter(fixture(), 'ch1', 'move-bottom');
+  assert.deepEqual(ids(movedBottom), ['cover', 'toc', 'ch2', 'ch3', 'ch1', 'history', 'backpage']);
+  assert.deepEqual(chapterNums(movedBottom), ['ch2:1', 'ch3:2', 'ch1:3']);
+});
+
+test('moveChapter is a no-op at chapter boundaries, for single-chapter docs, and for unknown or non-chapter ids', () => {
+  const list = fixture();
+  assert.equal(moveChapter(list, 'ch1', 'move-top'), list);
+  assert.equal(moveChapter(list, 'ch1', 'move-up'), list);
+  assert.equal(moveChapter(list, 'ch3', 'move-down'), list);
+  assert.equal(moveChapter(list, 'ch3', 'move-bottom'), list);
+  assert.equal(moveChapter(list, 'nope', 'move-up'), list);
+  assert.equal(moveChapter(list, 'cover', 'move-down'), list);
+  assert.equal(moveChapter(list, 'history', 'move-up'), list);
+
+  const singleChapter = list.filter((s) => s.group !== 'chapters' || s.id === 'ch1');
+  assert.equal(moveChapter(singleChapter, 'ch1', 'move-top'), singleChapter);
+  assert.equal(moveChapter(singleChapter, 'ch1', 'move-up'), singleChapter);
+  assert.equal(moveChapter(singleChapter, 'ch1', 'move-down'), singleChapter);
+  assert.equal(moveChapter(singleChapter, 'ch1', 'move-bottom'), singleChapter);
 });
 
 test('duplicateChapterAt inserts a renumbered (Copy) after the original', () => {
