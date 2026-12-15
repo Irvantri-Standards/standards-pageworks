@@ -28,8 +28,8 @@ test('diagram palette mirrors the vendored irvantri-standards tokens (B02, REC-A
 });
 
 test('isDiagramPaletteColor accepts B02 palette values in any notation and rejects off-palette', () => {
-  assert.equal(isDiagramPaletteColor('#5F6C7E'), true);
-  assert.equal(isDiagramPaletteColor('#5f6c7e'), true);
+  assert.equal(isDiagramPaletteColor('#475569'), true);
+  assert.equal(isDiagramPaletteColor('#475569'), true);
   assert.equal(isDiagramPaletteColor('#fff'), true);
   assert.equal(isDiagramPaletteColor('white'), true);
   assert.equal(isDiagramPaletteColor('rgb(9, 43, 85)'), true);
@@ -39,7 +39,7 @@ test('isDiagramPaletteColor accepts B02 palette values in any notation and rejec
   assert.equal(isDiagramPaletteColor('#FF0000'), false);
   assert.equal(isDiagramPaletteColor('red'), false);
   assert.equal(isDiagramPaletteColor('hsl(0, 100%, 50%)'), false);
-  assert.equal(isDiagramPaletteColor('#5F6C7E80'), false);
+  assert.equal(isDiagramPaletteColor('#47556980'), false);
 });
 
 test('sanitizeDiagramSvg passes the committed normative fixture with no issues (E05 §5.6.4)', () => {
@@ -95,7 +95,7 @@ test('sanitizeDiagramSvg decodes entity-obfuscated attribute values before check
 test('sanitizeDiagramSvg strips off-palette colors in attributes, inline styles, and stylesheets', () => {
   const dirty = wrap(
     '<style>.n{fill:#FFFFFF;stroke:#FF00AA}</style>' +
-      '<rect class="n" width="5" height="5" fill="#FF0000" stroke="#5F6C7E"/>' +
+      '<rect class="n" width="5" height="5" fill="#FF0000" stroke="#475569"/>' +
       '<text style="fill:red;font-size:12px">Label</text>'
   );
   const result = sanitizeDiagramSvg(dirty);
@@ -103,7 +103,7 @@ test('sanitizeDiagramSvg strips off-palette colors in attributes, inline styles,
   const offPalette = result.issues.filter((i) => i.kind === 'off-palette');
   assert.equal(offPalette.length, 3);
   assert.doesNotMatch(result.svg, /#FF0000|#FF00AA|red/i);
-  assert.match(result.svg, /stroke="#5F6C7E"/);
+  assert.match(result.svg, /stroke="#475569"/);
   assert.match(result.svg, /\.n\{fill:#FFFFFF\}/);
   assert.match(result.svg, /style="font-size:12px"/);
 });
@@ -197,7 +197,7 @@ test('applyDiagramPreset styles nodes, the emphasized node, connectors, and labe
       '<text x="40" y="28" font-size="8">Input</text>' +
       '<rect x="120" y="10" width="60" height="30" fill="#092B55" style="stroke:#000000;stroke-width:4"/>' +
       '<text x="150" y="28" font-size="9pt" fill="#0F172A">Core</text>' +
-      '<line x1="70" y1="25" x2="120" y2="25" stroke="#5F6C7E" stroke-width="1"/>'
+      '<line x1="70" y1="25" x2="120" y2="25" stroke="#475569" stroke-width="1"/>'
   );
   const { svg, changed } = applyDiagramPreset(raw);
   assert.equal(changed, true);
@@ -208,7 +208,7 @@ test('applyDiagramPreset styles nodes, the emphasized node, connectors, and labe
   // Standard node: Text Muted 1.5 px outline, 4 px radius, Pure White fill.
   assert.match(
     svg,
-    /<rect x="10" y="10" width="60" height="30" fill="#FFFFFF" stroke="#5F6C7E" stroke-width="1.5" rx="4" ry="4"\/>/
+    /<rect x="10" y="10" width="60" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="4" ry="4"\/>/
   );
   // Emphasized node keeps Deep Navy fill and inline style conflicts are removed.
   assert.match(
