@@ -242,7 +242,7 @@ test('runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sani
     };
   };
 
-  const clean = run(`![Pipeline](${svgUri('<rect width="5" height="5" fill="#FFFFFF" stroke="#5F6C7E"/>')})\nFigure: Pipeline`);
+  const clean = run(`![Pipeline](${svgUri('<rect width="5" height="5" fill="#FFFFFF" stroke="#475569"/>')})\nFigure: Pipeline`);
   assert.equal(clean.result.allIssues.some(({ item }) => item.standard === 'E05 §5.6.4'), false);
 
   const dirty = run(

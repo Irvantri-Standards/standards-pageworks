@@ -4,7 +4,7 @@
 /*
  * Standards Design (Irvantri Standards Design System) — Generated CSS Custom Properties
  * Single Source: 02_Assets/AST-D01-01_Design-Tokens.json | Pinned: D01 (v1.4)
- * Compiled: 2026-12-07 | Generated programmatically by tools/build_tokens_css.py; do not edit manually (D01 §5.3.1)
+ * Compiled: 2026-12-07 | Generated programmatically by 08_Tools/build_tokens_css.py; do not edit manually (D01 §5.3.1)
  */
 :root {
   color-scheme: light;
@@ -23,7 +23,7 @@
   --is-color-border-default: #CBD5E1;
   --is-color-border-subtle: #E2E8F0;
   --is-color-text-primary: #0F172A;
-  --is-color-text-muted: #5F6C7E;
+  --is-color-text-muted: #475569;
   --is-color-text-inverse: #FFFFFF;
   --is-color-text-mono: #000000;
   --is-color-status-informative: #074C96;
@@ -101,7 +101,7 @@
   --is-button-secondary-bg: #FFFFFF;
   --is-button-secondary-bg-hover: #EFF6FF;
   --is-button-secondary-text: #092B55;
-  --is-button-secondary-border: #5F6C7E;
+  --is-button-secondary-border: #475569;
   --is-button-disabled-bg: #F1F5F9;
   --is-button-disabled-text: #475569;
   --is-button-min-height: 44px;
@@ -109,7 +109,7 @@
   --is-button-radius: 4px;
   --is-button-height-compact: 30px;
   --is-input-bg: #FFFFFF;
-  --is-input-border: #5F6C7E;
+  --is-input-border: #475569;
   --is-input-border-error: #A42332;
   --is-input-min-height: 44px;
   --is-input-radius: 4px;

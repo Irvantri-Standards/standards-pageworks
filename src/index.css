@@ -256,10 +256,10 @@ dialog::backdrop {
   --is-color-bg-tint: #EFF6FF;
   --is-color-bg-tint-strong: #DBEAFE;
   --is-color-border-default: #CBD5E1;
-  --is-input-border: #5F6C7E;
+  --is-input-border: #475569;
   --is-color-border-subtle: #E2E8F0;
   --is-color-text-primary: #0F172A;
-  --is-color-text-muted: #5F6C7E;
+  --is-color-text-muted: #475569;
   --is-color-text-inverse: #FFFFFF;
   --is-color-text-mono: #000000;
   --is-color-status-informative: #074C96;
@@ -771,7 +771,6 @@ html[data-theme="irvantri"] .chrome-rail #btn-add-slide {
 html[data-theme="irvantri"] .pw-lp {
   --lp-bg-hero: var(--is-color-brand-secondary);
   --lp-bg-bar: var(--is-color-bg-tint);
-  --lp-quiet-bar: var(--is-color-status-neutral);
   --lp-edge-bar: var(--is-color-border-default);
 }
 
