@@ -30,7 +30,7 @@ import {
   insertAppendix,
   insertNewChapter,
   isBodyLineFix,
-  moveSection,
+  moveChapter,
   nextAppendixLetter,
   removeSection,
   reorderSections,
@@ -422,31 +422,22 @@ export function DocumentEditor({
   };
 
   const handleChapterAction = (action: ChapterAction, chapterId: string) => {
+    if (
+      action === 'move-top' ||
+      action === 'move-up' ||
+      action === 'move-down' ||
+      action === 'move-bottom'
+    ) {
+      updateDraft((prev) => {
+        const next = moveChapter(prev.sections, chapterId, action);
+        return next === prev.sections ? prev : { ...prev, sections: next };
+      });
+      return;
+    }
+
     const chIndices = getChapterIndices(draft.sections);
     const curSecIdx = draft.sections.findIndex((s) => s.id === chapterId);
     if (curSecIdx === -1) return;
-
-    if (action === 'move-top') {
-      const firstChIdx = chIndices[0];
-      if (curSecIdx > firstChIdx) {
-        updateDraft((prev) => ({
-          ...prev,
-          sections: moveSection(prev.sections, curSecIdx, firstChIdx),
-        }));
-      }
-      return;
-    }
-
-    if (action === 'move-bottom') {
-      const lastChIdx = chIndices[chIndices.length - 1];
-      if (curSecIdx < lastChIdx) {
-        updateDraft((prev) => ({
-          ...prev,
-          sections: moveSection(prev.sections, curSecIdx, lastChIdx),
-        }));
-      }
-      return;
-    }
 
     if (action === 'duplicate') {
       const orig = draft.sections[curSecIdx];

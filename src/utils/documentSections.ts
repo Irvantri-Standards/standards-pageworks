@@ -7,7 +7,8 @@ import { getFigureAssetId, isFigureAssetRef } from './figures';
 // insertion, and line-level preflight quick-fixes. Every function returns a
 // new array/string and never mutates its input.
 
-export type ChapterAction = 'move-top' | 'move-bottom' | 'duplicate' | 'delete';
+export type ChapterMoveAction = 'move-top' | 'move-up' | 'move-down' | 'move-bottom';
+export type ChapterAction = ChapterMoveAction | 'duplicate' | 'delete';
 
 /** Renumbers `chapters` group sections 1..n in list order. */
 export function renumberChapters(list: DocumentSection[]): DocumentSection[] {
@@ -36,6 +37,36 @@ export function moveSection(
   const [moved] = next.splice(fromIdx, 1);
   next.splice(toIdx, 0, moved);
   return renumberChapters(next);
+}
+
+/**
+ * Moves a chapter up, down, to top, or to bottom within the `chapters` group
+ * and renumbers chapters. Returns `list` unchanged on boundary no-ops, unknown
+ * ids, or non-chapter sections.
+ */
+export function moveChapter(
+  list: DocumentSection[],
+  chapterId: string,
+  action: ChapterMoveAction
+): DocumentSection[] {
+  const chIndices = getChapterIndices(list);
+  const curSecIdx = list.findIndex((s) => s.id === chapterId);
+  const chapterPos = chIndices.indexOf(curSecIdx);
+  if (chapterPos === -1) return list;
+
+  let targetIdx = curSecIdx;
+  if (action === 'move-top') {
+    targetIdx = chIndices[0];
+  } else if (action === 'move-up') {
+    targetIdx = chapterPos > 0 ? chIndices[chapterPos - 1] : curSecIdx;
+  } else if (action === 'move-down') {
+    targetIdx = chapterPos < chIndices.length - 1 ? chIndices[chapterPos + 1] : curSecIdx;
+  } else if (action === 'move-bottom') {
+    targetIdx = chIndices[chIndices.length - 1];
+  }
+
+  if (targetIdx === curSecIdx) return list;
+  return moveSection(list, curSecIdx, targetIdx);
 }
 
 /**
