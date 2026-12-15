@@ -33,6 +33,7 @@ export function useSelectListbox<T extends SelectListboxOption>({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listboxRef = useRef<HTMLUListElement>(null);
   const pointerDownOnOptionRef = useRef(false);
+  const clearPointerListenersRef = useRef<(() => void) | null>(null);
   const generatedId = useId();
   const listboxId = `${triggerId || generatedId}-listbox`;
 
@@ -80,8 +81,15 @@ export function useSelectListbox<T extends SelectListboxOption>({
     scrollActiveOptionIntoView(listboxRef.current, activeIdx);
   }, [open, activeIdx]);
 
+  useEffect(() => {
+    return () => {
+      clearPointerListenersRef.current?.();
+    };
+  }, []);
+
   const handleOptionSelect = useCallback(
     (opt: T) => {
+      clearPointerListenersRef.current?.();
       pointerDownOnOptionRef.current = false;
       if (opt.disabled) return;
       onChange(opt.value);
@@ -98,24 +106,28 @@ export function useSelectListbox<T extends SelectListboxOption>({
   }, []);
 
   const handleOptionPointerDown = useCallback(() => {
+    clearPointerListenersRef.current?.();
     pointerDownOnOptionRef.current = true;
     const clear = () => {
       pointerDownOnOptionRef.current = false;
+      window.removeEventListener('pointerup', clear);
+      window.removeEventListener('pointercancel', clear);
+      if (clearPointerListenersRef.current === clear) {
+        clearPointerListenersRef.current = null;
+      }
     };
+    clearPointerListenersRef.current = clear;
     window.addEventListener('pointerup', clear, { once: true });
     window.addEventListener('pointercancel', clear, { once: true });
   }, []);
 
   const handleTriggerClick = useCallback(() => {
     if (disabled) return;
-    setOpen((prev) => {
-      if (!prev) {
-        const nextIdx = getInitialSelectIndex(options, value);
-        setActiveIdx(nextIdx);
-      }
-      return !prev;
-    });
-  }, [disabled, options, value]);
+    if (!open) {
+      setActiveIdx(getInitialSelectIndex(options, value));
+    }
+    setOpen((prev) => !prev);
+  }, [disabled, open, options, value]);
 
   const handleTriggerKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLButtonElement>) => {
