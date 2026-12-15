@@ -1,4 +1,5 @@
-import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
+import { useSelectListbox } from '../hooks/useSelectListbox';
 import { ChevronDownIcon } from './Icons';
 
 export interface CompactSelectOption {
@@ -42,36 +43,30 @@ export function CompactSelectMenu({
   hideTriggerLabel = false,
   triggerBadge,
 }: CompactSelectMenuProps) {
-  const [open, setOpen] = useState(false);
-  const [activeIdx, setActiveIdx] = useState(0);
   const [shiftX, setShiftX] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const listboxRef = useRef<HTMLUListElement>(null);
-  const generatedId = useId();
-  const listboxId = `${triggerId || generatedId}-listbox`;
+  const {
+    open,
+    activeIdx,
+    setActiveIdx,
+    listboxId,
+    activeOptionId,
+    containerRef,
+    triggerRef,
+    listboxRef,
+    handleTriggerClick,
+    handleTriggerKeyDown,
+    handleContainerBlur,
+    handleOptionSelect,
+    handleOptionMouseDown,
+    handleOptionPointerDown,
+  } = useSelectListbox({
+    value,
+    options,
+    onChange,
+    triggerId,
+  });
 
   const selectedOption = options.find((o) => o.value === value) || options[0];
-
-  const findNextEnabled = (startIdx: number, step: 1 | -1): number => {
-    const len = options.length;
-    if (len === 0) return -1;
-    for (let offset = 0; offset < len; offset += 1) {
-      const idx = (startIdx + offset * step + len) % len;
-      if (!options[idx]?.disabled) return idx;
-    }
-    return -1;
-  };
-
-  useEffect(() => {
-    const idx = options.findIndex((o) => o.value === value && !o.disabled);
-    if (idx >= 0) {
-      setActiveIdx(idx);
-    } else {
-      const fallback = findNextEnabled(0, 1);
-      if (fallback >= 0) setActiveIdx(fallback);
-    }
-  }, [value, options]);
 
   useLayoutEffect(() => {
     if (!open) {
@@ -89,78 +84,14 @@ export function CompactSelectMenu({
       delta = pad - rect.left;
     }
     setShiftX(Math.round(delta));
-  }, [open, options.length, align]);
-
-  useEffect(() => {
-    if (!open) return;
-    const handleOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-    document.addEventListener('mousedown', handleOutside);
-    document.addEventListener('keydown', handleEsc);
-    return () => {
-      document.removeEventListener('mousedown', handleOutside);
-      document.removeEventListener('keydown', handleEsc);
-    };
-  }, [open]);
-
-  const handleSelect = (opt: CompactSelectOption) => {
-    if (opt.disabled) return;
-    onChange(opt.value);
-    setOpen(false);
-    triggerRef.current?.focus();
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (!open) {
-        const cur = options.findIndex((o) => o.value === value && !o.disabled);
-        setActiveIdx(cur >= 0 ? cur : Math.max(0, findNextEnabled(0, 1)));
-        setOpen(true);
-      } else {
-        const next = findNextEnabled((activeIdx + 1) % options.length, 1);
-        if (next >= 0) setActiveIdx(next);
-      }
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (!open) {
-        const cur = options.findIndex((o) => o.value === value && !o.disabled);
-        setActiveIdx(cur >= 0 ? cur : Math.max(0, findNextEnabled(0, 1)));
-        setOpen(true);
-      } else {
-        const prev = findNextEnabled((activeIdx - 1 + options.length) % options.length, -1);
-        if (prev >= 0) setActiveIdx(prev);
-      }
-    } else if (e.key === 'Home' && open) {
-      e.preventDefault();
-      const first = findNextEnabled(0, 1);
-      if (first >= 0) setActiveIdx(first);
-    } else if (e.key === 'End' && open) {
-      e.preventDefault();
-      const last = findNextEnabled(options.length - 1, -1);
-      if (last >= 0) setActiveIdx(last);
-    } else if ((e.key === 'Enter' || e.key === ' ') && open) {
-      e.preventDefault();
-      const opt = options[activeIdx];
-      if (opt && !opt.disabled) handleSelect(opt);
-    }
-  };
+  }, [open, options.length, align, listboxRef]);
 
   const displayLabel = selectedOption?.triggerLabel ?? selectedOption?.label ?? '';
 
   return (
     <div
       ref={containerRef}
+      onBlur={handleContainerBlur}
       className={`relative min-w-0 ${fullWidth ? 'flex w-full' : 'inline-flex'}`}
     >
       <button
@@ -172,12 +103,10 @@ export function CompactSelectMenu({
         aria-expanded={open}
         aria-label={ariaLabel}
         aria-controls={listboxId}
-        aria-activedescendant={
-          open && options[activeIdx] ? `${listboxId}-opt-${activeIdx}` : undefined
-        }
+        aria-activedescendant={activeOptionId}
         title={triggerTitle || selectedOption?.label}
-        onClick={() => setOpen((prev) => !prev)}
-        onKeyDown={handleKeyDown}
+        onClick={handleTriggerClick}
+        onKeyDown={handleTriggerKeyDown}
         className={`${FOCUS_RING} ${fullWidth ? 'w-full' : ''} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default hover:border-[var(--is-focus-ring-color)] text-label-sm inline-flex items-center justify-between gap-1 shadow-card transition-colors duration-state-change whitespace-nowrap max-w-full ${
           selectedOption?.toneClassName || 'text-light-deep dark:text-dark-deep'
         } ${triggerClassName}`}
@@ -199,7 +128,7 @@ export function CompactSelectMenu({
           style={shiftX !== 0 ? { transform: `translateX(${shiftX}px)` } : undefined}
           className={`absolute top-full mt-1 z-40 ${
             fullWidth ? 'min-w-full' : 'min-w-[144px]'
-          } w-max max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1 flex flex-col gap-0.5 ${
+          } w-max max-w-[calc(100vw-16px)] max-h-64 overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1 scroll-py-1 flex flex-col gap-0.5 ${
             align === 'end' ? 'right-0' : 'left-0'
           }`}
         >
@@ -213,7 +142,9 @@ export function CompactSelectMenu({
                 role="option"
                 aria-selected={isSelected}
                 aria-disabled={opt.disabled || undefined}
-                onClick={() => handleSelect(opt)}
+                onPointerDown={handleOptionPointerDown}
+                onMouseDown={handleOptionMouseDown}
+                onClick={() => handleOptionSelect(opt)}
                 onMouseEnter={() => {
                   if (!opt.disabled) setActiveIdx(idx);
                 }}
