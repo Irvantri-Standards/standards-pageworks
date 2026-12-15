@@ -31,6 +31,9 @@ import {
   ThemeIcon,
   ViewColumnsIcon,
 } from './Icons';
+import { handleMenuTriggerKeyDown } from '../hooks/useMenuFocus';
+import { MenuInitialFocus } from '../utils/menuFocus';
+import { ActionMenu } from './ActionMenu';
 import { StatusBadge } from './StatusBadge';
 import {
   WorkspaceContextMenu,
@@ -162,7 +165,7 @@ export function WorkbenchSidebar({
 }: WorkbenchSidebarProps) {
   const sidebarRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const newFolioMenuRef = useRef<HTMLDivElement>(null);
+  const newFolioMenuTriggerRef = useRef<HTMLButtonElement>(null);
   const folioContextMenuRef = useRef<HTMLDivElement>(null);
   const folioButtonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const searchFocusTimerRef = useRef<number | null>(null);
@@ -172,6 +175,8 @@ export function WorkbenchSidebar({
   const lastNonSearchPanelRef = useRef<Exclude<WorkbenchSidebarPanel, 'search'>>('outline');
   const [searchQuery, setSearchQuery] = useState('');
   const [newFolioMenuOpen, setNewFolioMenuOpen] = useState(false);
+  const [newFolioMenuInitialFocus, setNewFolioMenuInitialFocus] =
+    useState<MenuInitialFocus>('first');
   const [folioSelection, setFolioSelection] = useState<ExplorerSelectionState>(() =>
     clearSelection()
   );
@@ -249,7 +254,7 @@ export function WorkbenchSidebar({
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !e.defaultPrevented) {
         onChangeState((prev) => dismissFloatingSidebar(prev));
       }
     };
@@ -260,25 +265,6 @@ export function WorkbenchSidebar({
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isFloating, onChangeState]);
-
-  // Close Create folio menu on outside click / Escape
-  useEffect(() => {
-    if (!newFolioMenuOpen) return;
-    const onDown = (e: MouseEvent) => {
-      if (newFolioMenuRef.current && !newFolioMenuRef.current.contains(e.target as Node)) {
-        setNewFolioMenuOpen(false);
-      }
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setNewFolioMenuOpen(false);
-    };
-    document.addEventListener('mousedown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onDown);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [newFolioMenuOpen]);
 
   const folioIds = useMemo(() => libraryItems.map((it) => it.id), [libraryItems]);
   const selectedFolios = useMemo(
@@ -291,31 +277,6 @@ export function WorkbenchSidebar({
     setFolioSelection((prev) => reconcileSelection(prev, folioIds));
   }, [folioIds]);
 
-  // Close Folios context menu on outside click / Escape
-  useEffect(() => {
-    if (!folioContextMenu) return;
-    const onDown = (e: MouseEvent) => {
-      if (
-        folioContextMenuRef.current &&
-        !folioContextMenuRef.current.contains(e.target as Node)
-      ) {
-        setFolioContextMenu(null);
-      }
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        setFolioContextMenu(null);
-      }
-    };
-    document.addEventListener('mousedown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onDown);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [folioContextMenu]);
-
   const openFolioInEditor = (item: WorkspaceItem) => {
     if (item.id !== currentFolioId) {
       onSwitchLibraryItem(item);
@@ -326,7 +287,16 @@ export function WorkbenchSidebar({
     if (compact) onCloseCompact();
   };
 
-  const openFolioMenuAt = (clientX: number, clientY: number, item: WorkspaceItem) => {
+  const openFolioMenuAt = (
+    clientX: number,
+    clientY: number,
+    item: WorkspaceItem,
+    options?: {
+      triggerRowId?: string;
+      initialFocus?: MenuInitialFocus;
+      returnFocusTo?: HTMLElement | null;
+    }
+  ) => {
     const isTargetSelected = folioSelection.selectedIds.has(item.id);
     const targetIds =
       isTargetSelected && folioSelection.selectedIds.size > 1
@@ -335,7 +305,14 @@ export function WorkbenchSidebar({
     const left = Math.min(window.innerWidth - 220, Math.max(12, clientX));
     const openAbove = clientY + 210 > window.innerHeight;
     const top = openAbove ? Math.max(12, clientY - 210) : clientY + 4;
-    setFolioContextMenu({ left, top, targetIds });
+    setFolioContextMenu({
+      left,
+      top,
+      targetIds,
+      triggerRowId: options?.triggerRowId,
+      initialFocus: options?.initialFocus ?? 'first',
+      returnFocusTo: options?.returnFocusTo ?? null,
+    });
   };
 
   const filteredOmni = useMemo(
@@ -1089,7 +1066,15 @@ export function WorkbenchSidebar({
                                   applyRowSelection(clearSelection(), item.id, folioIds, {})
                                 );
                               }
-                              openFolioMenuAt(e.clientX, e.clientY, item);
+                              const activeEl = document.activeElement;
+                              const returnFocusTo =
+                                activeEl instanceof HTMLElement && activeEl !== document.body
+                                  ? activeEl
+                                  : folioButtonRefs.current.get(item.id) ?? null;
+                              openFolioMenuAt(e.clientX, e.clientY, item, {
+                                initialFocus: 'first',
+                                returnFocusTo,
+                              });
                             }}
                             className={`group relative rounded-sm border transition-colors duration-state-change ${
                               isSelected
@@ -1188,17 +1173,40 @@ export function WorkbenchSidebar({
                             <button
                               type="button"
                               aria-haspopup="menu"
-                              aria-expanded={isMenuOpen}
+                              aria-expanded={folioContextMenu?.triggerRowId === item.id}
+                              aria-controls={
+                                folioContextMenu?.triggerRowId === item.id
+                                  ? 'workspace-row-context-menu'
+                                  : undefined
+                              }
                               aria-label={`Actions for ${item.title || getUntitledFolioTitle(item.mode)}`}
                               title="Folio actions"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                if (folioContextMenu && isMenuOpen) {
+                                if (folioContextMenu?.triggerRowId === item.id) {
                                   setFolioContextMenu(null);
                                   return;
                                 }
                                 const rect = e.currentTarget.getBoundingClientRect();
-                                openFolioMenuAt(rect.left, rect.bottom, item);
+                                openFolioMenuAt(rect.left, rect.bottom, item, {
+                                  triggerRowId: item.id,
+                                  initialFocus: 'first',
+                                  returnFocusTo: e.currentTarget,
+                                });
+                              }}
+                              onKeyDown={(e) => {
+                                handleMenuTriggerKeyDown(
+                                  e,
+                                  folioContextMenu?.triggerRowId === item.id,
+                                  (initialFocus) => {
+                                    const rect = e.currentTarget.getBoundingClientRect();
+                                    openFolioMenuAt(rect.left, rect.bottom, item, {
+                                      triggerRowId: item.id,
+                                      initialFocus,
+                                      returnFocusTo: e.currentTarget,
+                                    });
+                                  }
+                                );
                               }}
                               className={`${FOCUS_RING} absolute top-2 right-1.5 min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[26px] inline-flex items-center justify-center rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control-hover dark:hover:bg-dark-control-hover hover:text-light-on-control dark:hover:text-dark-on-control transition-opacity duration-state-change cursor-pointer ${
                                 isMenuOpen
@@ -1215,56 +1223,63 @@ export function WorkbenchSidebar({
                   </div>
 
                   {/* Sticky Bottom Action: Create folio (matches Add section & Upload figures) */}
-                  <div
-                    ref={newFolioMenuRef}
-                    className="relative shrink-0 px-space-4 pt-space-2 pb-space-4"
-                  >
+                  <div className="relative shrink-0 px-space-4 pt-space-2 pb-space-4">
                     <button
+                      ref={newFolioMenuTriggerRef}
                       id="btn-create-folio-sidebar"
                       type="button"
                       aria-expanded={newFolioMenuOpen}
                       aria-haspopup="menu"
-                      onClick={() => setNewFolioMenuOpen((prev) => !prev)}
+                      aria-controls={newFolioMenuOpen ? 'sidebar-create-folio-menu' : undefined}
+                      onClick={() => {
+                        setNewFolioMenuInitialFocus('first');
+                        setNewFolioMenuOpen((prev) => !prev);
+                      }}
+                      onKeyDown={(e) => {
+                        handleMenuTriggerKeyDown(e, newFolioMenuOpen, (initialFocus) => {
+                          setNewFolioMenuInitialFocus(initialFocus);
+                          setNewFolioMenuOpen(true);
+                        });
+                      }}
                       className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 bg-light-control dark:bg-dark-control text-light-on-control dark:text-dark-on-control rounded-sm hover:bg-light-control-hover dark:hover:bg-dark-control-hover active:scale-[0.98] transition-colors duration-state-change cursor-pointer`}
                     >
                       <PlusIcon className="w-4 h-4" />
                       <span className="text-label-lg">Create folio</span>
                     </button>
 
-                    {newFolioMenuOpen && (
-                      <div
-                        role="menu"
-                        aria-label="Create folio"
-                        className="absolute inset-x-space-4 bottom-full mb-1 z-30 rounded-md bg-light-surface dark:bg-dark-surface border border-border-structural shadow-popover p-1.5 flex flex-col gap-0.5"
+                    <ActionMenu
+                      id="sidebar-create-folio-menu"
+                      open={newFolioMenuOpen}
+                      onClose={() => setNewFolioMenuOpen(false)}
+                      ariaLabel="Create folio"
+                      initialFocus={newFolioMenuInitialFocus}
+                      returnFocusTo={newFolioMenuTriggerRef}
+                      ignoreOutsideRefs={[newFolioMenuTriggerRef]}
+                      className="absolute inset-x-space-4 bottom-full mb-1 z-30 border-border-structural"
+                    >
+                      <ActionMenu.Item
+                        onClick={() => {
+                          setNewFolioMenuOpen(false);
+                          onCreateFolio('Formal Document');
+                          if (compact) onCloseCompact();
+                        }}
+                        className="md:min-h-[34px] hover:bg-light-control dark:hover:bg-dark-control"
                       >
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => {
-                            setNewFolioMenuOpen(false);
-                            onCreateFolio('Formal Document');
-                            if (compact) onCloseCompact();
-                          }}
-                          className={`${FOCUS_RING} w-full min-h-[34px] px-space-2 py-1.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-control dark:hover:bg-dark-control cursor-pointer`}
-                        >
-                          <DocumentIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-                          <span>Document</span>
-                        </button>
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => {
-                            setNewFolioMenuOpen(false);
-                            onCreateFolio('16:9 Presentation');
-                            if (compact) onCloseCompact();
-                          }}
-                          className={`${FOCUS_RING} w-full min-h-[34px] px-space-2 py-1.5 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-control dark:hover:bg-dark-control cursor-pointer`}
-                        >
-                          <PresentationIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
-                          <span>Deck</span>
-                        </button>
-                      </div>
-                    )}
+                        <DocumentIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+                        <span>Document</span>
+                      </ActionMenu.Item>
+                      <ActionMenu.Item
+                        onClick={() => {
+                          setNewFolioMenuOpen(false);
+                          onCreateFolio('16:9 Presentation');
+                          if (compact) onCloseCompact();
+                        }}
+                        className="md:min-h-[34px] hover:bg-light-control dark:hover:bg-dark-control"
+                      >
+                        <PresentationIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+                        <span>Deck</span>
+                      </ActionMenu.Item>
+                    </ActionMenu>
                   </div>
 
                   <WorkspaceContextMenu

@@ -10,6 +10,8 @@ import {
   lerp,
   MorphRect,
 } from '../utils/launchpadMorph';
+import { handleMenuTriggerKeyDown } from '../hooks/useMenuFocus';
+import { MenuInitialFocus } from '../utils/menuFocus';
 import { getThemeTooltip } from '../utils/theme';
 import {
   BoltIcon,
@@ -68,7 +70,9 @@ export interface WorkspaceLaunchpadHeaderProps {
   searchInputRef: React.RefObject<HTMLInputElement | null>;
   newMenuOpen: boolean;
   onToggleNewMenu: () => void;
+  onOpenNewMenu?: (initialFocus: MenuInitialFocus) => void;
   newMenuRef: React.RefObject<HTMLDivElement | null>;
+  newMenuTriggerRef?: React.RefObject<HTMLButtonElement | null>;
   renderNewMenu: (align: 'center' | 'left' | 'right') => React.ReactNode;
   onImport: () => void;
   onBackup: () => void;
@@ -84,7 +88,9 @@ export function WorkspaceLaunchpadHeader({
   searchInputRef,
   newMenuOpen,
   onToggleNewMenu,
+  onOpenNewMenu,
   newMenuRef,
+  newMenuTriggerRef,
   renderNewMenu,
   onImport,
   onBackup,
@@ -492,12 +498,13 @@ export function WorkspaceLaunchpadHeader({
           className="pw-lp-morph pointer-events-auto"
         >
           <button
+            ref={newMenuTriggerRef}
             id="btn-new-document-top"
             type="button"
             data-primary-action="true"
             aria-haspopup="menu"
             aria-expanded={newMenuOpen}
-            aria-controls="new-document-popover"
+            aria-controls={newMenuOpen ? 'new-document-popover' : undefined}
             aria-label="Create folio"
             title="Create folio"
             onClick={(e) => {
@@ -512,6 +519,25 @@ export function WorkspaceLaunchpadHeader({
                 setMenuAlign('center');
               }
               onToggleNewMenu();
+            }}
+            onKeyDown={(e) => {
+              handleMenuTriggerKeyDown(e, newMenuOpen, (initialFocus) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const halfMenu = 160;
+                const center = rect.left + rect.width / 2;
+                if (center + halfMenu > window.innerWidth - 8) {
+                  setMenuAlign('right');
+                } else if (center - halfMenu < 8) {
+                  setMenuAlign('left');
+                } else {
+                  setMenuAlign('center');
+                }
+                if (onOpenNewMenu) {
+                  onOpenNewMenu(initialFocus);
+                } else {
+                  onToggleNewMenu();
+                }
+              });
             }}
             className="pw-lp-btn pw-lp-new w-full h-full"
           >

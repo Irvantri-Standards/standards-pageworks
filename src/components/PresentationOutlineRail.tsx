@@ -1,5 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { handleMenuTriggerKeyDown } from '../hooks/useMenuFocus';
 import { PreflightIssue, SlideItem, SlideLayoutKind } from '../types/pageworks';
+import { MenuInitialFocus } from '../utils/menuFocus';
+import { ActionMenu } from './ActionMenu';
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -45,26 +48,27 @@ export function PresentationOutlineRail({
 }: PresentationOutlineRailProps) {
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [dragOverId, setDragOverId] = useState<string | null>(null);
-  const [slideMenu, setSlideMenu] = useState<{ id: string; left: number; top: number } | null>(null);
+  const [slideMenu, setSlideMenu] = useState<{
+    id: string;
+    left: number;
+    top: number;
+    initialFocus: MenuInitialFocus;
+    triggerEl: HTMLButtonElement | null;
+  } | null>(null);
 
   const slideMenuRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleOutside = (e: MouseEvent) => {
-      if (slideMenuRef.current && !slideMenuRef.current.contains(e.target as Node)) {
-        setSlideMenu(null);
-      }
-    };
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSlideMenu(null);
-    };
-    document.addEventListener('mousedown', handleOutside);
-    document.addEventListener('keydown', handleEsc);
-    return () => {
-      document.removeEventListener('mousedown', handleOutside);
-      document.removeEventListener('keydown', handleEsc);
-    };
-  }, []);
+  const openSlideMenu = (
+    slideId: string,
+    triggerEl: HTMLButtonElement,
+    initialFocus: MenuInitialFocus
+  ) => {
+    const rect = triggerEl.getBoundingClientRect();
+    const left = Math.min(window.innerWidth - 220, Math.max(12, rect.left));
+    const openAbove = rect.bottom + 190 > window.innerHeight;
+    const top = openAbove ? Math.max(12, rect.top - 190) : rect.bottom + 4;
+    setSlideMenu({ id: slideId, left, top, initialFocus, triggerEl });
+  };
 
   const menuSlideIdx = slideMenu ? slides.findIndex((s) => s.id === slideMenu.id) : -1;
   const isFirst = menuSlideIdx <= 0;
@@ -196,6 +200,7 @@ export function PresentationOutlineRail({
                       type="button"
                       aria-haspopup="menu"
                       aria-expanded={slideMenu?.id === slide.id}
+                      aria-controls={slideMenu?.id === slide.id ? 'slide-actions-menu' : undefined}
                       aria-label={`Slide ${slide.num} actions`}
                       title="Slide actions"
                       onClick={(e) => {
@@ -204,11 +209,12 @@ export function PresentationOutlineRail({
                           setSlideMenu(null);
                           return;
                         }
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        const left = Math.min(window.innerWidth - 220, Math.max(12, rect.left));
-                        const openAbove = rect.bottom + 190 > window.innerHeight;
-                        const top = openAbove ? Math.max(12, rect.top - 190) : rect.bottom + 4;
-                        setSlideMenu({ id: slide.id, left, top });
+                        openSlideMenu(slide.id, e.currentTarget, 'first');
+                      }}
+                      onKeyDown={(e) => {
+                        handleMenuTriggerKeyDown(e, slideMenu?.id === slide.id, (initialFocus) => {
+                          openSlideMenu(slide.id, e.currentTarget, initialFocus);
+                        });
                       }}
                       className={`${FOCUS_RING} inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control-hover dark:hover:bg-dark-control-hover hover:text-light-on-control dark:hover:text-dark-on-control transition-all duration-state-change cursor-pointer overflow-hidden ${
                         slideMenu?.id === slide.id
@@ -239,84 +245,76 @@ export function PresentationOutlineRail({
       </div>
 
       {slideMenu && (
-        <div
-          ref={slideMenuRef}
-          role="menu"
-          aria-label="Slide actions"
+        <ActionMenu
+          id="slide-actions-menu"
+          open={true}
+          onClose={() => setSlideMenu(null)}
+          menuRef={slideMenuRef}
+          ariaLabel="Slide actions"
+          initialFocus={slideMenu.initialFocus}
+          returnFocusTo={slideMenu.triggerEl}
+          ignoreOutsideRefs={slideMenu.triggerEl ? [slideMenu.triggerEl] : undefined}
+          focusKey={slideMenu.id}
           style={{ left: `${slideMenu.left}px`, top: `${slideMenu.top}px` }}
-          className="fixed z-40 w-52 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-structural rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+          className="fixed z-40 w-52 max-w-[calc(100vw-16px)] border-border-structural"
         >
-          <button
-            type="button"
-            role="menuitem"
+          <ActionMenu.Item
             disabled={isFirst}
             onClick={() => {
               const target = slideMenu.id;
               setSlideMenu(null);
               onSlideAction('move-top', target);
             }}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer`}
           >
             <ArrowUpIcon className="w-4 h-4 text-text-muted" />
             <span>Move to top</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
+          </ActionMenu.Item>
+          <ActionMenu.Item
             disabled={isFirst}
             onClick={() => {
               const target = slideMenu.id;
               setSlideMenu(null);
               onSlideAction('move-up', target);
             }}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer`}
           >
             <ArrowUpIcon className="w-4 h-4 text-text-muted" />
             <span>Move up</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
+          </ActionMenu.Item>
+          <ActionMenu.Item
             disabled={isLast}
             onClick={() => {
               const target = slideMenu.id;
               setSlideMenu(null);
               onSlideAction('move-down', target);
             }}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer`}
           >
             <ArrowDownIcon className="w-4 h-4 text-text-muted" />
             <span>Move down</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
+          </ActionMenu.Item>
+          <ActionMenu.Item
             onClick={() => {
               const target = slideMenu.id;
               setSlideMenu(null);
               onSlideAction('duplicate', target);
             }}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint cursor-pointer`}
           >
             <DuplicateIcon className="w-4 h-4 text-text-muted" />
             <span>Duplicate</span>
-          </button>
-          <div className="my-0.5 border-t border-border-subtle dark:border-dark-surface-muted" />
-          <button
-            type="button"
-            role="menuitem"
+          </ActionMenu.Item>
+          <ActionMenu.Separator />
+          <ActionMenu.Item
+            variant="danger"
             disabled={!canDelete}
             onClick={() => {
               const target = slideMenu.id;
               setSlideMenu(null);
               onSlideAction('delete', target);
             }}
-            className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-status-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer`}
           >
             <TrashIcon className="w-4 h-4" />
             <span>Delete slide</span>
-          </button>
-        </div>
+          </ActionMenu.Item>
+        </ActionMenu>
       )}
     </div>
   );

@@ -48,6 +48,7 @@ import {
   SelectionModifiers,
 } from '../utils/workspaceSelection';
 import { useWorkspaceMarquee } from '../hooks/useWorkspaceMarquee';
+import { MenuInitialFocus } from '../utils/menuFocus';
 import { SelectOption } from './CustomSelect';
 import { ChevronLeftIcon, PhotoIcon, UploadIcon } from './Icons';
 import { getStatusToneClasses } from './StatusBadge';
@@ -130,12 +131,14 @@ export function WorkspaceHome({
   const [contextMenu, setContextMenu] = useState<WorkspaceRowContextMenu | null>(null);
 
   const [newMenuOpen, setNewMenuOpen] = useState(false);
+  const [newMenuInitialFocus, setNewMenuInitialFocus] = useState<MenuInitialFocus>('first');
   const [notice, setNotice] = useState<string | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const newMenuRef = useRef<HTMLDivElement>(null);
+  const newMenuTriggerRef = useRef<HTMLButtonElement>(null);
   const contextMenuRef = useRef<HTMLDivElement>(null);
   const mainScrollRef = useRef<HTMLElement>(null);
   const noticeTimerRef = useRef<number | null>(null);
@@ -238,6 +241,7 @@ export function WorkspaceHome({
       }
 
       if (e.key === 'Escape') {
+        if (e.defaultPrevented) return;
         if (contextMenu) {
           e.preventDefault();
           setContextMenu(null);
@@ -264,32 +268,13 @@ export function WorkspaceHome({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [visibleIds, effectiveSelection.selectedIds.size, newMenuOpen, contextMenu, previewOpen]);
 
-  // Close top-bar Create folio popover on outside pointer down
-  useEffect(() => {
-    if (!newMenuOpen) return;
-    const handleOutsideMouseDown = (e: MouseEvent) => {
-      if (newMenuRef.current && !newMenuRef.current.contains(e.target as Node)) {
-        setNewMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleOutsideMouseDown);
-    return () => document.removeEventListener('mousedown', handleOutsideMouseDown);
-  }, [newMenuOpen]);
-
-  // Close row context menu on outside click, resize, or blur
+  // Close row context menu on resize or window blur (outside-click & Escape handled by ActionMenu)
   useEffect(() => {
     if (!contextMenu) return;
-    const handleOutside = (e: MouseEvent) => {
-      if (contextMenuRef.current && !contextMenuRef.current.contains(e.target as Node)) {
-        setContextMenu(null);
-      }
-    };
     const closeMenu = () => setContextMenu(null);
-    document.addEventListener('mousedown', handleOutside);
     window.addEventListener('resize', closeMenu);
     window.addEventListener('blur', closeMenu);
     return () => {
-      document.removeEventListener('mousedown', handleOutside);
       window.removeEventListener('resize', closeMenu);
       window.removeEventListener('blur', closeMenu);
     };
@@ -336,7 +321,21 @@ export function WorkspaceHome({
     onOpenItem(item);
   };
 
-  const openRowContextMenuAt = (clientX: number, clientY: number, rowItem: WorkspaceItem) => {
+  const openRowContextMenuAt = (
+    clientX: number,
+    clientY: number,
+    rowItem: WorkspaceItem,
+    options?: {
+      triggerRowId?: string;
+      initialFocus?: MenuInitialFocus;
+      returnFocusTo?: HTMLElement | null;
+      toggle?: boolean;
+    }
+  ) => {
+    if (options?.toggle && options.triggerRowId && contextMenu?.triggerRowId === options.triggerRowId) {
+      setContextMenu(null);
+      return;
+    }
     // Preserve multi-selection if the row is already selected; otherwise target only this row
     // WITHOUT opening the preview panel so the table does not shift away from the popover anchor.
     const targetIds = effectiveSelection.selectedIds.has(rowItem.id)
@@ -347,7 +346,14 @@ export function WorkspaceHome({
     const menuH = targetIds.length > 1 ? 210 : 225;
     const left = Math.max(8, Math.min(clientX, window.innerWidth - menuW - 8));
     const top = Math.max(8, Math.min(clientY, window.innerHeight - menuH - 8));
-    setContextMenu({ left, top, targetIds });
+    setContextMenu({
+      left,
+      top,
+      targetIds,
+      triggerRowId: options?.triggerRowId,
+      initialFocus: options?.initialFocus ?? 'first',
+      returnFocusTo: options?.returnFocusTo ?? null,
+    });
   };
 
   const handleRowContextMenu = (
@@ -356,7 +362,15 @@ export function WorkspaceHome({
   ) => {
     e.preventDefault();
     e.stopPropagation();
-    openRowContextMenuAt(e.clientX, e.clientY, item);
+    const activeEl = document.activeElement;
+    const returnFocusTo =
+      activeEl instanceof HTMLElement && activeEl !== document.body
+        ? activeEl
+        : e.currentTarget;
+    openRowContextMenuAt(e.clientX, e.clientY, item, {
+      initialFocus: 'first',
+      returnFocusTo,
+    });
   };
 
   const handleCreateNew = (mode: AuthoringMode) => {
@@ -689,8 +703,16 @@ export function WorkspaceHome({
             onSearchChange={setSearchQuery}
             searchInputRef={searchInputRef}
             newMenuOpen={newMenuOpen}
-            onToggleNewMenu={() => setNewMenuOpen((prev) => !prev)}
+            onToggleNewMenu={() => {
+              setNewMenuInitialFocus('first');
+              setNewMenuOpen((prev) => !prev);
+            }}
+            onOpenNewMenu={(initialFocus) => {
+              setNewMenuInitialFocus(initialFocus);
+              setNewMenuOpen(true);
+            }}
             newMenuRef={newMenuRef}
+            newMenuTriggerRef={newMenuTriggerRef}
             onImport={() => fileInputRef.current?.click()}
             onBackup={handleBackupJson}
             onCycleTheme={onCycleTheme}
@@ -698,6 +720,9 @@ export function WorkspaceHome({
             renderNewMenu={(align) => (
               <WorkspaceNewMenu
                 align={align}
+                initialFocus={newMenuInitialFocus}
+                returnFocusTo={newMenuTriggerRef}
+                ignoreOutsideRefs={[newMenuTriggerRef]}
                 onClose={() => setNewMenuOpen(false)}
                 onCreateNew={handleCreateNew}
                 onLoadSample={handleLoadSample}
@@ -806,6 +831,7 @@ export function WorkspaceHome({
                     onRowKeySelect={handleRowKeySelect}
                     onRowDoubleClick={handleRowDoubleClick}
                     onRowContextMenu={handleRowContextMenu}
+                    activeMenuRowId={contextMenu?.triggerRowId ?? null}
                     onOpenRowMenuAt={openRowContextMenuAt}
                     onOpenItem={onOpenItem}
                     onDuplicateSelected={handleDuplicateSelected}
