@@ -20,7 +20,7 @@ import {
 
 const PNG_A = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB';
 const CLEAN_SVG = encodeSvgDataUri(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="8" height="8" fill="#FFFFFF" stroke="#5F6C7E"/></svg>'
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="8" height="8" fill="#FFFFFF" stroke="#475569"/></svg>'
 );
 const DIRTY_SVG = encodeSvgDataUri(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><script>alert(1)</script><rect width="8" height="8" fill="#FF00FF"/></svg>'
@@ -232,7 +232,7 @@ test('prepareVectorPresetAssetUpdates transforms changed SVGs, detects Approved 
   );
   const alreadyPresetUri = indexDocumentAssets(sampleSections(), {
     'clean.svg': encodeSvgDataUri(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="8" height="8" fill="#FFFFFF" stroke="#5F6C7E" stroke-width="1.5" rx="4" ry="4"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="8" height="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="4" ry="4"/></svg>'
     ),
   }).entries[0].dataUri;
   const brokenSvg = encodeSvgDataUri('<not-svg/>');

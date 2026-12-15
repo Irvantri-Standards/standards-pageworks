@@ -33,7 +33,7 @@ export const DIAGRAM_PALETTE_HEX: readonly string[] = [
   '#EFF6FF', // Surface Tint
   '#E2E8F0', // Border Subtle
   '#CBD5E1', // Border Default
-  '#5F6C7E', // Text Muted
+  '#475569', // Text Muted / Neutral
   '#0F172A', // Text Primary
   '#000000', // Pure Black
   // B02 §5.3.1
@@ -46,14 +46,13 @@ export const DIAGRAM_PALETTE_HEX: readonly string[] = [
   '#A42332',
   '#FEF2F2',
   '#FECACA',
-  '#475569',
   '#BFDBFE',
 ];
 
 const PALETTE_SET = new Set(DIAGRAM_PALETTE_HEX);
 
 export const DIAGRAM_PRESET = {
-  nodeStroke: '#5F6C7E', // Text Muted
+  nodeStroke: '#475569', // Text Muted
   nodeFill: '#FFFFFF', // Pure White
   nodeStrokeWidth: '1.5',
   nodeRadius: '4',

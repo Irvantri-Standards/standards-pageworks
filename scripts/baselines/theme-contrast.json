@@ -1,5 +1,5 @@
 {
-  "$comment": "Shrinking baseline for T3 (theme-contrast-pairs, PW-INSP-20261207-F09 / B02 v2.3.0 §5.7). All 78 Light, Irvantri, and Dark token pairs meet WCAG 2.2 AA contrast thresholds.",
+  "$comment": "Shrinking baseline for T3 (theme-contrast-pairs, PW-INSP-20261207-F09 / B02 v2.3.0 §5.7). All 87 Light, Irvantri, and Dark token pairs meet WCAG 2.2 AA contrast thresholds.",
   "total": 0,
   "entries": {}
 }
