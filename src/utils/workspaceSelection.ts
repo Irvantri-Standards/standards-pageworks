@@ -131,6 +131,18 @@ export function applyMarqueeSelection(
   return next;
 }
 
+export function areSelectionsEqual(
+  a: ExplorerSelectionState,
+  b: ExplorerSelectionState
+): boolean {
+  if (a.anchorId !== b.anchorId) return false;
+  if (a.selectedIds.size !== b.selectedIds.size) return false;
+  for (const id of a.selectedIds) {
+    if (!b.selectedIds.has(id)) return false;
+  }
+  return true;
+}
+
 export function reconcileSelection(
   state: ExplorerSelectionState,
   visibleIds: string[]
@@ -150,15 +162,13 @@ export function reconcileSelection(
     nextAnchor = visibleIds.find((id) => nextIds.has(id)) ?? null;
   }
 
-  const unchangedIds =
-    nextIds.size === state.selectedIds.size &&
-    Array.from(nextIds).every((id) => state.selectedIds.has(id));
-  if (unchangedIds && nextAnchor === state.anchorId) {
-    return state;
-  }
-
-  return {
+  const nextState: ExplorerSelectionState = {
     selectedIds: nextIds,
     anchorId: nextAnchor,
   };
+  if (areSelectionsEqual(state, nextState)) {
+    return state;
+  }
+
+  return nextState;
 }

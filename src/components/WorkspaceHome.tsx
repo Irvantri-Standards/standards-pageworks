@@ -30,9 +30,11 @@ import {
   migrateLegacyLibraryAssets,
 } from '../utils/workspaceAssets';
 import {
-  computeLibraryStats,
+  buildWorkspaceSummaryMap,
+  computeLibraryStatsFromSummaries,
   filterAndSortWorkspaceItems,
   WorkspaceSortKey,
+  WorkspaceSummaryCache,
 } from '../utils/workspace';
 import {
   formatDeleteFolioConfirm,
@@ -144,6 +146,7 @@ export function WorkspaceHome({
   const mainScrollRef = useRef<HTMLElement>(null);
   const noticeTimerRef = useRef<number | null>(null);
   const dragDepthRef = useRef(0);
+  const summaryCacheRef = useRef<WorkspaceSummaryCache | null>(null);
 
   const showNotice = useCallback((msg: string) => {
     setNotice(msg);
@@ -153,10 +156,18 @@ export function WorkspaceHome({
     }, 5000);
   }, []);
 
-  const stats = useMemo(
-    () => computeLibraryStats(items, workspaceAssets),
-    [items, workspaceAssets]
-  );
+  const { summaryById, stats } = useMemo(() => {
+    const { summaryById: nextSummaryById, cache } = buildWorkspaceSummaryMap(
+      items,
+      workspaceAssets,
+      summaryCacheRef.current
+    );
+    summaryCacheRef.current = cache;
+    return {
+      summaryById: nextSummaryById,
+      stats: computeLibraryStatsFromSummaries(items, nextSummaryById, workspaceAssets),
+    };
+  }, [items, workspaceAssets]);
   const workspaceAssetCount = useMemo(
     () => Object.keys(workspaceAssets).length,
     [workspaceAssets]
@@ -295,84 +306,94 @@ export function WorkspaceHome({
     onPreviewOpenChange: setPreviewOpen,
   });
 
-  const handleRowKeySelect = (id: string, mods: SelectionModifiers) => {
-    setContextMenu(null);
-    const nextSel = applyRowSelection(effectiveSelection, id, visibleIds, mods);
-    setSelection(nextSel);
-    setPreviewOpen(nextSel.selectedIds.size > 0);
-  };
-
-  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement>, id: string) => {
-    if (marqueeJustFinishedRef.current) return;
-    e.stopPropagation();
-    handleRowKeySelect(id, {
-      ctrlKey: e.ctrlKey,
-      metaKey: e.metaKey,
-      shiftKey: e.shiftKey,
-    });
-  };
-
-  const handleRowDoubleClick = (
-    e: React.MouseEvent<HTMLTableRowElement>,
-    item: WorkspaceItem
-  ) => {
-    e.stopPropagation();
-    setContextMenu(null);
-    window.getSelection()?.removeAllRanges();
-    onOpenItem(item);
-  };
-
-  const openRowContextMenuAt = (
-    clientX: number,
-    clientY: number,
-    rowItem: WorkspaceItem,
-    options?: {
-      triggerRowId?: string;
-      initialFocus?: MenuInitialFocus;
-      returnFocusTo?: HTMLElement | null;
-      toggle?: boolean;
-    }
-  ) => {
-    if (options?.toggle && options.triggerRowId && contextMenu?.triggerRowId === options.triggerRowId) {
+  const handleRowKeySelect = useCallback(
+    (id: string, mods: SelectionModifiers) => {
       setContextMenu(null);
-      return;
-    }
-    // Preserve multi-selection if the row is already selected; otherwise target only this row
-    // WITHOUT opening the preview panel so the table does not shift away from the popover anchor.
-    const targetIds = effectiveSelection.selectedIds.has(rowItem.id)
-      ? visibleIds.filter((id) => effectiveSelection.selectedIds.has(id))
-      : [rowItem.id];
+      const nextSel = applyRowSelection(effectiveSelection, id, visibleIds, mods);
+      setSelection(nextSel);
+      setPreviewOpen(nextSel.selectedIds.size > 0);
+    },
+    [effectiveSelection, visibleIds]
+  );
 
-    const menuW = 220;
-    const menuH = targetIds.length > 1 ? 210 : 225;
-    const left = Math.max(8, Math.min(clientX, window.innerWidth - menuW - 8));
-    const top = Math.max(8, Math.min(clientY, window.innerHeight - menuH - 8));
-    setContextMenu({
-      left,
-      top,
-      targetIds,
-      triggerRowId: options?.triggerRowId,
-      initialFocus: options?.initialFocus ?? 'first',
-      returnFocusTo: options?.returnFocusTo ?? null,
-    });
-  };
+  const handleRowClick = useCallback(
+    (e: React.MouseEvent<HTMLTableRowElement>, id: string) => {
+      if (marqueeJustFinishedRef.current) return;
+      e.stopPropagation();
+      handleRowKeySelect(id, {
+        ctrlKey: e.ctrlKey,
+        metaKey: e.metaKey,
+        shiftKey: e.shiftKey,
+      });
+    },
+    [marqueeJustFinishedRef, handleRowKeySelect]
+  );
 
-  const handleRowContextMenu = (
-    e: React.MouseEvent<HTMLTableRowElement>,
-    item: WorkspaceItem
-  ) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const activeEl = document.activeElement;
-    const returnFocusTo =
-      activeEl instanceof HTMLElement && activeEl !== document.body
-        ? activeEl
-        : e.currentTarget;
-    openRowContextMenuAt(e.clientX, e.clientY, item, {
-      initialFocus: 'first',
-      returnFocusTo,
-    });
-  };
+  const handleRowDoubleClick = useCallback(
+    (e: React.MouseEvent<HTMLTableRowElement>, item: WorkspaceItem) => {
+      e.stopPropagation();
+      setContextMenu(null);
+      window.getSelection()?.removeAllRanges();
+      onOpenItem(item);
+    },
+    [onOpenItem]
+  );
+
+  const openRowContextMenuAt = useCallback(
+    (
+      clientX: number,
+      clientY: number,
+      rowItem: WorkspaceItem,
+      options?: {
+        triggerRowId?: string;
+        initialFocus?: MenuInitialFocus;
+        returnFocusTo?: HTMLElement | null;
+        toggle?: boolean;
+      }
+    ) => {
+      // Preserve multi-selection if the row is already selected; otherwise target only this row
+      // WITHOUT opening the preview panel so the table does not shift away from the popover anchor.
+      const targetIds = effectiveSelection.selectedIds.has(rowItem.id)
+        ? visibleIds.filter((id) => effectiveSelection.selectedIds.has(id))
+        : [rowItem.id];
+
+      const menuW = 220;
+      const menuH = targetIds.length > 1 ? 210 : 225;
+      const left = Math.max(8, Math.min(clientX, window.innerWidth - menuW - 8));
+      const top = Math.max(8, Math.min(clientY, window.innerHeight - menuH - 8));
+      setContextMenu((prev) => {
+        if (options?.toggle && options.triggerRowId && prev?.triggerRowId === options.triggerRowId) {
+          return null;
+        }
+        return {
+          left,
+          top,
+          targetIds,
+          triggerRowId: options?.triggerRowId,
+          initialFocus: options?.initialFocus ?? 'first',
+          returnFocusTo: options?.returnFocusTo ?? null,
+        };
+      });
+    },
+    [effectiveSelection.selectedIds, visibleIds]
+  );
+
+  const handleRowContextMenu = useCallback(
+    (e: React.MouseEvent<HTMLTableRowElement>, item: WorkspaceItem) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const activeEl = document.activeElement;
+      const returnFocusTo =
+        activeEl instanceof HTMLElement && activeEl !== document.body
+          ? activeEl
+          : e.currentTarget;
+      openRowContextMenuAt(e.clientX, e.clientY, item, {
+        initialFocus: 'first',
+        returnFocusTo,
+      });
+    },
+    [openRowContextMenuAt]
+  );
 
   const handleCreateNew = (mode: AuthoringMode) => {
     const newItem = buildNewWorkspaceItem(
@@ -385,19 +406,22 @@ export function WorkspaceHome({
     onOpenItem(newItem);
   };
 
-  const handleLoadSample = (mode: AuthoringMode) => {
-    const nowIso = new Date().toISOString();
-    const sample =
-      mode === 'Formal Document'
-        ? createSampleFormalDocument(nowIso)
-        : createSamplePresentation(nowIso);
-    onUpdateItems([sample, ...items]);
-    setFilterMode('all');
-    setFilterStatus('all');
-    setSearchQuery('');
-    setSelection({ selectedIds: new Set([sample.id]), anchorId: sample.id });
-    showNotice(`Loaded sample "${sample.code} · ${sample.title}" into workspace.`);
-  };
+  const handleLoadSample = useCallback(
+    (mode: AuthoringMode) => {
+      const nowIso = new Date().toISOString();
+      const sample =
+        mode === 'Formal Document'
+          ? createSampleFormalDocument(nowIso)
+          : createSamplePresentation(nowIso);
+      onUpdateItems([sample, ...items]);
+      setFilterMode('all');
+      setFilterStatus('all');
+      setSearchQuery('');
+      setSelection({ selectedIds: new Set([sample.id]), anchorId: sample.id });
+      showNotice(`Loaded sample "${sample.code} · ${sample.title}" into workspace.`);
+    },
+    [items, onUpdateItems, showNotice]
+  );
 
   const handleUploadImageFiles = async (imageFiles: File[]) => {
     if (imageFiles.length === 0) return;
@@ -545,43 +569,52 @@ export function WorkspaceHome({
 
   const handleExportSelectedJson = () => handleExportItemsJson(selectedItems);
 
-  const handleDuplicate = (idx: number) => {
-    const item = items[idx];
-    if (!item) return;
-    const nowIso = new Date().toISOString();
-    const usedCodes = new Set(items.map((it) => it.code));
-    const cloned = cloneWorkspaceItem(item, `doc-${Date.now()}-1`, nowIso, usedCodes);
-    const next = [...items];
-    next.splice(idx + 1, 0, cloned);
-    setSelection({ selectedIds: new Set([cloned.id]), anchorId: cloned.id });
-    onUpdateItems(next);
-    showNotice(`Duplicated "${item.title || getUntitledFolioTitle(item.mode)}".`);
-  };
+  const handleDuplicate = useCallback(
+    (idx: number) => {
+      const item = items[idx];
+      if (!item) return;
+      const nowIso = new Date().toISOString();
+      const usedCodes = new Set(items.map((it) => it.code));
+      const cloned = cloneWorkspaceItem(item, `doc-${Date.now()}-1`, nowIso, usedCodes);
+      const next = [...items];
+      next.splice(idx + 1, 0, cloned);
+      setSelection({ selectedIds: new Set([cloned.id]), anchorId: cloned.id });
+      onUpdateItems(next);
+      showNotice(`Duplicated "${item.title || getUntitledFolioTitle(item.mode)}".`);
+    },
+    [items, onUpdateItems, showNotice]
+  );
 
-  const handleDuplicateItems = (targets: WorkspaceItem[]) => {
-    if (targets.length === 0) return;
-    if (targets.length === 1) {
-      const idx = items.findIndex((it) => it.id === targets[0].id);
-      if (idx >= 0) {
-        handleDuplicate(idx);
-        return;
+  const handleDuplicateItems = useCallback(
+    (targets: WorkspaceItem[]) => {
+      if (targets.length === 0) return;
+      if (targets.length === 1) {
+        const idx = items.findIndex((it) => it.id === targets[0].id);
+        if (idx >= 0) {
+          handleDuplicate(idx);
+          return;
+        }
       }
-    }
-    const nowIso = new Date().toISOString();
-    const usedCodes = new Set(items.map((it) => it.code));
-    const clones = targets.map((doc, i) =>
-      cloneWorkspaceItem(doc, `doc-${Date.now()}-${i + 1}`, nowIso, usedCodes)
-    );
-    const next = [...clones, ...items];
-    setSelection({
-      selectedIds: new Set(clones.map((c) => c.id)),
-      anchorId: clones[0].id,
-    });
-    onUpdateItems(next);
-    showNotice(`Duplicated ${clones.length} selected folios.`);
-  };
+      const nowIso = new Date().toISOString();
+      const usedCodes = new Set(items.map((it) => it.code));
+      const clones = targets.map((doc, i) =>
+        cloneWorkspaceItem(doc, `doc-${Date.now()}-${i + 1}`, nowIso, usedCodes)
+      );
+      const next = [...clones, ...items];
+      setSelection({
+        selectedIds: new Set(clones.map((c) => c.id)),
+        anchorId: clones[0].id,
+      });
+      onUpdateItems(next);
+      showNotice(`Duplicated ${clones.length} selected folios.`);
+    },
+    [items, handleDuplicate, onUpdateItems, showNotice]
+  );
 
-  const handleDuplicateSelected = () => handleDuplicateItems(selectedItems);
+  const handleDuplicateSelected = useCallback(
+    () => handleDuplicateItems(selectedItems),
+    [handleDuplicateItems, selectedItems]
+  );
 
   const handleExportItemsJson = (targets: WorkspaceItem[]) => {
     if (targets.length === 0) return;
@@ -607,34 +640,51 @@ export function WorkspaceHome({
     showNotice(`Exported ${targets.length} selected folios as JSON.`);
   };
 
-  const handleDeleteItems = (targets: WorkspaceItem[]) => {
-    const count = targets.length;
-    if (count === 0) return;
-    const deleteIds = new Set(targets.map((d) => d.id));
-    const { title, confirmLabel } = formatDeleteFolioConfirm(targets);
-    const singleTitle = count === 1 ? targets[0].title || getUntitledFolioTitle(targets[0].mode) : '';
-    onRequestConfirm({
-      title,
-      message:
-        count === 1
-          ? `Delete "${singleTitle}" from your workspace? This cannot be undone.`
-          : `Delete ${count} selected folios from your workspace? This cannot be undone.`,
-      confirmLabel,
-      onConfirm: () => {
-        const next = items.filter((it) => !deleteIds.has(it.id));
-        setSelection(clearSelection());
-        setContextMenu(null);
-        onUpdateItems(next);
-        showNotice(
+  const handleDeleteItems = useCallback(
+    (targets: WorkspaceItem[]) => {
+      const count = targets.length;
+      if (count === 0) return;
+      const deleteIds = new Set(targets.map((d) => d.id));
+      const { title, confirmLabel } = formatDeleteFolioConfirm(targets);
+      const singleTitle = count === 1 ? targets[0].title || getUntitledFolioTitle(targets[0].mode) : '';
+      onRequestConfirm({
+        title,
+        message:
           count === 1
-            ? `Deleted "${singleTitle}" from workspace.`
-            : `Deleted ${count} folios from workspace.`
-        );
-      },
-    });
-  };
+            ? `Delete "${singleTitle}" from your workspace? This cannot be undone.`
+            : `Delete ${count} selected folios from your workspace? This cannot be undone.`,
+        confirmLabel,
+        onConfirm: () => {
+          const next = items.filter((it) => !deleteIds.has(it.id));
+          setSelection(clearSelection());
+          setContextMenu(null);
+          onUpdateItems(next);
+          showNotice(
+            count === 1
+              ? `Deleted "${singleTitle}" from workspace.`
+              : `Deleted ${count} folios from workspace.`
+          );
+        },
+      });
+    },
+    [items, onRequestConfirm, onUpdateItems, showNotice]
+  );
 
-  const handleDeleteSelected = () => handleDeleteItems(selectedItems);
+  const handleDeleteSelected = useCallback(
+    () => handleDeleteItems(selectedItems),
+    [handleDeleteItems, selectedItems]
+  );
+
+  const handleClearSelection = useCallback(() => {
+    setSelection(clearSelection());
+    setPreviewOpen(false);
+  }, []);
+
+  const handleResetFilters = useCallback(() => {
+    setSearchQuery('');
+    setFilterMode('all');
+    setFilterStatus('all');
+  }, []);
 
   return (
     <div
@@ -823,6 +873,7 @@ export function WorkspaceHome({
                   <WorkspaceLibraryTable
                     totalItemsCount={items.length}
                     filtered={filtered}
+                    summaryById={summaryById}
                     workspaceAssets={workspaceAssets}
                     selectedIds={effectiveSelection.selectedIds}
                     selectedItems={selectedItems}
@@ -839,16 +890,9 @@ export function WorkspaceHome({
                     onOpenItem={onOpenItem}
                     onDuplicateSelected={handleDuplicateSelected}
                     onDeleteSelected={handleDeleteSelected}
-                    onClearSelection={() => {
-                      setSelection(clearSelection());
-                      setPreviewOpen(false);
-                    }}
+                    onClearSelection={handleClearSelection}
                     onLoadSample={handleLoadSample}
-                    onResetFilters={() => {
-                      setSearchQuery('');
-                      setFilterMode('all');
-                      setFilterStatus('all');
-                    }}
+                    onResetFilters={handleResetFilters}
                   />
                 </TabPanel>
 
@@ -896,6 +940,7 @@ export function WorkspaceHome({
           isOpen={homeTab === 'documents' && previewOpen}
           onClosePanel={() => setPreviewOpen(false)}
           selectedItems={selectedItems}
+          summaryById={summaryById}
           workspaceAssets={workspaceAssets}
           onOpenItem={onOpenItem}
           onDuplicateItem={(target) => {
