@@ -17,6 +17,7 @@ import {
   ExplorerSelectionState,
   reconcileSelection,
 } from '../utils/workspaceSelection';
+import { FormInput } from './FormInput';
 import {
   ArrowLeftIcon,
   ListBulletIcon,
@@ -282,13 +283,14 @@ export function AssetPickerPopover({
 
           {visibleEntries.length > 4 && (
             <div className="px-space-1 pt-0.5">
-              <input
+              <FormInput
                 type="search"
+                density="none"
                 aria-label="Filter uploaded figures"
                 placeholder="Filter figures…"
                 value={filterQuery}
                 onChange={(e) => setFilterQuery(e.target.value)}
-                className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted`}
+                className="min-h-space-11 md:min-h-[30px] px-space-2"
               />
             </div>
           )}

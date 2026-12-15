@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { DocumentCover, PreflightIssue } from '../types/pageworks';
 import { COVER_FIELDS, CoverTextKey } from '../utils/coverFields';
 import { CustomSelect } from './CustomSelect';
+import { FormInput } from './FormInput';
 
 const STATUS_OPTIONS = [
   { value: 'Planned', label: 'Planned' },
@@ -14,9 +15,6 @@ const STATUS_OPTIONS = [
 
 /** Overflow and length checks are shown at once (E01 §5.5.5); the rest after the field is left. */
 const ALWAYS_SHOWN_STANDARDS = new Set(['E01 §5.5.4', 'E01 §5.5.5']);
-
-const INPUT_BASE =
-  'w-full min-w-0 min-h-space-11 px-space-3 bg-light-canvas dark:bg-dark-canvas border rounded-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
 
 interface DocumentCoverPanelProps {
   cover: DocumentCover;
@@ -55,21 +53,18 @@ export function DocumentCoverPanel({
         <label htmlFor={key} className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
           {spec.label}
         </label>
-        <input
+        <FormInput
           id={key}
           type="text"
           value={value}
           maxLength={spec.maxLength}
           placeholder={spec.placeholder}
+          mono={spec.mono}
+          invalid={errors.length > 0}
           aria-invalid={errors.length > 0 || undefined}
           aria-describedby={errors.length > 0 ? errorId : undefined}
           onChange={(e) => onChangeCover({ ...cover, [key]: e.target.value })}
           onBlur={() => setTouched((prev) => (prev.has(key) ? prev : new Set(prev).add(key)))}
-          className={`${INPUT_BASE} ${spec.mono ? 'font-code text-code-md' : 'text-body-md'} ${
-            errors.length > 0
-              ? 'border-status-danger dark:border-dark-danger'
-              : 'border-border-default dark:border-dark-surface-muted'
-          }`}
         />
         {errors.length > 0 && (
           <span id={errorId} className="text-label-lg text-status-danger dark:text-dark-danger">
