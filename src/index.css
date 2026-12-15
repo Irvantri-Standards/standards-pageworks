@@ -771,6 +771,7 @@ html[data-theme="irvantri"] .chrome-rail #btn-add-slide {
 html[data-theme="irvantri"] .pw-lp {
   --lp-bg-hero: var(--is-color-brand-secondary);
   --lp-bg-bar: var(--is-color-bg-tint);
+  --lp-quiet-bar: var(--is-color-status-neutral);
   --lp-edge-bar: var(--is-color-border-default);
 }
 
