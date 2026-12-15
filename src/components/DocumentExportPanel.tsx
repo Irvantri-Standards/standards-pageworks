@@ -32,6 +32,7 @@ import {
 import { findRasterFiguresInSections } from '../utils/figures';
 import { extractFootnoteDefinitions } from '../utils/footnotes';
 import { ExpandedA4Page } from '../utils/markdownTable';
+import { FormInput } from './FormInput';
 import {
   ControlPresentation,
   resolveSingleControlMode,
@@ -529,7 +530,7 @@ export function DocumentExportPanel({
               value={selectedSectionId}
               options={sectionOptions}
               onChange={(val) => onChangeSelectedSectionId(val)}
-              triggerClassName="bg-light-surface-muted dark:bg-dark-canvas border-border-structural"
+              triggerClassName="bg-light-surface-muted dark:bg-dark-canvas"
               listboxClassName="max-h-56 overflow-y-auto z-50"
             />
             <p className="text-[11px] leading-[16px] text-text-muted dark:text-dark-on-surface-muted">
@@ -554,9 +555,12 @@ export function DocumentExportPanel({
                 1–{totalPages}
               </span>
             </div>
-            <input
+            <FormInput
               id="export-page-range"
               type="text"
+              surface="muted"
+              mono
+              invalid={invalidRange}
               value={pageRangeInput}
               placeholder="e.g. 6, 6–7 or 1, 3"
               autoComplete="off"
@@ -566,11 +570,7 @@ export function DocumentExportPanel({
                 invalidRange ? 'export-pages-hint export-pages-error' : 'export-pages-hint'
               }
               onChange={(e) => onChangePageRangeInput(e.target.value)}
-              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 bg-light-surface-muted dark:bg-dark-canvas border rounded-sm font-code text-code-md text-light-on-surface dark:text-dark-on-surface focus:bg-light-surface dark:focus:bg-dark-canvas ${
-                invalidRange
-                  ? 'border-status-danger dark:border-dark-danger'
-                  : 'border-border-structural focus:border-light-primary dark:focus:border-dark-primary'
-              }`}
+              className="md:min-h-[36px]"
             />
             {invalidRange && (
               <p

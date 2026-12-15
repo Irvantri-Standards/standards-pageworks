@@ -35,6 +35,7 @@ import {
 } from '../utils/responsiveControl';
 import { AssetInspectDialog } from './AssetInspectDialog';
 import { CompactSelectMenu, CompactSelectOption } from './CompactSelectMenu';
+import { FormInput } from './FormInput';
 import {
   AdjustmentsHorizontalIcon,
   ArrowDownTrayIcon,
@@ -835,16 +836,18 @@ export function DocumentAssetsPanel({
         <div className="shrink-0 px-space-4 pb-space-2">
           <div className="relative flex items-center">
             <SearchIcon className="w-3.5 h-3.5 text-text-muted dark:text-dark-on-surface-muted absolute left-2.5 pointer-events-none" />
-            <input
+            <FormInput
               id="input-assets-search"
               type="search"
+              surface="muted"
+              density="none"
               aria-label="Search uploaded figures"
               placeholder="Search figures…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[34px] pl-8 ${
+              className={`min-h-space-11 md:min-h-[34px] pl-8 ${
                 searchQuery ? 'pr-7' : 'pr-space-2'
-              } rounded-sm bg-light-surface-muted dark:bg-dark-canvas border border-border-structural text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-text-muted focus:bg-light-surface dark:focus:bg-dark-canvas focus:border-light-primary dark:focus:border-dark-primary`}
+              }`}
             />
             {searchQuery && (
               <button

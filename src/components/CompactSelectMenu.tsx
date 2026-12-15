@@ -178,7 +178,7 @@ export function CompactSelectMenu({
         title={triggerTitle || selectedOption?.label}
         onClick={() => setOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
-        className={`${FOCUS_RING} ${fullWidth ? 'w-full' : ''} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted hover:border-border-default text-label-sm inline-flex items-center justify-between gap-1 shadow-card transition-colors duration-state-change whitespace-nowrap max-w-full ${
+        className={`${FOCUS_RING} ${fullWidth ? 'w-full' : ''} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-border-default hover:border-[var(--is-focus-ring-color)] text-label-sm inline-flex items-center justify-between gap-1 shadow-card transition-colors duration-state-change whitespace-nowrap max-w-full ${
           selectedOption?.toneClassName || 'text-light-deep dark:text-dark-deep'
         } ${triggerClassName}`}
       >
