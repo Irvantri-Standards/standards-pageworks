@@ -1119,7 +1119,9 @@ async function runE2eChecks() {
   await verifyGutterTrigger(page, 'Document Editor');
 
   // 5b. DocumentOutlineRail & WorkbenchSidebar ActionMenu keyboard checks
+  // Wait for #outline-rail to remount after verifyGutterTrigger restores the desktop viewport.
   const firstChapterTrigger = page.locator('#outline-rail button[aria-haspopup="menu"][aria-label^="Chapter "]').first();
+  await firstChapterTrigger.waitFor({ state: 'attached', timeout: 5000 });
   assert.ok((await firstChapterTrigger.count()) >= 1, 'Expected Chapter actions trigger in #outline-rail');
   await verifyActionMenuKeyboardCycle(page, {
     triggerLocator: firstChapterTrigger,
@@ -1206,15 +1208,14 @@ async function runE2eChecks() {
 
   // 6b. PresentationOutlineRail Slide actions ActionMenu keyboard check
   const firstSlideTrigger = page.locator('#slide-outline-rail button[aria-haspopup="menu"][aria-label="Slide 1 actions"]').first();
-  if ((await firstSlideTrigger.count()) > 0) {
-    await verifyActionMenuKeyboardCycle(page, {
-      triggerLocator: firstSlideTrigger,
-      menuSelector: '#slide-actions-menu',
-      label: 'PresentationOutlineRail Slide actions',
-      openKey: 'Enter',
-      expectSeparator: true,
-    });
-  }
+  await firstSlideTrigger.waitFor({ state: 'attached', timeout: 5000 });
+  await verifyActionMenuKeyboardCycle(page, {
+    triggerLocator: firstSlideTrigger,
+    menuSelector: '#slide-actions-menu',
+    label: 'PresentationOutlineRail Slide actions',
+    openKey: 'Enter',
+    expectSeparator: true,
+  });
 
   // Verify slide overflow blocks export even with < 12 lines (H4 / E04 §5.2.3)
   const slideBodyTextarea = page.locator('#writing-surface textarea').first();
