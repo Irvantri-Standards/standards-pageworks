@@ -1,0 +1,125 @@
+{
+  "status": "draft-prep-not-inspector-execution",
+  "preparedBy": "Antigravity",
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "scopeDigest": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf",
+  "counts": {
+    "DraftPass": 19
+  },
+  "rows": {
+    "INV:src/types/pageworks.ts/thememode": {
+      "prepStatus": "DraftPass",
+      "expected": "The stored theme union supports light, irvantri, dark and system. System resolves at runtime.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens ('light', 'irvantri', 'dark', 'system').",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/authoringmode": {
+      "prepStatus": "DraftPass",
+      "expected": "Persisted authoring mode distinguishes Formal Document and 16:9 Presentation.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 2 required tokens ('Formal Document', '16:9 Presentation').",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/documentstatus": {
+      "prepStatus": "DraftPass",
+      "expected": "The union contains exactly the six pinned controlled strings.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 6 required tokens ('Planned', 'Draft', 'In Review', 'Approved', 'Sync Required', 'Deprecated').",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/sectiongroup": {
+      "prepStatus": "DraftPass",
+      "expected": "The union admits front, chapters and back.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 3 required tokens ('front', 'chapters', 'back').",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/sectiontype": {
+      "prepStatus": "DraftPass",
+      "expected": "The discriminant covers the structured and prose section variants used by DocumentEditor.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 6 required tokens ('form', 'distribution', 'auto', 'prose', 'revisions', 'backpage').",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/preflightissue": {
+      "prepStatus": "DraftPass",
+      "expected": "Message and standard are source tags. Optional field, line or fix metadata serve context; the interface has no persistent rule ID.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 5 required tokens (msg: string, standard?: string, fieldId?: string, fixType?:, lineIdx?: number).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/documentsection": {
+      "prepStatus": "DraftPass",
+      "expected": "Each section binds stable identity, group, discriminant and content.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens (id: string, group: SectionGroup, type: SectionType, body: string).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/documentcover": {
+      "prepStatus": "DraftPass",
+      "expected": "The cover schema expresses the named structured fields and waiver properties.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 5 required tokens ('cov-title': string, 'cov-status': string, 'cov-waiver': boolean, 'cov-waiver-id'?: string, 'cov-waiver-expiry'?: string).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/distributionrow": {
+      "prepStatus": "DraftPass",
+      "expected": "Name, role and organization are available to the associated editor and output.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 3 required tokens (name: string, role: string, org: string).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/revisionrow": {
+      "prepStatus": "DraftPass",
+      "expected": "The version, date, type, summary and approver fields are represented.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 5 required tokens (version: string, date: string, type: string, summary: string, approver: string).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/contentssettings": {
+      "prepStatus": "DraftPass",
+      "expected": "Depth and per-list flags are represented for outline rendering and export.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens (includeToc: boolean, tocDepth: string, includeTof: boolean, includeLot: boolean).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/backpagesettings": {
+      "prepStatus": "DraftPass",
+      "expected": "Notice, PDF inclusion and colophon settings are represented.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 3 required tokens (includeInPdf: boolean, notice: string, includeColophon: boolean).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/figureassetmap": {
+      "prepStatus": "DraftPass",
+      "expected": "The storage/export helpers bind asset identifiers to encoded strings.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 1 required tokens (Record<string, string>).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/formaldocumentdraft": {
+      "prepStatus": "DraftPass",
+      "expected": "A formal draft provides its own docId and structured content for persistence.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens (docId: string, cover: DocumentCover, sections: DocumentSection[], assets?: FigureAssetMap).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/slidelayoutkind": {
+      "prepStatus": "DraftPass",
+      "expected": "The seven implemented layout discriminants are represented exactly.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 7 required tokens ('Title Cover', 'Executive Summary', 'Two-Column Split', 'Metric Grid', 'Comparison Table', 'Process Timeline', 'Closing Sign-off').",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/slideitem": {
+      "prepStatus": "DraftPass",
+      "expected": "Each slide carries stable identity, layout, text and applicable notes.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens (id: string, layout: SlideLayoutKind, body: string, speakerNotes: string).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/presentationdraft": {
+      "prepStatus": "DraftPass",
+      "expected": "Each deck binds stable identity, metadata and ordered slide data.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 3 required tokens (docId: string, status: DocumentStatus, slides: SlideItem[]).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/workspaceitem": {
+      "prepStatus": "DraftPass",
+      "expected": "The library representation can preserve document and deck payloads with controlled mode.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens (id: string, mode: AuthoringMode, draft?: FormalDocumentDraft, presentation?: PresentationDraft).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/confirmdialogconfig": {
+      "prepStatus": "DraftPass",
+      "expected": "Confirmation callbacks and dialog copy are expressible in the shared contract.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens (title: string, message: string, confirmLabel: string, onConfirm: () => void).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    }
+  }
+}
