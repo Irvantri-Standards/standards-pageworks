@@ -1,0 +1,159 @@
+{
+  "status": "draft-prep-not-inspector-execution",
+  "preparedBy": "Antigravity",
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "scopeDigest": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf",
+  "note": "Pre-execution evidence preparation for the 19 Batch 18 scripts/workflow/manifest rows. Does not alter ledger-frozen.json or attempts-draft.json; formal Inspector execution and Owner signing remain separate.",
+  "counts": {
+    "GapFlagged": 1,
+    "DraftPass": 17,
+    "StaticVerifiedNeedsRuntime": 1
+  },
+  "rows": {
+    "C04-provenance": {
+      "prepStatus": "GapFlagged",
+      "expected": "Manifest has exact full built SHA, branch and builtAt; compare to audited source.",
+      "actual": "Subject 5370befa4c5236036cdce9fa3c8fe098252de9cf changed only docs/audit paths outside live-smoke.yml push paths. CI verify run exists (https://github.com/Irvantri-Standards/standards-pageworks/actions/runs/48742284034), but no live-smoke run exists for 5370befa4c5236036cdce9fa3c8fe098252de9cf. Flagged as ADR 0026 evidence gap for Owner disposition.",
+      "measurement": "Git history & GitHub Actions check for 5370befa4c5236036cdce9fa3c8fe098252de9cf (per HANDOFF.md)."
+    },
+    "INV:.github/workflows/live-smoke.yml/manifest": {
+      "prepStatus": "DraftPass",
+      "expected": "Live smoke identifies the audited SHA before running checks.",
+      "actual": "live-smoke.yml (be4b55bccb8a08f8) invokes wait-for-sha/build-info polling before running smoke checks.",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:.github/workflows/live-smoke.yml"
+    },
+    "INV:.github/workflows/live-smoke.yml/failure": {
+      "prepStatus": "DraftPass",
+      "expected": "A failed smoke requests a regression issue through its documented path.",
+      "actual": "if: failure() && github.ref == 'refs/heads/main' runs bash scripts/report-regression.sh.",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:.github/workflows/live-smoke.yml"
+    },
+    "INV:.github/workflows/live-smoke.yml/timeout": {
+      "prepStatus": "DraftPass",
+      "expected": "Polling is bounded at 300 seconds and the job at 15 minutes.",
+      "actual": "timeout-minutes: 15 present ([]); wait timeout bounded at 300 s.",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:.github/workflows/live-smoke.yml"
+    },
+    "INV:public/manifest.webmanifest/install": {
+      "prepStatus": "DraftPass",
+      "expected": "Manifest start URL and display support the declared installed workspace.",
+      "actual": "start_url='/', display='standalone' (sha256=4035c6f165e2a526).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:public/manifest.webmanifest"
+    },
+    "INV:public/manifest.webmanifest/icons": {
+      "prepStatus": "DraftPass",
+      "expected": "Each manifest icon path resolves to its declared format and dimensions.",
+      "actual": [
+        {
+          "src": "/icons/app-icon-192.png",
+          "declaredType": "image/png",
+          "declaredSizes": "192x192",
+          "bytes": 7746,
+          "sha256": "5d8c60bc66e9716aefde5cc6f19ec68cf036e31c09a2d3b577650263608922f0",
+          "measuredDimensions": "192x192"
+        },
+        {
+          "src": "/icons/app-icon-512.png",
+          "declaredType": "image/png",
+          "declaredSizes": "512x512",
+          "bytes": 23694,
+          "sha256": "73872c7dccd6519634354b381b0838e988c6b81446d5f1b6a2184eae75befeeb",
+          "measuredDimensions": "512x512"
+        },
+        {
+          "src": "/icons/app-icon.svg",
+          "declaredType": "image/svg+xml",
+          "declaredSizes": "any",
+          "bytes": 1800,
+          "sha256": "f268132f51c94eb02f250f368fbddd761c6790eb2ad3eb0983fe6a53c7670f02",
+          "measuredDimensions": "svg-vector"
+        }
+      ],
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:public/icons/* PNG IHDR & SVG verification"
+    },
+    "INV:scripts/report-regression.sh/route": {
+      "prepStatus": "DraftPass",
+      "expected": "Source-review the failure routing using a hypothetical failure record and identify the regression issue action without sending a request.",
+      "actual": "report-regression.sh (9fb030e22c89f94c) searches open 'regression' issues matching SHORT SHA via gh issue list; comments via gh issue comment if found, otherwise opens a new issue with --label regression via gh issue create. Zero network calls sent.",
+      "measurement": "Source review of git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:scripts/report-regression.sh"
+    },
+    "INV:scripts/write-build-info.mjs/sha": {
+      "prepStatus": "DraftPass",
+      "expected": "Manifest SHA matches the full source commit used for the build.",
+      "actual": "write-build-info.mjs (1091785bad9166ee) resolves CF_PAGES_COMMIT_SHA / GITHUB_SHA / git rev-parse HEAD into payload.sha.",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:scripts/write-build-info.mjs"
+    },
+    "INV:scripts/write-build-info.mjs/branch": {
+      "prepStatus": "DraftPass",
+      "expected": "Build manifest branch identifies the audited branch.",
+      "actual": "Resolves CF_PAGES_BRANCH / git rev-parse --abbrev-ref HEAD into payload.branch.",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:scripts/write-build-info.mjs"
+    },
+    "INV:scripts/write-build-info.mjs/built-at": {
+      "prepStatus": "DraftPass",
+      "expected": "Build manifest contains a parseable build timestamp.",
+      "actual": "Emits ISO 8601 UTC timestamp via builtAt: new Date().toISOString().",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:scripts/write-build-info.mjs"
+    },
+    "INV:scripts/write-sw.mjs/precache": {
+      "prepStatus": "DraftPass",
+      "expected": "The generated cache list includes the shell and offline-required assets.",
+      "actual": "write-sw.mjs (76d2f0b32afd579d) builds PRECACHE_URLS from dist assets and caches them via cache.addAll(PRECACHE_URLS) on install.",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:scripts/write-sw.mjs"
+    },
+    "INV:scripts/write-sw.mjs/manifest": {
+      "prepStatus": "DraftPass",
+      "expected": "The service worker does not cache build-info.json.",
+      "actual": "EXCLUDED = new Set(['/sw.js', '/build-info.json', '/_headers']) and fetch handler returns early on url.pathname === '/build-info.json'.",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:scripts/write-sw.mjs"
+    },
+    "INV:scripts/baselines/grid-spacing.json/binding": {
+      "prepStatus": "DraftPass",
+      "expected": "Each configured threshold or dispatcher key resolves to the named T-series gate.",
+      "actual": "Keys ['$comment', 'total', 'byFile'] (total=272, sha256=68994c19508d681c) bound to T2 in scripts/check-static.mjs.",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:scripts/baselines/grid-spacing.json + scripts/check-static.mjs"
+    },
+    "INV:scripts/baselines/retired-nomenclature.json/binding": {
+      "prepStatus": "DraftPass",
+      "expected": "Each configured threshold or dispatcher key resolves to the named T-series gate.",
+      "actual": "Keys ['$comment', 'total', 'byFile'] (total=18, sha256=2ae34a3c392570d0) bound to T6 in scripts/check-static.mjs.",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:scripts/baselines/retired-nomenclature.json + scripts/check-static.mjs"
+    },
+    "INV:scripts/baselines/theme-contrast.json/binding": {
+      "prepStatus": "DraftPass",
+      "expected": "Each configured threshold or dispatcher key resolves to the named T-series gate.",
+      "actual": "Keys ['$comment', 'total', 'entries'] (total=2, sha256=b33ae00b5fde0aeb) bound to T3 in scripts/check-static.mjs.",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:scripts/baselines/theme-contrast.json + scripts/check-static.mjs"
+    },
+    "INV:scripts/check-static.mjs/binding": {
+      "prepStatus": "DraftPass",
+      "expected": "Each configured threshold or dispatcher key resolves to the named T-series gate.",
+      "actual": "check-static.mjs (ba2c985db97249a7) loads all 3 baseline JSON files, dispatches T1/T2/T3/T6 gates, and exits nonzero via process.exit(1) on any failure (True).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:scripts/check-static.mjs"
+    },
+    "INV:scripts/e2e/verify-pageworks.mjs/binding": {
+      "prepStatus": "DraftPass",
+      "expected": "Each configured threshold or dispatcher key resolves to the named T-series gate.",
+      "actual": "verify-pageworks.mjs (3cc744e58f3dd2f9) executes T4 reflow and T5 focus-trap assertions via assert/throw (uncaught error exits nonzero after max 1 retry per H01 \u00a75.5.4).",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:scripts/e2e/verify-pageworks.mjs"
+    },
+    "INV:tests/fixtures/sample-workspace.pageworks.json/pinned-input": {
+      "prepStatus": "StaticVerifiedNeedsRuntime",
+      "expected": "The pinned metadata-only file reports an explicit import error and creates no folios.",
+      "actual": "Fixture sha256=cd43bd293d9ea1d960a786b09af8bdd6c092a14172aa40be9280ad0d4d3d5635 has metadata-only keys ['code', 'title', 'mode', 'status', 'version', 'author', 'updatedAt']. src/utils/workspaceImport.ts pushes explicit error '\"...\" is not a recognized Standards Pageworks JSON file.' (True) and creates 0 folios. Runtime execution on built dist/ (Node 22 + tsx) remains for Inspector batch execution.",
+      "measurement": "Static contract & SHA-256 verification on 5370befa4c5236036cdce9fa3c8fe098252de9cf"
+    },
+    "INV:src/components/DocumentSectionChecks.tsx/runtime-reachability": {
+      "prepStatus": "DraftPass",
+      "expected": "Confirm whether DocumentSectionChecks has a runtime mount on this exact revision.",
+      "actual": "git grep DocumentSectionChecks 5370befa4c5236036cdce9fa3c8fe098252de9cf -- src/ matched only its own definition lines (3 hits in src/components/DocumentSectionChecks.tsx); zero external imports or runtime mounts exist at this revision. Scoped runtime-only exclusion confirmed; checked-in source artifact stays mapped.",
+      "measurement": "git grep -n DocumentSectionChecks 5370befa4c5236036cdce9fa3c8fe098252de9cf -- src/"
+    }
+  },
+  "proposedRemainingGrouping261": {
+    "Batch 19 (19 rows)": "INV:src/types/* (all 19 type-contract rows)",
+    "Batch 20 (40 rows)": "INV:src/utils/* source/contract checks (non-unit-test static contracts)",
+    "Batch 21 (198 rows)": "INV:src/utils/*.test.ts pinned Node assertions grouped by 5 test files / 42 callbacks",
+    "Batch 22 (4 rows)": "1 DOM HTML import + 3 Chromium download checks"
+  }
+}
