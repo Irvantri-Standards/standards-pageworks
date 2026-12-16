@@ -1,0 +1,46 @@
+{
+  "factsVersion": "0.2.0-pilot",
+  "decision": "candidate-approval",
+  "runId": "PAGEWORKS-PILOT1-200",
+  "scopeRevision": 1,
+  "revision": 1,
+  "actorId": "haryirfantri",
+  "role": "approver",
+  "decidedAt": "2026-12-16T13:36:13Z",
+  "subjectRef": {
+    "kind": "git-commit",
+    "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+    "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf"
+  },
+  "planRef": {
+    "kind": "artifact",
+    "namespace": "standards-pageworks/pilot1",
+    "revision": "draft-r1",
+    "objectId": "plan-draft.md",
+    "sha256": "d3cc10ac7390b4a3627d4f98b4c2df51e05c967285d0080aae0a764861badb2b"
+  },
+  "schemaRef": {
+    "kind": "git-file",
+    "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+    "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "path": "docs/audits/framework/ledger.schema.json",
+    "sha256": "192139a8128d24fa2e4e5fddf428eb84a75f198f4b6cac6ee3e06fa309558c45"
+  },
+  "definitionRef": {
+    "kind": "artifact",
+    "namespace": "standards-pageworks/pilot1",
+    "revision": "draft-r1",
+    "objectId": "catalog.json",
+    "sha256": "2891544bba4fa6fb8d35582f2157c77118e81c4923f78860c3ff45d0b29d982d"
+  },
+  "scopeDigest": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf",
+  "targetType": "candidate-v1",
+  "targetDigest": "17bfe821880e7b10ee50870aaa5af843839f2ec13cf0f73ee7d27e7083154965",
+  "coveredIds": [
+    "PAGEWORKS-PILOT1-200"
+  ],
+  "evidenceRefs": [],
+  "statement": "Repository Owner (Approver) approves single-pass finalization of PAGEWORKS-PILOT1-200, adopting restricted evidence classification, #172 90-day retention trial (through 2027-03-11), ADR 0041 Antigravity execution and C04-provenance gap acceptance, and G03 §5.7.5 closure of all 5 findings (Release Recommendation: Proceed). Owner session order: 2026-12-16 21:36:13+08:00."
+}

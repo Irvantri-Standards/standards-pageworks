@@ -1,0 +1,22 @@
+{
+  "issueNumber": 248,
+  "repository": "Irvantri-Standards/standards-pageworks",
+  "findingId": "PW-INSP-20261207-S07",
+  "title": "Deck status select does not commit on the first ArrowDown at 390 px",
+  "status": "CLOSED",
+  "closedAt": "2026-12-12T05:33:06Z",
+  "fixPr": 270,
+  "fixMergeCommit": "f3f1b877d763d76238dfb392f5c41d142e52787e",
+  "fixAuthorPlatform": "Claude (Code / Web)",
+  "pilot1FailRows": [
+    "S07-primitives/deck-status-select:a"
+  ],
+  "independentRerun": {
+    "runId": "PAGEWORKS-PILOT1-RERUN-10",
+    "issue": 310,
+    "pr": 311,
+    "mergeCommit": "fb69c286200bd04c5a649a86a0e7c812e0091a8a",
+    "executingPlatform": "Antigravity",
+    "summary": "PAGEWORKS-PILOT1-RERUN-10 (Antigravity, pinned main 9152a50, PR #311 fb69c28): wide 1440x900 open=true, select=1/1 (Draft->In Review), escape=true; compact 390x844 open=true, select=5/5 consecutive trials (Draft->In Review), escape=true."
+  }
+}

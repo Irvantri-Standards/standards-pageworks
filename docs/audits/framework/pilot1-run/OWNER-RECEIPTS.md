@@ -25,13 +25,14 @@ Status after batch 21 (execution complete): `562` of `562` rows executed (`551 P
 - Ten Fail outcomes stand against `5370befa`; fixes for #229, #230, #248, #255 and #275 have merged (#269, #268, #270, #266 and #280 respectively). A re-run on a fixed build needs your separate authorization.
 - `0` rows remain unexecuted (`562 / 562` executed). `C04-provenance` (Batch 18) is recorded as `Blocked` (no live-smoke run exists for docs-only commit `5370befa`), paired with Owner ADR 0026 gap acceptance (`ADR 0041` Decision 3, citing CI `verify` run `48742284034` and local `dist/build-info.json`).
 - Batches 18–21 were executed by `Antigravity` on Windows x64 with verified `Node 22.24.0`, `bun@1.4.5`, `tsx 4.23.15`, `pdf-lib 1.17.1`, and headless Chrome `159.0.8154.58` for the `4` Batch 20 browser/DOM rows (`ADR 0026 E5` / `ADR 0041`).
-- **Owner-mediated Drive upload list (Batches 18–21, synthetic only):** Antigravity's `gdrive` plugin returned `403 RATE_LIMIT_EXCEEDED` on the shared OAuth project, so upload these 9 files from `docs/audits/framework/pilot1-run/` to private owner-only folder `13WUKM6yQDxGX0RP78Wkjc5jFpMfqwoV7` (no sharing links) and record their Drive object IDs when signing:
-  - `batch-18-scripts-manifest-probe-output.json` (`1,123` bytes, `sha256: dda897377dbcafde16a2d3148c7f6b670a06e0372a75843992080e53c0bb4b58`)
-  - `batch-18-scripts-manifest-results.json` (`10,611` bytes, `sha256: 2a39d0f1149415d6b21e3c0b6d71011f00fc382443232d9463bed864a30d530b`)
-  - `batch-19-types-probe-output.json` (`497` bytes, `sha256: dc8a86507a2f5a779ba34bbfaccb24417062f690bf607088768afa6eebd34381`)
-  - `batch-19-types-results.json` (`11,344` bytes, `sha256: 189ecb8e036f2ab26cc39b7fc030bbb43f41144796c802186e3b502859bd4cae`)
-  - `batch-20-utils-contracts-probe-output.json` (`9,585` bytes, `sha256: cd7dcdd396a31e8bae6e906e4538ba83e548db21aec944123a6d24f9b6e13051`)
-  - `batch-20-utils-browser-probe-output.json` (`1,341` bytes, `sha256: 77a3b1a2e6fcb315912a934f2e39ec798dbe27b0b80446e8f95894a53272bb28`)
-  - `batch-20-utils-contracts-results.json` (`22,712` bytes, `sha256: 46b4954d637595eba8a06611bd791da20c22b2ef333aa6ab6aedb9a711312528`)
-  - `batch-21-utils-tests-probe-output.json` (`39,165` bytes, `sha256: 37bdf2052d5282275cb3462c76a636ea5adb679d87134716f9b25081854ef6c2`)
-  - `batch-21-utils-tests-results.json` (`166,214` bytes, `sha256: e5409542ff3874535010007eeca0e3af8f87c1719f80765b74dc9786e52d8723`)
+- **Drive upload verified & moved (`2026-12-16`):** All 9 Batch 18–21 synthetic JSON files were independently verified (`9/9` exact byte size and SHA-256 parity, owner-only permissions) and moved into private folder `13WUKM6yQDxGX0RP78Wkjc5jFpMfqwoV7` (`inheritedPermissionsDisabled: true`):
+  - `batch-18-scripts-manifest-probe-output.json` (`1Icc_Z39GQNfN6f1YKO65jfCMAALV53sY`, `1,123` bytes, `sha256: dda897377dbcafde16a2d3148c7f6b670a06e0372a75843992080e53c0bb4b58`)
+  - `batch-18-scripts-manifest-results.json` (`1KVoTwCV_w-jk9A36fZZfscRQToNUCmBv`, `10,611` bytes, `sha256: 2a39d0f1149415d6b21e3c0b6d71011f00fc382443232d9463bed864a30d530b`)
+  - `batch-19-types-probe-output.json` (`1hozdf9-huDqXyFPhofPZoQjVRuptwzvP`, `497` bytes, `sha256: dc8a86507a2f5a779ba34bbfaccb24417062f690bf607088768afa6eebd34381`)
+  - `batch-19-types-results.json` (`1bzJwTvWO0Wx3F2KHrdz0qaQfUUimMISv`, `11,344` bytes, `sha256: 189ecb8e036f2ab26cc39b7fc030bbb43f41144796c802186e3b502859bd4cae`)
+  - `batch-20-utils-contracts-probe-output.json` (`19tDPRouwuLEYdpUe4XEYLc5JsfNq3h1r`, `9,585` bytes, `sha256: cd7dcdd396a31e8bae6e906e4538ba83e548db21aec944123a6d24f9b6e13051`)
+  - `batch-20-utils-browser-probe-output.json` (`1LO7TuyMz6ofb95I88cPSP8Y7YmcuQSNF`, `1,341` bytes, `sha256: 77a3b1a2e6fcb315912a934f2e39ec798dbe27b0b80446e8f95894a53272bb28`)
+  - `batch-20-utils-contracts-results.json` (`1oc4K1pbZN2aUdOQUKwXI0Q5oPR0ri4JT`, `22,712` bytes, `sha256: 46b4954d637595eba8a06611bd791da20c22b2ef333aa6ab6aedb9a711312528`)
+  - `batch-21-utils-tests-probe-output.json` (`10SezlDt3utbKIABpFekgzkS8348XTjsR`, `39,165` bytes, `sha256: 37bdf2052d5282275cb3462c76a636ea5adb679d87134716f9b25081854ef6c2`)
+  - `batch-21-utils-tests-results.json` (`1ekH_wL_0GK6Jaesg5TIZFeYLLQGHUoSA`, `166,214` bytes, `sha256: e5409542ff3874535010007eeca0e3af8f87c1719f80765b74dc9786e52d8723`)
+- **Finalized package assembled (`2026-12-16`):** See [pilot1-finalized/README.md](../pilot1-finalized/README.md) (`validate.py --mode finalized` exit `0`, `trustSha256: a15d6f08846524f73ce2faf8ab808cb807001523276412956c2a37954aed37d0`) and [2026-12-16-pilot1-targeted-inspection-report.md](../../2026-12-16-pilot1-targeted-inspection-report.md).

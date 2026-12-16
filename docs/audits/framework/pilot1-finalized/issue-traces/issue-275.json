@@ -1,0 +1,23 @@
+{
+  "issueNumber": 275,
+  "repository": "Irvantri-Standards/standards-pageworks",
+  "findingId": "PW-INSP-20261207-X01-TABLE",
+  "title": "Preflight cites E05 §5.5 for the table Source and blank-cell checks; the clauses are §5.4.6 and §5.4.5",
+  "status": "CLOSED",
+  "closedAt": "2026-12-12T10:28:47Z",
+  "fixPr": 280,
+  "fixMergeCommit": "5c9a992744aff24a729bce91dbc1e7189177a323",
+  "fixAuthorPlatform": "Claude (Code / Web)",
+  "pilot1FailRows": [
+    "X01-rule/table-source-engine:a",
+    "X01-rule/table-empty-cell-engine:a"
+  ],
+  "independentRerun": {
+    "runId": "PAGEWORKS-PILOT1-RERUN-10",
+    "issue": 310,
+    "pr": 311,
+    "mergeCommit": "fb69c286200bd04c5a649a86a0e7c812e0091a8a",
+    "executingPlatform": "Antigravity",
+    "summary": "PAGEWORKS-PILOT1-RERUN-10 (Antigravity, pinned main 9152a50, PR #311 fb69c28): 2/2 Pass — frozen trigger fixtures emit ch1:E05 §5.4.6 (missing Source) and ch1:E05 §5.4.5 (blank data cell); paired controls clean."
+  }
+}

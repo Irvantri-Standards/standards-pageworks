@@ -1,0 +1,23 @@
+{
+  "issueNumber": 255,
+  "repository": "Irvantri-Standards/standards-pageworks",
+  "findingId": "PW-INSP-20261207-X01-SIGNOFF",
+  "title": "Sign-off preflight check cites E05 §5.8 instead of §5.5.7",
+  "status": "CLOSED",
+  "closedAt": "2026-12-12T05:12:10Z",
+  "fixPr": 266,
+  "fixMergeCommit": "eedb66558242569ee5ec309949369d21d7de4b85",
+  "fixAuthorPlatform": "Claude (Code / Web)",
+  "pilot1FailRows": [
+    "X01-rule/signoff-engine:a",
+    "X01-rule/signoff-panel:a"
+  ],
+  "independentRerun": {
+    "runId": "PAGEWORKS-PILOT1-RERUN-10",
+    "issue": 310,
+    "pr": 311,
+    "mergeCommit": "fb69c286200bd04c5a649a86a0e7c812e0091a8a",
+    "executingPlatform": "Antigravity",
+    "summary": "PAGEWORKS-PILOT1-RERUN-10 (Antigravity, pinned main 9152a50, PR #311 fb69c28): 2/2 Pass — both missing-Name and missing-Role triggers emit ch3:E05 §5.5.7 in engine and live Preflight panel; paired control clean."
+  }
+}
