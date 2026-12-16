@@ -32,7 +32,7 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gzipSync } from 'node:zlib';
+import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
 import { diffSkillTrees } from './sync-skills.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -42,6 +42,7 @@ const CHECK_DIST = process.argv.includes('--check-dist');
 // Gzipped budgets (#47). At adoption: entry 129.6 kB, largest lazy chunk (pdf-lib) 176.0 kB.
 const ENTRY_GZIP_LIMIT_BYTES = 150 * 1024;
 const LAZY_CHUNK_GZIP_LIMIT_BYTES = 200 * 1024;
+const PRECACHE_BROTLI_LIMIT_BYTES = 400 * 1024;
 
 const ALLOWED_INLINE_SVG_FILES = new Set([
   'src/components/Icons.tsx',
@@ -1035,23 +1036,28 @@ let ariaContractFailures = 0;
 // 12. Optional gzipped JS budgets (#47): initial entry in total, each lazy chunk on its own
 let checkedChunks = 0;
 let entryGzipBytes = 0;
+let precacheBrotliBytes = 0;
+let precacheUrlCount = 0;
+let distWoff2Count = 0;
+let distTtfCount = 0;
 if (CHECK_DIST) {
   const distDir = path.join(ROOT, 'dist');
   const assetsDir = path.join(distDir, 'assets');
+  let initialEntryJs = new Set();
   if (!fs.existsSync(assetsDir)) {
     failures.push('[dist-chunks] dist/assets not found — run `npm run build` before `--check-dist`');
   } else {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-    const initial = new Set(
+    initialEntryJs = new Set(
       [...indexHtml.matchAll(/(?:src|href)="\/assets\/([^"]+\.js)"/g)].map((m) => m[1])
     );
-    if (initial.size === 0) failures.push('[dist-chunks] no entry script found in dist/index.html');
+    if (initialEntryJs.size === 0) failures.push('[dist-chunks] no entry script found in dist/index.html');
     const kb = (n) => `${(n / 1024).toFixed(1)} kB`;
     for (const entry of fs.readdirSync(assetsDir)) {
       if (!entry.endsWith('.js')) continue;
       checkedChunks++;
       const gz = gzipSync(fs.readFileSync(path.join(assetsDir, entry))).length;
-      if (initial.has(entry)) {
+      if (initialEntryJs.has(entry)) {
         entryGzipBytes += gz;
       } else if (gz > LAZY_CHUNK_GZIP_LIMIT_BYTES) {
         failures.push(
@@ -1063,6 +1069,78 @@ if (CHECK_DIST) {
       failures.push(
         `[dist-chunks] initial entry JS is ${kb(entryGzipBytes)} gzipped (limit: ${kb(ENTRY_GZIP_LIMIT_BYTES)})`
       );
+    }
+  }
+
+  // 12b. Font packaging & Service Worker split-cache regression gates
+  const distFontsDir = path.join(distDir, 'fonts');
+  if (!fs.existsSync(distFontsDir)) {
+    failures.push('[dist-fonts] dist/fonts directory is missing');
+  } else {
+    const fontEntries = fs.readdirSync(distFontsDir);
+    const ttfFiles = fontEntries.filter((f) => f.toLowerCase().endsWith('.ttf'));
+    const woff2Files = fontEntries.filter((f) => f.toLowerCase().endsWith('.woff2'));
+    distTtfCount = ttfFiles.length;
+    distWoff2Count = woff2Files.length;
+    if (ttfFiles.length > 0) {
+      failures.push(`[dist-fonts] found uncompressed .ttf file(s) in dist/fonts/: ${ttfFiles.join(', ')}`);
+    }
+    if (woff2Files.length < 13) {
+      failures.push(`[dist-fonts] expected 13 .woff2 files in dist/fonts/, found ${woff2Files.length}`);
+    }
+    if (!fontEntries.includes('OFL.txt')) {
+      failures.push('[dist-fonts] dist/fonts/OFL.txt license file is missing (B03 §5.1.3)');
+    }
+  }
+
+  const swPath = path.join(distDir, 'sw.js');
+  if (!fs.existsSync(swPath)) {
+    failures.push('[dist-sw] dist/sw.js is missing');
+  } else {
+    const swSource = fs.readFileSync(swPath, 'utf8');
+    for (const prefix of ['pageworks-app-', 'pageworks-fonts-', 'pageworks-runtime-']) {
+      if (!swSource.includes(prefix)) {
+        failures.push(`[dist-sw] dist/sw.js missing split cache prefix "${prefix}"`);
+      }
+    }
+    const precacheMatch = swSource.match(/const\s+PRECACHE_URLS\s*=\s*(\[[\s\S]*?\]);/);
+    if (!precacheMatch) {
+      failures.push('[dist-sw] unable to parse PRECACHE_URLS from dist/sw.js');
+    } else {
+      try {
+        const precacheUrls = JSON.parse(precacheMatch[1]);
+        precacheUrlCount = precacheUrls.length;
+        const seenFiles = new Set();
+        for (const urlPath of precacheUrls) {
+          if (urlPath.startsWith('/fonts/')) {
+            failures.push(`[dist-sw] font asset must not be in PRECACHE_URLS: ${urlPath}`);
+          }
+          if (urlPath.startsWith('/assets/') && urlPath.endsWith('.js')) {
+            const filename = urlPath.slice('/assets/'.length);
+            if (!initialEntryJs.has(filename)) {
+              failures.push(`[dist-sw] lazy JS chunk must not be in PRECACHE_URLS: ${urlPath}`);
+            }
+          }
+          const diskPath = urlPath === '/' ? path.join(distDir, 'index.html') : path.join(distDir, urlPath.slice(1));
+          if (!fs.existsSync(diskPath)) {
+            failures.push(`[dist-sw] precached URL missing on disk: ${urlPath}`);
+            continue;
+          }
+          if (seenFiles.has(diskPath)) continue;
+          seenFiles.add(diskPath);
+          const br = brotliCompressSync(fs.readFileSync(diskPath), {
+            params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 4 },
+          });
+          precacheBrotliBytes += br.length;
+        }
+        if (precacheBrotliBytes > PRECACHE_BROTLI_LIMIT_BYTES) {
+          failures.push(
+            `[dist-sw] PRECACHE_URLS Brotli wire size is ${(precacheBrotliBytes / 1024).toFixed(1)} kB (limit: ${(PRECACHE_BROTLI_LIMIT_BYTES / 1024).toFixed(1)} kB)`
+          );
+        }
+      } catch (err) {
+        failures.push(`[dist-sw] invalid PRECACHE_URLS JSON: ${err instanceof Error ? err.message : String(err)}`);
+      }
     }
   }
 
@@ -1106,6 +1184,7 @@ console.log(`ARIA role contracts      : ${ariaContractChecked} check(s) (${ariaC
 console.log(`T6 nomenclature ratchet  : ${t6NomenclatureTotal} (baseline ${t6Baseline?.total ?? '?'})`);
 if (CHECK_DIST) {
   console.log(`Dist JS (gzipped)        : entry ${(entryGzipBytes / 1024).toFixed(1)} kB; ${checkedChunks} chunk(s) checked`);
+  console.log(`Dist SW precache (br-q4) : ${(precacheBrotliBytes / 1024).toFixed(1)} kB (${precacheUrlCount} URLs; ${distWoff2Count} WOFF2, ${distTtfCount} TTF)`);
 }
 
 if (failures.length > 0) {
