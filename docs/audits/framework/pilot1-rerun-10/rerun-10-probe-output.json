@@ -1,0 +1,290 @@
+{
+  "runId": "PAGEWORKS-PILOT1-RERUN-10",
+  "issueRef": "Irvantri-Standards/standards-pageworks#310",
+  "executedAt": "2026-12-16T13:22:45.186Z",
+  "platform": "Antigravity",
+  "runtime": {
+    "os": "win32 x64",
+    "node": "v22.24.0",
+    "browserVersion": "159.0.8154.58",
+    "chromeExecutableDisclosed": true,
+    "buildInfo": {
+      "sha": "9152a50bf677cff0d19a719b69946ec4f17f0723",
+      "shortSha": "9152a50",
+      "branch": "HEAD",
+      "builtAt": "2026-12-16T13:21:41.605Z"
+    },
+    "buildInfoSha256": "10541204a8706a47ca03c9c86f3204b44ab58d470c6963bc50aefc22d4b0810c"
+  },
+  "probes": {
+    "F03-gutter": {
+      "320": {
+        "present": true,
+        "ok": true,
+        "rect": [
+          16,
+          435,
+          24,
+          24
+        ],
+        "clippingAncestors": 5,
+        "allClippingAncestorsInside": true,
+        "expandedAfterEnter": "true",
+        "menuVisible": 1
+      },
+      "390": {
+        "present": true,
+        "ok": true,
+        "rect": [
+          16,
+          360,
+          24,
+          24
+        ],
+        "clippingAncestors": 5,
+        "allClippingAncestorsInside": true,
+        "expandedAfterEnter": "true",
+        "menuVisible": 1
+      },
+      "639": {
+        "present": true,
+        "ok": true,
+        "rect": [
+          16,
+          288,
+          24,
+          24
+        ],
+        "clippingAncestors": 5,
+        "allClippingAncestorsInside": true,
+        "expandedAfterEnter": "true",
+        "menuVisible": 1
+      },
+      "640": {
+        "present": true,
+        "ok": true,
+        "rect": [
+          4,
+          296,
+          24,
+          24
+        ],
+        "clippingAncestors": 5,
+        "allClippingAncestorsInside": true,
+        "expandedAfterEnter": "true",
+        "menuVisible": 1
+      }
+    },
+    "O03-skip-document": {
+      "firstStops": [
+        "Skip to writing surface|#writing-surface",
+        "outline-resizer|",
+        "Pageworks|"
+      ],
+      "skipLinkFirst": true,
+      "focusAfterEnter": "writing-surface",
+      "afterDetails": {
+        "tag": "MAIN",
+        "id": "writing-surface",
+        "insideMain": true,
+        "hash": "#doc/pilot1-approved-document"
+      }
+    },
+    "O03-skip-deck": {
+      "firstStops": [
+        "Skip to writing surface|#writing-surface",
+        "deck-left-resizer|",
+        "Pageworks|"
+      ],
+      "skipLinkFirst": true,
+      "focusAfterEnter": "writing-surface",
+      "afterDetails": {
+        "tag": "MAIN",
+        "id": "writing-surface",
+        "insideMain": true,
+        "hash": "#deck/pilot1-approved-deck"
+      }
+    },
+    "S01-skip/document": {
+      "linkPresentInDom": true,
+      "firstTab": {
+        "tag": "A",
+        "id": "",
+        "text": "Skip to writing surface",
+        "visible": true,
+        "outline": "solid 2px",
+        "focusVisible": true
+      },
+      "revealedWithVisibleFocus": true,
+      "afterEnter": {
+        "tag": "MAIN",
+        "id": "writing-surface",
+        "insideMain": true,
+        "hash": "#doc/pilot1-roundtrip-document"
+      }
+    },
+    "S01-skip/deck": {
+      "linkPresentInDom": true,
+      "firstTab": {
+        "tag": "A",
+        "id": "",
+        "text": "Skip to writing surface",
+        "visible": true,
+        "outline": "solid 2px",
+        "focusVisible": true
+      },
+      "revealedWithVisibleFocus": true,
+      "afterEnter": {
+        "tag": "MAIN",
+        "id": "writing-surface",
+        "insideMain": true,
+        "hash": "#deck/pilot1-roundtrip-deck"
+      }
+    },
+    "S07-deck-status": {
+      "wide": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "initialText": "Draft",
+        "open": true,
+        "selectAllPassed": true,
+        "selectRuns": [
+          {
+            "trial": 1,
+            "before": "Draft",
+            "after": "In Review",
+            "expanded": "false",
+            "committed": true
+          }
+        ],
+        "escape": true
+      },
+      "compact": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "initialText": "Draft",
+        "open": true,
+        "selectAllPassed": true,
+        "selectRuns": [
+          {
+            "trial": 1,
+            "before": "Draft",
+            "after": "In Review",
+            "expanded": "false",
+            "committed": true
+          },
+          {
+            "trial": 2,
+            "before": "Draft",
+            "after": "In Review",
+            "expanded": "false",
+            "committed": true
+          },
+          {
+            "trial": 3,
+            "before": "Draft",
+            "after": "In Review",
+            "expanded": "false",
+            "committed": true
+          },
+          {
+            "trial": 4,
+            "before": "Draft",
+            "after": "In Review",
+            "expanded": "false",
+            "committed": true
+          },
+          {
+            "trial": 5,
+            "before": "Draft",
+            "after": "In Review",
+            "expanded": "false",
+            "committed": true
+          }
+        ],
+        "escape": true
+      }
+    },
+    "X01-signoff": {
+      "pinnedClause": "E05 §5.5.7",
+      "expectedMessage": "Sign-off block entry must specify both Name and Role",
+      "controlEngineClean": true,
+      "controlPanelClean": true,
+      "triggers": [
+        {
+          "index": 1,
+          "input": "```signoff\nName: Synthetic Signer\n```",
+          "engineMatches": [
+            "ch3:E05 §5.5.7|Sign-off block entry must specify both Name and Role."
+          ],
+          "engineHasMessageAndPinnedClause": true,
+          "panelHasMessage": true,
+          "panelHasPinnedClause": true,
+          "panelMatchedLines": [
+            "E05 §5.6.4",
+            "E05 §5.4.6",
+            "E05 §5.5.7",
+            "Sign-off block entry must specify both Name and Role."
+          ]
+        },
+        {
+          "index": 2,
+          "input": "```signoff\nRole: Synthetic Role\n```",
+          "engineMatches": [
+            "ch3:E05 §5.5.7|Sign-off block entry must specify both Name and Role."
+          ],
+          "engineHasMessageAndPinnedClause": true,
+          "panelHasMessage": true,
+          "panelHasPinnedClause": true,
+          "panelMatchedLines": [
+            "E05 §5.6.4",
+            "E05 §5.4.6",
+            "E05 §5.5.7",
+            "Sign-off block entry must specify both Name and Role."
+          ]
+        }
+      ]
+    },
+    "X01-table-engine": {
+      "table-source": {
+        "pinnedClause": "E05 §5.4.6",
+        "expectedMessageSubstring": "is missing a Source: line",
+        "fixtureSha256": {
+          "trigger": "75ce0253d6f384917a656c820cb3c7960f77301bacaf6bc12ee7713b3746da9d",
+          "control": "9cb9b107bc5c5e0a30396f246921cc085c6ab49b09fcea7842fe4307b0b362b3"
+        },
+        "onlyInTrigger": [
+          "ch1:E05 §5.4.6|Table 1 is missing a Source: line underneath."
+        ],
+        "onlyInControl": [],
+        "matchingTriggerLines": [
+          "ch1:E05 §5.4.6|Table 1 is missing a Source: line underneath."
+        ],
+        "matchedPinnedClause": true,
+        "controlClean": true
+      },
+      "table-empty-cell": {
+        "pinnedClause": "E05 §5.4.5",
+        "expectedMessageSubstring": "is blank (use",
+        "fixtureSha256": {
+          "trigger": "d930493494f908ec9d52622be74ff59346a524629547da7cde23add4853f4588",
+          "control": "5ff12aab60fc3719ae9f4aee7a42b37785e4a6d9b4e0f3105ce571af00c057a5"
+        },
+        "onlyInTrigger": [
+          "ch1:E05 §5.4.5|Table 1 row 1, column 2 is blank (use \"—\" if not applicable)."
+        ],
+        "onlyInControl": [],
+        "matchingTriggerLines": [
+          "ch1:E05 §5.4.5|Table 1 row 1, column 2 is blank (use \"—\" if not applicable)."
+        ],
+        "matchedPinnedClause": true,
+        "controlClean": true
+      }
+    }
+  },
+  "pageErrors": []
+}
