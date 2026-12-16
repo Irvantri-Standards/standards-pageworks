@@ -1,0 +1,152 @@
+{
+  "runId": "PAGEWORKS-PILOT1-RERUN-10",
+  "issueRef": "Irvantri-Standards/standards-pageworks#310",
+  "refsPilot1": "Irvantri-Standards/standards-pageworks#200",
+  "executedAt": "2026-12-16T13:22:45.186Z",
+  "executingPlatform": "Antigravity",
+  "independenceBasis": "G03 §5.7.5 — all 5 remediation PRs (#266, #268, #269, #270, #280) were authored by Claude (Code / Web); Antigravity authored none of them.",
+  "subjectCommit": "9152a50bf677cff0d19a719b69946ec4f17f0723",
+  "buildInfo": {
+    "sha": "9152a50bf677cff0d19a719b69946ec4f17f0723",
+    "shortSha": "9152a50",
+    "branch": "HEAD",
+    "builtAt": "2026-12-16T13:21:41.605Z"
+  },
+  "buildInfoSha256": "10541204a8706a47ca03c9c86f3204b44ab58d470c6963bc50aefc22d4b0810c",
+  "toolchain": {
+    "os": "win32 x64",
+    "node": "v22.24.0",
+    "bun": "1.4.5",
+    "tsx": "4.23.15",
+    "browserVersion": "159.0.8154.58",
+    "disclosure": "ADR 0026 E5 — Windows x64 + headless Chrome 159.0.8154.58 via playwright-core"
+  },
+  "counts": {
+    "total": 10,
+    "Pass": 10,
+    "Fail": 0
+  },
+  "pageErrors": [],
+  "rows": [
+    {
+      "rowId": "R01-F03/gutter",
+      "findingId": "PW-INSP-20261207-F03",
+      "closedIssue": "Irvantri-Standards/standards-pageworks#229",
+      "fixPr": "Irvantri-Standards/standards-pageworks#269",
+      "fixMergeCommit": "a037c940c06ad2d5a1ca9d81b177389cb79d5323",
+      "fixAuthorPlatform": "Claude (Code / Web)",
+      "pilot1Outcome": "Fail",
+      "rerunOutcome": "Pass",
+      "expected": "The trigger lies inside every clipping ancestor and its menu opens at 320, 390, 639 and 640 px",
+      "actual": "320px: rect=[16,435,24,24] ok=true expanded=true menu=1; 390px: rect=[16,360,24,24] ok=true expanded=true menu=1; 639px: rect=[16,288,24,24] ok=true expanded=true menu=1; 640px: rect=[4,296,24,24] ok=true expanded=true menu=1"
+    },
+    {
+      "rowId": "R01-O03/skip",
+      "findingId": "PW-INSP-20261207-O03",
+      "closedIssue": "Irvantri-Standards/standards-pageworks#230",
+      "fixPr": "Irvantri-Standards/standards-pageworks#268",
+      "fixMergeCommit": "580a7c2212efcdde741087fb05bf44b80f14ded9",
+      "fixAuthorPlatform": "Claude (Code / Web)",
+      "pilot1Outcome": "Fail",
+      "rerunOutcome": "Pass",
+      "expected": "Tab exposes a skip link and activation focuses the writing surface in each host",
+      "actual": "Document: skipLinkFirst=true, focusAfterEnter=writing-surface (insideMain=true, hash=#doc/pilot1-approved-document); Deck: skipLinkFirst=true, focusAfterEnter=writing-surface (insideMain=true, hash=#deck/pilot1-approved-deck)"
+    },
+    {
+      "rowId": "S01-skip/document-activate",
+      "findingId": "PW-INSP-20261207-O03",
+      "closedIssue": "Irvantri-Standards/standards-pageworks#230",
+      "fixPr": "Irvantri-Standards/standards-pageworks#268",
+      "fixMergeCommit": "580a7c2212efcdde741087fb05bf44b80f14ded9",
+      "fixAuthorPlatform": "Claude (Code / Web)",
+      "pilot1Outcome": "Fail",
+      "rerunOutcome": "Pass",
+      "expected": "Enter on the skip link sends keyboard focus to the main content region.",
+      "actual": "linkInDom=true, revealed=true, outline=solid 2px, afterEnter={\"tag\":\"MAIN\",\"id\":\"writing-surface\",\"insideMain\":true,\"hash\":\"#doc/pilot1-roundtrip-document\"}"
+    },
+    {
+      "rowId": "S01-skip/deck-visible",
+      "findingId": "PW-INSP-20261207-O03",
+      "closedIssue": "Irvantri-Standards/standards-pageworks#230",
+      "fixPr": "Irvantri-Standards/standards-pageworks#268",
+      "fixMergeCommit": "580a7c2212efcdde741087fb05bf44b80f14ded9",
+      "fixAuthorPlatform": "Claude (Code / Web)",
+      "pilot1Outcome": "Fail",
+      "rerunOutcome": "Pass",
+      "expected": "First relevant Tab reveals the skip link with visible focus.",
+      "actual": "linkInDom=true, firstTab={\"tag\":\"A\",\"id\":\"\",\"text\":\"Skip to writing surface\",\"visible\":true,\"outline\":\"solid 2px\",\"focusVisible\":true}, revealed=true"
+    },
+    {
+      "rowId": "S01-skip/deck-activate",
+      "findingId": "PW-INSP-20261207-O03",
+      "closedIssue": "Irvantri-Standards/standards-pageworks#230",
+      "fixPr": "Irvantri-Standards/standards-pageworks#268",
+      "fixMergeCommit": "580a7c2212efcdde741087fb05bf44b80f14ded9",
+      "fixAuthorPlatform": "Claude (Code / Web)",
+      "pilot1Outcome": "Fail",
+      "rerunOutcome": "Pass",
+      "expected": "Enter on the skip link sends keyboard focus to the main content region.",
+      "actual": "afterEnter={\"tag\":\"MAIN\",\"id\":\"writing-surface\",\"insideMain\":true,\"hash\":\"#deck/pilot1-roundtrip-deck\"}"
+    },
+    {
+      "rowId": "S07-primitives/deck-status-select",
+      "findingId": "PW-INSP-20261207-S07",
+      "closedIssue": "Irvantri-Standards/standards-pageworks#248",
+      "fixPr": "Irvantri-Standards/standards-pageworks#270",
+      "fixMergeCommit": "f3f1b877d763d76238dfb392f5c41d142e52787e",
+      "fixAuthorPlatform": "Claude (Code / Web)",
+      "pilot1Outcome": "Fail",
+      "rerunOutcome": "Pass",
+      "expected": "Open, ArrowDown, Enter: the list closes and the trigger text changes to the committed option",
+      "actual": "wide(1440x900): open=true, select=1/1 (Draft->In Review), escape=true; compact(390x844): open=true, select=5/5 (Draft->In Review), escape=true"
+    },
+    {
+      "rowId": "X01-rule/signoff-engine",
+      "findingId": "PW-INSP-20261207-X01-SIGNOFF",
+      "closedIssue": "Irvantri-Standards/standards-pageworks#255",
+      "fixPr": "Irvantri-Standards/standards-pageworks#266",
+      "fixMergeCommit": "eedb66558242569ee5ec309949369d21d7de4b85",
+      "fixAuthorPlatform": "Claude (Code / Web)",
+      "pilot1Outcome": "Fail",
+      "rerunOutcome": "Pass",
+      "expected": "Violating input adds the matching clause (E05 §5.5.7) and message at the affected section; paired control omits that issue",
+      "actual": "2 triggers matched: [[\"ch3:E05 §5.5.7|Sign-off block entry must specify both Name and Role.\"],[\"ch3:E05 §5.5.7|Sign-off block entry must specify both Name and Role.\"]]; controlClean=true"
+    },
+    {
+      "rowId": "X01-rule/signoff-panel",
+      "findingId": "PW-INSP-20261207-X01-SIGNOFF",
+      "closedIssue": "Irvantri-Standards/standards-pageworks#255",
+      "fixPr": "Irvantri-Standards/standards-pageworks#266",
+      "fixMergeCommit": "eedb66558242569ee5ec309949369d21d7de4b85",
+      "fixAuthorPlatform": "Claude (Code / Web)",
+      "pilot1Outcome": "Fail",
+      "rerunOutcome": "Pass",
+      "expected": "The live Preflight panel names the affected section with the matching clause (E05 §5.5.7) and message; paired control omits it",
+      "actual": "2 triggers panelHasMessage=[true,true], panelHasPinnedClause=[true,true]; controlClean=true"
+    },
+    {
+      "rowId": "X01-rule/table-source-engine",
+      "findingId": "PW-INSP-20261207-X01-TABLE",
+      "closedIssue": "Irvantri-Standards/standards-pageworks#275",
+      "fixPr": "Irvantri-Standards/standards-pageworks#280",
+      "fixMergeCommit": "5c9a992744aff24a729bce91dbc1e7189177a323",
+      "fixAuthorPlatform": "Claude (Code / Web)",
+      "pilot1Outcome": "Fail",
+      "rerunOutcome": "Pass",
+      "expected": "Violating input adds matching clause (E05 §5.4.6) and message; paired control omits that issue",
+      "actual": "matchingTriggerLines=[\"ch1:E05 §5.4.6|Table 1 is missing a Source: line underneath.\"]; controlClean=true"
+    },
+    {
+      "rowId": "X01-rule/table-empty-cell-engine",
+      "findingId": "PW-INSP-20261207-X01-TABLE",
+      "closedIssue": "Irvantri-Standards/standards-pageworks#275",
+      "fixPr": "Irvantri-Standards/standards-pageworks#280",
+      "fixMergeCommit": "5c9a992744aff24a729bce91dbc1e7189177a323",
+      "fixAuthorPlatform": "Claude (Code / Web)",
+      "pilot1Outcome": "Fail",
+      "rerunOutcome": "Pass",
+      "expected": "Violating input adds matching clause (E05 §5.4.5) and message; paired control omits that issue",
+      "actual": "matchingTriggerLines=[\"ch1:E05 §5.4.5|Table 1 row 1, column 2 is blank (use \\\"—\\\" if not applicable).\"]; controlClean=true"
+    }
+  ]
+}
