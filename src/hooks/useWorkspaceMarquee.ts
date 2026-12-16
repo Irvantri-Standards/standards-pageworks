@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   applyMarqueeSelection,
+  areSelectionsEqual,
   clearSelection,
   ExplorerSelectionState,
   getMarqueeMode,
@@ -78,6 +79,13 @@ export function useWorkspaceMarquee({
       });
 
       let isDraggingMarquee = false;
+      let rafId: number | null = null;
+      let pendingCoords: { x: number; y: number } | null = null;
+      let lastSelection: ExplorerSelectionState = {
+        selectedIds: baseIds,
+        anchorId: baseAnchorId,
+      };
+      let previewOpened = false;
 
       const updateMarquee = (clientX: number, clientY: number) => {
         const surfaceRect = surfaceEl.getBoundingClientRect();
@@ -114,11 +122,18 @@ export function useWorkspaceMarquee({
         }
 
         const nextIds = applyMarqueeSelection(baseIds, hitIds, mode);
-        onSelectionChange({
+        const nextSelection: ExplorerSelectionState = {
           selectedIds: nextIds,
           anchorId: hitIds[0] ?? baseAnchorId,
-        });
-        if (nextIds.size > 0) onPreviewOpenChange(true);
+        };
+        if (!areSelectionsEqual(lastSelection, nextSelection)) {
+          lastSelection = nextSelection;
+          onSelectionChange(nextSelection);
+        }
+        if (nextIds.size > 0 && !previewOpened) {
+          previewOpened = true;
+          onPreviewOpenChange(true);
+        }
       };
 
       const onMove = (ev: MouseEvent) => {
@@ -130,11 +145,26 @@ export function useWorkspaceMarquee({
         }
         if (isDraggingMarquee) {
           ev.preventDefault();
-          updateMarquee(ev.clientX, ev.clientY);
+          pendingCoords = { x: ev.clientX, y: ev.clientY };
+          if (rafId === null) {
+            rafId = window.requestAnimationFrame(() => {
+              rafId = null;
+              if (pendingCoords) {
+                const { x, y } = pendingCoords;
+                pendingCoords = null;
+                updateMarquee(x, y);
+              }
+            });
+          }
         }
       };
 
       const cleanupListeners = () => {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        pendingCoords = null;
         window.removeEventListener('mousemove', onMove);
         window.removeEventListener('mouseup', onUp);
         document.body.style.userSelect = '';
@@ -142,9 +172,13 @@ export function useWorkspaceMarquee({
       };
 
       const onUp = () => {
+        const finalCoords = isDraggingMarquee ? pendingCoords : null;
         cleanupListeners();
 
         if (isDraggingMarquee) {
+          if (finalCoords) {
+            updateMarquee(finalCoords.x, finalCoords.y);
+          }
           setMarqueeBox(null);
           marqueeJustFinishedRef.current = true;
           if (resetTimerRef.current !== null) {

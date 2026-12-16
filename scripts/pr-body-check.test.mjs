@@ -25,8 +25,15 @@ const GOOD = `Platform: Claude (Code / Web)
 test('reads canonical names from the real AGENTS.md', () => {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
   const names = canonicalPlatforms(readFileSync(join(root, 'AGENTS.md'), 'utf8'));
-  for (const n of ['Claude (Code / Web)', 'Codex', 'ChatGPT (Codex / Work / Web)']) assert.ok(names.includes(n), n);
+  for (const n of ['Claude (Code / Web)', 'Codex', 'ChatGPT (Codex / Work / Web)', 'Gemini (CLI / Code Assist)']) {
+    assert.ok(names.includes(n), n);
+  }
   assert.ok(!names.includes('Platform'));
+  for (const enforceSurfaces of [false, true]) {
+    for (const v of ['Gemini (CLI / Code Assist)', 'Gemini (CLI / Code Assist) (Stitch coding agent)']) {
+      assert.deepEqual(checkBody(GOOD.replace('Claude (Code / Web)', v), names, true, enforceSurfaces), [], v);
+    }
+  }
 });
 
 test('good body passes, including bullet form and parenthetical context', () => {

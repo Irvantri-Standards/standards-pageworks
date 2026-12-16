@@ -4,7 +4,7 @@ import { handleMenuTriggerKeyDown } from '../hooks/useMenuFocus';
 import { MenuInitialFocus } from '../utils/menuFocus';
 import { formatFolioFormatLabel, getUntitledFolioTitle } from '../utils/nomenclature';
 import { formatTimestamp } from '../utils/storage';
-import { getWorkspaceItemSummary } from '../utils/workspace';
+import { getWorkspaceItemSummary, WorkspaceItemSummary } from '../utils/workspace';
 import { SelectionModifiers } from '../utils/workspaceSelection';
 import { EllipsisVerticalIcon } from './Icons';
 import { StatusBadge } from './StatusBadge';
@@ -19,6 +19,7 @@ export interface WorkspaceMarqueeBox {
 interface WorkspaceLibraryTableProps {
   totalItemsCount: number;
   filtered: { item: WorkspaceItem; idx: number }[];
+  summaryById?: Map<string, WorkspaceItemSummary>;
   workspaceAssets?: FigureAssetMap;
   selectedIds: Set<string>;
   selectedItems: WorkspaceItem[];
@@ -53,9 +54,10 @@ interface WorkspaceLibraryTableProps {
 const FOCUS_RING =
   'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
 
-export function WorkspaceLibraryTable({
+export const WorkspaceLibraryTable = React.memo(function WorkspaceLibraryTable({
   totalItemsCount,
   filtered,
+  summaryById,
   workspaceAssets,
   selectedIds,
   selectedItems,
@@ -234,7 +236,8 @@ export function WorkspaceLibraryTable({
             <tbody className="divide-y divide-border-subtle dark:divide-dark-surface-muted text-body-md">
               {filtered.map(({ item }, rowIdx) => {
                 const isSelected = selectedIds.has(item.id);
-                const itemSummary = getWorkspaceItemSummary(item, workspaceAssets);
+                const itemSummary =
+                  summaryById?.get(item.id) ?? getWorkspaceItemSummary(item, workspaceAssets);
 
                 return (
                   <tr
@@ -445,4 +448,4 @@ export function WorkspaceLibraryTable({
       )}
     </>
   );
-}
+});

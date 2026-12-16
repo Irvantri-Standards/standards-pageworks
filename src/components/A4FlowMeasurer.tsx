@@ -10,18 +10,23 @@ import {
 } from '../types/pageworks';
 import { buildCrossReferenceIndex, CrossReferenceIndex } from '../utils/crossReferences';
 import { getPageRole, MAIN_BODY_HEIGHT_MM, MAIN_BODY_WIDTH_MM } from '../utils/documentFrame';
-import { FLOW_TOLERANCE_MM, FlowUnit, layoutFlow } from '../utils/flowLayout';
 import {
-  computeFootnoteFooterHeightMm,
-  extractFootnoteDefinitions,
-  footnoteIdsReferencedOn,
-} from '../utils/footnotes';
+  computeCoverFingerprint,
+  computeFootnoteDefsFingerprint,
+  computeSheetFingerprint,
+} from '../utils/flowCache';
+import {
+  findParagraphSplit,
+  FLOW_TOLERANCE_MM,
+  FlowUnit,
+  layoutFlowWithFootnotes,
+  ParagraphSplitResult,
+} from '../utils/flowLayout';
+import { extractFootnoteDefinitions } from '../utils/footnotes';
 import {
   DocumentFlow,
   expandSectionsToA4Pages,
-  ProsePageSlice,
   SliceFlow,
-  splitProseSliceAtBreaks,
 } from '../utils/markdownTable';
 import { mapRenderedOffsetToSourceOffset } from '../utils/paragraphSplit';
 import { A4SheetContent } from './A4SheetContent';
@@ -45,6 +50,9 @@ interface A4FlowMeasurerProps {
   onCoverFit?: (fit: CoverFit) => void;
 }
 
+const EMPTY_SLICE_FLOW: SliceFlow = { breaks: [], overflowPages: [] };
+const EMPTY_HEIGHT_MAP: ReadonlyMap<string, number> = new Map();
+
 function textNodesOf(root: Node): Text[] {
   const out: Text[] = [];
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -65,32 +73,45 @@ function offsetToNodePosition(textNodes: Text[], flatOffset: number): { node: Te
 }
 
 /**
- * Finds where each rendered line of a paragraph begins by binary-searching word
- * boundaries against `Range.getClientRects()` (one rect per visual line, for the plain
- * inline content a paragraph holds). Returns each line's height (mm) and, for every
- * line after the first, the offset into the paragraph's rendered text (`el.textContent`)
- * where it begins — `mapRenderedOffsetToSourceOffset` turns that into a place to split
- * the paragraph's own Markdown source (issue #183). Returns null for a single line, or
- * for a paragraph with no internal word boundary to split at.
+ * Creates a lazy paragraph-split resolver for a plain paragraph element.
+ * Only called by `layoutFlow()` when the paragraph actually overflows the current page:
+ *  - calls `fullRange.getClientRects()` once (memoized across footnote retry passes);
+ *  - returns `null` immediately when `lineRects.length < 4` (`findParagraphSplit` requires >= 4 lines);
+ *  - runs `findParagraphSplit()` on `heightsMm` first, then executes a single `O(log W)`
+ *    binary search for the one required `headCount` word boundary instead of all `L - 1` breaks.
  */
-function measureParagraphLines(el: HTMLElement, mmPerPx: number): { heightsMm: number[]; renderedOffsets: number[] } | null {
-  const text = el.textContent || '';
-  const textNodes = textNodesOf(el);
-  if (!textNodes.length || !text.trim()) return null;
+function createParagraphSplitResolver(
+  el: HTMLElement,
+  raw: string,
+  mmPerPx: number,
+  xrefIndex?: CrossReferenceIndex
+): (availableMm: number) => ParagraphSplitResult | null {
+  let initialized = false;
+  let textNodes: Text[] = [];
+  let heightsMm: number[] | null = null;
+  let candidates: number[] = [];
+  const offsetByHeadCount = new Map<number, number>();
 
-  const fullRange = document.createRange();
-  fullRange.selectNodeContents(el);
-  const lineRects = Array.from(fullRange.getClientRects());
-  if (lineRects.length < 2) return null; // a single rendered line: nothing to split.
+  const init = () => {
+    if (initialized) return;
+    initialized = true;
+    const text = el.textContent || '';
+    textNodes = textNodesOf(el);
+    if (!textNodes.length || !text.trim()) return;
 
-  const heightsMm = lineRects.map((r) => (r.bottom - r.top) * mmPerPx);
+    const fullRange = document.createRange();
+    fullRange.selectNodeContents(el);
+    const lineRects = Array.from(fullRange.getClientRects());
+    if (lineRects.length < 4) return; // fewer than 4 lines can never satisfy orphans/widows: 2.
 
-  // Candidate split offsets: right after each run of whitespace (word boundaries).
-  const candidates: number[] = [];
-  const wsRe = /\s+/g;
-  let m: RegExpExecArray | null;
-  while ((m = wsRe.exec(text)) !== null) candidates.push(m.index + m[0].length);
-  if (!candidates.length) return null; // one unbreakable run of text.
+    // Candidate split offsets: right after each run of whitespace (word boundaries).
+    const wsRe = /\s+/g;
+    let m: RegExpExecArray | null;
+    while ((m = wsRe.exec(text)) !== null) candidates.push(m.index + m[0].length);
+    if (!candidates.length) return; // one unbreakable run of text.
+
+    heightsMm = lineRects.map((r) => (r.bottom - r.top) * mmPerPx);
+  };
 
   const rectCountAt = (offset: number): number => {
     const pos = offsetToNodePosition(textNodes, offset);
@@ -101,29 +122,47 @@ function measureParagraphLines(el: HTMLElement, mmPerPx: number): { heightsMm: n
     return r.getClientRects().length;
   };
 
-  const renderedOffsets: number[] = [];
-  for (let i = 0; i < lineRects.length - 1; i += 1) {
-    // Smallest candidate whose range already touches line `i + 1` (0-based): the start
+  const findRenderedOffsetForHeadCount = (headCount: number): number => {
+    const cached = offsetByHeadCount.get(headCount);
+    if (cached !== undefined) return cached;
+    // Smallest candidate whose range already touches line `headCount` (0-based): the start
     // of that line's own content.
     let lo = 0;
     let hi = candidates.length - 1;
     let found = candidates[candidates.length - 1];
     while (lo <= hi) {
       const mid = (lo + hi) >> 1;
-      if (rectCountAt(candidates[mid]) > i + 1) {
+      if (rectCountAt(candidates[mid]) > headCount) {
         found = candidates[mid];
         hi = mid - 1;
       } else {
         lo = mid + 1;
       }
     }
-    renderedOffsets.push(found);
-  }
-  return { heightsMm, renderedOffsets };
+    offsetByHeadCount.set(headCount, found);
+    return found;
+  };
+
+  return (availableMm: number): ParagraphSplitResult | null => {
+    if (availableMm <= 0) return null;
+    init();
+    if (!heightsMm) return null;
+    const split = findParagraphSplit(heightsMm, availableMm);
+    if (!split) return null;
+    const renderedOffset = findRenderedOffsetForHeadCount(split.headCount);
+    return {
+      sourceOffset: mapRenderedOffsetToSourceOffset(raw, renderedOffset, xrefIndex),
+      headHeightMm: split.headHeightMm,
+    };
+  };
 }
 
-function collectFlowUnits(body: HTMLElement, mmPerPx: number, xrefIndex?: CrossReferenceIndex): FlowUnit[] {
-  const origin = body.getBoundingClientRect().top;
+function collectFlowUnits(
+  body: HTMLElement,
+  origin: number,
+  mmPerPx: number,
+  xrefIndex?: CrossReferenceIndex
+): FlowUnit[] {
   const mm = (px: number) => (px - origin) * mmPerPx;
   const lineOf = (el: Element) => Number((el as HTMLElement).dataset.pwLine);
   const units: FlowUnit[] = [];
@@ -164,20 +203,16 @@ function collectFlowUnits(body: HTMLElement, mmPerPx: number, xrefIndex?: CrossR
       continue;
     }
     if (unit === 'para') {
-      const measured = measureParagraphLines(el, mmPerPx);
-      if (measured) {
-        const raw = el.dataset.pwRaw ?? '';
-        units.push({
-          line: lineOf(el),
-          top: mm(el.getBoundingClientRect().top),
-          bottom: mm(el.getBoundingClientRect().bottom),
-          lineHeights: measured.heightsMm,
-          breakOffsets: measured.renderedOffsets.map((offset) => mapRenderedOffsetToSourceOffset(raw, offset, xrefIndex)),
-          endLine: Number(el.dataset.pwLineEnd),
-        });
-        continue;
-      }
-      add(el);
+      const r = el.getBoundingClientRect();
+      const raw = el.dataset.pwRaw ?? '';
+      const endLine = Number(el.dataset.pwLineEnd);
+      units.push({
+        line: lineOf(el),
+        top: mm(r.top),
+        bottom: mm(r.bottom),
+        endLine,
+        resolveParagraphSplit: createParagraphSplitResolver(el, raw, mmPerPx, xrefIndex),
+      });
       continue;
     }
     add(el, unit === 'keep' ? { keepWithNext: true } : {});
@@ -207,52 +242,19 @@ function measureFootnoteHeights(root: HTMLElement): { heightById: Map<string, nu
   return { heightById, ruleOverheadMm };
 }
 
-/** Bounds the footnote-reservation iteration (issue #184): footnote height depends on
- * which page a reference lands on, which depends on the reservation. Real documents
- * converge in one or two passes (footnote text is normally much shorter than the body
- * content around it); this caps the rare pathological case rather than looping forever. */
-const MAX_FOOTNOTE_PASSES = 4;
-
-function reserveMmEqual(a: readonly number[], b: readonly number[]): boolean {
-  return a.length === b.length && a.every((v, idx) => Math.abs(v - b[idx]) < 0.01);
-}
-
-/**
- * Lays out one prose slice's units, reserving page-foot footnote footer height so a
- * footnote at the bottom of a nearly-full page is never clipped (issue #184). Each pass
- * re-derives, from the previous pass's own breaks, which footnote ids land on which
- * page (`splitProseSliceAtBreaks` + `footnoteIdsReferencedOn`) and the mm that page's
- * footer then needs; it stops once a pass asks for the same reservation as the last.
- */
-function layoutFlowWithFootnotes(
-  units: FlowUnit[],
-  slice: Extract<ProsePageSlice, { kind: 'prose' }> | undefined,
-  footnoteDefsById: ReadonlyMap<string, string>,
-  footnoteHeightById: ReadonlyMap<string, number>,
-  footnoteRuleOverheadMm: number
-) {
-  let result = layoutFlow(units, MAIN_BODY_HEIGHT_MM);
-  if (!slice || footnoteDefsById.size === 0) return result;
-
-  let reserve: number[] = [];
-  for (let pass = 0; pass < MAX_FOOTNOTE_PASSES; pass += 1) {
-    const parts = splitProseSliceAtBreaks(slice, result.breaks);
-    const nextReserve = parts.map((part) =>
-      computeFootnoteFooterHeightMm(
-        footnoteIdsReferencedOn(part.markdown, footnoteDefsById),
-        footnoteHeightById,
-        footnoteRuleOverheadMm
-      )
-    );
-    if (reserveMmEqual(reserve, nextReserve)) break;
-    reserve = nextReserve;
-    result = layoutFlow(units, MAIN_BODY_HEIGHT_MM, reserve);
-  }
-  return result;
-}
-
 function serializeFlow(flow: DocumentFlow): string {
   return JSON.stringify([...flow.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+}
+
+interface CachedSheetEntry {
+  fingerprint: string;
+  result: SliceFlow;
+}
+
+interface CachedFootnoteHeights {
+  fingerprint: string;
+  heightById: ReadonlyMap<string, number>;
+  ruleOverheadMm: number;
 }
 
 export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
@@ -286,42 +288,224 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
     [measured]
   );
 
-  useEffect(() => {
+  // Per-sheet dirty cache and persistent observer/font state so editing one section
+  // skips DOM measurement for all clean sheets.
+  const sheetCacheRef = useRef<Map<string, CachedSheetEntry>>(new Map());
+  const dirtyKeysRef = useRef<Set<string>>(new Set());
+  const footnoteCacheRef = useRef<CachedFootnoteHeights | null>(null);
+  const coverCacheRef = useRef<string>('');
+  const fontGenerationRef = useRef<number>(0);
+  const lastGlobalWidthRef = useRef<number>(0);
+  const frameRef = useRef<number>(0);
+  const roRef = useRef<ResizeObserver | null>(null);
+  const observedBodiesRef = useRef<Set<Element>>(new Set());
+  const observedSizesRef = useRef<WeakMap<Element, { w: number; h: number }>>(new WeakMap());
+
+  const latestRef = useRef({
+    sections,
+    basePages,
+    measured,
+    coverSec,
+    cover,
+    distributionRows,
+    revisionRows,
+    xrefIndex,
+    footnoteDefsById,
+    sliceByFlowKey,
+    assets,
+    onFlow,
+    onCoverFit,
+  });
+  latestRef.current = {
+    sections,
+    basePages,
+    measured,
+    coverSec,
+    cover,
+    distributionRows,
+    revisionRows,
+    xrefIndex,
+    footnoteDefsById,
+    sliceByFlowKey,
+    assets,
+    onFlow,
+    onCoverFit,
+  };
+
+  const measureRef = useRef<() => void>(() => {});
+  measureRef.current = () => {
     const root = rootRef.current;
     if (!root) return;
-    let frame = 0;
 
-    const measure = () => {
-      const flow = new Map<string, SliceFlow>();
-      const { heightById: footnoteHeightById, ruleOverheadMm: footnoteRuleOverheadMm } =
-        measureFootnoteHeights(root);
+    const {
+      sections: curSections,
+      basePages: curBasePages,
+      measured: curMeasured,
+      coverSec: curCoverSec,
+      cover: curCover,
+      distributionRows: curDistributionRows,
+      revisionRows: curRevisionRows,
+      xrefIndex: curXrefIndex,
+      footnoteDefsById: curFootnoteDefsById,
+      sliceByFlowKey: curSliceByFlowKey,
+      assets: curAssets,
+      onFlow: curOnFlow,
+      onCoverFit: curOnCoverFit,
+    } = latestRef.current;
+
+    const fontGeneration = fontGenerationRef.current;
+    const sheetCache = sheetCacheRef.current;
+    const dirtyKeys = dirtyKeysRef.current;
+
+    // 1. Footnote heights (cached unless footnote definitions, xrefs inside them, font, or width changed).
+    let footnoteHeightById: ReadonlyMap<string, number> = EMPTY_HEIGHT_MAP;
+    let footnoteRuleOverheadMm = 0;
+    if (curFootnoteDefsById.size > 0) {
+      const fnFp = computeFootnoteDefsFingerprint(
+        curFootnoteDefsById,
+        curXrefIndex,
+        fontGeneration,
+        lastGlobalWidthRef.current
+      );
+      if (footnoteCacheRef.current && footnoteCacheRef.current.fingerprint === fnFp) {
+        footnoteHeightById = footnoteCacheRef.current.heightById;
+        footnoteRuleOverheadMm = footnoteCacheRef.current.ruleOverheadMm;
+      } else {
+        const measuredFn = measureFootnoteHeights(root);
+        footnoteHeightById = measuredFn.heightById;
+        footnoteRuleOverheadMm = measuredFn.ruleOverheadMm;
+        footnoteCacheRef.current = {
+          fingerprint: fnFp,
+          heightById: footnoteHeightById,
+          ruleOverheadMm: footnoteRuleOverheadMm,
+        };
+      }
+    } else {
+      footnoteCacheRef.current = null;
+    }
+
+    // 2. Prune removed sheets from cache.
+    const activeKeys = new Set<string>(curMeasured.map((p) => p.flowKey));
+    for (const cachedKey of Array.from(sheetCache.keys())) {
+      if (!activeKeys.has(cachedKey)) sheetCache.delete(cachedKey);
+    }
+    for (const dirtyKey of Array.from(dirtyKeys)) {
+      if (!activeKeys.has(dirtyKey)) dirtyKeys.delete(dirtyKey);
+    }
+
+    // 3. Compute fingerprints and identify dirty sheets.
+    const computeFingerprints = (widthPx: number) => {
+      const map = new Map<string, string>();
+      for (const page of curMeasured) {
+        map.set(
+          page.flowKey,
+          computeSheetFingerprint({
+            page,
+            sections: curSections,
+            basePages: curBasePages,
+            distributionRows: curDistributionRows,
+            revisionRows: curRevisionRows,
+            xrefIndex: curXrefIndex,
+            footnoteDefsById: curFootnoteDefsById,
+            footnoteHeightById,
+            footnoteRuleOverheadMm,
+            assets: curAssets,
+            fontGeneration,
+            globalWidthPx: widthPx,
+          })
+        );
+      }
+      return map;
+    };
+
+    let fingerprints = computeFingerprints(lastGlobalWidthRef.current);
+    const keysToMeasure: string[] = [];
+    for (const page of curMeasured) {
+      const key = page.flowKey;
+      const fp = fingerprints.get(key)!;
+      const cached = sheetCache.get(key);
+      if (dirtyKeys.has(key) || !cached || cached.fingerprint !== fp) {
+        keysToMeasure.push(key);
+      }
+    }
+
+    // 4. Measure only dirty sheets.
+    if (keysToMeasure.length > 0) {
+      const sheetByKey = new Map<string, HTMLElement>();
       root.querySelectorAll<HTMLElement>('[data-flow-key]').forEach((sheet) => {
-        const body = sheet.querySelector<HTMLElement>('.pw-doc-body');
-        if (!body) return;
+        const k = sheet.dataset.flowKey;
+        if (k) sheetByKey.set(k, sheet);
+      });
+
+      let widthInvalidatedAll = false;
+      for (const key of keysToMeasure) {
+        const sheet = sheetByKey.get(key);
+        const body = sheet?.querySelector<HTMLElement>('.pw-doc-body');
+        if (!sheet || !body) continue;
         const rect = body.getBoundingClientRect();
-        if (rect.width === 0) return;
+        if (rect.width === 0) continue;
+
+        if (lastGlobalWidthRef.current === 0) {
+          lastGlobalWidthRef.current = rect.width;
+          fingerprints = computeFingerprints(rect.width);
+        } else if (Math.abs(rect.width - lastGlobalWidthRef.current) > 0.5) {
+          lastGlobalWidthRef.current = rect.width;
+          sheetCache.clear();
+          footnoteCacheRef.current = null;
+          coverCacheRef.current = '';
+          widthInvalidatedAll = true;
+          break;
+        }
+
         // Correct for any transform on an ancestor: the column is 170 mm wide by definition.
         const mmPerPx = MAIN_BODY_WIDTH_MM / rect.width;
-        const key = sheet.dataset.flowKey!;
+        let result: SliceFlow;
         if (sheet.dataset.flowKind !== 'prose') {
-          if (rect.height * mmPerPx > MAIN_BODY_HEIGHT_MM + FLOW_TOLERANCE_MM) {
-            flow.set(key, { breaks: [], overflowPages: [0] });
-          }
-          return;
+          result =
+            rect.height * mmPerPx > MAIN_BODY_HEIGHT_MM + FLOW_TOLERANCE_MM
+              ? { breaks: [], overflowPages: [0] }
+              : EMPTY_SLICE_FLOW;
+        } else {
+          const units = collectFlowUnits(body, rect.top, mmPerPx, curXrefIndex);
+          const slice = curSliceByFlowKey.get(key);
+          result = layoutFlowWithFootnotes(
+            units,
+            slice?.kind === 'prose' ? slice : undefined,
+            curFootnoteDefsById,
+            footnoteHeightById,
+            footnoteRuleOverheadMm
+          );
         }
-        const units = collectFlowUnits(body, mmPerPx, xrefIndex);
-        const slice = sliceByFlowKey.get(key);
-        const result = layoutFlowWithFootnotes(
-          units,
-          slice?.kind === 'prose' ? slice : undefined,
-          footnoteDefsById,
-          footnoteHeightById,
-          footnoteRuleOverheadMm
-        );
-        if (result.breaks.length || result.overflowPages.length) flow.set(key, result);
-      });
-      const coverPage = root.querySelector<HTMLElement>('[data-cover-measure]');
-      if (coverPage && onCoverFit) {
+        sheetCache.set(key, { fingerprint: fingerprints.get(key)!, result });
+        dirtyKeys.delete(key);
+      }
+
+      if (widthInvalidatedAll) {
+        measureRef.current();
+        return;
+      }
+    }
+
+    // 5. Assemble DocumentFlow from cached + freshly measured results.
+    const flow = new Map<string, SliceFlow>();
+    for (const page of curMeasured) {
+      const entry = sheetCache.get(page.flowKey);
+      if (entry && (entry.result.breaks.length || entry.result.overflowPages.length)) {
+        flow.set(page.flowKey, entry.result);
+      }
+    }
+
+    // 6. Cover fit check (cached unless cover inputs, font, or width changed).
+    const coverPage = root.querySelector<HTMLElement>('[data-cover-measure]');
+    if (coverPage && curCoverSec && curOnCoverFit) {
+      const coverFp = computeCoverFingerprint(
+        curCoverSec.id,
+        curCover,
+        fontGeneration,
+        lastGlobalWidthRef.current
+      );
+      if (coverCacheRef.current !== coverFp) {
+        coverCacheRef.current = coverFp;
         const titles = coverPage.querySelector<HTMLElement>('.pw-doc-titles');
         const panel = coverPage.querySelector<HTMLElement>('.pw-doc-panel');
         const fit: CoverFit = {
@@ -335,33 +519,109 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
         const key = JSON.stringify(fit);
         if (key !== lastCoverFit.current) {
           lastCoverFit.current = key;
-          onCoverFit(fit);
+          curOnCoverFit(fit);
         }
       }
-      const serialized = serializeFlow(flow);
-      if (serialized !== lastSent.current) {
-        lastSent.current = serialized;
-        onFlow(flow);
-      }
+    }
+
+    const serialized = serializeFlow(flow);
+    if (serialized !== lastSent.current) {
+      lastSent.current = serialized;
+      curOnFlow(flow);
+    }
+  };
+
+  const scheduleRef = useRef<() => void>(() => {});
+  scheduleRef.current = () => {
+    cancelAnimationFrame(frameRef.current);
+    frameRef.current = requestAnimationFrame(() => measureRef.current());
+  };
+
+  // Mount-only ResizeObserver + font-load invalidation so edits never churn observers
+  // or trigger duplicate `fonts.ready` passes.
+  useEffect(() => {
+    let active = true;
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver((entries) => {
+            if (!active) return;
+            let shouldSchedule = false;
+            let widthChanged = false;
+            for (const entry of entries) {
+              const el = entry.target;
+              const w = entry.contentRect.width;
+              const h = entry.contentRect.height;
+              const prev = observedSizesRef.current.get(el);
+              observedSizesRef.current.set(el, { w, h });
+              if (!prev) continue; // initial observation callback
+              if (Math.abs(w - prev.w) > 0.5) {
+                widthChanged = true;
+                shouldSchedule = true;
+              } else if (Math.abs(h - prev.h) > 0.5) {
+                const sheet = (el as HTMLElement).closest<HTMLElement>('[data-flow-key]');
+                if (sheet?.dataset.flowKey) {
+                  dirtyKeysRef.current.add(sheet.dataset.flowKey);
+                  shouldSchedule = true;
+                }
+              }
+            }
+            if (widthChanged) {
+              sheetCacheRef.current.clear();
+              footnoteCacheRef.current = null;
+              coverCacheRef.current = '';
+              lastGlobalWidthRef.current = 0;
+            }
+            if (shouldSchedule) {
+              scheduleRef.current();
+            }
+          })
+        : null;
+    roRef.current = ro;
+
+    const invalidateAllForFonts = () => {
+      if (!active) return;
+      fontGenerationRef.current += 1;
+      sheetCacheRef.current.clear();
+      footnoteCacheRef.current = null;
+      coverCacheRef.current = '';
+      scheduleRef.current();
     };
 
-    const schedule = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    };
-
-    schedule();
-    // Images and late web fonts change block heights after the first layout.
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
-    root.querySelectorAll('.pw-doc-body').forEach((el) => ro?.observe(el));
     const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
-    fonts?.ready.then(schedule).catch(() => undefined);
-    fonts?.addEventListener?.('loadingdone', schedule);
+    fonts?.ready.then(invalidateAllForFonts).catch(() => undefined);
+    fonts?.addEventListener?.('loadingdone', invalidateAllForFonts);
+
     return () => {
-      cancelAnimationFrame(frame);
+      active = false;
+      cancelAnimationFrame(frameRef.current);
       ro?.disconnect();
-      fonts?.removeEventListener?.('loadingdone', schedule);
+      roRef.current = null;
+      observedBodiesRef.current.clear();
+      fonts?.removeEventListener?.('loadingdone', invalidateAllForFonts);
     };
+  }, []);
+
+  // Sync ResizeObserver targets incrementally and schedule a measurement pass.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const ro = roRef.current;
+    if (ro) {
+      const currentBodies = new Set<Element>(root.querySelectorAll('.pw-doc-body'));
+      for (const el of Array.from(observedBodiesRef.current)) {
+        if (!currentBodies.has(el)) {
+          ro.unobserve(el);
+          observedBodiesRef.current.delete(el);
+        }
+      }
+      for (const el of currentBodies) {
+        if (!observedBodiesRef.current.has(el)) {
+          ro.observe(el);
+          observedBodiesRef.current.add(el);
+        }
+      }
+    }
+    scheduleRef.current();
   }, [
     measured,
     coverSec,
@@ -373,8 +633,6 @@ export function A4FlowMeasurer(props: A4FlowMeasurerProps) {
     revisionRows,
     backpageSettings,
     assets,
-    onFlow,
-    onCoverFit,
   ]);
 
   if (typeof document === 'undefined') return null;
