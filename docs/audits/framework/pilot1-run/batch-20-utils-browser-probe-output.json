@@ -1,0 +1,49 @@
+{
+  "probe": "probe-utils-browser.mjs",
+  "nodeVersion": "v22.24.0",
+  "platform": "win32-x64",
+  "browserEngine": "chromium",
+  "browserVersion": "159.0.8154.58",
+  "chromeExecutable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "executedAt": "2026-12-16T13:03:35.936Z",
+  "pageErrors": [],
+  "urlStats": {
+    "createdCount": 3,
+    "revokedCount": 3,
+    "allCreatedRevoked": true
+  },
+  "checks": {
+    "INV:src/utils/workspaceImport.ts/html": {
+      "itemCount": 1,
+      "mode": "Formal Document",
+      "title": "Synthetic HTML folio",
+      "hasHeadingOrBody": true,
+      "errors": [],
+      "pass": true
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadblobfile": {
+      "suggestedFilename": "synthetic-blob.txt",
+      "bytes": 32,
+      "contentMatches": true,
+      "allCreatedUrlsRevoked": true,
+      "pass": true
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadjsonfile": {
+      "suggestedFilename": "synthetic-workspace-backup.json",
+      "bytes": 7694,
+      "parsedRoundTripEqual": true,
+      "pass": true
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadtextfile": {
+      "suggestedFilename": "synthetic-utf8.md",
+      "bytes": 69,
+      "utf8ContentMatches": true,
+      "pass": true
+    }
+  },
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+  }
+}

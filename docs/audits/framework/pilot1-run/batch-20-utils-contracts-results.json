@@ -1,0 +1,278 @@
+{
+  "probe": "probe-utils-contracts.mjs (40 Node rows) + probe-utils-browser.mjs (4 Chromium rows) (Antigravity, ADR 0041)",
+  "executedBy": "Antigravity",
+  "probeOutputSha256": {
+    "contracts": "cd7dcdd396a31e8bae6e906e4538ba83e548db21aec944123a6d24f9b6e13051",
+    "browser": "77a3b1a2e6fcb315912a934f2e39ec798dbe27b0b80446e8f95894a53272bb28"
+  },
+  "rows": {
+    "INV:src/utils/storage.ts/doc-identity": {
+      "outcome": "Pass",
+      "expected": "Only matching docId changes when another Document shares its code.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"count\": 2, \"targetTitle\": \"Synthetic Pilot 1 identity retention edit.\", \"siblingTitle\": \"Pilot 1 round-trip Document sibling\", \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/deck-identity": {
+      "outcome": "Pass",
+      "expected": "Only matching docId changes when another Deck shares its code.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"count\": 2, \"targetTitle\": \"Synthetic Pilot 1 identity retention edit.\", \"siblingTitle\": \"Pilot 1 round-trip Deck sibling\", \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/prune": {
+      "outcome": "Pass",
+      "expected": "Deleting an active Document removes its stale active draft.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"hadDraftBefore\": true, \"hasDraftAfter\": false, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/corrupt": {
+      "outcome": "Pass",
+      "expected": "Broken synthetic JSON is preserved at the corruption backup key and an alert is reported.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"loadedCount\": 0, \"backupPreserved\": true, \"alertCount\": 1, \"alertMessage\": \"Saved workspace data could not be parsed and was preserved under \\\"pageworks-workspace-library-corrupt-v1\\\". Export or inspect localStorage before overwriting.\", \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/quota": {
+      "outcome": "Pass",
+      "expected": "Quota exhaustion produces an explicit error through the storage handler without silently replacing existing data.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"alertMessage\": \"Browser storage is full \\u2014 latest changes could not be saved locally. Export workspace as JSON or delete older folios.\", \"budgetOkForOversize\": false, \"budgetError\": \"Not enough offline browser storage to embed this figure (~6.00 MB required across draft and workspace, ~5.00 MB remaining). Compress the image, export workspace as JSON, or delete older folios.\", \"libraryWrittenOnFault\": false, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/migration": {
+      "outcome": "Pass",
+      "expected": "Legacy Contents names normalize while docId and Document format persist.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"docId\": \"pilot1-roundtrip-document\", \"mode\": \"Formal Document\", \"normalizedTocLabel\": \"Table of Contents\", \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceImport.ts/wrapped": {
+      "outcome": "Pass",
+      "expected": "A valid Workspace bundle imports the synthetic Document and Deck with semantic type and content intact.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"itemCount\": 2, \"modes\": [\"16:9 Presentation\", \"Formal Document\"], \"errors\": [], \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceImport.ts/raw-doc": {
+      "outcome": "Pass",
+      "expected": "Raw FormalDocumentDraft JSON imports with Document semantics.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"itemCount\": 1, \"mode\": \"Formal Document\", \"title\": \"Pilot 1 round-trip Document\", \"errors\": [], \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceImport.ts/raw-deck": {
+      "outcome": "Pass",
+      "expected": "Raw PresentationDraft JSON imports with Deck semantics.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"itemCount\": 1, \"mode\": \"16:9 Presentation\", \"slideCount\": 2, \"errors\": [], \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceImport.ts/wrapped-item": {
+      "outcome": "Pass",
+      "expected": "A wrapped single WorkspaceItem imports with the stored authoring format.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"itemCount\": 1, \"mode\": \"Formal Document\", \"title\": \"Pilot 1 round-trip Document\", \"errors\": [], \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceImport.ts/markdown": {
+      "outcome": "Pass",
+      "expected": "A valid Markdown fixture initializes a Document with expected heading and body text.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"itemCount\": 1, \"mode\": \"Formal Document\", \"title\": \"Synthetic Markdown folio\", \"hasBodyMarker\": true, \"errors\": [], \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceImport.ts/text": {
+      "outcome": "Pass",
+      "expected": "A valid text fixture initializes a Document while preserving expected text.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"itemCount\": 1, \"mode\": \"Formal Document\", \"hasText\": true, \"errors\": [], \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceImport.ts/html": {
+      "outcome": "Pass",
+      "expected": "A valid benign HTML fixture imports the supported text and heading content.",
+      "actual": "Headless Chromium 159.0.8154.58 (win32-x64) result: {\"itemCount\": 1, \"mode\": \"Formal Document\", \"title\": \"Synthetic HTML folio\", \"hasHeadingOrBody\": true, \"errors\": [], \"pass\": true}",
+      "measurement": "probe-utils-browser.mjs on Node v22.24.0 + Chromium 159.0.8154.58 (ADR 0026 E5 / ADR 0041 disclosure)"
+    },
+    "INV:src/utils/workspaceImport.ts/mixed": {
+      "outcome": "Pass",
+      "expected": "Unsupported or malformed files in a mixed selection are reported separately while valid files remain identifiable.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"itemCount\": 1, \"errorCount\": 2, \"errors\": [\"\\\"malformed.pageworks.json\\\" is not valid JSON.\", \"\\\"unsupported.csv\\\" has an unsupported file type (use JSON, Markdown, HTML, or TXT: .json, .md, .html, .htm, or .txt).\"], \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadblobfile": {
+      "outcome": "Pass",
+      "expected": "Download uses requested filename and revokes the transient object URL.",
+      "actual": "Headless Chromium 159.0.8154.58 (win32-x64) result: {\"suggestedFilename\": \"synthetic-blob.txt\", \"bytes\": 32, \"contentMatches\": true, \"allCreatedUrlsRevoked\": true, \"pass\": true}",
+      "measurement": "probe-utils-browser.mjs on Node v22.24.0 + Chromium 159.0.8154.58 (ADR 0026 E5 / ADR 0041 disclosure)"
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadjsonfile": {
+      "outcome": "Pass",
+      "expected": "Saved UTF-8 JSON parses to the provided value.",
+      "actual": "Headless Chromium 159.0.8154.58 (win32-x64) result: {\"suggestedFilename\": \"synthetic-workspace-backup.json\", \"bytes\": 7694, \"parsedRoundTripEqual\": true, \"pass\": true}",
+      "measurement": "probe-utils-browser.mjs on Node v22.24.0 + Chromium 159.0.8154.58 (ADR 0026 E5 / ADR 0041 disclosure)"
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadtextfile": {
+      "outcome": "Pass",
+      "expected": "Saved content and supplied filename are preserved.",
+      "actual": "Headless Chromium 159.0.8154.58 (win32-x64) result: {\"suggestedFilename\": \"synthetic-utf8.md\", \"bytes\": 69, \"utf8ContentMatches\": true, \"pass\": true}",
+      "measurement": "probe-utils-browser.mjs on Node v22.24.0 + Chromium 159.0.8154.58 (ADR 0026 E5 / ADR 0041 disclosure)"
+    },
+    "INV:src/utils/storage.ts/contract-workspace-assets-key": {
+      "outcome": "Pass",
+      "expected": "Only the declared Workspace assets key carries the serialized asset store.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"exportedKey\": \"pageworks-workspace-assets-v1\", \"storedKeys\": [\"pageworks-workspace-assets-v1\"], \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/contract-corrupt-draft-backup-key": {
+      "outcome": "Pass",
+      "expected": "The rejected draft bytes are preserved under the dedicated corrupt-draft backup key.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"exportedKey\": \"pageworks-formal-doc-draft-corrupt-v1\", \"backupMatches\": true, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/contract-corrupt-assets-backup-key": {
+      "outcome": "Pass",
+      "expected": "The rejected bytes remain recoverable under the dedicated corrupt-assets backup key.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"exportedKey\": \"pageworks-workspace-assets-corrupt-v1\", \"loadedKeys\": 0, \"backupMatches\": true, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/contract-local-storage-quota-chars": {
+      "outcome": "Pass",
+      "expected": "Budget comparison uses the exported cutoff and returns the explicit storage guard.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"quotaChars\": 5242880, \"okSmall\": true, \"badLarge\": false, \"badMessage\": \"Not enough offline browser storage to embed this figure (~6.00 MB required across draft and workspace, ~5.00 MB remaining). Compress the image, export workspace as JSON, or delete older folios.\", \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/contract-reportstoragealert": {
+      "outcome": "Pass",
+      "expected": "Registered handler receives the same actionable alert message.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"received\": [\"Synthetic Pilot 1 storage read alert.\"], \"last\": \"Synthetic Pilot 1 storage read alert.\", \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/contract-getlocalstoragebudget": {
+      "outcome": "Pass",
+      "expected": "Budget uses key and value character counts and a nonnegative remaining value.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"expectedUsed\": 17, \"usedChars\": 17, \"quotaChars\": 5242880, \"remainingChars\": 5242863, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/contract-loadworkspaceassets": {
+      "outcome": "Pass",
+      "expected": "Valid assets are preserved and absent or invalid storage yields the documented recovery behavior.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"validCount\": 2, \"fallbackCount\": 0, \"alertCount\": 1, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/contract-saveworkspaceassets": {
+      "outcome": "Pass",
+      "expected": "Valid data is serialized at the canonical key and a failed write is reported via the configured storage error handler.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"savedAssetCount\": 2, \"faultAlertCount\": 1, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-generateuniquecopycode": {
+      "outcome": "Pass",
+      "expected": "Each generated copy Identifier is distinct from the existing folios.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"copy1\": \"DOC-001-COPY-2\", \"copy2\": \"DOC-001-COPY-3\", \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-formattimestamp": {
+      "outcome": "Pass",
+      "expected": "A timestamp is formatted with the controlled date shape or its absent fallback.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"formatted\": \"2026-12-04 01:18\", \"absent\": \"\\u2014\", \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultformalsections": {
+      "outcome": "Pass",
+      "expected": "Built-in front/body/back section identities match the declared defaults without duplicate IDs.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"count\": 10, \"uniqueIds\": true, \"groups\": [\"back\", \"chapters\", \"front\"], \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultcover": {
+      "outcome": "Pass",
+      "expected": "Cover fields carry the documented initial metadata and status.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"title\": \"Synthetic metadata control\", \"id\": \"PILOT1-DOC-CONTROL\", \"status\": \"Draft\", \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultdistributionrows": {
+      "outcome": "Pass",
+      "expected": "Default rows match the declared initial recipient records and remain isolated across drafts.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"count\": 2, \"isolated\": true, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultrevisionrows": {
+      "outcome": "Pass",
+      "expected": "The default revision fixture is reproducible and arrays are independent.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"count\": 1, \"isolated\": true, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createsampleformaldocument": {
+      "outcome": "Pass",
+      "expected": "The saved folio is a Formal Document with the declared sample ID, metadata and expected sections.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"id\": \"doc-1797426210656\", \"mode\": \"Formal Document\", \"sectionCount\": 7, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createsamplepresentation": {
+      "outcome": "Pass",
+      "expected": "The saved folio is a Deck with the declared metadata and ordered sample slide layouts.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"id\": \"deck-1797426210656\", \"mode\": \"16:9 Presentation\", \"slideCount\": 3, \"layouts\": [\"Title Cover\", \"Metric Grid\", \"Process Timeline\"], \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-buildnewpresentationdraft": {
+      "outcome": "Pass",
+      "expected": "New deck initialization provides the declared default slide and stable folio identity.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"docId\": \"pilot1-default-deck\", \"code\": \"DCK-012\", \"title\": \"Synthetic default Deck\", \"slideCount\": 2, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-buildformaldraftforitem": {
+      "outcome": "Pass",
+      "expected": "The helper preserves the actual persisted draft identity or supplies a valid initialized draft for a new item.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"preservedDocId\": \"pilot1-roundtrip-document\", \"initializedDocId\": \"pilot1-fresh-doc\", \"initializedSectionCount\": 10, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/re-export-buildnewworkspaceitem": {
+      "outcome": "Pass",
+      "expected": "The public import preserves identity and type shape of the owned export.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"symbol\": \"buildNewWorkspaceItem\", \"typeofStorage\": \"function\", \"sameReferenceAsWorkspaceDefaults\": true, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/re-export-cloneworkspaceitem": {
+      "outcome": "Pass",
+      "expected": "The public import preserves identity and type shape of the owned export.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"symbol\": \"cloneWorkspaceItem\", \"typeofStorage\": \"function\", \"sameReferenceAsWorkspaceDefaults\": true, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultcover": {
+      "outcome": "Pass",
+      "expected": "The public import preserves identity and type shape of the owned export.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"symbol\": \"createDefaultCover\", \"typeofStorage\": \"function\", \"sameReferenceAsWorkspaceDefaults\": true, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultdistributionrows": {
+      "outcome": "Pass",
+      "expected": "The public import preserves identity and type shape of the owned export.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"symbol\": \"createDefaultDistributionRows\", \"typeofStorage\": \"function\", \"sameReferenceAsWorkspaceDefaults\": true, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultformalsections": {
+      "outcome": "Pass",
+      "expected": "The public import preserves identity and type shape of the owned export.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"symbol\": \"createDefaultFormalSections\", \"typeofStorage\": \"function\", \"sameReferenceAsWorkspaceDefaults\": true, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultrevisionrows": {
+      "outcome": "Pass",
+      "expected": "The public import preserves identity and type shape of the owned export.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"symbol\": \"createDefaultRevisionRows\", \"typeofStorage\": \"function\", \"sameReferenceAsWorkspaceDefaults\": true, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/dormant-palette-mru-key": {
+      "outcome": "Pass",
+      "expected": "The palette MRU uses the documented isolated key.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"exportedKey\": \"pageworks-palette-mru-v1\", \"storedKeys\": [\"pageworks-palette-mru-v1\"], \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/dormant-getpalettemru": {
+      "outcome": "Pass",
+      "expected": "The reader preserves valid command ordering and returns the documented empty fallback for bad storage.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"valid\": [\"confirm\", \"search\", \"preview\"], \"bad\": [], \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    },
+    "INV:src/utils/storage.ts/dormant-recordpalettemru": {
+      "outcome": "Pass",
+      "expected": "Recording a used command de-duplicates it and applies the configured MRU bound.",
+      "actual": "Node v22.24.0 + tsx 4.23.15 runtime check: {\"mru\": [\"cmd-04\", \"cmd-09\", \"cmd-08\", \"cmd-07\", \"cmd-06\", \"cmd-05\", \"cmd-03\", \"cmd-02\"], \"length\": 8, \"mostRecent\": \"cmd-04\", \"unique\": true, \"pass\": true}",
+      "measurement": "probe-utils-contracts.mjs on Node v22.24.0 + tsx 4.23.15 against 5370befa worktree"
+    }
+  },
+  "counts": {
+    "Pass": 44,
+    "Fail": 0
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "probe": "tsc --noEmit + evaluate_types_utils_contracts_prep.py (Antigravity, ADR 0041)",
+  "executedBy": "Antigravity",
+  "probeOutputSha256": "dc8a86507a2f5a779ba34bbfaccb24417062f690bf607088768afa6eebd34381",
+  "rows": {
+    "INV:src/types/pageworks.ts/thememode": {
+      "outcome": "Pass",
+      "expected": "The stored theme union supports light, irvantri, dark and system. System resolves at runtime.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens ('light', 'irvantri', 'dark', 'system'). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/authoringmode": {
+      "outcome": "Pass",
+      "expected": "Persisted authoring mode distinguishes Formal Document and 16:9 Presentation.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 2 required tokens ('Formal Document', '16:9 Presentation'). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/documentstatus": {
+      "outcome": "Pass",
+      "expected": "The union contains exactly the six pinned controlled strings.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 6 required tokens ('Planned', 'Draft', 'In Review', 'Approved', 'Sync Required', 'Deprecated'). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/sectiongroup": {
+      "outcome": "Pass",
+      "expected": "The union admits front, chapters and back.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 3 required tokens ('front', 'chapters', 'back'). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/sectiontype": {
+      "outcome": "Pass",
+      "expected": "The discriminant covers the structured and prose section variants used by DocumentEditor.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 6 required tokens ('form', 'distribution', 'auto', 'prose', 'revisions', 'backpage'). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/preflightissue": {
+      "outcome": "Pass",
+      "expected": "Message and standard are source tags. Optional field, line or fix metadata serve context; the interface has no persistent rule ID.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 5 required tokens (msg: string, standard?: string, fieldId?: string, fixType?:, lineIdx?: number). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/documentsection": {
+      "outcome": "Pass",
+      "expected": "Each section binds stable identity, group, discriminant and content.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens (id: string, group: SectionGroup, type: SectionType, body: string). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/documentcover": {
+      "outcome": "Pass",
+      "expected": "The cover schema expresses the named structured fields and waiver properties.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 5 required tokens ('cov-title': string, 'cov-status': string, 'cov-waiver': boolean, 'cov-waiver-id'?: string, 'cov-waiver-expiry'?: string). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/distributionrow": {
+      "outcome": "Pass",
+      "expected": "Name, role and organization are available to the associated editor and output.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 3 required tokens (name: string, role: string, org: string). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/revisionrow": {
+      "outcome": "Pass",
+      "expected": "The version, date, type, summary and approver fields are represented.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 5 required tokens (version: string, date: string, type: string, summary: string, approver: string). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/contentssettings": {
+      "outcome": "Pass",
+      "expected": "Depth and per-list flags are represented for outline rendering and export.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens (includeToc: boolean, tocDepth: string, includeTof: boolean, includeLot: boolean). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/backpagesettings": {
+      "outcome": "Pass",
+      "expected": "Notice, PDF inclusion and colophon settings are represented.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 3 required tokens (includeInPdf: boolean, notice: string, includeColophon: boolean). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/figureassetmap": {
+      "outcome": "Pass",
+      "expected": "The storage/export helpers bind asset identifiers to encoded strings.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 1 required tokens (Record<string, string>). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/formaldocumentdraft": {
+      "outcome": "Pass",
+      "expected": "A formal draft provides its own docId and structured content for persistence.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens (docId: string, cover: DocumentCover, sections: DocumentSection[], assets?: FigureAssetMap). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/slidelayoutkind": {
+      "outcome": "Pass",
+      "expected": "The seven implemented layout discriminants are represented exactly.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 7 required tokens ('Title Cover', 'Executive Summary', 'Two-Column Split', 'Metric Grid', 'Comparison Table', 'Process Timeline', 'Closing Sign-off'). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/slideitem": {
+      "outcome": "Pass",
+      "expected": "Each slide carries stable identity, layout, text and applicable notes.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens (id: string, layout: SlideLayoutKind, body: string, speakerNotes: string). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/presentationdraft": {
+      "outcome": "Pass",
+      "expected": "Each deck binds stable identity, metadata and ordered slide data.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 3 required tokens (docId: string, status: DocumentStatus, slides: SlideItem[]). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/workspaceitem": {
+      "outcome": "Pass",
+      "expected": "The library representation can preserve document and deck payloads with controlled mode.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens (id: string, mode: AuthoringMode, draft?: FormalDocumentDraft, presentation?: PresentationDraft). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    },
+    "INV:src/types/pageworks.ts/confirmdialogconfig": {
+      "outcome": "Pass",
+      "expected": "Confirmation callbacks and dialog copy are expressible in the shared contract.",
+      "actual": "Matched exact declaration in src/types/pageworks.ts (sha256=57f7a9690c56a3a3); verified all 4 required tokens (title: string, message: string, confirmLabel: string, onConfirm: () => void). TypeScript compiler check tsc --noEmit exited 0 on Node v22.24.0.",
+      "measurement": "tsc --noEmit on Node v22.24.0 + git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/types/pageworks.ts"
+    }
+  },
+  "counts": {
+    "Pass": 19,
+    "Fail": 0
+  }
+}

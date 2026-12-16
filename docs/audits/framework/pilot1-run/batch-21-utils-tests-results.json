@@ -1,0 +1,1199 @@
+{
+  "probe": "42 isolated node:test callbacks via Node 22.24.0 + tsx 4.23.15 (Antigravity, ADR 0041)",
+  "executedBy": "Antigravity",
+  "probeOutputSha256": "37bdf2052d5282275cb3462c76a636ea5adb679d87134716f9b25081854ef6c2",
+  "rows": {
+    "INV:src/utils/exportFiles.test.ts/sanitizefilenamepart-produces-safe-cross-platform-filename-stems-l27": {
+      "outcome": "Pass",
+      "expected": "The assertion on L28 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L27 ('sanitizeFilenamePart produces safe cross-platform filename stems') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^sanitizeFilenamePart produces safe cross-platform filename stems$': exitCode=0 (tests=1, pass=1, fail=0, 1344.0ms); pinned assertion assert.equal at L28 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L28)"
+    },
+    "INV:src/utils/exportFiles.test.ts/sanitizefilenamepart-produces-safe-cross-platform-filename-stems-l28": {
+      "outcome": "Pass",
+      "expected": "The assertion on L29 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L27 ('sanitizeFilenamePart produces safe cross-platform filename stems') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^sanitizeFilenamePart produces safe cross-platform filename stems$': exitCode=0 (tests=1, pass=1, fail=0, 1344.0ms); pinned assertion assert.equal at L29 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L29)"
+    },
+    "INV:src/utils/exportFiles.test.ts/sanitizefilenamepart-produces-safe-cross-platform-filename-stems-l29": {
+      "outcome": "Pass",
+      "expected": "The assertion on L30 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L27 ('sanitizeFilenamePart produces safe cross-platform filename stems') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^sanitizeFilenamePart produces safe cross-platform filename stems$': exitCode=0 (tests=1, pass=1, fail=0, 1344.0ms); pinned assertion assert.equal at L30 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L30)"
+    },
+    "INV:src/utils/exportFiles.test.ts/getprintablesections-filters-out-sections-disabled-via-draft-backpage-flag-l39": {
+      "outcome": "Pass",
+      "expected": "The assertion on L40 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L33 ('getPrintableSections filters out sections disabled via draft/backpage flags') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^getPrintableSections filters out sections disabled via draft/backpage flags$': exitCode=0 (tests=1, pass=1, fail=0, 828.0ms); pinned assertion assert.equal at L40 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L40)"
+    },
+    "INV:src/utils/exportFiles.test.ts/getprintablesections-filters-out-sections-disabled-via-draft-backpage-flag-l40": {
+      "outcome": "Pass",
+      "expected": "The assertion on L41 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L33 ('getPrintableSections filters out sections disabled via draft/backpage flags') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^getPrintableSections filters out sections disabled via draft/backpage flags$': exitCode=0 (tests=1, pass=1, fail=0, 828.0ms); pinned assertion assert.equal at L41 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L41)"
+    },
+    "INV:src/utils/exportFiles.test.ts/getprintablesections-filters-out-sections-disabled-via-draft-backpage-flag-l41": {
+      "outcome": "Pass",
+      "expected": "The assertion on L42 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L33 ('getPrintableSections filters out sections disabled via draft/backpage flags') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^getPrintableSections filters out sections disabled via draft/backpage flags$': exitCode=0 (tests=1, pass=1, fail=0, 828.0ms); pinned assertion assert.equal at L42 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L42)"
+    },
+    "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l56": {
+      "outcome": "Pass",
+      "expected": "The assertion on L57 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L45 ('buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.match at L57 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L57)"
+    },
+    "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l57": {
+      "outcome": "Pass",
+      "expected": "The assertion on L58 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L45 ('buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.match at L58 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L58)"
+    },
+    "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l58": {
+      "outcome": "Pass",
+      "expected": "The assertion on L59 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L45 ('buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.match at L59 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L59)"
+    },
+    "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l59": {
+      "outcome": "Pass",
+      "expected": "The assertion on L60 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L45 ('buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.match at L60 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L60)"
+    },
+    "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l60": {
+      "outcome": "Pass",
+      "expected": "The assertion on L61 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L45 ('buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.match at L61 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L61)"
+    },
+    "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l61": {
+      "outcome": "Pass",
+      "expected": "The assertion on L62 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L45 ('buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.match at L62 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L62)"
+    },
+    "INV:src/utils/exportFiles.test.ts/buildformaldocumentmarkdown-exports-metadata-chapters-and-skips-excluded-s-l62": {
+      "outcome": "Pass",
+      "expected": "The assertion on L63 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L45 ('buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^buildFormalDocumentMarkdown exports metadata, chapters, and skips excluded sections$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.doesNotMatch at L63 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L63)"
+    },
+    "INV:src/utils/exportFiles.test.ts/getdynamicpagecss-returns-exact-page-size-rules-for-a4-press-a4-and-16-9-d-l66": {
+      "outcome": "Pass",
+      "expected": "The assertion on L67 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L66 ('getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck$': exitCode=0 (tests=1, pass=1, fail=0, 829.0ms); pinned assertion assert.equal at L67 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L67)"
+    },
+    "INV:src/utils/exportFiles.test.ts/getdynamicpagecss-returns-exact-page-size-rules-for-a4-press-a4-and-16-9-d-l67": {
+      "outcome": "Pass",
+      "expected": "The assertion on L68 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L66 ('getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck$': exitCode=0 (tests=1, pass=1, fail=0, 829.0ms); pinned assertion assert.equal at L68 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L68)"
+    },
+    "INV:src/utils/exportFiles.test.ts/getdynamicpagecss-returns-exact-page-size-rules-for-a4-press-a4-and-16-9-d-l68": {
+      "outcome": "Pass",
+      "expected": "The assertion on L69 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L66 ('getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^getDynamicPageCss returns exact page size rules for A4, Press A4, and 16:9 deck$': exitCode=0 (tests=1, pass=1, fail=0, 829.0ms); pinned assertion assert.equal at L69 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L69)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l79": {
+      "outcome": "Pass",
+      "expected": "The assertion on L80 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L72 ('parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.equal at L80 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L80)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l80": {
+      "outcome": "Pass",
+      "expected": "The assertion on L81 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L72 ('parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.equal at L81 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L81)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l81": {
+      "outcome": "Pass",
+      "expected": "The assertion on L82 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L72 ('parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.equal at L82 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L82)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l82": {
+      "outcome": "Pass",
+      "expected": "The assertion on L83 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L72 ('parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.equal at L83 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L83)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l83": {
+      "outcome": "Pass",
+      "expected": "The assertion on L84 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L72 ('parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.equal at L84 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L84)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l84": {
+      "outcome": "Pass",
+      "expected": "The assertion on L85 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L72 ('parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.ok at L85 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L85)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l85": {
+      "outcome": "Pass",
+      "expected": "The assertion on L86 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L72 ('parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.equal at L86 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L86)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-16-9-presentation-json-with-al-l86": {
+      "outcome": "Pass",
+      "expected": "The assertion on L87 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L72 ('parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single 16:9 Presentation JSON with all slides intact$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.equal at L87 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L87)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l97": {
+      "outcome": "Pass",
+      "expected": "The assertion on L98 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L90 ('parseImportedFiles restores exported single Formal Document JSON and workspace bundles') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single Formal Document JSON and workspace bundles$': exitCode=0 (tests=1, pass=1, fail=0, 797.0ms); pinned assertion assert.equal at L98 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L98)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l98": {
+      "outcome": "Pass",
+      "expected": "The assertion on L99 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L90 ('parseImportedFiles restores exported single Formal Document JSON and workspace bundles') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single Formal Document JSON and workspace bundles$': exitCode=0 (tests=1, pass=1, fail=0, 797.0ms); pinned assertion assert.equal at L99 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L99)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l99": {
+      "outcome": "Pass",
+      "expected": "The assertion on L100 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L90 ('parseImportedFiles restores exported single Formal Document JSON and workspace bundles') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single Formal Document JSON and workspace bundles$': exitCode=0 (tests=1, pass=1, fail=0, 797.0ms); pinned assertion assert.equal at L100 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L100)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l100": {
+      "outcome": "Pass",
+      "expected": "The assertion on L101 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L90 ('parseImportedFiles restores exported single Formal Document JSON and workspace bundles') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single Formal Document JSON and workspace bundles$': exitCode=0 (tests=1, pass=1, fail=0, 797.0ms); pinned assertion assert.equal at L101 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L101)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l111": {
+      "outcome": "Pass",
+      "expected": "The assertion on L112 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L90 ('parseImportedFiles restores exported single Formal Document JSON and workspace bundles') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single Formal Document JSON and workspace bundles$': exitCode=0 (tests=1, pass=1, fail=0, 797.0ms); pinned assertion assert.equal at L112 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L112)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l112": {
+      "outcome": "Pass",
+      "expected": "The assertion on L113 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L90 ('parseImportedFiles restores exported single Formal Document JSON and workspace bundles') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single Formal Document JSON and workspace bundles$': exitCode=0 (tests=1, pass=1, fail=0, 797.0ms); pinned assertion assert.equal at L113 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L113)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l113": {
+      "outcome": "Pass",
+      "expected": "The assertion on L114 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L90 ('parseImportedFiles restores exported single Formal Document JSON and workspace bundles') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single Formal Document JSON and workspace bundles$': exitCode=0 (tests=1, pass=1, fail=0, 797.0ms); pinned assertion assert.equal at L114 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L114)"
+    },
+    "INV:src/utils/exportFiles.test.ts/parseimportedfiles-restores-exported-single-formal-document-json-and-works-l114": {
+      "outcome": "Pass",
+      "expected": "The assertion on L115 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L90 ('parseImportedFiles restores exported single Formal Document JSON and workspace bundles') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFiles restores exported single Formal Document JSON and workspace bundles$': exitCode=0 (tests=1, pass=1, fail=0, 797.0ms); pinned assertion assert.equal at L115 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L115)"
+    },
+    "INV:src/utils/exportFiles.test.ts/finishpdfbytes-injects-iso-32000-1-title-author-language-and-clickable-boo-l135": {
+      "outcome": "Pass",
+      "expected": "The assertion on L136 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L118 ('finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks$': exitCode=0 (tests=1, pass=1, fail=0, 828.0ms); pinned assertion assert.equal at L136 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L136)"
+    },
+    "INV:src/utils/exportFiles.test.ts/finishpdfbytes-injects-iso-32000-1-title-author-language-and-clickable-boo-l136": {
+      "outcome": "Pass",
+      "expected": "The assertion on L137 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L118 ('finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks$': exitCode=0 (tests=1, pass=1, fail=0, 828.0ms); pinned assertion assert.equal at L137 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L137)"
+    },
+    "INV:src/utils/exportFiles.test.ts/finishpdfbytes-injects-iso-32000-1-title-author-language-and-clickable-boo-l137": {
+      "outcome": "Pass",
+      "expected": "The assertion on L138 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L118 ('finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks$': exitCode=0 (tests=1, pass=1, fail=0, 828.0ms); pinned assertion assert.equal at L138 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L138)"
+    },
+    "INV:src/utils/exportFiles.test.ts/finishpdfbytes-injects-iso-32000-1-title-author-language-and-clickable-boo-l138": {
+      "outcome": "Pass",
+      "expected": "The assertion on L139 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L118 ('finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks$': exitCode=0 (tests=1, pass=1, fail=0, 828.0ms); pinned assertion assert.equal at L139 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L139)"
+    },
+    "INV:src/utils/exportFiles.test.ts/finishpdfbytes-injects-iso-32000-1-title-author-language-and-clickable-boo-l139": {
+      "outcome": "Pass",
+      "expected": "The assertion on L140 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L118 ('finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks$': exitCode=0 (tests=1, pass=1, fail=0, 828.0ms); pinned assertion assert.ok at L140 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L140)"
+    },
+    "INV:src/utils/exportFiles.test.ts/finishpdfbytes-injects-iso-32000-1-title-author-language-and-clickable-boo-l140": {
+      "outcome": "Pass",
+      "expected": "The assertion on L141 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L118 ('finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes injects ISO 32000-1 title, author, language, and clickable bookmarks$': exitCode=0 (tests=1, pass=1, fail=0, 828.0ms); pinned assertion assert.ok at L141 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L141)"
+    },
+    "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l225": {
+      "outcome": "Pass",
+      "expected": "The assertion on L226 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L144 ('triggerScopedPrint retains print class and style until afterprint fires, then cleans up') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^triggerScopedPrint retains print class and style until afterprint fires, then cleans up$': exitCode=0 (tests=1, pass=1, fail=0, 781.0ms); pinned assertion assert.equal at L226 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L226)"
+    },
+    "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l227": {
+      "outcome": "Pass",
+      "expected": "The assertion on L228 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L144 ('triggerScopedPrint retains print class and style until afterprint fires, then cleans up') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^triggerScopedPrint retains print class and style until afterprint fires, then cleans up$': exitCode=0 (tests=1, pass=1, fail=0, 781.0ms); pinned assertion assert.ok at L228 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L228)"
+    },
+    "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l228": {
+      "outcome": "Pass",
+      "expected": "The assertion on L229 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L144 ('triggerScopedPrint retains print class and style until afterprint fires, then cleans up') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^triggerScopedPrint retains print class and style until afterprint fires, then cleans up$': exitCode=0 (tests=1, pass=1, fail=0, 781.0ms); pinned assertion assert.equal at L229 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L229)"
+    },
+    "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l229": {
+      "outcome": "Pass",
+      "expected": "The assertion on L230 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L144 ('triggerScopedPrint retains print class and style until afterprint fires, then cleans up') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^triggerScopedPrint retains print class and style until afterprint fires, then cleans up$': exitCode=0 (tests=1, pass=1, fail=0, 781.0ms); pinned assertion assert.equal at L230 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L230)"
+    },
+    "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l237": {
+      "outcome": "Pass",
+      "expected": "The assertion on L238 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L144 ('triggerScopedPrint retains print class and style until afterprint fires, then cleans up') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^triggerScopedPrint retains print class and style until afterprint fires, then cleans up$': exitCode=0 (tests=1, pass=1, fail=0, 781.0ms); pinned assertion assert.equal at L238 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L238)"
+    },
+    "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l238": {
+      "outcome": "Pass",
+      "expected": "The assertion on L239 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L144 ('triggerScopedPrint retains print class and style until afterprint fires, then cleans up') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^triggerScopedPrint retains print class and style until afterprint fires, then cleans up$': exitCode=0 (tests=1, pass=1, fail=0, 781.0ms); pinned assertion assert.equal at L239 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L239)"
+    },
+    "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l240": {
+      "outcome": "Pass",
+      "expected": "The assertion on L241 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L144 ('triggerScopedPrint retains print class and style until afterprint fires, then cleans up') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^triggerScopedPrint retains print class and style until afterprint fires, then cleans up$': exitCode=0 (tests=1, pass=1, fail=0, 781.0ms); pinned assertion assert.equal at L241 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L241)"
+    },
+    "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l241": {
+      "outcome": "Pass",
+      "expected": "The assertion on L242 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L144 ('triggerScopedPrint retains print class and style until afterprint fires, then cleans up') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^triggerScopedPrint retains print class and style until afterprint fires, then cleans up$': exitCode=0 (tests=1, pass=1, fail=0, 781.0ms); pinned assertion assert.ok at L242 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L242)"
+    },
+    "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l248": {
+      "outcome": "Pass",
+      "expected": "The assertion on L249 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L144 ('triggerScopedPrint retains print class and style until afterprint fires, then cleans up') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^triggerScopedPrint retains print class and style until afterprint fires, then cleans up$': exitCode=0 (tests=1, pass=1, fail=0, 781.0ms); pinned assertion assert.equal at L249 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L249)"
+    },
+    "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l249": {
+      "outcome": "Pass",
+      "expected": "The assertion on L250 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L144 ('triggerScopedPrint retains print class and style until afterprint fires, then cleans up') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^triggerScopedPrint retains print class and style until afterprint fires, then cleans up$': exitCode=0 (tests=1, pass=1, fail=0, 781.0ms); pinned assertion assert.equal at L250 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L250)"
+    },
+    "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l250": {
+      "outcome": "Pass",
+      "expected": "The assertion on L251 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L144 ('triggerScopedPrint retains print class and style until afterprint fires, then cleans up') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^triggerScopedPrint retains print class and style until afterprint fires, then cleans up$': exitCode=0 (tests=1, pass=1, fail=0, 781.0ms); pinned assertion assert.equal at L251 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L251)"
+    },
+    "INV:src/utils/exportFiles.test.ts/triggerscopedprint-retains-print-class-and-style-until-afterprint-fires-th-l251": {
+      "outcome": "Pass",
+      "expected": "The assertion on L252 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L144 ('triggerScopedPrint retains print class and style until afterprint fires, then cleans up') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^triggerScopedPrint retains print class and style until afterprint fires, then cleans up$': exitCode=0 (tests=1, pass=1, fail=0, 781.0ms); pinned assertion assert.equal at L252 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L252)"
+    },
+    "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l279": {
+      "outcome": "Pass",
+      "expected": "The assertion on L280 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L267 ('Markdown and JSON exports round-trip embedded figure assets without base64 clutter') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^Markdown and JSON exports round-trip embedded figure assets without base64 clutter$': exitCode=0 (tests=1, pass=1, fail=0, 813.0ms); pinned assertion assert.deepEqual at L280-L283 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L280-L283)"
+    },
+    "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l287": {
+      "outcome": "Pass",
+      "expected": "The assertion on L288 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L267 ('Markdown and JSON exports round-trip embedded figure assets without base64 clutter') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^Markdown and JSON exports round-trip embedded figure assets without base64 clutter$': exitCode=0 (tests=1, pass=1, fail=0, 813.0ms); pinned assertion assert.deepEqual at L288-L291 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L288-L291)"
+    },
+    "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l301": {
+      "outcome": "Pass",
+      "expected": "The assertion on L302 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L267 ('Markdown and JSON exports round-trip embedded figure assets without base64 clutter') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^Markdown and JSON exports round-trip embedded figure assets without base64 clutter$': exitCode=0 (tests=1, pass=1, fail=0, 813.0ms); pinned assertion assert.match at L302 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L302)"
+    },
+    "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l302": {
+      "outcome": "Pass",
+      "expected": "The assertion on L303 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L267 ('Markdown and JSON exports round-trip embedded figure assets without base64 clutter') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^Markdown and JSON exports round-trip embedded figure assets without base64 clutter$': exitCode=0 (tests=1, pass=1, fail=0, 813.0ms); pinned assertion assert.match at L303 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L303)"
+    },
+    "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l303": {
+      "outcome": "Pass",
+      "expected": "The assertion on L304 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L267 ('Markdown and JSON exports round-trip embedded figure assets without base64 clutter') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^Markdown and JSON exports round-trip embedded figure assets without base64 clutter$': exitCode=0 (tests=1, pass=1, fail=0, 813.0ms); pinned assertion assert.doesNotMatch at L304 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L304)"
+    },
+    "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l310": {
+      "outcome": "Pass",
+      "expected": "The assertion on L311 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L267 ('Markdown and JSON exports round-trip embedded figure assets without base64 clutter') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^Markdown and JSON exports round-trip embedded figure assets without base64 clutter$': exitCode=0 (tests=1, pass=1, fail=0, 813.0ms); pinned assertion assert.ok at L311 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L311)"
+    },
+    "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l311": {
+      "outcome": "Pass",
+      "expected": "The assertion on L312 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L267 ('Markdown and JSON exports round-trip embedded figure assets without base64 clutter') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^Markdown and JSON exports round-trip embedded figure assets without base64 clutter$': exitCode=0 (tests=1, pass=1, fail=0, 813.0ms); pinned assertion assert.match at L312 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L312)"
+    },
+    "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l312": {
+      "outcome": "Pass",
+      "expected": "The assertion on L313 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L267 ('Markdown and JSON exports round-trip embedded figure assets without base64 clutter') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^Markdown and JSON exports round-trip embedded figure assets without base64 clutter$': exitCode=0 (tests=1, pass=1, fail=0, 813.0ms); pinned assertion assert.doesNotMatch at L313 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L313)"
+    },
+    "INV:src/utils/exportFiles.test.ts/markdown-and-json-exports-round-trip-embedded-figure-assets-without-base64-l313": {
+      "outcome": "Pass",
+      "expected": "The assertion on L314 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportFiles.test.ts:L267 ('Markdown and JSON exports round-trip embedded figure assets without base64 clutter') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^Markdown and JSON exports round-trip embedded figure assets without base64 clutter$': exitCode=0 (tests=1, pass=1, fail=0, 813.0ms); pinned assertion assert.equal at L314 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportFiles.test.ts (L314)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-returns-full-printable-pages-and-filters-out-ex-l59": {
+      "outcome": "Pass",
+      "expected": "The assertion on L59 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L48 ('computeDocumentExportScope returns full printable pages and filters out excluded section issues') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope returns full printable pages and filters out excluded section issues$': exitCode=0 (tests=1, pass=1, fail=0, 531.0ms); pinned assertion assert.equal at L59 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L59)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-returns-full-printable-pages-and-filters-out-ex-l60": {
+      "outcome": "Pass",
+      "expected": "The assertion on L60 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L48 ('computeDocumentExportScope returns full printable pages and filters out excluded section issues') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope returns full printable pages and filters out excluded section issues$': exitCode=0 (tests=1, pass=1, fail=0, 531.0ms); pinned assertion assert.equal at L60 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L60)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-returns-full-printable-pages-and-filters-out-ex-l61": {
+      "outcome": "Pass",
+      "expected": "The assertion on L61 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L48 ('computeDocumentExportScope returns full printable pages and filters out excluded section issues') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope returns full printable pages and filters out excluded section issues$': exitCode=0 (tests=1, pass=1, fail=0, 531.0ms); pinned assertion assert.equal at L61 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L61)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-returns-full-printable-pages-and-filters-out-ex-l62": {
+      "outcome": "Pass",
+      "expected": "The assertion on L62 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L48 ('computeDocumentExportScope returns full printable pages and filters out excluded section issues') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope returns full printable pages and filters out excluded section issues$': exitCode=0 (tests=1, pass=1, fail=0, 531.0ms); pinned assertion assert.equal at L62 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L62)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-returns-full-printable-pages-and-filters-out-ex-l63": {
+      "outcome": "Pass",
+      "expected": "The assertion on L63 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L48 ('computeDocumentExportScope returns full printable pages and filters out excluded section issues') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope returns full printable pages and filters out excluded section issues$': exitCode=0 (tests=1, pass=1, fail=0, 531.0ms); pinned assertion assert.equal at L63 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L63)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-narrows-to-selected-section-pages-and-issues-l77": {
+      "outcome": "Pass",
+      "expected": "The assertion on L77 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L66 ('computeDocumentExportScope narrows to selected section pages and issues') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope narrows to selected section pages and issues$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L77 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L77)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-narrows-to-selected-section-pages-and-issues-l78": {
+      "outcome": "Pass",
+      "expected": "The assertion on L78 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L66 ('computeDocumentExportScope narrows to selected section pages and issues') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope narrows to selected section pages and issues$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L78 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L78)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-narrows-to-selected-section-pages-and-issues-l79": {
+      "outcome": "Pass",
+      "expected": "The assertion on L79 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L66 ('computeDocumentExportScope narrows to selected section pages and issues') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope narrows to selected section pages and issues$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L79 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L79)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-narrows-to-selected-section-pages-and-issues-l80": {
+      "outcome": "Pass",
+      "expected": "The assertion on L80 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L66 ('computeDocumentExportScope narrows to selected section pages and issues') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope narrows to selected section pages and issues$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L80 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L80)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-narrows-to-selected-section-pages-and-issues-l81": {
+      "outcome": "Pass",
+      "expected": "The assertion on L81 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L66 ('computeDocumentExportScope narrows to selected section pages and issues') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope narrows to selected section pages and issues$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L81 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L81)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l94": {
+      "outcome": "Pass",
+      "expected": "The assertion on L94 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L84 ('computeDocumentExportScope parses page ranges and flags invalid ranges') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope parses page ranges and flags invalid ranges$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L94 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L94)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l95": {
+      "outcome": "Pass",
+      "expected": "The assertion on L95 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L84 ('computeDocumentExportScope parses page ranges and flags invalid ranges') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope parses page ranges and flags invalid ranges$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L95 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L95)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l96": {
+      "outcome": "Pass",
+      "expected": "The assertion on L96 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L84 ('computeDocumentExportScope parses page ranges and flags invalid ranges') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope parses page ranges and flags invalid ranges$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L96 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L96)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l97": {
+      "outcome": "Pass",
+      "expected": "The assertion on L97 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L84 ('computeDocumentExportScope parses page ranges and flags invalid ranges') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope parses page ranges and flags invalid ranges$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L97 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L97)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l108": {
+      "outcome": "Pass",
+      "expected": "The assertion on L108 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L84 ('computeDocumentExportScope parses page ranges and flags invalid ranges') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope parses page ranges and flags invalid ranges$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L108 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L108)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l109": {
+      "outcome": "Pass",
+      "expected": "The assertion on L109 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L84 ('computeDocumentExportScope parses page ranges and flags invalid ranges') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope parses page ranges and flags invalid ranges$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L109 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L109)"
+    },
+    "INV:src/utils/exportScope.test.ts/computedocumentexportscope-parses-page-ranges-and-flags-invalid-ranges-l110": {
+      "outcome": "Pass",
+      "expected": "The assertion on L110 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/exportScope.test.ts:L84 ('computeDocumentExportScope parses page ranges and flags invalid ranges') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^computeDocumentExportScope parses page ranges and flags invalid ranges$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L110 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/exportScope.test.ts (L110)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l19": {
+      "outcome": "Pass",
+      "expected": "The assertion on L19 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L14 ('finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle$': exitCode=0 (tests=1, pass=1, fail=0, 1016.0ms); pinned assertion assert.equal at L19 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L19)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l20": {
+      "outcome": "Pass",
+      "expected": "The assertion on L20 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L14 ('finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle$': exitCode=0 (tests=1, pass=1, fail=0, 1016.0ms); pinned assertion assert.equal at L20 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L20)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l21": {
+      "outcome": "Pass",
+      "expected": "The assertion on L21 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L14 ('finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle$': exitCode=0 (tests=1, pass=1, fail=0, 1016.0ms); pinned assertion assert.equal at L21 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L21)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l22": {
+      "outcome": "Pass",
+      "expected": "The assertion on L22 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L14 ('finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle$': exitCode=0 (tests=1, pass=1, fail=0, 1016.0ms); pinned assertion assert.equal at L22 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L22)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l23": {
+      "outcome": "Pass",
+      "expected": "The assertion on L23 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L14 ('finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle$': exitCode=0 (tests=1, pass=1, fail=0, 1016.0ms); pinned assertion assert.equal at L23 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L23)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l24": {
+      "outcome": "Pass",
+      "expected": "The assertion on L24 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L14 ('finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle$': exitCode=0 (tests=1, pass=1, fail=0, 1016.0ms); pinned assertion assert.equal at L24 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L24)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l27": {
+      "outcome": "Pass",
+      "expected": "The assertion on L27 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L14 ('finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle$': exitCode=0 (tests=1, pass=1, fail=0, 1016.0ms); pinned assertion assert.ok at L27 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L27)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l28": {
+      "outcome": "Pass",
+      "expected": "The assertion on L28 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L14 ('finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle$': exitCode=0 (tests=1, pass=1, fail=0, 1016.0ms); pinned assertion assert.equal at L28 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L28)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l31": {
+      "outcome": "Pass",
+      "expected": "The assertion on L31 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L14 ('finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle$': exitCode=0 (tests=1, pass=1, fail=0, 1016.0ms); pinned assertion assert.ok at L31 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L31)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l32": {
+      "outcome": "Pass",
+      "expected": "The assertion on L32 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L14 ('finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle$': exitCode=0 (tests=1, pass=1, fail=0, 1016.0ms); pinned assertion assert.equal at L32 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L32)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l34": {
+      "outcome": "Pass",
+      "expected": "The assertion on L34 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L14 ('finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle$': exitCode=0 (tests=1, pass=1, fail=0, 1016.0ms); pinned assertion assert.equal at L34 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L34)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-applies-default-iso-32000-1-metadata-lang-and-displaydoctit-l35": {
+      "outcome": "Pass",
+      "expected": "The assertion on L35 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L14 ('finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes applies default ISO 32000-1 metadata, /Lang, and DisplayDocTitle$': exitCode=0 (tests=1, pass=1, fail=0, 1016.0ms); pinned assertion assert.equal at L35 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L35)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-preserves-custom-unicode-metadata-keywords-and-custom-langu-l49": {
+      "outcome": "Pass",
+      "expected": "The assertion on L49 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L38 ('finishPdfBytes preserves custom Unicode metadata, keywords, and custom language') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes preserves custom Unicode metadata, keywords, and custom language$': exitCode=0 (tests=1, pass=1, fail=0, 875.0ms); pinned assertion assert.equal at L49 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L49)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-preserves-custom-unicode-metadata-keywords-and-custom-langu-l50": {
+      "outcome": "Pass",
+      "expected": "The assertion on L50 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L38 ('finishPdfBytes preserves custom Unicode metadata, keywords, and custom language') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes preserves custom Unicode metadata, keywords, and custom language$': exitCode=0 (tests=1, pass=1, fail=0, 875.0ms); pinned assertion assert.equal at L50 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L50)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-preserves-custom-unicode-metadata-keywords-and-custom-langu-l51": {
+      "outcome": "Pass",
+      "expected": "The assertion on L51 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L38 ('finishPdfBytes preserves custom Unicode metadata, keywords, and custom language') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes preserves custom Unicode metadata, keywords, and custom language$': exitCode=0 (tests=1, pass=1, fail=0, 875.0ms); pinned assertion assert.equal at L51 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L51)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-preserves-custom-unicode-metadata-keywords-and-custom-langu-l52": {
+      "outcome": "Pass",
+      "expected": "The assertion on L52 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L38 ('finishPdfBytes preserves custom Unicode metadata, keywords, and custom language') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes preserves custom Unicode metadata, keywords, and custom language$': exitCode=0 (tests=1, pass=1, fail=0, 875.0ms); pinned assertion assert.equal at L52 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L52)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-preserves-custom-unicode-metadata-keywords-and-custom-langu-l55": {
+      "outcome": "Pass",
+      "expected": "The assertion on L55 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L38 ('finishPdfBytes preserves custom Unicode metadata, keywords, and custom language') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes preserves custom Unicode metadata, keywords, and custom language$': exitCode=0 (tests=1, pass=1, fail=0, 875.0ms); pinned assertion assert.ok at L55 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L55)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-preserves-custom-unicode-metadata-keywords-and-custom-langu-l56": {
+      "outcome": "Pass",
+      "expected": "The assertion on L56 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L38 ('finishPdfBytes preserves custom Unicode metadata, keywords, and custom language') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes preserves custom Unicode metadata, keywords, and custom language$': exitCode=0 (tests=1, pass=1, fail=0, 875.0ms); pinned assertion assert.equal at L56 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L56)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-builds-linked-outlines-bookmark-chain-and-sets-pagemode-use-l71": {
+      "outcome": "Pass",
+      "expected": "The assertion on L71 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L59 ('finishPdfBytes builds linked /Outlines bookmark chain and sets PageMode UseOutlines') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes builds linked /Outlines bookmark chain and sets PageMode UseOutlines$': exitCode=0 (tests=1, pass=1, fail=0, 859.0ms); pinned assertion assert.equal at L71 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L71)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-builds-linked-outlines-bookmark-chain-and-sets-pagemode-use-l74": {
+      "outcome": "Pass",
+      "expected": "The assertion on L74 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L59 ('finishPdfBytes builds linked /Outlines bookmark chain and sets PageMode UseOutlines') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes builds linked /Outlines bookmark chain and sets PageMode UseOutlines$': exitCode=0 (tests=1, pass=1, fail=0, 859.0ms); pinned assertion assert.equal at L74 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L74)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-builds-linked-outlines-bookmark-chain-and-sets-pagemode-use-l76": {
+      "outcome": "Pass",
+      "expected": "The assertion on L76 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L59 ('finishPdfBytes builds linked /Outlines bookmark chain and sets PageMode UseOutlines') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes builds linked /Outlines bookmark chain and sets PageMode UseOutlines$': exitCode=0 (tests=1, pass=1, fail=0, 859.0ms); pinned assertion assert.equal at L76 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L76)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-builds-linked-outlines-bookmark-chain-and-sets-pagemode-use-l80": {
+      "outcome": "Pass",
+      "expected": "The assertion on L80 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L59 ('finishPdfBytes builds linked /Outlines bookmark chain and sets PageMode UseOutlines') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes builds linked /Outlines bookmark chain and sets PageMode UseOutlines$': exitCode=0 (tests=1, pass=1, fail=0, 859.0ms); pinned assertion assert.ok at L80 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L80)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-builds-linked-outlines-bookmark-chain-and-sets-pagemode-use-l93": {
+      "outcome": "Pass",
+      "expected": "The assertion on L93 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L59 ('finishPdfBytes builds linked /Outlines bookmark chain and sets PageMode UseOutlines') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes builds linked /Outlines bookmark chain and sets PageMode UseOutlines$': exitCode=0 (tests=1, pass=1, fail=0, 859.0ms); pinned assertion assert.deepEqual at L93 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L93)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-filters-out-invalid-bookmark-entries-cleanly-l111": {
+      "outcome": "Pass",
+      "expected": "The assertion on L111 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L96 ('finishPdfBytes filters out invalid bookmark entries cleanly') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes filters out invalid bookmark entries cleanly$': exitCode=0 (tests=1, pass=1, fail=0, 906.0ms); pinned assertion assert.equal at L111 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L111)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-filters-out-invalid-bookmark-entries-cleanly-l112": {
+      "outcome": "Pass",
+      "expected": "The assertion on L112 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L96 ('finishPdfBytes filters out invalid bookmark entries cleanly') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes filters out invalid bookmark entries cleanly$': exitCode=0 (tests=1, pass=1, fail=0, 906.0ms); pinned assertion assert.equal at L112 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L112)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-rejects-non-pdf-byte-payloads-l117": {
+      "outcome": "Pass",
+      "expected": "The assertion on L117 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L115 ('finishPdfBytes rejects non-PDF byte payloads') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes rejects non-PDF byte payloads$': exitCode=0 (tests=1, pass=1, fail=0, 782.0ms); pinned assertion assert.rejects at L117-L120 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L117-L120)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l134": {
+      "outcome": "Pass",
+      "expected": "The assertion on L134 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L123 ('finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs (H5)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs \\\\(H5\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.ok at L134 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L134)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l135": {
+      "outcome": "Pass",
+      "expected": "The assertion on L135 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L123 ('finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs (H5)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs \\\\(H5\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.ok at L135 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L135)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l136": {
+      "outcome": "Pass",
+      "expected": "The assertion on L136 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L123 ('finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs (H5)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs \\\\(H5\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.ok at L136 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L136)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l137": {
+      "outcome": "Pass",
+      "expected": "The assertion on L137 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L123 ('finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs (H5)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs \\\\(H5\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.ok at L137 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L137)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l139": {
+      "outcome": "Pass",
+      "expected": "The assertion on L139 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L123 ('finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs (H5)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs \\\\(H5\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.ok at L139 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L139)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l140": {
+      "outcome": "Pass",
+      "expected": "The assertion on L140 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L123 ('finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs (H5)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs \\\\(H5\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.ok at L140 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L140)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l141": {
+      "outcome": "Pass",
+      "expected": "The assertion on L141 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L123 ('finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs (H5)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs \\\\(H5\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.ok at L141 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L141)"
+    },
+    "INV:src/utils/pdfFinish.test.ts/finishpdfbytes-sets-exact-a4-trimbox-and-3-mm-bleedbox-on-230-x-317-mm-pre-l142": {
+      "outcome": "Pass",
+      "expected": "The assertion on L142 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/pdfFinish.test.ts:L123 ('finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs (H5)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^finishPdfBytes sets exact A4 TrimBox and 3 mm BleedBox on 230 x 317 mm press PDFs \\\\(H5\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 812.0ms); pinned assertion assert.ok at L142 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/pdfFinish.test.ts (L142)"
+    },
+    "INV:src/utils/preflight.test.ts/isvalidcalendarisodate-rejects-impossible-calendar-dates-and-accepts-leap--l18": {
+      "outcome": "Pass",
+      "expected": "The assertion on L28 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L27 ('isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days$': exitCode=0 (tests=1, pass=1, fail=0, 531.0ms); pinned assertion assert.equal at L28 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L28)"
+    },
+    "INV:src/utils/preflight.test.ts/isvalidcalendarisodate-rejects-impossible-calendar-dates-and-accepts-leap--l19": {
+      "outcome": "Pass",
+      "expected": "The assertion on L29 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L27 ('isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days$': exitCode=0 (tests=1, pass=1, fail=0, 531.0ms); pinned assertion assert.equal at L29 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L29)"
+    },
+    "INV:src/utils/preflight.test.ts/isvalidcalendarisodate-rejects-impossible-calendar-dates-and-accepts-leap--l20": {
+      "outcome": "Pass",
+      "expected": "The assertion on L30 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L27 ('isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days$': exitCode=0 (tests=1, pass=1, fail=0, 531.0ms); pinned assertion assert.equal at L30 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L30)"
+    },
+    "INV:src/utils/preflight.test.ts/isvalidcalendarisodate-rejects-impossible-calendar-dates-and-accepts-leap--l21": {
+      "outcome": "Pass",
+      "expected": "The assertion on L31 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L27 ('isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days$': exitCode=0 (tests=1, pass=1, fail=0, 531.0ms); pinned assertion assert.equal at L31 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L31)"
+    },
+    "INV:src/utils/preflight.test.ts/isvalidcalendarisodate-rejects-impossible-calendar-dates-and-accepts-leap--l22": {
+      "outcome": "Pass",
+      "expected": "The assertion on L32 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L27 ('isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^isValidCalendarIsoDate rejects impossible calendar dates and accepts leap days$': exitCode=0 (tests=1, pass=1, fail=0, 531.0ms); pinned assertion assert.equal at L32 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L32)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-rejects-impossible-calendar-dates-in-revision-history-l47": {
+      "outcome": "Pass",
+      "expected": "The assertion on L57 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L35 ('runDocumentPreflight rejects impossible calendar dates in revision history rows (BUG-04)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight rejects impossible calendar dates in revision history rows \\\\(BUG-04\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 469.0ms); pinned assertion assert.equal at L57-L62 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L57-L62)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-flags-heading-inside-additional-app-appendices-under--l78": {
+      "outcome": "Pass",
+      "expected": "The assertion on L88 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L65 ('runDocumentPreflight flags # Heading inside additional app* appendices under E05 \u00a75.2.2') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight flags # Heading inside additional app\\\\* appendices under E05 \u00a75\\\\.2\\\\.2$': exitCode=0 (tests=1, pass=1, fail=0, 516.0ms); pinned assertion assert.equal at L88-L96 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L88-L96)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-4-8-for-wide-portrait-tables-and-lands-l114": {
+      "outcome": "Pass",
+      "expected": "The assertion on L124 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L99 ('runDocumentPreflight enforces E05 \u00a75.4.8 for wide portrait tables and {landscape} overflow') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight enforces E05 \u00a75\\\\.4\\\\.8 for wide portrait tables and \\\\{landscape\\\\} overflow$': exitCode=0 (tests=1, pass=1, fail=0, 422.0ms); pinned assertion assert.equal at L124-L129 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L124-L129)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-4-8-for-wide-portrait-tables-and-lands-l136": {
+      "outcome": "Pass",
+      "expected": "The assertion on L146 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L99 ('runDocumentPreflight enforces E05 \u00a75.4.8 for wide portrait tables and {landscape} overflow') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight enforces E05 \u00a75\\\\.4\\\\.8 for wide portrait tables and \\\\{landscape\\\\} overflow$': exitCode=0 (tests=1, pass=1, fail=0, 422.0ms); pinned assertion assert.equal at L146-L149 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L146-L149)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-4-8-for-wide-portrait-tables-and-lands-l161": {
+      "outcome": "Pass",
+      "expected": "The assertion on L171 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L99 ('runDocumentPreflight enforces E05 \u00a75.4.8 for wide portrait tables and {landscape} overflow') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight enforces E05 \u00a75\\\\.4\\\\.8 for wide portrait tables and \\\\{landscape\\\\} overflow$': exitCode=0 (tests=1, pass=1, fail=0, 422.0ms); pinned assertion assert.equal at L171-L176 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L171-L176)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-7-2-for-missing-targets-duplicate-ids--l194": {
+      "outcome": "Pass",
+      "expected": "The assertion on L204 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L179 ('runDocumentPreflight enforces E05 \u00a75.7.2 for missing targets, duplicate IDs, and reserved DOM IDs') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight enforces E05 \u00a75\\\\.7\\\\.2 for missing targets, duplicate IDs, and reserved DOM IDs$': exitCode=0 (tests=1, pass=1, fail=0, 421.0ms); pinned assertion assert.equal at L204-L207 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L204-L207)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-7-2-for-missing-targets-duplicate-ids--l198": {
+      "outcome": "Pass",
+      "expected": "The assertion on L208 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L179 ('runDocumentPreflight enforces E05 \u00a75.7.2 for missing targets, duplicate IDs, and reserved DOM IDs') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight enforces E05 \u00a75\\\\.7\\\\.2 for missing targets, duplicate IDs, and reserved DOM IDs$': exitCode=0 (tests=1, pass=1, fail=0, 421.0ms); pinned assertion assert.equal at L208-L211 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L208-L211)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-7-2-for-missing-targets-duplicate-ids--l202": {
+      "outcome": "Pass",
+      "expected": "The assertion on L212 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L179 ('runDocumentPreflight enforces E05 \u00a75.7.2 for missing targets, duplicate IDs, and reserved DOM IDs') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight enforces E05 \u00a75\\\\.7\\\\.2 for missing targets, duplicate IDs, and reserved DOM IDs$': exitCode=0 (tests=1, pass=1, fail=0, 421.0ms); pinned assertion assert.equal at L212-L215 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L212-L215)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-enforces-e05-5-7-2-for-missing-targets-duplicate-ids--l206": {
+      "outcome": "Pass",
+      "expected": "The assertion on L216 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L179 ('runDocumentPreflight enforces E05 \u00a75.7.2 for missing targets, duplicate IDs, and reserved DOM IDs') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight enforces E05 \u00a75\\\\.7\\\\.2 for missing targets, duplicate IDs, and reserved DOM IDs$': exitCode=0 (tests=1, pass=1, fail=0, 421.0ms); pinned assertion assert.equal at L216-L219 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L216-L219)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l236": {
+      "outcome": "Pass",
+      "expected": "The assertion on L246 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L224 ('runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 \u00a75.6.4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix \\\\(E05 \u00a75\\\\.6\\\\.4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 594.0ms); pinned assertion assert.equal at L246 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L246)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l244": {
+      "outcome": "Pass",
+      "expected": "The assertion on L254 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L224 ('runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 \u00a75.6.4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix \\\\(E05 \u00a75\\\\.6\\\\.4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 594.0ms); pinned assertion assert.ok at L254 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L254)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l245": {
+      "outcome": "Pass",
+      "expected": "The assertion on L255 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L224 ('runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 \u00a75.6.4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix \\\\(E05 \u00a75\\\\.6\\\\.4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 594.0ms); pinned assertion assert.equal at L255 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L255)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l246": {
+      "outcome": "Pass",
+      "expected": "The assertion on L256 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L224 ('runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 \u00a75.6.4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix \\\\(E05 \u00a75\\\\.6\\\\.4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 594.0ms); pinned assertion assert.equal at L256 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L256)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l247": {
+      "outcome": "Pass",
+      "expected": "The assertion on L257 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L224 ('runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 \u00a75.6.4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix \\\\(E05 \u00a75\\\\.6\\\\.4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 594.0ms); pinned assertion assert.match at L257 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L257)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l251": {
+      "outcome": "Pass",
+      "expected": "The assertion on L261 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L224 ('runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 \u00a75.6.4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix \\\\(E05 \u00a75\\\\.6\\\\.4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 594.0ms); pinned assertion assert.ok at L261 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L261)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-blocks-unsafe-or-off-palette-diagram-svgs-with-a-sani-l252": {
+      "outcome": "Pass",
+      "expected": "The assertion on L262 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L224 ('runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix (E05 \u00a75.6.4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight blocks unsafe or off-palette diagram SVGs with a sanitize quick-fix \\\\(E05 \u00a75\\\\.6\\\\.4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 594.0ms); pinned assertion assert.equal at L262 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L262)"
+    },
+    "INV:src/utils/preflight.test.ts/a-flowed-page-that-still-overflows-becomes-a-blocking-e01-5-2-check-on-its-l271": {
+      "outcome": "Pass",
+      "expected": "The assertion on L281 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L265 ('a flowed page that still overflows becomes a blocking E01 \u00a75.2 check on its section') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^a flowed page that still overflows becomes a blocking E01 \u00a75\\\\.2 check on its section$': exitCode=0 (tests=1, pass=1, fail=0, 516.0ms); pinned assertion assert.equal at L281 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L281)"
+    },
+    "INV:src/utils/preflight.test.ts/a-flowed-page-that-still-overflows-becomes-a-blocking-e01-5-2-check-on-its-l272": {
+      "outcome": "Pass",
+      "expected": "The assertion on L282 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L265 ('a flowed page that still overflows becomes a blocking E01 \u00a75.2 check on its section') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^a flowed page that still overflows becomes a blocking E01 \u00a75\\\\.2 check on its section$': exitCode=0 (tests=1, pass=1, fail=0, 516.0ms); pinned assertion assert.equal at L282 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L282)"
+    },
+    "INV:src/utils/preflight.test.ts/a-flowed-page-that-still-overflows-becomes-a-blocking-e01-5-2-check-on-its-l273": {
+      "outcome": "Pass",
+      "expected": "The assertion on L283 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L265 ('a flowed page that still overflows becomes a blocking E01 \u00a75.2 check on its section') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^a flowed page that still overflows becomes a blocking E01 \u00a75\\\\.2 check on its section$': exitCode=0 (tests=1, pass=1, fail=0, 516.0ms); pinned assertion assert.match at L283 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L283)"
+    },
+    "INV:src/utils/preflight.test.ts/a-flowed-page-that-still-overflows-becomes-a-blocking-e01-5-2-check-on-its-l274": {
+      "outcome": "Pass",
+      "expected": "The assertion on L284 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L265 ('a flowed page that still overflows becomes a blocking E01 \u00a75.2 check on its section') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^a flowed page that still overflows becomes a blocking E01 \u00a75\\\\.2 check on its section$': exitCode=0 (tests=1, pass=1, fail=0, 516.0ms); pinned assertion assert.equal at L284 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L284)"
+    },
+    "INV:src/utils/preflight.test.ts/a-flowed-page-that-still-overflows-becomes-a-blocking-e01-5-2-check-on-its-l275": {
+      "outcome": "Pass",
+      "expected": "The assertion on L285 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L265 ('a flowed page that still overflows becomes a blocking E01 \u00a75.2 check on its section') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^a flowed page that still overflows becomes a blocking E01 \u00a75\\\\.2 check on its section$': exitCode=0 (tests=1, pass=1, fail=0, 516.0ms); pinned assertion assert.equal at L285 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L285)"
+    },
+    "INV:src/utils/preflight.test.ts/identical-checks-in-one-section-are-listed-once-defect-audit-l10-l294": {
+      "outcome": "Pass",
+      "expected": "The assertion on L304 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L288 ('identical checks in one section are listed once (defect audit L10)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^identical checks in one section are listed once \\\\(defect audit L10\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 422.0ms); pinned assertion assert.equal at L304 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L304)"
+    },
+    "INV:src/utils/preflight.test.ts/identical-checks-in-one-section-are-listed-once-defect-audit-l10-l295": {
+      "outcome": "Pass",
+      "expected": "The assertion on L305 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L288 ('identical checks in one section are listed once (defect audit L10)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^identical checks in one section are listed once \\\\(defect audit L10\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 422.0ms); pinned assertion assert.deepEqual at L305 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L305)"
+    },
+    "INV:src/utils/preflight.test.ts/cover-overflow-measured-on-the-rendered-cover-blocks-export-and-names-the--l308": {
+      "outcome": "Pass",
+      "expected": "The assertion on L318 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L308 ('cover overflow measured on the rendered cover blocks export and names the field (E01 \u00a75.5.5)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^cover overflow measured on the rendered cover blocks export and names the field \\\\(E01 \u00a75\\\\.5\\\\.5\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L318 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L318)"
+    },
+    "INV:src/utils/preflight.test.ts/cover-overflow-measured-on-the-rendered-cover-blocks-export-and-names-the--l309": {
+      "outcome": "Pass",
+      "expected": "The assertion on L319 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L308 ('cover overflow measured on the rendered cover blocks export and names the field (E01 \u00a75.5.5)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^cover overflow measured on the rendered cover blocks export and names the field \\\\(E01 \u00a75\\\\.5\\\\.5\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L319 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L319)"
+    },
+    "INV:src/utils/preflight.test.ts/cover-overflow-measured-on-the-rendered-cover-blocks-export-and-names-the--l312": {
+      "outcome": "Pass",
+      "expected": "The assertion on L322 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L308 ('cover overflow measured on the rendered cover blocks export and names the field (E01 \u00a75.5.5)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^cover overflow measured on the rendered cover blocks export and names the field \\\\(E01 \u00a75\\\\.5\\\\.5\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.deepEqual at L322 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L322)"
+    },
+    "INV:src/utils/preflight.test.ts/cover-overflow-measured-on-the-rendered-cover-blocks-export-and-names-the--l313": {
+      "outcome": "Pass",
+      "expected": "The assertion on L323 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L308 ('cover overflow measured on the rendered cover blocks export and names the field (E01 \u00a75.5.5)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^cover overflow measured on the rendered cover blocks export and names the field \\\\(E01 \u00a75\\\\.5\\\\.5\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.ok at L323 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L323)"
+    },
+    "INV:src/utils/preflight.test.ts/cover-checks-include-the-waiver-disclosure-and-field-limits-l327": {
+      "outcome": "Pass",
+      "expected": "The assertion on L337 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L326 ('cover checks include the waiver disclosure and field limits') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^cover checks include the waiver disclosure and field limits$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.ok at L337 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L337)"
+    },
+    "INV:src/utils/preflight.test.ts/cover-checks-include-the-waiver-disclosure-and-field-limits-l328": {
+      "outcome": "Pass",
+      "expected": "The assertion on L338 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L326 ('cover checks include the waiver disclosure and field limits') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^cover checks include the waiver disclosure and field limits$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.ok at L338 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L338)"
+    },
+    "INV:src/utils/preflight.test.ts/cover-checks-include-the-waiver-disclosure-and-field-limits-l329": {
+      "outcome": "Pass",
+      "expected": "The assertion on L339 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L326 ('cover checks include the waiver disclosure and field limits') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^cover checks include the waiver disclosure and field limits$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.ok at L339 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L339)"
+    },
+    "INV:src/utils/preflight.test.ts/export-page-ranges-accept-single-pages-ranges-and-comma-lists-defect-audit-l333": {
+      "outcome": "Pass",
+      "expected": "The assertion on L343 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L342 ('export page ranges accept single pages, ranges and comma lists (defect audit L10)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^export page ranges accept single pages, ranges and comma lists \\\\(defect audit L10\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 610.0ms); pinned assertion assert.deepEqual at L343 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L343)"
+    },
+    "INV:src/utils/preflight.test.ts/export-page-ranges-accept-single-pages-ranges-and-comma-lists-defect-audit-l334": {
+      "outcome": "Pass",
+      "expected": "The assertion on L344 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L342 ('export page ranges accept single pages, ranges and comma lists (defect audit L10)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^export page ranges accept single pages, ranges and comma lists \\\\(defect audit L10\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 610.0ms); pinned assertion assert.deepEqual at L344 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L344)"
+    },
+    "INV:src/utils/preflight.test.ts/export-page-ranges-accept-single-pages-ranges-and-comma-lists-defect-audit-l335": {
+      "outcome": "Pass",
+      "expected": "The assertion on L345 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L342 ('export page ranges accept single pages, ranges and comma lists (defect audit L10)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^export page ranges accept single pages, ranges and comma lists \\\\(defect audit L10\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 610.0ms); pinned assertion assert.deepEqual at L345 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L345)"
+    },
+    "INV:src/utils/preflight.test.ts/export-page-ranges-accept-single-pages-ranges-and-comma-lists-defect-audit-l336": {
+      "outcome": "Pass",
+      "expected": "The assertion on L346 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L342 ('export page ranges accept single pages, ranges and comma lists (defect audit L10)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^export page ranges accept single pages, ranges and comma lists \\\\(defect audit L10\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 610.0ms); pinned assertion assert.deepEqual at L346 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L346)"
+    },
+    "INV:src/utils/preflight.test.ts/export-page-ranges-accept-single-pages-ranges-and-comma-lists-defect-audit-l338": {
+      "outcome": "Pass",
+      "expected": "The assertion on L348 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L342 ('export page ranges accept single pages, ranges and comma lists (defect audit L10)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^export page ranges accept single pages, ranges and comma lists \\\\(defect audit L10\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 610.0ms); pinned assertion assert.equal at L348 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L348)"
+    },
+    "INV:src/utils/preflight.test.ts/measured-16-9-slide-overflow-adds-a-blocking-e04-5-2-3-issue-even-under-12-l345": {
+      "outcome": "Pass",
+      "expected": "The assertion on L355 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L352 ('measured 16:9 slide overflow adds a blocking E04 \u00a75.2.3 issue even under 12 lines (defect audit H4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^measured 16:9 slide overflow adds a blocking E04 \u00a75\\\\.2\\\\.3 issue even under 12 lines \\\\(defect audit H4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 500.0ms); pinned assertion assert.equal at L355 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L355)"
+    },
+    "INV:src/utils/preflight.test.ts/measured-16-9-slide-overflow-adds-a-blocking-e04-5-2-3-issue-even-under-12-l349": {
+      "outcome": "Pass",
+      "expected": "The assertion on L359 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L352 ('measured 16:9 slide overflow adds a blocking E04 \u00a75.2.3 issue even under 12 lines (defect audit H4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^measured 16:9 slide overflow adds a blocking E04 \u00a75\\\\.2\\\\.3 issue even under 12 lines \\\\(defect audit H4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 500.0ms); pinned assertion assert.ok at L359-L362 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L359-L362)"
+    },
+    "INV:src/utils/preflight.test.ts/measured-16-9-slide-overflow-adds-a-blocking-e04-5-2-3-issue-even-under-12-l353": {
+      "outcome": "Pass",
+      "expected": "The assertion on L363 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L352 ('measured 16:9 slide overflow adds a blocking E04 \u00a75.2.3 issue even under 12 lines (defect audit H4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^measured 16:9 slide overflow adds a blocking E04 \u00a75\\\\.2\\\\.3 issue even under 12 lines \\\\(defect audit H4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 500.0ms); pinned assertion assert.equal at L363 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L363)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-validates-asset-id-figures-for-missing-refs-and-unsaf-l389": {
+      "outcome": "Pass",
+      "expected": "The assertion on L399 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L366 ('runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 \u00a75.6.2 / \u00a75.6.4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs \\\\(E05 \u00a75\\\\.6\\\\.2 / \u00a75\\\\.6\\\\.4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 437.0ms); pinned assertion assert.ok at L399 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L399)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-validates-asset-id-figures-for-missing-refs-and-unsaf-l390": {
+      "outcome": "Pass",
+      "expected": "The assertion on L400 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L366 ('runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 \u00a75.6.2 / \u00a75.6.4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs \\\\(E05 \u00a75\\\\.6\\\\.2 / \u00a75\\\\.6\\\\.4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 437.0ms); pinned assertion assert.equal at L400 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L400)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-validates-asset-id-figures-for-missing-refs-and-unsaf-l395": {
+      "outcome": "Pass",
+      "expected": "The assertion on L405 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L366 ('runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 \u00a75.6.2 / \u00a75.6.4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs \\\\(E05 \u00a75\\\\.6\\\\.2 / \u00a75\\\\.6\\\\.4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 437.0ms); pinned assertion assert.ok at L405 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L405)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-validates-asset-id-figures-for-missing-refs-and-unsaf-l396": {
+      "outcome": "Pass",
+      "expected": "The assertion on L406 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L366 ('runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 \u00a75.6.2 / \u00a75.6.4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs \\\\(E05 \u00a75\\\\.6\\\\.2 / \u00a75\\\\.6\\\\.4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 437.0ms); pinned assertion assert.equal at L406 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L406)"
+    },
+    "INV:src/utils/preflight.test.ts/rundocumentpreflight-validates-asset-id-figures-for-missing-refs-and-unsaf-l399": {
+      "outcome": "Pass",
+      "expected": "The assertion on L409 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/preflight.test.ts:L366 ('runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs (E05 \u00a75.6.2 / \u00a75.6.4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^runDocumentPreflight validates asset:<id> figures for missing refs and unsafe SVGs \\\\(E05 \u00a75\\\\.6\\\\.2 / \u00a75\\\\.6\\\\.4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 437.0ms); pinned assertion assert.equal at L409-L412 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/preflight.test.ts (L409-L412)"
+    },
+    "INV:src/utils/storage.test.ts/generateuniquecopycode-produces-non-colliding-copy-codes-l65": {
+      "outcome": "Pass",
+      "expected": "The assertion on L65 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L64 ('generateUniqueCopyCode produces non-colliding copy codes') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^generateUniqueCopyCode produces non-colliding copy codes$': exitCode=0 (tests=1, pass=1, fail=0, 609.0ms); pinned assertion assert.equal at L65 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L65)"
+    },
+    "INV:src/utils/storage.test.ts/generateuniquecopycode-produces-non-colliding-copy-codes-l66": {
+      "outcome": "Pass",
+      "expected": "The assertion on L66 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L64 ('generateUniqueCopyCode produces non-colliding copy codes') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^generateUniqueCopyCode produces non-colliding copy codes$': exitCode=0 (tests=1, pass=1, fail=0, 609.0ms); pinned assertion assert.equal at L66-L69 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L66-L69)"
+    },
+    "INV:src/utils/storage.test.ts/generateuniquecopycode-produces-non-colliding-copy-codes-l70": {
+      "outcome": "Pass",
+      "expected": "The assertion on L70 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L64 ('generateUniqueCopyCode produces non-colliding copy codes') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^generateUniqueCopyCode produces non-colliding copy codes$': exitCode=0 (tests=1, pass=1, fail=0, 609.0ms); pinned assertion assert.equal at L70-L73 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L70-L73)"
+    },
+    "INV:src/utils/storage.test.ts/saveactiveformaldraft-matches-strictly-by-docid-and-does-not-overwrite-sam-l97": {
+      "outcome": "Pass",
+      "expected": "The assertion on L97 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L76 ('saveActiveFormalDraft matches strictly by docId and does not overwrite same-code items') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^saveActiveFormalDraft matches strictly by docId and does not overwrite same-code items$': exitCode=0 (tests=1, pass=1, fail=0, 438.0ms); pinned assertion assert.equal at L97 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L97)"
+    },
+    "INV:src/utils/storage.test.ts/saveactiveformaldraft-matches-strictly-by-docid-and-does-not-overwrite-sam-l98": {
+      "outcome": "Pass",
+      "expected": "The assertion on L98 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L76 ('saveActiveFormalDraft matches strictly by docId and does not overwrite same-code items') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^saveActiveFormalDraft matches strictly by docId and does not overwrite same-code items$': exitCode=0 (tests=1, pass=1, fail=0, 438.0ms); pinned assertion assert.equal at L98 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L98)"
+    },
+    "INV:src/utils/storage.test.ts/saveactiveformaldraft-matches-strictly-by-docid-and-does-not-overwrite-sam-l99": {
+      "outcome": "Pass",
+      "expected": "The assertion on L99 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L76 ('saveActiveFormalDraft matches strictly by docId and does not overwrite same-code items') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^saveActiveFormalDraft matches strictly by docId and does not overwrite same-code items$': exitCode=0 (tests=1, pass=1, fail=0, 438.0ms); pinned assertion assert.equal at L99-L102 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L99-L102)"
+    },
+    "INV:src/utils/storage.test.ts/savepresentationitem-matches-strictly-by-docid-and-does-not-overwrite-same-l120": {
+      "outcome": "Pass",
+      "expected": "The assertion on L120 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L106 ('savePresentationItem matches strictly by docId and does not overwrite same-code decks') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^savePresentationItem matches strictly by docId and does not overwrite same-code decks$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L120 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L120)"
+    },
+    "INV:src/utils/storage.test.ts/savepresentationitem-matches-strictly-by-docid-and-does-not-overwrite-same-l121": {
+      "outcome": "Pass",
+      "expected": "The assertion on L121 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L106 ('savePresentationItem matches strictly by docId and does not overwrite same-code decks') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^savePresentationItem matches strictly by docId and does not overwrite same-code decks$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L121-L124 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L121-L124)"
+    },
+    "INV:src/utils/storage.test.ts/savepresentationitem-matches-strictly-by-docid-and-does-not-overwrite-same-l125": {
+      "outcome": "Pass",
+      "expected": "The assertion on L125 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L106 ('savePresentationItem matches strictly by docId and does not overwrite same-code decks') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^savePresentationItem matches strictly by docId and does not overwrite same-code decks$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L125-L128 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L125-L128)"
+    },
+    "INV:src/utils/storage.test.ts/saveworkspacelibrary-clears-draft-key-when-the-active-formal-document-is-d-l146": {
+      "outcome": "Pass",
+      "expected": "The assertion on L146 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L132 ('saveWorkspaceLibrary clears DRAFT_KEY when the active Formal Document is deleted') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^saveWorkspaceLibrary clears DRAFT_KEY when the active Formal Document is deleted$': exitCode=0 (tests=1, pass=1, fail=0, 453.0ms); pinned assertion assert.ok at L146 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L146)"
+    },
+    "INV:src/utils/storage.test.ts/saveworkspacelibrary-clears-draft-key-when-the-active-formal-document-is-d-l150": {
+      "outcome": "Pass",
+      "expected": "The assertion on L150 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L132 ('saveWorkspaceLibrary clears DRAFT_KEY when the active Formal Document is deleted') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^saveWorkspaceLibrary clears DRAFT_KEY when the active Formal Document is deleted$': exitCode=0 (tests=1, pass=1, fail=0, 453.0ms); pinned assertion assert.equal at L150 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L150)"
+    },
+    "INV:src/utils/storage.test.ts/saveworkspacelibrary-clears-draft-key-when-the-active-formal-document-is-d-l154": {
+      "outcome": "Pass",
+      "expected": "The assertion on L154 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L132 ('saveWorkspaceLibrary clears DRAFT_KEY when the active Formal Document is deleted') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^saveWorkspaceLibrary clears DRAFT_KEY when the active Formal Document is deleted$': exitCode=0 (tests=1, pass=1, fail=0, 453.0ms); pinned assertion assert.equal at L154 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L154)"
+    },
+    "INV:src/utils/storage.test.ts/saveworkspacelibrary-clears-draft-key-when-the-active-formal-document-is-d-l155": {
+      "outcome": "Pass",
+      "expected": "The assertion on L155 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L132 ('saveWorkspaceLibrary clears DRAFT_KEY when the active Formal Document is deleted') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^saveWorkspaceLibrary clears DRAFT_KEY when the active Formal Document is deleted$': exitCode=0 (tests=1, pass=1, fail=0, 453.0ms); pinned assertion assert.equal at L155 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L155)"
+    },
+    "INV:src/utils/storage.test.ts/parseimportedfilesdetailed-rejects-malformed-json-and-unsupported-files-cl-l176": {
+      "outcome": "Pass",
+      "expected": "The assertion on L176 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L166 ('parseImportedFilesDetailed rejects malformed JSON and unsupported files cleanly (BUG-05)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFilesDetailed rejects malformed JSON and unsupported files cleanly \\\\(BUG-05\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 407.0ms); pinned assertion assert.equal at L176 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L176)"
+    },
+    "INV:src/utils/storage.test.ts/parseimportedfilesdetailed-rejects-malformed-json-and-unsupported-files-cl-l177": {
+      "outcome": "Pass",
+      "expected": "The assertion on L177 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L166 ('parseImportedFilesDetailed rejects malformed JSON and unsupported files cleanly (BUG-05)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFilesDetailed rejects malformed JSON and unsupported files cleanly \\\\(BUG-05\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 407.0ms); pinned assertion assert.equal at L177 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L177)"
+    },
+    "INV:src/utils/storage.test.ts/parseimportedfilesdetailed-rejects-malformed-json-and-unsupported-files-cl-l178": {
+      "outcome": "Pass",
+      "expected": "The assertion on L178 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L166 ('parseImportedFilesDetailed rejects malformed JSON and unsupported files cleanly (BUG-05)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFilesDetailed rejects malformed JSON and unsupported files cleanly \\\\(BUG-05\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 407.0ms); pinned assertion assert.match at L178 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L178)"
+    },
+    "INV:src/utils/storage.test.ts/parseimportedfilesdetailed-rejects-malformed-json-and-unsupported-files-cl-l179": {
+      "outcome": "Pass",
+      "expected": "The assertion on L179 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L166 ('parseImportedFilesDetailed rejects malformed JSON and unsupported files cleanly (BUG-05)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFilesDetailed rejects malformed JSON and unsupported files cleanly \\\\(BUG-05\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 407.0ms); pinned assertion assert.match at L179 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L179)"
+    },
+    "INV:src/utils/storage.test.ts/parseimportedfilesdetailed-rejects-malformed-json-and-unsupported-files-cl-l180": {
+      "outcome": "Pass",
+      "expected": "The assertion on L180 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L166 ('parseImportedFilesDetailed rejects malformed JSON and unsupported files cleanly (BUG-05)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^parseImportedFilesDetailed rejects malformed JSON and unsupported files cleanly \\\\(BUG-05\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 407.0ms); pinned assertion assert.match at L180 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L180)"
+    },
+    "INV:src/utils/storage.test.ts/saveworkspacelibrary-surfaces-quotaexceedederror-via-storage-error-handler-l205": {
+      "outcome": "Pass",
+      "expected": "The assertion on L205 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L183 ('saveWorkspaceLibrary surfaces QuotaExceededError via storage error handler (BUG-05)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^saveWorkspaceLibrary surfaces QuotaExceededError via storage error handler \\\\(BUG-05\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 390.0ms); pinned assertion assert.match at L205 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L205)"
+    },
+    "INV:src/utils/storage.test.ts/saveworkspacelibrary-surfaces-quotaexceedederror-via-storage-error-handler-l206": {
+      "outcome": "Pass",
+      "expected": "The assertion on L206 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L183 ('saveWorkspaceLibrary surfaces QuotaExceededError via storage error handler (BUG-05)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^saveWorkspaceLibrary surfaces QuotaExceededError via storage error handler \\\\(BUG-05\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 390.0ms); pinned assertion assert.equal at L206 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L206)"
+    },
+    "INV:src/utils/storage.test.ts/saveworkspacelibrary-surfaces-quotaexceedederror-via-storage-error-handler-l208": {
+      "outcome": "Pass",
+      "expected": "The assertion on L208 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L183 ('saveWorkspaceLibrary surfaces QuotaExceededError via storage error handler (BUG-05)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^saveWorkspaceLibrary surfaces QuotaExceededError via storage error handler \\\\(BUG-05\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 390.0ms); pinned assertion assert.equal at L208 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L208)"
+    },
+    "INV:src/utils/storage.test.ts/saveactiveformaldraft-and-savepresentationitem-preserve-updatedat-when-tou-l228": {
+      "outcome": "Pass",
+      "expected": "The assertion on L228 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L219 ('saveActiveFormalDraft and savePresentationItem preserve updatedAt when touchUpdatedAt is false (M4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^saveActiveFormalDraft and savePresentationItem preserve updatedAt when touchUpdatedAt is false \\\\(M4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 438.0ms); pinned assertion assert.equal at L228 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L228)"
+    },
+    "INV:src/utils/storage.test.ts/saveactiveformaldraft-and-savepresentationitem-preserve-updatedat-when-tou-l231": {
+      "outcome": "Pass",
+      "expected": "The assertion on L231 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L219 ('saveActiveFormalDraft and savePresentationItem preserve updatedAt when touchUpdatedAt is false (M4)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^saveActiveFormalDraft and savePresentationItem preserve updatedAt when touchUpdatedAt is false \\\\(M4\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 438.0ms); pinned assertion assert.equal at L231 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L231)"
+    },
+    "INV:src/utils/storage.test.ts/loadworkspacelibrary-preserves-corrupt-library-json-under-backup-key-and-r-l242": {
+      "outcome": "Pass",
+      "expected": "The assertion on L242 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L235 ('loadWorkspaceLibrary preserves corrupt library JSON under backup key and reports an alert (M6)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^loadWorkspaceLibrary preserves corrupt library JSON under backup key and reports an alert \\\\(M6\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.deepEqual at L242 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L242)"
+    },
+    "INV:src/utils/storage.test.ts/loadworkspacelibrary-preserves-corrupt-library-json-under-backup-key-and-r-l243": {
+      "outcome": "Pass",
+      "expected": "The assertion on L243 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L235 ('loadWorkspaceLibrary preserves corrupt library JSON under backup key and reports an alert (M6)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^loadWorkspaceLibrary preserves corrupt library JSON under backup key and reports an alert \\\\(M6\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L243 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L243)"
+    },
+    "INV:src/utils/storage.test.ts/loadworkspacelibrary-preserves-corrupt-library-json-under-backup-key-and-r-l244": {
+      "outcome": "Pass",
+      "expected": "The assertion on L244 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L235 ('loadWorkspaceLibrary preserves corrupt library JSON under backup key and reports an alert (M6)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^loadWorkspaceLibrary preserves corrupt library JSON under backup key and reports an alert \\\\(M6\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.match at L244 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L244)"
+    },
+    "INV:src/utils/storage.test.ts/checklocalstoragebudgetforchars-rejects-payloads-exceeding-remaining-brows-l252": {
+      "outcome": "Pass",
+      "expected": "The assertion on L252 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L249 ('checkLocalStorageBudgetForChars rejects payloads exceeding remaining browser quota (M7)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^checkLocalStorageBudgetForChars rejects payloads exceeding remaining browser quota \\\\(M7\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L252 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L252)"
+    },
+    "INV:src/utils/storage.test.ts/checklocalstoragebudgetforchars-rejects-payloads-exceeding-remaining-brows-l255": {
+      "outcome": "Pass",
+      "expected": "The assertion on L255 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L249 ('checkLocalStorageBudgetForChars rejects payloads exceeding remaining browser quota (M7)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^checkLocalStorageBudgetForChars rejects payloads exceeding remaining browser quota \\\\(M7\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L255 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L255)"
+    },
+    "INV:src/utils/storage.test.ts/checklocalstoragebudgetforchars-rejects-payloads-exceeding-remaining-brows-l256": {
+      "outcome": "Pass",
+      "expected": "The assertion on L256 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L249 ('checkLocalStorageBudgetForChars rejects payloads exceeding remaining browser quota (M7)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^checkLocalStorageBudgetForChars rejects payloads exceeding remaining browser quota \\\\(M7\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.match at L256 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L256)"
+    },
+    "INV:src/utils/storage.test.ts/formattimestamp-formats-timestamps-in-iso-8601-yyyy-mm-dd-hh-mm-with-year--l262": {
+      "outcome": "Pass",
+      "expected": "The assertion on L262 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L260 ('formatTimestamp formats timestamps in ISO 8601 YYYY-MM-DD HH:mm with year (L5, C04 \u00a75.1.1)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^formatTimestamp formats timestamps in ISO 8601 YYYY-MM-DD HH:mm with year \\\\(L5, C04 \u00a75\\\\.1\\\\.1\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.match at L262 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L262)"
+    },
+    "INV:src/utils/storage.test.ts/formattimestamp-formats-timestamps-in-iso-8601-yyyy-mm-dd-hh-mm-with-year--l263": {
+      "outcome": "Pass",
+      "expected": "The assertion on L263 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L260 ('formatTimestamp formats timestamps in ISO 8601 YYYY-MM-DD HH:mm with year (L5, C04 \u00a75.1.1)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^formatTimestamp formats timestamps in ISO 8601 YYYY-MM-DD HH:mm with year \\\\(L5, C04 \u00a75\\\\.1\\\\.1\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L263 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L263)"
+    },
+    "INV:src/utils/storage.test.ts/formattimestamp-formats-timestamps-in-iso-8601-yyyy-mm-dd-hh-mm-with-year--l264": {
+      "outcome": "Pass",
+      "expected": "The assertion on L264 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L260 ('formatTimestamp formats timestamps in ISO 8601 YYYY-MM-DD HH:mm with year (L5, C04 \u00a75.1.1)') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^formatTimestamp formats timestamps in ISO 8601 YYYY-MM-DD HH:mm with year \\\\(L5, C04 \u00a75\\\\.1\\\\.1\\\\)$': exitCode=0 (tests=1, pass=1, fail=0, 375.0ms); pinned assertion assert.equal at L264 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L264)"
+    },
+    "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l296": {
+      "outcome": "Pass",
+      "expected": "The assertion on L296 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L267 ('legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L296 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L296)"
+    },
+    "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l297": {
+      "outcome": "Pass",
+      "expected": "The assertion on L297 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L267 ('legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L297-L300 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L297-L300)"
+    },
+    "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l301": {
+      "outcome": "Pass",
+      "expected": "The assertion on L301 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L267 ('legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L301 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L301)"
+    },
+    "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l302": {
+      "outcome": "Pass",
+      "expected": "The assertion on L302 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L267 ('legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L302-L305 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L302-L305)"
+    },
+    "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l316": {
+      "outcome": "Pass",
+      "expected": "The assertion on L316 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L267 ('legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L316 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L316)"
+    },
+    "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l317": {
+      "outcome": "Pass",
+      "expected": "The assertion on L317 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L267 ('legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L317 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L317)"
+    },
+    "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l319": {
+      "outcome": "Pass",
+      "expected": "The assertion on L319 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L267 ('legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L319 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L319)"
+    },
+    "INV:src/utils/storage.test.ts/legacy-saved-and-imported-drafts-normalize-auto-contents-section-to-table--l320": {
+      "outcome": "Pass",
+      "expected": "The assertion on L320 succeeds for the named fixture and expected value shown in pinned source.",
+      "actual": "Callback src/utils/storage.test.ts:L267 ('legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode') executed via node v22.24.0 + tsx 4.23.15 with --test-name-pattern '^legacy saved and imported drafts normalize auto Contents section to Table of Contents while preserving Formal Document mode$': exitCode=0 (tests=1, pass=1, fail=0, 406.0ms); pinned assertion assert.equal at L320-L323 passed without short-circuit.",
+      "measurement": "node v22.24.0 --import tsx (4.23.15) --test --test-name-pattern on 5370befa:src/utils/storage.test.ts (L320-L323)"
+    }
+  },
+  "counts": {
+    "Pass": 198,
+    "Fail": 0
+  }
+}

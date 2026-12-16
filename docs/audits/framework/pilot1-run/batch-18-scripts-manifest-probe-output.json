@@ -1,0 +1,28 @@
+{
+  "probe": "evaluate_batches_18_to_21.py (Batch 18 runtime + pinned source checks)",
+  "executedBy": "Antigravity",
+  "executedAt": "2026-12-16T13:04:27.221311+00:00",
+  "nodeVersion": "v22.24.0",
+  "tsxVersion": "4.23.15",
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "distBuildInfo": {
+    "sha": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "shortSha": "5370bef",
+    "branch": "HEAD",
+    "builtAt": "2026-12-16T13:02:32.967Z"
+  },
+  "distBuildInfoSha256": "7758ed2c8821e647d186db49ea931fb3fee614ed01b00d1e39d7c945336f1e2d",
+  "distSwSha256": "10b384e2916f1c072a950c961c4a061b23cffc97e36011b588053377a7e55cb9",
+  "distSwPrecacheCount": 32,
+  "distSwExcludesBuildInfo": true,
+  "sampleWorkspaceRuntimeCheck": {
+    "sha256": "5c3b140fcf797ba92547d1a9cd587c1fd90837b864eb5144779ba8d98e49b57c",
+    "bytes": 209,
+    "acceptedFolios": 0,
+    "errors": [
+      "\"sample-workspace.pageworks.json\" is not a recognized Standards Pageworks JSON file."
+    ],
+    "pass": true
+  },
+  "prepSourceSha256": "2dc5840593bc942a2ee8da6763887407eb4b1dde37d8f4edfc804584b12aea87"
+}
