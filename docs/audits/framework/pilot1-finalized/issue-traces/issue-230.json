@@ -1,0 +1,25 @@
+{
+  "issueNumber": 230,
+  "repository": "Irvantri-Standards/standards-pageworks",
+  "findingId": "PW-INSP-20261207-O03",
+  "title": "Skip link: Document focus stays on body and the Deck has none",
+  "status": "CLOSED",
+  "closedAt": "2026-12-12T05:13:55Z",
+  "fixPr": 268,
+  "fixMergeCommit": "580a7c2212efcdde741087fb05bf44b80f14ded9",
+  "fixAuthorPlatform": "Claude (Code / Web)",
+  "pilot1FailRows": [
+    "R01-O03/skip:a",
+    "S01-skip/document-activate:a",
+    "S01-skip/deck-visible:a",
+    "S01-skip/deck-activate:a"
+  ],
+  "independentRerun": {
+    "runId": "PAGEWORKS-PILOT1-RERUN-10",
+    "issue": 310,
+    "pr": 311,
+    "mergeCommit": "fb69c286200bd04c5a649a86a0e7c812e0091a8a",
+    "executingPlatform": "Antigravity",
+    "summary": "PAGEWORKS-PILOT1-RERUN-10 (Antigravity, pinned main 9152a50, PR #311 fb69c28): 4/4 Pass — first Tab reveals Skip to writing surface with solid 2px :focus-visible in both Document and Deck; Enter focuses MAIN#writing-surface (insideMain=true) while preserving route hash."
+  }
+}

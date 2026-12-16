@@ -1,0 +1,22 @@
+{
+  "issueNumber": 229,
+  "repository": "Irvantri-Standards/standards-pageworks",
+  "findingId": "PW-INSP-20261207-F03",
+  "title": "Document gutter insert trigger is clipped below 640 px",
+  "status": "CLOSED",
+  "closedAt": "2026-12-12T05:15:22Z",
+  "fixPr": 269,
+  "fixMergeCommit": "a037c940c06ad2d5a1ca9d81b177389cb79d5323",
+  "fixAuthorPlatform": "Claude (Code / Web)",
+  "pilot1FailRows": [
+    "R01-F03/gutter:a"
+  ],
+  "independentRerun": {
+    "runId": "PAGEWORKS-PILOT1-RERUN-10",
+    "issue": 310,
+    "pr": 311,
+    "mergeCommit": "fb69c286200bd04c5a649a86a0e7c812e0091a8a",
+    "executingPlatform": "Antigravity",
+    "summary": "PAGEWORKS-PILOT1-RERUN-10 (Antigravity, pinned main 9152a50, PR #311 fb69c28): 320px rect=[16,435,24,24] ok=true; 390px rect=[16,360,24,24] ok=true; 639px rect=[16,288,24,24] ok=true; 640px rect=[4,296,24,24] ok=true; Enter opens menu at all 4 widths."
+  }
+}

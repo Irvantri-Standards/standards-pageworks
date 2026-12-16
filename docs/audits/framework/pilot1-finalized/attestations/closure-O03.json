@@ -1,0 +1,63 @@
+{
+  "factsVersion": "0.2.0-pilot",
+  "decision": "finding-closure",
+  "runId": "PAGEWORKS-PILOT1-200",
+  "scopeRevision": 1,
+  "revision": 1,
+  "actorId": "owner-pageworks-200-reviewer",
+  "role": "reviewer",
+  "decidedAt": "2026-12-16T13:36:13Z",
+  "subjectRef": {
+    "kind": "git-commit",
+    "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+    "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf"
+  },
+  "planRef": {
+    "kind": "artifact",
+    "namespace": "standards-pageworks/pilot1",
+    "revision": "draft-r1",
+    "objectId": "plan-draft.md",
+    "sha256": "d3cc10ac7390b4a3627d4f98b4c2df51e05c967285d0080aae0a764861badb2b"
+  },
+  "schemaRef": {
+    "kind": "git-file",
+    "namespace": "github.com/Irvantri-Standards/standards-pageworks",
+    "revision": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "commit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+    "path": "docs/audits/framework/ledger.schema.json",
+    "sha256": "192139a8128d24fa2e4e5fddf428eb84a75f198f4b6cac6ee3e06fa309558c45"
+  },
+  "definitionRef": {
+    "kind": "artifact",
+    "namespace": "standards-pageworks/pilot1",
+    "revision": "draft-r1",
+    "objectId": "catalog.json",
+    "sha256": "2891544bba4fa6fb8d35582f2157c77118e81c4923f78860c3ff45d0b29d982d"
+  },
+  "scopeDigest": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf",
+  "targetType": "decision-v1",
+  "targetDigest": "1ce9c1b02add665f12a94cf5ee617714f4b9669745f05bc4e85b49eee4f96fbb",
+  "coveredIds": [
+    "PW-INSP-20261207-O03"
+  ],
+  "evidenceRefs": [
+    {
+      "kind": "artifact",
+      "namespace": "standards-pageworks/pilot1-issues",
+      "revision": "pilot1-final-r1",
+      "objectId": "issue-230.json",
+      "sha256": "3f0d377c7233fcb459b617328f50f988453ece25a2284ced655c70c1a52f3287",
+      "label": "Issue #230 remediation and closure trace"
+    },
+    {
+      "kind": "artifact",
+      "namespace": "standards-pageworks/pilot1-rerun-10",
+      "revision": "rerun-10-r1",
+      "objectId": "rerun-10-results.json",
+      "sha256": "36ada21433dbd3aa50ca052175fb07353460b87c53c5d4922df457aa0b0808ee",
+      "label": "PAGEWORKS-PILOT1-RERUN-10 evaluated results (10/10 Pass on 9152a50)"
+    }
+  ],
+  "statement": "Repository Owner (Inspection Reviewer / Approver) confirms closure of PW-INSP-20261207-O03 (issue #230, remediated by Claude (Code / Web) in PR #268 580a7c2) based on independent Antigravity measurement in PAGEWORKS-PILOT1-RERUN-10 (PR #311 fb69c28) under G03 §5.7.5 and §5.11.1. Owner session order: 2026-12-16 21:36:13+08:00."
+}
