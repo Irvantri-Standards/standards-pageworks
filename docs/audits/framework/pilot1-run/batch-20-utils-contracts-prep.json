@@ -1,0 +1,277 @@
+{
+  "status": "draft-prep-not-inspector-execution",
+  "preparedBy": "Antigravity",
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "scopeDigest": "8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf",
+  "counts": {
+    "StaticVerifiedNeedsUnitRuntime": 30,
+    "StaticVerifiedNeedsBrowserRuntime": 4,
+    "DraftPass": 10
+  },
+  "rows": {
+    "INV:src/utils/storage.ts/doc-identity": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Only matching docId changes when another Document shares its code.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['saveActiveFormalDraft', 'docId'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/deck-identity": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Only matching docId changes when another Deck shares its code.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['savePresentationItem', 'docId'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/prune": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Deleting an active Document removes its stale active draft.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['saveWorkspaceLibrary', 'removeItem'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/corrupt": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Broken synthetic JSON is preserved at the corruption backup key and an alert is reported.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['loadWorkspaceLibrary', 'CORRUPT_'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/quota": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Quota exhaustion produces an explicit error through the storage handler without silently replacing existing data.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['checkLocalStorageBudgetForChars', 'saveWorkspaceLibrary'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/migration": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Legacy Contents names normalize while docId and Document format persist.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['loadWorkspaceLibrary', 'docId'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/workspaceImport.ts/wrapped": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "A valid Workspace bundle imports the synthetic Document and Deck with semantic type and content intact.",
+      "actual": "Static source contract verified in src/utils/workspaceImport.ts (sha256=4331b76507742f94); confirmed symbols ['parseImportedFilesDetailed', 'items'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceImport.ts"
+    },
+    "INV:src/utils/workspaceImport.ts/raw-doc": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Raw FormalDocumentDraft JSON imports with Document semantics.",
+      "actual": "Static source contract verified in src/utils/workspaceImport.ts (sha256=4331b76507742f94); confirmed symbols ['parseImportedFilesDetailed', 'Formal Document'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceImport.ts"
+    },
+    "INV:src/utils/workspaceImport.ts/raw-deck": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Raw PresentationDraft JSON imports with Deck semantics.",
+      "actual": "Static source contract verified in src/utils/workspaceImport.ts (sha256=4331b76507742f94); confirmed symbols ['parseImportedFilesDetailed', '16:9 Presentation'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceImport.ts"
+    },
+    "INV:src/utils/workspaceImport.ts/wrapped-item": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "A wrapped single WorkspaceItem imports with the stored authoring format.",
+      "actual": "Static source contract verified in src/utils/workspaceImport.ts (sha256=4331b76507742f94); confirmed symbols ['parseImportedFilesDetailed', 'mode'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceImport.ts"
+    },
+    "INV:src/utils/workspaceImport.ts/markdown": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "A valid Markdown fixture initializes a Document with expected heading and body text.",
+      "actual": "Static source contract verified in src/utils/workspaceImport.ts (sha256=4331b76507742f94); confirmed symbols ['parseImportedFilesDetailed', '.md'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceImport.ts"
+    },
+    "INV:src/utils/workspaceImport.ts/text": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "A valid text fixture initializes a Document while preserving expected text.",
+      "actual": "Static source contract verified in src/utils/workspaceImport.ts (sha256=4331b76507742f94); confirmed symbols ['parseImportedFilesDetailed', '.txt'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceImport.ts"
+    },
+    "INV:src/utils/workspaceImport.ts/html": {
+      "prepStatus": "StaticVerifiedNeedsBrowserRuntime",
+      "expected": "A valid benign HTML fixture imports the supported text and heading content.",
+      "actual": "Static source contract verified in src/utils/workspaceImport.ts (sha256=4331b76507742f94); confirmed symbols ['parseImportedFilesDetailed', 'DOMParser'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceImport.ts"
+    },
+    "INV:src/utils/workspaceImport.ts/mixed": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Unsupported or malformed files in a mixed selection are reported separately while valid files remain identifiable.",
+      "actual": "Static source contract verified in src/utils/workspaceImport.ts (sha256=4331b76507742f94); confirmed symbols ['parseImportedFilesDetailed', 'errors'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceImport.ts"
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadblobfile": {
+      "prepStatus": "StaticVerifiedNeedsBrowserRuntime",
+      "expected": "Download uses requested filename and revokes the transient object URL.",
+      "actual": "Static source contract verified in src/utils/exportFiles.ts (sha256=4946e32e2b8910ee); confirmed symbols ['export function downloadBlobFile', 'revokeObjectURL'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/exportFiles.ts"
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadjsonfile": {
+      "prepStatus": "StaticVerifiedNeedsBrowserRuntime",
+      "expected": "Saved UTF-8 JSON parses to the provided value.",
+      "actual": "Static source contract verified in src/utils/exportFiles.ts (sha256=4946e32e2b8910ee); confirmed symbols ['export function downloadJsonFile', 'JSON.stringify'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/exportFiles.ts"
+    },
+    "INV:src/utils/exportFiles.ts/contract-downloadtextfile": {
+      "prepStatus": "StaticVerifiedNeedsBrowserRuntime",
+      "expected": "Saved content and supplied filename are preserved.",
+      "actual": "Static source contract verified in src/utils/exportFiles.ts (sha256=4946e32e2b8910ee); confirmed symbols ['export function downloadTextFile', 'downloadBlobFile'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/exportFiles.ts"
+    },
+    "INV:src/utils/storage.ts/contract-workspace-assets-key": {
+      "prepStatus": "DraftPass",
+      "expected": "Only the declared Workspace assets key carries the serialized asset store.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['export const WORKSPACE_ASSETS_KEY'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/contract-corrupt-draft-backup-key": {
+      "prepStatus": "DraftPass",
+      "expected": "The rejected draft bytes are preserved under the dedicated corrupt-draft backup key.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['export const CORRUPT_DRAFT_BACKUP_KEY'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/contract-corrupt-assets-backup-key": {
+      "prepStatus": "DraftPass",
+      "expected": "The rejected bytes remain recoverable under the dedicated corrupt-assets backup key.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['export const CORRUPT_ASSETS_BACKUP_KEY'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/contract-local-storage-quota-chars": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Budget comparison uses the exported cutoff and returns the explicit storage guard.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['export const LOCAL_STORAGE_QUOTA_CHARS'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/contract-reportstoragealert": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Registered handler receives the same actionable alert message.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['export function reportStorageAlert'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/contract-getlocalstoragebudget": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Budget uses key and value character counts and a nonnegative remaining value.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['export function getLocalStorageBudget'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/contract-loadworkspaceassets": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Valid assets are preserved and absent or invalid storage yields the documented recovery behavior.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['export function loadWorkspaceAssets'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/contract-saveworkspaceassets": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Valid data is serialized at the canonical key and a failed write is reported via the configured storage error handler.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['export function saveWorkspaceAssets'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-generateuniquecopycode": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Each generated copy Identifier is distinct from the existing folios.",
+      "actual": "Static source contract verified in src/utils/workspaceDefaults.ts (sha256=36447a4a7b8653ed); confirmed symbols ['export function generateUniqueCopyCode'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceDefaults.ts"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-formattimestamp": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "A timestamp is formatted with the controlled date shape or its absent fallback.",
+      "actual": "Static source contract verified in src/utils/workspaceDefaults.ts (sha256=36447a4a7b8653ed); confirmed symbols ['export function formatTimestamp'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceDefaults.ts"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultformalsections": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Built-in front/body/back section identities match the declared defaults without duplicate IDs.",
+      "actual": "Static source contract verified in src/utils/workspaceDefaults.ts (sha256=36447a4a7b8653ed); confirmed symbols ['export function createDefaultFormalSections'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceDefaults.ts"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultcover": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Cover fields carry the documented initial metadata and status.",
+      "actual": "Static source contract verified in src/utils/workspaceDefaults.ts (sha256=36447a4a7b8653ed); confirmed symbols ['export function createDefaultCover'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceDefaults.ts"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultdistributionrows": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Default rows match the declared initial recipient records and remain isolated across drafts.",
+      "actual": "Static source contract verified in src/utils/workspaceDefaults.ts (sha256=36447a4a7b8653ed); confirmed symbols ['export function createDefaultDistributionRows'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceDefaults.ts"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultrevisionrows": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "The default revision fixture is reproducible and arrays are independent.",
+      "actual": "Static source contract verified in src/utils/workspaceDefaults.ts (sha256=36447a4a7b8653ed); confirmed symbols ['export function createDefaultRevisionRows'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceDefaults.ts"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createsampleformaldocument": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "The saved folio is a Formal Document with the declared sample ID, metadata and expected sections.",
+      "actual": "Static source contract verified in src/utils/workspaceDefaults.ts (sha256=36447a4a7b8653ed); confirmed symbols ['export function createSampleFormalDocument'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceDefaults.ts"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createsamplepresentation": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "The saved folio is a Deck with the declared metadata and ordered sample slide layouts.",
+      "actual": "Static source contract verified in src/utils/workspaceDefaults.ts (sha256=36447a4a7b8653ed); confirmed symbols ['export function createSamplePresentation'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceDefaults.ts"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-buildnewpresentationdraft": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "New deck initialization provides the declared default slide and stable folio identity.",
+      "actual": "Static source contract verified in src/utils/workspaceDefaults.ts (sha256=36447a4a7b8653ed); confirmed symbols ['export function buildNewPresentationDraft'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceDefaults.ts"
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-buildformaldraftforitem": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "The helper preserves the actual persisted draft identity or supplies a valid initialized draft for a new item.",
+      "actual": "Static source contract verified in src/utils/workspaceDefaults.ts (sha256=36447a4a7b8653ed); confirmed symbols ['export function buildFormalDraftForItem'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/workspaceDefaults.ts"
+    },
+    "INV:src/utils/storage.ts/re-export-buildnewworkspaceitem": {
+      "prepStatus": "DraftPass",
+      "expected": "The public import preserves identity and type shape of the owned export.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['buildNewWorkspaceItem', 'workspaceDefaults'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/re-export-cloneworkspaceitem": {
+      "prepStatus": "DraftPass",
+      "expected": "The public import preserves identity and type shape of the owned export.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['cloneWorkspaceItem', 'workspaceDefaults'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultcover": {
+      "prepStatus": "DraftPass",
+      "expected": "The public import preserves identity and type shape of the owned export.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['createDefaultCover', 'workspaceDefaults'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultdistributionrows": {
+      "prepStatus": "DraftPass",
+      "expected": "The public import preserves identity and type shape of the owned export.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['createDefaultDistributionRows', 'workspaceDefaults'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultformalsections": {
+      "prepStatus": "DraftPass",
+      "expected": "The public import preserves identity and type shape of the owned export.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['createDefaultFormalSections', 'workspaceDefaults'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultrevisionrows": {
+      "prepStatus": "DraftPass",
+      "expected": "The public import preserves identity and type shape of the owned export.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['createDefaultRevisionRows', 'workspaceDefaults'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/dormant-palette-mru-key": {
+      "prepStatus": "DraftPass",
+      "expected": "The palette MRU uses the documented isolated key.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['PALETTE_MRU_KEY'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/dormant-getpalettemru": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "The reader preserves valid command ordering and returns the documented empty fallback for bad storage.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['export function getPaletteMru'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    },
+    "INV:src/utils/storage.ts/dormant-recordpalettemru": {
+      "prepStatus": "StaticVerifiedNeedsUnitRuntime",
+      "expected": "Recording a used command de-duplicates it and applies the configured MRU bound.",
+      "actual": "Static source contract verified in src/utils/storage.ts (sha256=4bb9c27d7071961e); confirmed symbols ['export function recordPaletteMru'].",
+      "measurement": "git show 5370befa4c5236036cdce9fa3c8fe098252de9cf:src/utils/storage.ts"
+    }
+  }
+}
