@@ -6,7 +6,12 @@ import {
   getUntitledFolioTitle,
 } from '../utils/nomenclature';
 import { formatTimestamp } from '../utils/storage';
-import { computeLibraryStats, getWorkspaceItemSummary } from '../utils/workspace';
+import {
+  computeLibraryStats,
+  computeLibraryStatsFromSummaries,
+  getWorkspaceItemSummary,
+  WorkspaceItemSummary,
+} from '../utils/workspace';
 import { resolveEffectiveAssets } from '../utils/workspaceAssets';
 import { A4SheetContent } from './A4SheetContent';
 import { A4PageFrame } from './A4PageFrame';
@@ -25,6 +30,7 @@ interface WorkspacePreviewRailProps {
   isOpen: boolean;
   onClosePanel: () => void;
   selectedItems: WorkspaceItem[];
+  summaryById?: Map<string, WorkspaceItemSummary>;
   workspaceAssets?: FigureAssetMap;
   onOpenItem: (item: WorkspaceItem) => void;
   onDuplicateItem: (item: WorkspaceItem) => void;
@@ -47,6 +53,7 @@ export function WorkspacePreviewRail({
   isOpen,
   onClosePanel,
   selectedItems,
+  summaryById,
   workspaceAssets,
   onOpenItem,
   onDuplicateItem,
@@ -74,13 +81,21 @@ export function WorkspacePreviewRail({
   }, [singleItem?.id]);
 
   const singleSummary = useMemo(
-    () => (singleItem ? getWorkspaceItemSummary(singleItem, workspaceAssets) : null),
-    [singleItem, workspaceAssets]
+    () =>
+      singleItem
+        ? (summaryById?.get(singleItem.id) ?? getWorkspaceItemSummary(singleItem, workspaceAssets))
+        : null,
+    [singleItem, summaryById, workspaceAssets]
   );
 
   const multiStats = useMemo(
-    () => (selectedItems.length > 1 ? computeLibraryStats(selectedItems, workspaceAssets) : null),
-    [selectedItems, workspaceAssets]
+    () =>
+      selectedItems.length > 1
+        ? summaryById
+          ? computeLibraryStatsFromSummaries(selectedItems, summaryById, workspaceAssets)
+          : computeLibraryStats(selectedItems, workspaceAssets)
+        : null,
+    [selectedItems, summaryById, workspaceAssets]
   );
 
   if (!isOpen) {
