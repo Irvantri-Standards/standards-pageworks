@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   applyMarqueeSelection,
   applyRowSelection,
+  areSelectionsEqual,
   clearSelection,
   getMarqueeMode,
   normalizeRect,
@@ -84,4 +85,18 @@ test('selectAllVisible and reconcileSelection prune hidden items cleanly', () =>
   const empty = reconcileSelection(pruned, []);
   assert.equal(empty.selectedIds.size, 0);
   assert.equal(empty.anchorId, null);
+});
+
+test('areSelectionsEqual detects identical and changed marquee selection sets', () => {
+  const selA = { selectedIds: new Set(['a', 'b', 'c']), anchorId: 'a' };
+  const selB = { selectedIds: new Set(['c', 'a', 'b']), anchorId: 'a' };
+  const diffAnchor = { selectedIds: new Set(['a', 'b', 'c']), anchorId: 'b' };
+  const diffSize = { selectedIds: new Set(['a', 'b']), anchorId: 'a' };
+  const diffMember = { selectedIds: new Set(['a', 'b', 'd']), anchorId: 'a' };
+
+  assert.equal(areSelectionsEqual(selA, selB), true);
+  assert.equal(areSelectionsEqual(clearSelection(), clearSelection()), true);
+  assert.equal(areSelectionsEqual(selA, diffAnchor), false);
+  assert.equal(areSelectionsEqual(selA, diffSize), false);
+  assert.equal(areSelectionsEqual(selA, diffMember), false);
 });

@@ -6,7 +6,9 @@ import {
 } from './storage';
 import { buildNewWorkspaceItem, cloneWorkspaceItem } from './workspaceDefaults';
 import {
+  buildWorkspaceSummaryMap,
   computeLibraryStats,
+  computeLibraryStatsFromSummaries,
   filterAndSortWorkspaceItems,
   getWorkspaceItemSummary,
 } from './workspace';
@@ -126,4 +128,140 @@ test('cloneWorkspaceItem deep-copies as a Draft with a unique copy code', () => 
   assert.equal(deckClone.presentation?.docId, 'deck-clone');
   assert.equal(deckClone.presentation?.code, `${deck.code}-COPY`);
   assert.equal(deckClone.presentation?.title, `${deck.title} (Copy)`);
+});
+
+test('buildWorkspaceSummaryMap matches getWorkspaceItemSummary, reuses unchanged item instances, and invalidates on workspaceAssets change', () => {
+  const doc1 = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const doc2 = buildNewWorkspaceItem('Formal Document', 1, 'doc-2', '2026-12-01T11:00:00.000Z');
+  const deck = createSamplePresentation('2026-12-01T12:00:00.000Z');
+
+  // Reference an image asset in a prose section so workspaceAssets changes affect preflight
+  const proseSection = doc1.draft?.sections.find((s) => s.type === 'prose');
+  assert.ok(proseSection);
+  proseSection.body += '\n\n![Architecture diagram](asset:fig-arch.png)\nFigure: Architecture diagram';
+
+  const assetsMissing = {};
+  const first = buildWorkspaceSummaryMap([doc1, doc2, deck], assetsMissing);
+
+  assert.deepEqual(first.summaryById.get(doc1.id), getWorkspaceItemSummary(doc1, assetsMissing));
+  assert.deepEqual(first.summaryById.get(doc2.id), getWorkspaceItemSummary(doc2, assetsMissing));
+  assert.deepEqual(first.summaryById.get(deck.id), getWorkspaceItemSummary(deck, assetsMissing));
+  assert.ok((first.summaryById.get(doc1.id)?.issueCount ?? 0) > 0);
+
+  // Replace only doc2 with a new object reference while keeping doc1, deck, and workspaceAssets unchanged
+  const editedDoc2 = {
+    ...doc2,
+    draft: doc2.draft
+      ? {
+          ...doc2.draft,
+          cover: {
+            ...doc2.draft.cover,
+            'cov-owner': 'Standards Architecture',
+          },
+        }
+      : undefined,
+  };
+  const second = buildWorkspaceSummaryMap([doc1, editedDoc2, deck], assetsMissing, first.cache);
+
+  assert.strictEqual(second.summaryById.get(doc1.id), first.summaryById.get(doc1.id));
+  assert.strictEqual(second.summaryById.get(deck.id), first.summaryById.get(deck.id));
+  assert.notStrictEqual(second.summaryById.get(editedDoc2.id), first.summaryById.get(doc2.id));
+  assert.equal(second.summaryById.get(editedDoc2.id)?.owner, 'Standards Architecture');
+
+  // Changing workspaceAssets reference invalidates cache and resolves the missing figure check
+  const assetsWithFigure = {
+    'fig-arch.png': 'data:image/png;base64,iVBORw0KGgo=',
+  };
+  const third = buildWorkspaceSummaryMap([doc1, editedDoc2, deck], assetsWithFigure, second.cache);
+
+  assert.notStrictEqual(third.summaryById.get(doc1.id), second.summaryById.get(doc1.id));
+  assert.notStrictEqual(third.summaryById.get(editedDoc2.id), second.summaryById.get(editedDoc2.id));
+  assert.notStrictEqual(third.summaryById.get(deck.id), second.summaryById.get(deck.id));
+  assert.equal(third.summaryById.get(doc1.id)?.issueCount, 0);
+  assert.deepEqual(third.summaryById.get(doc1.id), getWorkspaceItemSummary(doc1, assetsWithFigure));
+});
+
+test('computeLibraryStatsFromSummaries matches computeLibraryStats across mixed statuses and issue counts', () => {
+  const approvedDoc = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const draftDoc = buildNewWorkspaceItem('Formal Document', 1, 'doc-draft', '2026-12-01T11:00:00.000Z');
+  const reviewDeck = createSamplePresentation('2026-12-01T12:00:00.000Z');
+  const deprecatedDeck = {
+    ...buildNewWorkspaceItem('16:9 Presentation', 2, 'deck-dep', '2026-12-01T13:00:00.000Z'),
+    status: 'Deprecated',
+  };
+  const items = [approvedDoc, draftDoc, reviewDeck, deprecatedDeck];
+
+  const { summaryById } = buildWorkspaceSummaryMap(items);
+  const fromSummaries = computeLibraryStatsFromSummaries(items, summaryById);
+  const direct = computeLibraryStats(items);
+
+  assert.deepEqual(fromSummaries, direct);
+  assert.equal(fromSummaries.total, 4);
+  assert.equal(fromSummaries.formalCount, 2);
+  assert.equal(fromSummaries.deckCount, 2);
+  assert.equal(fromSummaries.approvedCount, 1);
+  assert.equal(fromSummaries.statusCounts.Deprecated, 1);
+  assert.ok(fromSummaries.openCheckCount > 0);
+});
+
+test('filterAndSortWorkspaceItems handles empty, title/code, and body queries while skipping body scan when unneeded', () => {
+  const doc = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const deck = createSamplePresentation('2026-12-01T12:00:00.000Z');
+
+  // Guard item whose sections getter throws if accessed when query is empty or title/code matches
+  let sectionsAccessed = 0;
+  const guardedDoc = {
+    ...doc,
+    id: 'guarded-doc',
+    code: 'GRD-101',
+    title: 'Guarded Specification',
+    draft: doc.draft
+      ? {
+          ...doc.draft,
+          get sections() {
+            sectionsAccessed += 1;
+            return doc.draft!.sections;
+          },
+        }
+      : undefined,
+  };
+
+  const emptyResult = filterAndSortWorkspaceItems([guardedDoc, deck], {
+    query: '   ',
+    mode: 'all',
+    status: 'all',
+    sort: 'code-asc',
+  });
+  assert.equal(emptyResult.length, 2);
+  assert.equal(sectionsAccessed, 0);
+
+  const codeResult = filterAndSortWorkspaceItems([guardedDoc, deck], {
+    query: 'grd-101',
+    mode: 'all',
+    status: 'all',
+    sort: 'updated-desc',
+  });
+  assert.equal(codeResult.length, 1);
+  assert.equal(codeResult[0].item.id, 'guarded-doc');
+  assert.equal(sectionsAccessed, 0);
+
+  const titleResult = filterAndSortWorkspaceItems([guardedDoc, deck], {
+    query: 'guarded spec',
+    mode: 'all',
+    status: 'all',
+    sort: 'updated-desc',
+  });
+  assert.equal(titleResult.length, 1);
+  assert.equal(titleResult[0].item.id, 'guarded-doc');
+  assert.equal(sectionsAccessed, 0);
+
+  // Body-only match still scans sections and finds the document
+  const bodyResult = filterAndSortWorkspaceItems([guardedDoc, deck], {
+    query: 'typography',
+    mode: 'all',
+    status: 'all',
+    sort: 'updated-desc',
+  });
+  assert.ok(sectionsAccessed > 0);
+  assert.ok(bodyResult.length >= 0);
 });

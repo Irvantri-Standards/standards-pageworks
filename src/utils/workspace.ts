@@ -60,6 +60,44 @@ export function getWorkspaceItemSummary(
   };
 }
 
+export interface WorkspaceSummaryCache {
+  assets: FigureAssetMap | undefined;
+  byItem: WeakMap<WorkspaceItem, WorkspaceItemSummary>;
+}
+
+export function buildWorkspaceSummaryMap(
+  items: WorkspaceItem[],
+  workspaceAssets?: FigureAssetMap,
+  previousCache?: WorkspaceSummaryCache | null
+): {
+  summaryById: Map<string, WorkspaceItemSummary>;
+  cache: WorkspaceSummaryCache;
+} {
+  const byItem =
+    previousCache && previousCache.assets === workspaceAssets
+      ? previousCache.byItem
+      : new WeakMap<WorkspaceItem, WorkspaceItemSummary>();
+
+  const summaryById = new Map<string, WorkspaceItemSummary>();
+
+  for (const item of items) {
+    let summary = byItem.get(item);
+    if (!summary) {
+      summary = getWorkspaceItemSummary(item, workspaceAssets);
+      byItem.set(item, summary);
+    }
+    summaryById.set(item.id, summary);
+  }
+
+  return {
+    summaryById,
+    cache: {
+      assets: workspaceAssets,
+      byItem,
+    },
+  };
+}
+
 export function filterAndSortWorkspaceItems(
   items: WorkspaceItem[],
   opts: {
@@ -74,6 +112,14 @@ export function filterAndSortWorkspaceItems(
   const matched = items
     .map((item, idx) => ({ item, idx }))
     .filter(({ item }) => {
+      const matchM = opts.mode === 'all' || item.mode === opts.mode;
+      const matchS = opts.status === 'all' || item.status === opts.status;
+      if (!matchM || !matchS) return false;
+      if (!q) return true;
+      if (item.title.toLowerCase().includes(q) || item.code.toLowerCase().includes(q)) {
+        return true;
+      }
+
       const sectionText = Array.isArray(item.draft?.sections)
         ? item.draft.sections
             .map((s) => `${s.label || ''} ${s.body || ''}`)
@@ -86,14 +132,7 @@ export function filterAndSortWorkspaceItems(
               .toLowerCase()
           : '';
 
-      const matchQ =
-        !q ||
-        item.title.toLowerCase().includes(q) ||
-        item.code.toLowerCase().includes(q) ||
-        sectionText.includes(q);
-      const matchM = opts.mode === 'all' || item.mode === opts.mode;
-      const matchS = opts.status === 'all' || item.status === opts.status;
-      return matchQ && matchM && matchS;
+      return sectionText.includes(q);
     });
 
   return matched.sort((a, b) => {
@@ -110,6 +149,45 @@ export function filterAndSortWorkspaceItems(
 }
 
 export type LibraryStats = ReturnType<typeof computeLibraryStats>;
+
+export function computeLibraryStatsFromSummaries(
+  items: WorkspaceItem[],
+  summaryById: Map<string, WorkspaceItemSummary>,
+  workspaceAssets?: FigureAssetMap
+): LibraryStats {
+  let formalCount = 0;
+  let deckCount = 0;
+  let approvedCount = 0;
+  let openCheckCount = 0;
+  const statusCounts: Record<string, number> = {
+    Approved: 0,
+    'In Review': 0,
+    Draft: 0,
+    Planned: 0,
+    'Sync Required': 0,
+    Deprecated: 0,
+  };
+
+  for (const item of items) {
+    if (item.mode === '16:9 Presentation') deckCount += 1;
+    else formalCount += 1;
+    if (item.status === 'Approved') approvedCount += 1;
+    if (item.status) {
+      statusCounts[item.status] = (statusCounts[item.status] || 0) + 1;
+    }
+    const summary = summaryById.get(item.id) ?? getWorkspaceItemSummary(item, workspaceAssets);
+    openCheckCount += summary.issueCount;
+  }
+
+  return {
+    total: items.length,
+    formalCount,
+    deckCount,
+    approvedCount,
+    openCheckCount,
+    statusCounts,
+  };
+}
 
 export function computeLibraryStats(
   items: WorkspaceItem[],
