@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AuthoringMode,
   ConfirmDialogConfig,
@@ -10,6 +10,7 @@ import {
   ThemeMode,
   WorkspaceItem,
 } from '../types/pageworks';
+import { computeSlideFingerprint } from '../utils/flowCache';
 import {
   addSlideOverflowIssues,
   countWordsInText,
@@ -151,11 +152,19 @@ export function PresentationEditor({
   const previewViewportRef = useRef<HTMLDivElement>(null);
   const slideMeasurerRef = useRef<HTMLDivElement>(null);
   const [overflowSlideIds, setOverflowSlideIds] = useState<string[]>([]);
+  const slideOverflowCacheRef = useRef<Map<string, { fingerprint: string; overflows: boolean }>>(
+    new Map()
+  );
+  const slideFontGenerationRef = useRef<number>(0);
+  const slideMeasureFrameRef = useRef<number>(0);
+  const latestDeckRef = useRef<PresentationDraft>(deck);
+  latestDeckRef.current = deck;
 
   const skipNextSyncRef = useRef(true);
 
   useEffect(() => {
     skipNextSyncRef.current = true;
+    slideOverflowCacheRef.current.clear();
     setDeck(initialDeck);
   }, [initialDeck.docId]);
 
@@ -202,34 +211,88 @@ export function PresentationEditor({
     return () => window.removeEventListener('keydown', onKey);
   }, [compactDrawer, isCompact]);
 
-  // Measure every slide at true 960 × 540 px so wrapped text that overflows the
-  // 16:9 frame raises a blocking E04 §5.2.3 preflight check (defect audit H4).
-  useLayoutEffect(() => {
-    let cancelled = false;
-    const measureSlides = () => {
-      const root = slideMeasurerRef.current;
-      if (!root || cancelled) return;
-      const overflowing: string[] = [];
-      root.querySelectorAll<HTMLElement>('[data-slide-measure-id]').forEach((sheet) => {
-        const id = sheet.getAttribute('data-slide-measure-id');
-        if (!id) return;
-        const body = sheet.querySelector<HTMLElement>('[data-slide-body]');
-        const bodyOverflows = body ? body.scrollHeight > body.clientHeight + 2 : false;
-        const sheetOverflows = sheet.scrollHeight > sheet.clientHeight + 2;
-        if (bodyOverflows || sheetOverflows) {
-          overflowing.push(id);
-        }
-      });
-      setOverflowSlideIds((prev) =>
-        prev.length === overflowing.length && prev.every((id, idx) => id === overflowing[idx])
-          ? prev
-          : overflowing
-      );
+  const measureSlidesRef = useRef<() => void>(() => {});
+  measureSlidesRef.current = () => {
+    const root = slideMeasurerRef.current;
+    if (!root) return;
+    const curDeck = latestDeckRef.current;
+    const totalSlides = curDeck.slides.length;
+    const fontGen = slideFontGenerationRef.current;
+    const cache = slideOverflowCacheRef.current;
+
+    const activeIds = new Set<string>(curDeck.slides.map((s) => s.id));
+    for (const cachedId of Array.from(cache.keys())) {
+      if (!activeIds.has(cachedId)) cache.delete(cachedId);
+    }
+
+    let sheetById: Map<string, HTMLElement> | null = null;
+    const overflowing: string[] = [];
+
+    for (const slide of curDeck.slides) {
+      const fp = computeSlideFingerprint(slide, curDeck, totalSlides, fontGen);
+      const cached = cache.get(slide.id);
+      if (cached && cached.fingerprint === fp) {
+        if (cached.overflows) overflowing.push(slide.id);
+        continue;
+      }
+
+      if (!sheetById) {
+        sheetById = new Map<string, HTMLElement>();
+        root.querySelectorAll<HTMLElement>('[data-slide-measure-id]').forEach((el) => {
+          const id = el.getAttribute('data-slide-measure-id');
+          if (id) sheetById!.set(id, el);
+        });
+      }
+      const sheet = sheetById.get(slide.id);
+      if (!sheet) continue;
+
+      const body = sheet.querySelector<HTMLElement>('[data-slide-body]');
+      const bodyOverflows = body ? body.scrollHeight > body.clientHeight + 2 : false;
+      const sheetOverflows = sheet.scrollHeight > sheet.clientHeight + 2;
+      const overflows = bodyOverflows || sheetOverflows;
+      cache.set(slide.id, { fingerprint: fp, overflows });
+      if (overflows) overflowing.push(slide.id);
+    }
+
+    setOverflowSlideIds((prev) =>
+      prev.length === overflowing.length && prev.every((id, idx) => id === overflowing[idx])
+        ? prev
+        : overflowing
+    );
+  };
+
+  const scheduleSlideMeasureRef = useRef<() => void>(() => {});
+  scheduleSlideMeasureRef.current = () => {
+    cancelAnimationFrame(slideMeasureFrameRef.current);
+    slideMeasureFrameRef.current = requestAnimationFrame(() => measureSlidesRef.current());
+  };
+
+  // Invalidate slide overflow cache on font load (`document.fonts.ready` and `loadingdone`).
+  useEffect(() => {
+    const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
+    if (!fonts) return;
+    let active = true;
+    const onFontsLoaded = () => {
+      if (!active) return;
+      slideFontGenerationRef.current += 1;
+      slideOverflowCacheRef.current.clear();
+      scheduleSlideMeasureRef.current();
     };
-    measureSlides();
-    document.fonts?.ready?.then(measureSlides);
+    fonts.ready.then(onFontsLoaded).catch(() => undefined);
+    fonts.addEventListener?.('loadingdone', onFontsLoaded);
     return () => {
-      cancelled = true;
+      active = false;
+      cancelAnimationFrame(slideMeasureFrameRef.current);
+      fonts.removeEventListener?.('loadingdone', onFontsLoaded);
+    };
+  }, []);
+
+  // Measure only dirty slides at true 960 × 540 px after paint so wrapped text that
+  // overflows the 16:9 frame raises a blocking E04 §5.2.3 preflight check (defect audit H4).
+  useEffect(() => {
+    scheduleSlideMeasureRef.current();
+    return () => {
+      cancelAnimationFrame(slideMeasureFrameRef.current);
     };
   }, [deck]);
 

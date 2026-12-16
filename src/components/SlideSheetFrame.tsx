@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { memo, type CSSProperties } from 'react';
 import { PresentationDraft, SlideItem } from '../types/pageworks';
 import { getCopyrightLine } from '../utils/documentFrame';
 import { formatSlideLayoutLabel } from '../utils/nomenclature';
@@ -14,13 +14,42 @@ interface SlideSheetFrameProps {
   measureId?: string;
 }
 
+function areSlideSheetFramePropsEqual(prev: SlideSheetFrameProps, next: SlideSheetFrameProps): boolean {
+  if (
+    prev.totalSlides !== next.totalSlides ||
+    prev.measureId !== next.measureId ||
+    prev.className !== next.className ||
+    prev.style?.transform !== next.style?.transform
+  ) {
+    return false;
+  }
+  if (
+    prev.deck.code !== next.deck.code ||
+    prev.deck.version !== next.deck.version ||
+    prev.deck.owner !== next.deck.owner ||
+    prev.deck.date !== next.deck.date ||
+    prev.deck.status !== next.deck.status
+  ) {
+    return false;
+  }
+  if (prev.slide === next.slide) return true;
+  return (
+    prev.slide.id === next.slide.id &&
+    prev.slide.num === next.slide.num &&
+    prev.slide.layout === next.slide.layout &&
+    prev.slide.title === next.slide.title &&
+    prev.slide.body === next.slide.body &&
+    prev.slide.footerNote === next.slide.footerNote
+  );
+}
+
 /**
  * Shared 16:9 slide frame (960 × 540 px) used by the live preview rail,
  * the off-screen overflow measurer (E04 §5.2.3), and the print export target
  * so all three render identical geometry, vector Parent-Endorsed Lockup
  * (AST-B01-03, B01 §5.2.1 / E04 §5.2.2), and closing-slide copyright (A03 §5.6.1).
  */
-export function SlideSheetFrame({
+function SlideSheetFrameImpl({
   slide,
   deck,
   totalSlides,
@@ -60,3 +89,5 @@ export function SlideSheetFrame({
     </article>
   );
 }
+
+export const SlideSheetFrame = memo(SlideSheetFrameImpl, areSlideSheetFramePropsEqual);
