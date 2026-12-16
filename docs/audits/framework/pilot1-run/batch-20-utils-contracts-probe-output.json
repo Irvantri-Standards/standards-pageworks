@@ -1,0 +1,298 @@
+{
+  "probe": "probe-utils-contracts.mjs",
+  "nodeVersion": "v22.24.0",
+  "platform": "win32-x64",
+  "subjectRoot": "C:\\Users\\hirfantri\\.gemini\\antigravity\\brain\\6acfd5ce-3788-40ae-b472-8174cdc7adb9\\scratch\\pilot1-exec\\subj",
+  "executedAt": "2026-12-16T13:03:30.647Z",
+  "checks": {
+    "INV:tests/fixtures/sample-workspace.pageworks.json/pinned-input": {
+      "sha256": "5c3b140fcf797ba92547d1a9cd587c1fd90837b864eb5144779ba8d98e49b57c",
+      "bytes": 209,
+      "acceptedFolios": 0,
+      "errors": [
+        "\"sample-workspace.pageworks.json\" is not a recognized Standards Pageworks JSON file."
+      ],
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/doc-identity": {
+      "count": 2,
+      "targetTitle": "Synthetic Pilot 1 identity retention edit.",
+      "siblingTitle": "Pilot 1 round-trip Document sibling",
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/deck-identity": {
+      "count": 2,
+      "targetTitle": "Synthetic Pilot 1 identity retention edit.",
+      "siblingTitle": "Pilot 1 round-trip Deck sibling",
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/prune": {
+      "hadDraftBefore": true,
+      "hasDraftAfter": false,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/corrupt": {
+      "loadedCount": 0,
+      "backupPreserved": true,
+      "alertCount": 1,
+      "alertMessage": "Saved workspace data could not be parsed and was preserved under \"pageworks-workspace-library-corrupt-v1\". Export or inspect localStorage before overwriting.",
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/quota": {
+      "alertMessage": "Browser storage is full — latest changes could not be saved locally. Export workspace as JSON or delete older folios.",
+      "budgetOkForOversize": false,
+      "budgetError": "Not enough offline browser storage to embed this figure (~6.00 MB required across draft and workspace, ~5.00 MB remaining). Compress the image, export workspace as JSON, or delete older folios.",
+      "libraryWrittenOnFault": false,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/migration": {
+      "docId": "pilot1-roundtrip-document",
+      "mode": "Formal Document",
+      "normalizedTocLabel": "Table of Contents",
+      "pass": true
+    },
+    "INV:src/utils/workspaceImport.ts/wrapped": {
+      "itemCount": 2,
+      "modes": [
+        "16:9 Presentation",
+        "Formal Document"
+      ],
+      "errors": [],
+      "pass": true
+    },
+    "INV:src/utils/workspaceImport.ts/raw-doc": {
+      "itemCount": 1,
+      "mode": "Formal Document",
+      "title": "Pilot 1 round-trip Document",
+      "errors": [],
+      "pass": true
+    },
+    "INV:src/utils/workspaceImport.ts/raw-deck": {
+      "itemCount": 1,
+      "mode": "16:9 Presentation",
+      "slideCount": 2,
+      "errors": [],
+      "pass": true
+    },
+    "INV:src/utils/workspaceImport.ts/wrapped-item": {
+      "itemCount": 1,
+      "mode": "Formal Document",
+      "title": "Pilot 1 round-trip Document",
+      "errors": [],
+      "pass": true
+    },
+    "INV:src/utils/workspaceImport.ts/markdown": {
+      "itemCount": 1,
+      "mode": "Formal Document",
+      "title": "Synthetic Markdown folio",
+      "hasBodyMarker": true,
+      "errors": [],
+      "pass": true
+    },
+    "INV:src/utils/workspaceImport.ts/text": {
+      "itemCount": 1,
+      "mode": "Formal Document",
+      "hasText": true,
+      "errors": [],
+      "pass": true
+    },
+    "INV:src/utils/workspaceImport.ts/mixed": {
+      "itemCount": 1,
+      "errorCount": 2,
+      "errors": [
+        "\"malformed.pageworks.json\" is not valid JSON.",
+        "\"unsupported.csv\" has an unsupported file type (use JSON, Markdown, HTML, or TXT: .json, .md, .html, .htm, or .txt)."
+      ],
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/contract-workspace-assets-key": {
+      "exportedKey": "pageworks-workspace-assets-v1",
+      "storedKeys": [
+        "pageworks-workspace-assets-v1"
+      ],
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/contract-corrupt-draft-backup-key": {
+      "exportedKey": "pageworks-formal-doc-draft-corrupt-v1",
+      "backupMatches": true,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/contract-corrupt-assets-backup-key": {
+      "exportedKey": "pageworks-workspace-assets-corrupt-v1",
+      "loadedKeys": 0,
+      "backupMatches": true,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/contract-local-storage-quota-chars": {
+      "quotaChars": 5242880,
+      "okSmall": true,
+      "badLarge": false,
+      "badMessage": "Not enough offline browser storage to embed this figure (~6.00 MB required across draft and workspace, ~5.00 MB remaining). Compress the image, export workspace as JSON, or delete older folios.",
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/contract-reportstoragealert": {
+      "received": [
+        "Synthetic Pilot 1 storage read alert."
+      ],
+      "last": "Synthetic Pilot 1 storage read alert.",
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/contract-getlocalstoragebudget": {
+      "expectedUsed": 17,
+      "usedChars": 17,
+      "quotaChars": 5242880,
+      "remainingChars": 5242863,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/contract-loadworkspaceassets": {
+      "validCount": 2,
+      "fallbackCount": 0,
+      "alertCount": 1,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/contract-saveworkspaceassets": {
+      "savedAssetCount": 2,
+      "faultAlertCount": 1,
+      "pass": true
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-generateuniquecopycode": {
+      "copy1": "DOC-001-COPY-2",
+      "copy2": "DOC-001-COPY-3",
+      "pass": true
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-formattimestamp": {
+      "formatted": "2026-12-04 01:18",
+      "absent": "—",
+      "pass": true
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultformalsections": {
+      "count": 10,
+      "uniqueIds": true,
+      "groups": [
+        "back",
+        "chapters",
+        "front"
+      ],
+      "pass": true
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultcover": {
+      "title": "Synthetic metadata control",
+      "id": "PILOT1-DOC-CONTROL",
+      "status": "Draft",
+      "pass": true
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultdistributionrows": {
+      "count": 2,
+      "isolated": true,
+      "pass": true
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createdefaultrevisionrows": {
+      "count": 1,
+      "isolated": true,
+      "pass": true
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createsampleformaldocument": {
+      "id": "doc-1797426210656",
+      "mode": "Formal Document",
+      "sectionCount": 7,
+      "pass": true
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-createsamplepresentation": {
+      "id": "deck-1797426210656",
+      "mode": "16:9 Presentation",
+      "slideCount": 3,
+      "layouts": [
+        "Title Cover",
+        "Metric Grid",
+        "Process Timeline"
+      ],
+      "pass": true
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-buildnewpresentationdraft": {
+      "docId": "pilot1-default-deck",
+      "code": "DCK-012",
+      "title": "Synthetic default Deck",
+      "slideCount": 2,
+      "pass": true
+    },
+    "INV:src/utils/workspaceDefaults.ts/contract-buildformaldraftforitem": {
+      "preservedDocId": "pilot1-roundtrip-document",
+      "initializedDocId": "pilot1-fresh-doc",
+      "initializedSectionCount": 10,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/re-export-buildnewworkspaceitem": {
+      "symbol": "buildNewWorkspaceItem",
+      "typeofStorage": "function",
+      "sameReferenceAsWorkspaceDefaults": true,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/re-export-cloneworkspaceitem": {
+      "symbol": "cloneWorkspaceItem",
+      "typeofStorage": "function",
+      "sameReferenceAsWorkspaceDefaults": true,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultcover": {
+      "symbol": "createDefaultCover",
+      "typeofStorage": "function",
+      "sameReferenceAsWorkspaceDefaults": true,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultdistributionrows": {
+      "symbol": "createDefaultDistributionRows",
+      "typeofStorage": "function",
+      "sameReferenceAsWorkspaceDefaults": true,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultformalsections": {
+      "symbol": "createDefaultFormalSections",
+      "typeofStorage": "function",
+      "sameReferenceAsWorkspaceDefaults": true,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/re-export-createdefaultrevisionrows": {
+      "symbol": "createDefaultRevisionRows",
+      "typeofStorage": "function",
+      "sameReferenceAsWorkspaceDefaults": true,
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/dormant-palette-mru-key": {
+      "exportedKey": "pageworks-palette-mru-v1",
+      "storedKeys": [
+        "pageworks-palette-mru-v1"
+      ],
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/dormant-getpalettemru": {
+      "valid": [
+        "confirm",
+        "search",
+        "preview"
+      ],
+      "bad": [],
+      "pass": true
+    },
+    "INV:src/utils/storage.ts/dormant-recordpalettemru": {
+      "mru": [
+        "cmd-04",
+        "cmd-09",
+        "cmd-08",
+        "cmd-07",
+        "cmd-06",
+        "cmd-05",
+        "cmd-03",
+        "cmd-02"
+      ],
+      "length": 8,
+      "mostRecent": "cmd-04",
+      "unique": true,
+      "pass": true
+    }
+  },
+  "summary": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0
+  }
+}

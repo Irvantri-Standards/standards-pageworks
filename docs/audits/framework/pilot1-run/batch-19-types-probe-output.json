@@ -1,0 +1,12 @@
+{
+  "probe": "tsc --noEmit + src/types/pageworks.ts declaration check (Antigravity, ADR 0041)",
+  "executedBy": "Antigravity",
+  "executedAt": "2026-12-16T13:04:28.211176+00:00",
+  "nodeVersion": "v22.24.0",
+  "subjectCommit": "5370befa4c5236036cdce9fa3c8fe098252de9cf",
+  "tscCommand": "node node_modules/typescript/bin/tsc --noEmit",
+  "tscExitCode": 0,
+  "tscStdout": "",
+  "tscStderr": "",
+  "prepSourceSha256": "33df49dbee73b9b0958a84a836a29ee7b9acafe0739b4fe7ef162b40a7a9f2d7"
+}
