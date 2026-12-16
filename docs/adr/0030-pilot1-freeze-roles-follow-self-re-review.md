@@ -1,6 +1,6 @@
 # 0030. Pilot 1 freeze roles follow the self-re-review default
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [0041](0041-pilot1-antigravity-execution-and-decisions.md)
 - **Date:** 2026-12-12
 - **Amends:** [0027](0027-self-re-review-default-upstream-activation.md) Decision 4 and [0026](0026-pilot-inspection-scope-assurance-and-evidence-policy.md) `E8` for run `PAGEWORKS-PILOT1-200` only.
 - **Owner approval:** Repository Owner, Claude working session, 2026-12-12: *"We are back to back and forth review then by this. No, I do not want this. Change it. Stick to the standards of self-review unless there is a persistent blocker or I order so."*
