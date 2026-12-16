@@ -45,3 +45,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0037](0037-adopt-g01-v400-progressive-capability.md) | Adopt G01 v4.0.0 platform-neutral tasks and progressive capability checks | Accepted |
 | [0038](0038-adopt-g01-v410-repository-first-delivery.md) | Adopt G01 v4.1.0 repository-first delivery | Accepted |
 | [0039](0039-register-gemini-cli-code-assist.md) | Register `Gemini (CLI / Code Assist)` in the Platforms table | Accepted |
+| [0040](0040-adopt-g01-v430-context-window-standard.md) | Adopt G01 v4.3.0 context window utilization standard | Accepted |

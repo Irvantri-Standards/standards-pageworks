@@ -484,11 +484,14 @@ let docParityIssues = 0;
 
   // Compare adopted versions locally. Updating the baseline requires reviewing the adoption ADR.
   const profile = agentsMd.split('### Conformance')[1] ?? '';
-  for (const field of ['G01 (v4.1.0)', 'G02 (v2.0.0)', 'G03 (v1.1.0)', 'H01 (v2.0.0)', 'H02 (v2.0.0)', 'Active waivers']) {
+  for (const field of ['G01 (v4.3.0)', 'G02 (v2.0.0)', 'G03 (v1.1.0)', 'H01 (v2.0.0)', 'H02 (v2.0.0)', 'Active waivers']) {
     if (!profile.includes(field)) failures.push(`[profile] Missing conformance entry: ${field}`);
   }
-  for (const field of ['Project Profile', 'G01 §5.10', 'TPL-G01-08', '| Rule | Why | Enforced by |', 'npm run check']) {
+  for (const field of ['Project Profile', 'G01 §5.10', '90%', 'H02 §5.4.2', 'TPL-G01-08', '| Rule | Why | Enforced by |', 'npm run check']) {
     if (!agentsMd.includes(field)) failures.push(`[profile] Missing AGENTS.md field: ${field}`);
+  }
+  if (agentsMd.toLowerCase().includes('cap the window well below')) {
+    failures.push('[profile] AGENTS.md must not prescribe a sub-ceiling context cap (G01 §5.10.2)');
   }
   for (const row of agentsMd.split('\n')) {
     if (row.startsWith('| Codex') && !row.includes('Historical only')) failures.push('[profile] Retired Codex attribution must remain historical');
