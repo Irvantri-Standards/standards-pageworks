@@ -35,7 +35,7 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0027](0027-self-re-review-default-upstream-activation.md) | Self-re-review default takes effect on the adopted upstream clauses | Accepted |
 | [0028](0028-page-foot-footnote-placement.md) | Page-foot footnote placement by reference, not source position | Accepted |
 | [0029](0029-adopt-g01-v23-agent-response-form.md) | Adopt G01 v2.3.0 and the Agent Response form | Accepted |
-| [0030](0030-pilot1-freeze-roles-follow-self-re-review.md) | Pilot 1 freeze roles follow the self-re-review default | Accepted |
+| [0030](0030-pilot1-freeze-roles-follow-self-re-review.md) | Pilot 1 freeze roles follow the self-re-review default | Accepted, amended by 0041 |
 | [0031](0031-adopt-chatgpt-surface-registrations.md) | Adopt separate ChatGPT surface registrations and the attribution transition | Accepted |
 | [0032](0032-adopt-g01-v300-capability-based-routing.md) | Adopt G01 v3.0.0 capability-based routing and the assessment templates | Accepted |
 | [0033](0033-pin-upstream-token-sync-to-exact-commit.md) | Pin the upstream token sync to an exact commit | Accepted |
@@ -46,3 +46,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0038](0038-adopt-g01-v410-repository-first-delivery.md) | Adopt G01 v4.1.0 repository-first delivery | Accepted |
 | [0039](0039-register-gemini-cli-code-assist.md) | Register `Gemini (CLI / Code Assist)` in the Platforms table | Accepted |
 | [0040](0040-adopt-g01-v430-context-window-standard.md) | Adopt G01 v4.3.0 context window utilization standard | Accepted |
+| [0041](0041-pilot1-antigravity-execution-and-decisions.md) | Pilot 1 Antigravity execution appointment and remaining-batch decisions | Accepted |
