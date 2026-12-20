@@ -484,7 +484,7 @@ let docParityIssues = 0;
 
   // Compare adopted versions locally. Updating the baseline requires reviewing the adoption ADR.
   const profile = agentsMd.split('### Conformance')[1] ?? '';
-  for (const field of ['G01 (v4.3.0)', 'G02 (v2.0.0)', 'G03 (v1.1.0)', 'H01 (v2.0.0)', 'H02 (v2.0.0)', 'Active waivers']) {
+  for (const field of ['G01 (v4.3.0)', 'G02 (v2.0.0)', 'G03 (v1.2.0)', 'H01 (v2.0.0)', 'H02 (v2.0.0)', 'Active waivers']) {
     if (!profile.includes(field)) failures.push(`[profile] Missing conformance entry: ${field}`);
   }
   for (const field of ['Project Profile', 'G01 §5.10', '90%', 'H02 §5.4.2', 'TPL-G01-08', '| Rule | Why | Enforced by |', 'npm run check']) {
@@ -496,7 +496,7 @@ let docParityIssues = 0;
   for (const row of agentsMd.split('\n')) {
     if (row.startsWith('| Codex') && !row.includes('Historical only')) failures.push('[profile] Retired Codex attribution must remain historical');
   }
-  if (!archMd.includes('G03 (v1.1.0)')) failures.push('[profile] Align ARCHITECTURE.md with the adopted G03 version');
+  if (!archMd.includes('G03 (v1.2.0)')) failures.push('[profile] Align ARCHITECTURE.md with the adopted G03 version');
 
   // 10a. AGENTS.md is loaded into every agent session: keep it small.
   const AGENTS_MAX_LINES = 150;
