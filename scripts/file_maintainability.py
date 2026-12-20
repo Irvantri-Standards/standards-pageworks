@@ -69,17 +69,20 @@ def measure(path, data, policy):
 
 
 def changed_paths(base, head):
-    fields = git("diff", "--name-status", "-z", "--find-renames", "--diff-filter=ACMRT",
-                 base, head, "--").decode("utf-8", "surrogateescape").split("\0")
+    fields = git("diff", "--raw", "--no-abbrev", "-z", "--find-renames", "--diff-filter=ADMRT",
+                 "--ignore-submodules=none", base, head, "--").decode("utf-8", "surrogateescape").split("\0")
     i = 0
     while fields[i]:
-        status, path = fields[i:i + 2]
+        old_mode, new_mode, old_id, new_id, status = fields[i][1:].split()
+        old_path = path = fields[i + 1]
         i += 2
         if status.startswith("R"):
-            yield path, fields[i]
+            path = fields[i]
             i += 1
-        else:
-            yield (None if status.startswith("A") else path), path
+        # Gitlinks and symbolic links do not have regular file contents.
+        old_blob = old_id if old_mode.startswith("100") else None
+        new_blob = new_id if new_mode.startswith("100") else None
+        yield old_path if old_blob else None, path, old_blob, new_blob
 
 
 def inventory(policy):
@@ -94,12 +97,14 @@ def inventory(policy):
 
 def review(base, head, policy):
     base = git("merge-base", base, head).decode().strip()
-    for old_path, path in changed_paths(base, head):
-        finding = measure(path, git("show", f"{head}:{path}"), policy)
+    for old_path, path, old_blob, new_blob in changed_paths(base, head):
+        old = measure(old_path, git("cat-file", "blob", old_blob), policy) if old_blob else None
+        old = old or {}
+        finding = measure(path, git("cat-file", "blob", new_blob), policy) if new_blob else None
+        if new_blob is None and old.get("severity") in ("review", "critical"):
+            finding = {"path": path, "role": old["role"], "lines": 0, "bytes": 0, "severity": "normal"}
         if not finding or finding["severity"] == "excluded":
             continue
-        old = measure(old_path, git("show", f"{base}:{old_path}"), policy) if old_path else None
-        old = old or {}
         severity = finding["severity"]
         if severity == "normal" and old.get("severity") not in ("review", "critical"):
             continue

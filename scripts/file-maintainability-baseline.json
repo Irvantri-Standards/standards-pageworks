@@ -99,34 +99,6 @@
       "severity": "review"
     },
     {
-      "bytes": 5592831,
-      "lines": 109699,
-      "path": "docs/audits/framework/pilot1-finalized/ledger-finalized.json",
-      "role": "text",
-      "severity": "critical"
-    },
-    {
-      "bytes": 1695498,
-      "lines": 598,
-      "path": "docs/audits/framework/pilot1-finalized/pilot1-finalized-view.md",
-      "role": "text",
-      "severity": "critical"
-    },
-    {
-      "bytes": 119381,
-      "lines": 4243,
-      "path": "docs/audits/framework/pilot1-finalized/resolver.json",
-      "role": "text",
-      "severity": "critical"
-    },
-    {
-      "bytes": 860818,
-      "lines": 25083,
-      "path": "docs/audits/framework/pilot1-finalized/trust.json",
-      "role": "text",
-      "severity": "critical"
-    },
-    {
       "bytes": 920723,
       "lines": 21335,
       "path": "docs/audits/framework/pilot1-freeze-draft/catalog.json",

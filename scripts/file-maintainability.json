@@ -59,7 +59,8 @@
       "06_Dependencies/vendor/*"
     ],
     "historical evidence": [
-      "docs/audits/framework/pilot1-final/*"
+      "docs/audits/framework/pilot1-finalized/*.json",
+      "docs/audits/framework/pilot1-finalized/*.md"
     ],
     "inventory snapshot": [
       "scripts/file-maintainability-baseline.json"
