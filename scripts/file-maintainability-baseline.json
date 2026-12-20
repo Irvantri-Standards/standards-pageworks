@@ -1,0 +1,465 @@
+{
+  "source_commit": "846abab94dbaa2507d39b89054f9e4a8b00e4645",
+  "policy_version": 1,
+  "findings": [
+    {
+      "bytes": 58669,
+      "path": "bun.lock",
+      "role": "generated",
+      "severity": "generated"
+    },
+    {
+      "bytes": 100462,
+      "lines": 815,
+      "path": "docs/audits/2026-12-07-ui-ux-inspection-report.md",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 5284829,
+      "lines": 119851,
+      "path": "docs/audits/framework/coverage-definitions.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 82126,
+      "lines": 3557,
+      "path": "docs/audits/framework/ledger.schema.json",
+      "role": "text",
+      "severity": "review"
+    },
+    {
+      "bytes": 61678,
+      "lines": 982,
+      "path": "docs/audits/framework/pilot1-draft-WORKING/amendments-codex-07.json",
+      "role": "text",
+      "severity": "review"
+    },
+    {
+      "bytes": 66980,
+      "lines": 1136,
+      "path": "docs/audits/framework/pilot1-draft-WORKING/amendments-codex-10.json",
+      "role": "text",
+      "severity": "review"
+    },
+    {
+      "bytes": 76001,
+      "lines": 1283,
+      "path": "docs/audits/framework/pilot1-draft-WORKING/amendments-codex-19.json",
+      "role": "text",
+      "severity": "review"
+    },
+    {
+      "bytes": 163282,
+      "lines": 2536,
+      "path": "docs/audits/framework/pilot1-draft-WORKING/amendments-codex-25.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 143527,
+      "lines": 2466,
+      "path": "docs/audits/framework/pilot1-draft-WORKING/amendments-codex-28.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 88491,
+      "lines": 1066,
+      "path": "docs/audits/framework/pilot1-draft-WORKING/amendments-codex-29.json",
+      "role": "text",
+      "severity": "review"
+    },
+    {
+      "bytes": 104841,
+      "lines": 1465,
+      "path": "docs/audits/framework/pilot1-draft-WORKING/amendments-codex-30.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 7184091,
+      "path": "docs/audits/framework/pilot1-draft-WORKING/plan-draft.md",
+      "role": "generated",
+      "severity": "generated"
+    },
+    {
+      "bytes": 2246509,
+      "lines": 1,
+      "path": "docs/audits/framework/pilot1-draft-WORKING/plan-manifest.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 67923,
+      "lines": 1181,
+      "path": "docs/audits/framework/pilot1-finalized/build_finalized.py",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 5592831,
+      "lines": 109699,
+      "path": "docs/audits/framework/pilot1-finalized/ledger-finalized.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 1695498,
+      "lines": 598,
+      "path": "docs/audits/framework/pilot1-finalized/pilot1-finalized-view.md",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 119381,
+      "lines": 4243,
+      "path": "docs/audits/framework/pilot1-finalized/resolver.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 860818,
+      "lines": 25083,
+      "path": "docs/audits/framework/pilot1-finalized/trust.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 920723,
+      "lines": 21335,
+      "path": "docs/audits/framework/pilot1-freeze-draft/catalog.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 1587742,
+      "lines": 37043,
+      "path": "docs/audits/framework/pilot1-freeze-draft/ledger-draft.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 1557623,
+      "path": "docs/audits/framework/pilot1-freeze-draft/plan-draft.md",
+      "role": "generated",
+      "severity": "generated"
+    },
+    {
+      "bytes": 408113,
+      "lines": 8389,
+      "path": "docs/audits/framework/pilot1-freeze-draft/scope-and-readiness.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 1588120,
+      "lines": 37052,
+      "path": "docs/audits/framework/pilot1-freeze-package/frozen/ledger-frozen.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 70090,
+      "lines": 2150,
+      "path": "docs/audits/framework/pilot1-freeze-package/frozen/resolver.json",
+      "role": "text",
+      "severity": "review"
+    },
+    {
+      "bytes": 84759,
+      "lines": 2240,
+      "path": "docs/audits/framework/pilot1-freeze-package/frozen/trust.json",
+      "role": "text",
+      "severity": "review"
+    },
+    {
+      "bytes": 158664,
+      "lines": 4134,
+      "path": "docs/audits/framework/pilot1-reconciliation/catalog.patch.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 29877,
+      "lines": 695,
+      "path": "docs/audits/framework/pilot1-rerun-10/probe-rerun-10.mjs",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 1213916,
+      "lines": 26817,
+      "path": "docs/audits/framework/pilot1-run/attempts-draft.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 320808,
+      "lines": 4102,
+      "path": "docs/audits/framework/pilot1-run/batch-21-utils-tests-prep.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 165015,
+      "lines": 1199,
+      "path": "docs/audits/framework/pilot1-run/batch-21-utils-tests-results.json",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 26715,
+      "lines": 713,
+      "path": "docs/audits/framework/pilot1-storage-import-inputs/probe-utils-contracts.mjs",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 160019,
+      "lines": 816,
+      "path": "docs/audits/framework/plan-template.md",
+      "role": "text",
+      "severity": "critical"
+    },
+    {
+      "bytes": 86337,
+      "lines": 739,
+      "path": "docs/audits/framework/validation-notes.md",
+      "role": "text",
+      "severity": "review"
+    },
+    {
+      "bytes": 50572,
+      "lines": 1199,
+      "path": "scripts/check-static.mjs",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 65315,
+      "lines": 1332,
+      "path": "scripts/e2e/verify-pageworks.mjs",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 29393,
+      "lines": 542,
+      "path": "scripts/inspection/semantics.py",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 16003,
+      "lines": 470,
+      "path": "src/App.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 25355,
+      "lines": 699,
+      "path": "src/components/A4FlowMeasurer.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 25772,
+      "lines": 726,
+      "path": "src/components/A4MarkdownRenderer.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 16296,
+      "lines": 440,
+      "path": "src/components/A4PreviewPane.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 20419,
+      "lines": 431,
+      "path": "src/components/AssetInspectDialog.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 21919,
+      "lines": 487,
+      "path": "src/components/AssetPickerPopover.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 14591,
+      "lines": 412,
+      "path": "src/components/CommandPaletteDialog.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 76669,
+      "lines": 1733,
+      "path": "src/components/DocumentAssetsPanel.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 39937,
+      "lines": 1118,
+      "path": "src/components/DocumentEditor.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 37241,
+      "lines": 904,
+      "path": "src/components/DocumentExportPanel.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 17412,
+      "lines": 423,
+      "path": "src/components/DocumentOutlineRail.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 57190,
+      "lines": 1406,
+      "path": "src/components/DocumentSectionPanels.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 25661,
+      "lines": 566,
+      "path": "src/components/DocumentStructuredPanels.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 44713,
+      "lines": 473,
+      "path": "src/components/Icons.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 45602,
+      "lines": 1151,
+      "path": "src/components/PresentationEditor.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 19805,
+      "lines": 486,
+      "path": "src/components/WorkbenchRightSidebar.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 60476,
+      "lines": 1320,
+      "path": "src/components/WorkbenchSidebar.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 55123,
+      "lines": 1194,
+      "path": "src/components/WorkspaceAssetsView.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 37870,
+      "lines": 1002,
+      "path": "src/components/WorkspaceHome.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 22673,
+      "lines": 599,
+      "path": "src/components/WorkspaceLaunchpadHeader.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 20965,
+      "lines": 451,
+      "path": "src/components/WorkspaceLibraryTable.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 28347,
+      "lines": 517,
+      "path": "src/components/WorkspacePreviewRail.tsx",
+      "role": "UI component",
+      "severity": "review"
+    },
+    {
+      "bytes": 47635,
+      "lines": 1202,
+      "path": "src/index.css",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 17485,
+      "lines": 561,
+      "path": "src/utils/crossReferences.ts",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 34158,
+      "lines": 945,
+      "path": "src/utils/diagramSvg.ts",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 18671,
+      "lines": 582,
+      "path": "src/utils/figureAssets.ts",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 19416,
+      "lines": 603,
+      "path": "src/utils/figures.ts",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 19255,
+      "lines": 589,
+      "path": "src/utils/markdownTable.ts",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 30704,
+      "lines": 868,
+      "path": "src/utils/preflight.ts",
+      "role": "source",
+      "severity": "review"
+    },
+    {
+      "bytes": 20499,
+      "lines": 672,
+      "path": "src/utils/workspaceAssets.ts",
+      "role": "source",
+      "severity": "review"
+    }
+  ]
+}
