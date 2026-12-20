@@ -2,7 +2,7 @@
 
 **Standards Pageworks** is an offline-first React + TypeScript authoring workspace for controlled A4 formal documents (`Formal Document`) and 16:9 presentations (`16:9 Presentation`) with live normative preflight verification.
 
-These rules bind every AI platform and human contributor under Standards Design `G01` (`v4.3.0`, [ADR 0025](docs/adr/0025-adopt-g01-v21-canonical-platform-naming.md), [ADR 0027](docs/adr/0027-self-re-review-default-upstream-activation.md), [ADR 0029](docs/adr/0029-adopt-g01-v23-agent-response-form.md), [ADR 0032](docs/adr/0032-adopt-g01-v300-capability-based-routing.md), [ADR 0037](docs/adr/0037-adopt-g01-v400-progressive-capability.md), [ADR 0038](docs/adr/0038-adopt-g01-v410-repository-first-delivery.md), [ADR 0040](docs/adr/0040-adopt-g01-v430-context-window-standard.md)), `G02`, `H01`, `H02` (`v2.0.0`, [ADR 0019](docs/adr/0019-adopt-series-g-h-v2.md)), and `G03` (`v1.1.0`, [ADR 0023](docs/adr/0023-standardize-inspection-audit-review.md), [ADR 0027](docs/adr/0027-self-re-review-default-upstream-activation.md)). This file stays under 150 lines (enforced by `npm run check:static`); put detail in `ARCHITECTURE.md`, `DESIGN.md`, or `docs/adr/`.
+These rules bind every AI platform and human contributor under Standards Design `G01` (`v4.3.0`, [ADR 0025](docs/adr/0025-adopt-g01-v21-canonical-platform-naming.md), [ADR 0027](docs/adr/0027-self-re-review-default-upstream-activation.md), [ADR 0029](docs/adr/0029-adopt-g01-v23-agent-response-form.md), [ADR 0032](docs/adr/0032-adopt-g01-v300-capability-based-routing.md), [ADR 0037](docs/adr/0037-adopt-g01-v400-progressive-capability.md), [ADR 0038](docs/adr/0038-adopt-g01-v410-repository-first-delivery.md), [ADR 0040](docs/adr/0040-adopt-g01-v430-context-window-standard.md)), `G02`, `H01`, `H02` (`v2.0.0`, [ADR 0019](docs/adr/0019-adopt-series-g-h-v2.md)), and `G03` (`v1.2.0`, [ADR 0023](docs/adr/0023-standardize-inspection-audit-review.md), [ADR 0027](docs/adr/0027-self-re-review-default-upstream-activation.md), [ADR 0042](docs/adr/0042-adopt-g03-v120-platform-neutral-execution.md)). This file stays under 150 lines (enforced by `npm run check:static`); put detail in `ARCHITECTURE.md`, `DESIGN.md`, or `docs/adr/`.
 
 ## 1. Before You Edit
 1. Read the GitHub issue, any existing PR and Handoff Note comment (`TPL-G01-05`), and the ADRs it links ([index](docs/adr/README.md)). Read live state from GitHub, never from memory (`G01 §5.5.1`).
@@ -107,7 +107,7 @@ Canonical names: `Product` or `Product (Surface)` only (`G01 §5.2.5`); no model
 ### Conformance
 | Field | Value |
 | --- | --- |
-| Standards and versions conformed to | `G01 (v4.3.0)`, `G02 (v2.0.0)`, `G03 (v1.1.0)`, `H01 (v2.0.0)`, `H02 (v2.0.0)` |
+| Standards and versions conformed to | `G01 (v4.3.0)`, `G02 (v2.0.0)`, `G03 (v1.2.0)`, `H01 (v2.0.0)`, `H02 (v2.0.0)` |
 | Inspection cadence | `annually` (registered in `standards-design/tools/product-inspections.json`; baseline [`docs/audits/2026-12-07-ui-ux-inspection-report.md`](docs/audits/2026-12-07-ui-ux-inspection-report.md)) |
 | Deployed-app clauses marked `N/A` | `none` |
 | Active waivers | `none` |
