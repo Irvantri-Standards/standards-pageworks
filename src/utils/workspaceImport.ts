@@ -4,6 +4,7 @@ import {
   PresentationDraft,
   WorkspaceItem,
 } from '../types/pageworks';
+import { readLegacyFilledCopy } from './legacyFilledCopy';
 import { extractInlineFiguresFromMarkdown, sanitizeFigureAssetMap } from './figures';
 import { normalizeDocumentSections } from './nomenclature';
 import {
@@ -126,6 +127,7 @@ export async function parseImportedFilesDetailed(
   const nowIso = new Date().toISOString();
   const imported: WorkspaceItem[] = [];
   const errors: string[] = [];
+  const legacyMessages: string[] = [];
   let importedWorkspaceAssets: FigureAssetMap | undefined;
   let seq = existingCount + 1;
 
@@ -251,6 +253,18 @@ export async function parseImportedFilesDetailed(
     }
 
     if (/\.html?$/i.test(file.name)) {
+      const legacy = readLegacyFilledCopy(text, fallbackCode, nowIso);
+      if (legacy) {
+        if ('error' in legacy) {
+          legacyMessages.push(`"${file.name}" was not imported: ${legacy.error}.`);
+        } else {
+          imported.push(legacy.item);
+          if (legacy.notes.length)
+            legacyMessages.push(`From "${file.name}": ${legacy.notes.join(' ')}`);
+          seq += 1;
+        }
+        continue;
+      }
       let title = nameNoExt;
       const doc = new DOMParser().parseFromString(text, 'text/html');
       const h1 = doc.querySelector('h1, title');
@@ -354,6 +368,9 @@ export async function parseImportedFilesDetailed(
       `"${file.name}" has an unsupported file type (use JSON, Markdown, HTML, or TXT: .json, .md, .html, .htm, or .txt).`
     );
   }
+
+  // The workspace notice shows only the first message, so keep these together.
+  if (legacyMessages.length) errors.unshift(legacyMessages.join(' '));
 
   return {
     items: imported,
