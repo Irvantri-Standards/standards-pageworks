@@ -37,6 +37,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Detect browser-relevant changes
         id: changes
@@ -84,15 +85,15 @@ jobs:
         if: steps.changes.outputs.run == 'true'
         run: |
           set -o pipefail
-          node scripts/e2e/verify-pageworks.mjs 2>&1 | tee /tmp/e2e-pageworks.log
+          node scripts/e2e/verify-pageworks.mjs 2>&1 | tee "${RUNNER_TEMP:-/tmp}/e2e-pageworks.log"
 
       - name: Publish E2E summary
         if: always()
         run: |
-          if [ -f /tmp/e2e-pageworks.log ]; then
+          if [ -f "${RUNNER_TEMP:-/tmp}/e2e-pageworks.log" ]; then
             echo "### Standards Pageworks Browser E2E" >> "$GITHUB_STEP_SUMMARY"
             echo '```text' >> "$GITHUB_STEP_SUMMARY"
-            cat /tmp/e2e-pageworks.log >> "$GITHUB_STEP_SUMMARY"
+            cat "${RUNNER_TEMP:-/tmp}/e2e-pageworks.log" >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           fi
 
@@ -104,7 +105,7 @@ jobs:
           E2E_OUTCOME: ${{ steps.e2e.outcome }}
         run: |
           mkdir -p evidence
-          cp /tmp/e2e-pageworks.log evidence/e2e.log 2>/dev/null || true
+          cp "${RUNNER_TEMP:-/tmp}/e2e-pageworks.log" evidence/e2e.log 2>/dev/null || true
           code() { [ "$1" = "success" ] && echo 0 || echo 1; }
           BUN_VERSION=$(bun --version) PLAYWRIGHT_VERSION=1.65.2 node scripts/ci-evidence.mjs build --dir evidence --mode browser \
             --command "node scripts/e2e/verify-pageworks.mjs=$(code "$E2E_OUTCOME")"
