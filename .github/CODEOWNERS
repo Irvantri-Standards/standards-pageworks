@@ -12,6 +12,7 @@
 
 # CI, repo automation and build/deploy configuration
 /.github/                          @haryirfantri
+/.neutrality/                      @haryirfantri
 /scripts/                          @haryirfantri
 /vite.config.ts                    @haryirfantri
 /wrangler.jsonc                    @haryirfantri

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "repository": "irvantri-standards/standards-pageworks",
+  "checkerRevision": "3d21dfcd314af424a88df715bad7dcf69443070d",
+  "policyRevision": "3d21dfcd314af424a88df715bad7dcf69443070d",
+  "checkerDigest": "a33f59e132ce756167f92695c19f4530eb7845103c3df25a0223890a62e36760",
+  "policyDigest": "c9f96a4f9b313e8d88ac25418d8ad4293b9dd0f0210fc86206fdeb1fe43e8e65",
+  "mode": "report-only",
+  "approval": "REC-A04-095"
+}
