@@ -95,3 +95,61 @@ jobs:
           name: ci-evidence-${{ github.sha }}
           path: evidence/
           retention-days: 30
+
+  # H01 §5.10.2 pilot, report-only (REC-A04-095, issue 321). A separate job, so it cannot change
+  # the outcome of `verify`. The binding comes from the base commit and the checker and policy
+  # from the standards-design revisions it pins, never from the change under test.
+  neutrality:
+    needs: verify
+    if: always()
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+
+      - name: Neutrality pilot (report-only)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PRIOR: ${{ needs.verify.result == 'success' && 'pass' || 'fail' }}
+        run: |
+          out="$RUNNER_TEMP/neutrality"
+          pins="$RUNNER_TEMP/neutrality-standards"
+          mkdir -p "$out"
+          untrusted() {
+            printf '{"prototype":true,"completion":"incomplete","stage":"trust","subject":"%s"}\n' "$GITHUB_SHA" > "$out/report.json"
+            echo "neutrality: incomplete, stage trust: $1"
+            exit 0
+          }
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || untrusted "no base commit"
+          git fetch --quiet --depth=1 origin "$BASE_SHA" || untrusted "base commit unavailable"
+          git show "$BASE_SHA:.neutrality/binding.json" > "$out/binding.json" 2>/dev/null || untrusted "no binding at base"
+          git init --quiet "$pins"
+          checkout() { # <binding field> <directory>
+            revision=$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1]))[process.argv[2]]' "$out/binding.json" "$1") || untrusted "unreadable binding"
+            [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || untrusted "invalid $1"
+            git -C "$pins" fetch --quiet --depth=1 https://github.com/Irvantri-Standards/standards-design "$revision" || untrusted "$1 unavailable"
+            git -C "$pins" worktree add --quiet --detach "$2" "$revision" || untrusted "$1 checkout failed"
+          }
+          checkout checkerRevision "$RUNNER_TEMP/neutrality-checker"
+          checkout policyRevision "$RUNNER_TEMP/neutrality-policy"
+          node "$RUNNER_TEMP/neutrality-checker/08_Tools/platform-neutrality/run.mjs" --repo "$GITHUB_WORKSPACE" --subject "$GITHUB_SHA" \
+            --binding "$out/binding.json" \
+            --policy "$RUNNER_TEMP/neutrality-policy/08_Tools/platform-neutrality/policy/pilot-standards-pageworks.json" \
+            --environment ubuntu-node22 --prior "$PRIOR" --out "$out"
+
+      - name: Keep neutrality report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: neutrality-report-${{ github.sha }}
+          path: ${{ runner.temp }}/neutrality/report.json
+          retention-days: 90

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "repository": "irvantri-standards/standards-pageworks",
+  "checkerRevision": "0000000000000000000000000000000000000000",
+  "policyRevision": "0000000000000000000000000000000000000000",
+  "policyVersion": "pilot-v1",
+  "expectedMode": "report-only",
+  "environments": [
+    {
+      "id": "ubuntu-node22",
+      "os": "ubuntu-24.04",
+      "runtime": "node22",
+      "host": "none",
+      "runner": "github-hosted"
+    }
+  ],
+  "operations": [
+    {
+      "id": "verify",
+      "environment": "ubuntu-node22",
+      "capability": "repository-read",
+      "optional": false,
+      "acceptance": "Every tracked path is scanned or excluded with a reason."
+    }
+  ],
+  "paths": [
+    {
+      "pattern": ".agents/skills/",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "AGENTS.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "ARCHITECTURE.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "CLAUDE.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "DESIGN.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "GEMINI.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "GLOSSARY.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "PRD.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "README.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "ROADMAP.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "docs/adr/",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "docs/assets/",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "docs/superpowers/",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": ".github/workflows/",
+      "operation": "verify",
+      "kind": "ci",
+      "decision": "D1"
+    },
+    {
+      "pattern": "docs/audits/",
+      "operation": "verify",
+      "kind": "history",
+      "decision": "D1"
+    },
+    {
+      "pattern": ".claude/skills/",
+      "operation": "verify",
+      "kind": "generated",
+      "decision": "D1"
+    },
+    {
+      "pattern": ".agents/skills/archify/",
+      "operation": "verify",
+      "kind": "vendor",
+      "decision": "D1"
+    },
+    {
+      "pattern": ".agents/skills/archify-pr/",
+      "operation": "verify",
+      "kind": "vendor",
+      "decision": "D1"
+    },
+    {
+      "pattern": "scripts/inspection/tests/",
+      "operation": "verify",
+      "kind": "test",
+      "decision": "D1"
+    },
+    {
+      "pattern": "tests/",
+      "operation": "verify",
+      "kind": "test",
+      "decision": "D1"
+    },
+    {
+      "pattern": "docs/audits/framework/pilot1-freeze-package/tools/",
+      "operation": "verify",
+      "kind": "code",
+      "decision": "D1"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "operation": "verify",
+      "boundary": "repository",
+      "rationale": "No platform dependency is declared for these paths; they are scanned as shared.",
+      "alternative": "Declare an adapter with contract tests.",
+      "authority": "REC-A04-095",
+      "disposition": "isolated"
+    }
+  ],
+  "adapters": [],
+  "waiverRefs": []
+}
