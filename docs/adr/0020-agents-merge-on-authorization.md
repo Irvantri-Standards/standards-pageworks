@@ -1,6 +1,6 @@
 # 0020. Agents merge on Owner Authorization
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by 0044
 - **Date:** 2026-12-06
 - **Amends:** [0019](0019-adopt-series-g-h-v2.md)
 - **Decision:** Set the Project Profile field `Agents may merge` to `on authorization` (`G01 §5.1.3`). An agent may merge a pull request only when the Repository Owner has named that pull request in an Owner Authorization given to the agent's session, the agent has first quoted it in a comment on that pull request with the time and its platform (`H02 §5.8.3`), and the Required Checks pass. One authorization permits one merge (`H02 §5.8.2`). No agent merges during a Merge Freeze (`G02 §5.6.1`). Production Rollback, Incident Bypass, and changes to repository settings and rulesets stay with the Repository Owner. This amends only the merge part of [0019](0019-adopt-series-g-h-v2.md); the rest of 0019 stands.

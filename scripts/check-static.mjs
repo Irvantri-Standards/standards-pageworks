@@ -12,7 +12,7 @@
  *   6. Lazy-loading invariants: no static imports/re-exports of `pdfFinish`, `workspaceImport`, `DocumentEditor`, or `PresentationEditor`
  *   7. `vite.config.ts` preserves `copy-unbundled-src-assets` and `DISABLE_HMR`
  *   8. `metadata.json` hygiene, pinned bun version (`packageManager` + `setup-bun`), exact `wrangler` dev dependency, agent instruction shims (`@AGENTS.md`), repo-local skills, and `.claude/skills` mirroring `.agents/skills`
- *   9. Documentation truthfulness: AGENTS.md <= 150 lines, quoted repo paths and relative links exist,
+ *   9. Documentation truthfulness: AGENTS.md <= 150 lines and 24,000 characters, quoted repo paths and relative links exist,
  *      `§N` references resolve, ADR index complete; invalid Tailwind utility guard
  *  10. (Optional `--check-dist`) Gzipped JS budgets: the initial entry (scripts and modulepreloads in
  *      `dist/index.html`) <= 150 kB in total; every lazily loaded chunk <= 200 kB
@@ -484,7 +484,7 @@ let docParityIssues = 0;
 
   // Compare adopted versions locally. Updating the baseline requires reviewing the adoption ADR.
   const profile = agentsMd.split('### Conformance')[1] ?? '';
-  for (const field of ['G01 (v4.4.0)', 'G02 (v2.0.0)', 'G03 (v1.2.0)', 'H01 (v2.0.0)', 'H02 (v2.0.0)', 'Active waivers']) {
+  for (const field of ['G01 (v4.6.0)', 'G02 (v2.0.0)', 'G03 (v1.2.0)', 'H01 (v2.0.0)', 'H02 (v3.0.0)', 'Active waivers']) {
     if (!profile.includes(field)) failures.push(`[profile] Missing conformance entry: ${field}`);
   }
   for (const field of ['Project Profile', 'G01 §5.10', '90%', 'H02 §5.4.2', 'TPL-G01-08', 'proactively pair', '| Rule | Why | Enforced by |', 'npm run check']) {
@@ -500,6 +500,10 @@ let docParityIssues = 0;
 
   // 10a. AGENTS.md is loaded into every agent session: keep it small.
   const AGENTS_MAX_LINES = 150;
+  const AGENTS_MAX_CHARS = 24_000;
+  if (agentsMd.length > AGENTS_MAX_CHARS) {
+    failures.push(`[doc-size] AGENTS.md has ${agentsMd.length} characters (limit: ${AGENTS_MAX_CHARS}); move detail to ARCHITECTURE.md, DESIGN.md or docs/adr/`);
+  }
   const agentsLineCount = agentsMd.replace(/\r?\n$/, '').split(/\r?\n/).length;
   if (agentsLineCount > AGENTS_MAX_LINES) {
     docParityIssues++;

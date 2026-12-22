@@ -25,7 +25,7 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0017](0017-keep-existing-platform-credentials.md) | Keep existing platform credentials | Accepted |
 | [0018](0018-adopt-series-g-h-standards.md) | Adopt Standards Design Series G and H (`v1.0.0`) | Superseded by 0019 |
 | [0019](0019-adopt-series-g-h-v2.md) | Adopt Standards Design Series G and H `v2.0.0`; agents still never merge or roll back | Accepted, amended by 0020 |
-| [0020](0020-agents-merge-on-authorization.md) | Agents merge on Owner Authorization | Accepted |
+| [0020](0020-agents-merge-on-authorization.md) | Agents merge on Owner Authorization | Accepted, amended by 0044 |
 | [0021](0021-gemini-task-and-per-platform-instructions.md) | Gemini Task replaces Gemini Web; per-platform chat instructions | Accepted |
 | [0022](0022-nomenclature-standardization.md) | Standardize product UI nomenclature around the Folio/Figure model and C03 §5.1.2 sentence case | Accepted |
 | [0023](0023-standardize-inspection-audit-review.md) | Standardize inspection, audit, and review across Irvantri Standards products (`REC-A04-044`) | Accepted |
@@ -48,4 +48,5 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0040](0040-adopt-g01-v430-context-window-standard.md) | Adopt G01 v4.3.0 context window utilization standard | Accepted |
 | [0041](0041-pilot1-antigravity-execution-and-decisions.md) | Pilot 1 Antigravity execution appointment and remaining-batch decisions | Accepted |
 | [0042](0042-adopt-g03-v120-platform-neutral-execution.md) | Adopt G03 v1.2.0 platform-neutral execution and opaque evidence handoff | Accepted |
-| [0043](0043-adopt-g01-v440-proactive-interactive-ui.md) | Adopt G01 v4.4.0 proactive native interactive UI in chat responses | Accepted |
+| [0043](0043-adopt-g01-v440-proactive-interactive-ui.md) | Adopt G01 v4.4.0 proactive native interactive UI in chat responses | Accepted, amended by 0044 |
+| [0044](0044-adopt-g01-v460-h02-v300-owner-approval.md) | Adopt G01 v4.6.0 and H02 v3.0.0: Owner approval by Risk Class | Accepted |
