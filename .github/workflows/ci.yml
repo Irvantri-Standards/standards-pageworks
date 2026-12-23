@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
@@ -43,7 +45,7 @@ jobs:
         id: unit
         run: |
           set -o pipefail
-          npm test 2>&1 | tee /tmp/unit-tests.log
+          npm test 2>&1 | tee "${RUNNER_TEMP:-/tmp}/unit-tests.log"
 
       - name: Test the CI evidence helper
         run: node --test scripts/ci-evidence.test.mjs scripts/dependency-upgrade.test.mjs scripts/inspection-exec/run.test.mjs
@@ -56,15 +58,15 @@ jobs:
         id: static
         run: |
           set -o pipefail
-          npm run check:static -- --check-dist 2>&1 | tee /tmp/static-checks.log
+          npm run check:static -- --check-dist 2>&1 | tee "${RUNNER_TEMP:-/tmp}/static-checks.log"
 
       - name: Publish CI summary
         if: always()
         run: |
           echo "### Standards Pageworks CI" >> "$GITHUB_STEP_SUMMARY"
-          if [ -f /tmp/static-checks.log ]; then
+          if [ -f "${RUNNER_TEMP:-/tmp}/static-checks.log" ]; then
             echo '```text' >> "$GITHUB_STEP_SUMMARY"
-            cat /tmp/static-checks.log >> "$GITHUB_STEP_SUMMARY"
+            cat "${RUNNER_TEMP:-/tmp}/static-checks.log" >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           fi
 
@@ -78,7 +80,7 @@ jobs:
           STATIC_OUTCOME: ${{ steps.static.outcome }}
         run: |
           mkdir -p evidence
-          cp /tmp/unit-tests.log /tmp/static-checks.log evidence/ 2>/dev/null || true
+          cp "${RUNNER_TEMP:-/tmp}/unit-tests.log" "${RUNNER_TEMP:-/tmp}/static-checks.log" evidence/ 2>/dev/null || true
           code() { [ "$1" = "success" ] && echo 0 || echo 1; }
           BUN_VERSION=$(bun --version) node scripts/ci-evidence.mjs build --dir evidence --mode full \
             --command "npm run lint=$(code "$LINT_OUTCOME")" \
