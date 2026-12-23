@@ -48,5 +48,6 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0040](0040-adopt-g01-v430-context-window-standard.md) | Adopt G01 v4.3.0 context window utilization standard | Accepted |
 | [0041](0041-pilot1-antigravity-execution-and-decisions.md) | Pilot 1 Antigravity execution appointment and remaining-batch decisions | Accepted |
 | [0042](0042-adopt-g03-v120-platform-neutral-execution.md) | Adopt G03 v1.2.0 platform-neutral execution and opaque evidence handoff | Accepted |
-| [0043](0043-adopt-g01-v440-proactive-interactive-ui.md) | Adopt G01 v4.4.0 proactive native interactive UI in chat responses | Accepted, amended by 0044 |
+| [0043](0043-adopt-g01-v440-proactive-interactive-ui.md) | Adopt G01 v4.4.0 proactive native interactive UI in chat responses | Accepted, amended by 0044 and 0045 |
 | [0044](0044-adopt-g01-v460-h02-v300-owner-approval.md) | Adopt G01 v4.6.0 and H02 v3.0.0: Owner approval by Risk Class | Accepted |
+| [0045](0045-adopt-single-delivery.md) | Adopt single delivery of Agent Responses (`G01 §5.5.10`) | Accepted |
