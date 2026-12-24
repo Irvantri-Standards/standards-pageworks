@@ -127,6 +127,8 @@ export function WorkspaceHome({
   onCycleTheme,
   onRequestConfirm,
 }: WorkspaceHomeProps) {
+  const latestWorkspace = useRef({ items, workspaceAssets });
+  latestWorkspace.current = { items, workspaceAssets };
   const [homeTab, setHomeTab] = useState<'documents' | 'assets'>('documents');
   const [searchQuery, setSearchQuery] = useState('');
   const [filterMode, setFilterMode] = useState<'all' | AuthoringMode>('all');
@@ -500,14 +502,16 @@ export function WorkspaceHome({
     }
 
     try {
-      const { parseImportedFilesDetailed } = await import('../utils/workspaceImport');
+      const { parseImportedFilesDetailed, prepareRestoredFolios } = await import('../utils/workspaceImport');
       const {
         items: imported,
         errors,
         workspaceAssets: importedWorkspaceAssets,
-      } = await parseImportedFilesDetailed(docFiles, items.length);
+      } = await parseImportedFilesDetailed(docFiles, latestWorkspace.current.items.length);
 
-      let nextWorkspaceAssets = workspaceAssets;
+      // Parsing can overlap another import or workspace change.
+      const current = latestWorkspace.current;
+      let nextWorkspaceAssets = current.workspaceAssets;
       let assetsChanged = false;
 
       if (importedWorkspaceAssets && Object.keys(importedWorkspaceAssets).length > 0) {
@@ -520,13 +524,16 @@ export function WorkspaceHome({
       }
 
       if (imported.length > 0) {
-        const migrated = migrateLegacyLibraryAssets(imported, nextWorkspaceAssets);
+        const restored = prepareRestoredFolios(imported, current.items);
+        const migrated = migrateLegacyLibraryAssets(restored, nextWorkspaceAssets);
         nextWorkspaceAssets = migrated.workspaceAssets;
         if (migrated.addedAssets > 0) assetsChanged = true;
+        const nextItems = [...migrated.items, ...current.items];
+        latestWorkspace.current = { items: nextItems, workspaceAssets: nextWorkspaceAssets };
         if (assetsChanged) {
           onUpdateWorkspaceAssets(nextWorkspaceAssets);
         }
-        onUpdateItems([...migrated.items, ...items]);
+        onUpdateItems(nextItems);
         setSelection({
           selectedIds: new Set(migrated.items.map((d) => d.id)),
           anchorId: migrated.items[0].id,
@@ -539,6 +546,7 @@ export function WorkspaceHome({
         if (hasUnsavedWork()) notices.push(NOT_SAVED_NOTICE);
         showNotice(notices.join(' '));
       } else if (assetsChanged) {
+        latestWorkspace.current = { ...current, workspaceAssets: nextWorkspaceAssets };
         onUpdateWorkspaceAssets(nextWorkspaceAssets);
         showNotice(`Imported figures into workspace.${hasUnsavedWork() ? ` ${NOT_SAVED_NOTICE}` : ''}`);
       } else if (errors.length > 0) {

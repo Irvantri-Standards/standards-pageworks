@@ -34,6 +34,53 @@ export function generateUniqueCopyCode(
   return `${normalizedBase}-COPY-${n}`;
 }
 
+/**
+ * Gives colliding entries their own IDs. Reserve the whole batch first so
+ * a generated ID cannot displace an original ID later in the restore.
+ */
+export function separateFolioIds(
+  items: WorkspaceItem[],
+  existingIds: Iterable<string> = [],
+  nameRestoredCopies = false
+): WorkspaceItem[] {
+  const used = new Set(existingIds);
+  const reserved = new Set([...used, ...items.map((item) => item.id)]);
+  const nextSuffix = new Map<string, number>();
+  return items.map((item) => {
+    if (!used.has(item.id)) {
+      used.add(item.id);
+      return item;
+    }
+
+    let suffix = nextSuffix.get(item.id) ?? 1;
+    let id: string;
+    do {
+      id = `${item.id}-restored-${suffix++}`;
+    } while (reserved.has(id));
+    nextSuffix.set(item.id, suffix);
+    reserved.add(id);
+
+    const title = nameRestoredCopies
+      ? `${item.title || getUntitledFolioTitle(item.mode)} (Restored copy ${suffix - 1})`
+      : item.title;
+    return {
+      ...item,
+      id,
+      title,
+      ...(item.draft
+        ? { draft: {
+          ...item.draft,
+          docId: id,
+          ...(nameRestoredCopies ? { cover: { ...item.draft.cover, 'cov-title': title } } : {}),
+        } }
+        : {}),
+      ...(item.presentation
+        ? { presentation: { ...item.presentation, docId: id, title: nameRestoredCopies ? title : item.presentation.title } }
+        : {}),
+    };
+  });
+}
+
 export function formatTimestamp(iso?: string): string {
   if (!iso) return '—';
   try {

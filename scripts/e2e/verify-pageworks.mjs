@@ -245,6 +245,74 @@ async function verifyFigureRestore(browser, url) {
   }
 }
 
+async function verifyIndependentRestores(browser, url) {
+  const context = await browser.newContext();
+  try {
+    const page = await context.newPage();
+    await page.goto(new URL('/', url).href, { waitUntil: 'networkidle' });
+    const sample = (id, title) => ({
+      id, code: 'RESTORE-001', title, mode: 'Formal Document', status: 'Draft',
+      draft: {
+        docId: id, activeId: 'cover',
+        cover: { 'cov-id': 'RESTORE-001', 'cov-title': title, 'cov-status': 'Draft' },
+        sections: [
+          { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
+          { id: 'ch1', group: 'chapters', label: 'One', type: 'prose', body: title },
+        ],
+        distributionRows: [], revisionRows: [],
+      },
+    });
+    const key = 'pageworks-workspace-library-v1';
+    const read = () => page.evaluate((storageKey) =>
+      JSON.parse(localStorage.getItem(storageKey) || '[]'), key);
+    const file = (name, ...items) => ({
+      name, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ items })),
+    });
+    const rows = page.locator('#workspace-library tbody tr');
+    await page.setInputFiles('#workspace-file-input', file('initial.json', sample('shared', 'Existing folio')));
+    await rows.filter({ hasText: 'Existing folio' }).waitFor();
+    assert.deepEqual((await read()).map(({ id }) => id), ['shared']);
+
+    await page.setInputFiles('#workspace-file-input', [
+      file('backup-one.json', sample('shared', 'Backup one')),
+      file('backup-two.json', sample('shared', 'Backup two')),
+    ]);
+    await page.getByText(/^Imported 2 folios/).waitFor();
+    assert.deepEqual((await read()).map(({ id, draft }) => [id, draft.docId, draft.sections.find(({ id: sectionId }) => sectionId === 'ch1').body]), [
+      ['shared-restored-1', 'shared-restored-1', 'Backup one'],
+      ['shared-restored-2', 'shared-restored-2', 'Backup two'],
+      ['shared', 'shared', 'Existing folio'],
+    ]);
+
+    await rows.filter({ hasText: 'Backup one (Restored copy 1)' }).dblclick();
+    await page.locator('#cov-title').fill('Edited restored folio');
+    await page.locator('button[aria-label*="back to workspace" i]:visible').first().click();
+    await rows.filter({ hasText: 'Edited restored folio' }).click({ button: 'right' });
+    await page.getByRole('menuitem', { name: 'Delete', exact: true }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('button', { name: /Delete/ }).click();
+    await rows.filter({ hasText: 'Edited restored folio' }).waitFor({ state: 'detached' });
+    assert.deepEqual((await read()).map(({ id, title }) => [id, title]), [
+      ['shared-restored-2', 'Backup two (Restored copy 2)'],
+      ['shared', 'Existing folio'],
+    ]);
+
+    await page.evaluate(([storageKey, entries]) =>
+      localStorage.setItem(storageKey, JSON.stringify(entries)), [
+      key, [sample('legacy-shared', 'Legacy first'), sample('legacy-shared', 'Legacy second')],
+    ]);
+    await page.reload({ waitUntil: 'networkidle' });
+    await rows.filter({ hasText: 'Legacy second' }).waitFor();
+    assert.deepEqual((await read()).map(({ id, title }) => [id, title]), [
+      ['legacy-shared', 'Legacy first'],
+      ['legacy-shared-restored-1', 'Legacy second'],
+    ]);
+    console.log('PASS [recovery] Restored copies have separate IDs and can be opened, edited and deleted independently');
+  } finally {
+    await context.close();
+  }
+}
+
 async function verifyFullStorage(browser, url) {
   for (const kind of ['Document', 'Deck']) {
     const context = await browser.newContext();
@@ -1273,6 +1341,7 @@ async function runE2eChecks() {
 
   // 3d. Restoring a workspace keeps each document's own figures (#359)
   await verifyFigureRestore(browser, page.url());
+  await verifyIndependentRestores(browser, page.url());
   await verifyFullStorage(browser, page.url());
 
   // 3e. A release that leaves a file missing never leaves the app blank (#362)
