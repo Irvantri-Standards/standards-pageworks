@@ -52,7 +52,7 @@ export interface UseDocumentAssetsParams {
   textareaRef: MutableRefObject<HTMLTextAreaElement | null>;
   updateDraft: (updater: (prev: FormalDocumentDraft) => FormalDocumentDraft) => void;
   onUpdateWorkspaceAssets: (next: FigureAssetMap) => void;
-  onPersistLibraryItems: (nextItems: WorkspaceItem[]) => void;
+  onCommitFigureChange: (items: WorkspaceItem[], assets: FigureAssetMap) => boolean;
   onRequestConfirm: (config: ConfirmDialogConfig) => void;
   onCloseCompactDrawer: () => void;
 }
@@ -89,7 +89,7 @@ export function useDocumentAssets({
   textareaRef,
   updateDraft,
   onUpdateWorkspaceAssets,
-  onPersistLibraryItems,
+  onCommitFigureChange,
   onRequestConfirm,
   onCloseCompactDrawer,
 }: UseDocumentAssetsParams) {
@@ -197,12 +197,11 @@ export function useDocumentAssets({
     const applyRename = (): AssetActionResult => {
       const applied = renameWorkspaceAsset(libraryItems, workspaceAssets, oldId, newName, draft);
       if (!applied.ok) return { ok: false, error: applied.error };
-      onUpdateWorkspaceAssets(applied.workspaceAssets);
+      if (!onCommitFigureChange(applied.items, applied.workspaceAssets)) {
+        return { ok: false, error: 'The workspace changed. Reopen the folio before changing figures.' };
+      }
       if (applied.activeDraft && applied.activeDraft !== draft) {
         updateDraft((prev) => ({ ...prev, sections: applied.activeDraft!.sections }));
-      }
-      if (applied.items !== libraryItems) {
-        onPersistLibraryItems(applied.items);
       }
       const refNote =
         applied.updatedRefs > 0
@@ -266,12 +265,11 @@ export function useDocumentAssets({
           draft
         );
         if (!applied) return { ok: false, error: `Figure "${assetId}" was not found.` };
-        onUpdateWorkspaceAssets(applied.workspaceAssets);
+        if (!onCommitFigureChange(applied.items, applied.workspaceAssets)) {
+          return { ok: false, error: 'The workspace changed. Reopen the folio before changing figures.' };
+        }
         if (applied.activeDraft && applied.activeDraft !== draft) {
           updateDraft((prev) => ({ ...prev, sections: applied.activeDraft!.sections }));
-        }
-        if (applied.items !== libraryItems) {
-          onPersistLibraryItems(applied.items);
         }
         if (applied.extensionChanged) {
           const refNote =

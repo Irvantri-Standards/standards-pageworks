@@ -45,7 +45,7 @@ import {
   mergeAssetsIntoWorkspace,
   resolveEffectiveAssets,
 } from '../utils/workspaceAssets';
-import { formatTimestamp, saveActiveFormalDraft } from '../utils/storage';
+import { formatTimestamp } from '../utils/storage';
 import { getPrintableSections } from '../utils/exportFiles';
 import { buildCrossReferenceIndex } from '../utils/crossReferences';
 import {
@@ -86,8 +86,8 @@ interface DocumentEditorProps {
   libraryItems: WorkspaceItem[];
   workspaceAssets: FigureAssetMap;
   onUpdateWorkspaceAssets: (next: FigureAssetMap) => void;
-  onUpdateLibraryItems: (items: WorkspaceItem[]) => void;
-  onPersistLibraryItems: (items: WorkspaceItem[]) => void;
+  onSave: (edit: FormalDocumentDraft) => void;
+  onCommitFigureChange: (items: WorkspaceItem[], assets: FigureAssetMap) => boolean;
   onBackHome: () => void;
   onSwitchLibraryItem: (item: WorkspaceItem) => void;
   onCreateFolio: (mode: AuthoringMode) => void;
@@ -117,8 +117,8 @@ export function DocumentEditor({
   libraryItems,
   workspaceAssets,
   onUpdateWorkspaceAssets,
-  onUpdateLibraryItems,
-  onPersistLibraryItems,
+  onSave,
+  onCommitFigureChange,
   onBackHome,
   onSwitchLibraryItem,
   onCreateFolio,
@@ -185,7 +185,7 @@ export function DocumentEditor({
     } else {
       setDraft(extracted);
     }
-  }, [initialDraft.docId, onUpdateWorkspaceAssets]);
+  }, [initialDraft, onUpdateWorkspaceAssets]);
 
   useEffect(() => {
     if (!isCompact) setCompactDrawer('none');
@@ -196,9 +196,8 @@ export function DocumentEditor({
       skipNextSyncRef.current = false;
       return;
     }
-    const updatedLib = saveActiveFormalDraft(draft, { touchUpdatedAt: false });
-    onUpdateLibraryItems(updatedLib);
-  }, [draft, onUpdateLibraryItems]);
+    onSave(draft);
+  }, [draft, onSave]);
 
   // Keep draft updater pure; persistence and library sync run after commit
   const updateDraft = (updater: (prev: FormalDocumentDraft) => FormalDocumentDraft) => {
@@ -384,7 +383,7 @@ export function DocumentEditor({
     textareaRef,
     updateDraft,
     onUpdateWorkspaceAssets,
-    onPersistLibraryItems,
+    onCommitFigureChange,
     onRequestConfirm,
     onCloseCompactDrawer: () => setCompactDrawer('none'),
   });

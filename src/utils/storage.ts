@@ -468,9 +468,40 @@ function libraryForEdit(): WorkspaceItem[] {
   return pending ? [...pending.items] : loadWorkspaceLibrary();
 }
 
+export type EditorDraft = FormalDocumentDraft | PresentationDraft;
+
+// Compare the actual folio, not the entire library or just its timestamp. Storage
+// events can arrive after the edit. Check before writing even the draft snapshot.
+export function matchesEditorBase(lib: WorkspaceItem[], base: EditorDraft): boolean {
+  const row = lib.find((item) => item.id === base.docId);
+  const current = 'cover' in base ? row?.draft : row?.presentation;
+  return !!current && JSON.stringify(current) === JSON.stringify(base);
+}
+
+export function saveEditorChange(base: EditorDraft, edit: EditorDraft): WorkspaceItem[] | null {
+  const lib = libraryForEdit();
+  if (
+    base.docId !== edit.docId ||
+    ('cover' in base) !== ('cover' in edit) ||
+    !matchesEditorBase(lib, base)
+  ) return null;
+  const options = { touchUpdatedAt: false };
+  return 'cover' in edit
+    ? writeFormalDocumentDraft(edit, options, lib)
+    : writePresentationDraft(edit, options, lib);
+}
+
 export function saveActiveFormalDraft(
   draft: FormalDocumentDraft,
   options: SaveOptions = {}
+): WorkspaceItem[] {
+  return writeFormalDocumentDraft(draft, options, libraryForEdit());
+}
+
+function writeFormalDocumentDraft(
+  draft: FormalDocumentDraft,
+  options: SaveOptions,
+  lib: WorkspaceItem[]
 ): WorkspaceItem[] {
   const { touchUpdatedAt = true } = options;
   const nextUpdatedAt = touchUpdatedAt
@@ -480,7 +511,6 @@ export function saveActiveFormalDraft(
     ...draft,
     updatedAt: nextUpdatedAt,
   };
-  const lib = libraryForEdit();
   try {
     if (typeof localStorage !== 'undefined' && !pendingLibraries.has(localStorage)) {
       if (isSavingPaused(DRAFT_KEY)) {
@@ -533,6 +563,14 @@ export function savePresentationItem(
   deck: PresentationDraft,
   options: SaveOptions = {}
 ): WorkspaceItem[] {
+  return writePresentationDraft(deck, options, libraryForEdit());
+}
+
+function writePresentationDraft(
+  deck: PresentationDraft,
+  options: SaveOptions,
+  lib: WorkspaceItem[]
+): WorkspaceItem[] {
   const { touchUpdatedAt = true } = options;
   const nextUpdatedAt = touchUpdatedAt
     ? new Date().toISOString()
@@ -541,7 +579,6 @@ export function savePresentationItem(
     ...deck,
     updatedAt: nextUpdatedAt,
   };
-  const lib = libraryForEdit();
   const idx = lib.findIndex((it) => it.id === updated.docId);
   if (idx >= 0) {
     lib[idx] = {

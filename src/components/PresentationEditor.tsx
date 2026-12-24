@@ -17,7 +17,7 @@ import {
   runPresentationPreflight,
 } from '../utils/preflight';
 import { activateSkipLink } from '../utils/skipLink';
-import { formatTimestamp, savePresentationItem } from '../utils/storage';
+import { formatTimestamp } from '../utils/storage';
 import {
   computePreviewStageLayout,
   PREVIEW_ZOOM_DEFAULT,
@@ -59,7 +59,7 @@ import { WorkbenchSidebar } from './WorkbenchSidebar';
 interface PresentationEditorProps {
   initialDeck: PresentationDraft;
   libraryItems: WorkspaceItem[];
-  onUpdateLibraryItems: (items: WorkspaceItem[]) => void;
+  onSave: (edit: PresentationDraft) => void;
   onBackHome: () => void;
   onSwitchLibraryItem: (item: WorkspaceItem) => void;
   onCreateFolio: (mode: AuthoringMode) => void;
@@ -121,7 +121,7 @@ const DECK_STATUS_OPTIONS: { value: DocumentStatus; label: string }[] = [
 export function PresentationEditor({
   initialDeck,
   libraryItems,
-  onUpdateLibraryItems,
+  onSave,
   onBackHome,
   onSwitchLibraryItem,
   onCreateFolio,
@@ -166,7 +166,7 @@ export function PresentationEditor({
     skipNextSyncRef.current = true;
     slideOverflowCacheRef.current.clear();
     setDeck(initialDeck);
-  }, [initialDeck.docId]);
+  }, [initialDeck]);
 
   useEffect(() => {
     if (!isCompact) setCompactDrawer('none');
@@ -177,9 +177,8 @@ export function PresentationEditor({
       skipNextSyncRef.current = false;
       return;
     }
-    const updatedLib = savePresentationItem(deck, { touchUpdatedAt: false });
-    onUpdateLibraryItems(updatedLib);
-  }, [deck, onUpdateLibraryItems]);
+    onSave(deck);
+  }, [deck, onSave]);
 
   useEffect(() => {
     if (rightSidebarState.activePanel !== 'preview') return;
