@@ -12,6 +12,7 @@ import {
   cloneWorkspaceItem,
   createSampleFormalDocument,
   createSamplePresentation,
+  hasUnsavedWork,
 } from '../utils/storage';
 import {
   buildDraftExportPayload,
@@ -65,6 +66,9 @@ import { WorkspaceLibraryTable } from './WorkspaceLibraryTable';
 import { WorkspaceLibraryToolbar } from './WorkspaceLibraryToolbar';
 import { WorkspaceNewMenu } from './WorkspaceNewMenu';
 import { WorkspacePreviewRail } from './WorkspacePreviewRail';
+
+const NOT_SAVED_NOTICE =
+  'Some of it could not be saved in this browser. Keep the file you imported.';
 
 interface WorkspaceHomeProps {
   items: WorkspaceItem[];
@@ -530,10 +534,12 @@ export function WorkspaceHome({
           migrated.items.length === 1
             ? `Imported "${migrated.items[0].title || getUntitledFolioTitle(migrated.items[0].mode)}" into workspace.`
             : `Imported ${migrated.items.length} folios into workspace.`;
-        showNotice(errors.length > 0 ? `${baseMsg} ${errors[0]}` : baseMsg);
+        const notices = [baseMsg, ...errors.slice(0, 1)];
+        if (hasUnsavedWork()) notices.push(NOT_SAVED_NOTICE);
+        showNotice(notices.join(' '));
       } else if (assetsChanged) {
         onUpdateWorkspaceAssets(nextWorkspaceAssets);
-        showNotice('Imported figures into workspace.');
+        showNotice(`Imported figures into workspace.${hasUnsavedWork() ? ` ${NOT_SAVED_NOTICE}` : ''}`);
       } else if (errors.length > 0) {
         showNotice(`Import failed: ${errors.join(' ')}`);
       }

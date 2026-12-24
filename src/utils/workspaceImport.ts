@@ -12,6 +12,7 @@ import {
   createDefaultDistributionRows,
   createDefaultRevisionRows,
 } from './workspaceDefaults';
+import { bundleReferencedAssetsForDraft, mergeAssetsIntoWorkspace } from './workspaceAssets';
 
 // Strict import validation & normalization for `.json` / `.pageworks.json`
 // bundles, raw drafts, and `.md` / `.txt` / `.html` files. Invalid input is
@@ -154,7 +155,10 @@ export async function parseImportedFilesDetailed(
       if (Array.isArray(parsed.items)) {
         const bundleAssets = sanitizeFigureAssetMap(parsed.workspaceAssets);
         if (bundleAssets) {
-          importedWorkspaceAssets = { ...(importedWorkspaceAssets || {}), ...bundleAssets };
+          importedWorkspaceAssets = mergeAssetsIntoWorkspace(
+            importedWorkspaceAssets || {},
+            bundleAssets
+          ).workspaceAssets;
         }
         let addedFromBundle = 0;
         let skippedFromBundle = 0;
@@ -166,6 +170,12 @@ export async function parseImportedFilesDetailed(
             nowIso
           );
           if (normalized) {
+            // Each folio carries the figures it uses, so the import can rename them safely.
+            const figures =
+              normalized.draft && bundleReferencedAssetsForDraft(normalized.draft, bundleAssets);
+            if (normalized.draft && figures) {
+              normalized.draft.assets = { ...normalized.draft.assets, ...figures };
+            }
             imported.push(normalized);
             seq += 1;
             addedFromBundle += 1;

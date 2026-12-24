@@ -173,8 +173,13 @@ export function mergeAssetsIntoWorkspace(
   }
 
   if (nextSections && Object.keys(remappedIds).length > 0) {
-    for (const [oldId, newId] of Object.entries(remappedIds)) {
-      nextSections = rewriteAssetRefInSections(nextSections, oldId, newId).sections;
+    // Rename in two passes: a new name can also be the old name of another figure.
+    const renames = Object.entries(remappedIds).map(([oldId, newId], i) => [oldId, `pw-rename-${i}`, newId]);
+    for (const [oldId, tempId] of renames) {
+      nextSections = rewriteAssetRefInSections(nextSections, oldId, tempId).sections;
+    }
+    for (const [, tempId, newId] of renames) {
+      nextSections = rewriteAssetRefInSections(nextSections, tempId, newId).sections;
     }
   }
 
