@@ -245,6 +245,147 @@ async function verifyFigureRestore(browser, url) {
   }
 }
 
+async function verifyIndependentRestores(browser, url) {
+  const context = await browser.newContext();
+  try {
+    const page = await context.newPage();
+    await page.goto(new URL('/', url).href, { waitUntil: 'networkidle' });
+    const sample = (id, title) => ({
+      id, code: 'RESTORE-001', title, mode: 'Formal Document', status: 'Draft',
+      draft: {
+        docId: id, activeId: 'cover',
+        cover: { 'cov-id': 'RESTORE-001', 'cov-title': title, 'cov-status': 'Draft' },
+        sections: [
+          { id: 'cover', group: 'front', label: 'Cover', type: 'form', body: '' },
+          { id: 'ch1', group: 'chapters', label: 'One', type: 'prose', body: title },
+        ],
+        distributionRows: [], revisionRows: [],
+      },
+    });
+    const key = 'pageworks-workspace-library-v1';
+    const read = () => page.evaluate((storageKey) =>
+      JSON.parse(localStorage.getItem(storageKey) || '[]'), key);
+    const file = (name, ...items) => ({
+      name, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ items })),
+    });
+    const rows = page.locator('#workspace-library tbody tr');
+    await page.setInputFiles('#workspace-file-input', file('initial.json', sample('shared', 'Existing folio')));
+    await rows.filter({ hasText: 'Existing folio' }).waitFor();
+    assert.deepEqual((await read()).map(({ id }) => id), ['shared']);
+
+    await page.setInputFiles('#workspace-file-input', [
+      file('backup-one.json', sample('shared', 'Backup one')),
+      file('backup-two.json', sample('shared', 'Backup two')),
+    ]);
+    await page.getByText(/^Imported 2 folios/).waitFor();
+    assert.deepEqual((await read()).map(({ id, draft }) => [id, draft.docId, draft.sections.find(({ id: sectionId }) => sectionId === 'ch1').body]), [
+      ['shared-restored-1', 'shared-restored-1', 'Backup one'],
+      ['shared-restored-2', 'shared-restored-2', 'Backup two'],
+      ['shared', 'shared', 'Existing folio'],
+    ]);
+
+    await rows.filter({ hasText: 'Backup one (Restored copy 1)' }).dblclick();
+    await page.locator('#cov-title').fill('Edited restored folio');
+    await page.locator('button[aria-label*="back to workspace" i]:visible').first().click();
+    await rows.filter({ hasText: 'Edited restored folio' }).click({ button: 'right' });
+    await page.getByRole('menuitem', { name: 'Delete', exact: true }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('button', { name: /Delete/ }).click();
+    await rows.filter({ hasText: 'Edited restored folio' }).waitFor({ state: 'detached' });
+    assert.deepEqual((await read()).map(({ id, title }) => [id, title]), [
+      ['shared-restored-2', 'Backup two (Restored copy 2)'],
+      ['shared', 'Existing folio'],
+    ]);
+
+    await page.evaluate(([storageKey, entries]) =>
+      localStorage.setItem(storageKey, JSON.stringify(entries)), [
+      key, [sample('legacy-shared', 'Legacy first'), sample('legacy-shared', 'Legacy second')],
+    ]);
+    await page.reload({ waitUntil: 'networkidle' });
+    await rows.filter({ hasText: 'Legacy second' }).waitFor();
+    assert.deepEqual((await read()).map(({ id, title }) => [id, title]), [
+      ['legacy-shared', 'Legacy first'],
+      ['legacy-shared-restored-1', 'Legacy second'],
+    ]);
+    console.log('PASS [recovery] Restored copies have separate IDs and can be opened, edited and deleted independently');
+  } finally {
+    await context.close();
+  }
+}
+
+async function verifyFullStorage(browser, url) {
+  for (const kind of ['Document', 'Deck']) {
+    const context = await browser.newContext();
+    try {
+      const page = await context.newPage();
+      page.setDefaultTimeout(6000);
+      await page.goto(new URL('/', url).href);
+      await page.click('#btn-new-document-top');
+      await page.locator('#new-document-popover button', { hasText: new RegExp('^' + kind) }).first().click();
+      const field = page.locator(kind === 'Document' ? '#cov-title' : '#writing-surface textarea').first();
+      await field.waitFor();
+      const edit = 'Latest unsaved edit '.repeat(5).trim();
+      // Fill this isolated origin up to the browser's actual storage limit.
+      await page.evaluate(() => {
+        let size = 0;
+        for (let step = 2 ** 22; step >= 1; step /= 2) {
+          try {
+            localStorage.setItem('e2e-filler', 'x'.repeat(size + step));
+            size += step;
+          } catch (err) {
+            if (err.name !== 'QuotaExceededError') throw err;
+          }
+        }
+      });
+      await field.fill(edit);
+      const alert = page.getByRole('alert').getByText(/Browser storage is full/);
+      await alert.waitFor();
+      const back = page.locator('button[aria-label*="back to workspace" i]:visible').first();
+      const row = page.locator('#workspace-library tbody tr').first();
+      await back.click();
+      await row.dblclick();
+      assert.equal(await field.inputValue(), edit, kind + ' retains the edit');
+      await page.evaluate(() => localStorage.removeItem('e2e-filler'));
+      await back.click();
+      await row.waitFor();
+      await alert.waitFor({ state: 'hidden' });
+      await page.reload();
+      await row.dblclick();
+      assert.equal(await field.inputValue(), edit, kind + ' saves after space returns');
+      console.log('PASS [recovery] ' + kind + ' survives full storage and retry');
+
+      if (kind === 'Document') {
+        const other = await context.newPage();
+        await other.goto(new URL('/', url).href, { waitUntil: 'networkidle' });
+        // Refuse this tab's writes while the second tab can still save.
+        await page.evaluate(() => {
+          window.restoreWrites = () => { Storage.prototype.setItem = original; };
+          const original = Storage.prototype.setItem;
+          Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError'); };
+        });
+        await field.fill('Local changes');
+        await alert.waitFor();
+        await other.evaluate(() => {
+          const key = 'pageworks-formal-doc-draft-v1';
+          const draft = JSON.parse(localStorage.getItem(key));
+          draft.cover['cov-title'] = 'Other tab';
+          localStorage.setItem(key, JSON.stringify(draft));
+        });
+        await page.getByRole('alert').getByText(/Another tab changed/).waitFor();
+        await page.evaluate(() => window.restoreWrites());
+        await back.click();
+        await row.dblclick();
+        assert.equal(await field.inputValue(), 'Local changes');
+        assert.equal(await other.evaluate(() =>
+          JSON.parse(localStorage.getItem('pageworks-formal-doc-draft-v1')).cover['cov-title']
+        ), 'Other tab');
+      }
+    } finally {
+      await context.close();
+    }
+  }
+}
+
 async function verifyReleaseRecovery(browser, url) {
   const home = new URL('/', url).href;
   const key = 'pageworks-workspace-library-v1';
@@ -1225,6 +1366,8 @@ async function runE2eChecks() {
 
   // 3d. Restoring a workspace keeps each document's own figures (#359)
   await verifyFigureRestore(browser, page.url());
+  await verifyIndependentRestores(browser, page.url());
+  await verifyFullStorage(browser, page.url());
 
   // 3e. A release that leaves a file missing never leaves the app blank (#362)
   await verifyReleaseRecovery(browser, page.url());

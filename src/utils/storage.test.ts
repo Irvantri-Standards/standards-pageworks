@@ -29,7 +29,7 @@ import {
   saveWorkspaceLibrary,
   WORKSPACE_ASSETS_KEY,
 } from './storage';
-import { parseImportedFilesDetailed } from './workspaceImport';
+import { parseImportedFilesDetailed, prepareRestoredFolios } from './workspaceImport';
 
 function withMockLocalStorage(fn: () => void, quotaChars = Infinity): void {
   const store = new Map<string, string>();
@@ -181,6 +181,89 @@ function makeMockFile(name: string, content: string): File {
     text: async () => content,
   } as unknown as File;
 }
+
+test('restore preserves unused IDs and separates collisions across files in the same batch (#364)', async () => {
+  const now = '2026-12-01T10:00:00.000Z';
+  const makeFolio = (id: string, title: string) => {
+    const item = createSampleFormalDocument(now);
+    return { ...item, id, title, draft: {
+      ...item.draft!, docId: id, cover: { ...item.draft!.cover, 'cov-title': title },
+    } };
+  };
+  const existing = makeFolio('folio', 'Existing');
+  const first = makeFolio('folio', 'First backup');
+  const pendingOriginal = makeFolio('folio-restored-1', 'Reserved original ID');
+  const deck = createSamplePresentation(now);
+  const parsed = await parseImportedFilesDetailed([
+    makeMockFile('first.json', JSON.stringify({ items: [first, pendingOriginal] })),
+    makeMockFile('second.json', JSON.stringify({ ...deck, id: 'folio' })),
+  ], 1);
+
+  assert.deepEqual(prepareRestoredFolios(parsed.items.slice(0, 2), []), parsed.items.slice(0, 2));
+  const restored = prepareRestoredFolios(parsed.items, [existing]);
+  assert.deepEqual(restored.map((item) => item.id), ['folio-restored-2', 'folio-restored-1', 'folio-restored-3']);
+  assert.equal(restored[0].draft!.docId, restored[0].id);
+  assert.equal(restored[0].title, 'First backup (Restored copy 2)');
+  assert.equal(restored[0].draft!.cover['cov-title'], restored[0].title);
+  assert.equal(restored[2].presentation!.docId, restored[2].id);
+  assert.deepEqual(restored[2].presentation!.slides, deck.presentation!.slides);
+  assert.deepEqual(restored[0].draft!.sections, first.draft!.sections);
+  assert.equal(restored[0].createdAt, first.createdAt);
+  assert.equal(existing.title, 'Existing');
+  assert.equal(parsed.items[0].id, 'folio');
+});
+
+test('loading repairs duplicate library IDs before an ambiguous draft snapshot can replace either folio (#364)', () => {
+  withMockLocalStorage(() => {
+    const now = '2026-12-01T10:00:00.000Z';
+    const item = createSampleFormalDocument(now);
+    const first = { ...item, id: 'shared', title: 'First', draft: {
+      ...item.draft!, docId: 'shared', cover: { ...item.draft!.cover, 'cov-title': 'First' },
+    } };
+    const second = { ...first, title: 'Second', draft: {
+      ...first.draft, cover: { ...first.draft.cover, 'cov-title': 'Second' },
+    } };
+    const snapshot = { ...first.draft, updatedAt: '2026-12-01T11:00:00.000Z',
+      cover: { ...first.draft.cover, 'cov-title': 'Unmatched snapshot' } };
+    localStorage.setItem(LIBRARY_KEY, JSON.stringify([first, second]));
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(snapshot));
+
+    const repaired = loadWorkspaceLibrary();
+    assert.deepEqual(repaired.map((it) => it.title), ['First', 'Second', 'Unmatched snapshot']);
+    assert.deepEqual(repaired.map((it) => it.id), ['shared', 'shared-restored-1', 'shared-restored-2']);
+    assert.deepEqual(repaired.map((it) => it.draft!.docId), repaired.map((it) => it.id));
+    assert.equal(localStorage.getItem(DRAFT_KEY), null);
+    assert.deepEqual(loadWorkspaceLibrary(), repaired);
+
+    const edit = { ...repaired[1].draft!, cover: { ...repaired[1].draft!.cover, 'cov-title': 'Edited second' } };
+    const edited = saveActiveFormalDraft(edit);
+    assert.deepEqual(edited.map((it) => it.title), ['First', 'Edited second', 'Unmatched snapshot']);
+    saveWorkspaceLibrary(edited.filter((it) => it.id !== edit.docId));
+    assert.deepEqual(loadWorkspaceLibrary().map((it) => it.title), ['First', 'Unmatched snapshot']);
+  });
+});
+
+test('a failed duplicate-ID repair leaves original bytes and retries the same IDs (#364)', () => {
+  const item = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const original = JSON.stringify([item, item]);
+  const quota = original.length + LIBRARY_KEY.length + 200;
+  withMockLocalStorage(() => {
+    localStorage.setItem(LIBRARY_KEY, original);
+    localStorage.setItem('filler', 'x'.repeat(185));
+    const firstRepair = loadWorkspaceLibrary();
+    assert.notEqual(firstRepair[0].id, firstRepair[1].id);
+    assert.equal(localStorage.getItem(LIBRARY_KEY), original, 'a failed write preserves the old library');
+    assert.equal(hasUnsavedWork(), true);
+
+    assert.deepEqual(loadWorkspaceLibrary(), firstRepair);
+    assert.equal(localStorage.getItem(LIBRARY_KEY), original);
+
+    localStorage.removeItem('filler');
+    assert.deepEqual(loadWorkspaceLibrary(), firstRepair);
+    assert.deepEqual(JSON.parse(localStorage.getItem(LIBRARY_KEY)!), firstRepair);
+    assert.equal(hasUnsavedWork(), false);
+  }, quota);
+});
 
 test('parseImportedFilesDetailed rejects malformed JSON and unsupported files cleanly (BUG-05)', async () => {
   const result = await parseImportedFilesDetailed(
@@ -501,4 +584,56 @@ test('legacy saved and imported drafts normalize auto Contents section to Table 
       'Table of Contents'
     );
   }
+});
+
+test('a failed library keeps both kinds of edits and retries on return (#363)', () => {
+  withMockLocalStorage(() => {
+    const doc = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+    const deck = createSamplePresentation(doc.createdAt);
+    saveWorkspaceLibrary([doc, deck]);
+    const stored = localStorage.getItem(LIBRARY_KEY)!;
+    localStorage.setItem('fill', 'x'.repeat(LOCAL_STORAGE_QUOTA_CHARS - stored.length - LIBRARY_KEY.length - 4));
+    const title = 'Edited while full '.repeat(8).trim();
+    saveActiveFormalDraft({ ...doc.draft!, cover: { ...doc.draft!.cover, 'cov-title': title } });
+    savePresentationItem({ ...deck.presentation!, title });
+    assert.deepEqual(loadWorkspaceLibrary().map(it => it.title), [title, title]);
+    assert.equal(hasUnsavedWork(), true);
+    localStorage.removeItem('fill');
+    loadWorkspaceLibrary();
+    assert.deepEqual(JSON.parse(localStorage.getItem(LIBRARY_KEY)!).map((it: {title: string}) => it.title), [title, title]);
+    assert.equal(hasUnsavedWork(), false);
+    assert.equal(getLastStorageError(), null);
+  }, LOCAL_STORAGE_QUOTA_CHARS);
+});
+
+test('an older active draft cannot replace a newer library copy (#363)', () => {
+  withMockLocalStorage(() => {
+    const doc = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+    saveActiveFormalDraft(doc.draft!, { touchUpdatedAt: false });
+    const updatedAt = '2026-12-02T10:00:00.000Z';
+    saveWorkspaceLibrary([{ ...doc, updatedAt, title: 'New', draft: {
+      ...doc.draft!, updatedAt, cover: { ...doc.draft!.cover, 'cov-title': 'New' },
+    } }]);
+    assert.equal(loadWorkspaceLibrary()[0].title, 'New');
+  });
+});
+
+test('a retry after another tab writes preserves both stored and in-memory work (#363)', () => {
+  withMockLocalStorage(() => {
+    const doc = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+    localStorage.setItem('fill', 'x'.repeat(LOCAL_STORAGE_QUOTA_CHARS - 4));
+    saveActiveFormalDraft(doc.draft!);
+    localStorage.removeItem('fill');
+    const other = JSON.stringify([{ ...doc, title: 'Other tab' }]);
+    localStorage.setItem(LIBRARY_KEY, other);
+    const kept = loadWorkspaceLibrary()[0];
+    assert.equal(kept.title, doc.title);
+    saveActiveFormalDraft(kept.draft!);
+    assert.equal(localStorage.getItem(LIBRARY_KEY), other);
+    assert.equal(localStorage.getItem(DRAFT_KEY), null);
+    assert.match(getLastStorageError() || '', /another tab/i);
+    assert.equal(hasUnsavedWork(), true);
+    localStorage.removeItem(LIBRARY_KEY);
+    loadWorkspaceLibrary();
+  }, LOCAL_STORAGE_QUOTA_CHARS);
 });
