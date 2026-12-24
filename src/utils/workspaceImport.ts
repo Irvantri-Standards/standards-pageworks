@@ -11,6 +11,7 @@ import {
   createDefaultCover,
   createDefaultDistributionRows,
   createDefaultRevisionRows,
+  separateFolioIds,
 } from './workspaceDefaults';
 import { bundleReferencedAssetsForDraft, mergeAssetsIntoWorkspace } from './workspaceAssets';
 
@@ -387,6 +388,13 @@ export async function parseImportedFilesDetailed(
     errors,
     ...(importedWorkspaceAssets ? { workspaceAssets: importedWorkspaceAssets } : {}),
   };
+}
+
+export function prepareRestoredFolios(
+  imported: WorkspaceItem[],
+  existing: WorkspaceItem[]
+): WorkspaceItem[] {
+  return separateFolioIds(imported, existing.map((item) => item.id), true);
 }
 
 export async function parseImportedFiles(

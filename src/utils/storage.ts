@@ -6,6 +6,7 @@ import {
 } from '../types/pageworks';
 import { sanitizeFigureAssetMap } from './figures';
 import { normalizeDocumentSections } from './nomenclature';
+import { separateFolioIds } from './workspaceDefaults';
 
 // `localStorage` persistence: workspace library, active Formal Document draft
 // (`DRAFT_KEY` pruning), presentation saves, quota/write error reporting, and
@@ -171,6 +172,7 @@ const pendingLibraries = new WeakMap<Storage, {
   items: WorkspaceItem[];
   library: string | null;
   draft: string | null;
+  recoveredSnapshot?: string;
 }>();
 let pausedLibrary: WorkspaceItem[] | null = null;
 // Also set when figures did not fit; retried after the next library save.
@@ -313,6 +315,8 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
     }
   }
 
+  const hasDuplicateIds = new Set(items.map((item) => item.id)).size !== items.length;
+  let recoveredSnapshot: string | undefined;
   const rawDraft = (() => {
     try {
       return localStorage.getItem(DRAFT_KEY);
@@ -336,23 +340,34 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
       const status = (draft?.cover?.['cov-status'] || 'Draft').trim();
       const createdAt = draft?.createdAt || nowIso;
       const updatedAt = draft?.updatedAt || nowIso;
-      const existingIdx = items.findIndex((it) => Boolean(it.id && it.id === docId));
-      if (existingIdx >= 0) {
-        const existing = items[existingIdx];
-        if (existing.draft && !(Date.parse(draft.updatedAt) > Date.parse(existing.updatedAt))) {
-          return items;
+      const matchingRows = items.filter((item) => item.id === docId);
+      const isSnapshot = (item: WorkspaceItem) =>
+        item.draft && JSON.stringify({ ...item.draft, docId }) === JSON.stringify(draft);
+      if (matchingRows.length > 1) {
+        // A shared ID cannot identify which row owns an unmatched snapshot.
+        // Preserve the snapshot independently before pruning its redundant key.
+        if (!matchingRows.some(isSnapshot)) {
+          items.push({ id: docId, code, title, mode: 'Formal Document', status, createdAt, updatedAt, draft });
         }
-        items[existingIdx] = {
-          ...items[existingIdx],
-          id: items[existingIdx].id || docId,
-          code,
-          title,
-          mode: 'Formal Document',
-          status,
-          createdAt: items[existingIdx].createdAt || createdAt,
-          updatedAt,
-          draft,
-        };
+        recoveredSnapshot = rawDraft;
+      } else if (items.some((item) => item.id?.startsWith(`${docId}-restored-`) && isSnapshot(item))) {
+        // A previous repair may have written the library before removing its snapshot.
+        recoveredSnapshot = rawDraft;
+      } else if (matchingRows.length) {
+        const existingIdx = items.indexOf(matchingRows[0]);
+        const existing = items[existingIdx];
+        if (!existing.draft || Date.parse(draft.updatedAt) > Date.parse(existing.updatedAt)) {
+          items[existingIdx] = {
+            ...existing,
+            code,
+            title,
+            mode: 'Formal Document',
+            status,
+            createdAt: existing.createdAt || createdAt,
+            updatedAt,
+            draft,
+          };
+        }
       } else {
         items.unshift({
           id: docId,
@@ -377,10 +392,22 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
     }
   }
 
-  return items;
+  if (!hasDuplicateIds && !recoveredSnapshot) return items;
+  const separated = hasDuplicateIds ? separateFolioIds(items) : items;
+  persistWorkspaceLibrary(separated, {
+    library: rawLib, draft: rawDraft, recoveredSnapshot,
+  });
+  return separated;
 }
 
 export function saveWorkspaceLibrary(items: WorkspaceItem[]): void {
+  persistWorkspaceLibrary(items);
+}
+
+function persistWorkspaceLibrary(
+  items: WorkspaceItem[],
+  repair?: { library: string | null; draft: string | null; recoveredSnapshot?: string }
+): void {
   try {
     if (typeof localStorage === 'undefined') return;
     if (isSavingPaused(LIBRARY_KEY)) {
@@ -398,10 +425,13 @@ export function saveWorkspaceLibrary(items: WorkspaceItem[]): void {
       );
       return;
     }
+    // A different tab can save while the repair is being prepared.
+    if (repair && (repair.library !== library || repair.draft !== draft)) return;
+    const snapshotToPrune = repair?.recoveredSnapshot ?? pending?.recoveredSnapshot;
     try {
       localStorage.setItem(LIBRARY_KEY, JSON.stringify(items));
     } catch (err) {
-      pendingLibraries.set(localStorage, { items, library, draft });
+      pendingLibraries.set(localStorage, { items, library, draft, recoveredSnapshot: snapshotToPrune });
       throw err;
     }
     pendingLibraries.delete(localStorage);
@@ -409,7 +439,9 @@ export function saveWorkspaceLibrary(items: WorkspaceItem[]): void {
     failedKeys.delete(DRAFT_KEY);
     pausedLibrary = null;
     const rawDraft = draft;
-    if (rawDraft) {
+    if (rawDraft && rawDraft === snapshotToPrune) {
+      localStorage.removeItem(DRAFT_KEY);
+    } else if (rawDraft) {
       try {
         const parsedDraft = JSON.parse(rawDraft) as Partial<FormalDocumentDraft>;
         if (!parsedDraft?.docId || !items.some((it) => it.id === parsedDraft.docId)) {
