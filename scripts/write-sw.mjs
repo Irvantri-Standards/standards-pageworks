@@ -20,6 +20,7 @@ const CORE_SHELL_ROOT_FILES = new Set([
   '/index.html',
   '/manifest.webmanifest',
   '/theme-init.js',
+  '/boot-recovery.js',
   '/favicon.ico',
 ]);
 
@@ -124,11 +125,24 @@ const ACTIVE_CACHES = new Set([APP_CACHE, FONT_CACHE, RUNTIME_CACHE]);
 const PRECACHE_URLS = ${JSON.stringify(precacheUrls, null, 2)};
 const PRECACHE_SET = new Set(PRECACHE_URLS);
 
+// During a release a missing /assets/ file can come back as an HTML page.
+function isUsable(pathname, response) {
+  if (!response || !response.ok) return false;
+  const type = response.headers.get('content-type') || '';
+  return !(pathname.startsWith('/assets/') && type.includes('text/html'));
+}
+
 self.addEventListener('install', (event) => {
+  // Skip the browser's own cache, which may hold a wrong answer. A failed install is retried.
+  const add = (cache, url) =>
+    fetch(url, { cache: 'reload' }).then((response) => {
+      if (!isUsable(url, response)) throw new Error('Unusable response for ' + url);
+      return cache.put(url, response);
+    });
   event.waitUntil(
     caches
       .open(APP_CACHE)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) => Promise.all(PRECACHE_URLS.map((url) => add(cache, url))))
       .then(() => self.skipWaiting())
   );
 });
@@ -149,11 +163,12 @@ self.addEventListener('activate', (event) => {
 });
 
 function cacheFirst(cacheName, request) {
+  const { pathname } = new URL(request.url);
   return caches.open(cacheName).then((cache) =>
     cache.match(request).then((cached) => {
-      if (cached) return cached;
+      if (isUsable(pathname, cached)) return cached;
       return fetch(request).then((response) => {
-        if (response && response.ok && (response.type === 'basic' || response.type === 'cors')) {
+        if (isUsable(pathname, response) && (response.type === 'basic' || response.type === 'cors')) {
           cache.put(request, response.clone());
         }
         return response;

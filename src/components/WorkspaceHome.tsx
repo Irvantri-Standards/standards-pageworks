@@ -14,6 +14,7 @@ import {
   createSamplePresentation,
   hasUnsavedWork,
 } from '../utils/storage';
+import { loadOrRecover } from '../utils/releaseRecovery';
 import {
   buildDraftExportPayload,
   downloadJsonFile,
@@ -59,7 +60,7 @@ import { Tab, TabList, TabPanel, Tabs } from './Tabs';
 import { WorkspaceContextMenu, WorkspaceRowContextMenu } from './WorkspaceContextMenu';
 
 const WorkspaceAssetsView = React.lazy(() =>
-  import('./WorkspaceAssetsView').then((m) => ({ default: m.WorkspaceAssetsView }))
+  loadOrRecover(() => import('./WorkspaceAssetsView')).then((m) => ({ default: m.WorkspaceAssetsView }))
 );
 import { WorkspaceLaunchpadHeader } from './WorkspaceLaunchpadHeader';
 import { WorkspaceLibraryTable } from './WorkspaceLibraryTable';

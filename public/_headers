@@ -7,8 +7,10 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
+# No long cache on /assets/*: the rule would also apply to a missing file during a release,
+# and the browser would keep that answer (docs/adr/0052). The Service Worker caches these files.
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 
 /sw.js
   Cache-Control: no-cache

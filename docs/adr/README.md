@@ -14,12 +14,12 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0006](0006-diagram-svg-reserialization.md) | Diagram SVG safety by re-serialization; styling preset stays optional | Accepted |
 | [0007](0007-tpl-e01-06-master-in-house-pagination.md) | Formal document output follows the TPL-E01-06 master; in-house pagination | Accepted |
 | [0008](0008-measured-flowing-pagination.md) | Measured flowing pagination for formal documents | Accepted, amended by 0028 |
-| [0009](0009-offline-pwa-fonts-tokens-press-geometry.md) | Offline-first PWA, self-hosted Noto fonts, single-source tokens and press proof geometry | Accepted |
+| [0009](0009-offline-pwa-fonts-tokens-press-geometry.md) | Offline-first PWA, self-hosted Noto fonts, single-source tokens and press proof geometry | Accepted, amended by 0052 |
 | [0010](0010-asset-id-figure-references.md) | Compact `asset:<id>` figure references backed by `FormalDocumentDraft.assets` | Accepted |
 | [0011](0011-adopt-development-standard-v2.md) | Adopt the Multi-Platform AI-Assisted Development Standard v2 | Superseded by 0018 |
 | [0012](0012-allow-window-open.md) | Allow `window.open` | Accepted |
 | [0013](0013-mirror-skills-without-symlink.md) | Mirror repo skills into `.claude/skills/` instead of a symlink | Accepted |
-| [0014](0014-committed-wrangler-config-and-previews.md) | Committed Wrangler config and PR Previews | Accepted |
+| [0014](0014-committed-wrangler-config-and-previews.md) | Committed Wrangler config and PR Previews | Accepted, amended by 0052 |
 | [0015](0015-manual-rollback.md) | Manual rollback, automatic regression issue | Accepted |
 | [0016](0016-single-owner-identity.md) | Stay on Tier 1: one owner identity for agents and the Owner | Accepted, amended by 0017 |
 | [0017](0017-keep-existing-platform-credentials.md) | Keep existing platform credentials | Accepted |
@@ -57,3 +57,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0049](0049-target-current-standards-editions.md) | Target G01 v8.0.0, G02 v2.0.1, G03 v1.3.0, H01 v3.0.0 and H02 v3.1.0 | Accepted |
 | [0050](0050-close-report-only-neutrality-gaps.md) | Close the report-only neutrality gaps | Accepted |
 | [0051](0051-adopt-chrome-devtools-cli.md) | Adopt the Chrome DevTools command-line tool as an optional debugging aid | Accepted |
+| [0052](0052-recover-from-missing-release-files.md) | Recover when a release leaves an app file missing | Accepted |

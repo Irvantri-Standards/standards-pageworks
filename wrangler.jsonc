@@ -11,7 +11,8 @@
   // Static SPA: Workers Builds runs `bun run build`, then serves dist/ (incl. dist/_headers).
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    // A missing file is a 404, never index.html: the app routes by URL hash (docs/adr/0052).
+    "not_found_handling": "none"
   },
   // Worker Previews for PR branches. Empty: the app has no bindings, vars or secrets.
   // Preview URLs are public.
