@@ -17,7 +17,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_DIST_DIR = path.join(ROOT, 'dist');
 const CORE_SHELL_ROOT_FILES = new Set([
-  '/index.html',
   '/manifest.webmanifest',
   '/theme-init.js',
   '/boot-recovery.js',
@@ -165,7 +164,8 @@ self.addEventListener('activate', (event) => {
 function cacheFirst(cacheName, request) {
   const { pathname } = new URL(request.url);
   return caches.open(cacheName).then((cache) =>
-    cache.match(request).then((cached) => {
+    // An app file is the same for every request, whatever headers its server says it varies by.
+    cache.match(request, { ignoreVary: true }).then((cached) => {
       if (isUsable(pathname, cached)) return cached;
       return fetch(request).then((response) => {
         if (isUsable(pathname, response) && (response.type === 'basic' || response.type === 'cors')) {
@@ -189,17 +189,15 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
+          // Store the start page as '/' only: '/index.html' redirects there, and a browser
+          // refuses a redirected answer for a page load while offline.
+          if (response && response.ok && url.pathname === '/') {
             const copy = response.clone();
-            caches.open(APP_CACHE).then((cache) => cache.put('/index.html', copy));
+            caches.open(APP_CACHE).then((cache) => cache.put('/', copy));
           }
           return response;
         })
-        .catch(() =>
-          caches
-            .open(APP_CACHE)
-            .then((cache) => cache.match('/index.html').then((cached) => cached || cache.match('/')))
-        )
+        .catch(() => caches.open(APP_CACHE).then((cache) => cache.match('/')))
     );
     return;
   }

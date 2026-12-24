@@ -433,6 +433,31 @@ async function verifyReleaseRecovery(browser, url) {
   console.log('PASS [recovery] A missing app file never leaves the app blank');
 }
 
+async function verifyFirstOfflineStart(browser, url) {
+  const context = await browser.newContext();
+  try {
+    const page = await context.newPage();
+    await page.goto(new URL('/', url).href, { waitUntil: 'networkidle' });
+    const active = page.evaluate(async () => {
+      const { active: worker } = await navigator.serviceWorker.ready;
+      if (worker.state !== 'activated') {
+        await new Promise((resolve) => {
+          worker.addEventListener('statechange', () => worker.state === 'activated' && resolve());
+        });
+      }
+      const page = await caches.match('/');
+      return Boolean(page) && !page.redirected;
+    });
+    assert.equal(await active, true, 'Offline: the stored start page must not be a redirected answer');
+    await context.setOffline(true);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#btn-new-document-top').waitFor({ timeout: 5000 });
+    console.log('PASS [offline] App starts offline after one online visit');
+  } finally {
+    await context.close();
+  }
+}
+
 async function auditEditorThemes(page, label) {
   await runAxe(page, `${label} (Light)`);
   const themeBtn = page.locator('button[aria-label="Switch interface theme"]').first();
@@ -1542,6 +1567,9 @@ async function runE2eChecks() {
     expectedHeightPt: 405,
     label: '16:9 Deck PDF',
   });
+
+  // 6b. One online visit is enough to start offline (#366)
+  await verifyFirstOfflineStart(browser, BASE_URL);
 
   // 7. Offline Service Worker reload check (H1)
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });

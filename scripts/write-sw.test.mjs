@@ -41,7 +41,7 @@ function createFixtureDist(dir, { sha = 'abc1234', entryJs = 'index-AAA.js', fon
 
 const typed = (type) => ({ get: (name) => (name === 'content-type' ? type : null) });
 
-function runSwSandbox(swSource, initialCacheNames = [], htmlPaths = []) {
+function runSwSandbox(swSource, initialCacheNames = [], htmlPaths = [], net = { offline: false }) {
   const listeners = new Map();
   const store = new Map(initialCacheNames.map((name) => [name, new Map()]));
   const deleted = [];
@@ -85,6 +85,7 @@ function runSwSandbox(swSource, initialCacheNames = [], htmlPaths = []) {
   const fetchMock = async (req) => {
     const pathname = typeof req === 'string' ? req : new URL(req.url).pathname;
     fetched.push(pathname);
+    if (net.offline) throw new TypeError('Failed to fetch');
     return {
       headers: typed(htmlPaths.includes(pathname) ? 'text/html' : 'text/javascript'),
       ok: true,
@@ -113,7 +114,7 @@ describe('scripts/write-sw.mjs', () => {
       assert.equal(config.runtimeCache, 'pageworks-runtime-abc1234');
 
       assert.ok(config.precacheUrls.includes('/'));
-      assert.ok(config.precacheUrls.includes('/index.html'));
+      assert.ok(!config.precacheUrls.includes('/index.html'), 'it redirects to / on Cloudflare (#366)');
       assert.ok(config.precacheUrls.includes('/assets/index-AAA.js'));
       assert.ok(config.precacheUrls.includes('/assets/index-CSS.css'));
       assert.ok(config.precacheUrls.includes('/manifest.webmanifest'));
@@ -250,6 +251,32 @@ describe('scripts/write-sw.mjs', () => {
       });
       assert.equal((await response).body, `network:${lazy}`);
       assert.equal(sb.store.get(config.runtimeCache).get(lazy).body, `network:${lazy}`);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('serves the stored start page offline and stores no other page as it (#366)', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pw-sw-offline-'));
+    try {
+      createFixtureDist(tmpDir);
+      const config = buildSwConfig(tmpDir);
+      const net = { offline: false };
+      const sb = runSwSandbox(renderSwSource(config), [], [], net);
+      let installed;
+      sb.listeners.get('install')({ waitUntil(p) { installed = p; } });
+      await installed;
+      const open = async (pathname) => {
+        let response;
+        sb.listeners.get('fetch')({
+          request: { method: 'GET', mode: 'navigate', url: `https://pageworks.irvantri.blog${pathname}` },
+          respondWith(p) { response = p; },
+        });
+        return (await response)?.body;
+      };
+      await open('/icons/app-icon.svg');
+      net.offline = true;
+      assert.equal(await open('/'), 'network:/');
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
