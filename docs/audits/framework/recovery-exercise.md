@@ -1,5 +1,7 @@
 # Disposable recovery-exercise protocol (preparation only)
 
+> **Update, 2026-12-24:** [ADR 0046](../../adr/0046-end-drive-evidence-trial.md) ends the Google Drive trial. This exercise will not be run.
+
 **Status:** preparation only; no step in this document has been executed. No external upload, Drive mutation (create, trash, restore, permanent delete), permission change, or spending is authorized by this commit. Governed by [ADR 0026](../../adr/0026-pilot-inspection-scope-assurance-and-evidence-policy.md) `§E6`–`§E7` and [ADR 0027](../../adr/0027-self-re-review-default-upstream-activation.md); basis `#172`'s day-0 synthetic trial ([2026-12-09T00:41:06Z](https://github.com/Irvantri-Standards/standards-pageworks/issues/172#issuecomment-7536134236)) and retention/custody assessment ([2026-12-09T12:19:19Z](https://github.com/Irvantri-Standards/standards-pageworks/issues/172#issuecomment-7550762490)); refs `#181`.
 
 ## 1. Purpose
