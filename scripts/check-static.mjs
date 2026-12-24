@@ -28,7 +28,7 @@
  *      - `StatusBadge.tsx` must not declare unconditional `role="status"`
  *      - `role="tabpanel"` elements must reference an `aria-labelledby` ID owned by a `role="tab"` control
  */
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -405,9 +405,9 @@ for (const name of FOREIGN_LOCKFILES) {
   }
 }
 try {
-  const trackedFiles = execSync('git ls-files', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] })
+  const trackedFiles = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] })
     .toString('utf8')
-    .split(/\r?\n/)
+    .split('\0')
     .filter(Boolean);
   for (const relPath of trackedFiles) {
     if (FOREIGN_LOCKFILES.has(path.basename(relPath)) && !relPath.includes('/')) {
@@ -418,7 +418,10 @@ try {
     }
   }
 } catch {
-  // Outside a git checkout (e.g. exported archive), root check above still applies.
+  // Exported archives have only the root check. A checkout must supply its full inventory.
+  if (fs.existsSync(path.join(ROOT, '.git'))) {
+    failures.push('[foreign-lockfile] git ls-files failed. Cannot check tracked lockfiles.');
+  }
 }
 const workflowsDir = path.join(ROOT, '.github', 'workflows');
 if (fs.existsSync(workflowsDir)) {

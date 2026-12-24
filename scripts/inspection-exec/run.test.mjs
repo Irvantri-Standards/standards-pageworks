@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { EXECUTORS, batchDigest, execute, sha256, validateRequest } from './run.mjs';
+import { EXECUTORS, batchDigest, context, execute, sha256, validateRequest } from './run.mjs';
 
 const fx = (f) => readFileSync(new URL(`./fixtures/${f}`, import.meta.url));
 const SHA = 'a'.repeat(40);
@@ -80,6 +80,17 @@ test('there is no accept command and the tool never names the frozen ledger file
   const src = readFileSync(new URL('./run.mjs', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /cmd === 'accept'/);
   assert.doesNotMatch(src, /pilot1|example-pageworks-ledger|writeFileSync\(join\(root/);
+});
+
+test('context rejects failed probes even when status produces empty output', () => {
+  const probe = (cmd, args) => {
+    if (args.includes('status')) return { status: 128, stdout: '' };
+    return { status: 0, stdout: SHA };
+  };
+  assert.throws(() => context('.', req(), { bun: '1.4.5' }, probe), /git status.*128/);
+  const missing = () => ({ status: null, error: { code: 'ENOENT' } });
+  assert.throws(() => context('.', req(), {}, missing), /bun.*ENOENT/);
+  assert.throws(() => context('.', req(), { bun: '1.4.5' }, missing), /git rev-parse.*ENOENT/);
 });
 
 const wf = readFileSync(new URL('../../.github/workflows/inspection-exec.yml', import.meta.url), 'utf8');
