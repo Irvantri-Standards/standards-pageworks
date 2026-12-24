@@ -24,7 +24,7 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0016](0016-single-owner-identity.md) | Stay on Tier 1: one owner identity for agents and the Owner | Accepted, amended by 0017 |
 | [0017](0017-keep-existing-platform-credentials.md) | Keep existing platform credentials | Accepted |
 | [0018](0018-adopt-series-g-h-standards.md) | Adopt Standards Design Series G and H (`v1.0.0`) | Superseded by 0019 |
-| [0019](0019-adopt-series-g-h-v2.md) | Adopt Standards Design Series G and H `v2.0.0`; agents still never merge or roll back | Accepted, amended by 0020 |
+| [0019](0019-adopt-series-g-h-v2.md) | Adopt Standards Design Series G and H `v2.0.0`; agents still never merge or roll back | Accepted, amended by 0020 and 0049 |
 | [0020](0020-agents-merge-on-authorization.md) | Agents merge on Owner Authorization | Accepted, amended by 0044 |
 | [0021](0021-gemini-task-and-per-platform-instructions.md) | Gemini Task replaces Gemini Web; per-platform chat instructions | Accepted |
 | [0022](0022-nomenclature-standardization.md) | Standardize product UI nomenclature around the Folio/Figure model and C03 §5.1.2 sentence case | Accepted |
@@ -47,11 +47,12 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0039](0039-register-gemini-cli-code-assist.md) | Register `Gemini (CLI / Code Assist)` in the Platforms table | Accepted |
 | [0040](0040-adopt-g01-v430-context-window-standard.md) | Adopt G01 v4.3.0 context window utilization standard | Accepted |
 | [0041](0041-pilot1-antigravity-execution-and-decisions.md) | Pilot 1 Antigravity execution appointment and remaining-batch decisions | Accepted |
-| [0042](0042-adopt-g03-v120-platform-neutral-execution.md) | Adopt G03 v1.2.0 platform-neutral execution and opaque evidence handoff | Accepted |
+| [0042](0042-adopt-g03-v120-platform-neutral-execution.md) | Adopt G03 v1.2.0 platform-neutral execution and opaque evidence handoff | Accepted, amended by 0049 |
 | [0043](0043-adopt-g01-v440-proactive-interactive-ui.md) | Adopt G01 v4.4.0 proactive native interactive UI in chat responses | Accepted, amended by 0044, 0045 and 0047 |
-| [0044](0044-adopt-g01-v460-h02-v300-owner-approval.md) | Adopt G01 v4.6.0 and H02 v3.0.0: Owner approval by Risk Class | Accepted |
+| [0044](0044-adopt-g01-v460-h02-v300-owner-approval.md) | Adopt G01 v4.6.0 and H02 v3.0.0: Owner approval by Risk Class | Accepted, amended by 0049 |
 | [0045](0045-adopt-single-delivery.md) | Adopt single delivery of Agent Responses (`G01 §5.5.10`) | Superseded by 0048 |
 | [0046](0046-end-drive-evidence-trial.md) | End the Google Drive evidence trial | Accepted |
 | [0047](0047-reply-screen-every-reply.md) | Show the reply screen with every reply to the Owner | Superseded by 0048 |
-| [0048](0048-adopt-g01-v800-mobile-first-responses.md) | Adopt G01 v8.0.0 §5.5.10: complete mobile-first Agent Responses | Accepted |
+| [0048](0048-adopt-g01-v800-mobile-first-responses.md) | Adopt G01 v8.0.0 §5.5.10: complete mobile-first Agent Responses | Accepted, amended by 0049 |
+| [0049](0049-target-current-standards-editions.md) | Target G01 v8.0.0, G02 v2.0.1, G03 v1.3.0, H01 v3.0.0 and H02 v3.1.0 | Accepted |
 | [0050](0050-close-report-only-neutrality-gaps.md) | Close the report-only neutrality gaps | Accepted |
