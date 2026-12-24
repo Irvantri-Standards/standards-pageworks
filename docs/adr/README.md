@@ -31,7 +31,7 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0023](0023-standardize-inspection-audit-review.md) | Standardize inspection, audit, and review across Irvantri Standards products (`REC-A04-044`) | Accepted |
 | [0024](0024-reusable-inspection-framework-pilots.md) | Pilot a reusable inspection planning and coverage framework before upstream standardisation | Accepted |
 | [0025](0025-adopt-g01-v21-canonical-platform-naming.md) | Adopt G01 v2.1.0 and canonical platform naming | Accepted |
-| [0026](0026-pilot-inspection-scope-assurance-and-evidence-policy.md) | Pilot inspection scope, assurance and evidence policy | Accepted, amended by 0027 and 0030 |
+| [0026](0026-pilot-inspection-scope-assurance-and-evidence-policy.md) | Pilot inspection scope, assurance and evidence policy | Accepted, amended by 0027, 0030 and 0046 |
 | [0027](0027-self-re-review-default-upstream-activation.md) | Self-re-review default takes effect on the adopted upstream clauses | Accepted |
 | [0028](0028-page-foot-footnote-placement.md) | Page-foot footnote placement by reference, not source position | Accepted |
 | [0029](0029-adopt-g01-v23-agent-response-form.md) | Adopt G01 v2.3.0 and the Agent Response form | Accepted |
@@ -51,3 +51,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0043](0043-adopt-g01-v440-proactive-interactive-ui.md) | Adopt G01 v4.4.0 proactive native interactive UI in chat responses | Accepted, amended by 0044 and 0045 |
 | [0044](0044-adopt-g01-v460-h02-v300-owner-approval.md) | Adopt G01 v4.6.0 and H02 v3.0.0: Owner approval by Risk Class | Accepted |
 | [0045](0045-adopt-single-delivery.md) | Adopt single delivery of Agent Responses (`G01 §5.5.10`) | Accepted |
+| [0046](0046-end-drive-evidence-trial.md) | End the Google Drive evidence trial | Accepted |
