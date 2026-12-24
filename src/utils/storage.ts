@@ -68,7 +68,11 @@ export function getLastStorageError(): string | null {
 
 /** True while the latest save of some work failed or is paused. */
 export function hasUnsavedWork(): boolean {
-  return failedKeys.size > 0 || Array.from(unpreservedValues.keys()).some(isSavingPaused);
+  return (
+    failedKeys.size > 0 ||
+    (typeof localStorage !== 'undefined' && pendingLibraries.has(localStorage)) ||
+    Array.from(unpreservedValues.keys()).some(isSavingPaused)
+  );
 }
 
 export function clearLastStorageError(): void {
@@ -139,7 +143,7 @@ function formatStorageWriteError(err: unknown): string {
     errCode === 22 ||
     errCode === 1014
   ) {
-    return 'Browser storage is full — latest changes could not be saved locally. Export workspace as JSON or delete older folios.';
+    return 'Browser storage is full — latest changes could not be saved locally. Export workspace as JSON before closing this tab. Free space and return to the workspace to retry.';
   }
   return 'Could not save to browser storage (check private browsing or storage permissions). Export workspace as JSON to avoid losing changes.';
 }
@@ -162,6 +166,12 @@ function markStorageWriteSuccess(key: string): void {
 // still in place, saves to that key are refused so the only copy is not overwritten.
 const unpreservedValues = new Map<string, string>();
 // Work that a store refused, kept in memory so it stays open and is saved later.
+// Keep the original storage values across retries, including edits made after a conflict.
+const pendingLibraries = new WeakMap<Storage, {
+  items: WorkspaceItem[];
+  library: string | null;
+  draft: string | null;
+}>();
 let pausedLibrary: WorkspaceItem[] | null = null;
 // Also set when figures did not fit; retried after the next library save.
 let unsavedAssets: FigureAssetMap | null = null;
@@ -257,6 +267,12 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
   const items: WorkspaceItem[] = [];
   if (typeof localStorage === 'undefined') return items;
 
+  const pending = pendingLibraries.get(localStorage);
+  if (pending) {
+    saveWorkspaceLibrary(pending.items);
+    return [...pending.items];
+  }
+
   const rawLib = (() => {
     try {
       return localStorage.getItem(LIBRARY_KEY);
@@ -322,6 +338,10 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
       const updatedAt = draft?.updatedAt || nowIso;
       const existingIdx = items.findIndex((it) => Boolean(it.id && it.id === docId));
       if (existingIdx >= 0) {
+        const existing = items[existingIdx];
+        if (existing.draft && !(Date.parse(draft.updatedAt) > Date.parse(existing.updatedAt))) {
+          return items;
+        }
         items[existingIdx] = {
           ...items[existingIdx],
           id: items[existingIdx].id || docId,
@@ -368,20 +388,36 @@ export function saveWorkspaceLibrary(items: WorkspaceItem[]): void {
       reportSavingPaused(LIBRARY_LABEL);
       return;
     }
-    localStorage.setItem(LIBRARY_KEY, JSON.stringify(items));
+    const pending = pendingLibraries.get(localStorage);
+    const library = localStorage.getItem(LIBRARY_KEY);
+    const draft = localStorage.getItem(DRAFT_KEY);
+    if (pending && (pending.library !== library || pending.draft !== draft)) {
+      pending.items = items;
+      reportStorageAlert(
+        'Another tab changed this workspace. Saving is paused. Export your edits as JSON before reloading or closing this tab.'
+      );
+      return;
+    }
+    try {
+      localStorage.setItem(LIBRARY_KEY, JSON.stringify(items));
+    } catch (err) {
+      pendingLibraries.set(localStorage, { items, library, draft });
+      throw err;
+    }
+    pendingLibraries.delete(localStorage);
+    // The library now contains the full document even if its redundant snapshot did not fit.
+    failedKeys.delete(DRAFT_KEY);
     pausedLibrary = null;
-    const rawDraft = localStorage.getItem(DRAFT_KEY);
+    const rawDraft = draft;
     if (rawDraft) {
       try {
         const parsedDraft = JSON.parse(rawDraft) as Partial<FormalDocumentDraft>;
         if (!parsedDraft?.docId || !items.some((it) => it.id === parsedDraft.docId)) {
           localStorage.removeItem(DRAFT_KEY);
-          failedKeys.delete(DRAFT_KEY);
         }
       } catch {
         if (preserveCorruptValue(DRAFT_KEY, CORRUPT_DRAFT_BACKUP_KEY, rawDraft)) {
           localStorage.removeItem(DRAFT_KEY);
-          failedKeys.delete(DRAFT_KEY);
         } else {
           reportSavingPaused(DRAFT_LABEL);
         }
@@ -392,6 +428,12 @@ export function saveWorkspaceLibrary(items: WorkspaceItem[]): void {
   } catch (err) {
     reportStorageWriteError(LIBRARY_KEY, err);
   }
+}
+
+// An edit will save the updated array immediately. Avoid retrying the old one first.
+function libraryForEdit(): WorkspaceItem[] {
+  const pending = typeof localStorage !== 'undefined' && pendingLibraries.get(localStorage);
+  return pending ? [...pending.items] : loadWorkspaceLibrary();
 }
 
 export function saveActiveFormalDraft(
@@ -406,8 +448,9 @@ export function saveActiveFormalDraft(
     ...draft,
     updatedAt: nextUpdatedAt,
   };
+  const lib = libraryForEdit();
   try {
-    if (typeof localStorage !== 'undefined') {
+    if (typeof localStorage !== 'undefined' && !pendingLibraries.has(localStorage)) {
       if (isSavingPaused(DRAFT_KEY)) {
         reportSavingPaused(DRAFT_LABEL);
       } else {
@@ -419,7 +462,6 @@ export function saveActiveFormalDraft(
     reportStorageWriteError(DRAFT_KEY, err);
   }
 
-  const lib = loadWorkspaceLibrary();
   const code = (payload.cover['cov-id'] || '').trim();
   const title = (payload.cover['cov-title'] || '').trim();
   const status = (payload.cover['cov-status'] || 'Draft').trim();
@@ -467,7 +509,7 @@ export function savePresentationItem(
     ...deck,
     updatedAt: nextUpdatedAt,
   };
-  const lib = loadWorkspaceLibrary();
+  const lib = libraryForEdit();
   const idx = lib.findIndex((it) => it.id === updated.docId);
   if (idx >= 0) {
     lib[idx] = {

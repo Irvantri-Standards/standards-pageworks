@@ -25,6 +25,7 @@ import {
   deletePreservedData,
   DRAFT_KEY,
   getLastStorageError,
+  hasUnsavedWork,
   LIBRARY_KEY,
   listPreservedData,
   loadWorkspaceAssets,
@@ -219,7 +220,7 @@ export default function App() {
       setItems(reloaded);
       workspaceAssetsRef.current = reloadedAssets;
       setWorkspaceAssets(reloadedAssets);
-      if (viewRef.current !== 'home') {
+      if (viewRef.current !== 'home' && !hasUnsavedWork()) {
         reportStorageAlert(
           'Your workspace was updated in another browser tab. Return to workspace or reload before saving to avoid overwriting those changes.'
         );

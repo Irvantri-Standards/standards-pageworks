@@ -502,3 +502,55 @@ test('legacy saved and imported drafts normalize auto Contents section to Table 
     );
   }
 });
+
+test('a failed library keeps both kinds of edits and retries on return (#363)', () => {
+  withMockLocalStorage(() => {
+    const doc = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+    const deck = createSamplePresentation(doc.createdAt);
+    saveWorkspaceLibrary([doc, deck]);
+    const stored = localStorage.getItem(LIBRARY_KEY)!;
+    localStorage.setItem('fill', 'x'.repeat(LOCAL_STORAGE_QUOTA_CHARS - stored.length - LIBRARY_KEY.length - 4));
+    const title = 'Edited while full '.repeat(8).trim();
+    saveActiveFormalDraft({ ...doc.draft!, cover: { ...doc.draft!.cover, 'cov-title': title } });
+    savePresentationItem({ ...deck.presentation!, title });
+    assert.deepEqual(loadWorkspaceLibrary().map(it => it.title), [title, title]);
+    assert.equal(hasUnsavedWork(), true);
+    localStorage.removeItem('fill');
+    loadWorkspaceLibrary();
+    assert.deepEqual(JSON.parse(localStorage.getItem(LIBRARY_KEY)!).map((it: {title: string}) => it.title), [title, title]);
+    assert.equal(hasUnsavedWork(), false);
+    assert.equal(getLastStorageError(), null);
+  }, LOCAL_STORAGE_QUOTA_CHARS);
+});
+
+test('an older active draft cannot replace a newer library copy (#363)', () => {
+  withMockLocalStorage(() => {
+    const doc = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+    saveActiveFormalDraft(doc.draft!, { touchUpdatedAt: false });
+    const updatedAt = '2026-12-02T10:00:00.000Z';
+    saveWorkspaceLibrary([{ ...doc, updatedAt, title: 'New', draft: {
+      ...doc.draft!, updatedAt, cover: { ...doc.draft!.cover, 'cov-title': 'New' },
+    } }]);
+    assert.equal(loadWorkspaceLibrary()[0].title, 'New');
+  });
+});
+
+test('a retry after another tab writes preserves both stored and in-memory work (#363)', () => {
+  withMockLocalStorage(() => {
+    const doc = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+    localStorage.setItem('fill', 'x'.repeat(LOCAL_STORAGE_QUOTA_CHARS - 4));
+    saveActiveFormalDraft(doc.draft!);
+    localStorage.removeItem('fill');
+    const other = JSON.stringify([{ ...doc, title: 'Other tab' }]);
+    localStorage.setItem(LIBRARY_KEY, other);
+    const kept = loadWorkspaceLibrary()[0];
+    assert.equal(kept.title, doc.title);
+    saveActiveFormalDraft(kept.draft!);
+    assert.equal(localStorage.getItem(LIBRARY_KEY), other);
+    assert.equal(localStorage.getItem(DRAFT_KEY), null);
+    assert.match(getLastStorageError() || '', /another tab/i);
+    assert.equal(hasUnsavedWork(), true);
+    localStorage.removeItem(LIBRARY_KEY);
+    loadWorkspaceLibrary();
+  }, LOCAL_STORAGE_QUOTA_CHARS);
+});
