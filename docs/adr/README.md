@@ -54,3 +54,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0046](0046-end-drive-evidence-trial.md) | End the Google Drive evidence trial | Accepted |
 | [0047](0047-reply-screen-every-reply.md) | Show the reply screen with every reply to the Owner | Superseded by 0048 |
 | [0048](0048-adopt-g01-v800-mobile-first-responses.md) | Adopt G01 v8.0.0 §5.5.10: complete mobile-first Agent Responses | Accepted |
+| [0050](0050-close-report-only-neutrality-gaps.md) | Close the report-only neutrality gaps | Accepted |

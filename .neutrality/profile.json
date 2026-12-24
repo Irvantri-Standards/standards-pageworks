@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "repository": "irvantri-standards/standards-pageworks",
-  "checkerRevision": "3d21dfcd314af424a88df715bad7dcf69443070d",
-  "policyRevision": "3d21dfcd314af424a88df715bad7dcf69443070d",
+  "checkerRevision": "3b139602bc7803a298740833e1b254ba05e54a0f",
+  "policyRevision": "3b139602bc7803a298740833e1b254ba05e54a0f",
   "policyVersion": "pilot-v1",
   "expectedMode": "report-only",
   "environments": [
@@ -148,7 +148,13 @@
       "pattern": "docs/audits/framework/pilot1-freeze-package/tools/",
       "operation": "verify",
       "kind": "code",
-      "decision": "D1"
+      "decision": "D2"
+    },
+    {
+      "pattern": "scripts/",
+      "operation": "verify",
+      "kind": "code",
+      "decision": "D2"
     }
   ],
   "decisions": [
@@ -159,6 +165,15 @@
       "rationale": "No platform dependency is declared for these paths; they are scanned as shared.",
       "alternative": "Declare an adapter with contract tests.",
       "authority": "REC-A04-095",
+      "disposition": "isolated"
+    },
+    {
+      "id": "D2",
+      "operation": "verify",
+      "boundary": "Child processes started by repository scripts",
+      "rationale": "The scripts start Git, Node or a declared project tool through the standard process modules of Node and Python. No host service or fixed machine path is used.",
+      "alternative": "Declare an adapter with contract tests.",
+      "authority": "ADR-0050",
       "disposition": "isolated"
     }
   ],
