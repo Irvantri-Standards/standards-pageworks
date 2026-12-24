@@ -55,6 +55,8 @@ export interface SaveOptions {
 
 let storageErrorHandler: StorageWriteErrorHandler | null = null;
 let lastStorageError: string | null = null;
+// Keys whose latest save failed. A later save to another key must not clear the alert.
+const failedKeys = new Set<string>();
 
 export function setStorageErrorHandler(handler: StorageWriteErrorHandler | null): void {
   storageErrorHandler = handler;
@@ -64,7 +66,13 @@ export function getLastStorageError(): string | null {
   return lastStorageError;
 }
 
+/** True while the latest save of some work failed or is paused. */
+export function hasUnsavedWork(): boolean {
+  return failedKeys.size > 0 || Array.from(unpreservedValues.keys()).some(isSavingPaused);
+}
+
 export function clearLastStorageError(): void {
+  failedKeys.clear();
   lastStorageError = null;
   storageErrorHandler?.(null);
 }
@@ -136,13 +144,14 @@ function formatStorageWriteError(err: unknown): string {
   return 'Could not save to browser storage (check private browsing or storage permissions). Export workspace as JSON to avoid losing changes.';
 }
 
-function reportStorageWriteError(err: unknown): void {
+function reportStorageWriteError(key: string, err: unknown): void {
+  failedKeys.add(key);
   reportStorageAlert(formatStorageWriteError(err));
 }
 
-function markStorageWriteSuccess(): void {
-  // Another key's success must not hide the alert that saving is paused.
-  if (Array.from(unpreservedValues.keys()).some(isSavingPaused)) return;
+function markStorageWriteSuccess(key: string): void {
+  failedKeys.delete(key);
+  if (hasUnsavedWork()) return;
   if (lastStorageError !== null) {
     lastStorageError = null;
     storageErrorHandler?.(null);
@@ -152,9 +161,10 @@ function markStorageWriteSuccess(): void {
 // Unreadable values that could not be backed up, by storage key. While the value is
 // still in place, saves to that key are refused so the only copy is not overwritten.
 const unpreservedValues = new Map<string, string>();
-// Work that a paused store refused, kept in memory so it stays open and is saved later.
+// Work that a store refused, kept in memory so it stays open and is saved later.
 let pausedLibrary: WorkspaceItem[] | null = null;
-let pausedAssets: FigureAssetMap | null = null;
+// Also set when figures did not fit; retried after the next library save.
+let unsavedAssets: FigureAssetMap | null = null;
 
 function isSavingPaused(key: string): boolean {
   const raw = unpreservedValues.get(key);
@@ -235,7 +245,7 @@ export function deletePreservedData(key: string): void {
   if (!listPreservedData().some((item) => item.key === key)) return;
   localStorage.removeItem(key);
   if (key === LIBRARY_KEY && pausedLibrary) saveWorkspaceLibrary(pausedLibrary);
-  if (key === WORKSPACE_ASSETS_KEY && pausedAssets) saveWorkspaceAssets(pausedAssets);
+  if (key === WORKSPACE_ASSETS_KEY && unsavedAssets) saveWorkspaceAssets(unsavedAssets);
 }
 
 const LIBRARY_LABEL = 'Saved workspace data';
@@ -366,18 +376,21 @@ export function saveWorkspaceLibrary(items: WorkspaceItem[]): void {
         const parsedDraft = JSON.parse(rawDraft) as Partial<FormalDocumentDraft>;
         if (!parsedDraft?.docId || !items.some((it) => it.id === parsedDraft.docId)) {
           localStorage.removeItem(DRAFT_KEY);
+          failedKeys.delete(DRAFT_KEY);
         }
       } catch {
         if (preserveCorruptValue(DRAFT_KEY, CORRUPT_DRAFT_BACKUP_KEY, rawDraft)) {
           localStorage.removeItem(DRAFT_KEY);
+          failedKeys.delete(DRAFT_KEY);
         } else {
           reportSavingPaused(DRAFT_LABEL);
         }
       }
     }
-    markStorageWriteSuccess();
+    markStorageWriteSuccess(LIBRARY_KEY);
+    if (unsavedAssets) saveWorkspaceAssets(unsavedAssets);
   } catch (err) {
-    reportStorageWriteError(err);
+    reportStorageWriteError(LIBRARY_KEY, err);
   }
 }
 
@@ -399,10 +412,11 @@ export function saveActiveFormalDraft(
         reportSavingPaused(DRAFT_LABEL);
       } else {
         localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+        failedKeys.delete(DRAFT_KEY);
       }
     }
   } catch (err) {
-    reportStorageWriteError(err);
+    reportStorageWriteError(DRAFT_KEY, err);
   }
 
   const lib = loadWorkspaceLibrary();
@@ -491,10 +505,10 @@ export function loadWorkspaceAssets(): FigureAssetMap {
       return null;
     }
   })();
-  if (!raw) return {};
+  if (!raw) return unsavedAssets || {};
   try {
     const parsed = JSON.parse(raw);
-    return sanitizeFigureAssetMap(parsed) || {};
+    return unsavedAssets || sanitizeFigureAssetMap(parsed) || {};
   } catch {
     const slot = preserveCorruptValue(WORKSPACE_ASSETS_KEY, CORRUPT_ASSETS_BACKUP_KEY, raw);
     if (slot) {
@@ -504,7 +518,7 @@ export function loadWorkspaceAssets(): FigureAssetMap {
     } else {
       reportSavingPaused(ASSETS_LABEL);
     }
-    return pausedAssets || {};
+    return unsavedAssets || {};
   }
 }
 
@@ -512,7 +526,7 @@ export function saveWorkspaceAssets(assets: FigureAssetMap): void {
   try {
     if (typeof localStorage === 'undefined') return;
     if (isSavingPaused(WORKSPACE_ASSETS_KEY)) {
-      pausedAssets = assets;
+      unsavedAssets = assets;
       reportSavingPaused(ASSETS_LABEL);
       return;
     }
@@ -522,10 +536,11 @@ export function saveWorkspaceAssets(assets: FigureAssetMap): void {
     } else {
       localStorage.setItem(WORKSPACE_ASSETS_KEY, JSON.stringify(clean));
     }
-    pausedAssets = null;
-    markStorageWriteSuccess();
+    unsavedAssets = null;
+    markStorageWriteSuccess(WORKSPACE_ASSETS_KEY);
   } catch (err) {
-    reportStorageWriteError(err);
+    unsavedAssets = assets;
+    reportStorageWriteError(WORKSPACE_ASSETS_KEY, err);
   }
 }
 

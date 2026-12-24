@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FormalDocumentDraft, WorkspaceItem } from '../types/pageworks';
+import { parseImportedFilesDetailed } from './workspaceImport';
 import { createDefaultCover, createDefaultDistributionRows, createDefaultRevisionRows } from './workspaceDefaults';
 import {
   bundleReferencedAssetsForDraft,
@@ -246,4 +247,50 @@ test('deleteWorkspaceAssets and filterWorkspaceAssets handle bulk deletion and d
     ['raster.png']
   );
   assert.deepEqual(afterDelete, { 'arch.svg': CLEAN_SVG });
+});
+
+test('mergeAssetsIntoWorkspace keeps references right when a new name is another old name (#359)', () => {
+  const body = '![A](asset:a.png)\n![B](asset:b.png)';
+  const doc = makeDocItem({ id: 'd', code: 'D', title: 'D', body });
+  for (const order of [['a.png', 'b.png'], ['b.png', 'a.png']]) {
+    const incoming: Record<string, string> = { 'a.png': PNG_B, 'b.png': PNG_A };
+    const merged = mergeAssetsIntoWorkspace(
+      { 'a.png': PNG_A },
+      Object.fromEntries(order.map((id) => [id, incoming[id]])),
+      doc.draft!.sections
+    );
+    assert.equal(merged.sections![1].body, '![A](asset:a-2.png)\n![B](asset:a.png)');
+    assert.deepEqual(merged.workspaceAssets, { 'a.png': PNG_A, 'a-2.png': PNG_B });
+  }
+});
+
+test('restored folios keep their own figures (#359)', async () => {
+  const PNG_C = 'data:image/png;base64,CCCC';
+  const bundle = (id: string, assets: Record<string, string>) =>
+    new File(
+      [
+        JSON.stringify({
+          items: [
+            makeDocItem({ id, code: id, title: id, body: Object.keys(assets).map((a) => `![x](asset:${a})`).join('\n') }),
+          ],
+          workspaceAssets: { ...assets, [`unused-${id}.png`]: `data:image/png;base64,${id}00` },
+        }),
+      ],
+      `${id}.json`
+    );
+  const parsed = await parseImportedFilesDetailed(
+    [bundle('one', { 'chart.png': PNG_B, 'copy.png': PNG_B }), bundle('two', { 'chart.png': PNG_C })],
+    0
+  );
+  // The same two steps as the workspace import.
+  const existing = { 'chart.png': PNG_A };
+  const top = mergeAssetsIntoWorkspace(existing, parsed.workspaceAssets);
+  const { items, workspaceAssets } = migrateLegacyLibraryAssets(parsed.items, top.workspaceAssets);
+  const pictures = items.map((item) =>
+    [...item.draft!.sections[1].body!.matchAll(/asset:([^)]+)/g)].map((m) => workspaceAssets[m[1]])
+  );
+  assert.deepEqual(pictures, [[PNG_B, PNG_B], [PNG_C]]);
+  assert.equal(workspaceAssets['chart.png'], PNG_A, 'the existing figure is unchanged');
+  assert.ok(workspaceAssets['unused-one.png'] && workspaceAssets['unused-two.png']);
+  assert.ok(items.every((item) => !item.draft!.assets));
 });

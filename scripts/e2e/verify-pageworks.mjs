@@ -194,6 +194,57 @@ async function verifyPreservedDataNotice(browser, url) {
   }
 }
 
+async function verifyFigureRestore(browser, url) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  try {
+    const page = await context.newPage();
+    const png = (c, n = 64) => `data:image/png;base64,${c.repeat(n)}`;
+    const folio = (id, name) => ({
+      id, code: id, title: id, mode: 'Formal Document', status: 'Draft',
+      draft: {
+        docId: id, activeId: 'ch1', cover: { 'cov-id': id, 'cov-title': id, 'cov-status': 'Draft' },
+        sections: [{ id: 'ch1', group: 'chapters', num: '1', label: 'One', type: 'prose', body: `![x](asset:${name})` }],
+        distributionRows: [], revisionRows: [],
+      },
+    });
+    const restore = async (bundle) => {
+      await page.setInputFiles('#workspace-file-input', {
+        name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(bundle)),
+      });
+      await page.getByText(/^Imported /).waitFor();
+    };
+    const pictures = () =>
+      page.evaluate(() => {
+        const figures = JSON.parse(localStorage.getItem('pageworks-workspace-assets-v1') || '{}');
+        return Object.fromEntries(
+          JSON.parse(localStorage.getItem('pageworks-workspace-library-v1')).map((it) => [
+            it.id, figures[/asset:([^)]+)/.exec(it.draft.sections[0].body)[1]],
+          ])
+        );
+      });
+    await page.goto(new URL('/', url).href, { waitUntil: 'networkidle' });
+    await page.evaluate(([items, assets]) => {
+      localStorage.setItem('pageworks-workspace-library-v1', items);
+      localStorage.setItem('pageworks-workspace-assets-v1', assets);
+    }, [JSON.stringify([folio('LOCAL', 'chart.png')]), JSON.stringify({ 'chart.png': png('A') })]);
+    await page.reload({ waitUntil: 'networkidle' });
+    await restore({
+      items: [folio('R1', 'chart.png'), folio('R2', 'copy.png')],
+      workspaceAssets: { 'chart.png': png('B'), 'copy.png': png('B') },
+    });
+    assert.deepEqual(await pictures(), { LOCAL: png('A'), R1: png('B'), R2: png('B') }, 'Restore: each folio keeps its own figure');
+
+    const big = 1.6 * 1024 * 1024;
+    await page.evaluate((n) => localStorage.setItem('e2e-filler', 'x'.repeat(n)), 2 * big);
+    await restore({ items: [folio('R3', 'big.png')], workspaceAssets: { 'big.png': png('C', 1.5 * big) } });
+    await page.getByText(/Some of it could not be saved/).waitFor();
+    await page.getByRole('alert').getByText(/Browser storage is full/).waitFor();
+    console.log('PASS [recovery] Restored folios keep their own figures, and unsaved figures are reported');
+  } finally {
+    await context.close();
+  }
+}
+
 async function auditEditorThemes(page, label) {
   await runAxe(page, `${label} (Light)`);
   const themeBtn = page.locator('button[aria-label="Switch interface theme"]').first();
@@ -1099,6 +1150,9 @@ async function runE2eChecks() {
 
   // 3c. Preserved damaged work can be downloaded and deleted (#356)
   await verifyPreservedDataNotice(browser, page.url());
+
+  // 3d. Restoring a workspace keeps each document's own figures (#359)
+  await verifyFigureRestore(browser, page.url());
 
   // 4. Markdown import round-trip (sample-formal-doc.md)
   if (fs.existsSync(FIXTURE_MD)) {

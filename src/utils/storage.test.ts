@@ -15,6 +15,7 @@ import {
   generateUniqueCopyCode,
   clearLastStorageError,
   getLastStorageError,
+  hasUnsavedWork,
   LIBRARY_KEY,
   listPreservedData,
   loadWorkspaceAssets,
@@ -403,6 +404,25 @@ test('work refused while saving is paused stays open and is saved on resume (#35
     assert.deepEqual(JSON.parse(localStorage.getItem(WORKSPACE_ASSETS_KEY)!), figures);
     clearLastStorageError();
   });
+});
+
+test('figures that do not fit stay reported, open and are saved once there is room (#359)', () => {
+  const doc = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const figures = { 'big.png': `data:image/png;base64,${'A'.repeat(3 * 1024 * 1024)}` };
+  withMockLocalStorage(() => {
+    localStorage.setItem('other', 'x'.repeat(3 * 1024 * 1024));
+    saveWorkspaceAssets(figures);
+    saveWorkspaceLibrary([doc]);
+    assert.match(getLastStorageError() || '', /Browser storage is full/);
+    assert.equal(hasUnsavedWork(), true);
+    assert.ok(loadWorkspaceAssets()['big.png'] === figures['big.png'], 'figures stay open');
+
+    localStorage.removeItem('other');
+    saveWorkspaceLibrary([doc]);
+    assert.equal(getLastStorageError(), null);
+    assert.equal(hasUnsavedWork(), false);
+    assert.ok(localStorage.getItem(WORKSPACE_ASSETS_KEY)!.length > 3 * 1024 * 1024);
+  }, LOCAL_STORAGE_QUOTA_CHARS);
 });
 
 test('checkLocalStorageBudgetForChars rejects payloads exceeding remaining browser quota (M7)', () => {
