@@ -45,7 +45,7 @@ jobs:
         id: unit
         run: |
           set -o pipefail
-          npm test 2>&1 | tee "${RUNNER_TEMP:-/tmp}/unit-tests.log"
+          bash scripts/capture-log.sh UNIT_LOG npm test
 
       - name: Test the CI evidence helper
         run: node --test scripts/ci-evidence.test.mjs scripts/dependency-upgrade.test.mjs scripts/inspection-exec/run.test.mjs
@@ -58,15 +58,15 @@ jobs:
         id: static
         run: |
           set -o pipefail
-          npm run check:static -- --check-dist 2>&1 | tee "${RUNNER_TEMP:-/tmp}/static-checks.log"
+          bash scripts/capture-log.sh STATIC_LOG npm run check:static -- --check-dist
 
       - name: Publish CI summary
         if: always()
         run: |
           echo "### Standards Pageworks CI" >> "$GITHUB_STEP_SUMMARY"
-          if [ -f "${RUNNER_TEMP:-/tmp}/static-checks.log" ]; then
+          if [ -f "$STATIC_LOG" ]; then
             echo '```text' >> "$GITHUB_STEP_SUMMARY"
-            cat "${RUNNER_TEMP:-/tmp}/static-checks.log" >> "$GITHUB_STEP_SUMMARY"
+            cat "$STATIC_LOG" >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           fi
 
@@ -80,7 +80,12 @@ jobs:
           STATIC_OUTCOME: ${{ steps.static.outcome }}
         run: |
           mkdir -p evidence
-          cp "${RUNNER_TEMP:-/tmp}/unit-tests.log" "${RUNNER_TEMP:-/tmp}/static-checks.log" evidence/ 2>/dev/null || true
+          if [[ "$UNIT_OUTCOME" =~ ^(success|failure)$ ]]; then
+            cp "$UNIT_LOG" evidence/unit-tests.log || echo "::warning::Missing UNIT log evidence"
+          fi
+          if [[ "$STATIC_OUTCOME" =~ ^(success|failure)$ ]]; then
+            cp "$STATIC_LOG" evidence/static-checks.log || echo "::warning::Missing STATIC log evidence"
+          fi
           code() { [ "$1" = "success" ] && echo 0 || echo 1; }
           BUN_VERSION=$(bun --version) node scripts/ci-evidence.mjs build --dir evidence --mode full \
             --command "npm run lint=$(code "$LINT_OUTCOME")" \

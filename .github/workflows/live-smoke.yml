@@ -70,15 +70,15 @@ jobs:
           if [ "${{ inputs.skip_sha_wait }}" != "true" ]; then
             args+=(--wait-for-sha "${{ github.sha }}" --wait-timeout 300)
           fi
-          node scripts/e2e/verify-pageworks.mjs "${args[@]}" 2>&1 | tee /tmp/live-smoke.log
+          bash scripts/capture-log.sh SMOKE_LOG node scripts/e2e/verify-pageworks.mjs "${args[@]}"
 
       - name: Publish live smoke summary
         if: always()
         run: |
-          if [ -f /tmp/live-smoke.log ]; then
+          if [ -f "$SMOKE_LOG" ]; then
             echo "### Live Deployment Smoke Test ($LIVE_URL)" >> "$GITHUB_STEP_SUMMARY"
             echo '```text' >> "$GITHUB_STEP_SUMMARY"
-            cat /tmp/live-smoke.log >> "$GITHUB_STEP_SUMMARY"
+            cat "$SMOKE_LOG" >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           fi
 
