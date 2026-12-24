@@ -104,6 +104,7 @@ Canonical names: `Product` or `Product (Surface)` only (`G01 §5.2.5`); no model
 | `security-audit` | `github.com/cloudflare/security-audit-skill` | `c1c8a8c1471069fb0e188eeaff69b8e8db6564a8` | Guidance mode on import parsing, SVG, `localStorage` |
 | `archify` (`3.3.5`, Apache-2.0) | `archify.si` (`.well-known/agent-skills`), vendored in `.agents/skills/archify/` | `sha256:4a17373c724aec1ee821e07f3516941d7c378639f82d75253091805aee0e1877` | Internal diagrams only (`ARCHIFY_UPDATE_CHECK_DISABLED=1`, `ARCHIFY_UPDATE_NOTICE_DISABLED=1`); never replace `irvantri-standards` tokens |
 | `archify-pr` (`3.3.5`, Apache-2.0) | `archify.si` (`.well-known/agent-skills`), vendored in `.agents/skills/archify-pr/` | `sha256:f3217ea7b1e1e46b5a12bc0439a25482a22b9e952e90a52ef85593fe6d3f5a3f` | PR walkthroughs only; same limits as `archify` |
+| `chrome-devtools` CLI (BSD-3-Clause) | `github.com/ChromeDevTools/chrome-devtools-mcp`, npm `chrome-devtools-mcp` | `1.17.0` | Optional browser debugging, never a Required Check; follow [the guide](docs/browser-debugging.md) ([ADR 0051](docs/adr/0051-adopt-chrome-devtools-cli.md)) |
 - [archify explainer: on-demand]
 - [archify pr: on-demand]
 
