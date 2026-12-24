@@ -9,7 +9,7 @@ Written 2026-12-12 by Claude (Code / Web) and updated by ChatGPT (Codex) after #
 
 ## State at handoff
 - Subject build `5370befa4c5236036cdce9fa3c8fe098252de9cf`, Node 22.24.0, Chromium 156.0.8078.79. Frozen scope digest `8cef6dd0dd25afd0dd256439b86d600f435739366c5329e6d5becad263c24edf`. The frozen Ledger (`pilot1-freeze-package/frozen/ledger-frozen.json`) is never edited.
-- 282 of 562 rows executed: 272 Pass, 10 Fail. 280 remain. Batches 01 to 17 are recorded in this folder and merged. Evidence is in the private, owner-only Drive folder `13WUKM6yQDxGX0RP78Wkjc5jFpMfqwoV7` (no sharing links).
+- 282 of 562 rows executed: 272 Pass, 10 Fail. 280 remain. Batches 01 to 17 are recorded in this folder and merged. Evidence is in the private, owner-only Drive folder `[removed]` (no sharing links).
 - Fails (all against `5370befa`):
 
 | Rows | Finding | Issue | State on 2026-12-12 |
@@ -20,7 +20,7 @@ Written 2026-12-12 by Claude (Code / Web) and updated by ChatGPT (Codex) after #
 | `X01-rule/signoff-engine`, `X01-rule/signoff-panel` | `PW-INSP-20261207-X01-SIGNOFF` | #255 | Fixed (#266), closed |
 | `X01-rule/table-source-engine`, `X01-rule/table-empty-cell-engine` | `PW-INSP-20261207-X01-TABLE` | #275 | Fixed on `main` by [#280](https://github.com/Irvantri-Standards/standards-pageworks/pull/280) (E05 §5.4.6 and §5.4.5), closed |
 
-- `attempts-draft.json` holds 282 unsigned draft attempts (not schema-valid on purpose; Owner-set fields read `OWNER-SET`). Rebuild it with `build_attempt_drafts.py <drive-ids.json> <out>` after each batch. The Drive ID map was a scratch file; rebuild it by listing the Drive folder.
+- `attempts-draft.json` holds 282 unsigned draft attempts (not schema-valid on purpose; Owner-set fields read `OWNER-SET`). Rebuild it with `build_attempt_drafts.py <drive-ids.json> <out>` after each batch. The Drive ID map was a scratch file; rebuild it by listing the Drive folder, and keep Drive IDs out of committed files (#341).
 - Open questions for the Owner: the receipts; whether the two table panel rows (batch 15) may stand as Pass because the panel does not show the clause tag; whether to authorize a re-run of the Fail rows on the fixed build.
 
 ## Remaining 280 rows
