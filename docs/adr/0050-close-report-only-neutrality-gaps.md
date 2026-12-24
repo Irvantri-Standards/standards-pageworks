@@ -5,6 +5,7 @@
 - **Effective date:** When the PR introducing this record is squash-merged into `main`.
 - **Upstream:** `G01 v8.0.0 §5.12`, `H01 v3.0.0 §5.10` and `REC-A04-095`, at Standards Design commit `3b139602bc7803a298740833e1b254ba05e54a0f`.
 - **Amends:** the statement in the Pilot 1 adapter README and planning issue #321 that the Pilot 1 freeze tools stay unmodified. The frozen Ledger, trust file, resolver, attestation, fixtures and roles stay unmodified, as [0041](0041-pilot1-antigravity-execution-and-decisions.md) requires.
+- **Owner decision:** On 2026-12-24 the Repository Owner answered "Allow the edit" in the agent session chat, when asked whether these three tools may be edited or must stay frozen.
 - **Decision:**
   1. **Freeze tools:** The three scripts in `docs/audits/framework/pilot1-freeze-package/tools/` find this checkout from their own location. `build.py` takes the Standards Design checkout from `STANDARDS_DESIGN_ROOT`, or a sibling `standards-design` folder by default.
   2. **Adapter test:** The test in `scripts/pilot1-freeze-adapter/test_adapter.py` now rejects any home folder and the shared temporary folder. It first proves that each pattern matches a sample.
