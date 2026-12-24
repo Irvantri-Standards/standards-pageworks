@@ -86,9 +86,10 @@ def changed_paths(base, head):
 
 
 def inventory(policy):
-    paths = git("ls-files", "-z").decode("utf-8", "surrogateescape").split("\0")
+    root = Path(git("rev-parse", "--show-toplevel").decode("utf-8", "surrogateescape").rstrip("\n"))
+    paths = git("ls-files", "--full-name", "-z", "--", ":/").decode("utf-8", "surrogateescape").split("\0")
     for name in paths:
-        path = Path(name)
+        path = root / name
         if name and not path.is_symlink() and path.is_file():
             finding = measure(name, path.read_bytes(), policy)
             if finding and finding["severity"] in ("review", "critical", "generated"):
@@ -136,7 +137,7 @@ def main():
     policy = json.loads(args.policy.read_text(encoding="utf-8"))
     try:
         results = list(inventory(policy) if args.inventory else review(args.base, args.head, policy))
-    except subprocess.CalledProcessError as exc:
+    except (subprocess.CalledProcessError, OSError) as exc:
         parser.exit(2, f"File maintainability comparison unavailable: {exc}\n")
     print(json.dumps(results, indent=2, sort_keys=True))
 

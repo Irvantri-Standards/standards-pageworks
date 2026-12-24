@@ -85,10 +85,18 @@ function safeRel(p) {
   return !FROZEN_PREFIXES.some((x) => n.startsWith(x));
 }
 
-export function context(root, req, env = {}) {
-  const git = (...a) => spawnSync('git', ['-C', root, ...a], { encoding: 'utf8' }).stdout.trim();
+export function context(root, req, env = {}, spawn = spawnSync) {
+  function probe(command, ...args) {
+    const result = spawn(command, args, { cwd: root, encoding: 'utf8' });
+    if (result.error || result.status !== 0) {
+      const reason = result.error?.code ?? result.signal ?? result.status;
+      throw new Error(`${command} ${args[0]} failed (${reason})`);
+    }
+    return result.stdout.trim();
+  }
+  const git = (...args) => probe('git', ...args);
   const read = (p) => { try { return sha256(readFileSync(join(root, p))); } catch { return ''; } };
-  const bun = env.bun ?? spawnSync('bun', ['--version'], { encoding: 'utf8' }).stdout.trim();
+  const bun = env.bun ?? probe('bun', '--version');
   return { headSha: git('rev-parse', 'HEAD'), scopeSha: read(req.scope_file), trustSha: read(req.trust_file), node: process.versions.node, bun, dirty: git('status', '--porcelain') !== '' };
 }
 

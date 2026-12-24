@@ -1,9 +1,11 @@
 import { strict as assert } from 'node:assert';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { digest, rawUrl, resolveSha } from './upstream-pin.mjs';
 
+const cli = fileURLToPath(new URL('./upstream-pin.mjs', import.meta.url));
 const A = 'a'.repeat(40);
 const B = 'b'.repeat(40);
 const CSS = '02_Assets/AST-D01-02_Design-Tokens.css';
@@ -41,16 +43,16 @@ test('digest is stable and content-sensitive', () => {
 });
 
 test('CLI resolve, url and failure exit codes', () => {
-  const ok = execFileSync('node', ['scripts/upstream-pin.mjs', 'resolve'], { input: `${A}\trefs/heads/main\n` }).toString().trim();
+  const ok = execFileSync(process.execPath, [cli, 'resolve'], { input: `${A}\trefs/heads/main\n` }).toString().trim();
   assert.equal(ok, A);
-  const bad = spawnSync('node', ['scripts/upstream-pin.mjs', 'resolve'], { input: 'nope' });
+  const bad = spawnSync(process.execPath, [cli, 'resolve'], { input: 'nope' });
   assert.equal(bad.status, 1);
   assert.match(bad.stderr.toString(), /upstream-pin:/);
-  assert.equal(spawnSync('node', ['scripts/upstream-pin.mjs', 'url', 'main', CSS]).status, 1);
+  assert.equal(spawnSync(process.execPath, [cli, 'url', 'main', CSS]).status, 1);
 });
 
 test('workflow resolves the SHA first, fetches by SHA, keeps triggers, labels and concurrency', () => {
-  const wf = readFileSync('.github/workflows/token-drift.yml', 'utf8');
+  const wf = readFileSync(new URL('../.github/workflows/token-drift.yml', import.meta.url), 'utf8');
   assert.ok(!/standards-design\/main\//.test(wf), 'no raw main fetch');
   assert.ok(wf.includes('upstream-pin.mjs resolve'));
   assert.ok(wf.includes('upstream-pin.mjs url'));

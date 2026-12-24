@@ -290,6 +290,16 @@ class Pilot1FreezeAdapterTests(unittest.TestCase):
         self.assertNotIn("/home/user/", source)
         self.assertNotIn("/tmp/", source)
 
+    def test_build_requires_git_before_creating_output(self) -> None:
+        out = self.out_dir / "missing git"
+        with mock.patch.dict("os.environ", {"PATH": str(self.temp_dir)}):
+            result = _run_cli("build", "--pageworks-root", str(self.pageworks),
+                              "--design-root", str(self.design), "--out", str(out))
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Git", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertFalse(out.exists())
+
     def test_relocated_paths_with_spaces_end_to_end(self) -> None:
         draft_dir = self.pageworks / "docs" / "audits" / "framework" / "pilot1-freeze-draft"
         orig_ledger = (draft_dir / "ledger-draft.json").read_bytes()

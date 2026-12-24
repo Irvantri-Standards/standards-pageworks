@@ -91,6 +91,8 @@ def _validate_pageworks_root(raw: str, draft_override: str | None) -> tuple[Path
 def _validate_design_root(raw: str, *, required_git: bool) -> Path:
     root = _validate_dir(raw, "--design-root")
     if required_git:
+        if shutil.which("git") is None:
+            raise AdapterError("Git is required for build. Install Git and make it available on PATH.")
         proc = subprocess.run(
             ["git", "-C", str(root), "rev-parse", "--git-dir"],
             capture_output=True,
