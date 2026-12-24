@@ -4,6 +4,8 @@ import {
   buildFormalDraftForItem,
   buildNewPresentationDraft,
   checkLocalStorageBudgetForChars,
+  CORRUPT_ASSETS_BACKUP_KEY,
+  CORRUPT_DRAFT_BACKUP_KEY,
   CORRUPT_LIBRARY_BACKUP_KEY,
   createSampleFormalDocument,
   createSamplePresentation,
@@ -13,15 +15,19 @@ import {
   clearLastStorageError,
   getLastStorageError,
   LIBRARY_KEY,
+  loadWorkspaceAssets,
   loadWorkspaceLibrary,
+  LOCAL_STORAGE_QUOTA_CHARS,
   setStorageErrorHandler,
   saveActiveFormalDraft,
   savePresentationItem,
+  saveWorkspaceAssets,
   saveWorkspaceLibrary,
+  WORKSPACE_ASSETS_KEY,
 } from './storage';
 import { parseImportedFilesDetailed } from './workspaceImport';
 
-function withMockLocalStorage(fn: () => void): void {
+function withMockLocalStorage(fn: () => void, quotaChars = Infinity): void {
   const store = new Map<string, string>();
   const mockStorage = {
     get length() {
@@ -40,6 +46,15 @@ function withMockLocalStorage(fn: () => void): void {
       store.delete(key);
     },
     setItem(key: string, value: string) {
+      let used = key.length + String(value).length;
+      store.forEach((v, k) => {
+        if (k !== key) used += k.length + v.length;
+      });
+      if (used > quotaChars) {
+        const err = new Error('Quota exceeded');
+        err.name = 'QuotaExceededError';
+        throw err;
+      }
       store.set(key, String(value));
     },
   };
@@ -242,6 +257,85 @@ test('loadWorkspaceLibrary preserves corrupt library JSON under backup key and r
     assert.deepEqual(loaded, []);
     assert.equal(localStorage.getItem(CORRUPT_LIBRARY_BACKUP_KEY), corruptRaw);
     assert.match(getLastStorageError() || '', /could not be parsed/i);
+    clearLastStorageError();
+  });
+});
+
+// Unreadable data larger than half the quota cannot be copied beside itself (#354).
+const LARGE_CORRUPT = `{"x":"${'x'.repeat(3 * 1024 * 1024)}`;
+
+test('a large corrupt library, folio or figure store survives later saves (#354)', () => {
+  const doc = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const cases: [string, string, () => unknown][] = [
+    [LIBRARY_KEY, CORRUPT_LIBRARY_BACKUP_KEY, loadWorkspaceLibrary],
+    [DRAFT_KEY, CORRUPT_DRAFT_BACKUP_KEY, loadWorkspaceLibrary],
+    [WORKSPACE_ASSETS_KEY, CORRUPT_ASSETS_BACKUP_KEY, loadWorkspaceAssets],
+  ];
+  for (const [key, backupKey, load] of cases) {
+    withMockLocalStorage(() => {
+      localStorage.setItem(key, LARGE_CORRUPT);
+      load();
+      assert.match(getLastStorageError() || '', /was preserved under/, key);
+      saveActiveFormalDraft(buildFormalDraftForItem(doc));
+      saveWorkspaceAssets({});
+      assert.ok(localStorage.getItem(backupKey) === LARGE_CORRUPT, `${key} must be kept`);
+      assert.equal(loadWorkspaceLibrary().length, 1, 'new work is still saved');
+      clearLastStorageError();
+    }, LOCAL_STORAGE_QUOTA_CHARS);
+  }
+});
+
+test('a save cannot discard a corrupt folio it could not back up (#354)', () => {
+  withMockLocalStorage(() => {
+    localStorage.setItem(DRAFT_KEY, LARGE_CORRUPT);
+    saveWorkspaceLibrary([]);
+    assert.ok(localStorage.getItem(CORRUPT_DRAFT_BACKUP_KEY) === LARGE_CORRUPT);
+    assert.equal(localStorage.getItem(DRAFT_KEY), null);
+    clearLastStorageError();
+  }, LOCAL_STORAGE_QUOTA_CHARS);
+});
+
+test('saving pauses, and says so, while corrupt data cannot be backed up (#354)', () => {
+  const doc = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const corrupt = '{not valid json';
+  for (const key of [LIBRARY_KEY, DRAFT_KEY, WORKSPACE_ASSETS_KEY]) {
+    withMockLocalStorage(() => {
+      localStorage.setItem(key, corrupt);
+      const store = localStorage;
+      const setItem = store.setItem;
+      store.setItem = (k: string, v: string) => {
+        if (k.includes('corrupt')) throw new Error('backup refused');
+        setItem.call(store, k, v);
+      };
+      loadWorkspaceAssets();
+      loadWorkspaceLibrary();
+      saveActiveFormalDraft(buildFormalDraftForItem(doc));
+      saveWorkspaceAssets({});
+      saveWorkspaceLibrary([doc]);
+      assert.equal(localStorage.getItem(key), corrupt, `${key} must not be overwritten`);
+      assert.match(getLastStorageError() || '', /Saving is paused/, key);
+
+      // Once a backup fits, the next load preserves the data and saving resumes.
+      store.setItem = setItem;
+      loadWorkspaceAssets();
+      loadWorkspaceLibrary();
+      saveWorkspaceAssets({});
+      saveWorkspaceLibrary([doc]);
+      assert.equal(loadWorkspaceLibrary().length, 1);
+      assert.equal(getLastStorageError(), null, key);
+    });
+  }
+});
+
+test('an earlier corrupt backup is not replaced by a different one (#354)', () => {
+  withMockLocalStorage(() => {
+    for (const raw of ['{first', '{second', '{second']) {
+      localStorage.setItem(LIBRARY_KEY, raw);
+      loadWorkspaceLibrary();
+    }
+    assert.equal(localStorage.getItem(CORRUPT_LIBRARY_BACKUP_KEY), '{first');
+    assert.equal(localStorage.getItem(`${CORRUPT_LIBRARY_BACKUP_KEY}-2`), '{second');
+    assert.match(getLastStorageError() || '', /-corrupt-v1-2"/);
     clearLastStorageError();
   });
 });

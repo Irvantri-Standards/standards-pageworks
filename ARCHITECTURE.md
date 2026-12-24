@@ -35,10 +35,12 @@ All application state is persisted client-side in `localStorage`. No network bac
 | --- | --- | --- | --- |
 | `LIBRARY_KEY` | `pageworks-workspace-library-v1` | `src/utils/storage.ts` | Serialized `WorkspaceItem[]` array containing all Formal Documents and 16:9 Presentations in the workspace library. |
 | `DRAFT_KEY` | `pageworks-formal-doc-draft-v1` | `src/utils/storage.ts` | Most recently saved `FormalDocumentDraft` snapshot, merged back into `loadWorkspaceLibrary()` and pruned automatically by `saveWorkspaceLibrary()` when deleted. |
-| `WORKSPACE_ASSETS_KEY` | `pageworks-workspace-assets-v1` | `src/utils/storage.ts` | Shared workspace-wide `FigureAssetMap` library persisted across documents (with corruption backup under `CORRUPT_ASSETS_BACKUP_KEY`). |
+| `WORKSPACE_ASSETS_KEY` | `pageworks-workspace-assets-v1` | `src/utils/storage.ts` | Shared workspace-wide `FigureAssetMap` library persisted across documents (see the unreadable-data rule below). |
 | `PALETTE_MRU_KEY` | `pageworks-palette-mru-v1` | `src/utils/storage.ts` | Up to 8 most recently used command IDs for `CommandPaletteDialog.tsx`. |
 | `THEME_KEY` | `pageworks-theme-v1` | `src/utils/theme.ts` | Selected `ThemeMode` (`light` \| `irvantri` \| `dark` \| `system`). |
 | `ASSETS_VIEW_KEY` | `pageworks-assets-view-v1` | `src/utils/assetView.ts` | Selected file-explorer view (`list` \| `grid`) shared by Asset Manager and Insert Asset popover. |
+
+**Unreadable data.** When the library, active folio or figure store cannot be parsed, `storage.ts` copies it to its `CORRUPT_*_BACKUP_KEY`, or moves it there if a copy does not fit. A different earlier backup is kept, and the new one takes a numbered key such as `…-corrupt-v1-2`. If neither works, saves to that store are refused and the alert says saving is paused.
 
 ---
 
