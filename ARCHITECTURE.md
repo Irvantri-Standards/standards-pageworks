@@ -40,7 +40,7 @@ All application state is persisted client-side in `localStorage`. No network bac
 | `THEME_KEY` | `pageworks-theme-v1` | `src/utils/theme.ts` | Selected `ThemeMode` (`light` \| `irvantri` \| `dark` \| `system`). |
 | `ASSETS_VIEW_KEY` | `pageworks-assets-view-v1` | `src/utils/assetView.ts` | Selected file-explorer view (`list` \| `grid`) shared by Asset Manager and Insert Asset popover. |
 
-**Unreadable data.** When the library, active folio or figure store cannot be parsed, `storage.ts` copies it to its `CORRUPT_*_BACKUP_KEY`, or moves it there if a copy does not fit. A different earlier backup is kept, and the new one takes a numbered key such as `…-corrupt-v1-2`. If neither works, saves to that store are refused and the alert says saving is paused.
+**Unreadable data.** When the library, active folio or figure store cannot be parsed, `storage.ts` copies it to its `CORRUPT_*_BACKUP_KEY`, or moves it there if a copy does not fit. A different earlier backup is kept, and the new one takes a numbered key such as `…-corrupt-v1-2`. If neither works, saves to that store are refused and the alert says saving is paused; refused work stays in memory and is saved when saving resumes. `PreservedDataNotice.tsx` lists the kept data on the workspace page for download and deletion.
 
 ---
 
