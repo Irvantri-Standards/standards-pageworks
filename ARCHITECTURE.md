@@ -42,6 +42,8 @@ All application state is persisted client-side in `localStorage`. No network bac
 
 **Unreadable data.** When the library, active folio or figure store cannot be parsed, `storage.ts` copies it to its `CORRUPT_*_BACKUP_KEY`, or moves it there if a copy does not fit. A different earlier backup is kept, and the new one takes a numbered key such as `…-corrupt-v1-2`. If neither works, saves to that store are refused and the alert says saving is paused. An alert about a failed save stays until that store saves again. Refused work stays in memory and is saved when saving resumes. `PreservedDataNotice.tsx` lists the kept data on the workspace page for download and deletion.
 
+**Release recovery** ([ADR 0052](docs/adr/0052-recover-from-missing-release-files.md)): a missing file is an uncached 404. `public/boot-recovery.js` refreshes app files and reloads when the app cannot start, and `loadOrRecover()` does the same for a lazily loaded view unless work is unsaved. Neither touches `localStorage`.
+
 ---
 
 ## 4. Data & Export Flow

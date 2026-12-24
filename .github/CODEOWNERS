@@ -29,6 +29,7 @@
 # Security headers and offline caching
 /public/_headers                   @haryirfantri
 /public/theme-init.js              @haryirfantri
+/public/boot-recovery.js           @haryirfantri
 
 # Persistence, file import/parsing, SVG sanitisation and export gates
 /src/utils/storage.ts              @haryirfantri

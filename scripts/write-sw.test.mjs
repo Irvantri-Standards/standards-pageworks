@@ -20,6 +20,7 @@ function createFixtureDist(dir, { sha = 'abc1234', entryJs = 'index-AAA.js', fon
   );
   fs.writeFileSync(path.join(dir, 'manifest.webmanifest'), '{}');
   fs.writeFileSync(path.join(dir, 'theme-init.js'), '/* theme */');
+  fs.writeFileSync(path.join(dir, 'boot-recovery.js'), '/* recovery */');
   fs.writeFileSync(path.join(dir, 'favicon.ico'), 'ico');
   fs.writeFileSync(path.join(dir, 'icons/app-icon.svg'), '<svg/>');
   fs.writeFileSync(path.join(dir, 'build-info.json'), JSON.stringify({ shortSha: sha }));
@@ -38,17 +39,15 @@ function createFixtureDist(dir, { sha = 'abc1234', entryJs = 'index-AAA.js', fon
   fs.writeFileSync(path.join(dir, 'fonts/OFL.txt'), 'SIL OFL 1.1');
 }
 
-function runSwSandbox(swSource, initialCacheNames = []) {
+const typed = (type) => ({ get: (name) => (name === 'content-type' ? type : null) });
+
+function runSwSandbox(swSource, initialCacheNames = [], htmlPaths = []) {
   const listeners = new Map();
   const store = new Map(initialCacheNames.map((name) => [name, new Map()]));
   const deleted = [];
   const fetched = [];
 
   const makeCache = (name) => ({
-    async addAll(urls) {
-      if (!store.has(name)) store.set(name, new Map());
-      for (const u of urls) store.get(name).set(u, { url: u, ok: true, type: 'basic', clone() { return this; } });
-    },
     async match(req) {
       const key = typeof req === 'string' ? req : new URL(req.url).pathname;
       return store.get(name)?.get(key) ?? undefined;
@@ -84,9 +83,10 @@ function runSwSandbox(swSource, initialCacheNames = []) {
   };
 
   const fetchMock = async (req) => {
-    const pathname = new URL(req.url).pathname;
+    const pathname = typeof req === 'string' ? req : new URL(req.url).pathname;
     fetched.push(pathname);
     return {
+      headers: typed(htmlPaths.includes(pathname) ? 'text/html' : 'text/javascript'),
       ok: true,
       type: 'basic',
       body: `network:${pathname}`,
@@ -118,6 +118,7 @@ describe('scripts/write-sw.mjs', () => {
       assert.ok(config.precacheUrls.includes('/assets/index-CSS.css'));
       assert.ok(config.precacheUrls.includes('/manifest.webmanifest'));
       assert.ok(config.precacheUrls.includes('/theme-init.js'));
+      assert.ok(config.precacheUrls.includes('/boot-recovery.js'));
       assert.ok(config.precacheUrls.includes('/icons/app-icon.svg'));
 
       for (const u of config.precacheUrls) {
@@ -220,5 +221,44 @@ describe('scripts/write-sw.mjs', () => {
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
+  });
+
+  it('never stores or serves HTML as an asset (#362)', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pw-sw-html-'));
+    try {
+      createFixtureDist(tmpDir);
+      const config = buildSwConfig(tmpDir);
+      const entry = '/assets/index-AAA.js';
+      const lazy = '/assets/DocumentEditor-111.js';
+      const install = (sb) => {
+        let done;
+        sb.listeners.get('install')({ waitUntil(p) { done = p; } });
+        return done;
+      };
+      await assert.rejects(install(runSwSandbox(renderSwSource(config), [], [entry])), /Unusable response/);
+
+      const sb = runSwSandbox(renderSwSource(config));
+      await install(sb);
+      assert.deepEqual([...sb.store.get(config.appCache).keys()].sort(), config.precacheUrls);
+
+      const html = { ok: true, type: 'basic', body: 'html', headers: typed('text/html; charset=utf-8') };
+      sb.store.set(config.runtimeCache, new Map([[lazy, html]]));
+      let response;
+      sb.listeners.get('fetch')({
+        request: { method: 'GET', mode: 'cors', url: `https://pageworks.irvantri.blog${lazy}` },
+        respondWith(p) { response = p; },
+      });
+      assert.equal((await response).body, `network:${lazy}`);
+      assert.equal(sb.store.get(config.runtimeCache).get(lazy).body, `network:${lazy}`);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('serves missing files as uncached 404s in the deploy settings (#362)', () => {
+    const root = path.resolve(import.meta.dirname, '..');
+    assert.match(fs.readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8'), /"not_found_handling": "none"/);
+    const headers = fs.readFileSync(path.join(root, 'public/_headers'), 'utf8');
+    assert.match(headers, /\n\/assets\/\*\n {2}Cache-Control: public, max-age=0, must-revalidate\n/);
   });
 });

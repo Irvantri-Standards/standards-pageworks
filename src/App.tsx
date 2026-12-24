@@ -1,10 +1,10 @@
 import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ConfirmDialog } from './components/ConfirmDialog';
 const DocumentEditor = lazy(() =>
-  import('./components/DocumentEditor').then((m) => ({ default: m.DocumentEditor }))
+  loadOrRecover(() => import('./components/DocumentEditor')).then((m) => ({ default: m.DocumentEditor }))
 );
 const PresentationEditor = lazy(() =>
-  import('./components/PresentationEditor').then((m) => ({ default: m.PresentationEditor }))
+  loadOrRecover(() => import('./components/PresentationEditor')).then((m) => ({ default: m.PresentationEditor }))
 );
 import { PreservedDataNotice } from './components/PreservedDataNotice';
 import { WorkspaceHome } from './components/WorkspaceHome';
@@ -52,6 +52,7 @@ import {
   formatDeleteFolioConfirm,
   getUntitledFolioTitle,
 } from './utils/nomenclature';
+import { loadOrRecover } from './utils/releaseRecovery';
 import { applyThemeMode, getSavedTheme, nextThemeMode } from './utils/theme';
 import { encodeWorkspaceHash, parseWorkspaceHash } from './utils/urlRoute';
 import { buildNewWorkspaceItem } from './utils/workspaceDefaults';

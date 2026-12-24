@@ -245,6 +245,53 @@ async function verifyFigureRestore(browser, url) {
   }
 }
 
+async function verifyReleaseRecovery(browser, url) {
+  const home = new URL('/', url).href;
+  const key = 'pageworks-workspace-library-v1';
+  const start = async (pattern, answers) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    let asked = 0;
+    await page.route(pattern, (route) => {
+      asked += 1;
+      return asked <= answers
+        ? route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' })
+        : route.continue();
+    });
+    return { context, page };
+  };
+
+  // The entry script is missing for a moment: the app starts by itself.
+  let { context, page } = await start(/\/assets\/index-[^/]+\.js$/, 1);
+  await page.goto(home);
+  await page.locator('#btn-new-document-top').waitFor({ timeout: 10000 });
+
+  // An open tab needs an editor file that the release replaced: it reloads into the document.
+  let asked = 0;
+  await page.route(/\/assets\/DocumentEditor-[^/]+\.js$/, (route) => {
+    asked += 1;
+    return asked === 1 ? route.fulfill({ status: 404, body: '' }) : route.continue();
+  });
+  await page.locator('#btn-new-document-top').click();
+  await page.getByRole('menuitem').first().click();
+  await page.locator('#writing-surface').waitFor({ timeout: 10000 });
+  assert.equal(asked >= 2, true, 'Recovery: the editor file must be requested again');
+  assert.equal(await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).length, key), 1, 'Recovery: saved work must remain');
+  await context.close();
+
+  // The file stays missing: tries end, and the message explains what to do.
+  ({ context, page } = await start(/\/assets\/index-[^/]+\.js$/, Infinity));
+  await page.addInitScript(() => {
+    sessionStorage.setItem('pageworks-recovery-v1', JSON.stringify({ count: 3, at: Date.now() }));
+  });
+  await page.goto(home);
+  await page.getByRole('alert').getByText(/Your saved work is still in this browser/).waitFor();
+  await assertNoHorizontalOverflow(page, 'Recovery message (390px)');
+  await runAxe(page, 'Recovery message');
+  await context.close();
+  console.log('PASS [recovery] A missing app file never leaves the app blank');
+}
+
 async function auditEditorThemes(page, label) {
   await runAxe(page, `${label} (Light)`);
   const themeBtn = page.locator('button[aria-label="Switch interface theme"]').first();
@@ -1153,6 +1200,9 @@ async function runE2eChecks() {
 
   // 3d. Restoring a workspace keeps each document's own figures (#359)
   await verifyFigureRestore(browser, page.url());
+
+  // 3e. A release that leaves a file missing never leaves the app blank (#362)
+  await verifyReleaseRecovery(browser, page.url());
 
   // 4. Markdown import round-trip (sample-formal-doc.md)
   if (fs.existsSync(FIXTURE_MD)) {
