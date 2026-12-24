@@ -24,6 +24,7 @@ import {
   readPreservedData,
   setStorageErrorHandler,
   saveActiveFormalDraft,
+  saveEditorChange,
   savePresentationItem,
   saveWorkspaceAssets,
   saveWorkspaceLibrary,
@@ -636,4 +637,47 @@ test('a retry after another tab writes preserves both stored and in-memory work 
     localStorage.removeItem(LIBRARY_KEY);
     loadWorkspaceLibrary();
   }, LOCAL_STORAGE_QUOTA_CHARS);
+});
+
+test('a stale document cannot replace either saved copy even with equal timestamps (#373)', () => {
+  withMockLocalStorage(() => {
+    const base = createSampleFormalDocument().draft!;
+    saveActiveFormalDraft(base, { touchUpdatedAt: false });
+    const edit = { ...base, cover: { ...base.cover, 'cov-title': 'First tab' } };
+    assert.ok(saveEditorChange(base, edit));
+    const read = () => [localStorage.getItem(DRAFT_KEY), localStorage.getItem(LIBRARY_KEY)];
+    const saved = read();
+    assert.equal(saveEditorChange(base, { ...base, activeId: 'cover' }), null);
+    assert.deepEqual(read(), saved);
+    assert.ok(saveEditorChange(edit, { ...edit, activeId: 'cover' }));
+  });
+});
+
+test('a newer draft snapshot blocks a stale edit before the library catches up (#373)', () => {
+  withMockLocalStorage(() => {
+    const item = createSampleFormalDocument('2026-01-01T00:00:00.000Z');
+    saveWorkspaceLibrary([item]);
+    const changed = JSON.stringify({ ...item.draft, updatedAt: '2026-02-01T00:00:00.000Z' });
+    localStorage.setItem(DRAFT_KEY, changed);
+    assert.equal(saveEditorChange(item.draft!, item.draft!), null);
+    assert.equal(localStorage.getItem(DRAFT_KEY), changed);
+    assert.equal(localStorage.getItem(LIBRARY_KEY), JSON.stringify([item]));
+  });
+});
+
+test('a stale deck cannot replace or resurrect a folio and a different folio can save (#373)', () => {
+  withMockLocalStorage(() => {
+    const deck = createSamplePresentation().presentation!;
+    const doc = createSampleFormalDocument().draft!;
+    savePresentationItem(deck, { touchUpdatedAt: false });
+    saveActiveFormalDraft(doc, { touchUpdatedAt: false });
+    assert.ok(saveEditorChange(deck, { ...deck, title: 'First tab' }));
+    assert.ok(saveEditorChange(doc, { ...doc, activeId: 'cover' }));
+    const saved = localStorage.getItem(LIBRARY_KEY);
+    assert.equal(saveEditorChange(deck, { ...deck, title: 'Stale' }), null);
+    assert.equal(localStorage.getItem(LIBRARY_KEY), saved);
+    saveWorkspaceLibrary(loadWorkspaceLibrary().filter((item) => item.id !== deck.docId));
+    assert.equal(saveEditorChange(deck, deck), null);
+    assert.deepEqual(loadWorkspaceLibrary().map((item) => item.id), [doc.docId]);
+  });
 });

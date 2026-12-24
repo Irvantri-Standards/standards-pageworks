@@ -24,6 +24,9 @@ import {
   cloneWorkspaceItem,
   deletePreservedData,
   DRAFT_KEY,
+  EditorDraft,
+  saveEditorChange,
+  matchesEditorBase,
   getLastStorageError,
   hasUnsavedWork,
   LIBRARY_KEY,
@@ -110,6 +113,43 @@ export default function App() {
   const workspaceAssetsRef = useRef<FigureAssetMap>(workspaceAssets);
   workspaceAssetsRef.current = workspaceAssets;
 
+  // A storage event refreshes the workspace, never the open editor's base.
+  const session = useRef<{ id: number; base: EditorDraft; blocked: boolean } | null>(null);
+  const [copies, setCopies] = useState<Map<number, EditorDraft>>(() => new Map());
+  const [stale, setStale] = useState(false);
+  const startSession = useCallback((base: EditorDraft) => {
+    setStale(false);
+    session.current = { id: (session.current?.id ?? 0) + 1, base, blocked: false };
+  }, []);
+
+  const handleSave = useCallback((edit: EditorDraft) => {
+    const open = session.current;
+    if (!open || edit.docId !== open.base.docId) return;
+    const saved = open.blocked ? null : saveEditorChange(open.base, edit);
+    if (saved) {
+      const row = saved.find((item) => item.id === edit.docId)!;
+      open.base = 'cover' in edit ? row.draft! : row.presentation!;
+      setItems(saved);
+      return;
+    }
+    open.blocked = true;
+    setStale(false);
+    const copy = 'cover' in edit
+      ? buildDraftExportPayload(edit, edit.backpageSettings, workspaceAssetsRef.current)
+      : edit;
+    setCopies((prev) => new Map(prev).set(open.id, copy));
+  }, []);
+
+  useEffect(() => {
+    if (!copies.size) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [copies.size]);
+
   const handleUpdateWorkspaceAssets = useCallback((nextAssets: FigureAssetMap) => {
     workspaceAssetsRef.current = nextAssets;
     setWorkspaceAssets(nextAssets);
@@ -121,8 +161,37 @@ export default function App() {
     saveWorkspaceLibrary(nextItems);
   }, []);
 
+  // Renaming or replacing a figure can rewrite references across several
+  // folios. Reject an obsolete confirmation before changing either store.
+  const commitFigureChange = (next: WorkspaceItem[], assets: FigureAssetMap) => {
+    const open = session.current;
+    const current = loadWorkspaceLibrary();
+    if (
+      !open || open.blocked || !matchesEditorBase(current, open.base) ||
+      JSON.stringify(current) !== JSON.stringify(items) ||
+      JSON.stringify(loadWorkspaceAssets()) !== JSON.stringify(workspaceAssets)
+    ) {
+      return false;
+    }
+    handleUpdateWorkspaceAssets(assets);
+    if (next !== items) {
+      handleUpdateItems(next);
+      const updated = next.find((row) => row.id === open.base.docId)?.draft;
+      if (updated) open.base = updated;
+    }
+    return true;
+  };
+
   const openItemInternal = useCallback(
-    (item: WorkspaceItem, updateHash: boolean) => {
+    (requested: WorkspaceItem, updateHash: boolean) => {
+      // A rendered row may be older than the storage event queued for this tab.
+      const latest = loadWorkspaceLibrary();
+      const item = latest.find((row) => row.id === requested.id);
+      if (!item) {
+        setItems(latest);
+        reportStorageAlert('This folio is no longer in the workspace.');
+        return;
+      }
       if (item.mode === '16:9 Presentation') {
         const deck: PresentationDraft =
           item.presentation ||
@@ -134,7 +203,9 @@ export default function App() {
           );
         const nextLib = savePresentationItem(deck, { touchUpdatedAt: false });
         setItems(nextLib);
-        setActivePresentation(deck);
+        const opened = nextLib.find((row) => row.id === item.id)!.presentation!;
+        startSession(opened);
+        setActivePresentation(opened);
         setActiveFormalDraft(null);
         setView('presentation');
         if (updateHash) {
@@ -162,14 +233,18 @@ export default function App() {
       }
       const nextLib = saveActiveFormalDraft(draft, { touchUpdatedAt: false });
       setItems(nextLib);
-      setActiveFormalDraft(draft);
+      // Opening a legacy backup can supply a missing timestamp. Compare
+      // subsequent edits with the normalized payload written by storage.
+      const opened = nextLib.find((row) => row.id === item.id)!.draft!;
+      startSession(opened);
+      setActiveFormalDraft(opened);
       setActivePresentation(null);
       setView('document');
       if (updateHash) {
         syncUrlHash(encodeWorkspaceHash({ view: 'document', id: item.id }));
       }
     },
-    [handleUpdateWorkspaceAssets]
+    [handleUpdateWorkspaceAssets, startSession]
   );
 
   // Restore open item from URL hash on initial load and on browser Back/Forward (M12)
@@ -220,10 +295,12 @@ export default function App() {
       setItems(reloaded);
       workspaceAssetsRef.current = reloadedAssets;
       setWorkspaceAssets(reloadedAssets);
-      if (viewRef.current !== 'home' && !hasUnsavedWork()) {
-        reportStorageAlert(
-          'Your workspace was updated in another browser tab. Return to workspace or reload before saving to avoid overwriting those changes.'
-        );
+      const open = session.current;
+      if (
+        viewRef.current !== 'home' && open && !open.blocked &&
+        !hasUnsavedWork() && !matchesEditorBase(reloaded, open.base)
+      ) {
+        setStale(true);
       }
     };
     window.addEventListener('storage', handleStorage);
@@ -414,15 +491,46 @@ export default function App() {
 
   return (
     <>
-      {storageError && (
+      {Array.from(copies, ([id, copy]) => {
+        const title = 'cover' in copy ? copy.cover['cov-title'] : copy.title;
+        return (
+          <div key={id} role="alert" className="flex flex-wrap items-center gap-space-3 px-space-4 py-space-2 bg-light-danger-bg dark:bg-dark-danger-bg text-light-on-danger-bg dark:text-dark-on-danger-bg text-body-md">
+            <span className="min-w-0 [overflow-wrap:anywhere]">
+              Saving paused for “{title || copy.docId}”. The saved folio changed or was deleted.
+              These edits are only in this tab. Download them before reloading or closing, then import the copy from the workspace.
+            </span>
+            <button type="button" className="underline focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-offset-[1px]"
+              onClick={() => downloadJsonFile(copy, sanitizeFilenamePart(title || copy.docId, 'folio') + '-recovery.pageworks.json')}>
+              Download recovery copy
+            </button>
+            <button type="button" className="underline focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-offset-[1px]"
+              onClick={() => setConfirmConfig({
+                title: 'Discard local edits?',
+                message: 'This removes the recovery copy from this tab. The saved folio will stay unchanged.',
+                confirmLabel: 'Discard local edits',
+                onConfirm: () => {
+                  if (session.current?.id === id) handleBackHome();
+                  setCopies((prev) => {
+                    const next = new Map(prev);
+                    next.delete(id);
+                    return next;
+                  });
+                },
+              })}>
+              Discard local edits
+            </button>
+          </div>
+        );
+      })}
+      {(storageError || (stale && view !== 'home')) && (
         <div
           role="alert"
           className="shrink-0 px-space-4 py-space-2 bg-light-danger-bg dark:bg-dark-danger-bg text-light-on-danger-bg dark:text-dark-on-danger-bg border-b border-status-danger/25 flex items-center justify-between gap-space-4 text-body-md"
         >
-          <span>{storageError}</span>
+          <span>{storageError || 'This folio changed in another tab. Reopen it from the workspace before editing. New edits here will need a recovery copy.'}</span>
           <button
             type="button"
-            onClick={() => clearLastStorageError()}
+            onClick={() => (storageError ? clearLastStorageError() : setStale(false))}
             className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] text-label-lg underline shrink-0 hover:opacity-80"
           >
             Dismiss
@@ -445,8 +553,8 @@ export default function App() {
             libraryItems={items}
             workspaceAssets={workspaceAssets}
             onUpdateWorkspaceAssets={handleUpdateWorkspaceAssets}
-            onUpdateLibraryItems={setItems}
-            onPersistLibraryItems={handleUpdateItems}
+            onSave={handleSave}
+            onCommitFigureChange={commitFigureChange}
             onBackHome={handleBackHome}
             onSwitchLibraryItem={handleOpenItem}
             onCreateFolio={handleCreateFolio}
@@ -469,7 +577,7 @@ export default function App() {
           <PresentationEditor
             initialDeck={activePresentation}
             libraryItems={items}
-            onUpdateLibraryItems={setItems}
+            onSave={handleSave}
             onBackHome={handleBackHome}
             onSwitchLibraryItem={handleOpenItem}
             onCreateFolio={handleCreateFolio}

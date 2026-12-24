@@ -313,6 +313,61 @@ async function verifyIndependentRestores(browser, url) {
   }
 }
 
+async function verifyStaleEditors(browser, url) {
+  for (const [kind, first, second] of [
+    ['Document', '#cov-title', '#cov-subtitle'],
+    ['Deck', '#slide-body-input', '#slide-speaker-notes'],
+  ]) {
+    const context = await browser.newContext();
+    try {
+      const a = await context.newPage();
+      await a.goto(new URL('/', url).href);
+      await a.click('#btn-new-document-top');
+      await a.locator('#new-document-popover button', { hasText: new RegExp('^' + kind) }).first().click();
+      await a.locator(first).waitFor();
+      const b = await context.newPage();
+      await b.goto(a.url());
+      await b.locator(second).waitFor();
+      const stored = () => b.evaluate(() => [
+        localStorage.getItem('pageworks-workspace-library-v1'),
+        localStorage.getItem('pageworks-formal-doc-draft-v1'),
+      ]);
+      await a.fill(first, 'Saved in tab A');
+      await b.getByText(/This folio changed in another tab/).waitFor();
+      const saved = await stored();
+      assert.ok(saved[0].includes('Saved in tab A'));
+      await b.getByRole('button', { name: 'Dismiss', exact: true }).click();
+      await b.fill(second, 'First local edit');
+      const recover = b.getByRole('button', { name: 'Download recovery copy' });
+      await recover.waitFor();
+      await b.fill(second, 'Latest local edit');
+      await b.locator('button[aria-label*="back to workspace" i]:visible').first().click();
+      await b.locator('#workspace-library').waitFor();
+      assert.deepEqual(await stored(), saved, kind + ' must preserve both storage keys');
+
+      const download = b.waitForEvent('download');
+      await recover.click();
+      const bytes = fs.readFileSync(await (await download).path());
+      assert.ok(bytes.includes('Latest local edit'));
+      await b.setInputFiles('#workspace-file-input', {
+        name: 'recovered.pageworks.json', mimeType: 'application/json', buffer: bytes,
+      });
+      await b.locator('#workspace-library tbody tr').nth(1).waitFor();
+      const rows = JSON.parse((await stored())[0]);
+      assert.equal(rows.length, 2);
+      assert.notEqual(rows[0].id, rows[1].id);
+      assert.ok(JSON.stringify(rows[0]).includes('Latest local edit'));
+      assert.ok(JSON.stringify(rows[1]).includes('Saved in tab A'));
+      await b.getByRole('button', { name: 'Discard local edits' }).click();
+      await b.getByRole('dialog').getByRole('button', { name: 'Discard local edits' }).click();
+      await recover.waitFor({ state: 'detached' });
+      console.log('PASS [recovery] ' + kind + ' blocks stale saves and restores a separate copy');
+    } finally {
+      await context.close();
+    }
+  }
+}
+
 async function verifyFullStorage(browser, url) {
   for (const kind of ['Document', 'Deck']) {
     const context = await browser.newContext();
@@ -1367,6 +1422,7 @@ async function runE2eChecks() {
   // 3d. Restoring a workspace keeps each document's own figures (#359)
   await verifyFigureRestore(browser, page.url());
   await verifyIndependentRestores(browser, page.url());
+  await verifyStaleEditors(browser, page.url());
   await verifyFullStorage(browser, page.url());
 
   // 3e. A release that leaves a file missing never leaves the app blank (#362)
