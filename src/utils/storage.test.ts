@@ -9,15 +9,18 @@ import {
   CORRUPT_LIBRARY_BACKUP_KEY,
   createSampleFormalDocument,
   createSamplePresentation,
+  deletePreservedData,
   DRAFT_KEY,
   formatTimestamp,
   generateUniqueCopyCode,
   clearLastStorageError,
   getLastStorageError,
   LIBRARY_KEY,
+  listPreservedData,
   loadWorkspaceAssets,
   loadWorkspaceLibrary,
   LOCAL_STORAGE_QUOTA_CHARS,
+  readPreservedData,
   setStorageErrorHandler,
   saveActiveFormalDraft,
   savePresentationItem,
@@ -336,6 +339,68 @@ test('an earlier corrupt backup is not replaced by a different one (#354)', () =
     assert.equal(localStorage.getItem(CORRUPT_LIBRARY_BACKUP_KEY), '{first');
     assert.equal(localStorage.getItem(`${CORRUPT_LIBRARY_BACKUP_KEY}-2`), '{second');
     assert.match(getLastStorageError() || '', /-corrupt-v1-2"/);
+    clearLastStorageError();
+  });
+});
+
+test('preserved data can be listed, read unchanged and deleted without touching other work (#356)', () => {
+  withMockLocalStorage(() => {
+    assert.deepEqual(listPreservedData(), []);
+    for (const raw of ['{first', '{second']) {
+      localStorage.setItem(LIBRARY_KEY, raw);
+      loadWorkspaceLibrary();
+    }
+    localStorage.setItem(WORKSPACE_ASSETS_KEY, '{figures');
+    loadWorkspaceAssets();
+    const doc = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+    saveWorkspaceLibrary([doc]);
+    saveWorkspaceAssets({});
+
+    const listed = listPreservedData();
+    assert.deepEqual(
+      listed.map((item) => [item.label, readPreservedData(item.key), item.chars]),
+      [
+        ['Folios', '{first', 6],
+        ['Folios', '{second', 7],
+        ['Figures', '{figures', 8],
+      ]
+    );
+    deletePreservedData(LIBRARY_KEY);
+    assert.equal(loadWorkspaceLibrary().length, 1, 'readable work is never a target');
+    deletePreservedData(listed[0].key);
+    assert.deepEqual(listPreservedData().map((item) => item.key), [listed[1].key, listed[2].key]);
+    assert.equal(loadWorkspaceLibrary().length, 1);
+    clearLastStorageError();
+  });
+});
+
+test('work refused while saving is paused stays open and is saved on resume (#356)', () => {
+  const first = createSampleFormalDocument('2026-12-01T10:00:00.000Z');
+  const deck = createSamplePresentation('2026-12-01T10:00:00.000Z');
+  const figures = { 'f1.png': 'data:image/png;base64,iVBORw0KGgo=' };
+  withMockLocalStorage(() => {
+    localStorage.setItem(LIBRARY_KEY, '{library');
+    localStorage.setItem(WORKSPACE_ASSETS_KEY, '{figures');
+    const store = localStorage;
+    const setItem = store.setItem;
+    store.setItem = (k: string, v: string) => {
+      if (k.includes('corrupt')) throw new Error('backup refused');
+      setItem.call(store, k, v);
+    };
+    loadWorkspaceLibrary();
+    loadWorkspaceAssets();
+    saveWorkspaceLibrary([first, deck]);
+    saveWorkspaceAssets(figures);
+    savePresentationItem(deck.presentation!);
+    assert.equal(loadWorkspaceLibrary().length, 2, 'both folios stay open');
+    assert.deepEqual(loadWorkspaceAssets(), figures);
+    assert.deepEqual(listPreservedData().map((item) => item.key), [LIBRARY_KEY, WORKSPACE_ASSETS_KEY]);
+
+    deletePreservedData(LIBRARY_KEY);
+    deletePreservedData(WORKSPACE_ASSETS_KEY);
+    assert.deepEqual(listPreservedData(), []);
+    assert.equal(JSON.parse(localStorage.getItem(LIBRARY_KEY)!).length, 2);
+    assert.deepEqual(JSON.parse(localStorage.getItem(WORKSPACE_ASSETS_KEY)!), figures);
     clearLastStorageError();
   });
 });

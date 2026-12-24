@@ -6,6 +6,7 @@ const DocumentEditor = lazy(() =>
 const PresentationEditor = lazy(() =>
   import('./components/PresentationEditor').then((m) => ({ default: m.PresentationEditor }))
 );
+import { PreservedDataNotice } from './components/PreservedDataNotice';
 import { WorkspaceHome } from './components/WorkspaceHome';
 import {
   AuthoringMode,
@@ -21,11 +22,14 @@ import {
   buildNewPresentationDraft,
   clearLastStorageError,
   cloneWorkspaceItem,
+  deletePreservedData,
   DRAFT_KEY,
   getLastStorageError,
   LIBRARY_KEY,
+  listPreservedData,
   loadWorkspaceAssets,
   loadWorkspaceLibrary,
+  PreservedData,
   reportStorageAlert,
   saveActiveFormalDraft,
   savePresentationItem,
@@ -97,6 +101,7 @@ export default function App() {
   const [themeMode, setThemeMode] = useState<ThemeMode>(() => getSavedTheme());
   const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
   const [storageError, setStorageError] = useState<string | null>(() => getLastStorageError());
+  const [preservedData, setPreservedData] = useState<PreservedData[]>(() => listPreservedData());
 
   const viewRef = useRef<ActiveView>(view);
   viewRef.current = view;
@@ -273,6 +278,29 @@ export default function App() {
     syncUrlHash('');
   }, []);
 
+  useEffect(() => {
+    if (view === 'home') setPreservedData(listPreservedData());
+  }, [view, items, workspaceAssets, storageError]);
+
+  const handleDeletePreservedData = useCallback(
+    (item: PreservedData) => {
+      setConfirmConfig({
+        title: 'Delete damaged data',
+        message:
+          'Delete this damaged data permanently? Download it first if you may need it. Your other work is not affected.',
+        confirmLabel: 'Delete damaged data',
+        onConfirm: () => {
+          deletePreservedData(item.key);
+          const remaining = listPreservedData();
+          setPreservedData(remaining);
+          if (remaining.length === 0) clearLastStorageError();
+          handleBackHome();
+        },
+      });
+    },
+    [handleBackHome]
+  );
+
   const handleDuplicateFolios = useCallback(
     (targets: WorkspaceItem[]) => {
       if (targets.length === 0) return;
@@ -398,6 +426,9 @@ export default function App() {
             Dismiss
           </button>
         </div>
+      )}
+      {view === 'home' && (
+        <PreservedDataNotice items={preservedData} onDelete={handleDeletePreservedData} />
       )}
       {view === 'document' && activeFormalDraft ? (
         <Suspense

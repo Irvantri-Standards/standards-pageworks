@@ -148,6 +148,52 @@ async function runAxe(page, label) {
   console.log(`PASS [axe] ${label}: 0 serious/critical WCAG 2.2 AA violations`);
 }
 
+async function verifyPreservedDataNotice(browser, url) {
+  const context = await browser.newContext({ viewport: { width: 320, height: 640 }, acceptDownloads: true });
+  try {
+    const page = await context.newPage();
+    const damaged = `[{"id":"a","x":"${'é'.repeat(64)}`;
+    const home = new URL('/', url).href;
+    await page.goto(home, { waitUntil: 'networkidle' });
+    const notice = page.locator('#preserved-data-notice');
+    assert.equal(await notice.count(), 0, 'Preserved data: no notice on a healthy workspace');
+    await page.evaluate((raw) => localStorage.setItem('pageworks-workspace-library-v1', raw), damaged);
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.locator('#btn-new-document-top').click();
+    await page.getByRole('menuitem').first().click();
+    await page.waitForFunction(() => location.hash.length > 1);
+    await page.goto(home, { waitUntil: 'networkidle' });
+    await page.reload({ waitUntil: 'networkidle' });
+    await notice.waitFor();
+    await assertNoHorizontalOverflow(page, 'Preserved data notice (320px)');
+    for (const theme of ['light', 'irvantri', 'dark']) {
+      await page.evaluate((t) => localStorage.setItem('pageworks-theme-v1', t), theme);
+      await page.reload({ waitUntil: 'networkidle' });
+      await notice.waitFor();
+      await runAxe(page, `Preserved data notice (${theme})`);
+    }
+    const download = page.waitForEvent('download');
+    await notice.getByRole('button', { name: /^Download/ }).press('Enter');
+    const file = await (await download).path();
+    assert.equal(fs.readFileSync(file, 'utf8'), damaged, 'Preserved data: download must be unchanged');
+
+    const saved = () => page.evaluate(() => localStorage.getItem('pageworks-workspace-library-v1'));
+    const before = JSON.parse(await saved()).length;
+    await notice.getByRole('button', { name: /^Delete/ }).click();
+    await page.locator('dialog[open]').getByRole('button', { name: 'Cancel' }).click();
+    assert.equal(await notice.count(), 1, 'Preserved data: Cancel keeps the data');
+    await notice.getByRole('button', { name: /^Delete/ }).click();
+    await page.locator('dialog[open]').getByRole('button', { name: 'Delete damaged data' }).click();
+    await notice.waitFor({ state: 'detached' });
+    await page.reload({ waitUntil: 'networkidle' });
+    assert.equal(await notice.count(), 0, 'Preserved data: deleted data must not return');
+    assert.equal(JSON.parse(await saved()).length, before, 'Preserved data: other work must remain');
+    console.log('PASS [recovery] Preserved damaged work downloads unchanged and deletes only after confirmation');
+  } finally {
+    await context.close();
+  }
+}
+
 async function auditEditorThemes(page, label) {
   await runAxe(page, `${label} (Light)`);
   const themeBtn = page.locator('button[aria-label="Switch interface theme"]').first();
@@ -1050,6 +1096,9 @@ async function runE2eChecks() {
 
   // 3b. AssetInspectDialog focus trap & return-focus verification (T5)
   await verifyAssetInspectDialogFocusTrap(page);
+
+  // 3c. Preserved damaged work can be downloaded and deleted (#356)
+  await verifyPreservedDataNotice(browser, page.url());
 
   // 4. Markdown import round-trip (sample-formal-doc.md)
   if (fs.existsSync(FIXTURE_MD)) {
