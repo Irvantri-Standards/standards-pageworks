@@ -1,6 +1,6 @@
 # 0042. Adopt G03 v1.2.0 platform-neutral execution and opaque evidence handoff
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by 0049
 - **Date:** 2026-12-20
 - **Amends:** [0023](0023-standardize-inspection-audit-review.md) and [0027](0027-self-re-review-default-upstream-activation.md) by advancing the `G03` version pin from `v1.1.0` to `v1.2.0` and adopting platform-neutral `Inspector` execution (`G03 §5.3.5`, `§5.7.7`), opaque restricted-evidence handoff with public CI fail-closed guard (`G03 §5.6.5`), additive check `G03-C13`, and `TPL-G03-01` (`G03 (v1.2)`).
 - **Decision:** Adopt Standards Design `G03 (v1.2.0)` and `TPL-G03-01` (`G03 (v1.2)`), pinned to [the upstream release commit](https://github.com/Irvantri-Standards/standards-design/commit/943aa6e8a1437b4877a35e83d192be569957b3b3) (`REC-A04-085`, tag `register-v2.6.7`, `G01 §5.9.3`):

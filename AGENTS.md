@@ -2,7 +2,7 @@
 
 **Standards Pageworks** is an offline-first React + TypeScript authoring workspace for controlled A4 formal documents (`Formal Document`) and 16:9 presentations (`16:9 Presentation`) with live normative preflight verification.
 
-These rules bind every AI platform and human contributor under Standards Design `G01` (`v4.6.0`), `G02`, `H01`, `H02` (`v3.0.0`), and `G03` (`v1.2.0`); adoption records are in the [ADR index](docs/adr/README.md). This file stays within 150 lines and 24,000 characters (enforced by `npm run check:static`); put detail in `ARCHITECTURE.md`, `DESIGN.md`, or `docs/adr/`.
+These rules bind every AI platform and human contributor under Standards Design `G01`, `G02`, `G03`, `H01` and `H02` at the editions in the Conformance block (§7); adoption records are in the [ADR index](docs/adr/README.md). This file stays within 150 lines and 24,000 characters (enforced by `npm run check:static`); put detail in `ARCHITECTURE.md`, `DESIGN.md`, or `docs/adr/`.
 
 ## 1. Before You Edit
 1. Read the GitHub issue, any existing PR and Handoff Note comment (`TPL-G01-05`), and the ADRs it links ([index](docs/adr/README.md)). Read live state from GitHub, never from memory (`G01 §5.5.1`).
@@ -63,6 +63,7 @@ These rules bind every AI platform and human contributor under Standards Design 
 - **Stack:** React 19, TypeScript, Tailwind CSS v4, Vite 8, Cloudflare Workers · **Package manager:** `bun@1.4.5` (`package.json` `packageManager`) · **Vendored paths:** `none`
 - **Commands:** check = `npm run check` · e2e = `node scripts/e2e/verify-pageworks.mjs` · dev = `npm run dev` · smoke = `npm run smoke:live`
 - **Required checks:** verify = `verify` (`ci.yml`) · e2e = `e2e` (`e2e.yml`) · **Type check / lint:** `tsc --noEmit` / `none — strict TypeScript + check:static`
+- **Neutrality profile (`G01 §5.12`):** `.neutrality/profile.json`, report-only pilot in `ci.yml`
 - **Bundle budget (`H01 §5.5.2`):** initial entry ≤ 150 kB gzipped · each lazy chunk ≤ 200 kB gzipped
 - **Identity & credentials:** `single-identity model` ([ADR 0016](docs/adr/0016-single-owner-identity.md)) · `existing sign-ins` ([ADR 0017](docs/adr/0017-keep-existing-platform-credentials.md)) · **Agents may merge:** `on authorization` ([ADR 0020](docs/adr/0020-agents-merge-on-authorization.md)) · **Agent identities:** `none`
 - **Deploy & Live smoke (`G02 §5.1.4`):** Cloudflare Workers, auto from `main`, `wrangler.jsonc` · Previews: `yes` · Rollback: manual, [`docs/rollback.md`](docs/rollback.md) ([ADR 0015](docs/adr/0015-manual-rollback.md)) · Production: `https://standards-pageworks.haryirfantri.workers.dev/` · Build Manifest: `/build-info.json` · Production Paths: `src/**`, `public/**`, `index.html`, `package.json`, `bun.lock`, `vite.config.ts`, `wrangler.jsonc`, `scripts/write-build-info.mjs`, `scripts/write-sw.mjs`, `scripts/e2e/**`, `.github/workflows/live-smoke.yml` · Smoke workflow: `.github/workflows/live-smoke.yml` · wait timeout: `300 s` · job timeout: `15 min`
@@ -109,7 +110,7 @@ Canonical names: `Product` or `Product (Surface)` only (`G01 §5.2.5`); no model
 ### Conformance
 | Field | Value |
 | --- | --- |
-| Standards and versions conformed to | `G01 (v4.6.0)`, `G02 (v2.0.0)`, `G03 (v1.2.0)`, `H01 (v2.0.0)`, `H02 (v3.0.0)` |
+| Standards and versions targeted | `G01 (v8.0.0)`, `G02 (v2.0.1)`, `G03 (v1.3.0)`, `H01 (v3.0.0)`, `H02 (v3.1.0)`. Adoption in progress: `G01 §5.12` and `H01 §5.10` are not yet met (the neutrality check is report-only); due `2027-03-05` ([ADR 0049](docs/adr/0049-target-current-standards-editions.md)) |
 | Inspection cadence | `annually` (registered in `standards-design/08_Tools/product-inspections.json`; baseline [`docs/audits/2026-12-07-ui-ux-inspection-report.md`](docs/audits/2026-12-07-ui-ux-inspection-report.md)) |
 | Deployed-app clauses marked `N/A` | `none` |
 | Active waivers | `none` |
