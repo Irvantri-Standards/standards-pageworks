@@ -245,6 +245,79 @@ async function verifyFigureRestore(browser, url) {
   }
 }
 
+async function verifyFullStorage(browser, url) {
+  for (const kind of ['Document', 'Deck']) {
+    const context = await browser.newContext();
+    try {
+      const page = await context.newPage();
+      page.setDefaultTimeout(6000);
+      await page.goto(new URL('/', url).href);
+      await page.click('#btn-new-document-top');
+      await page.locator('#new-document-popover button', { hasText: new RegExp('^' + kind) }).first().click();
+      const field = page.locator(kind === 'Document' ? '#cov-title' : '#writing-surface textarea').first();
+      await field.waitFor();
+      const edit = 'Latest unsaved edit '.repeat(5).trim();
+      // Fill this isolated origin up to the browser's actual storage limit.
+      await page.evaluate(() => {
+        let size = 0;
+        for (let step = 2 ** 22; step >= 1; step /= 2) {
+          try {
+            localStorage.setItem('e2e-filler', 'x'.repeat(size + step));
+            size += step;
+          } catch (err) {
+            if (err.name !== 'QuotaExceededError') throw err;
+          }
+        }
+      });
+      await field.fill(edit);
+      const alert = page.getByRole('alert').getByText(/Browser storage is full/);
+      await alert.waitFor();
+      const back = page.locator('button[aria-label*="back to workspace" i]:visible').first();
+      const row = page.locator('#workspace-library tbody tr').first();
+      await back.click();
+      await row.dblclick();
+      assert.equal(await field.inputValue(), edit, kind + ' retains the edit');
+      await page.evaluate(() => localStorage.removeItem('e2e-filler'));
+      await back.click();
+      await row.waitFor();
+      await alert.waitFor({ state: 'hidden' });
+      await page.reload();
+      await row.dblclick();
+      assert.equal(await field.inputValue(), edit, kind + ' saves after space returns');
+      console.log('PASS [recovery] ' + kind + ' survives full storage and retry');
+
+      if (kind === 'Document') {
+        const other = await context.newPage();
+        await other.goto(new URL('/', url).href, { waitUntil: 'networkidle' });
+        // Refuse this tab's writes while the second tab can still save.
+        await page.evaluate(() => {
+          window.restoreWrites = () => { Storage.prototype.setItem = original; };
+          const original = Storage.prototype.setItem;
+          Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError'); };
+        });
+        await field.fill('Local changes');
+        await alert.waitFor();
+        await other.evaluate(() => {
+          const key = 'pageworks-formal-doc-draft-v1';
+          const draft = JSON.parse(localStorage.getItem(key));
+          draft.cover['cov-title'] = 'Other tab';
+          localStorage.setItem(key, JSON.stringify(draft));
+        });
+        await page.getByRole('alert').getByText(/Another tab changed/).waitFor();
+        await page.evaluate(() => window.restoreWrites());
+        await back.click();
+        await row.dblclick();
+        assert.equal(await field.inputValue(), 'Local changes');
+        assert.equal(await other.evaluate(() =>
+          JSON.parse(localStorage.getItem('pageworks-formal-doc-draft-v1')).cover['cov-title']
+        ), 'Other tab');
+      }
+    } finally {
+      await context.close();
+    }
+  }
+}
+
 async function verifyReleaseRecovery(browser, url) {
   const home = new URL('/', url).href;
   const key = 'pageworks-workspace-library-v1';
@@ -1200,6 +1273,7 @@ async function runE2eChecks() {
 
   // 3d. Restoring a workspace keeps each document's own figures (#359)
   await verifyFigureRestore(browser, page.url());
+  await verifyFullStorage(browser, page.url());
 
   // 3e. A release that leaves a file missing never leaves the app blank (#362)
   await verifyReleaseRecovery(browser, page.url());
