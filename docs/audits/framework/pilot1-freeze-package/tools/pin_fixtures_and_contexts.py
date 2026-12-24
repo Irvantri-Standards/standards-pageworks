@@ -1,5 +1,5 @@
-import json,re,hashlib,sys,copy
-sys.path.insert(0,'/home/user/standards-pageworks/scripts/inspection')
+import json,os,re,hashlib,sys,copy
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),*['..']*5,'scripts/inspection'))
 from inspection_core import digest
 F='docs/audits/framework/pilot1-freeze-draft/'; D='docs/audits/framework/pilot1-freeze-package/fixtures/'
 rd=lambda p:open(p,encoding='utf-8').read()
