@@ -1,6 +1,6 @@
 # 0043. Adopt G01 v4.4.0 proactive native interactive UI in chat responses
 
-- **Status:** Accepted, amended by 0044 and 0045
+- **Status:** Accepted, amended by 0044, 0045 and 0047
 - **Date:** 2026-12-20
 - **Amends:** [0040](0040-adopt-g01-v430-context-window-standard.md) and [0029](0029-adopt-g01-v23-agent-response-form.md) by advancing the `G01` version pin to `v4.4.0` and upgrading `G01 §5.5.10` from passive optionality to proactive pairing of native rich or interactive UI on capable chat surfaces.
 - **Decision:** Adopt Standards Design `G01 (v4.4.0)` and `TPL-G01-01` / `TPL-G01-07` / `TPL-G01-08` (`v4.4`), pinned to [the upstream G01 v4.4.0 release commit](https://github.com/Irvantri-Standards/standards-design/commit/555b987f1e4c0fccf2b16757097bcb00bd77a28b) (`REC-A04-086`, present on `standards-design` `main` at `f6e89af`). On chat surfaces with native rich or interactive UI, agents proactively pair visual or interactive views when helpful (compact inline views for focused visuals, comparisons, or status summaries; side-panel/standalone views for dense dashboards or multi-tab explorers) with plain-text fallback on terminal surfaces and self-contained GitHub-Flavored Markdown (`GFM`) on GitHub issues and PRs. All three `REC-A04-049` invariants remain binding: `Verdict`, `Evidence`, and `Decision needed` stay complete in plain text; every charted or interactive figure appears in text; and no button, toggle, form, or widget counts as an Owner Authorization (`H02 §5.8`).
