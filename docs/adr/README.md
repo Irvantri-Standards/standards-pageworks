@@ -55,3 +55,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0047](0047-reply-screen-every-reply.md) | Show the reply screen with every reply to the Owner | Superseded by 0048 |
 | [0048](0048-adopt-g01-v800-mobile-first-responses.md) | Adopt G01 v8.0.0 §5.5.10: complete mobile-first Agent Responses | Accepted, amended by 0049 |
 | [0049](0049-target-current-standards-editions.md) | Target G01 v8.0.0, G02 v2.0.1, G03 v1.3.0, H01 v3.0.0 and H02 v3.1.0 | Accepted |
+| [0050](0050-close-report-only-neutrality-gaps.md) | Close the report-only neutrality gaps | Accepted |

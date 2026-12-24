@@ -1,6 +1,6 @@
-# Draft tool: assembles the Pilot 1 freeze material (resolver, loose Git objects, trust file, frozen Ledger) from the committed draft. Usage: python build.py <out dir> [<attestation facts file>]. Not an accepted harness; produces nothing authoritative without the Owner's attestation.
+# Draft tool: assembles the Pilot 1 freeze material (resolver, loose Git objects, trust file, frozen Ledger) from the committed draft. Usage: python build.py <out dir> [<attestation facts file>]. Reads this checkout and the Standards Design checkout named by STANDARDS_DESIGN_ROOT (default: a sibling standards-design folder). Not an accepted harness; produces nothing authoritative without the Owner's attestation.
 import json,sys,os,hashlib,subprocess,shutil,copy
-REPO='/home/user/standards-pageworks'; sys.path.insert(0,REPO+'/scripts/inspection')
+REPO=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),*['..']*5)); sys.path.insert(0,REPO+'/scripts/inspection')
 from inspection_core import freeze_payload,projection,digest,without
 from local_trust import references,identity
 OUT=sys.argv[1]; ATT=sys.argv[2] if len(sys.argv)>2 else None   # ATT = attestation facts file or None
@@ -8,7 +8,7 @@ F=REPO+'/docs/audits/framework/pilot1-freeze-draft/'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 led=json.load(open(F+'ledger-draft.json'))
 scope=projection('freeze-v1',freeze_payload(led))
-repos={'github.com/Irvantri-Standards/standards-pageworks':REPO,'github.com/Irvantri-Standards/standards-design':'/home/user/standards-design'}
+repos={'github.com/Irvantri-Standards/standards-pageworks':REPO,'github.com/Irvantri-Standards/standards-design':os.environ.get('STANDARDS_DESIGN_ROOT') or os.path.join(os.path.dirname(REPO),'standards-design')}
 # artifact index by sha
 idx={}
 for base,_,fs in os.walk(REPO+'/docs'):

@@ -3,8 +3,10 @@
 Non-destructive, platform-neutral Python 3 stdlib adapter for the frozen Pilot 1
 freeze scripts in `docs/audits/framework/pilot1-freeze-package/tools/`.
 
-The frozen scripts and audit package remain completely unmodified. This adapter
-replaces hardcoded repository and temporary paths with explicit CLI arguments:
+The frozen Ledger, trust file, resolver, attestation, fixtures and roles remain
+unmodified. The three scripts now find their checkout from their own location
+([ADR 0050](../../docs/adr/0050-close-report-only-neutrality-gaps.md)). This adapter
+takes every root and output path as an explicit CLI argument:
 
 - `--pageworks-root <dir>`: path to the `standards-pageworks` checkout
 - `--design-root <dir>`: path to the `standards-design` checkout (required for `build`)

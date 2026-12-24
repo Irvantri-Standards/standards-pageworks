@@ -287,8 +287,14 @@ class Pilot1FreezeAdapterTests(unittest.TestCase):
 
     def test_no_hardcoded_user_or_tmp_paths_in_adapter(self) -> None:
         source = ADAPTER_SCRIPT.read_text(encoding="utf-8")
-        self.assertNotIn("/home/user/", source)
-        self.assertNotIn("/tmp/", source)
+        # Any home folder counts, not one name. The samples are joined so that this
+        # file does not contain the paths it looks for.
+        home_path = r"/(?:home|Users)/[\w.-]"
+        temp_path = r"/tmp/"
+        self.assertRegex("/".join(("REPO='", "home", "user", "repo'")), home_path)
+        self.assertRegex("/".join(("OUT='", "tmp", "out'")), temp_path)
+        self.assertNotRegex(source, home_path)
+        self.assertNotRegex(source, temp_path)
 
     def test_build_requires_git_before_creating_output(self) -> None:
         out = self.out_dir / "missing git"
