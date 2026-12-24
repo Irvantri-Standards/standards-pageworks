@@ -3,13 +3,13 @@
 # Called by .github/workflows/live-smoke.yml; rollback itself stays manual (docs/adr/0015).
 #
 # Needs: gh CLI, GH_TOKEN with issues:write, GH_REPO, GITHUB_SHA, RUN_URL.
-# Optional: SMOKE_LOG (default /tmp/live-smoke.log), DRY_RUN=1 to print instead of calling GitHub.
+# Optional: SMOKE_LOG (set by capture-log.sh), DRY_RUN=1 to print instead of calling GitHub.
 set -euo pipefail
 
 SHA="${GITHUB_SHA:?GITHUB_SHA is required}"
 SHORT="${SHA:0:7}"
 RUN_URL="${RUN_URL:?RUN_URL is required}"
-LOG="${SMOKE_LOG:-/tmp/live-smoke.log}"
+LOG="${SMOKE_LOG:-}"
 TITLE="Live smoke failed on main at ${SHORT}"
 
 FAILURES="(no smoke log; the run failed before the smoke test started)"
