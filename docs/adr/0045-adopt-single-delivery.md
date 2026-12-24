@@ -1,6 +1,6 @@
 # 0045. Adopt single delivery of Agent Responses
 
-- **Status:** Accepted
+- **Status:** Superseded by 0048
 - **Date:** 2026-12-23
 - **Effective date:** When the PR introducing this record is squash-merged into `main` by the Repository Owner, or on the Owner's authorization under [0020](0020-agents-merge-on-authorization.md) as amended by 0044.
 - **Amends:** [0043](0043-adopt-g01-v440-proactive-interactive-ui.md), the rule that every reply stays complete in plain text

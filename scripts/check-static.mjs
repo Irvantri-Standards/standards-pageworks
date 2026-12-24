@@ -487,8 +487,17 @@ let docParityIssues = 0;
   for (const field of ['G01 (v4.6.0)', 'G02 (v2.0.0)', 'G03 (v1.2.0)', 'H01 (v2.0.0)', 'H02 (v3.0.0)', 'Active waivers']) {
     if (!profile.includes(field)) failures.push(`[profile] Missing conformance entry: ${field}`);
   }
-  for (const field of ['Project Profile', 'G01 §5.10', '90%', 'H02 §5.4.2', 'TPL-G01-08', 'proactively pair', '| Rule | Why | Enforced by |', 'npm run check']) {
+  for (const field of ['Project Profile', 'G01 §5.10', '90%', 'H02 §5.4.2', 'TPL-G01-08', '| Rule | Why | Enforced by |', 'npm run check']) {
     if (!agentsMd.includes(field)) failures.push(`[profile] Missing AGENTS.md field: ${field}`);
+  }
+  // Agent Responses are complete in text; native views stay optional (G01 §5.5.10, docs/adr/0048).
+  const platformBlocks = readDoc('.agents/platform-instructions.md').split('```text').slice(1).map((block) => block.split('```')[0]);
+  if (platformBlocks.length !== 2) failures.push('[responses] Expected two blocks in .agents/platform-instructions.md');
+  const responseSources = [['AGENTS.md', agentsMd], ...platformBlocks.map((block, i) => [`.agents/platform-instructions.md block ${i + 1}`, block])];
+  for (const [name, text] of responseSources) {
+    if (!text.includes('complete mobile-first Markdown')) failures.push(`[responses] ${name} must require complete mobile-first Markdown`);
+    const retired = text.match(/standards_agent_response|single delivery|reply screen|proactively pair/i);
+    if (retired) failures.push(`[responses] ${name} restores a retired screen rule: "${retired[0]}"`);
   }
   if (agentsMd.toLowerCase().includes('cap the window well below')) {
     failures.push('[profile] AGENTS.md must not prescribe a sub-ceiling context cap (G01 §5.10.2)');

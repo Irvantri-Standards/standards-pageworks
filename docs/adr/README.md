@@ -50,6 +50,7 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0042](0042-adopt-g03-v120-platform-neutral-execution.md) | Adopt G03 v1.2.0 platform-neutral execution and opaque evidence handoff | Accepted |
 | [0043](0043-adopt-g01-v440-proactive-interactive-ui.md) | Adopt G01 v4.4.0 proactive native interactive UI in chat responses | Accepted, amended by 0044, 0045 and 0047 |
 | [0044](0044-adopt-g01-v460-h02-v300-owner-approval.md) | Adopt G01 v4.6.0 and H02 v3.0.0: Owner approval by Risk Class | Accepted |
-| [0045](0045-adopt-single-delivery.md) | Adopt single delivery of Agent Responses (`G01 §5.5.10`) | Accepted |
+| [0045](0045-adopt-single-delivery.md) | Adopt single delivery of Agent Responses (`G01 §5.5.10`) | Superseded by 0048 |
 | [0046](0046-end-drive-evidence-trial.md) | End the Google Drive evidence trial | Accepted |
-| [0047](0047-reply-screen-every-reply.md) | Show the reply screen with every reply to the Owner | Accepted |
+| [0047](0047-reply-screen-every-reply.md) | Show the reply screen with every reply to the Owner | Superseded by 0048 |
+| [0048](0048-adopt-g01-v800-mobile-first-responses.md) | Adopt G01 v8.0.0 §5.5.10: complete mobile-first Agent Responses | Accepted |

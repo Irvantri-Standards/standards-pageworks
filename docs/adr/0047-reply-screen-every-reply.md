@@ -1,6 +1,6 @@
 # 0047. Show the reply screen with every reply to the Owner
 
-- **Status:** Accepted
+- **Status:** Superseded by 0048
 - **Date:** 2026-12-24
 - **Effective date:** When the PR introducing this record is squash-merged into `main` by the Repository Owner, or on the Owner's authorization under [0020](0020-agents-merge-on-authorization.md) as amended by 0044.
 - **Amends:** [0043](0043-adopt-g01-v440-proactive-interactive-ui.md), which pairs a visual or interactive view only when helpful. It also replaces the later `AGENTS.md` wording that left short answers without the `standards-mcp` screen.
