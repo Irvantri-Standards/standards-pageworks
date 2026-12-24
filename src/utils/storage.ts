@@ -141,19 +141,60 @@ function reportStorageWriteError(err: unknown): void {
 }
 
 function markStorageWriteSuccess(): void {
+  // Another key's success must not hide the alert that saving is paused.
+  if (Array.from(unpreservedValues.keys()).some(isSavingPaused)) return;
   if (lastStorageError !== null) {
     lastStorageError = null;
     storageErrorHandler?.(null);
   }
 }
 
-function backupCorruptValue(backupKey: string, raw: string): void {
+// Unreadable values that could not be backed up, by storage key. While the value is
+// still in place, saves to that key are refused so the only copy is not overwritten.
+const unpreservedValues = new Map<string, string>();
+
+function isSavingPaused(key: string): boolean {
+  const raw = unpreservedValues.get(key);
+  return raw !== undefined && localStorage.getItem(key) === raw;
+}
+
+function reportSavingPaused(label: string): void {
+  reportStorageAlert(
+    `${label} could not be parsed and could not be backed up. Saving is paused so it is not overwritten. Export open work as JSON before closing this tab.`
+  );
+}
+
+/** Keeps an unreadable value under a backup key and returns that key, or null if it could not. */
+function preserveCorruptValue(key: string, backupKey: string, raw: string): string | null {
+  let slot = backupKey;
   try {
-    localStorage.setItem(backupKey, raw);
+    // Never replace an earlier, different backup.
+    for (let n = 2; ![null, raw].includes(localStorage.getItem(slot)); n++) {
+      slot = `${backupKey}-${n}`;
+    }
+    try {
+      localStorage.setItem(slot, raw);
+    } catch {
+      // No room for a second copy: move the value instead.
+      localStorage.removeItem(key);
+      localStorage.setItem(slot, raw);
+    }
+    unpreservedValues.delete(key);
+    return slot;
   } catch {
-    // best-effort backup only
+    try {
+      if (localStorage.getItem(key) !== raw) localStorage.setItem(key, raw);
+    } catch {
+      // storage is unavailable; the alert below tells the user to export
+    }
+    unpreservedValues.set(key, raw);
+    return null;
   }
 }
+
+const LIBRARY_LABEL = 'Saved workspace data';
+const DRAFT_LABEL = 'Saved active folio data';
+const ASSETS_LABEL = 'Saved workspace figures data';
 
 export function loadWorkspaceLibrary(): WorkspaceItem[] {
   const nowIso = new Date().toISOString();
@@ -188,10 +229,14 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
         });
       });
     } catch {
-      backupCorruptValue(CORRUPT_LIBRARY_BACKUP_KEY, rawLib);
-      reportStorageAlert(
-        `Saved workspace data could not be parsed and was preserved under "${CORRUPT_LIBRARY_BACKUP_KEY}". Export or inspect localStorage before overwriting.`
-      );
+      const slot = preserveCorruptValue(LIBRARY_KEY, CORRUPT_LIBRARY_BACKUP_KEY, rawLib);
+      if (slot) {
+        reportStorageAlert(
+          `${LIBRARY_LABEL} could not be parsed and was preserved under "${slot}". Export or inspect localStorage before overwriting.`
+        );
+      } else {
+        reportSavingPaused(LIBRARY_LABEL);
+      }
     }
   }
 
@@ -244,10 +289,14 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
         });
       }
     } catch {
-      backupCorruptValue(CORRUPT_DRAFT_BACKUP_KEY, rawDraft);
-      reportStorageAlert(
-        `Saved active folio data could not be parsed and was preserved under "${CORRUPT_DRAFT_BACKUP_KEY}".`
-      );
+      const slot = preserveCorruptValue(DRAFT_KEY, CORRUPT_DRAFT_BACKUP_KEY, rawDraft);
+      if (slot) {
+        reportStorageAlert(
+          `${DRAFT_LABEL} could not be parsed and was preserved under "${slot}".`
+        );
+      } else {
+        reportSavingPaused(DRAFT_LABEL);
+      }
     }
   }
 
@@ -257,6 +306,10 @@ export function loadWorkspaceLibrary(): WorkspaceItem[] {
 export function saveWorkspaceLibrary(items: WorkspaceItem[]): void {
   try {
     if (typeof localStorage === 'undefined') return;
+    if (isSavingPaused(LIBRARY_KEY)) {
+      reportSavingPaused(LIBRARY_LABEL);
+      return;
+    }
     localStorage.setItem(LIBRARY_KEY, JSON.stringify(items));
     const rawDraft = localStorage.getItem(DRAFT_KEY);
     if (rawDraft) {
@@ -266,8 +319,11 @@ export function saveWorkspaceLibrary(items: WorkspaceItem[]): void {
           localStorage.removeItem(DRAFT_KEY);
         }
       } catch {
-        backupCorruptValue(CORRUPT_DRAFT_BACKUP_KEY, rawDraft);
-        localStorage.removeItem(DRAFT_KEY);
+        if (preserveCorruptValue(DRAFT_KEY, CORRUPT_DRAFT_BACKUP_KEY, rawDraft)) {
+          localStorage.removeItem(DRAFT_KEY);
+        } else {
+          reportSavingPaused(DRAFT_LABEL);
+        }
       }
     }
     markStorageWriteSuccess();
@@ -290,7 +346,11 @@ export function saveActiveFormalDraft(
   };
   try {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+      if (isSavingPaused(DRAFT_KEY)) {
+        reportSavingPaused(DRAFT_LABEL);
+      } else {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+      }
     }
   } catch (err) {
     reportStorageWriteError(err);
@@ -387,10 +447,14 @@ export function loadWorkspaceAssets(): FigureAssetMap {
     const parsed = JSON.parse(raw);
     return sanitizeFigureAssetMap(parsed) || {};
   } catch {
-    backupCorruptValue(CORRUPT_ASSETS_BACKUP_KEY, raw);
-    reportStorageAlert(
-      `Saved workspace figures data could not be parsed and was preserved under "${CORRUPT_ASSETS_BACKUP_KEY}".`
-    );
+    const slot = preserveCorruptValue(WORKSPACE_ASSETS_KEY, CORRUPT_ASSETS_BACKUP_KEY, raw);
+    if (slot) {
+      reportStorageAlert(
+        `${ASSETS_LABEL} could not be parsed and was preserved under "${slot}".`
+      );
+    } else {
+      reportSavingPaused(ASSETS_LABEL);
+    }
     return {};
   }
 }
@@ -398,6 +462,10 @@ export function loadWorkspaceAssets(): FigureAssetMap {
 export function saveWorkspaceAssets(assets: FigureAssetMap): void {
   try {
     if (typeof localStorage === 'undefined') return;
+    if (isSavingPaused(WORKSPACE_ASSETS_KEY)) {
+      reportSavingPaused(ASSETS_LABEL);
+      return;
+    }
     const clean = sanitizeFigureAssetMap(assets) || {};
     if (Object.keys(clean).length === 0) {
       localStorage.removeItem(WORKSPACE_ASSETS_KEY);
