@@ -2,13 +2,13 @@
 name: inspection-report
 description: >-
   Conduct, update, and close Standards Pageworks periodic or event-driven
-  inspections under G03 (v1.2.0) and TPL-G03-01 (G03 v1.2), keeping AGENTS.md
+  inspections under G03 (v1.3.0) and TPL-G03-01 (G03 v1.3), keeping AGENTS.md
   cadence, platform-neutral batch attribution, opaque restricted-evidence
   handles, the 10-class UI defect taxonomy, Protected-Area Authorization, and
   T1-T6 automation checks aligned.
 ---
 
-# Standards Pageworks Inspection Report (`G03 v1.2.0`)
+# Standards Pageworks Inspection Report (`G03 v1.3.0`)
 
 Use this workflow when running a periodic (`annually`) or event-driven product inspection, updating an existing report's Closure Log (`§9`), or recording remediation progress in `docs/audits/`.
 
@@ -23,7 +23,7 @@ Confirm the activity before authoring:
 
 ## 2. Report Structure, Roles, Attribution & Evidence (`G03 §5.3`, `§5.6`–`§5.8`)
 
-1. **Template & naming:** Use `TPL-G03-01` (`G03 (v1.2)`, backward-compatible with `v1.0` reports) from `standards-design` (`YAML` frontmatter + fixed Sections `1`–`10`). Carry `activity: Inspection` in frontmatter and Section 1 metadata, not in directory names (`G03 §5.8.3`).
+1. **Template & naming:** Use `TPL-G03-01` (`G03 (v1.3)`, backward-compatible with `v1.0` reports) from `standards-design` (`YAML` frontmatter + fixed Sections `1`–`10`). Pageworks has not adopted the optional Plan and Ledger method (`G03 §5.12`, `ADR 0049`); omit its template fields and `G03-C14`. Carry `activity: Inspection` in frontmatter and Section 1 metadata, not in directory names (`G03 §5.8.3`).
 2. **Roles & platform-neutral execution (`G03 §5.7`, `ADR 0042`):** Name `Inspector`, `Inspection Reviewer`, and `Approver` (always the Repository Owner). An agent may act as `Inspector`, `Inspection Reviewer` (if independent), or `Author`, never `Approver`. Authorized runs SHOULD define eligibility by required operations (`G01 §5.2.1`–`§5.2.3`) and pinned preconditions rather than locking to one platform unless restricted by the Approver (`§5.7.7`); per-batch preflights verify technical readiness only (`G01 §5.2.21`). Self-re-review (`§5.7.6`) is the default; automated execution (`scripts/inspection-exec/run.mjs`) emits unaccepted raw manifests (`accepted: false`, `dispositions: null`).
 3. **Per-batch attribution (`G03 §5.3.5`, `G03-C13`):** For multi-platform or delegated `CI` batches, disclose in each batch record and Section 2 (`Method`): canonical platform name (`G01 §5.2.5`), execution mode (`EXEC:local` or `EXEC:delegated` with CI run ID, attempt, and exact subject commit SHA), verified runtime/tool/browser versions, and OS/architecture/browser-channel deltas from the frozen baseline.
 4. **Opaque off-repository / restricted evidence (`G03 §5.6.5`, `G01 §5.5.11`):** Reference evidence stored outside tracked public files solely through an opaque handle carrying raw-byte `SHA-256` digest, byte length, media type, classification (`public-sanitized` or `restricted`), and plain-language access requirement. Never place private storage folder/object IDs, personal emails, bearer/presigned URLs, or credentials in tracked public files, reports, or public CI logs (`H02 §5.3.2`). Public CI workflows MUST fail closed on `restricted` executors; transfer `restricted` bytes only through Owner-mediated handoff or an explicitly authorized private-store workflow.

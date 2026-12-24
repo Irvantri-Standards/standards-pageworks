@@ -1,6 +1,6 @@
 # 0048. Adopt G01 v8.0.0 §5.5.10: complete mobile-first Agent Responses
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by 0049
 - **Date:** 2026-12-24
 - **Effective date:** When the PR introducing this record is squash-merged into `main` by the Repository Owner, or on the Owner's authorization under [0020](0020-agents-merge-on-authorization.md) as amended by 0044.
 - **Supersedes:** [0045](0045-adopt-single-delivery.md) (single delivery) and [0047](0047-reply-screen-every-reply.md) (a screen with every reply).
