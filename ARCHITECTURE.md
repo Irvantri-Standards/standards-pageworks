@@ -105,4 +105,4 @@ Repository-backed **Inspections** follow `G03 (v1.2.0)` ([ADR 0042](docs/adr/004
   8. `Dead Code & Drift`
   9. `Performance & Build`
   10. `Security & Supply Chain`
-- **Cadence & automation:** Declared as `annually` in [`AGENTS.md`](AGENTS.md) and mirrored in `standards-design/tools/product-inspections.json`; deterministic inspection checks (`T1`–`T6`) run in PR-blocking CI (`scripts/check-static.mjs`, `scripts/e2e/verify-pageworks.mjs`, and shrinking ratchets in `scripts/baselines/`).
+- **Cadence & automation:** Declared as `annually` in [`AGENTS.md`](AGENTS.md) and mirrored in `standards-design/08_Tools/product-inspections.json`; deterministic inspection checks (`T1`–`T6`) run in PR-blocking CI (`scripts/check-static.mjs`, `scripts/e2e/verify-pageworks.mjs`, and shrinking ratchets in `scripts/baselines/`).

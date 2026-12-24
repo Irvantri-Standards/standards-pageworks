@@ -110,7 +110,7 @@ Canonical names: `Product` or `Product (Surface)` only (`G01 §5.2.5`); no model
 | Field | Value |
 | --- | --- |
 | Standards and versions conformed to | `G01 (v4.6.0)`, `G02 (v2.0.0)`, `G03 (v1.2.0)`, `H01 (v2.0.0)`, `H02 (v3.0.0)` |
-| Inspection cadence | `annually` (registered in `standards-design/tools/product-inspections.json`; baseline [`docs/audits/2026-12-07-ui-ux-inspection-report.md`](docs/audits/2026-12-07-ui-ux-inspection-report.md)) |
+| Inspection cadence | `annually` (registered in `standards-design/08_Tools/product-inspections.json`; baseline [`docs/audits/2026-12-07-ui-ux-inspection-report.md`](docs/audits/2026-12-07-ui-ux-inspection-report.md)) |
 | Deployed-app clauses marked `N/A` | `none` |
 | Active waivers | `none` |
 
