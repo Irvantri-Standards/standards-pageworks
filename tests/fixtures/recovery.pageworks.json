@@ -1,0 +1,90 @@
+{
+  "items": [
+    {
+      "id": "recovery-370",
+      "code": "IS-STD-001",
+      "title": "Recovery reference",
+      "mode": "Formal Document",
+      "status": "Approved",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z",
+      "draft": {
+        "docId": "recovery-370",
+        "createdAt": "2026-12-01T00:00:00.000Z",
+        "updatedAt": "2026-12-01T00:00:00.000Z",
+        "activeId": "cover",
+        "cover": {
+          "cov-title": "Recovery reference",
+          "cov-subtitle": "Disposable test document for offline recovery",
+          "cov-id": "IS-STD-001",
+          "cov-version": "v1.0.0",
+          "cov-status": "Approved",
+          "cov-category": "Standard",
+          "cov-date": "2026-11-30",
+          "cov-next-review": "2027-11-30",
+          "cov-owner": "Fixture Reviewer",
+          "cov-approver": "Fixture Reviewer",
+          "cov-classification": "Internal",
+          "cov-waiver": false
+        },
+        "sections": [
+          {
+            "id": "cover",
+            "group": "front",
+            "label": "Cover",
+            "type": "form",
+            "body": ""
+          },
+          {
+            "id": "ch1",
+            "group": "chapters",
+            "num": "1",
+            "label": "Scope and Purpose",
+            "type": "prose",
+            "body": "**1.1.1** The diagram identifies the saved version.\n\n![Recovery diagram](asset:recovery.svg)\nFigure: Recovery diagram"
+          },
+          {
+            "id": "history",
+            "group": "back",
+            "label": "Revision History",
+            "type": "revisions",
+            "body": ""
+          },
+          {
+            "id": "backpage",
+            "group": "back",
+            "label": "Back Page",
+            "type": "backpage",
+            "body": ""
+          }
+        ],
+        "distributionRows": [],
+        "revisionRows": [
+          {
+            "version": "v1.0.0",
+            "date": "2026-11-30",
+            "type": "Major",
+            "summary": "Approved recovery reference",
+            "approver": "Fixture Reviewer"
+          }
+        ],
+        "distIncludePdf": false,
+        "revIncludePdf": true,
+        "contentsSettings": {
+          "includeToc": false,
+          "tocDepth": "Chapters & H2 sections (E05 default)",
+          "includeTof": false,
+          "includeLot": false
+        },
+        "backpageSettings": {
+          "includeInPdf": true,
+          "notice": "END370 Verify the saved copy before distribution.",
+          "includeColophon": true
+        }
+      }
+    }
+  ],
+  "workspaceAssets": {
+    "recovery.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgNDAwIDEwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiMwNzRDOTYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSI1MCIgcj0iMzIiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4="
+  }
+}
