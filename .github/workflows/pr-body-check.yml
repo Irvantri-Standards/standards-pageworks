@@ -8,6 +8,8 @@ name: PR body check
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
+  # H01 §5.6.3: workflows that open pull requests with the built-in token start this check themselves.
+  workflow_dispatch:
 
 # Read-only: this check writes nothing.
 permissions:
@@ -17,6 +19,9 @@ jobs:
   pr-body-check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read # find the pull request of a dispatched branch
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -27,5 +32,17 @@ jobs:
       - name: Test the check
         run: node --test scripts/pr-body-check.test.mjs
 
+      # A dispatched run carries no pull request, and the script passes without one. Fail unless the
+      # branch has exactly one open pull request into main at this commit.
+      - name: Find the pull request of a dispatched branch
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" > "$RUNNER_TEMP/pulls.json"
+          jq -e --arg sha "$GITHUB_SHA" 'map(select(.head.sha == $sha)) | if length == 1 then {pull_request: .[0]} else error("no single open pull request into main at this commit") end' "$RUNNER_TEMP/pulls.json" > "$RUNNER_TEMP/event.json"
+
       - name: Check the PR body (G01 §5.5.10)
-        run: node scripts/pr-body-check.mjs
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then export GITHUB_EVENT_PATH="$RUNNER_TEMP/event.json"; fi
+          node scripts/pr-body-check.mjs

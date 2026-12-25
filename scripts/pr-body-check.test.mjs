@@ -178,3 +178,17 @@ test('AGENTS.md registers the surfaces, marks the combined name historical and s
   assert.ok(agents.includes(COMBINED_RETIRED_FROM));
   assert.ok(agents.includes('2026-12-11'));
 });
+
+test('a dispatched run checks the real pull request, and every workflow that opens one starts it (H01 §5.6.3)', () => {
+  const read = (f) => readFileSync(join(ROOT, '.github/workflows', f), 'utf8');
+  const wf = read('pr-body-check.yml');
+  assert.ok(wf.includes('\n  workflow_dispatch:\n'));
+  // Without a pull request the script passes, so a dispatched run must supply one or fail.
+  assert.ok(wf.includes("if: github.event_name == 'workflow_dispatch'"));
+  assert.ok(wf.includes('jq -e --arg sha "$GITHUB_SHA"') && wf.includes('.head.sha == $sha') && wf.includes('else error('));
+  assert.ok(wf.includes('export GITHUB_EVENT_PATH="$RUNNER_TEMP/event.json"'));
+  assert.ok(!/^\s+[a-z-]+: write/m.test(wf));
+  for (const f of ['token-drift.yml', 'dependency-upgrade.yml']) {
+    for (const check of ['ci.yml', 'e2e.yml', 'pr-body-check.yml']) assert.ok(read(f).includes(`gh workflow run ${check} --ref`), `${f} starts ${check}`);
+  }
+});
