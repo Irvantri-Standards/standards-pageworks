@@ -41,7 +41,7 @@ concurrency:
 jobs:
   token-drift:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -72,7 +72,7 @@ jobs:
 
   token-sync:
     if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     # One sync at a time: a second run waits instead of racing the sync branch.
     permissions:

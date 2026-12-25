@@ -31,7 +31,7 @@ permissions:
 
 jobs:
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -86,6 +86,10 @@ jobs:
         run: |
           set -o pipefail
           bash scripts/capture-log.sh E2E_LOG node scripts/e2e/verify-pageworks.mjs
+
+      - name: Verify a relocated checkout, with and without Playwright (H01 §5.10.6)
+        if: steps.changes.outputs.run == 'true'
+        run: node --test scripts/e2e/portability.test.mjs
 
       - name: Publish E2E summary
         if: always()

@@ -27,7 +27,7 @@ concurrency:
 jobs:
   authorize:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       subject_sha: ${{ steps.read.outputs.subject_sha }}
@@ -50,7 +50,7 @@ jobs:
 
   execute:
     needs: authorize
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       REQUEST: ${{ inputs.request }}

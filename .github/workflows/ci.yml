@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -59,6 +59,12 @@ jobs:
         run: |
           set -o pipefail
           bash scripts/capture-log.sh STATIC_LOG npm run check:static -- --check-dist
+
+      - name: Verify a relocated checkout and missing tools (H01 §5.10.6)
+        run: |
+          python3 -c 'import sys; assert sys.version_info[:2] == (3, 12), sys.version'
+          node --test scripts/portability.test.mjs
+          python3 -m unittest discover -s scripts/pilot1-freeze-adapter
 
       - name: Publish CI summary
         if: always()
