@@ -49,15 +49,16 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0041](0041-pilot1-antigravity-execution-and-decisions.md) | Pilot 1 Antigravity execution appointment and remaining-batch decisions | Accepted |
 | [0042](0042-adopt-g03-v120-platform-neutral-execution.md) | Adopt G03 v1.2.0 platform-neutral execution and opaque evidence handoff | Accepted, amended by 0049 |
 | [0043](0043-adopt-g01-v440-proactive-interactive-ui.md) | Adopt G01 v4.4.0 proactive native interactive UI in chat responses | Accepted, amended by 0044, 0045 and 0047 |
-| [0044](0044-adopt-g01-v460-h02-v300-owner-approval.md) | Adopt G01 v4.6.0 and H02 v3.0.0: Owner approval by Risk Class | Accepted, amended by 0049 |
+| [0044](0044-adopt-g01-v460-h02-v300-owner-approval.md) | Adopt G01 v4.6.0 and H02 v3.0.0: Owner approval by Risk Class | Accepted, amended by 0049 and 0056 |
 | [0045](0045-adopt-single-delivery.md) | Adopt single delivery of Agent Responses (`G01 §5.5.10`) | Superseded by 0048 |
 | [0046](0046-end-drive-evidence-trial.md) | End the Google Drive evidence trial | Accepted |
 | [0047](0047-reply-screen-every-reply.md) | Show the reply screen with every reply to the Owner | Superseded by 0048 |
 | [0048](0048-adopt-g01-v800-mobile-first-responses.md) | Adopt G01 v8.0.0 §5.5.10: complete mobile-first Agent Responses | Accepted, amended by 0049 |
-| [0049](0049-target-current-standards-editions.md) | Target G01 v8.0.0, G02 v2.0.1, G03 v1.3.0, H01 v3.0.0 and H02 v3.1.0 | Accepted |
+| [0049](0049-target-current-standards-editions.md) | Target G01 v8.0.0, G02 v2.0.1, G03 v1.3.0, H01 v3.0.0 and H02 v3.1.0 | Accepted, amended by 0056 |
 | [0050](0050-close-report-only-neutrality-gaps.md) | Close the report-only neutrality gaps | Accepted, amended by 0055 |
 | [0051](0051-adopt-chrome-devtools-cli.md) | Adopt the Chrome DevTools command-line tool as an optional debugging aid | Accepted |
 | [0052](0052-recover-from-missing-release-files.md) | Recover when a release leaves an app file missing | Accepted |
 | [0053](0053-shared-report-only-neutrality-check.md) | Call the shared report-only neutrality check | Superseded by 0054 |
 | [0054](0054-enforcing-neutrality-scan.md) | Run the shared neutrality scan in enforcing mode | Accepted |
 | [0055](0055-neutrality-operations-and-coverage.md) | List every operation in the neutrality profile and record enforcing coverage | Accepted |
+| [0056](0056-adopt-h02-v410.md) | Adopt H02 v4.1.0: R2 approval with an eligible proactive warning | Accepted |
