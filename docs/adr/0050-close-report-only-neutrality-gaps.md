@@ -1,6 +1,6 @@
 # 0050. Close the report-only neutrality gaps
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [0055](0055-neutrality-operations-and-coverage.md)
 - **Date:** 2026-12-24
 - **Effective date:** When the PR introducing this record is squash-merged into `main`.
 - **Upstream:** `G01 v8.0.0 §5.12`, `H01 v3.0.0 §5.10` and `REC-A04-095`, at Standards Design commit `3b139602bc7803a298740833e1b254ba05e54a0f`.

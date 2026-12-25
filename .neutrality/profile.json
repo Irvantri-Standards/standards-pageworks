@@ -12,6 +12,27 @@
       "runtime": "node22",
       "host": "none",
       "runner": "github-hosted"
+    },
+    {
+      "id": "ubuntu-node22-python312",
+      "os": "ubuntu-24.04",
+      "runtime": "node22-python3.12-bun1.4.5",
+      "host": "none",
+      "runner": "github-hosted"
+    },
+    {
+      "id": "ubuntu-chromium",
+      "os": "ubuntu-24.04",
+      "runtime": "node22-chromium",
+      "host": "none",
+      "runner": "github-hosted"
+    },
+    {
+      "id": "cloudflare-workers",
+      "os": "workerd",
+      "runtime": "workerd",
+      "host": "cloudflare",
+      "runner": "workers-builds"
     }
   ],
   "operations": [
@@ -21,6 +42,34 @@
       "capability": "repository-read",
       "optional": false,
       "acceptance": "Every tracked path is scanned or excluded with a reason."
+    },
+    {
+      "id": "repository-check",
+      "environment": "ubuntu-node22-python312",
+      "capability": "node-bun-python-and-git",
+      "optional": false,
+      "acceptance": "Types, unit tests, build and static checks pass, also from a relocated checkout. Without Git a build needs its commit from the host. An unknown commit is refused."
+    },
+    {
+      "id": "browser-check",
+      "environment": "ubuntu-chromium",
+      "capability": "browser",
+      "optional": true,
+      "acceptance": "The built app passes in Chromium when browser files change. Without Playwright the check stops and reports no pass."
+    },
+    {
+      "id": "repository-jobs",
+      "environment": "ubuntu-node22-python312",
+      "capability": "github-actions",
+      "optional": false,
+      "acceptance": "Pull request text, file size, scheduled, manual and live smoke jobs run on GitHub. Without GitHub they are unsupported and stop."
+    },
+    {
+      "id": "deploy",
+      "environment": "cloudflare-workers",
+      "capability": "cloudflare-workers",
+      "optional": false,
+      "acceptance": "Production serves the commit of main and passes the live smoke test. Without Cloudflare the operation is unsupported and stops."
     }
   ],
   "paths": [
@@ -104,9 +153,9 @@
     },
     {
       "pattern": ".github/workflows/",
-      "operation": "verify",
+      "operation": "repository-jobs",
       "kind": "ci",
-      "decision": "D1"
+      "decision": "D4"
     },
     {
       "pattern": "docs/audits/",
@@ -134,15 +183,15 @@
     },
     {
       "pattern": "scripts/inspection/tests/",
-      "operation": "verify",
+      "operation": "repository-check",
       "kind": "test",
-      "decision": "D1"
+      "decision": "D3"
     },
     {
       "pattern": "tests/",
-      "operation": "verify",
+      "operation": "repository-check",
       "kind": "test",
-      "decision": "D1"
+      "decision": "D3"
     },
     {
       "pattern": "docs/audits/framework/pilot1-freeze-package/tools/",
@@ -152,9 +201,39 @@
     },
     {
       "pattern": "scripts/",
-      "operation": "verify",
+      "operation": "repository-check",
       "kind": "code",
-      "decision": "D2"
+      "decision": "D3"
+    },
+    {
+      "pattern": "package.json",
+      "operation": "repository-check",
+      "kind": "code",
+      "decision": "D3"
+    },
+    {
+      "pattern": "bun.lock",
+      "operation": "repository-check",
+      "kind": "code",
+      "decision": "D3"
+    },
+    {
+      "pattern": "vite.config.ts",
+      "operation": "repository-check",
+      "kind": "code",
+      "decision": "D3"
+    },
+    {
+      "pattern": "scripts/e2e/",
+      "operation": "browser-check",
+      "kind": "code",
+      "decision": "D5"
+    },
+    {
+      "pattern": "wrangler.jsonc",
+      "operation": "deploy",
+      "kind": "code",
+      "decision": "D6"
     }
   ],
   "decisions": [
@@ -170,10 +249,46 @@
     {
       "id": "D2",
       "operation": "verify",
-      "boundary": "Child processes started by repository scripts",
+      "boundary": "Child processes started by docs/audits/framework/pilot1-freeze-package/tools/",
       "rationale": "The scripts start Git, Node or a declared project tool through the standard process modules of Node and Python. No host service or fixed machine path is used.",
       "alternative": "Declare an adapter with contract tests.",
       "authority": "ADR-0050",
+      "disposition": "isolated"
+    },
+    {
+      "id": "D3",
+      "operation": "repository-check",
+      "boundary": "Child processes started by scripts/",
+      "rationale": "The scripts start Git, Node or a declared project tool through the standard process modules of Node and Python. No host service or fixed machine path is used.",
+      "alternative": "Declare an adapter with contract tests.",
+      "authority": "ADR-0050",
+      "disposition": "isolated"
+    },
+    {
+      "id": "D4",
+      "operation": "repository-jobs",
+      "boundary": ".github/workflows/",
+      "rationale": "GitHub is the required host of the repository and runs these workflows.",
+      "alternative": "None accepted. Without GitHub the operation is unsupported and stops or hands off.",
+      "authority": "REC-A04-094",
+      "disposition": "isolated"
+    },
+    {
+      "id": "D5",
+      "operation": "browser-check",
+      "boundary": "scripts/e2e/",
+      "rationale": "Rendering, printing and accessibility need a real browser.",
+      "alternative": "Checking the source text only was rejected, because it cannot measure the rendered app.",
+      "authority": "ADR-0055",
+      "disposition": "intrinsic"
+    },
+    {
+      "id": "D6",
+      "operation": "deploy",
+      "boundary": "wrangler.jsonc",
+      "rationale": "Cloudflare Workers is the required host of the deployed app.",
+      "alternative": "None accepted. Deployment to another host is unsupported.",
+      "authority": "REC-A04-094",
       "disposition": "isolated"
     }
   ],
