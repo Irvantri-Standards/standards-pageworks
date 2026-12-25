@@ -2,27 +2,27 @@
 name: sync-standards-tokens
 description: >-
   Safely update Standards Pageworks design tokens and themes from the single
-  authoritative source haryirfantri/irvantri-standards (REC-A04-031), preserving
+  authoritative source Irvantri-Standards/standards-design (REC-A04-031), preserving
   Light, Irvantri, and Dark WCAG 2.2 AA contrast parity.
 ---
 
 # Sync Standards Design Tokens (`REC-A04-031`)
 
-`haryirfantri/irvantri-standards` (**Standards Design**) is the single authoritative source of truth for colors, themes, typography, spacing, elevation, and tokens (`B02`, `B03`, `B04`, `D01`, `AST-D01-01`/`02`).
+`Irvantri-Standards/standards-design` (**Standards Design**) is the single authoritative source of truth for colors, themes, typography, spacing, elevation, and tokens (`B02`, `B03`, `B04`, `D01`, `AST-D01-01`/`02`).
 
 ## 1. Upstream First (Never Hand-Edit `irvantri-tokens.css`)
 
-- If a token value needs to change or a new token is needed, author it in `haryirfantri/irvantri-standards` first:
-  1. Update `Standards Design/02_Assets/AST-D01-01_Design-Tokens.json` (and governing standard docs if required).
-  2. Rebuild via `python3 tools/build_tokens_css.py` and pass `make check` via PR to `main`.
-  3. Complete Google Drive publish from `main` per `irvantri-standards/AGENTS.md §4`.
+- If a token value needs to change or a new token is needed, author it in `Irvantri-Standards/standards-design` first:
+  1. Update `02_Assets/AST-D01-01_Design-Tokens.json` (and governing standard docs if required).
+  2. Rebuild with `python3 08_Tools/build_tokens_css.py` and pass `make check`, or follow its `update-design-tokens` skill.
+  3. Merge its pull request to `main` under its `AGENTS.md`. The merged commit is the source for this repository.
 - **Never** edit `src/styles/irvantri-tokens.css` manually in `standards-pageworks`.
 
 ## 2. Sync Vendored Tokens into `standards-pageworks`
 
 From the `standards-pageworks` root on a feature branch:
 ```bash
-# Uses sibling ../irvantri-standards by default (or set IRVANTRI_STANDARDS_DIR / --source)
+# Uses the sibling ../standards-design by default (or set STANDARDS_DESIGN_DIR / --source)
 npm run sync:tokens
 npm run sync:tokens -- --check
 ```

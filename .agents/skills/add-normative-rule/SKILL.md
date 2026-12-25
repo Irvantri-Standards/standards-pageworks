@@ -13,7 +13,7 @@ Use this workflow when implementing a controlled Standards Design capability (e.
 
 ## 1. Confirm Normative Spec First
 
-- Verify the exact clause requirements in `haryirfantri/irvantri-standards` (`Standards Design/01_Standards/`) and `PRD.md` / `ROADMAP.md`.
+- Verify the exact clause requirements in `Irvantri-Standards/standards-design` (`01_Standards/`) and `PRD.md` / `ROADMAP.md`.
 - Never invent visual tokens or alternate standards; reference the governing standard code and clause (e.g., `E05 §5.6.4`, `B05 §5.2.1`) in preflight messages and code comments.
 
 ## 2. Design Pure Logic in `src/utils/` (TDD)
@@ -33,7 +33,7 @@ Keep parsing, sanitization, validation, and auto-fix transformations completely 
    - Clear severity (`error` blocks Digital/Press export; `warning` informs)
    - Exact governing clause citation
    - Optional deterministic inline quick-fix handler where safe
-2. Ensure **live preview** (`A4MarkdownRenderer.tsx` / `A4SheetContent.tsx` or `SlideSheetBody.tsx`) and **scoped print output** (`ExportDialog.tsx` / `PresentationExportDialog.tsx` inside `#print-export-root`) render identically.
+2. Ensure **live preview** (`A4MarkdownRenderer.tsx` / `A4SheetContent.tsx` or `SlideSheetBody.tsx`) and **scoped print output** (`DocumentExportPanel.tsx` / `PresentationExportPanel.tsx`, inside `#print-export-root`) render identically.
 3. Preserve all UI chrome rules: Heroicons v2.0 via `src/components/Icons.tsx`, a visible solid focus ring on every focusable element, and no `window.alert`/`confirm`.
 
 ## 4. Update Fixtures, Docs & Verify
