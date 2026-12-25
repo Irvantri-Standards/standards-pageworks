@@ -58,4 +58,5 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0050](0050-close-report-only-neutrality-gaps.md) | Close the report-only neutrality gaps | Accepted |
 | [0051](0051-adopt-chrome-devtools-cli.md) | Adopt the Chrome DevTools command-line tool as an optional debugging aid | Accepted |
 | [0052](0052-recover-from-missing-release-files.md) | Recover when a release leaves an app file missing | Accepted |
-| [0053](0053-shared-report-only-neutrality-check.md) | Call the shared report-only neutrality check | Accepted |
+| [0053](0053-shared-report-only-neutrality-check.md) | Call the shared report-only neutrality check | Superseded by 0054 |
+| [0054](0054-enforcing-neutrality-scan.md) | Run the shared neutrality scan in enforcing mode | Accepted |
