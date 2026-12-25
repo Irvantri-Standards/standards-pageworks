@@ -487,7 +487,7 @@ let docParityIssues = 0;
 
   // Compare adopted versions locally. Updating the baseline requires reviewing the adoption ADR.
   const profile = agentsMd.split('### Conformance')[1] ?? '';
-  for (const field of ['G01 (v8.0.0)', 'G02 (v2.0.1)', 'G03 (v1.3.0)', 'H01 (v3.1.0)', 'H02 (v3.1.0)', 'Active waivers']) {
+  for (const field of ['G01 (v8.0.0)', 'G02 (v2.0.1)', 'G03 (v1.3.0)', 'H01 (v3.1.0)', 'H02 (v4.1.0)', 'Active waivers']) {
     if (!profile.includes(field)) failures.push(`[profile] Missing conformance entry: ${field}`);
   }
   for (const field of ['Project Profile', 'G01 §5.10', '90%', 'H02 §5.4.2', 'TPL-G01-08', '| Rule | Why | Enforced by |', 'npm run check']) {

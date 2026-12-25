@@ -1,6 +1,6 @@
 # 0044. Adopt G01 v4.6.0 and H02 v3.0.0: Owner approval by Risk Class
 
-- **Status:** Accepted, amended by 0049
+- **Status:** Accepted, amended by 0049 and 0056
 - **Date:** 2026-12-22
 - **Effective date:** When the PR introducing this record is squash-merged into `main` under the rules in force before it.
 - **Amends:** [0019](0019-adopt-series-g-h-v2.md), `H02` edition; [0020](0020-agents-merge-on-authorization.md), how a merge is authorized; [0043](0043-adopt-g01-v440-proactive-interactive-ui.md), `G01` edition

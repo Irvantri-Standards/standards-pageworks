@@ -1,6 +1,6 @@
 # 0049. Target G01 v8.0.0, G02 v2.0.1, G03 v1.3.0, H01 v3.0.0 and H02 v3.1.0
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [0056](0056-adopt-h02-v410.md)
 - **Date:** 2026-12-24
 - **Effective date:** When the PR introducing this record is squash-merged into `main` by the Repository Owner, or on the Owner's authorization under [0020](0020-agents-merge-on-authorization.md) as amended by 0044.
 - **Amends:** the target editions in [0019](0019-adopt-series-g-h-v2.md) (`G02`, `H01`), [0042](0042-adopt-g03-v120-platform-neutral-execution.md) (`G03`), [0044](0044-adopt-g01-v460-h02-v300-owner-approval.md) (`G01`, `H02`) and [0048](0048-adopt-g01-v800-mobile-first-responses.md) (`G01` held at `v4.6.0`). Their other provisions stand.

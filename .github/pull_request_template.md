@@ -23,7 +23,7 @@ Evidence for each acceptance criterion in the issue.
 - Tokens changed: no / yes — synced with `npm run sync:tokens`, not hand-edited
 - ADR: none / `docs/adr/NNNN-…`
 - Untrusted input (H02; required when a CI workflow or R2 path changes), per push: not read / read — <link to Repository Owner confirmation>
-- Third-party skill, plugin or MCP server added or re-pinned (H02): no / yes — bundled scripts read: <list, or none>
+- Third-party skill, plugin or MCP server added or re-pinned (H02 §5.6.3): no / yes — Pin and digest or commit SHA: <value>; bundled scripts read in full: <list, or none>; scanned, with the reason and patterns: <list, or none>; every match read in context: <yes, or n/a>; findings: <details, or none>; not reviewable: <details, or none>
 - Platform added to the platform table (H02): no / yes — credentials approach still holds: yes / no (ADR NNNN)
 - Restricted action taken by an agent (H02 §5.8): none / <action> — Owner Authorization recorded: <link to the comment>
 
