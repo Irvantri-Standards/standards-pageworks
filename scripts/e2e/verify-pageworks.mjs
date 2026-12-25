@@ -22,6 +22,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PDFDocument } from 'pdf-lib';
+import { verifyFiguresPanel } from './verify-figures.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
@@ -1425,7 +1426,10 @@ async function runE2eChecks() {
   await verifyStaleEditors(browser, page.url());
   await verifyFullStorage(browser, page.url());
 
-  // 3e. A release that leaves a file missing never leaves the app blank (#362)
+  // 3e. The editor's Figures panel keeps its behaviour (#394)
+  await verifyFiguresPanel(browser, page.url());
+
+  // 3f. A release that leaves a file missing never leaves the app blank (#362)
   await verifyReleaseRecovery(browser, page.url());
 
   // 4. Markdown import round-trip (sample-formal-doc.md)
