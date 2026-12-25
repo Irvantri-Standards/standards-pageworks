@@ -1,6 +1,6 @@
 # 0053. Call the shared report-only neutrality check
 
-- **Status:** Accepted
+- **Status:** Superseded by [0054](0054-enforcing-neutrality-scan.md)
 - **Date:** 2026-12-25
 - **Effective date:** When the PR introducing this record is squash-merged into `main`.
 - **Decision:**

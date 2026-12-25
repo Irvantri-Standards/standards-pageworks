@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "repository": "irvantri-standards/standards-pageworks",
   "checkerRevision": "3b139602bc7803a298740833e1b254ba05e54a0f",
-  "policyRevision": "3b139602bc7803a298740833e1b254ba05e54a0f",
+  "policyRevision": "9362ead035202b2456938c28e342dfc23e35f52c",
   "policyVersion": "pilot-v1",
-  "expectedMode": "report-only",
+  "expectedMode": "enforcing",
   "environments": [
     {
       "id": "ubuntu-node22",
