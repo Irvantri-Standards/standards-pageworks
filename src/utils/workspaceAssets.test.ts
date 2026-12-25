@@ -2,7 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FormalDocumentDraft, WorkspaceItem } from '../types/pageworks';
 import { parseImportedFilesDetailed } from './workspaceImport';
-import { createDefaultCover, createDefaultDistributionRows, createDefaultRevisionRows } from './workspaceDefaults';
+import {
+  createDefaultCover,
+  createDefaultDistributionRows,
+  createDefaultRevisionRows,
+  createSamplePresentation,
+} from './workspaceDefaults';
+import {
+  loadWorkspaceAssets,
+  saveWorkspaceAssets,
+  WORKSPACE_ASSETS_KEY,
+} from './storage';
 import {
   bundleReferencedAssetsForDraft,
   deleteWorkspaceAssets,
@@ -293,4 +303,194 @@ test('restored folios keep their own figures (#359)', async () => {
   assert.equal(workspaceAssets['chart.png'], PNG_A, 'the existing figure is unchanged');
   assert.ok(workspaceAssets['unused-one.png'] && workspaceAssets['unused-two.png']);
   assert.ok(items.every((item) => !item.draft!.assets));
+});
+
+test('replaceWorkspaceAsset updates shared refs across activeDraft and saved docs without corrupting unrelated docs or metadata (PW2a)', () => {
+  const doc1Saved = makeDocItem({
+    id: 'doc-1',
+    code: 'SOP-001',
+    title: 'Active Doc',
+    status: 'Approved',
+    body: '![Old](asset:diagram.png)',
+  });
+  const activeDraft: FormalDocumentDraft = {
+    ...doc1Saved.draft!,
+    sections: [
+      doc1Saved.draft!.sections[0],
+      {
+        ...doc1Saved.draft!.sections[1],
+        body: [
+          '![Main](asset:diagram.png "Main View") {#fig-main}',
+          '```markdown',
+          '![Literal](asset:diagram.png)',
+          '```',
+        ].join('\n'),
+      },
+    ],
+  };
+  const doc2 = makeDocItem({
+    id: 'doc-2',
+    code: 'SOP-002',
+    title: 'Shared Consumer',
+    body: '![Ref](asset:diagram.png)\n![Existing SVG](asset:diagram.svg)',
+  });
+  const doc3Unrelated = makeDocItem({
+    id: 'doc-3',
+    code: 'SOP-003',
+    title: 'Unrelated Doc',
+    body: '![Other](asset:other.png)',
+  });
+  const initialAssets = { 'diagram.png': PNG_A, 'diagram.svg': CLEAN_SVG, 'other.png': PNG_B };
+  const items = [doc1Saved, doc2, doc3Unrelated];
+
+  const sameFmt = replaceWorkspaceAsset(items, initialAssets, 'diagram.png', PNG_B, activeDraft);
+  assert.ok(sameFmt);
+  assert.equal(sameFmt.nextId, 'diagram.png');
+  assert.equal(sameFmt.extensionChanged, false);
+  assert.equal(sameFmt.updatedRefs, 0);
+  assert.equal(sameFmt.updatedDocs, 0);
+  assert.equal(sameFmt.items, items);
+  assert.equal(sameFmt.activeDraft, activeDraft);
+  assert.equal(sameFmt.workspaceAssets['diagram.png'], PNG_B);
+  assert.equal(sameFmt.workspaceAssets['diagram.svg'], CLEAN_SVG);
+  assert.equal(sameFmt.workspaceAssets['other.png'], PNG_B);
+
+  const crossFmt = replaceWorkspaceAsset(items, initialAssets, 'diagram.png', CLEAN_SVG, activeDraft);
+  assert.ok(crossFmt);
+  assert.equal(crossFmt.nextId, 'diagram-2.svg');
+  assert.equal(crossFmt.extensionChanged, true);
+  assert.equal(crossFmt.updatedDocs, 2);
+  assert.equal(crossFmt.updatedRefs, 2);
+  assert.equal('diagram.png' in crossFmt.workspaceAssets, false);
+  assert.equal(crossFmt.workspaceAssets['diagram.svg'], CLEAN_SVG);
+  assert.equal(crossFmt.workspaceAssets['diagram-2.svg'], CLEAN_SVG);
+  assert.equal(crossFmt.workspaceAssets['other.png'], PNG_B);
+  assert.equal(crossFmt.activeDraft?.sections[1].body, [
+    '![Main](asset:diagram-2.svg "Main View") {#fig-main}',
+    '```markdown',
+    '![Literal](asset:diagram.png)',
+    '```',
+  ].join('\n'));
+  assert.equal(crossFmt.items[0].draft, crossFmt.activeDraft);
+  assert.equal(crossFmt.items[1].draft?.sections[1].body, '![Ref](asset:diagram-2.svg)\n![Existing SVG](asset:diagram.svg)');
+  assert.equal(crossFmt.items[2], doc3Unrelated);
+  assert.deepEqual(crossFmt.items[0].draft?.cover, activeDraft.cover);
+  assert.equal(crossFmt.items[0].status, 'Approved');
+  assert.deepEqual(crossFmt.items[1].draft?.cover, doc2.draft?.cover);
+});
+
+test('cancelled, invalid, and no-op asset operations leave documents, refs, and payloads byte-identical (PW2a)', () => {
+  const doc1 = makeDocItem({ id: 'doc-1', code: 'SOP-001', title: 'One', body: '![D](asset:diagram.png)' });
+  const doc2 = makeDocItem({ id: 'doc-2', code: 'SOP-002', title: 'Two', body: '![O](asset:other.png)' });
+  const items = [doc1, doc2];
+  const assets = { 'diagram.png': PNG_A, 'other.png': PNG_B };
+  const activeDraft = doc1.draft!;
+  const beforeItems = JSON.stringify(items);
+  const beforeAssets = JSON.stringify(assets);
+  const beforeActive = JSON.stringify(activeDraft);
+
+  assert.equal(renameWorkspaceAsset(items, assets, 'missing.png', 'renamed', activeDraft).ok, false);
+  assert.equal(renameWorkspaceAsset(items, assets, 'diagram.png', '   !!! ', activeDraft).ok, false);
+  assert.equal(renameWorkspaceAsset(items, assets, 'diagram.png', 'other', activeDraft).ok, false);
+  const noopRename = renameWorkspaceAsset(items, assets, 'diagram.png', 'Diagram.PNG', activeDraft);
+  assert.equal(noopRename.ok, true);
+  if (noopRename.ok) {
+    assert.equal(noopRename.newId, 'diagram.png');
+    assert.equal(noopRename.updatedRefs, 0);
+    assert.equal(noopRename.updatedDocs, 0);
+    assert.equal(noopRename.workspaceAssets, assets);
+    assert.equal(noopRename.items, items);
+    assert.equal(noopRename.activeDraft, activeDraft);
+  }
+  assert.equal(replaceWorkspaceAsset(items, assets, 'missing.png', PNG_B, activeDraft), null);
+  assert.equal(replaceWorkspaceAsset(items, assets, 'diagram.png', '   ', activeDraft), null);
+  assert.equal(deleteWorkspaceAssets(assets, []), assets);
+  const noopClean = removeUnusedWorkspaceAssets(items, assets, activeDraft);
+  assert.equal(noopClean.workspaceAssets, assets);
+  assert.deepEqual(noopClean.removedIds, []);
+  assert.equal(JSON.stringify(items), beforeItems);
+  assert.equal(JSON.stringify(assets), beforeAssets);
+  assert.equal(JSON.stringify(activeDraft), beforeActive);
+});
+
+test('removeUnusedWorkspaceAssets prunes only unreferenced assets and respects activeDraft and code fences (PW2a)', () => {
+  const doc1Saved = makeDocItem({ id: 'doc-1', code: 'SOP-001', title: 'One', body: '![Saved](asset:saved-only.png)' });
+  const activeDraft: FormalDocumentDraft = {
+    ...doc1Saved.draft!,
+    sections: [
+      doc1Saved.draft!.sections[0],
+      {
+        ...doc1Saved.draft!.sections[1],
+        body: '![Unsaved](asset:unsaved-active.png)\n```md\n![Code](asset:fence-only.png)\n```',
+      },
+    ],
+  };
+  const doc2 = makeDocItem({ id: 'doc-2', code: 'SOP-002', title: 'Two', body: '![Shared](asset:shared.svg)' });
+  const deck = createSamplePresentation('2026-12-01T00:00:00.000Z');
+  deck.presentation!.slides[0] = { ...deck.presentation!.slides[0], body: '![Slide](asset:slide-ref.svg)' };
+
+  const res = removeUnusedWorkspaceAssets(
+    [doc1Saved, doc2, deck],
+    {
+      'unsaved-active.png': PNG_A,
+      'shared.svg': CLEAN_SVG,
+      'saved-only.png': PNG_B,
+      'fence-only.png': PNG_A,
+      'orphan.png': PNG_B,
+      'slide-ref.svg': CLEAN_SVG,
+    },
+    activeDraft
+  );
+  // Current behavior: scans Formal Document sections only (activeDraft supersedes saved copy);
+  // presentation.slides are not scanned by removeUnusedWorkspaceAssets.
+  assert.deepEqual(res.workspaceAssets, { 'unsaved-active.png': PNG_A, 'shared.svg': CLEAN_SVG });
+  assert.deepEqual(res.removedIds.sort(), ['fence-only.png', 'orphan.png', 'saved-only.png', 'slide-ref.svg']);
+  assert.equal(deck.presentation!.slides[0].body, '![Slide](asset:slide-ref.svg)');
+});
+
+test('workspace asset export/import bundling round-trip preserves IDs, payloads, and WORKSPACE_ASSETS_KEY schema (PW2a)', async () => {
+  assert.equal(WORKSPACE_ASSETS_KEY, 'pageworks-workspace-assets-v1');
+  const doc1 = makeDocItem({ id: 'doc-1', code: 'SOP-001', title: 'One', body: '![A](asset:arch.svg)\n![Miss](asset:missing.png)' });
+  const doc2 = makeDocItem({ id: 'doc-2', code: 'SOP-002', title: 'Two', body: '![B](asset:photo.png)' });
+  const noImgDoc = makeDocItem({ id: 'doc-3', code: 'SOP-003', title: 'Three', body: 'Plain text.' });
+  const originalAssets = { 'arch.svg': CLEAN_SVG, 'photo.png': PNG_A, 'orphan.png': PNG_B };
+
+  assert.deepEqual(bundleReferencedAssetsForDraft(doc1.draft!, originalAssets), { 'arch.svg': CLEAN_SVG });
+  assert.equal(bundleReferencedAssetsForDraft(noImgDoc.draft!, originalAssets), undefined);
+
+  const prevLocalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const store = new Map<string, string>();
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => { store.set(k, String(v)); },
+      removeItem: (k: string) => { store.delete(k); },
+    },
+  });
+  try {
+    saveWorkspaceAssets(originalAssets);
+    assert.deepEqual(JSON.parse(store.get(WORKSPACE_ASSETS_KEY)!), originalAssets);
+    assert.deepEqual(loadWorkspaceAssets(), originalAssets);
+
+    const payload = JSON.stringify({ exportedAt: '2026-12-25T00:00:00.000Z', items: [doc1, doc2, noImgDoc], workspaceAssets: originalAssets });
+    const parsed = await parseImportedFilesDetailed([new File([payload], 'bundle.json')], 0);
+    assert.deepEqual(parsed.errors, []);
+    const top = mergeAssetsIntoWorkspace({}, parsed.workspaceAssets);
+    const migrated = migrateLegacyLibraryAssets(parsed.items, top.workspaceAssets);
+    saveWorkspaceAssets(migrated.workspaceAssets);
+
+    assert.deepEqual(loadWorkspaceAssets(), originalAssets);
+    assert.deepEqual(JSON.parse(store.get(WORKSPACE_ASSETS_KEY)!), originalAssets);
+    assert.ok(migrated.items.every((item) => item.draft?.assets === undefined));
+    assert.equal(migrated.items[0].draft?.sections[1].body, '![A](asset:arch.svg)\n![Miss](asset:missing.png)');
+    assert.equal(migrated.items[1].draft?.sections[1].body, '![B](asset:photo.png)');
+
+    saveWorkspaceAssets({});
+    assert.equal(store.has(WORKSPACE_ASSETS_KEY), false);
+    assert.deepEqual(loadWorkspaceAssets(), {});
+  } finally {
+    if (prevLocalStorage) Object.defineProperty(globalThis, 'localStorage', prevLocalStorage);
+    else delete (globalThis as { localStorage?: unknown }).localStorage;
+  }
 });
