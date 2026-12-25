@@ -167,3 +167,4 @@ jobs:
           fi
           gh workflow run ci.yml --ref "$BRANCH"
           gh workflow run e2e.yml --ref "$BRANCH"
+          gh workflow run pr-body-check.yml --ref "$BRANCH"
