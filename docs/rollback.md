@@ -28,7 +28,11 @@ Always pass the version ID. To match a version to a commit, compare deploy times
 ## 3. Verify the rollback
 
 1. `/build-info.json` now shows the last good `sha`. Cloudflare's network can take a short while to switch over everywhere.
-2. Run the live smoke test against whatever is live:
+2. Run the workflow **Live deployment smoke test** on `main` with **Skip waiting for commit SHA match** selected. It tests whatever is live.
+
+   **On the GitHub website:** Actions → **Live deployment smoke test** → **Run workflow**, select the option, then **Run workflow**.
+
+   **With the `gh` CLI:**
 
    ```bash
    gh workflow run live-smoke.yml -f skip_sha_wait=true
@@ -38,11 +42,17 @@ Always pass the version ID. To match a version to a commit, compare deploy times
 
 ## 4. Make `main` match production again
 
+Open a pull request into `main` that reverts the bad merge commit. Fill in the pull request template, with `Refs #<regression issue>`: `pr-body-check` fails without it.
+
+**On the GitHub website:** open the merged pull request and select **Revert**. Edit the text of the new pull request before you create it.
+
+**With Git and the `gh` CLI:**
+
 ```bash
 git switch -c revert/<issue#>-<short-sha> origin/main
 git revert <bad merge commit sha>
 git push -u origin HEAD
-gh pr create --title "revert: <original PR title>" --body "Refs #<regression issue>"
+gh pr create --title "revert: <original PR title>" --body-file <completed template>
 ```
 
 Merge it once `verify` and `e2e` pass. Its deploy restores the same code as the rollback, and the freeze from step 1 ends; record the end of the Merge Freeze in a comment on the `regression` issue (`G02 §5.6.1`). Live smoke runs after merge when the revert touches app files, `wrangler.jsonc` or the smoke workflow; otherwise run it as in step 3.
