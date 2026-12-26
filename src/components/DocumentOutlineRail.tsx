@@ -108,7 +108,7 @@ export function DocumentOutlineRail({
       <div className="flex-1 min-h-0 overflow-y-auto px-space-2 pt-space-2 pb-space-4 flex flex-col gap-space-4">
         <section aria-label="Front sections">
           <p className="px-space-2 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-            Front
+            Front sections
           </p>
           <ul className="flex flex-col gap-0.5" role="list">
             {frontSections.map((sec) => {
@@ -241,7 +241,7 @@ export function DocumentOutlineRail({
 
         <section aria-label="Back sections">
           <p className="px-space-2 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-            Back
+            Back sections
           </p>
           <ul className="flex flex-col gap-0.5" role="list">
             {backSections.map((sec) => {

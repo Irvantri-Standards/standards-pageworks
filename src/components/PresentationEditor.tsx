@@ -35,7 +35,7 @@ import {
   WorkbenchRightPanel,
   WorkbenchRightSidebarState,
 } from '../utils/workbenchRightSidebar';
-import { formatSlideLayoutLabel, getUntitledFolioTitle } from '../utils/nomenclature';
+import { formatFolioFormatLabel, formatSlideLayoutLabel, getUntitledFolioTitle } from '../utils/nomenclature';
 import { useCompactViewport } from '../hooks/useCompactViewport';
 import { CustomSelect } from './CustomSelect';
 import { FormInput } from './FormInput';
@@ -577,7 +577,7 @@ export function PresentationEditor({
         code: item.code,
         title: item.title,
         badge: item.status,
-        subtitle: item.mode === '16:9 Presentation' ? '16:9 Deck' : 'A4 Document',
+        subtitle: formatFolioFormatLabel(item.mode),
         searchText: `${item.code} ${item.title} ${item.mode} ${item.status}`,
         onSelect: () => {
           if (item.id !== deck.docId) onSwitchLibraryItem(item);

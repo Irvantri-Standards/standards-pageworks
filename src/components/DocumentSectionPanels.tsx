@@ -702,7 +702,7 @@ export function DocumentSectionPanels({
       },
       {
         id: 'landscapeTable',
-        title: 'Landscape table ({landscape})',
+        title: 'Landscape table',
         desc: 'Rotated 90° wide table (222 × 170 mm)',
         keywords: 'landscape wide rotated table',
         hasPopup: false,
@@ -955,7 +955,7 @@ export function DocumentSectionPanels({
           onClick={(e) => openAnchoredSubView('xref', e.currentTarget)}
           className="px-space-2 py-1 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep disabled:opacity-40 disabled:cursor-not-allowed text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
         >
-          Cross-ref
+          Cross-reference
         </button>
         <button
           type="button"

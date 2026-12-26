@@ -67,7 +67,7 @@ export function EditorCompactHeader({
           id="btn-compact-identity"
           type="button"
           onClick={onOpenIdentity}
-          title={isDeck ? 'Deck settings' : 'Cover and metadata'}
+          title={isDeck ? 'Deck settings' : 'Cover'}
           className={`${FOCUS_RING} inline-flex items-center gap-space-1 min-h-space-11 px-1.5 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 min-w-0 max-w-full transition-colors duration-state-change`}
         >
           <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep truncate">
