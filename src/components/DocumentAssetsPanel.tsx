@@ -149,6 +149,8 @@ export function DocumentAssetsPanel({
   const renameInputRef = useRef<HTMLInputElement>(null);
   const assetMenuRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  /** Figure whose actions button gets focus once the inline rename field is gone. */
+  const renameReturnIdRef = useRef<string | null>(null);
   const utilityBarRef = useRef<HTMLDivElement>(null);
   const filterExpandedProbeRef = useRef<HTMLSpanElement>(null);
   const filterDropdownProbeRef = useRef<HTMLSpanElement>(null);
@@ -306,6 +308,29 @@ export function DocumentAssetsPanel({
     setSelection((prev) => reconcileSelection(prev, visibleIds));
   }, [visibleIds]);
 
+  const focusActionsButton = (id: string) =>
+    listRef.current
+      ?.querySelector<HTMLButtonElement>(
+        `li[data-asset-id="${CSS.escape(id)}"] button[aria-haspopup="menu"]`
+      )
+      ?.focus();
+
+  /** Closes the menu after its focus moved back to the figure, so a dialog opened next can return there. */
+  const closeAssetMenu = () => {
+    if (assetMenu) focusActionsButton(assetMenu.id);
+    setAssetMenu(null);
+  };
+
+  /** A confirmed change can give the figure a new name, which replaces its row and drops the focus. */
+  const recoverLostFocus = (id: string) =>
+    requestAnimationFrame(() => {
+      const active = document.activeElement;
+      // A dialog that has just closed can still hold the focus for one frame.
+      if (!active || active === document.body || active.closest('dialog:not([open])')) {
+        focusActionsButton(id);
+      }
+    });
+
   useEffect(() => {
     if (!assetMenu) return;
     const handleClick = (e: MouseEvent) => {
@@ -314,7 +339,7 @@ export function DocumentAssetsPanel({
       }
     };
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setAssetMenu(null);
+      if (e.key === 'Escape') closeAssetMenu();
     };
     document.addEventListener('mousedown', handleClick);
     document.addEventListener('keydown', handleEsc);
@@ -357,6 +382,13 @@ export function DocumentAssetsPanel({
         renameInputRef.current?.select();
       });
     }
+  }, [renamingId]);
+
+  // Runs before a confirmation dialog opens, which then returns focus to the same button.
+  useLayoutEffect(() => {
+    if (renamingId || !renameReturnIdRef.current) return;
+    focusActionsButton(renameReturnIdRef.current);
+    renameReturnIdRef.current = null;
   }, [renamingId]);
 
   const selectedEntries = useMemo(
@@ -420,17 +452,23 @@ export function DocumentAssetsPanel({
   };
 
   const startRename = (entry: DocumentAssetEntry) => {
-    setAssetMenu(null);
+    closeAssetMenu();
     setRenameError(null);
     const { stem } = getAssetStemAndExt(entry.id, entry.dataUri);
     setRenamingId(entry.id);
     setRenameDraft(stem);
   };
 
+  const finishRename = (returnFocusId: string) => {
+    renameReturnIdRef.current = returnFocusId;
+    setRenamingId(null);
+    setRenameError(null);
+  };
+
   const commitRename = () => {
     if (!renamingId) return;
     const prevId = renamingId;
-    const applyOutcome = (res: AssetActionResultLike) => {
+    const applyOutcome = (res: AssetActionResultLike, confirmed = false) => {
       if (!res.ok) {
         setRenameError(res.error || 'Could not rename figure.');
         return;
@@ -438,14 +476,14 @@ export function DocumentAssetsPanel({
       if (inspectingId === prevId && res.nextId) {
         setInspectingId(res.nextId);
       }
-      setRenamingId(null);
-      setRenameError(null);
+      const nextId = res.nextId || prevId;
+      if (confirmed) recoverLostFocus(nextId);
+      else finishRename(nextId);
       if (res.message) setNotice({ kind: 'ok', text: res.message });
     };
-    const res = onRenameAsset(prevId, renameDraft, applyOutcome);
+    const res = onRenameAsset(prevId, renameDraft, (r) => applyOutcome(r, true));
     if (res.pendingConfirm) {
-      setRenamingId(null);
-      setRenameError(null);
+      finishRename(prevId);
       return;
     }
     applyOutcome(res);
@@ -460,7 +498,7 @@ export function DocumentAssetsPanel({
   };
 
   const handleCopyMarkdown = async (entry: DocumentAssetEntry, fromDialog = false) => {
-    setAssetMenu(null);
+    closeAssetMenu();
     const md = buildInsertAssetMarkdown([entry]);
     try {
       await navigator.clipboard.writeText(md);
@@ -474,7 +512,7 @@ export function DocumentAssetsPanel({
   };
 
   const handleDownloadAsset = (entry: DocumentAssetEntry, fromDialog = false) => {
-    setAssetMenu(null);
+    closeAssetMenu();
     const blob = dataUriToBlob(entry.dataUri);
     if (!blob) {
       reportNotice({ kind: 'err', text: `Could not decode "${entry.id}" for download.` }, fromDialog);
@@ -485,7 +523,7 @@ export function DocumentAssetsPanel({
   };
 
   const handleTriggerReplace = (assetId: string) => {
-    setAssetMenu(null);
+    closeAssetMenu();
     setReplaceTargetId(assetId);
     replaceInputRef.current?.click();
   };
@@ -500,6 +538,8 @@ export function DocumentAssetsPanel({
       if (res.ok) {
         if (inDialog && res.nextId) {
           setInspectingId(res.nextId);
+        } else if (res.nextId) {
+          recoverLostFocus(res.nextId);
         }
         if (res.message) reportNotice({ kind: 'ok', text: res.message }, inDialog);
       } else if (res.error) {
@@ -517,7 +557,7 @@ export function DocumentAssetsPanel({
     mode: 'sanitize' | 'preset',
     fromDialog = false
   ) => {
-    setAssetMenu(null);
+    closeAssetMenu();
     const applyOutcome = (res: AssetActionResultLike) => {
       if (res.ok && res.message) {
         reportNotice({ kind: 'ok', text: res.message }, fromDialog);
@@ -1041,8 +1081,7 @@ export function DocumentAssetsPanel({
                           commitRename();
                         } else if (e.key === 'Escape') {
                           e.preventDefault();
-                          setRenamingId(null);
-                          setRenameError(null);
+                          finishRename(entry.id);
                         }
                       }}
                       className={`${FOCUS_RING} min-w-0 flex-1 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-primary dark:border-dark-primary font-code text-code-md text-light-on-surface dark:text-dark-on-surface`}
@@ -1066,10 +1105,7 @@ export function DocumentAssetsPanel({
                     </button>
                     <button
                       type="button"
-                      onClick={() => {
-                        setRenamingId(null);
-                        setRenameError(null);
-                      }}
+                      onClick={() => finishRename(entry.id)}
                       className={`${FOCUS_RING} px-space-2 min-h-space-11 md:min-h-[30px] rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
                     >
                       Cancel
@@ -1552,7 +1588,7 @@ export function DocumentAssetsPanel({
                     role="menuitem"
                     disabled={!isProseSection}
                     onClick={() => {
-                      setAssetMenu(null);
+                      closeAssetMenu();
                       onInsertAssets(selectedEntries);
                       setSelection(clearSelection());
                     }}
@@ -1567,7 +1603,7 @@ export function DocumentAssetsPanel({
                   type="button"
                   role="menuitem"
                   onClick={() => {
-                    setAssetMenu(null);
+                    closeAssetMenu();
                     onRequestDeleteAssets(selectedEntries, (msg) =>
                       setNotice({ kind: 'ok', text: msg })
                     );
@@ -1584,7 +1620,7 @@ export function DocumentAssetsPanel({
                   type="button"
                   role="menuitem"
                   onClick={() => {
-                    setAssetMenu(null);
+                    closeAssetMenu();
                     setSelection(clearSelection());
                   }}
                   className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control`}
@@ -1600,7 +1636,7 @@ export function DocumentAssetsPanel({
                   role="menuitem"
                   disabled={!isProseSection}
                   onClick={() => {
-                    setAssetMenu(null);
+                    closeAssetMenu();
                     onInsertAssets([activeMenuEntry]);
                   }}
                   className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-40 disabled:cursor-not-allowed`}
@@ -1613,7 +1649,7 @@ export function DocumentAssetsPanel({
                   type="button"
                   role="menuitem"
                   onClick={() => {
-                    setAssetMenu(null);
+                    closeAssetMenu();
                     setInspectingId(activeMenuEntry.id);
                   }}
                   className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center gap-space-2 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint`}
@@ -1693,7 +1729,7 @@ export function DocumentAssetsPanel({
                   type="button"
                   role="menuitem"
                   onClick={() => {
-                    setAssetMenu(null);
+                    closeAssetMenu();
                     onRequestDeleteAsset(activeMenuEntry, (msg) =>
                       setNotice({ kind: 'ok', text: msg })
                     );
