@@ -2,8 +2,9 @@ name: PR body check
 
 # Checks that a pull request body follows the Agent Response form (G01 §5.5.5, §5.5.8-§5.5.10):
 # a canonical Platform, a Status with Done / Not done and why / Next, and a recorded
-# self-re-review (ADR 0027). Pull requests opened by Automation are exempt. The PR body is data:
+# self-re-review (ADR 0027), and the branch name (G01 §5.5.2). Pull requests opened by Automation are exempt. The PR body is data:
 # the script reads it from the event payload file and never executes or interpolates it.
+# The script is an identical copy from standards-hub (ADR 0059).
 
 on:
   pull_request:
@@ -30,7 +31,9 @@ jobs:
           node-version: "22"
 
       - name: Test the check
-        run: node --test scripts/pr-body-check.test.mjs
+        run: |
+          python3 -c 'import sys; assert sys.version_info[:2] == (3, 12), sys.version'
+          node --test scripts/pr-body-check.test.mjs
 
       # A dispatched run carries no pull request, and the script passes without one. Fail unless the
       # branch has exactly one open pull request into main at this commit.
@@ -45,4 +48,4 @@ jobs:
       - name: Check the PR body (G01 §5.5.10)
         run: |
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then export GITHUB_EVENT_PATH="$RUNNER_TEMP/event.json"; fi
-          node scripts/pr-body-check.mjs
+          python3 scripts/pr_body_check.py

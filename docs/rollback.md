@@ -42,14 +42,16 @@ Always pass the version ID. To match a version to a commit, compare deploy times
 
 ## 4. Make `main` match production again
 
-Open a pull request into `main` that reverts the bad merge commit. Fill in the pull request template, with `Refs #<regression issue>`: `pr-body-check` fails without it.
+Open a pull request into `main` that reverts the bad merge commit. Fill in the pull request template, with `Refs #<regression issue>`. `pr-body-check` fails without the completed template, and from 2026-12-29 also when the branch is not named `fix/<issue#>-revert-<short-sha>` (`G01 §5.5.2`). If you open it yourself, write `Platform: human author`.
 
-**On the GitHub website:** open the merged pull request and select **Revert**. Edit the text of the new pull request before you create it.
+**From a phone:** ask an agent session to open this pull request. The rollback in production stays yours, and the merge needs your authorization.
+
+**On the GitHub website:** open the merged pull request and select **Revert**. GitHub makes a branch that starts with `revert-`, which the check refuses. Do not create that pull request. Open the new branch in the branch menu, type `fix/<issue#>-revert-<short-sha>` there to create a branch from it, and open the pull request from that one.
 
 **With Git and the `gh` CLI:**
 
 ```bash
-git switch -c revert/<issue#>-<short-sha> origin/main
+git switch -c fix/<issue#>-revert-<short-sha> origin/main
 git revert <bad merge commit sha>
 git push -u origin HEAD
 gh pr create --title "revert: <original PR title>" --body-file <completed template>
