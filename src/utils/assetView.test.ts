@@ -2,8 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   applyAssetSelection,
+  assetFilterLabel,
+  assetFormatLabel,
   ASSETS_VIEW_KEY,
+  availableFilterTab,
   countAssetIssues,
+  countOtherFolios,
+  figuresToPlace,
   filterAssetEntries,
   getSavedAssetViewMode,
   hasAssetWarning,
@@ -156,4 +161,39 @@ test('getSavedAssetViewMode and saveAssetViewMode round-trip with safe fallback'
       (globalThis as { window?: unknown }).window = prevWindow;
     }
   }
+});
+
+test('assetFilterLabel names each status filter with its count', () => {
+  assert.equal(assetFilterLabel('all', 2, 3), 'All');
+  assert.equal(assetFilterLabel('unused', 2, 3), 'Unused (2)');
+  assert.equal(assetFilterLabel('issues', 2, 3), 'Issues (3)');
+});
+
+test('availableFilterTab falls back to all only when the chosen filter is empty', () => {
+  assert.equal(availableFilterTab('unused', 0, 3), 'all');
+  assert.equal(availableFilterTab('unused', 1, 0), 'unused');
+  assert.equal(availableFilterTab('issues', 3, 0), 'all');
+  assert.equal(availableFilterTab('issues', 0, 1), 'issues');
+  assert.equal(availableFilterTab('all', 0, 0), 'all');
+});
+
+test('assetFormatLabel shortens JPEG and capitalizes other formats', () => {
+  assert.deepEqual((['jpeg', 'png', 'svg', 'malformed'] as const).map(assetFormatLabel), ['JPG', 'PNG', 'SVG', 'MALFORMED']);
+});
+
+test('countOtherFolios leaves out the open folio', () => {
+  const usages = [{ docId: 'A' }, { docId: 'B' }, { docId: 'C' }];
+  assert.equal(countOtherFolios(usages, 'B'), 2);
+  assert.equal(countOtherFolios(usages, 'Z'), 3);
+  assert.equal(countOtherFolios(usages), 3);
+  assert.equal(countOtherFolios([], 'A'), 0);
+});
+
+test('figuresToPlace takes the selection only when it holds the figure and fits one figure', () => {
+  const [a, b, c] = ['a.png', 'b.png', 'c.svg'].map((id) => makeEntry({ id }));
+  assert.deepEqual(figuresToPlace(a, []), [a]);
+  assert.deepEqual(figuresToPlace(a, [a]), [a]);
+  assert.deepEqual(figuresToPlace(b, [a, b]), [a, b], 'keeps the order of the selection');
+  assert.deepEqual(figuresToPlace(c, [a, b]), [c], 'a figure outside the selection goes alone');
+  assert.deepEqual(figuresToPlace(a, [a, b, c]), [a], 'three figures do not fit');
 });
