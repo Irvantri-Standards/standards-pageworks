@@ -813,7 +813,7 @@ export function WorkspaceHome({
           <div id="workspace-library" tabIndex={-1} className="px-space-4 sm:px-space-5 pt-space-4 pb-space-6 scroll-mt-16 focus:outline-none">
             <section
               aria-label={homeTab === 'documents' ? 'Workspace folios' : 'Workspace figures'}
-              className="min-h-[320px] irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-clip flex flex-col"
+              className="min-h-[320px] irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-x-clip flex flex-col"
             >
               <Tabs
                 value={homeTab}
@@ -827,7 +827,7 @@ export function WorkspaceHome({
                 }}
               >
                 {/* Workspace Section Tabs: Documents | Assets */}
-                <div className="px-space-4 py-space-2 bg-light-canvas/60 dark:bg-dark-canvas/60 border-b border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center justify-between gap-space-2">
+                <div className="rounded-t-md px-space-4 py-space-2 bg-light-canvas/60 dark:bg-dark-canvas/60 border-b border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center justify-between gap-space-2">
                   <TabList
                     aria-label="Workspace views"
                     className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
