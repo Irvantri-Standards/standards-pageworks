@@ -1,166 +1,91 @@
+// The rules are tested in standards-hub. These cases check the copy with the AGENTS.md of this repository.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
-import { test } from 'node:test';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import {
-  canonicalPlatforms, checkBody, COMBINED_RETIRED_FROM, isAutomation, policyFor, SURFACE_NAMES,
-} from './pr-body-check.mjs';
 
-const PLATFORMS = ['Claude (Code / Web)', 'Codex', 'Codex (Multica)', 'ChatGPT (Codex / Work / Web)', ...SURFACE_NAMES];
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const GOOD = `Platform: Claude (Code / Web)
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const SURFACE_NAMES = ['ChatGPT (Web)', 'ChatGPT (Codex)', 'ChatGPT (Work)'];
+const COMBINED = 'ChatGPT (Codex / Work / Web)';
+const COMBINED_RETIRED_FROM = '2026-12-19';
+const STATUS = '\nSelf-re-review: checked.\n- **Done:** x\n- **Not done and why:** none\n- **Next:** review\n';
+const dir = mkdtempSync(join(tmpdir(), 'pr body check '));
+after(() => rmSync(dir, { recursive: true, force: true }));
 
-## Self-re-review (ADR 0027)
-- What the distinct self-re-review checked, and the result: ok
+/** Runs the shared script and returns its exit code and one entry for each problem. */
+function run(args, env = {}) {
+  const { status, stdout, stderr, error } = spawnSync('python3', [join(ROOT, 'scripts/pr_body_check.py'), ...args],
+    { encoding: 'utf8', env: { ...process.env, ...env } });
+  assert.ifError(error);
+  assert.ok(!stderr.includes('Traceback'), stderr);
+  return { status, problems: stdout.split('\n').filter((l) => l.startsWith('::error::')) };
+}
 
-## Status
-- **Done:** all
-- **Not done and why:** nothing
-- **Next:** review
-`;
+function body(text, ...args) {
+  const file = join(dir, 'body.md');
+  writeFileSync(file, text);
+  return run(['--body-file', file, '--as-of', COMBINED_RETIRED_FROM, ...args]);
+}
 
-test('reads canonical names from the real AGENTS.md', () => {
-  const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-  const names = canonicalPlatforms(readFileSync(join(root, 'AGENTS.md'), 'utf8'));
-  for (const n of ['Claude (Code / Web)', 'Codex', 'ChatGPT (Codex / Work / Web)', 'Gemini (CLI / Code Assist)']) {
-    assert.ok(names.includes(n), n);
-  }
-  assert.ok(!names.includes('Platform'));
-  for (const enforceSurfaces of [false, true]) {
-    for (const v of ['Gemini (CLI / Code Assist)', 'Gemini (CLI / Code Assist) (Stitch coding agent)']) {
-      assert.deepEqual(checkBody(GOOD.replace('Claude (Code / Web)', v), names, true, enforceSurfaces), [], v);
+function event(created_at, platform, { type = 'User', ref = 'fix/1-x' } = {}) {
+  const file = join(dir, 'event.json');
+  writeFileSync(file, JSON.stringify({ pull_request: { user: { login: 'x', type }, body: `Platform: ${platform}${STATUS}`, created_at, head: { ref } } }));
+  return run([], { GITHUB_EVENT_PATH: file }).status;
+}
+
+test('active platforms of the real AGENTS.md and a human author pass, with or without context', () => {
+  for (const name of ['Claude (Code / Web)', 'Claude (Code / Web) (Sonnet 5.5)', 'Gemini (CLI / Code Assist)',
+    'Gemini (CLI / Code Assist) (Stitch coding agent)', 'human author', 'Human author (Repository Owner)', ...SURFACE_NAMES]) {
+    for (const form of ['Platform: %', '- **Platform:** %', '> Platform: %']) {
+      assert.deepEqual(body(form.replace('%', name) + STATUS), { status: 0, problems: [] }, `${form} ${name}`);
     }
   }
 });
 
-test('good body passes, including bullet form and parenthetical context', () => {
-  assert.deepEqual(checkBody(GOOD, PLATFORMS), []);
-  assert.deepEqual(checkBody(GOOD.replace('Platform: Claude (Code / Web)', '- Platform: Claude (Code / Web) (Sonnet 5.5)'), PLATFORMS), []);
-  assert.deepEqual(checkBody(GOOD.replace('Claude (Code / Web)', 'human author'), PLATFORMS), []);
-});
-
-test('non-canonical or prefix names fail', () => {
-  for (const bad of ['Claude', 'Claude Code', 'Codexx', 'ChatGPT', '<exact canonical Platform table name>']) {
-    assert.ok(checkBody(GOOD.replace('Claude (Code / Web)', bad), PLATFORMS).some((p) => p.startsWith('Platform')), bad);
-  }
-});
-
-test('each missing element is reported', () => {
-  const problems = checkBody('Platform: Claude (Code / Web)\n\n## Status\n- **Done:** x\n', PLATFORMS);
-  assert.equal(problems.length, 3);
-  assert.ok(problems.some((p) => p.includes('Not done and why')));
-  assert.ok(problems.some((p) => p.includes('`Next`')));
-  assert.ok(problems.some((p) => p.includes('self-re-review')));
-  assert.ok(checkBody('', PLATFORMS).length >= 4);
-});
-
-test('automation is exempt', () => {
-  assert.equal(isAutomation({ user: { login: 'dependabot[bot]', type: 'Bot' } }), true);
-  assert.equal(isAutomation({ user: { login: 'someone', type: 'User' } }), false);
-});
-
-test('retired Codex labels are rejected with the required form', () => {
-  for (const bad of ['Codex', 'Codex (Multica)', 'Codex (T3 Code)']) {
-    const problems = checkBody(GOOD.replace('Claude (Code / Web)', bad), PLATFORMS);
-    assert.equal(problems.length, 1, bad);
-    assert.ok(problems[0].includes('ChatGPT (Codex / Work / Web)'), bad);
-  }
-});
-
-test('the required form and other platforms pass; the cutoff exempts earlier PRs', () => {
-  for (const ok of ['ChatGPT (Codex / Work / Web)', 'Claude (Code / Web)']) {
-    assert.deepEqual(checkBody(GOOD.replace('Claude (Code / Web)', ok), PLATFORMS), []);
-  }
-  assert.deepEqual(checkBody(GOOD.replace('Claude (Code / Web)', 'Codex'), PLATFORMS, false), []);
-});
-
-// --- Surface transition (issue #241, ADR 0031; mirrors standards-design REC-A04-051) ---
-const STATUS = '\nSelf-re-review: checked.\nDone: x\nNot done and why: none\nNext: review\n';
-const surface = (fields) => checkBody(fields + STATUS, PLATFORMS, true, true);
-
-test('surface names and field forms pass after the cutoff', () => {
-  const forms = ['Platform: %', '- **Platform:** %', '**Platform**: %', '> Platform: %', '* _Platform:_ %', '  platform: %',
-    'Platform: % (Sonnet 5.5)'];
-  for (const name of [...SURFACE_NAMES, 'Claude (Code / Web)', 'human author']) {
-    for (const form of forms) assert.deepEqual(surface(form.replace('%', name)), [], `${form} ${name}`);
-  }
-});
-
-test('retired labels are rejected after the cutoff, with or without context', () => {
-  for (const name of ['Codex', 'Codex (Multica)', 'Codex (custom)', 'ChatGPT (Codex / Work / Web)',
-    'ChatGPT (Codex / Work / Web) (Web)', 'ChatGPT (Codex / Work / Web) (ChatGPT (Web))']) {
-    const problems = surface(`Platform: ${name}`);
+test('names that are retired, unknown, malformed or repeated fail', () => {
+  for (const name of ['Codex', 'Codex (Multica)', 'Codex (custom)', COMBINED, `${COMBINED} (Web)`]) {
+    const { problems } = body(`Platform: ${name}${STATUS}`);
     assert.equal(problems.length, 1, name);
     assert.match(problems[0], /retired/, name);
   }
-});
-
-test('duplicate, empty, missing and malformed fields fail after the cutoff', () => {
-  for (const fields of ['Platform: ChatGPT (Web)\nPlatform: ChatGPT (Web)', 'Platform: Codex\nPlatform: ChatGPT (Web)',
-    'Platform: unknown\nPlatform: ChatGPT (Web)', 'Platform: \nPlatform: ChatGPT (Web)', 'Platform: ', '',
-    'Platform ChatGPT (Web)', 'Platform: ChatGPT', 'Platform: ChatGPT (Web) suffix', 'Platform: ChatGPT (Web) (',
-    'Platform: ChatGPT (Web) ()', 'Platform: ChatGPT(Web)', 'Platform: <exact canonical Platform table name>']) {
-    assert.ok(surface(fields).length > 0, JSON.stringify(fields));
+  for (const fields of ['Platform: Claude', 'Platform: ChatGPT', 'Platform: ChatGPT (Web) suffix', 'Platform: ChatGPT (Web) ()',
+    'Platform: ', '', 'Platform: ChatGPT (Web)\nPlatform: ChatGPT (Web)', '<!-- Platform: ChatGPT (Web) -->']) {
+    assert.equal(body(fields + STATUS).problems.length, 1, JSON.stringify(fields));
   }
 });
 
-test('comments and code fences are not fields after the cutoff', () => {
-  const ok = 'Platform: ChatGPT (Web)';
-  for (const hidden of ['<!-- Platform: Codex -->', '<!--\nPlatform: ChatGPT (Web)\n-->', '```\nPlatform: Codex\n```',
-    '~~~text\nPlatform: ChatGPT (Web)\n~~~']) assert.deepEqual(surface(`${hidden}\n${ok}`), [], hidden);
-  assert.ok(surface('<!-- Platform: ChatGPT (Web) -->').length > 0);
+test('the unfilled pull request template fails', () => {
+  const template = readFileSync(join(ROOT, '.github/pull_request_template.md'), 'utf8');
+  assert.match(body(template).problems.join('\n'), /Platform: missing or not a canonical name/);
 });
 
-test('Status and self-re-review are still required after the cutoff', () => {
-  assert.equal(checkBody('Platform: ChatGPT (Web)\n', PLATFORMS, true, true).length, 4);
-  assert.ok(checkBody('Platform: ChatGPT (Web)\n', PLATFORMS, true, true).every((m) => !m.startsWith('Platform')));
+test('each missing element is reported', () => {
+  const { problems } = body('Platform: Claude (Code / Web)\n- **Done:** x\n');
+  assert.equal(problems.length, 3);
+  for (const part of ['Not done and why', '`Next`', 'self-re-review']) assert.ok(problems.some((p) => p.includes(part)), part);
 });
 
-test('historical policy is unchanged before the cutoff', () => {
-  const body = (v) => GOOD.replace('Claude (Code / Web)', v);
-  assert.deepEqual(checkBody(body('Codex'), PLATFORMS, false, false), []);
-  assert.ok(checkBody(body('Codex'), PLATFORMS, true, false).length > 0);
-  assert.deepEqual(checkBody(body('ChatGPT (Codex / Work / Web)'), PLATFORMS, true, false), []);
-  assert.deepEqual(checkBody(body('ChatGPT (Web)'), PLATFORMS, true, false), []);
-  assert.deepEqual(checkBody('Platform: Claude (Code / Web)\nPlatform: unknown\n' + STATUS, PLATFORMS, true, false), []);
-});
-
-test('policyFor applies the Codex cutoff and the surface cutoff independently', () => {
-  assert.equal(COMBINED_RETIRED_FROM, '2026-12-19');
-  assert.deepEqual(policyFor('2026-12-10'), [false, false]);
-  assert.deepEqual(policyFor('2026-12-11'), [true, false]);
-  assert.deepEqual(policyFor('2026-12-18'), [true, false]);
-  assert.deepEqual(policyFor('2026-12-19'), [true, true]);
-  assert.deepEqual(policyFor('9999'), [true, true]);
-  assert.deepEqual(policyFor('2099-01-01', null), [true, false]);
-});
-
-function run(args, env = {}) {
-  return spawnSync(process.execPath, [join(ROOT, 'scripts/pr-body-check.mjs'), ...args],
-    { encoding: 'utf8', env: { ...process.env, ...env } }).status;
-}
-
-test('event and --body-file entry points apply the policy of the creation date', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'pbc-'));
-  const event = (created_at, platform, type = 'User') => {
-    const path = join(dir, 'event.json');
-    writeFileSync(path, JSON.stringify({ pull_request: { user: { login: 'x', type }, body: `Platform: ${platform}${STATUS}`, created_at } }));
-    return run([], { GITHUB_EVENT_PATH: path });
-  };
+test('events apply the policy of the creation date, and Automation is exempt', () => {
   assert.equal(event('2026-12-10T23:59:59Z', 'Codex'), 0);
   assert.equal(event('2026-12-11T00:00:00Z', 'Codex'), 1);
-  assert.equal(event('2026-12-18T23:59:59Z', 'ChatGPT (Codex / Work / Web)'), 0);
-  assert.equal(event('2026-12-19T00:00:00Z', 'ChatGPT (Codex / Work / Web)'), 1);
-  assert.equal(event('2026-12-19T00:00:00Z', 'ChatGPT (Web)'), 0);
-  assert.equal(event('2026-12-19T00:00:00Z', 'unknown', 'Bot'), 0);
-  const file = join(dir, 'body.md');
-  writeFileSync(file, `Platform: ChatGPT (Codex / Work / Web)${STATUS}`);
-  assert.equal(run(['--body-file', file, '--as-of', '2026-12-18']), 0);
-  assert.equal(run(['--body-file', file, '--as-of', '2026-12-19']), 1);
-  assert.equal(run(['--body-file', file, '--as-of', '20261219']), 2);
+  assert.equal(event('2026-12-18T23:59:59Z', COMBINED), 0);
+  assert.equal(event('2026-12-19T00:00:00Z', COMBINED), 1);
+  assert.equal(event('2026-12-19T00:00:00Z', 'unknown', { type: 'Bot' }), 0);
+});
+
+test('the branch name is checked from 2026-12-29 with the types in AGENTS.md (G01 §5.5.2)', () => {
+  const ref = 'claude/session-name';
+  assert.equal(event('2026-12-28T23:59:59Z', 'ChatGPT (Web)', { ref }), 0);
+  assert.equal(event('2026-12-29T00:00:00Z', 'ChatGPT (Web)', { ref }), 1);
+  assert.equal(event('2026-12-29T00:00:00Z', 'human author', { ref: 'revert-404-refactor/403-assets-panel' }), 1);
+  assert.equal(event('2026-12-29T00:00:00Z', 'unknown', { ref: 'chore/sync-design-tokens', type: 'Bot' }), 0);
+  assert.equal(event('2026-12-29T00:00:00Z', 'human author', { ref: 'fix/405-revert-a3b66bf' }), 0); // docs/rollback.md
+  for (const type of ['chore', 'ci', 'docs', 'feat', 'fix', 'refactor', 'test']) {
+    assert.equal(body(`Platform: ChatGPT (Web)${STATUS}`, '--branch', `${type}/405-shared-check`).status, 0, type);
+  }
 });
 
 test('AGENTS.md registers the surfaces, marks the combined name historical and states the cutoffs', () => {
@@ -170,7 +95,7 @@ test('AGENTS.md registers the surfaces, marks the combined name historical and s
     assert.ok(rows.has(name), name);
     assert.ok(!rows.get(name).includes('Historical only'), name);
   }
-  assert.ok(rows.get('ChatGPT (Codex / Work / Web)').includes('Historical only'));
+  assert.ok(rows.get(COMBINED).includes('Historical only'));
   for (const name of ['ChatGPT (Codex)', 'ChatGPT (Work)']) {
     assert.ok(rows.get(name).includes('No Capability Code verified'), name);
     assert.ok(!/`(PATCH|EXEC|GH|WEB|PREVIEW)`/.test(rows.get(name).split('|')[3].split('—')[0]), name);
