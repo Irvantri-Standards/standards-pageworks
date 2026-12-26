@@ -75,7 +75,7 @@ export function DocumentCoverPanel({
   return (
     <div
       id="cover-form-panel"
-      className="mx-1 sm:mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-5"
+      className="min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-5"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-4">
         {textField('cov-title', true)}
