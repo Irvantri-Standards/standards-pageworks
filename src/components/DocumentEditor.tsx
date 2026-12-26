@@ -878,7 +878,7 @@ export function DocumentEditor({
               <div className="flex items-center justify-between gap-space-4">
                 <span
                   id="section-group-label"
-                  className="font-code text-[12px] leading-[18px] text-light-primary dark:text-dark-primary"
+                  className="text-[12px] leading-[18px] text-light-primary dark:text-dark-primary tabular-nums"
                 >
                   {sectionGroupText}
                 </span>

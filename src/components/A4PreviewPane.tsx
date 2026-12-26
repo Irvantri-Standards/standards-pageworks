@@ -386,7 +386,7 @@ export function A4PreviewPane({
           aria-label={`Preview zoom ${scalePercent}%. Toggle zoom controls`}
           title={zoomBarOpen ? 'Hide zoom controls' : 'Adjust preview zoom'}
           onClick={() => setZoomBarOpen((prev) => !prev)}
-          className={`${FOCUS_RING} min-w-[38px] px-space-2 py-space-1 rounded-sm font-code text-[11px] tabular-nums transition-colors duration-state-change cursor-pointer ${
+          className={`${FOCUS_RING} min-w-[38px] px-space-2 py-space-1 rounded-sm text-[11px] tabular-nums transition-colors duration-state-change cursor-pointer ${
             zoomBarOpen
               ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
               : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep'

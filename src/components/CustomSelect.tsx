@@ -176,7 +176,7 @@ export function CustomSelect({
                 <span className="inline-flex items-center gap-space-2 shrink-0">
                   {typeof opt.badgeCount === 'number' && (
                     <span
-                      className={`inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 rounded-sm border font-code text-[11px] leading-[14px] font-semibold tabular-nums ${
+                      className={`inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 rounded-sm border text-[11px] leading-[14px] font-semibold tabular-nums ${
                         opt.badgeClassName ||
                         'bg-light-neutral-bg dark:bg-dark-neutral-bg text-light-on-neutral-bg dark:text-dark-on-neutral-bg border-border-subtle dark:border-dark-surface-muted'
                       }`}

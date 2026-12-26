@@ -92,6 +92,9 @@ interface WorkbenchSidebarProps {
   omnisearchEntries: OmnisearchEntry[];
 }
 
+/** A standard code such as `E01 §5.2`, which keeps the code font (DESIGN.md §2). */
+const RULE_ID = /^[A-Z]\d{2}(\s|$)/;
+
 const FOCUS_RING =
   'focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]';
 
@@ -804,7 +807,7 @@ export function WorkbenchSidebar({
                                 </span>
                                 {item.badge && (
                                   <span
-                                    className={`font-code text-[11px] shrink-0 ${
+                                    className={`${RULE_ID.test(item.badge) ? 'font-code' : 'tabular-nums'} text-[11px] shrink-0 ${
                                       item.badgeTone === 'warning'
                                         ? 'text-status-warning'
                                         : 'text-text-muted dark:text-dark-on-surface-muted'
@@ -819,7 +822,7 @@ export function WorkbenchSidebar({
                                 {(item.code || item.badge) && (
                                   <div className="flex items-center justify-between gap-space-2">
                                     {item.code && (
-                                      <span className="font-code text-[12px] text-light-primary dark:text-dark-primary truncate">
+                                      <span className={`${group.id === 'folios' || group.id === 'figures' ? 'font-code' : 'tabular-nums'} text-[12px] text-light-primary dark:text-dark-primary truncate`}>
                                         {item.code}
                                       </span>
                                     )}
@@ -901,7 +904,7 @@ export function WorkbenchSidebar({
                       </div>
                       <div className="flex justify-between gap-space-2">
                         <dt className="text-text-muted dark:text-dark-on-surface-muted">Issue date</dt>
-                        <dd className="font-code text-[12px] text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                        <dd className="text-[12px] text-light-on-surface dark:text-dark-on-surface tabular-nums">
                           {metadata.issueDate || '—'}
                         </dd>
                       </div>
@@ -910,7 +913,7 @@ export function WorkbenchSidebar({
                           <dt className="text-text-muted dark:text-dark-on-surface-muted">
                             Next review
                           </dt>
-                          <dd className="font-code text-[12px] text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                          <dd className="text-[12px] text-light-on-surface dark:text-dark-on-surface tabular-nums">
                             {metadata.nextReview || '—'}
                           </dd>
                         </div>
