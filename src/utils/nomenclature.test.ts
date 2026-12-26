@@ -4,6 +4,7 @@ import {
   formatDeleteFolioConfirm,
   formatFolioFormatLabel,
   formatFolioPluralLabel,
+  formatSearchShortcut,
   formatSlideLayoutLabel,
   getUntitledFolioTitle,
   normalizeDocumentSections,
@@ -13,6 +14,15 @@ import type { DocumentSection, SlideLayoutKind } from '../types/pageworks';
 test('formatFolioFormatLabel maps stored AuthoringMode values to Document and Deck', () => {
   assert.equal(formatFolioFormatLabel('Formal Document'), 'Document');
   assert.equal(formatFolioFormatLabel('16:9 Presentation'), 'Deck');
+});
+
+test('formatSearchShortcut names the key of the current platform', () => {
+  for (const platform of ['MacIntel', 'iPhone', 'iPad']) {
+    assert.equal(formatSearchShortcut(platform), '⌘K');
+  }
+  for (const platform of ['Win32', 'Linux x86_64', '']) {
+    assert.equal(formatSearchShortcut(platform), 'Ctrl K');
+  }
 });
 
 test('formatFolioPluralLabel maps stored AuthoringMode values to lowercase plural labels', () => {

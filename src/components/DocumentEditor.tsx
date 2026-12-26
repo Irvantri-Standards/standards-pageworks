@@ -1,7 +1,7 @@
 import { activateSkipLink } from '../utils/skipLink';
 import { coverText } from '../utils/coverFields';
 import { listXrefTargets } from '../utils/snippets';
-import { getUntitledFolioTitle } from '../utils/nomenclature';
+import { formatFolioFormatLabel, getUntitledFolioTitle } from '../utils/nomenclature';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AuthoringMode,
@@ -622,7 +622,7 @@ export function DocumentEditor({
       entries.push({
         id: 'action-insert-table',
         group: 'actions',
-        title: 'Insert Table',
+        title: 'Insert table',
         badge: 'E05',
         searchText: 'table insert markdown source',
         onSelect: insertTableSnippet,
@@ -663,7 +663,7 @@ export function DocumentEditor({
         code: item.code,
         title: item.title,
         badge: item.status,
-        subtitle: item.mode === '16:9 Presentation' ? '16:9 Deck' : 'A4 Document',
+        subtitle: formatFolioFormatLabel(item.mode),
         searchText: `${item.code} ${item.title} ${item.mode} ${item.status}`,
         onSelect: () => {
           if (item.id !== draft.docId) onSwitchLibraryItem(item);
@@ -675,7 +675,7 @@ export function DocumentEditor({
       entries.push({
         id: `section-${sec.id}`,
         group: 'clauses',
-        code: sec.num ? `Ch ${sec.num}` : sec.group === 'front' ? 'Front' : 'Back',
+        code: sec.num ? `Ch ${sec.num}` : sec.group === 'front' ? 'Front sections' : 'Back sections',
         title: sec.label,
         badge: sec.checks?.length
           ? `${sec.checks.length} check${sec.checks.length === 1 ? '' : 's'}`

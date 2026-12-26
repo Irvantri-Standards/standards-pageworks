@@ -10,6 +10,16 @@ const SLIDE_LAYOUT_LABELS: Record<SlideLayoutKind, string> = {
   'Closing Sign-off': 'Closing Sign-off',
 };
 
+/** Returns the search shortcut as written on the given platform (GLOSSARY.md §4, Command Palette). */
+export function formatSearchShortcut(platform: string): '⌘K' | 'Ctrl K' {
+  return /Mac|iPhone|iPad/.test(platform) ? '⌘K' : 'Ctrl K';
+}
+
+/** Search shortcut for the current platform. */
+export const SEARCH_SHORTCUT_LABEL = formatSearchShortcut(
+  typeof navigator === 'undefined' ? '' : navigator.platform || navigator.userAgent
+);
+
 /** Maps a stored `AuthoringMode` enum value to its canonical UI format label. */
 export function formatFolioFormatLabel(mode: AuthoringMode): 'Document' | 'Deck' {
   return mode === '16:9 Presentation' ? 'Deck' : 'Document';

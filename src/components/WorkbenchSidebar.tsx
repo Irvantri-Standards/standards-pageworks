@@ -40,7 +40,7 @@ import {
   WorkspaceContextMenu,
   WorkspaceRowContextMenu,
 } from './WorkspaceContextMenu';
-import { getUntitledFolioTitle } from '../utils/nomenclature';
+import { formatFolioFormatLabel, getUntitledFolioTitle, SEARCH_SHORTCUT_LABEL } from '../utils/nomenclature';
 import {
   applyRowSelection,
   clearSelection,
@@ -105,7 +105,7 @@ const THEME_LABELS: Record<ThemeMode, string> = {
 const OMNI_GROUPS: { id: OmnisearchEntry['group']; label: string }[] = [
   { id: 'actions', label: 'Actions' },
   { id: 'folios', label: 'Folios' },
-  { id: 'clauses', label: 'Clauses & Tables' },
+  { id: 'clauses', label: 'Clauses & tables' },
   { id: 'figures', label: 'Figures' },
 ];
 
@@ -432,7 +432,7 @@ export function WorkbenchSidebar({
         <button
           type="button"
           data-rail-btn="search"
-          aria-label="Search workspace (⌘K)"
+          aria-label={`Search workspace (${SEARCH_SHORTCUT_LABEL})`}
           aria-pressed={drawerExpanded && effectiveActivePanel === 'search'}
           onClick={(e) => handleRailClick('search', e)}
           onDoubleClick={(e) => handleRailDoubleClick('search', e)}
@@ -440,7 +440,7 @@ export function WorkbenchSidebar({
         >
           <SearchIcon className="w-5 h-5" />
           <span role="tooltip" className={tooltipClass}>
-            Search · ⌘K
+            Search · {SEARCH_SHORTCUT_LABEL}
           </span>
         </button>
       )}
@@ -722,12 +722,8 @@ export function WorkbenchSidebar({
                   }
                 }}
                 aria-label="Search workspace"
-                placeholder={
-                  kind === 'document'
-                    ? 'Search actions, folios, clauses…'
-                    : 'Search actions, folios, slides…'
-                }
-                className="h-9 pl-9 pr-10"
+                placeholder="Search actions, folios…"
+                className="h-9 pl-9 pr-14"
               />
               {searchQuery ? (
                 <button
@@ -743,7 +739,7 @@ export function WorkbenchSidebar({
                   aria-hidden="true"
                   className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 font-code text-[11px] text-text-muted dark:text-dark-on-surface-muted"
                 >
-                  ⌘K
+                  {SEARCH_SHORTCUT_LABEL}
                 </span>
               )}
             </div>
@@ -1048,7 +1044,7 @@ export function WorkbenchSidebar({
                         const isMenuOpen =
                           folioContextMenu?.targetIds.includes(item.id) ?? false;
                         const kindLabel =
-                          item.mode === '16:9 Presentation' ? '16:9 Deck' : 'A4 Document';
+                          formatFolioFormatLabel(item.mode);
                         const version =
                           item.draft?.cover?.['cov-version'] ||
                           item.presentation?.version ||

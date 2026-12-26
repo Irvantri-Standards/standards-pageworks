@@ -114,7 +114,7 @@ export function WorkbenchPreflightPanel({
             onClick={onOpenExport}
             className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-control dark:bg-dark-control text-label-lg text-light-on-control dark:text-dark-on-control hover:bg-light-control-hover dark:hover:bg-dark-control-hover transition-colors duration-state-change cursor-pointer`}
           >
-            Open Export
+            Open export
           </button>
         </div>
       ) : (
