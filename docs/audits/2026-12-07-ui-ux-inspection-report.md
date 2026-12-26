@@ -80,12 +80,12 @@ draft_pilot: false
 
 ## 4. Summary
 
-The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irvantri / Dark surface hierarchy provide a strong foundation, and print-faithful A4 / 16:9 sheet previews remain isolated and legible across themes. Live multi-viewport inspection, exhaustive component review across interactive chrome, and `8619b54` follow-up re-verification identified **27 findings** (`3` `Blocking`, `12` `Required`, `12` `Advisory`), including **14 `Major` non-conformities** and **13 observations** (with `5` findings closed as of `8619b54`: `F01`, `F06`, `F08`, `F09`, `F10`). OpenCode's `c6f498b` re-verification and Gemini Task's independent confirmation measured all four `F02` sub-defects within their criteria. T4 convergence landed in #166 and passed main/live checks at `f93bdfe`; F02 is now Closed (2026-12-09 WITA). On 2026-12-26, F04, F05 and F07 were closed. The baseline remains Open: 9 Closed, 18 Open.
+The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irvantri / Dark surface hierarchy provide a strong foundation, and print-faithful A4 / 16:9 sheet previews remain isolated and legible across themes. Live multi-viewport inspection, exhaustive component review across interactive chrome, and `8619b54` follow-up re-verification identified **27 findings** (`3` `Blocking`, `12` `Required`, `12` `Advisory`), including **14 `Major` non-conformities** and **13 observations** (with `5` findings closed as of `8619b54`: `F01`, `F06`, `F08`, `F09`, `F10`). OpenCode's `c6f498b` re-verification and Gemini Task's independent confirmation measured all four `F02` sub-defects within their criteria. T4 convergence landed in #166 and passed main/live checks at `f93bdfe`; F02 is now Closed (2026-12-09 WITA). On 2026-12-26, F04, F05, F07 and F15 were closed, and the closure of F03 on 2026-12-16 was recorded. The baseline remains Open: 11 Closed, 16 Open.
 
 | Priority | Baseline count | Open | Closed |
 | :--- | ---: | ---: | ---: |
 | `Blocking` | `3` | `0` | `3` |
-| `Required` | `12` | `6` | `6` |
+| `Required` | `12` | `4` | `8` |
 | `Advisory` | `12` | `12` | `0` |
 
 | Defect Class *(Pageworks UI Pilot Taxonomy)* | Count |
@@ -105,7 +105,7 @@ The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irv
 
 **Release / promotion recommendation:** `Proceed with conditions`
 
-> Derived from `G03 (v1.0.0) §5.11.4` as of 2026-12-26: all three Blocking findings (F01, F02, F10) are Closed; no open Critical finding, newly introduced unwaived SHALL breach, or overdue unwaived Major is recorded. The six remaining Required Major non-conformities (F03, F11–F15) are pre-existing and within their 2026-12-28 due date. Twelve Advisory observations (O01–O12) remain Open. The 18 open findings require continued tracking and applicable protected-area authorization; recommendation is `Proceed with conditions`, not `Proceed`. This is a recommendation, not Approver acceptance or a new whole-site inspection. F02 closure rests on independent reviewer confirmation and merged T4 evidence, not merely PR #146 merge.
+> Derived from `G03 (v1.0.0) §5.11.4` as of 2026-12-26: all three Blocking findings (F01, F02, F10) are Closed; no open Critical finding, newly introduced unwaived SHALL breach, or overdue unwaived Major is recorded. The four remaining Required Major non-conformities (F11–F14) are pre-existing and within their 2026-12-28 due date. Twelve Advisory observations (O01–O12) remain Open. The 16 open findings require continued tracking and applicable protected-area authorization; recommendation is `Proceed with conditions`, not `Proceed`. This is a recommendation, not Approver acceptance or a new whole-site inspection. F02 closure rests on independent reviewer confirmation and merged T4 evidence, not merely PR #146 merge.
 
 ## 5. Findings
 
@@ -208,11 +208,11 @@ The core 3-pane workbench architecture, collapsed `56 px` rails, and Light / Irv
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Hary Irfantri |
 | **Due Date** | `2026-12-28` |
-| **Status** | `Open` |
+| **Status** | `Closed` |
 | **Inspection ID & Scope Reference** | `PW-INSP-20261207-01` — `390×844` Compact mobile prose writing surface |
 | **Protected / Finalized Area** | `No` |
-| **Remediation PR** | `R2.1` (`—`) |
-| **Closure Evidence** | `—` |
+| **Remediation PR** | `R2.1` ([#269](https://github.com/Irvantri-Standards/standards-pageworks/pull/269), merged 2026-12-12) |
+| **Closure Evidence** | `D02 (v2.1.0) §5.1.2`: the trigger lies inside the viewport and its clipping ancestors and opens the menu at 320, 390, 639 and 640 px ([Pilot 1 report](2026-12-16-pilot1-targeted-inspection-report.md), `PAGEWORKS-PILOT1-RERUN-10` on `9152a50`). Its size, 24×24 px (`B04 (v1.3.0) §5.1.4`), stays open under F12; [confirmed by the Repository Owner](https://github.com/Irvantri-Standards/standards-pageworks/issues/421#issuecomment-8101393108) |
 | **Automation Gap** | `Yes — check T4 (compact-viewport control clipping assertion), workflow e2e` |
 
 **Observed behavior.** `<main id="writing-surface">` applies `overflow-hidden px-space-4 sm:px-space-8` (`16 px` left padding below `640 px`), while `#btn-slash-trigger` positions at `absolute -left-7 w-6 h-6` (`left: -28px`), clipping its left half off the viewport.
@@ -651,11 +651,11 @@ Additional off-tier desktop heights (`B04 §5.1.4`: `30 / 36 / 44 px`): `48 px` 
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Hary Irfantri |
 | **Due Date** | `2026-12-28` |
-| **Status** | `Open` |
+| **Status** | `Closed` |
 | **Inspection ID & Scope Reference** | `PW-INSP-20261207-01` — Active UI copy & nomenclature audit (`§4B`) |
-| **Protected / Finalized Area** | `Yes — Protected-Area Authorization: pending (for WorkspaceLaunchpadHeader.tsx:539 tooltip if modified)` |
-| **Remediation PR** | `R5` (`—`) |
-| **Closure Evidence** | `—` |
+| **Protected / Finalized Area** | Yes — [Protected-Area Authorization](https://github.com/Irvantri-Standards/standards-pageworks/issues/419#issuecomment-8101187162) of 2026-12-26 for the import tooltip |
+| **Remediation PR** | `R5` ([#414](https://github.com/Irvantri-Standards/standards-pageworks/pull/414) and [#420](https://github.com/Irvantri-Standards/standards-pageworks/pull/420), merged 2026-12-26) |
+| **Closure Evidence** | `C02 §5.5`, `C03 §5.1.2` and `GLOSSARY.md`: none of the ten texts remains in the source or was found in both editors and search, and the shortcut follows the system (live at `83112c0a862c3b7848f2acbc97f28c4d415615c4`; Mac simulated); [confirmed by the Repository Owner](https://github.com/Irvantri-Standards/standards-pageworks/issues/421#issuecomment-8101393108) |
 | **Automation Gap** | `Yes — check T6 (extended RETIRED_UI_TERMS guard in scripts/check-static.mjs), workflow verify` |
 
 **Observed behavior.** Ten active UI text violations remain against `GLOSSARY.md` and `C03 §5.1.2` sentence case:
@@ -723,7 +723,8 @@ Per [`DESIGN.md §5`](../../DESIGN.md#L41-L46) and [`ARCHITECTURE.md §5`](../..
 
 | Finding ID | Item | Authorization required | Protected-Area Authorization reference | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| `PW-INSP-20261207-F02`, `F12`, `F13`, `F15`, `O04` | [`src/components/WorkspaceLaunchpadHeader.tsx`](../../src/components/WorkspaceLaunchpadHeader.tsx) (`Protected Working Area`) | `Yes` | `Granted 2026-12-07 17:55 UTC on #136, limited to this file and WorkspaceLibraryTable.tsx (R6.1 / PR #146); F02 re-verification was read-only` | `F02 Closed; other findings Open (authorization limited to F02)` |
+| `PW-INSP-20261207-F02`, `F12`, `F13`, `O04` | [`src/components/WorkspaceLaunchpadHeader.tsx`](../../src/components/WorkspaceLaunchpadHeader.tsx) (`Protected Working Area`) | `Yes` | `Granted 2026-12-07 17:55 UTC on #136, limited to this file and WorkspaceLibraryTable.tsx (R6.1 / PR #146); F02 re-verification was read-only` | `F02 Closed; other findings Open (authorization limited to F02)` |
+| `PW-INSP-20261207-F15` | [`src/components/WorkspaceLaunchpadHeader.tsx`](../../src/components/WorkspaceLaunchpadHeader.tsx) (`Protected Working Area`) | `Yes` | [Granted 2026-12-26 for the import tooltip only](https://github.com/Irvantri-Standards/standards-pageworks/issues/419#issuecomment-8101187162) | `Closed` |
 | `PW-INSP-20261207-F02`, `F13`, `O04`, `O06` | [`src/components/WorkspaceLibraryTable.tsx`](../../src/components/WorkspaceLibraryTable.tsx) (`Protected Working Area`) | `Yes` | `Granted 2026-12-07 17:55 UTC on #136, limited to this file and WorkspaceLaunchpadHeader.tsx (R6.1 / PR #146); F02 re-verification was read-only` | `F02 Closed; other findings Open (authorization limited to F02)` |
 | `PW-INSP-20261207-F11`, `F12`, `F14`, `O03` | [`src/components/PresentationOutlineRail.tsx`](../../src/components/PresentationOutlineRail.tsx) (`Protected Working Area`) | `Yes` | `pending` | `Open` |
 | `PW-INSP-20261207-F12`, `F14` | [`src/components/CustomSelect.tsx`](../../src/components/CustomSelect.tsx#L164-L218) (`Finalized UI Area`) | `Yes` | `pending` | `Open` |
@@ -769,7 +770,7 @@ Execute changes as seventeen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), ve
 | `PW-INSP-20261207-F09`, `O12` | `Yes` | `T3` (`theme-contrast-pairs`) | `verify` (`scripts/check-static.mjs`) | Fails if declared Light / Irvantri / Dark token pairs breach `B02` minimum contrast ratios (`scripts/baselines/theme-contrast.json`, `1` grandfathered entry after `R7.1`, shrinking ratchet) | `Active (#130)` |
 | `PW-INSP-20261207-F02`, `F03`, `F05`, `F07` | `Yes (viewport & control sweep)` | `T4` (`compact-320-reflow`) | `e2e` (`scripts/e2e/verify-pageworks.mjs`) | Fails on `320×640` overflow or clipped primary control outside WCAG 2.2 `1.4.10` two-dimensional sheet/scroll exceptions | `Active (#130; enhanced #166/#165)`; F02: populated fixture, hero/search alignment, native sticky text/ancestor/Tab/hit-test, selection containment and Actions dimensions/containment/hit-test at 320/359/360/479/480 px; all 20 groups passed [main E2E](https://github.com/Irvantri-Standards/standards-pageworks/actions/runs/48184581257/job/147896120344) and [live smoke](https://github.com/Irvantri-Standards/standards-pageworks/actions/runs/48184581282/job/147896120404) at f93bdfe, four independent negative controls detected. F03/F05/F07 retained the T4 linkage at that point. F05 and F07: `Active` in `scripts/e2e/verify-clipping.mjs` since [#418](https://github.com/Irvantri-Standards/standards-pageworks/pull/418). |
 | `PW-INSP-20261207-F10` | `Yes (dialog trap + axe)` | `T5` (`dialog-focus-trap`) | `e2e` (`scripts/e2e/verify-pageworks.mjs`) | Fails if focus escapes open `AssetInspectDialog` onto page DOM or `Escape` does not return focus to trigger (zero baseline) | `Active (#130)` |
-| `PW-INSP-20261207-F15` | `Yes` | `T6` (`retired-nomenclature-ext`) | `verify` (`scripts/check-static.mjs`) | Fails if `§4B` retired UI strings in non-test `src/` exceed `scripts/baselines/retired-nomenclature.json` (`18`, shrinking ratchet) | `Active (#130)` |
+| `PW-INSP-20261207-F15` | `Yes` | `T6` (`retired-nomenclature-ext`) | `verify` (`scripts/check-static.mjs`) | Fails if `§4B` retired UI strings in non-test `src/` exceed `scripts/baselines/retired-nomenclature.json` (`2`, shrinking ratchet; both are `Back` buttons) | `Active (#130)`; baseline lowered from 18 in #418. It does not cover the import tooltip |
 | `PW-INSP-20261207-O11` | `Yes` | `T7` (`robots-txt-response`) | `e2e` (`scripts/e2e/verify-pageworks.mjs`) | Fails if `GET /robots.txt` returns SPA HTML or an invalid/missing robots policy instead of the expected text response | `Proposed` |
 | `PW-INSP-20261207-O10` | `Yes` | `T8` (`workspace-short-list-shell`) | `e2e` (`scripts/e2e/verify-pageworks.mjs`) | With a short seeded folio list at `1440×900`, fails if the gap between the library card and available shell bottom exceeds `32 px` | `Proposed` |
 | `PW-INSP-20261207-F04`, `F06`, `F08`, `F11`, `F12`, `F13`, `O01`–`O09` | `No — subjective visual layout, hover probe logic, or qualitative UX polish` | `—` | `—` | Verified through one-concern PR review and `H01 §5.8.1` manual spot checks | `—` |
@@ -782,7 +783,7 @@ Execute changes as seventeen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), ve
 | :--- | :--- | :--- | :--- | :--- |
 | `PW-INSP-20261207-F01` | `Closed` | `2026-12-07` | `Zero unresolved *-space-* utilities in src/ (PR #123; T1 zero-baseline gate active via #130)` | `Hary Irfantri (PR #123 merge approval)` |
 | `PW-INSP-20261207-F02` | `Closed` | `2026-12-09` (WITA) | D02/D03 reflow: 0 px hero protrusion; 83.64 px placeholder in 110 px CSS content, actual Tab/pointer access; Clear contained in 286 px strip; 44×44 px Actions in 44 px content box at 320 px, all boundary sweeps pass. [Merged T4 #166](https://github.com/Irvantri-Standards/standards-pageworks/pull/166) and [live smoke](https://github.com/Irvantri-Standards/standards-pageworks/actions/runs/48184581282/job/147896120404) at f93bdfe: 20/20 groups. | [Gemini (Task: Linux sandbox + GitHub MCP), independent Inspection Reviewer](https://github.com/Irvantri-Standards/standards-pageworks/pull/164#issuecomment-7531551860); automation [independent review](https://github.com/Irvantri-Standards/standards-pageworks/pull/166#issuecomment-7534235304) and Owner-authorized merge #166 |
-| `PW-INSP-20261207-F03` | `Open` | `—` | `—` | `—` |
+| `PW-INSP-20261207-F03` | `Closed` | `2026-12-16` | `D02 (v2.1.0) §5.1.2`: the trigger lies inside the viewport and its clipping ancestors and opens the menu at 320, 390, 639 and 640 px ([Pilot 1 report](2026-12-16-pilot1-targeted-inspection-report.md), `PAGEWORKS-PILOT1-RERUN-10` on `9152a50`). Its size, 24×24 px (`B04 (v1.3.0) §5.1.4`), stays open under F12; [#269](https://github.com/Irvantri-Standards/standards-pageworks/pull/269). Recorded here on 2026-12-26 | [Hary Irfantri](https://github.com/Irvantri-Standards/standards-pageworks/issues/421#issuecomment-8101393108) |
 | `PW-INSP-20261207-F04` | `Closed` | `2026-12-26` | `D03 §5.3.3` and `B04 §5.1.3`: no horizontal scrolling in either panel at 1440, 768, 390 and 320 px, rows are cards below 768 px, and the add buttons sit 16 px below the rows (live at `09d2b4ed10ff5e7c4f71bbca1890d9594dee9805`); [#411](https://github.com/Irvantri-Standards/standards-pageworks/pull/411) | [Hary Irfantri](https://github.com/Irvantri-Standards/standards-pageworks/issues/415#issuecomment-8099874551) |
 | `PW-INSP-20261207-F05` | `Closed` | `2026-12-26` | `D03 §5.2.6`: with one folio, all 7 options are fully visible by hit test at 1440 px in Light, Irvantri and Dark and at 1280 px in Light (live at `09d2b4ed10ff5e7c4f71bbca1890d9594dee9805`); [#412](https://github.com/Irvantri-Standards/standards-pageworks/pull/412). Automated check: [#418](https://github.com/Irvantri-Standards/standards-pageworks/pull/418) | [Hary Irfantri](https://github.com/Irvantri-Standards/standards-pageworks/issues/415#issuecomment-8099874551) |
 | `PW-INSP-20261207-F06` | `Closed` | `2026-12-07` | `D02 §5.4.1 satisfied: all three active view shells use `flex-1 min-h-0` (`H_SCREEN_HITS=0`); verified by PR #138 with `npm run check` and Playwright E2E | `Hary Irfantri (PR #138 merge approval)` |
@@ -794,7 +795,7 @@ Execute changes as seventeen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), ve
 | `PW-INSP-20261207-F12` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-F13` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-F14` | `Open` | `—` | `—` | `—` |
-| `PW-INSP-20261207-F15` | `Open` | `—` | `—` | `—` |
+| `PW-INSP-20261207-F15` | `Closed` | `2026-12-26` | `C02 §5.5`, `C03 §5.1.2` and `GLOSSARY.md`: none of the ten texts remains in the source or was found in both editors and search, and the shortcut follows the system (live at `83112c0a862c3b7848f2acbc97f28c4d415615c4`; Mac simulated); [#414](https://github.com/Irvantri-Standards/standards-pageworks/pull/414), [#420](https://github.com/Irvantri-Standards/standards-pageworks/pull/420) | [Hary Irfantri](https://github.com/Irvantri-Standards/standards-pageworks/issues/421#issuecomment-8101393108) |
 | `PW-INSP-20261207-O01` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-O02` | `Open` | `—` | `—` | `—` |
 | `PW-INSP-20261207-O03` | `Open` | `—` | `—` | `—` |
@@ -812,7 +813,7 @@ Execute changes as seventeen strict one-concern `PR`s (`G01 (v2.0.0) §5.5`), ve
 
 > Historical measurements remain tied to 4bc3100 and 8619b54; F02 re-verification at c6f498b, [independent reviewer confirmation](https://github.com/Irvantri-Standards/standards-pageworks/pull/164#issuecomment-7531551860) and [merged T4 automation](https://github.com/Irvantri-Standards/standards-pageworks/pull/166) with [live smoke](https://github.com/Irvantri-Standards/standards-pageworks/actions/runs/48184581282/job/147896120404) at f93bdfe establish closure under G03 §§5.7.5, 5.10.3–5.10.5 and 5.11.1. That update left six findings Closed and 21 Open.
 
-> Update of 2026-12-26: F04, F05 and F07 are Closed, which leaves nine Closed and 18 Open. The automated check for F05 and F07 merged in [#418](https://github.com/Irvantri-Standards/standards-pageworks/pull/418) and fails on the build before the fixes (`5371ee5`). Measured in Chromium on the live site by Claude (Code / Web), which also wrote the fixes; the Repository Owner confirmed the evidence. Other browsers and screen readers were not tested. No other finding is closed by this update.
+> Update of 2026-12-26: F04, F05, F07 and F15 are Closed. F03 was closed on 2026-12-16 in the Pilot 1 report and is now recorded here. This leaves 11 Closed and 16 Open. The automated check for F05 and F07 merged in [#418](https://github.com/Irvantri-Standards/standards-pageworks/pull/418) and fails on the build before the fixes (`5371ee5`). Measured in Chromium on the live site by Claude (Code / Web), which also wrote the fixes; the Repository Owner confirmed the evidence. Other browsers and screen readers were not tested. No other finding is closed by this update.
 
 ## 10. Review Date
 
