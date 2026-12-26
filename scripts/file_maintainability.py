@@ -1,4 +1,7 @@
-"""Report file maintainability findings for a Git range or tracked inventory."""
+"""Report file maintainability findings for a Git range or tracked inventory (H01 §5.9).
+
+Maintained in Irvantri-Standards/standards-hub. Other repositories keep an identical copy: change it there.
+"""
 
 import argparse
 import json
@@ -6,12 +9,14 @@ import subprocess
 from fnmatch import fnmatchcase
 from pathlib import Path, PurePosixPath
 
+# Where Git runs. main() replaces it with the top level of the checkout to scan.
+ROOT = Path(__file__).resolve().parent
 SOURCE = {".c", ".cpp", ".css", ".go", ".html", ".js", ".jsx", ".mjs", ".py", ".rs",
           ".sh", ".sql", ".ts", ".tsx", ".vue"}
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args])
+    return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
 def matches(path, patterns):
@@ -86,10 +91,9 @@ def changed_paths(base, head):
 
 
 def inventory(policy):
-    root = Path(git("rev-parse", "--show-toplevel").decode("utf-8", "surrogateescape").rstrip("\n"))
-    paths = git("ls-files", "--full-name", "-z", "--", ":/").decode("utf-8", "surrogateescape").split("\0")
+    paths = git("ls-files", "-z").decode("utf-8", "surrogateescape").split("\0")
     for name in paths:
-        path = root / name
+        path = ROOT / name
         if name and not path.is_symlink() and path.is_file():
             finding = measure(name, path.read_bytes(), policy)
             if finding and finding["severity"] in ("review", "critical", "generated"):
@@ -126,19 +130,47 @@ def review(base, head, policy):
         yield finding
 
 
+def load_policy(path):
+    policy = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        for key in ("paths", "exclusions", "lines"):
+            for name, values in policy[key].items():
+                if not isinstance(values, list):
+                    raise TypeError(f"{key}: {name} is not a list")
+        pairs = [(preferred, review) for preferred, review in policy["lines"].values()]
+        warning, large, critical = policy["bytes"]
+        # Comparing the limits fails if one of them is not a number.
+        sorted([warning, large, critical, *(limit for pair in pairs for limit in pair), 0])
+    except KeyError as exc:
+        raise ValueError(f"missing key {exc}") from exc
+    except (AttributeError, TypeError, ValueError) as exc:
+        raise ValueError(f"wrong structure: {exc}") from exc
+    return policy
+
+
 def main():
+    global ROOT
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--inventory", action="store_true")
     mode.add_argument("--base")
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--policy", type=Path, default=Path(__file__).with_name("file-maintainability.json"))
+    parser.add_argument("--repo", type=Path, default=ROOT,
+                        help="a directory in the checkout to scan (default: the checkout that contains this script)")
     args = parser.parse_args()
-    policy = json.loads(args.policy.read_text(encoding="utf-8"))
     try:
+        policy = load_policy(args.policy)
+    except (OSError, ValueError) as exc:
+        parser.exit(2, f"File maintainability comparison unavailable: policy {args.policy}: {exc}\n")
+    try:
+        ROOT = args.repo
+        ROOT = Path(git("rev-parse", "--show-toplevel").decode("utf-8", "surrogateescape").rstrip("\r\n"))
         results = list(inventory(policy) if args.inventory else review(args.base, args.head, policy))
-    except (subprocess.CalledProcessError, OSError) as exc:
-        parser.exit(2, f"File maintainability comparison unavailable: {exc}\n")
+    except (OSError, subprocess.CalledProcessError) as exc:
+        missing = isinstance(exc, FileNotFoundError) and exc.filename == "git"
+        hint = "Missing required runtime: git. Install Git and retry. " if missing else ""
+        parser.exit(2, f"{hint}File maintainability comparison unavailable: {exc}\n")
     print(json.dumps(results, indent=2, sort_keys=True))
 
 

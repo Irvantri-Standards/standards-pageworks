@@ -27,12 +27,14 @@
  *      - `aria-selected` on `<tr>` requires an enclosing `<table role="grid">` (or `role="treegrid"`)
  *      - `StatusBadge.tsx` must not declare unconditional `role="status"`
  *      - `role="tabpanel"` elements must reference an `aria-labelledby` ID owned by a `role="tab"` control
+ *  15. The file-size checker is the unchanged copy from Standards Hub, at the commit of its workflow (docs/adr/0058)
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
+import { checkSharedChecker } from './shared-checker.mjs';
 import { diffSkillTrees } from './sync-skills.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -437,6 +439,9 @@ if (fs.existsSync(workflowsDir)) {
     });
   }
 }
+
+// 15. Shared file-size checker
+failures.push(...checkSharedChecker(ROOT).map((problem) => `[shared-checker] ${problem}`));
 
 // 9. Multi-platform agent instruction shims & repo-local skills
 for (const requiredFile of ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md']) {

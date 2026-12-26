@@ -10,6 +10,11 @@ The [policy](../scripts/file-maintainability.json)
 defines the file roles, thresholds and exclusions. The [starting inventory](../scripts/file-maintainability-baseline.json)
 records existing excesses and generated sizes. Git comparison uses the merge base
 and follows detected renames. CI reports findings without blocking the pull request.
+The job `report` fails only when the report cannot be made.
+
+The checker is an identical copy of the one in [Standards Hub](https://github.com/Irvantri-Standards/standards-hub)
+([ADR 0058](adr/0058-shared-file-size-checker.md)). Change it there. To take a new version, update
+the copy, its digest and commit in `scripts/shared-checker.mjs`, and the workflow pin in one pull request.
 
 From the repository root, run `python3 scripts/file_maintainability.py --inventory`
 for the tracked working files, or `python3 scripts/file_maintainability.py --base origin/main --head HEAD`

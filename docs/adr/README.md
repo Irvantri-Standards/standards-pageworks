@@ -63,3 +63,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0055](0055-neutrality-operations-and-coverage.md) | List every operation in the neutrality profile and record enforcing coverage | Accepted |
 | [0056](0056-adopt-h02-v410.md) | Adopt H02 v4.1.0: R2 approval with an eligible proactive warning | Accepted |
 | [0057](0057-target-g01-v810.md) | Target G01 v8.1.0: rules for retiring a repository | Accepted |
+| [0058](0058-shared-file-size-checker.md) | Use the shared file-size checker | Accepted |

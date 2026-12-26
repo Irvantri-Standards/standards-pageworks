@@ -48,7 +48,7 @@ jobs:
           bash scripts/capture-log.sh UNIT_LOG npm test
 
       - name: Test the CI evidence helper
-        run: node --test scripts/ci-evidence.test.mjs scripts/dependency-upgrade.test.mjs scripts/inspection-exec/run.test.mjs
+        run: node --test scripts/ci-evidence.test.mjs scripts/dependency-upgrade.test.mjs scripts/inspection-exec/run.test.mjs scripts/shared-checker.test.mjs
 
       - name: Build production bundle (vite build + build-info.json)
         id: build
