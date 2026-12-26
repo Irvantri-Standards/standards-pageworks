@@ -20,6 +20,23 @@ const TOC_DEPTH_OPTIONS = [
   { value: 'Full depth (H1–H3)', label: 'Full depth' },
 ];
 
+const CELL = 'block md:table-cell min-w-0 md:px-space-2 md:py-space-2';
+const DISTRIBUTION_ROW = 'flex flex-col gap-space-3 p-space-3 md:table-row';
+const REVISION_ROW =
+  'grid grid-cols-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)_auto] gap-space-3 p-space-3';
+
+/** Visible column name inside a row; the field itself carries the accessible name. */
+function CellLabel({ children, className = '' }: { children: string; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`block pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted ${className}`}
+    >
+      {children}
+    </span>
+  );
+}
+
 interface DistributionListPanelProps {
   distributionRows: DistributionRow[];
   onChangeDistributionRows: (rows: DistributionRow[]) => void;
@@ -38,7 +55,7 @@ export function DistributionListPanel({
   return (
       <div
         id="distribution-panel"
-        className="mx-1 sm:mx-9 flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
+        className="min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
       >
         <div className="shrink-0 flex flex-wrap items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
@@ -63,9 +80,9 @@ export function DistributionListPanel({
           </label>
         </div>
 
-        <div className="flex-1 min-h-0 border border-border-subtle dark:border-dark-surface-muted rounded-sm overflow-auto">
-          <table className="w-full min-w-[460px] text-left border-collapse text-body-md">
-            <thead className="sticky top-0 z-10">
+        <div className="min-h-0 border border-border-subtle dark:border-dark-surface-muted rounded-sm overflow-auto">
+          <table role="table" className="block md:table w-full text-left border-collapse text-body-md">
+            <thead className="hidden md:table-header-group sticky top-0 z-10">
               <tr className="bg-light-canvas dark:bg-dark-canvas border-b border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                 <th className="px-space-3 py-space-2">Name</th>
                 <th className="px-space-3 py-space-2">Role</th>
@@ -75,10 +92,11 @@ export function DistributionListPanel({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border-subtle dark:divide-dark-surface-muted">
+            <tbody role="rowgroup" className="block md:table-row-group divide-y divide-border-subtle dark:divide-dark-surface-muted">
               {distributionRows.map((row, idx) => (
-                <tr key={idx}>
-                  <td className="px-space-2 py-space-2">
+                <tr key={idx} role="row" className={DISTRIBUTION_ROW}>
+                  <td role="cell" className={CELL}>
+                    <CellLabel className="md:hidden">Name</CellLabel>
                     <FormInput
                       type="text"
                       density="table"
@@ -92,7 +110,8 @@ export function DistributionListPanel({
                       }}
                     />
                   </td>
-                  <td className="px-space-2 py-space-2">
+                  <td role="cell" className={CELL}>
+                    <CellLabel className="md:hidden">Role</CellLabel>
                     <FormInput
                       type="text"
                       density="table"
@@ -106,7 +125,8 @@ export function DistributionListPanel({
                       }}
                     />
                   </td>
-                  <td className="px-space-2 py-space-2">
+                  <td role="cell" className={CELL}>
+                    <CellLabel className="md:hidden">Organization</CellLabel>
                     <FormInput
                       type="text"
                       density="table"
@@ -120,7 +140,7 @@ export function DistributionListPanel({
                       }}
                     />
                   </td>
-                  <td className="px-space-2 py-space-2 text-right w-10">
+                  <td role="cell" className={`${CELL} text-right md:w-10`}>
                     <button
                       type="button"
                       title="Remove recipient"
@@ -177,7 +197,7 @@ export function ContentsSettingsPanel({
   return (
       <div
         id="contents-panel"
-        className="mx-1 sm:mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-5"
+        className="min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-5"
       >
         <div className="flex items-start gap-space-3">
           <ListBulletIcon className="w-6 h-6 text-light-primary dark:text-dark-primary mt-0.5" />
@@ -310,7 +330,7 @@ export function RevisionHistoryPanel({
   return (
       <div
         id="revisions-panel"
-        className="mx-1 sm:mx-9 flex-1 min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
+        className="min-h-0 irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
       >
         <div className="shrink-0 flex flex-wrap items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
@@ -335,24 +355,13 @@ export function RevisionHistoryPanel({
           </label>
         </div>
 
-        <div className="flex-1 min-h-0 border border-border-subtle dark:border-dark-surface-muted rounded-sm overflow-auto">
-          <table className="w-full min-w-[580px] text-left border-collapse text-body-md">
-            <thead className="sticky top-0 z-10">
-              <tr className="bg-light-canvas dark:bg-dark-canvas border-b border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
-                <th className="px-space-3 py-space-2">Version</th>
-                <th className="px-space-3 py-space-2">Date</th>
-                <th className="px-space-3 py-space-2">Type</th>
-                <th className="px-space-3 py-space-2">Summary of changes</th>
-                <th className="px-space-3 py-space-2">Approver</th>
-                <th className="px-space-2 py-space-2 w-10 text-right">
-                  <span className="sr-only">Actions</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border-subtle dark:divide-dark-surface-muted">
+        <div className="min-h-0 border border-border-subtle dark:border-dark-surface-muted rounded-sm overflow-auto">
+          <table role="table" aria-label="Revision History" className="block w-full text-left text-body-md">
+            <tbody role="rowgroup" className="block divide-y divide-border-subtle dark:divide-dark-surface-muted">
               {revisionRows.map((row, idx) => (
-                <tr key={idx}>
-                  <td className="px-space-2 py-space-2 w-24">
+                <tr key={idx} role="row" className={REVISION_ROW}>
+                  <td role="cell" className="block min-w-0">
+                    <CellLabel>Version</CellLabel>
                     <FormInput
                       type="text"
                       density="table"
@@ -367,7 +376,8 @@ export function RevisionHistoryPanel({
                       }}
                     />
                   </td>
-                  <td className="px-space-2 py-space-2 w-32">
+                  <td role="cell" className="block min-w-0">
+                    <CellLabel>Date</CellLabel>
                     <FormInput
                       type="text"
                       density="table"
@@ -382,7 +392,8 @@ export function RevisionHistoryPanel({
                       }}
                     />
                   </td>
-                  <td className="px-space-2 py-space-2 w-24">
+                  <td role="cell" className="block min-w-0">
+                    <CellLabel>Type</CellLabel>
                     <FormInput
                       type="text"
                       density="table"
@@ -396,21 +407,8 @@ export function RevisionHistoryPanel({
                       }}
                     />
                   </td>
-                  <td className="px-space-2 py-space-2">
-                    <FormInput
-                      type="text"
-                      density="table"
-                      value={row.summary}
-                      placeholder="Summary of changes"
-                      aria-label="Summary of changes"
-                      onChange={(e) => {
-                        const next = [...revisionRows];
-                        next[idx] = { ...next[idx], summary: e.target.value };
-                        onChangeRevisionRows(next);
-                      }}
-                    />
-                  </td>
-                  <td className="px-space-2 py-space-2 w-28">
+                  <td role="cell" className="block min-w-0 md:col-span-2">
+                    <CellLabel>Approver</CellLabel>
                     <FormInput
                       type="text"
                       density="table"
@@ -424,7 +422,22 @@ export function RevisionHistoryPanel({
                       }}
                     />
                   </td>
-                  <td className="px-space-2 py-space-2 text-right w-10">
+                  <td role="cell" className="block min-w-0 col-span-2 md:col-span-4">
+                    <CellLabel>Summary of changes</CellLabel>
+                    <FormInput
+                      type="text"
+                      density="table"
+                      value={row.summary}
+                      placeholder="Summary of changes"
+                      aria-label="Summary of changes"
+                      onChange={(e) => {
+                        const next = [...revisionRows];
+                        next[idx] = { ...next[idx], summary: e.target.value };
+                        onChangeRevisionRows(next);
+                      }}
+                    />
+                  </td>
+                  <td role="cell" className="block col-span-2 md:col-span-1 self-end text-right">
                     <button
                       type="button"
                       title="Remove revision"
@@ -486,7 +499,7 @@ export function BackpageSettingsPanel({
   return (
       <div
         id="backpage-panel"
-        className="mx-1 sm:mx-9 flex-1 min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
+        className="min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-4"
       >
         <div className="shrink-0 flex flex-wrap items-center justify-between gap-space-4 pb-space-3 border-b border-border-subtle dark:border-dark-surface-muted">
           <div>
