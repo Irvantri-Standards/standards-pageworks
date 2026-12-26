@@ -139,6 +139,76 @@ async function verifyKeyboard(page, view) {
   await press('Escape', 'beta', []);
 }
 
+/** Everything opened from a figure's actions menu gives focus back to that figure's actions button (#396). */
+async function verifyMenuFocus(page, view) {
+  const label = `Figures menu focus (${view})`;
+  const returned = async (name, step) => {
+    const expected = `BUTTON:Actions for ${name}`;
+    for (let i = 0; i < 20 && (await focused(page)) !== expected; i++) await page.waitForTimeout(50);
+    assert.equal(await focused(page), expected, `${label}: ${step}`);
+  };
+  const closeDialog = async (button) => {
+    await dialogOf(page).getByRole('button', { name: button, exact: true }).click();
+    await dialogOf(page).waitFor({ state: 'detached' });
+  };
+  const nameField = () => panelOf(page).getByRole('textbox', { name: 'New figure name' });
+  const startRename = async (name) => {
+    await menuAction(page, name, 'Rename');
+    await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'New figure name');
+  };
+  const rename = async (name, stem) => {
+    await startRename(name);
+    await nameField().fill(stem);
+    await nameField().press('Enter');
+  };
+  await page.locator(`#btn-assets-view-${view}`).click();
+
+  await panelOf(page).getByRole('button', { name: 'Actions for alpha.png', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Inspect', exact: true }).focus();
+  await page.keyboard.press('Escape');
+  await page.getByRole('menu').waitFor({ state: 'detached' });
+  await returned('alpha.png', 'Escape in the menu');
+
+  await menuAction(page, 'alpha.png', 'Delete');
+  await closeDialog('Cancel');
+  await returned('alpha.png', 'cancelled delete');
+
+  await replace(page, 'beta.png', { name: 'new.png', mimeType: 'image/png', buffer: Buffer.from(PNG_2, 'base64') });
+  await dialogOf(page).waitFor();
+  await closeDialog('Cancel');
+  await returned('beta.png', 'cancelled replacement');
+
+  await menuAction(page, 'alpha.png', 'Inspect');
+  await dialogOf(page).waitFor();
+  await page.keyboard.press('Escape');
+  await dialogOf(page).waitFor({ state: 'detached' });
+  await returned('alpha.png', 'closed inspector');
+
+  await startRename('alpha.png');
+  await nameField().press('Escape');
+  await returned('alpha.png', 'rename cancelled with Escape');
+  await startRename('alpha.png');
+  await panelOf(page).getByRole('button', { name: 'Cancel', exact: true }).click();
+  await returned('alpha.png', 'rename cancelled with its button');
+
+  await rename('delta.svg', 'omega');
+  await returned('omega.svg', 'saved rename');
+  await rename('omega.svg', 'delta');
+  await returned('delta.svg', 'saved rename back');
+
+  // The figure is also used in an Approved folio, so this rename asks first.
+  await rename('beta.png', 'bravo');
+  await dialogOf(page).waitFor();
+  await closeDialog('Cancel');
+  await returned('beta.png', 'rename cancelled in its confirmation');
+  await rename('beta.png', 'bravo');
+  await closeDialog('Rename everywhere');
+  await returned('bravo.png', 'confirmed rename');
+  await rename('bravo.png', 'beta');
+  await closeDialog('Rename everywhere');
+  await returned('beta.png', 'confirmed rename back');
+}
+
 async function verifyCancelledActions(page) {
   const label = 'Figures cancel';
   const before = await stored(page);
@@ -285,6 +355,8 @@ export async function verifyFiguresPanel(browser, url) {
       await verifyKeyboard(page, view);
     }
     console.log('PASS [figures] Selection and keyboard focus work in the list and grid views');
+    for (const view of ['grid', 'list']) await verifyMenuFocus(page, view);
+    console.log('PASS [figures] Focus returns to the figure after its actions menu, dialogs and rename field close');
     await verifyCancelledActions(page);
     console.log('PASS [figures] Cancelled and refused actions leave folios and figures unchanged');
     const expected = await verifySharedReplacement(page, await verifyInsertion(page));
