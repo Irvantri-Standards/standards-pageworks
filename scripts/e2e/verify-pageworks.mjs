@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { PDFDocument } from 'pdf-lib';
 import { verifyFiguresPanel } from './verify-figures.mjs';
 import { verifyCompactPreviewHeader, verifyStatusFilterOptions } from './verify-clipping.mjs';
+import { waitForRelease } from './wait-for-release.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
@@ -60,51 +61,6 @@ async function waitForServer(url, timeoutMs = 15000) {
     await new Promise((r) => setTimeout(r, 200));
   }
   throw new Error(`Timed out waiting for preview server at ${url}`);
-}
-
-async function waitForDeployedSha(baseUrl, expectedSha, timeoutSec) {
-  const normalizedExpected = expectedSha.trim().toLowerCase();
-  const start = Date.now();
-  const deadline = start + timeoutSec * 1000;
-  let lastSeen = 'unreachable';
-
-  console.log(
-    `Waiting up to ${timeoutSec}s for ${baseUrl}build-info.json to serve commit ${normalizedExpected.slice(0, 7)}…`
-  );
-
-  while (Date.now() < deadline) {
-    try {
-      const res = await fetch(`${baseUrl}build-info.json?t=${Date.now()}`, {
-        headers: { 'Cache-Control': 'no-cache' },
-      });
-      if (res.ok) {
-        const info = await res.json();
-        const liveSha = String(info?.sha || '').trim().toLowerCase();
-        lastSeen = liveSha ? `${liveSha.slice(0, 7)} (built ${info.builtAt || 'unknown'})` : 'empty sha';
-        if (
-          liveSha &&
-          (liveSha === normalizedExpected ||
-            liveSha.startsWith(normalizedExpected) ||
-            normalizedExpected.startsWith(liveSha))
-        ) {
-          const elapsed = ((Date.now() - start) / 1000).toFixed(1);
-          console.log(`PASS [deploy] Live edge is serving commit ${liveSha.slice(0, 7)} after ${elapsed}s`);
-          return;
-        }
-      } else {
-        lastSeen = `HTTP ${res.status}`;
-      }
-    } catch (err) {
-      lastSeen = err instanceof Error ? err.message : String(err);
-    }
-    const elapsed = Math.round((Date.now() - start) / 1000);
-    console.log(`  [${elapsed}s] still waiting (live=${lastSeen})…`);
-    await new Promise((r) => setTimeout(r, 5000));
-  }
-
-  throw new Error(
-    `Timed out after ${timeoutSec}s waiting for ${baseUrl}build-info.json to match ${normalizedExpected.slice(0, 7)} (last seen: ${lastSeen})`
-  );
 }
 
 async function runAxe(page, label) {
@@ -1690,7 +1646,7 @@ if (!TARGET_URL_ARG) {
 
 try {
   if (WAIT_FOR_SHA) {
-    await waitForDeployedSha(BASE_URL, WAIT_FOR_SHA, WAIT_TIMEOUT_SEC);
+    await waitForRelease(BASE_URL, WAIT_FOR_SHA, WAIT_TIMEOUT_SEC);
   } else if (server) {
     await waitForServer(BASE_URL);
     console.log(`Preview server ready at ${BASE_URL}`);
