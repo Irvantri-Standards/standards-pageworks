@@ -562,7 +562,7 @@ export function WorkspaceLaunchpadHeader({
           type="button"
           onClick={onImport}
           aria-label="Import folio"
-          title="Import .pageworks.json, .md, .html, .htm, or .txt"
+          title="Import folio"
           className="pw-lp-morph pw-lp-btn pw-lp-outline pointer-events-auto"
         >
           <UploadIcon className="w-4 h-4" />
