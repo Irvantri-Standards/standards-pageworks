@@ -314,8 +314,8 @@ export function A4PreviewPane({
       className="flex-1 min-h-0 flex flex-col"
     >
       {/* Preview Stage Controls */}
-      <div className="shrink-0 h-9 mt-space-1 px-space-4 flex items-center justify-between gap-space-2">
-        <div className="flex items-center gap-space-1 min-w-0">
+      <div className="shrink-0 min-h-9 mt-space-1 px-space-4 flex flex-wrap items-center justify-between gap-x-space-2 gap-y-space-1">
+        <div className="flex items-center gap-space-1 shrink-0">
           {previewMode === 'single' && totalPrintablePages > 1 && (
             <button
               type="button"
@@ -323,7 +323,7 @@ export function A4PreviewPane({
               onClick={() => stepSinglePage(-1)}
               aria-label="Previous page"
               title="Previous page"
-              className={`${FOCUS_RING} inline-flex items-center justify-center w-6 h-6 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep disabled:opacity-35 disabled:cursor-not-allowed transition-colors duration-state-change cursor-pointer`}
+              className={`${FOCUS_RING} inline-flex items-center justify-center shrink-0 w-space-11 h-space-11 md:w-[30px] md:h-[30px] rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep disabled:opacity-35 disabled:cursor-not-allowed transition-colors duration-state-change cursor-pointer`}
             >
               <ChevronLeftIcon className="w-3.5 h-3.5" />
             </button>
@@ -335,7 +335,7 @@ export function A4PreviewPane({
                 ? pagePosLabel
                 : `Excluded from PDF (${totalPrintablePages} printable pages)`
             }
-            className="text-[11px] font-medium text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap truncate"
+            className="text-[11px] font-medium text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap"
           >
             {pagePosLabel}
           </span>
@@ -346,7 +346,7 @@ export function A4PreviewPane({
               onClick={() => stepSinglePage(1)}
               aria-label="Next page"
               title="Next page"
-              className={`${FOCUS_RING} inline-flex items-center justify-center w-6 h-6 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep disabled:opacity-35 disabled:cursor-not-allowed transition-colors duration-state-change cursor-pointer`}
+              className={`${FOCUS_RING} inline-flex items-center justify-center shrink-0 w-space-11 h-space-11 md:w-[30px] md:h-[30px] rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep disabled:opacity-35 disabled:cursor-not-allowed transition-colors duration-state-change cursor-pointer`}
             >
               <ChevronRightIcon className="w-3.5 h-3.5" />
             </button>
