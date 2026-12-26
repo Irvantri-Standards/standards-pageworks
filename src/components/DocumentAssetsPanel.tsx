@@ -3,9 +3,14 @@ import { getRenderableFigureSrc } from '../utils/diagramSvg';
 import {
   applyAssetSelection,
   ASSET_DRAG_MIME,
+  assetFilterLabel,
   AssetFilterTab,
+  assetFormatLabel,
   AssetViewMode,
+  availableFilterTab,
   countAssetIssues,
+  countOtherFolios,
+  figuresToPlace,
   filterAssetEntries,
   nextAssetFocusIndex,
 } from '../utils/assetView';
@@ -220,20 +225,20 @@ export function DocumentAssetsPanel({
       {
         value: 'all',
         label: 'All figures',
-        triggerLabel: 'All',
+        triggerLabel: assetFilterLabel('all', assetIndex.unusedCount, issueCount),
         badgeCount: assetIndex.totalCount,
       },
       {
         value: 'unused',
         label: 'Unused',
-        triggerLabel: `Unused (${assetIndex.unusedCount})`,
+        triggerLabel: assetFilterLabel('unused', assetIndex.unusedCount, issueCount),
         badgeCount: assetIndex.unusedCount,
         disabled: assetIndex.unusedCount === 0,
       },
       {
         value: 'issues',
         label: 'Issues',
-        triggerLabel: `Issues (${issueCount})`,
+        triggerLabel: assetFilterLabel('issues', assetIndex.unusedCount, issueCount),
         badgeCount: issueCount,
         badgeClassName:
           issueCount > 0
@@ -265,20 +270,9 @@ export function DocumentAssetsPanel({
     []
   );
 
-  const activeFilterTriggerText =
-    filterTab === 'unused'
-      ? `Unused (${assetIndex.unusedCount})`
-      : filterTab === 'issues'
-        ? `Issues (${issueCount})`
-        : 'All';
-
   // Auto-reset active status filter tab if its bucket becomes empty
   useEffect(() => {
-    if (filterTab === 'unused' && assetIndex.unusedCount === 0) {
-      setFilterTab('all');
-    } else if (filterTab === 'issues' && issueCount === 0) {
-      setFilterTab('all');
-    }
+    setFilterTab(availableFilterTab(filterTab, assetIndex.unusedCount, issueCount));
   }, [filterTab, assetIndex.unusedCount, issueCount]);
 
   // Auto-dismiss transient success notices after 6s (errors stay until dismissed)
@@ -574,8 +568,7 @@ export function DocumentAssetsPanel({
   const handleAssetButtonKeyDown = (
     e: React.KeyboardEvent<HTMLButtonElement>,
     entry: DocumentAssetEntry,
-    index: number,
-    isSelected: boolean
+    index: number
   ) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
@@ -593,11 +586,7 @@ export function DocumentAssetsPanel({
     }
     if (e.key === 'Enter' && isProseSection) {
       e.preventDefault();
-      if (selectedEntries.length > 0 && selectedEntries.length <= 2 && isSelected) {
-        onInsertAssets(selectedEntries);
-      } else {
-        onInsertAssets([entry]);
-      }
+      onInsertAssets(figuresToPlace(entry, selectedEntries));
     } else if (e.key === ' ') {
       e.preventDefault();
       handleSelectItem(entry.id, { ctrlKey: true });
@@ -609,17 +598,9 @@ export function DocumentAssetsPanel({
     entry: DocumentAssetEntry
   ) => {
     if (!e.dataTransfer) return;
-    const isSelected = selection.selectedIds.has(entry.id);
-    const dragIds =
-      isSelected && selectedEntries.length > 1 && selectedEntries.length <= 2
-        ? selectedEntries.map((item) => item.id)
-        : [entry.id];
-    e.dataTransfer.setData(ASSET_DRAG_MIME, JSON.stringify(dragIds));
-    e.dataTransfer.setData('text/plain', buildInsertAssetMarkdown(
-      dragIds
-        .map((id) => assetIndex.entries.find((item) => item.id === id))
-        .filter((item): item is NonNullable<typeof item> => Boolean(item))
-    ));
+    const figures = figuresToPlace(entry, selectedEntries);
+    e.dataTransfer.setData(ASSET_DRAG_MIME, JSON.stringify(figures.map((item) => item.id)));
+    e.dataTransfer.setData('text/plain', buildInsertAssetMarkdown(figures));
     e.dataTransfer.effectAllowed = 'copy';
   };
 
@@ -856,7 +837,7 @@ export function DocumentAssetsPanel({
               aria-hidden="true"
               className="pointer-events-none invisible absolute left-0 top-0 -z-10 inline-flex items-center gap-1 px-space-2 border text-[11px] font-semibold tabular-nums whitespace-nowrap"
             >
-              <span>{activeFilterTriggerText}</span>
+              <span>{assetFilterLabel(filterTab, assetIndex.unusedCount, issueCount)}</span>
               <span className="w-3.5 inline-block" />
             </span>
           </>
@@ -1051,14 +1032,7 @@ export function DocumentAssetsPanel({
               const isRenaming = renamingId === entry.id;
               const isMenuOpen = assetMenu?.id === entry.id;
               const { ext } = getAssetStemAndExt(entry.id, entry.dataUri);
-              const formatLabel =
-                entry.format === 'jpeg' ? 'JPG' : entry.format.toUpperCase();
-
-              const hasSecondaryBadges =
-                entry.isRaster ||
-                entry.svgNeedsSanitize ||
-                entry.usages.length === 0 ||
-                entry.usages.length > 0;
+              const formatLabel = assetFormatLabel(entry.format);
 
               const renderInlineRename = () => (
                 <div
@@ -1114,9 +1088,7 @@ export function DocumentAssetsPanel({
                 </div>
               );
 
-              const otherDocCount = entry.docUsages.filter(
-                (d) => !currentDocId || d.docId !== currentDocId
-              ).length;
+              const otherDocCount = countOtherFolios(entry.docUsages, currentDocId);
 
               const renderStatusAndUsages = (compactGrid = false) => (
                 <div className="flex flex-wrap items-center gap-1">
@@ -1335,7 +1307,7 @@ export function DocumentAssetsPanel({
                           onDoubleClick={() => {
                             if (isProseSection) onInsertAssets([entry]);
                           }}
-                          onKeyDown={(e) => handleAssetButtonKeyDown(e, entry, idx, isSelected)}
+                          onKeyDown={(e) => handleAssetButtonKeyDown(e, entry, idx)}
                           className={`${FOCUS_RING} w-full text-left flex flex-col gap-0.5 rounded-sm min-w-0`}
                         >
                           <span
@@ -1354,7 +1326,7 @@ export function DocumentAssetsPanel({
                             {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
                           </span>
                         </button>
-                        {hasSecondaryBadges && renderStatusAndUsages(true)}
+                        {renderStatusAndUsages(true)}
                       </>
                     )}
                   </li>
@@ -1423,7 +1395,7 @@ export function DocumentAssetsPanel({
                           onDoubleClick={() => {
                             if (isProseSection) onInsertAssets([entry]);
                           }}
-                          onKeyDown={(e) => handleAssetButtonKeyDown(e, entry, idx, isSelected)}
+                          onKeyDown={(e) => handleAssetButtonKeyDown(e, entry, idx)}
                           className={`${FOCUS_RING} flex-1 min-w-0 text-left flex flex-col gap-0.5 rounded-sm py-0.5`}
                         >
                           <span
@@ -1499,7 +1471,7 @@ export function DocumentAssetsPanel({
                         </div>
                       </div>
 
-                      {hasSecondaryBadges && renderStatusAndUsages(false)}
+                      {renderStatusAndUsages(false)}
                     </>
                   )}
                 </li>

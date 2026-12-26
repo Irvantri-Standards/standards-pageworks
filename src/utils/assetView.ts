@@ -1,4 +1,5 @@
 import type { DocumentAssetEntry } from './figureAssets';
+import { MAX_FIGURE_IMAGES } from './figures';
 import {
   applyRowSelection,
   ExplorerSelectionState,
@@ -86,6 +87,47 @@ export function filterAssetEntries<
     }
     return false;
   });
+}
+
+/** Label of a status filter, with its count where one applies. */
+export function assetFilterLabel(tab: AssetFilterTab, unusedCount: number, issueCount: number): string {
+  if (tab === 'unused') return `Unused (${unusedCount})`;
+  if (tab === 'issues') return `Issues (${issueCount})`;
+  return 'All';
+}
+
+/** Falls back to `all` when the chosen status filter no longer matches any asset. */
+export function availableFilterTab(
+  tab: AssetFilterTab,
+  unusedCount: number,
+  issueCount: number
+): AssetFilterTab {
+  if (tab === 'unused' && unusedCount === 0) return 'all';
+  if (tab === 'issues' && issueCount === 0) return 'all';
+  return tab;
+}
+
+/** Short format name shown on an asset, for example `JPG` or `SVG`. */
+export function assetFormatLabel(format: DocumentAssetEntry['format']): string {
+  return format === 'jpeg' ? 'JPG' : format.toUpperCase();
+}
+
+/** Counts the folios that use an asset, without the open one. */
+export function countOtherFolios(
+  docUsages: ReadonlyArray<{ docId: string }>,
+  currentDocId?: string
+): number {
+  return docUsages.filter((d) => !currentDocId || d.docId !== currentDocId).length;
+}
+
+/**
+ * Assets that a drag or Enter on `entry` places in the text: the whole selection when it holds
+ * `entry` and fits one figure (`E05 §5.6.3`), otherwise only `entry`.
+ */
+export function figuresToPlace<T extends { id: string }>(entry: T, selected: T[]): T[] {
+  return selected.length <= MAX_FIGURE_IMAGES && selected.some((item) => item.id === entry.id)
+    ? selected
+    : [entry];
 }
 
 /** Computes the next keyboard-focused asset index for Arrow/Home/End navigation. */
