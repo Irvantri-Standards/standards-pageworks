@@ -112,9 +112,9 @@ Canonical names: `Product` or `Product (Surface)` only (`G01 §5.2.5`); no model
 | Field | Value |
 | --- | --- |
 | Standards and versions targeted | `G01 (v8.1.0)`, `G02 (v2.0.1)`, `G03 (v1.3.0)`, `H01 (v3.1.0)`, `H02 (v4.1.0)`. Adoption in progress. Neutrality criteria `H01-C11` to `H01-C14` and `G01-C14` to `G01-C17` assessed as met on 2026-12-25 ([evidence](https://github.com/Irvantri-Standards/standards-design/issues/434)); other criteria not assessed here ([ADR 0049](docs/adr/0049-target-current-standards-editions.md)) |
-| Inspection cadence | `annually` (registered in `standards-design/08_Tools/product-inspections.json`; baseline [`docs/audits/2026-12-07-ui-ux-inspection-report.md`](docs/audits/2026-12-07-ui-ux-inspection-report.md)) |
+| Inspection cadence | `annually` (registered in `standards-design/08_Tools/product-inspections.json`; baseline [report](docs/audits/2026-12-07-ui-ux-inspection-report.md)) |
 | Deployed-app clauses marked `N/A` | `none` |
-| Active waivers | `none` |
+| Active waivers | `REC-A04-117` (F11–F14), expires `2027-03-26` |
 
 ### Chat-Platform Instructions (`TPL-G01-07`)
 The Google AI Studio (Build) and Gemini (Task) instruction blocks are in [.agents/platform-instructions.md](.agents/platform-instructions.md). Paste the platform's block into its system or task instructions; re-paste after it changes.
