@@ -43,7 +43,7 @@ Authoritative product UI nomenclature for **Standards Pageworks** ([ADR 0022](do
 | **`Sidebar`** | Left or right dockable side region; divided by toggles or dropdowns into **`Panel`** views (`Outline panel`, `Slides panel`, `Figures panel`, `Preview panel`, `Export panel`). | `rail`, `inspector` (in UI copy and `aria-label`s) |
 | **`Bottom Bar`** | Bottom bar region (when present); divided into **`Tab`** controls. | — |
 | **`Canvas`** | Main center authoring/editing area where work is performed. | — |
-| **`Command Palette`** | Keyboard-invoked (`⌘K` / `Ctrl K`, OS-aware) search and action modal. Theme-switching copy includes `System`. | `Slide command palette`, bare `palette`, hardcoded `(Ctrl+K)` |
+| **`Command Palette`** | Keyboard-invoked (`⌘K` / `Ctrl K`, OS-aware) search and action list in the left `Sidebar` of an editor. It opens in place, not as a modal. In the `Workspace` the shortcut moves focus to the folio search. Theme-switching copy includes `System`. | `Slide command palette`, bare `palette`, hardcoded `(Ctrl+K)` |
 | **`Fit`** / **`Grid`** | Preview zoom/layout controls (`Fit` = fit width; `Grid` = multi-page 2-up grid layout). | `Fit width`, `Fit to width`, `Fit to panel width`, `2-up`, `2-up spread`, `2-up Spread (50%)`, `Scroll all` |
 
 ---

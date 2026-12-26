@@ -27,7 +27,7 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0019](0019-adopt-series-g-h-v2.md) | Adopt Standards Design Series G and H `v2.0.0`; agents still never merge or roll back | Accepted, amended by 0020 and 0049 |
 | [0020](0020-agents-merge-on-authorization.md) | Agents merge on Owner Authorization | Accepted, amended by 0044 |
 | [0021](0021-gemini-task-and-per-platform-instructions.md) | Gemini Task replaces Gemini Web; per-platform chat instructions | Accepted |
-| [0022](0022-nomenclature-standardization.md) | Standardize product UI nomenclature around the Folio/Figure model and C03 §5.1.2 sentence case | Accepted |
+| [0022](0022-nomenclature-standardization.md) | Standardize product UI nomenclature around the Folio/Figure model and C03 §5.1.2 sentence case | Accepted, amended by 0060 |
 | [0023](0023-standardize-inspection-audit-review.md) | Standardize inspection, audit, and review across Irvantri Standards products (`REC-A04-044`) | Accepted |
 | [0024](0024-reusable-inspection-framework-pilots.md) | Pilot a reusable inspection planning and coverage framework before upstream standardisation | Accepted |
 | [0025](0025-adopt-g01-v21-canonical-platform-naming.md) | Adopt G01 v2.1.0 and canonical platform naming | Accepted |
@@ -65,3 +65,4 @@ To record a decision, add `NNNN-short-title.md` (next number) in the same PR as 
 | [0057](0057-target-g01-v810.md) | Target G01 v8.1.0: rules for retiring a repository | Accepted |
 | [0058](0058-shared-file-size-checker.md) | Use the shared file-size checker | Accepted |
 | [0059](0059-shared-pull-request-description-check.md) | Use the shared pull request description check | Accepted |
+| [0060](0060-command-palette-in-the-sidebar.md) | Keep the Command Palette in the sidebar | Accepted |

@@ -14,7 +14,7 @@ Use this workflow after syncing changes from **Google AI Studio Build mode** to 
 ## 1. Inspect Scope & Protected Files
 
 Run `git diff --stat origin/main...HEAD` and check whether AI Studio touched any sensitive files unexpectedly:
-- **Protected files (`ARCHITECTURE.md §5`)**: `vite.config.ts`, `src/utils/pdfFinish.ts`, `src/utils/storage.ts`, `src/utils/theme.ts`, `src/utils/preflight.ts`, `src/components/ConfirmDialog.tsx`, `src/components/CustomSelect.tsx`, `src/components/StatusBadge.tsx`, `src/components/CommandPaletteDialog.tsx`.
+- **Protected files (`ARCHITECTURE.md §5`)**: `vite.config.ts`, `src/utils/pdfFinish.ts`, `src/utils/storage.ts`, `src/utils/theme.ts`, `src/utils/preflight.ts`, `src/components/ConfirmDialog.tsx`, `src/components/CustomSelect.tsx`, `src/components/StatusBadge.tsx`.
 - **Generated / vendored files**: `src/styles/irvantri-tokens.css` (must never be hand-edited; restore or run `npm run sync:tokens`).
 - **Config guards**: Verify `vite.config.ts` still contains `copy-unbundled-src-assets` and `DISABLE_HMR`, and `metadata.json` keeps `"requestFramePermissions": []`.
 
