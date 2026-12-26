@@ -46,12 +46,11 @@ export const COVER_FIELDS: Readonly<Record<CoverTextKey, CoverFieldSpec>> = {
     placeholder: 'Standard, Procedure, Policy…',
     maxLength: 40,
   },
-  'cov-date': { label: 'Issue date', placeholder: 'YYYY-MM-DD', maxLength: 10, mono: true },
+  'cov-date': { label: 'Issue date', placeholder: 'YYYY-MM-DD', maxLength: 10 },
   'cov-next-review': {
     label: 'Next review',
     placeholder: 'YYYY-MM-DD',
     maxLength: 10,
-    mono: true,
   },
   'cov-owner': { label: 'Owner', placeholder: 'Full name of the Owner', maxLength: 60 },
   'cov-approver': {
@@ -74,7 +73,6 @@ export const COVER_FIELDS: Readonly<Record<CoverTextKey, CoverFieldSpec>> = {
     label: 'Waiver expiry date',
     placeholder: 'YYYY-MM-DD',
     maxLength: 10,
-    mono: true,
   },
 };
 

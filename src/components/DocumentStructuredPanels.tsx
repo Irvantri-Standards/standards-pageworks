@@ -381,7 +381,7 @@ export function RevisionHistoryPanel({
                     <FormInput
                       type="text"
                       density="table"
-                      mono
+                      className="tabular-nums"
                       value={row.date}
                       placeholder="YYYY-MM-DD"
                       aria-label="Revision date"

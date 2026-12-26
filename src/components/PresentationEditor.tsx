@@ -793,7 +793,7 @@ export function PresentationEditor({
                   id="deck-meta-date"
                   type="text"
                   surface="surface"
-                  mono
+                  className="tabular-nums"
                   value={deck.date}
                   onChange={(e) =>
                     updateDeck((prev) => ({ ...prev, date: e.target.value }))
@@ -806,10 +806,10 @@ export function PresentationEditor({
           {/* Flush Slide Editorial Header */}
           <div className="flex flex-col gap-space-1">
             <div className="flex items-center justify-between gap-space-2">
-              <span className="font-code text-[12px] font-medium text-light-primary dark:text-dark-primary">
+              <span className="text-[12px] font-medium text-light-primary dark:text-dark-primary tabular-nums">
                 Slide {activeSlide.num} of {deck.slides.length}
               </span>
-              <span className="font-code text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap">
+              <span className="text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap">
                 {totalWords} words
               </span>
             </div>
@@ -1023,7 +1023,7 @@ export function PresentationEditor({
                   aria-label={`Slide preview zoom ${slideScalePercent}%. Toggle zoom controls`}
                   title={zoomBarOpen ? 'Hide zoom controls' : 'Adjust preview zoom'}
                   onClick={() => setZoomBarOpen((prev) => !prev)}
-                  className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-w-[38px] px-space-2 py-space-1 rounded-sm font-code text-[11px] tabular-nums transition-colors duration-state-change cursor-pointer ${
+                  className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-w-[38px] px-space-2 py-space-1 rounded-sm text-[11px] tabular-nums transition-colors duration-state-change cursor-pointer ${
                     zoomBarOpen
                       ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                       : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
