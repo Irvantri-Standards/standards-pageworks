@@ -796,7 +796,7 @@ export function WorkspaceHome({
             )}
           />
 
-          <div style={{ minHeight: 'calc(100% - 56px)' }}>
+          <div className="flex flex-col" style={{ minHeight: 'calc(100% - 56px)' }}>
           {notice && (
             <div className="px-space-4 sm:px-space-5 pt-space-3">
               <p
@@ -810,10 +810,10 @@ export function WorkspaceHome({
             </div>
           )}
           {/* Primary File-Explorer Library Surface (Option A: Card-Integrated Header) */}
-          <div id="workspace-library" tabIndex={-1} className="px-space-4 sm:px-space-5 pt-space-4 pb-space-6 scroll-mt-16 focus:outline-none">
+          <div id="workspace-library" tabIndex={-1} className="flex-1 flex flex-col px-space-4 sm:px-space-5 pt-space-4 pb-space-6 scroll-mt-16 focus:outline-none">
             <section
               aria-label={homeTab === 'documents' ? 'Workspace folios' : 'Workspace figures'}
-              className="min-h-[320px] irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-x-clip flex flex-col"
+              className={`${homeTab === 'documents' && filtered.length > 0 ? 'flex-1 ' : ''}min-h-[320px] irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md overflow-x-clip flex flex-col`}
             >
               <Tabs
                 value={homeTab}
