@@ -160,7 +160,7 @@ export interface EditorChromeStateInput {
 }
 
 export interface EditorChromeState {
-  /** Render the slim 48px vertical icon dock on desktop when the left rail is auto-hidden. */
+  /** Render the slim vertical icon dock on desktop when the left rail is auto-hidden. */
   showCollapsedLeftDock: boolean;
   /** Render the compact mobile header strip only on < 1024 px viewports where rails are drawers. */
   showCompactHeader: boolean;
@@ -173,7 +173,7 @@ export interface EditorChromeState {
 /**
  * Pure state resolver for the sidebar-first editor shell (DocumentEditor & PresentationEditor):
  * - Desktop with pinned rails: zero top bar, full-height 3-pane layout.
- * - Desktop with auto-hidden left rail: 48px vertical icon dock keeps Back, Brand, Outline/Figures,
+ * - Desktop with auto-hidden left rail: vertical icon dock keeps Back, Brand, Outline/Figures,
  *   Command Palette, Theme, and Export reachable without vertical chrome.
  * - Desktop with auto-hidden right rail: surfaces Export & preflight check count in left chrome
  *   and on the right-edge expand tab.
