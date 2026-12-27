@@ -23,7 +23,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PDFDocument } from 'pdf-lib';
 import { verifyFiguresPanel } from './verify-figures.mjs';
-import { verifyCompactPreviewHeader, verifyStatusFilterOptions } from './verify-clipping.mjs';
+import { verifyCompactPreviewHeader, verifyShortFolioList, verifyStatusFilterOptions } from './verify-clipping.mjs';
 import { waitForRelease } from './wait-for-release.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1386,6 +1386,7 @@ async function runE2eChecks() {
   // 3e. The editor's Figures panel keeps its behaviour (#394)
   await verifyFiguresPanel(browser, page.url());
   await verifyStatusFilterOptions(browser, page.url());
+  await verifyShortFolioList(browser, page.url());
   await verifyCompactPreviewHeader(browser, page.url());
 
   // 3f. A release that leaves a file missing never leaves the app blank (#362)

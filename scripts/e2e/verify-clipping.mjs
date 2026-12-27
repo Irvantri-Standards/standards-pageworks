@@ -1,4 +1,4 @@
-// Regression checks for clipped controls: findings F05 and F07 of
+// Regression checks for clipped controls: findings F05, F07 and O10 of
 // docs/audits/2026-12-07-ui-ux-inspection-report.md (G03 §5.10.3).
 import assert from 'node:assert/strict';
 
@@ -70,4 +70,30 @@ export async function verifyCompactPreviewHeader(browser, url) {
     }
     console.log(`PASS [clipping] F07 preview header ${label}: whole label and 44px arrows at 390 and 320px`);
   }
+}
+
+/** O10 (T8): with a short folio list the workspace card must reach the bottom of the window. */
+export async function verifyShortFolioList(browser, url) {
+  await withFolio(browser, url, { width: 1440, height: 900 }, /Document/, async (page) => {
+    await page.goto(new URL('/', url).href, { waitUntil: 'networkidle' });
+    await page.click('#btn-new-document-top');
+    await page.getByRole('menuitem', { name: /Deck/ }).first().click();
+    await page.locator('#btn-new-document-top').waitFor({ state: 'detached' });
+    await page.goto(new URL('/', url).href, { waitUntil: 'networkidle' });
+    await page.locator('#workspace-folios-panel tbody tr').nth(1).waitFor();
+    // Positive when the shell ends below the card, before and after scrolling to the end.
+    const gaps = await page.locator('#main-workspace').evaluate(async (main) => {
+      const card = document.querySelector('#workspace-library section');
+      const gap = () => main.getBoundingClientRect().bottom - card.getBoundingClientRect().bottom;
+      const before = gap();
+      main.scrollTop = main.scrollHeight;
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      return [before, gap()];
+    });
+    assert.ok(
+      gaps.every((gap) => gap <= 32),
+      `O10: empty space below the workspace card: ${gaps.map(Math.round).join(' and ')} px`
+    );
+  });
+  console.log('PASS [clipping] O10 short folio list: at most 32px below the workspace card at 1440x900');
 }
