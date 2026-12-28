@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { PDFDocument } from 'pdf-lib';
+import { verifyEditorFigureControlSizes } from './verify-f12-control-sizes.mjs';
 
 const LIBRARY = 'pageworks-workspace-library-v1';
 const ASSETS = 'pageworks-workspace-assets-v1';
@@ -349,6 +350,7 @@ export async function verifyFiguresPanel(browser, url) {
       [[LIBRARY, JSON.stringify(items)], [ASSETS, JSON.stringify(START_ASSETS)]]);
     await page.reload({ waitUntil: 'networkidle' });
     await openPanel(page);
+    await verifyEditorFigureControlSizes(page, NAMES[0]);
 
     for (const view of ['grid', 'list']) {
       await verifySelection(page, view);

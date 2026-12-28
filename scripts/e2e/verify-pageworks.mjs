@@ -22,6 +22,12 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PDFDocument } from 'pdf-lib';
+import {
+  checkControlSize,
+  verifyEditorControlSizes,
+  verifyWorkspaceControlSizes,
+  verifyWorkspaceFigureControlSizes,
+} from './verify-f12-control-sizes.mjs';
 import { verifyFiguresPanel } from './verify-figures.mjs';
 import { verifyCompactPreviewHeader, verifyShortFolioList, verifyStatusFilterOptions } from './verify-clipping.mjs';
 import { waitForRelease } from './wait-for-release.mjs';
@@ -294,6 +300,11 @@ async function verifyStaleEditors(browser, url) {
       await b.getByText(/This folio changed in another tab/).waitFor();
       const saved = await stored();
       assert.ok(saved[0].includes('Saved in tab A'));
+      const viewport = b.viewportSize();
+      for (const width of [390, viewport.width]) {
+        await b.setViewportSize({ ...viewport, width });
+        await checkControlSize(b, `${kind} stale-write notice`)('button:text-is("Dismiss")', 30);
+      }
       await b.getByRole('button', { name: 'Dismiss', exact: true }).click();
       await b.fill(second, 'First local edit');
       const recover = b.getByRole('button', { name: 'Download recovery copy' });
@@ -930,8 +941,9 @@ async function verifyPopulatedWorkspaceReflow(browser) {
         `${label}: Actions target smaller than 44x44 or not pointer-reachable ${JSON.stringify(cell)}`);
       console.log(`PASS [T4 F02 Actions] ${width}px: ${cell.width.toFixed(2)}x${cell.height.toFixed(2)}px button contained in cell/header and hit-test passed`);
     }
-    assert.deepEqual(errors, [], `T4 F02: uncaught page errors ${JSON.stringify(errors)}`);
     console.log('PASS [T4 F02] all four populated-workspace regressions at 320/359/360/479/480px');
+    await verifyWorkspaceControlSizes(page);
+    assert.deepEqual(errors, [], `Populated workspace: uncaught page errors ${JSON.stringify(errors)}`);
   } finally {
     await context.close();
   }
@@ -1106,6 +1118,7 @@ async function verifyAssetInspectDialogFocusTrap(page) {
     `T5: Escape must restore focus to triggering control (got "${restoredLabel}")`
   );
 
+  await verifyWorkspaceFigureControlSizes(page, 'e2e-focus-trap.svg');
   await page.click('#btn-home-tab-documents');
   await page.waitForSelector('#btn-new-document-top', { timeout: 5000 });
   console.log(
@@ -1569,6 +1582,7 @@ async function runE2eChecks() {
   await page.waitForTimeout(200);
   await page.click('#btn-deck-tab-export');
   await page.waitForSelector('#pw-deck-export-panel', { timeout: 5000 });
+  await checkControlSize(page, 'Deck export warning')('#pw-deck-export-panel button:text-is("Preflight")', 30);
   assert.equal(
     await page.locator('#btn-print-deck-pdf').isDisabled(),
     true,
@@ -1629,6 +1643,7 @@ async function runE2eChecks() {
 
   assert.equal(consoleErrors.length, 0, `Console errors observed:\n  ${consoleErrors.join('\n  ')}`);
   assert.equal(pageErrors.length, 0, `Uncaught page errors observed:\n  ${pageErrors.join('\n  ')}`);
+  await verifyEditorControlSizes(browser, BASE_URL);
   console.log('\nPASS: all Standards Pageworks E2E, WCAG 2.2 AA, offline, and @media print checks passed.');
   } finally {
     if (browser) await browser.close();
