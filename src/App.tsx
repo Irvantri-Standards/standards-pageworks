@@ -499,11 +499,11 @@ export default function App() {
               Saving paused for “{title || copy.docId}”. The saved folio changed or was deleted.
               These edits are only in this tab. Download them before reloading or closing, then import the copy from the workspace.
             </span>
-            <button type="button" className="underline focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-offset-[1px]"
+            <button type="button" className="inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm underline focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
               onClick={() => downloadJsonFile(copy, sanitizeFilenamePart(title || copy.docId, 'folio') + '-recovery.pageworks.json')}>
               Download recovery copy
             </button>
-            <button type="button" className="underline focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-offset-[1px]"
+            <button type="button" className="inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm underline focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
               onClick={() => setConfirmConfig({
                 title: 'Discard local edits?',
                 message: 'This removes the recovery copy from this tab. The saved folio will stay unchanged.',
@@ -531,7 +531,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => (storageError ? clearLastStorageError() : setStale(false))}
-            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] text-label-lg underline shrink-0 hover:opacity-80"
+            className="inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] text-label-lg underline shrink-0 hover:opacity-80"
           >
             Dismiss
           </button>

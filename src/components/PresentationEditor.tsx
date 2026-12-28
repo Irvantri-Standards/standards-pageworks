@@ -826,7 +826,7 @@ export function PresentationEditor({
                   ),
                 }));
               }}
-              className="w-full bg-transparent border-0 border-b border-transparent focus:border-border-default dark:focus:border-dark-primary focus:outline-none focus:ring-0 px-0 pt-0 pb-space-1 font-headline text-[22px] leading-[1.28] font-bold tracking-[-0.02em] text-light-deep dark:text-dark-deep"
+              className="w-full min-h-space-11 bg-transparent border-0 border-b border-transparent focus:border-border-default dark:focus:border-dark-primary focus:outline-none focus:ring-0 px-0 pt-0 pb-space-1 font-headline text-[22px] leading-[1.28] font-bold tracking-[-0.02em] text-light-deep dark:text-dark-deep"
             />
           </div>
 
@@ -948,8 +948,9 @@ export function PresentationEditor({
               className="flex-1 min-h-0 flex flex-col"
             >
               {/* Deck Preview Stage Controls */}
-              <div className="shrink-0 min-h-9 mt-space-1 px-space-4 flex flex-wrap items-center justify-between gap-x-space-2 gap-y-space-1">
-                <div className="flex items-center gap-space-1 shrink-0">
+              <div className="shrink-0 min-h-9 mt-space-1 px-space-4 flex flex-wrap items-center justify-between gap-space-3 md:gap-space-2">
+                {/* Keep desktop row wrapping independent of whether the navigation arrows are visible. */}
+                <div className="flex shrink-0 items-center gap-space-3 md:min-h-[30px] md:min-w-0 md:grow md:basis-40 md:gap-space-1">
                   {previewMode === 'single' && deck.slides.length > 1 && (
                     <button
                       type="button"
@@ -967,7 +968,7 @@ export function PresentationEditor({
                   )}
                   <span
                     id="status-slide-pos"
-                    className="text-[11px] font-medium text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap"
+                    className="text-[11px] font-medium text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap md:truncate"
                   >
                     Slide {activeSlide.num} of {deck.slides.length}
                   </span>
@@ -988,49 +989,51 @@ export function PresentationEditor({
                   )}
                 </div>
 
-                <div
-                  role="group"
-                  aria-label="Preview view mode"
-                  className="inline-flex items-center p-[2px] rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0"
-                >
-                  {(['single', 'scroll', 'grid'] as PreviewViewMode[]).map((mode) => {
-                    const selected = previewMode === mode;
-                    const label =
-                      mode === 'single' ? 'Single' : mode === 'scroll' ? 'Scroll' : 'Grid';
-                    return (
-                      <button
-                        key={mode}
-                        id={`btn-deck-preview-mode-${mode}`}
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => setPreviewMode(mode)}
-                        className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] px-space-2 py-[3px] rounded-sm text-[11px] font-medium transition-colors duration-state-change cursor-pointer ${
-                          selected
-                            ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary font-semibold'
-                            : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
+                <div className="ml-auto flex flex-wrap items-center justify-end gap-space-3 md:flex-nowrap md:gap-space-2">
+                  <div
+                    role="group"
+                    aria-label="Preview view mode"
+                    className="inline-flex items-center p-space-1 gap-space-3 md:gap-0 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0"
+                  >
+                    {(['single', 'scroll', 'grid'] as PreviewViewMode[]).map((mode) => {
+                      const selected = previewMode === mode;
+                      const label =
+                        mode === 'single' ? 'Single' : mode === 'scroll' ? 'Scroll' : 'Grid';
+                      return (
+                        <button
+                          key={mode}
+                          id={`btn-deck-preview-mode-${mode}`}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => setPreviewMode(mode)}
+                          className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] inline-flex items-center justify-center min-w-space-11 min-h-space-11 md:min-w-0 md:min-h-[30px] px-space-2 rounded-sm text-[11px] font-medium transition-colors duration-state-change cursor-pointer ${
+                            selected
+                              ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                              : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
 
-                <button
-                  id="btn-deck-preview-zoom-toggle"
-                  type="button"
-                  aria-expanded={zoomBarOpen}
-                  aria-label={`Slide preview zoom ${slideScalePercent}%. Toggle zoom controls`}
-                  title={zoomBarOpen ? 'Hide zoom controls' : 'Adjust preview zoom'}
-                  onClick={() => setZoomBarOpen((prev) => !prev)}
-                  className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-w-[38px] px-space-2 py-space-1 rounded-sm text-[11px] tabular-nums transition-colors duration-state-change cursor-pointer ${
-                    zoomBarOpen
-                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-                      : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
-                  }`}
-                >
-                  {slideScalePercent}%
-                </button>
+                  <button
+                    id="btn-deck-preview-zoom-toggle"
+                    type="button"
+                    aria-expanded={zoomBarOpen}
+                    aria-label={`Slide preview zoom ${slideScalePercent}%. Toggle zoom controls`}
+                    title={zoomBarOpen ? 'Hide zoom controls' : 'Adjust preview zoom'}
+                    onClick={() => setZoomBarOpen((prev) => !prev)}
+                    className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] inline-flex items-center justify-center shrink-0 w-space-12 min-h-space-11 md:min-h-[30px] px-space-1 rounded-sm text-[11px] tabular-nums whitespace-nowrap transition-colors duration-state-change cursor-pointer ${
+                      zoomBarOpen
+                        ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                        : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
+                    }`}
+                  >
+                    {slideScalePercent}%
+                  </button>
+                </div>
               </div>
 
               {zoomBarOpen && (
@@ -1082,7 +1085,7 @@ export function PresentationEditor({
                           }
                         }}
                         style={{ width: `${scaledSlideW}px`, height: `${scaledSlideH}px` }}
-                        className={`relative shrink-0 overflow-hidden bg-light-surface shadow-[0_1px_3px_rgba(15,23,42,0.06),0_12px_32px_rgba(15,23,42,0.09)] rounded-[2px] cursor-pointer ${
+                        className={`relative shrink-0 overflow-hidden bg-light-surface shadow-popover rounded-none cursor-pointer ${
                           showActiveRing
                             ? 'ring-2 ring-light-primary dark:ring-dark-primary'
                             : 'ring-1 ring-black/5 dark:ring-white/10'

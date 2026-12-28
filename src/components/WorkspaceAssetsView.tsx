@@ -514,8 +514,8 @@ export function WorkspaceAssetsView({
   const renderInlineRename = (entry: WorkspaceAssetEntry) => {
     const { ext } = getAssetStemAndExt(entry.id, entry.dataUri);
     return (
-      <div className="flex flex-col gap-1.5" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center gap-1">
+      <div className="flex flex-col gap-space-3 md:gap-space-2" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center gap-space-1">
           <input
             ref={renameInputRef}
             type="text"
@@ -546,7 +546,7 @@ export function WorkspaceAssetsView({
             {renameError}
           </p>
         )}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-space-3 md:gap-space-1">
           <button
             type="button"
             onClick={commitRename}
@@ -616,12 +616,12 @@ export function WorkspaceAssetsView({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-space-2">
+        <div className="flex flex-wrap items-center gap-space-3 md:gap-space-2">
           {assetIndex.totalCount > 0 && (
             <div
               role="group"
               aria-label="Filter workspace figures"
-              className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
+              className="inline-flex flex-wrap items-center gap-space-3 md:gap-space-1 p-space-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
             >
               {(
                 [
@@ -659,7 +659,7 @@ export function WorkspaceAssetsView({
             <div
               role="group"
               aria-label="Figure view mode"
-              className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
+              className="inline-flex items-center gap-space-3 md:gap-space-1 p-space-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
             >
               <button
                 id="btn-home-assets-view-list"
@@ -699,7 +699,7 @@ export function WorkspaceAssetsView({
               id="btn-home-assets-clean-unused"
               type="button"
               onClick={handleRequestCleanUnused}
-              className={`${FOCUS_RING} min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm border border-border-default dark:border-dark-surface-muted bg-light-surface dark:bg-dark-surface text-label-lg text-text-muted dark:text-dark-on-surface-muted hover:text-status-danger dark:hover:text-dark-danger hover:bg-light-danger-bg/60 dark:hover:bg-dark-danger-bg/50 inline-flex items-center gap-1.5 whitespace-nowrap`}
+              className={`${FOCUS_RING} min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm border border-border-default dark:border-dark-surface-muted bg-light-surface dark:bg-dark-surface text-label-lg text-text-muted dark:text-dark-on-surface-muted hover:text-status-danger dark:hover:text-dark-danger hover:bg-light-danger-bg/60 dark:hover:bg-dark-danger-bg/50 inline-flex items-center gap-space-2 whitespace-nowrap`}
             >
               <TrashIcon className="w-4 h-4" />
               <span>Clean unused ({assetIndex.unusedAcrossWorkspaceCount})</span>
@@ -710,7 +710,7 @@ export function WorkspaceAssetsView({
             id="btn-workspace-assets-upload"
             type="button"
             onClick={() => uploadInputRef.current?.click()}
-            className={`${FOCUS_RING} min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover shadow-action text-label-lg inline-flex items-center gap-1.5 whitespace-nowrap transition-colors duration-state-change`}
+            className={`${FOCUS_RING} min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover shadow-action text-label-lg inline-flex items-center gap-space-2 whitespace-nowrap transition-colors duration-state-change`}
           >
             <UploadIcon className="w-4 h-4" />
             <span>Upload figures</span>
@@ -724,12 +724,12 @@ export function WorkspaceAssetsView({
           <span className="text-label-lg text-light-deep dark:text-dark-deep tabular-nums">
             {selectedEntries.length} selected
           </span>
-          <div className="flex items-center gap-space-2">
+          <div className="flex items-center gap-space-3 md:gap-space-2">
             <button
               id="btn-home-assets-delete-selected"
               type="button"
               onClick={() => handleRequestDeleteEntries(selectedEntries)}
-              className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm bg-light-danger text-light-on-danger dark:bg-dark-danger dark:text-dark-on-danger text-label-sm inline-flex items-center gap-1.5`}
+              className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm bg-light-danger text-light-on-danger dark:bg-dark-danger dark:text-dark-on-danger text-label-sm inline-flex items-center gap-space-2`}
             >
               <TrashIcon className="w-3.5 h-3.5" />
               <span>
@@ -828,7 +828,7 @@ export function WorkspaceAssetsView({
                       <WarningIcon className="w-6 h-6 text-status-warning" />
                     )}
                   </button>
-                  <label className="absolute top-1.5 left-1.5 inline-flex items-center justify-center w-6 h-6 rounded-sm bg-light-surface/90 border border-border-subtle cursor-pointer">
+                  <label className="absolute top-space-1 left-space-1 inline-flex items-center justify-center min-w-space-11 min-h-space-11 md:min-w-[30px] md:min-h-[30px] rounded-sm bg-light-surface/90 border border-border-subtle cursor-pointer">
                     <input
                       type="checkbox"
                       aria-label={`Select ${entry.id}`}
@@ -843,26 +843,26 @@ export function WorkspaceAssetsView({
                   renderInlineRename(entry)
                 ) : (
                   <>
-                    <div className="min-w-0 flex flex-col gap-0.5">
+                    <div className="min-w-0 flex flex-col gap-space-1">
                       <span
                         title={entry.id}
                         className="font-code text-code-md text-light-deep dark:text-dark-deep truncate"
                       >
                         {entry.id}
                       </span>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
-                        <span className="px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-text-muted dark:text-dark-on-surface-muted">
+                      <div className="flex flex-wrap items-center gap-space-2 text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
+                        <span className="px-space-2 py-space-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-text-muted dark:text-dark-on-surface-muted">
                           {entry.isRaster ? 'Image' : 'Vector'}
                         </span>
                         <span>
                           {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
                         </span>
                         {entry.svgNeedsSanitize ? (
-                          <span className="px-1.5 py-0.5 rounded-sm bg-light-danger-bg dark:bg-dark-danger-bg text-light-on-danger-bg dark:text-dark-on-danger-bg">
+                          <span className="px-space-2 py-space-1 rounded-sm bg-light-danger-bg dark:bg-dark-danger-bg text-light-on-danger-bg dark:text-dark-on-danger-bg">
                             Needs sanitize
                           </span>
                         ) : entry.isRaster ? (
-                          <span className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg">
+                          <span className="px-space-2 py-space-1 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg">
                             Digital only
                           </span>
                         ) : null}
@@ -870,9 +870,9 @@ export function WorkspaceAssetsView({
                     </div>
 
                     {/* Where-used Document Chips */}
-                    <div className="flex flex-wrap items-center gap-1 min-h-[24px]">
+                    <div className="flex flex-wrap items-center gap-space-3 md:gap-space-1 min-h-[24px]">
                       {entry.docUsages.length === 0 ? (
-                        <span className="px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] text-text-muted dark:text-dark-on-surface-muted">
+                        <span className="px-space-2 py-space-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] text-text-muted dark:text-dark-on-surface-muted">
                           Unused
                         </span>
                       ) : (
@@ -883,7 +883,7 @@ export function WorkspaceAssetsView({
                               type="button"
                               onClick={() => handleOpenDocById(doc.docId)}
                               title={`Open ${doc.code} · ${doc.title} (${doc.status})`}
-                              className={`${FOCUS_RING} inline-flex items-center gap-1 min-h-[28px] md:min-h-[24px] px-1.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-[11px] text-light-primary dark:text-dark-primary hover:underline font-code tabular-nums`}
+                              className={`${FOCUS_RING} inline-flex items-center gap-1 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-[11px] text-light-primary dark:text-dark-primary hover:underline font-code tabular-nums`}
                             >
                               <span>{doc.code}</span>
                               {doc.count > 1 && <span className="opacity-75">×{doc.count}</span>}
@@ -893,7 +893,7 @@ export function WorkspaceAssetsView({
                             <button
                               type="button"
                               onClick={() => setInspectingId(entry.id)}
-                              className={`${FOCUS_RING} min-h-[28px] md:min-h-[24px] px-1.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] text-text-muted dark:text-dark-on-surface-muted`}
+                              className={`${FOCUS_RING} inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] text-text-muted dark:text-dark-on-surface-muted`}
                             >
                               +{entry.docUsages.length - 3} more
                             </button>
@@ -903,8 +903,8 @@ export function WorkspaceAssetsView({
                     </div>
 
                     {/* Card Action Row */}
-                    <div className="mt-auto pt-space-2 border-t border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-1">
-                      <div className="flex items-center gap-0.5">
+                    <div className="mt-auto pt-space-2 border-t border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center justify-between gap-space-3 md:gap-space-1">
+                      <div className="flex flex-wrap items-center gap-space-3 md:gap-space-1">
                         <button
                           type="button"
                           aria-label={`Inspect ${entry.id}`}
@@ -975,7 +975,7 @@ export function WorkspaceAssetsView({
           <table className="w-full text-left border-collapse">
             <thead className="bg-light-canvas dark:bg-dark-canvas border-b border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
               <tr>
-                <th scope="col" className="w-10 pl-space-4 pr-space-2 py-2">
+                <th scope="col" className="w-16 md:w-14 pl-space-4 pr-space-2 py-2">
                   <span className="sr-only">Select</span>
                 </th>
                 <th scope="col" className="px-space-3 py-2">
@@ -1014,13 +1014,15 @@ export function WorkspaceAssetsView({
                     }`}
                   >
                     <td className="pl-space-4 pr-space-2 py-2">
-                      <input
-                        type="checkbox"
-                        aria-label={`Select ${entry.id}`}
-                        checked={isSelected}
-                        onChange={() => toggleSelectId(entry.id)}
-                        className="w-4 h-4 accent-light-primary"
-                      />
+                      <label className="inline-flex items-center justify-center min-w-space-11 min-h-space-11 md:min-w-[30px] md:min-h-[30px] cursor-pointer">
+                        <input
+                          type="checkbox"
+                          aria-label={`Select ${entry.id}`}
+                          checked={isSelected}
+                          onChange={() => toggleSelectId(entry.id)}
+                          className="w-4 h-4 accent-light-primary"
+                        />
+                      </label>
                     </td>
                     <td className="px-space-3 py-2 min-w-[200px]">
                       {isRenaming ? (
@@ -1031,7 +1033,7 @@ export function WorkspaceAssetsView({
                             type="button"
                             aria-label={`Inspect ${entry.id}`}
                             onClick={() => setInspectingId(entry.id)}
-                            className={`${FOCUS_RING} w-10 h-10 shrink-0 rounded-sm bg-light-surface border border-border-subtle p-1 flex items-center justify-center overflow-hidden`}
+                            className={`${FOCUS_RING} w-space-11 h-space-11 md:w-9 md:h-9 shrink-0 rounded-sm bg-light-surface border border-border-subtle p-1 flex items-center justify-center overflow-hidden`}
                           >
                             {thumbSrc ? (
                               <img
@@ -1047,7 +1049,7 @@ export function WorkspaceAssetsView({
                             type="button"
                             onClick={() => setInspectingId(entry.id)}
                             title={entry.id}
-                            className={`${FOCUS_RING} font-code text-code-md text-light-deep dark:text-dark-deep hover:text-light-primary dark:hover:text-dark-primary truncate text-left rounded-sm`}
+                            className={`${FOCUS_RING} inline-flex items-center min-h-space-11 md:min-h-[30px] font-code text-code-md text-light-deep dark:text-dark-deep hover:text-light-primary dark:hover:text-dark-primary truncate text-left rounded-sm`}
                           >
                             {entry.id}
                           </button>
@@ -1055,8 +1057,8 @@ export function WorkspaceAssetsView({
                       )}
                     </td>
                     <td className="hidden sm:table-cell px-space-3 py-2 text-body-md text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap">
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] text-text-muted dark:text-dark-on-surface-muted">
+                      <span className="inline-flex items-center gap-space-2">
+                        <span className="px-space-2 py-space-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-[11px] text-text-muted dark:text-dark-on-surface-muted">
                           {entry.isRaster ? 'Image' : 'Vector'}
                         </span>
                         <span>
@@ -1066,11 +1068,11 @@ export function WorkspaceAssetsView({
                     </td>
                     <td className="hidden md:table-cell px-space-3 py-2 whitespace-nowrap">
                       {entry.svgNeedsSanitize ? (
-                        <span className="px-1.5 py-0.5 rounded-sm bg-light-danger-bg dark:bg-dark-danger-bg text-[11px] text-light-on-danger-bg dark:text-dark-on-danger-bg">
+                        <span className="px-space-2 py-space-1 rounded-sm bg-light-danger-bg dark:bg-dark-danger-bg text-[11px] text-light-on-danger-bg dark:text-dark-on-danger-bg">
                           Needs sanitize
                         </span>
                       ) : entry.isRaster ? (
-                        <span className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-[11px] text-light-on-warning-bg dark:text-dark-on-warning-bg">
+                        <span className="px-space-2 py-space-1 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-[11px] text-light-on-warning-bg dark:text-dark-on-warning-bg">
                           Digital only
                         </span>
                       ) : (
@@ -1080,7 +1082,7 @@ export function WorkspaceAssetsView({
                       )}
                     </td>
                     <td className="px-space-3 py-2">
-                      <div className="flex flex-wrap items-center gap-1">
+                      <div className="flex flex-wrap items-center gap-space-3 md:gap-space-1">
                         {entry.docUsages.length === 0 ? (
                           <span className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
                             Unused
@@ -1092,7 +1094,7 @@ export function WorkspaceAssetsView({
                               type="button"
                               onClick={() => handleOpenDocById(doc.docId)}
                               title={`Open ${doc.code} · ${doc.title} (${doc.status})`}
-                              className={`${FOCUS_RING} inline-flex items-center gap-1 min-h-[28px] md:min-h-[24px] px-1.5 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-[11px] text-light-primary dark:text-dark-primary hover:underline font-code tabular-nums`}
+                              className={`${FOCUS_RING} inline-flex items-center gap-1 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-[11px] text-light-primary dark:text-dark-primary hover:underline font-code tabular-nums`}
                             >
                               <span>{doc.code}</span>
                               {doc.count > 1 && <span className="opacity-75">×{doc.count}</span>}
@@ -1102,7 +1104,7 @@ export function WorkspaceAssetsView({
                       </div>
                     </td>
                     <td className="pr-space-4 py-2 text-right whitespace-nowrap">
-                      <div className="inline-flex items-center gap-0.5">
+                      <div className="inline-flex items-center gap-space-3 md:gap-space-1">
                         <button
                           type="button"
                           aria-label={`Inspect ${entry.id}`}
