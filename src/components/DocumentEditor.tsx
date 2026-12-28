@@ -936,7 +936,7 @@ export function DocumentEditor({
                     ),
                   }));
                 }}
-                className="w-full bg-transparent border-0 border-b border-transparent focus:border-border-default dark:focus:border-dark-primary focus:outline-none focus:ring-0 px-0 pt-0 pb-0.5 font-headline text-[22px] leading-[28px] tracking-[-0.25px] font-bold text-light-deep dark:text-dark-deep placeholder:text-text-muted"
+                className="w-full min-h-space-11 bg-transparent border-0 border-b border-transparent focus:border-border-default dark:focus:border-dark-primary focus:outline-none focus:ring-0 px-0 pt-0 pb-0 font-headline text-[22px] leading-[28px] tracking-[-0.25px] font-bold text-light-deep dark:text-dark-deep placeholder:text-text-muted"
               />
             </div>
 

@@ -144,7 +144,7 @@ export function DocumentAssetsToolbar({
   return (
     <div
       ref={utilityBarRef}
-      className="@container relative shrink-0 px-space-4 py-space-2 flex items-center justify-between gap-1.5"
+      className="@container relative shrink-0 px-space-4 py-space-2 flex items-center justify-between gap-space-3 md:gap-space-2"
     >
       {hasFilterControl &&
         (toolbarModes.primary === 'dropdown' ? (
@@ -164,7 +164,7 @@ export function DocumentAssetsToolbar({
             role="group"
             aria-label="Filter figures by status"
             data-responsive-mode="inline"
-            className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted min-w-0"
+            className="inline-flex items-center gap-space-3 md:gap-space-1 p-space-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted min-w-0"
           >
             <button
               id="btn-assets-filter-all"
@@ -172,7 +172,7 @@ export function DocumentAssetsToolbar({
               aria-pressed={filterTab === 'all'}
               title={`All figures (${totalCount})`}
               onClick={() => onChangeFilterTab('all')}
-              className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-1.5 rounded-sm text-[11px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-state-change ${
+              className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-[11px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-state-change ${
                 filterTab === 'all'
                   ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong'
                   : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -188,7 +188,7 @@ export function DocumentAssetsToolbar({
               aria-label={`Unused (${unusedCount})`}
               title={`Unused (${unusedCount})`}
               onClick={() => onChangeFilterTab('unused')}
-              className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-1.5 rounded-sm text-[11px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-state-change disabled:opacity-40 disabled:cursor-not-allowed ${
+              className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-[11px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-state-change disabled:opacity-40 disabled:cursor-not-allowed ${
                 filterTab === 'unused'
                   ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong'
                   : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -209,7 +209,7 @@ export function DocumentAssetsToolbar({
               aria-label={`Issues (${issueCount})`}
               title={`Issues (${issueCount})`}
               onClick={() => onChangeFilterTab('issues')}
-              className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-1.5 rounded-sm text-[11px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-state-change disabled:opacity-40 disabled:cursor-not-allowed ${
+              className={`${FOCUS_RING} min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-[11px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-state-change disabled:opacity-40 disabled:cursor-not-allowed ${
                 filterTab === 'issues'
                   ? 'bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg'
                   : issueCount > 0
@@ -235,7 +235,7 @@ export function DocumentAssetsToolbar({
             align="end"
             hideTriggerLabel
             triggerTitle={viewMode === 'list' ? 'List view' : 'Grid view'}
-            triggerClassName="md:min-h-[30px] px-1.5"
+            triggerClassName="md:min-h-[30px] px-space-2"
           />
         </div>
       ) : (
@@ -243,7 +243,7 @@ export function DocumentAssetsToolbar({
           role="group"
           aria-label="Figure view mode"
           data-responsive-mode="inline"
-          className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0 ml-auto"
+          className="inline-flex items-center gap-space-3 md:gap-space-1 p-space-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0 ml-auto"
         >
           <button
             id="btn-assets-view-list"
@@ -284,16 +284,16 @@ export function DocumentAssetsToolbar({
           <span
             ref={filterExpandedProbeRef}
             aria-hidden="true"
-            className="pointer-events-none invisible absolute left-0 top-0 -z-10 inline-flex items-center gap-0.5 p-0.5 whitespace-nowrap"
+            className="pointer-events-none invisible absolute left-0 top-0 -z-10 inline-flex items-center gap-space-3 md:gap-space-1 p-space-1 whitespace-nowrap"
           >
-            <span className="px-1.5 text-[11px] font-semibold tabular-nums">All</span>
-            <span className="px-1.5 text-[11px] font-semibold tabular-nums">
+            <span className="px-space-2 text-[11px] font-semibold tabular-nums">All</span>
+            <span className="px-space-2 text-[11px] font-semibold tabular-nums">
               Unused
               {unusedCount > 0 && (
                 <span className="hidden @[264px]:inline ml-1">{unusedCount}</span>
               )}
             </span>
-            <span className="px-1.5 text-[11px] font-semibold tabular-nums">
+            <span className="px-space-2 text-[11px] font-semibold tabular-nums">
               Issues
               {issueCount > 0 && (
                 <span className="hidden @[264px]:inline ml-1">{issueCount}</span>
@@ -313,7 +313,7 @@ export function DocumentAssetsToolbar({
       <span
         ref={viewExpandedProbeRef}
         aria-hidden="true"
-        className="pointer-events-none invisible absolute left-0 top-0 -z-10 inline-flex items-center gap-0.5 p-0.5 whitespace-nowrap"
+        className="pointer-events-none invisible absolute left-0 top-0 -z-10 inline-flex items-center gap-space-3 md:gap-space-1 p-space-1 whitespace-nowrap"
       >
         <span className="min-w-space-11 md:min-w-[30px] inline-flex" />
         <span className="min-w-space-11 md:min-w-[30px] inline-flex" />

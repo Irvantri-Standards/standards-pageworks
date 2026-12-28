@@ -408,7 +408,7 @@ export function DocumentAssetsPanel({
       {showSearchInput && (
         <div className="shrink-0 px-space-4 pb-space-2">
           <div className="relative flex items-center">
-            <SearchIcon className="w-3.5 h-3.5 text-text-muted dark:text-dark-on-surface-muted absolute left-2.5 pointer-events-none" />
+            <SearchIcon className="w-3.5 h-3.5 text-text-muted dark:text-dark-on-surface-muted absolute left-space-2 pointer-events-none" />
             <FormInput
               id="input-assets-search"
               type="search"
@@ -418,8 +418,8 @@ export function DocumentAssetsPanel({
               placeholder="Search figures…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={`min-h-space-11 md:min-h-[34px] pl-8 ${
-                searchQuery ? 'pr-7' : 'pr-space-2'
+              className={`min-h-space-11 pl-8 ${
+                searchQuery ? 'pr-12 md:pr-9' : 'pr-space-2'
               }`}
             />
             {searchQuery && (
@@ -427,7 +427,7 @@ export function DocumentAssetsPanel({
                 type="button"
                 aria-label="Clear figure search"
                 onClick={() => setSearchQuery('')}
-                className={`${FOCUS_RING} absolute right-1 min-h-[24px] min-w-[24px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
+                className={`${FOCUS_RING} absolute right-0 md:right-space-1 min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] inline-flex items-center justify-center rounded-sm text-text-muted hover:text-light-on-surface dark:hover:text-dark-on-surface`}
               >
                 <CloseIcon className="w-3 h-3" />
               </button>
@@ -477,7 +477,7 @@ export function DocumentAssetsPanel({
               type="button"
               aria-label="Dismiss message"
               onClick={() => setNotice(null)}
-              className={`${FOCUS_RING} inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] -mr-1 -mt-0.5 rounded-sm shrink-0 hover:bg-black/5 dark:hover:bg-white/10`}
+              className={`${FOCUS_RING} inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] -mr-1 mt-0 rounded-sm shrink-0 hover:bg-black/5 dark:hover:bg-white/10`}
             >
               <CloseIcon className="w-3.5 h-3.5" />
             </button>
@@ -485,7 +485,7 @@ export function DocumentAssetsPanel({
         )}
 
         {selectedEntries.length > 0 && (
-          <div className="px-space-2 py-space-2 rounded-sm bg-light-tint-strong dark:bg-dark-tint-strong border border-light-primary/35 dark:border-dark-primary/35 flex flex-wrap items-center justify-between gap-1.5">
+          <div className="px-space-2 py-space-2 rounded-sm bg-light-tint-strong dark:bg-dark-tint-strong border border-light-primary/35 dark:border-dark-primary/35 flex flex-wrap items-center justify-between gap-space-3 md:gap-space-2">
             {selectedEntries.length <= 2 ? (
               <button
                 id="btn-assets-insert-selected"
@@ -509,7 +509,7 @@ export function DocumentAssetsPanel({
                 Select 1–2 figures to insert
               </span>
             )}
-            <div className="flex items-center gap-1 ml-auto">
+            <div className="flex items-center gap-space-3 md:gap-space-1 ml-auto">
               <button
                 id="btn-assets-delete-selected"
                 type="button"
@@ -567,8 +567,8 @@ export function DocumentAssetsPanel({
             aria-label="Uploaded figures"
             className={
               viewMode === 'grid'
-                ? 'grid grid-cols-1 @[240px]:grid-cols-2 gap-space-2'
-                : 'flex flex-col gap-1.5'
+                ? 'grid grid-cols-1 @[240px]:grid-cols-2 gap-space-3 md:gap-space-2'
+                : 'flex flex-col gap-space-3 md:gap-space-2'
             }
           >
             {filteredEntries.map((entry, idx) => (
@@ -597,7 +597,7 @@ export function DocumentAssetsPanel({
       </div>
 
       {/* Sticky Footer: Upload, Clean Up Unused, Storage Budget Meter */}
-      <div className="shrink-0 px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-2">
+      <div className="shrink-0 px-space-4 pt-space-2 pb-space-4 flex flex-col gap-space-3 md:gap-space-2">
         <button
           id="btn-assets-upload"
           type="button"
@@ -613,7 +613,7 @@ export function DocumentAssetsPanel({
             id="btn-assets-clean-unused"
             type="button"
             onClick={() => onRequestCleanUnused(showDone)}
-            className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-1.5 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-status-danger dark:hover:text-dark-danger hover:bg-light-danger-bg/60 dark:hover:bg-dark-danger-bg/50 transition-colors duration-state-change`}
+            className={`${FOCUS_RING} w-full inline-flex items-center justify-center gap-space-2 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-status-danger dark:hover:text-dark-danger hover:bg-light-danger-bg/60 dark:hover:bg-dark-danger-bg/50 transition-colors duration-state-change`}
           >
             <TrashIcon className="w-3.5 h-3.5" />
             <span>Clean unused ({assetIndex.unusedCount})</span>
@@ -629,9 +629,9 @@ export function DocumentAssetsPanel({
             <span>Figures: {formatAssetBytes(assetIndex.totalEstimatedBytes)}</span>
             <span>Storage {storageBudget.percentUsed}%</span>
           </div>
-          <div className="w-full h-1.5 rounded-full bg-light-surface-muted dark:bg-dark-surface-muted overflow-hidden">
+          <div className="w-full h-space-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all duration-state-change ${storageBarColor}`}
+              className={`h-full rounded-sm transition-all duration-state-change ${storageBarColor}`}
               style={{
                 width: `${Math.min(100, Math.max(storageBudget.percentUsed, assetIndex.totalCount > 0 ? 3 : 0))}%`,
               }}

@@ -38,8 +38,8 @@ export function EditorCompactHeader({
 }: EditorCompactHeaderProps) {
   const isDeck = kind === 'deck';
   return (
-    <div className="editor-compact-header lg:hidden min-h-[52px] py-1 shrink-0 bg-light-surface dark:bg-dark-surface-tint border-b border-border-subtle dark:border-dark-informative-bg px-space-2 flex items-center justify-between gap-space-1">
-      <div className="flex-1 flex items-center gap-0.5 min-w-0 overflow-hidden">
+    <div className="editor-compact-header lg:hidden min-h-[44px] py-0 md:py-space-1 shrink-0 bg-light-surface dark:bg-dark-surface-tint border-b border-border-subtle dark:border-dark-informative-bg px-space-2 flex items-center justify-between gap-space-3 md:gap-space-2">
+      <div className="flex-1 flex items-center gap-space-3 md:gap-space-1 min-w-0 overflow-hidden">
         <button
           id="btn-compact-left-drawer"
           type="button"
@@ -68,7 +68,7 @@ export function EditorCompactHeader({
           type="button"
           onClick={onOpenIdentity}
           title={isDeck ? 'Deck settings' : 'Cover'}
-          className={`${FOCUS_RING} inline-flex items-center gap-space-1 min-h-space-11 px-1.5 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 min-w-0 max-w-full transition-colors duration-state-change`}
+          className={`${FOCUS_RING} inline-flex items-center gap-space-1 min-h-space-11 px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 min-w-0 max-w-full transition-colors duration-state-change`}
         >
           <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep truncate">
             {folioTitle}
@@ -80,7 +80,7 @@ export function EditorCompactHeader({
         </span>
       </div>
 
-      <div className="flex items-center gap-space-1 shrink-0">
+      <div className="flex items-center gap-space-3 md:gap-space-1 shrink-0">
         <button
           id="btn-compact-preview"
           type="button"
@@ -102,7 +102,7 @@ export function EditorCompactHeader({
         >
           <span className="text-label-lg">Export</span>
           {totalChecks > 0 && (
-            <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/85 dark:text-dark-primary font-semibold text-label-sm tabular-nums">
+            <span className="inline-flex items-center justify-center px-space-2 py-space-1 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/85 dark:text-dark-primary font-semibold text-label-sm tabular-nums">
               {totalChecks}
             </span>
           )}
