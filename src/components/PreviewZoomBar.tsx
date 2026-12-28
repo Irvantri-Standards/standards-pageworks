@@ -33,7 +33,7 @@ export function PreviewZoomBar({
   const atMax = clamped >= PREVIEW_ZOOM_MAX - 0.005;
 
   return (
-    <div className="shrink-0 chrome-subbar px-space-3 py-space-2 bg-light-surface-muted/60 dark:bg-dark-surface-muted/60 border-b border-border-subtle dark:border-dark-surface-muted flex items-center gap-space-2">
+    <div className="shrink-0 chrome-subbar px-space-4 py-space-2 bg-light-surface-muted/60 dark:bg-dark-surface-muted/60 border-b border-border-subtle dark:border-dark-surface-muted flex items-center gap-space-3 md:gap-space-2">
       <button
         id={`${idPrefix}-zoom-out`}
         type="button"
@@ -57,7 +57,7 @@ export function PreviewZoomBar({
         aria-valuetext={spread ? '50%, Grid' : isFit ? '100%, Fit' : label}
         title="Drag to zoom (far left switches to Grid)"
         onChange={(e) => onChangeZoom(clampPreviewZoom(Number(e.target.value)))}
-        className={`${FOCUS_RING} flex-1 min-w-0 h-1.5 rounded-full accent-light-primary dark:accent-dark-primary cursor-pointer`}
+        className={`${FOCUS_RING} flex-1 min-w-0 h-space-1 rounded-sm accent-light-primary dark:accent-dark-primary cursor-pointer`}
       />
 
       <button

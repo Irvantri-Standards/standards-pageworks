@@ -93,7 +93,7 @@ export function DocumentAssetCard({
         draggable={!isRenaming}
         onDragStart={(e) => onCardDragStart(e, entry)}
         onContextMenu={handleCardContextMenu}
-        className={`group relative p-space-2 rounded-sm border transition-colors duration-state-change flex flex-col gap-1.5 select-none ${
+        className={`group relative p-space-2 rounded-sm border transition-colors duration-state-change flex flex-col gap-space-3 md:gap-space-2 select-none ${
           isSelected
             ? 'bg-light-tint-strong dark:bg-dark-tint-strong border-light-primary/45 dark:border-dark-primary/45'
             : 'bg-light-control/45 dark:bg-dark-canvas/70 border-transparent hover:bg-light-control dark:hover:bg-dark-control'
@@ -116,7 +116,7 @@ export function DocumentAssetCard({
               e.stopPropagation();
               onInspect(entry.id);
             }}
-            className={`${FOCUS_RING} w-full h-full flex items-center justify-center p-1.5 hover:bg-light-surface-tint/20 transition-colors duration-state-change`}
+            className={`${FOCUS_RING} w-full h-full flex items-center justify-center p-space-2 hover:bg-light-surface-tint/20 transition-colors duration-state-change`}
           >
             {thumbSrc ? (
               <img
@@ -131,7 +131,7 @@ export function DocumentAssetCard({
 
           {!isRenaming && (
             <div
-              className={`absolute top-1 right-1 flex items-center gap-0.5 transition-opacity duration-state-change ${
+              className={`absolute top-1 right-1 flex items-center gap-space-3 md:gap-space-1 transition-opacity duration-state-change ${
                 isMenuOpen
                   ? 'opacity-100'
                   : 'opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100'
@@ -195,7 +195,7 @@ export function DocumentAssetCard({
                 if (isProseSection) onInsert(entry);
               }}
               onKeyDown={(e) => onCardKeyDown(e, entry)}
-              className={`${FOCUS_RING} w-full text-left flex flex-col gap-0.5 rounded-sm min-w-0`}
+              className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] text-left flex flex-col justify-center gap-space-1 rounded-sm min-w-0`}
             >
               <span
                 title={entry.id}
@@ -227,7 +227,7 @@ export function DocumentAssetCard({
       draggable={!isRenaming}
       onDragStart={(e) => onCardDragStart(e, entry)}
       onContextMenu={handleCardContextMenu}
-      className={`group p-space-2 rounded-sm border transition-colors duration-state-change flex flex-col gap-1.5 select-none ${
+      className={`group p-space-2 rounded-sm border transition-colors duration-state-change flex flex-col gap-space-3 md:gap-space-2 select-none ${
         isSelected
           ? 'bg-light-tint-strong dark:bg-dark-tint-strong border-light-primary/45 dark:border-dark-primary/45'
           : 'bg-transparent border-transparent hover:bg-light-control dark:hover:bg-dark-control'
@@ -237,7 +237,7 @@ export function DocumentAssetCard({
         <DocumentAssetRenameField entry={entry} rename={rename} />
       ) : (
         <>
-          <div className="relative flex items-center gap-1.5">
+          <div className="relative flex items-center gap-space-3 md:gap-space-2">
             <button
               type="button"
               aria-label={`Select ${entry.id}`}
@@ -254,7 +254,7 @@ export function DocumentAssetCard({
                 e.stopPropagation();
                 onInspect(entry.id);
               }}
-              className={`${FOCUS_RING} w-8 h-8 shrink-0 rounded-sm bg-light-surface border border-border-structural hover:border-light-primary/60 dark:hover:border-dark-primary/60 flex items-center justify-center overflow-hidden p-0.5 transition-colors duration-state-change`}
+              className={`${FOCUS_RING} w-space-11 h-space-11 md:w-9 md:h-9 shrink-0 rounded-sm bg-light-surface border border-border-structural hover:border-light-primary/60 dark:hover:border-dark-primary/60 flex items-center justify-center overflow-hidden p-space-1 transition-colors duration-state-change`}
             >
               {thumbSrc ? (
                 <img
@@ -282,7 +282,7 @@ export function DocumentAssetCard({
                 if (isProseSection) onInsert(entry);
               }}
               onKeyDown={(e) => onCardKeyDown(e, entry)}
-              className={`${FOCUS_RING} flex-1 min-w-0 text-left flex flex-col gap-0.5 rounded-sm py-0.5`}
+              className={`${FOCUS_RING} flex-1 min-w-0 min-h-space-11 md:min-h-[30px] text-left flex flex-col justify-center gap-space-1 rounded-sm`}
             >
               <span
                 title={entry.id}
@@ -301,7 +301,7 @@ export function DocumentAssetCard({
               </span>
             </button>
 
-            <div className="shrink-0 flex items-center">
+            <div className="shrink-0 flex items-center gap-space-3 md:gap-space-1">
               <button
                 type="button"
                 disabled={!isProseSection}

@@ -16,7 +16,7 @@ export function DocumentAssetRenameField({ entry, rename }: DocumentAssetRenameF
 
   return (
     <div
-      className="flex flex-col gap-1.5"
+      className="flex flex-col gap-space-3 md:gap-space-2"
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex items-center gap-1">
@@ -46,7 +46,7 @@ export function DocumentAssetRenameField({ entry, rename }: DocumentAssetRenameF
           {rename.error}
         </p>
       )}
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-space-3 md:gap-space-1">
         <button
           type="button"
           onClick={rename.commit}

@@ -76,7 +76,7 @@ export function DocumentOutlineRail({
     if (count > 0) {
       return (
         <span
-          className="w-2 h-2 rounded-full bg-status-warning shrink-0"
+          className="w-2 h-2 rounded-none bg-status-warning shrink-0"
           title={`${count} preflight check${count === 1 ? '' : 's'}`}
           aria-label={`${count} preflight check${count === 1 ? '' : 's'}`}
         />
@@ -97,7 +97,7 @@ export function DocumentOutlineRail({
   const canDeleteChapter = chapterSections.length > 1;
 
   const rowClass = (isActive: boolean) =>
-    `${FOCUS_RING} w-full min-h-space-11 md:min-h-[32px] px-[7px] py-1 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change cursor-pointer ${
+    `${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] px-space-2 py-1 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change cursor-pointer ${
       isActive
         ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong font-medium'
         : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-control dark:hover:bg-dark-control'
@@ -110,7 +110,7 @@ export function DocumentOutlineRail({
           <p className="px-space-2 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
             Front sections
           </p>
-          <ul className="flex flex-col gap-0.5" role="list">
+          <ul className="flex flex-col gap-space-3 md:gap-space-1" role="list">
             {frontSections.map((sec) => {
               const isActive = sec.id === activeId;
               return (
@@ -135,7 +135,7 @@ export function DocumentOutlineRail({
             Chapters
           </p>
 
-          <ul className="flex flex-col gap-0.5" role="list">
+          <ul className="flex flex-col gap-space-3 md:gap-space-1" role="list">
             {chapterSections.map((sec) => {
               const isActive = sec.id === activeId;
               const isDragging = draggedId === sec.id;
@@ -167,7 +167,7 @@ export function DocumentOutlineRail({
                     setDraggedId(null);
                     setDragOverId(null);
                   }}
-                  className={`group flex items-center gap-0 rounded-sm transition-colors duration-state-change ${
+                  className={`group flex items-center gap-space-3 md:gap-0 rounded-sm transition-colors duration-state-change ${
                     isActive
                       ? 'bg-light-tint-strong dark:bg-dark-tint-strong'
                       : 'hover:bg-light-control dark:hover:bg-dark-control'
@@ -192,7 +192,7 @@ export function DocumentOutlineRail({
                     type="button"
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => onSelectSection(sec.id)}
-                    className={`${FOCUS_RING} flex-1 min-w-0 min-h-space-11 md:min-h-[32px] px-[7px] py-1 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change cursor-pointer ${
+                    className={`${FOCUS_RING} flex-1 min-w-0 min-h-space-11 md:min-h-[30px] px-space-2 py-1 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change cursor-pointer ${
                       isActive
                         ? 'text-light-on-tint-strong dark:text-dark-on-tint-strong font-medium'
                         : 'text-light-on-surface dark:text-dark-on-surface'
@@ -227,8 +227,8 @@ export function DocumentOutlineRail({
                     }}
                     className={`${FOCUS_RING} inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control-hover dark:hover:bg-dark-control-hover hover:text-light-on-control dark:hover:text-dark-on-control transition-all duration-state-change cursor-pointer overflow-hidden ${
                       isMenuOpen
-                        ? 'min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[26px] md:w-[26px] mr-0.5 opacity-100'
-                        : 'min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-0 md:w-0 md:opacity-0 md:group-hover:w-[26px] md:group-hover:mr-0.5 md:group-hover:opacity-100 md:group-focus-within:w-[26px] md:group-focus-within:mr-0.5 md:group-focus-within:opacity-100'
+                        ? 'min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] md:w-[30px] mr-space-1 opacity-100'
+                        : 'min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-0 md:w-0 md:opacity-0 md:group-hover:w-[30px] md:group-hover:mr-space-1 md:group-hover:opacity-100 md:group-focus-within:w-[30px] md:group-focus-within:mr-space-1 md:group-focus-within:opacity-100'
                     }`}
                   >
                     <EllipsisVerticalIcon className="w-4 h-4" />
@@ -243,7 +243,7 @@ export function DocumentOutlineRail({
           <p className="px-space-2 pb-space-1 text-label-sm text-text-muted dark:text-dark-on-surface-muted">
             Back sections
           </p>
-          <ul className="flex flex-col gap-0.5" role="list">
+          <ul className="flex flex-col gap-space-3 md:gap-space-1" role="list">
             {backSections.map((sec) => {
               const isActive = sec.id === activeId;
               return (
@@ -326,7 +326,7 @@ export function DocumentOutlineRail({
         title={`Saved in this browser · Created: ${createdAtLabel} · Updated: ${updatedAtLabel}`}
         className="shrink-0 px-space-4 py-space-3 flex items-center justify-between gap-space-2 text-label-sm text-text-muted dark:text-dark-on-surface-muted"
       >
-        <span className="inline-flex items-center gap-1.5 shrink-0">
+        <span className="inline-flex items-center gap-space-2 shrink-0">
           <span className="w-1.5 h-1.5 rounded-none bg-status-success" aria-hidden="true" />
           <span>Updated</span>
         </span>

@@ -141,7 +141,7 @@ export function AssetPickerPopover({
           onDropFiles(e.dataTransfer.files, { kindFilter, applyVectorPreset });
         }
       }}
-      className={`flex flex-col gap-1 rounded-sm transition-colors duration-state-change ${
+      className={`flex flex-col gap-space-3 md:gap-space-1 rounded-sm transition-colors duration-state-change ${
         isDragging ? 'outline-2 outline-dashed outline-light-primary dark:outline-dark-primary -outline-offset-2 bg-light-surface-tint/40 dark:bg-dark-surface-tint/40' : ''
       }`}
     >
@@ -150,7 +150,7 @@ export function AssetPickerPopover({
           id="btn-asset-picker-back"
           type="button"
           onClick={onBack}
-          className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change`}
+          className={`${FOCUS_RING} inline-flex items-center gap-space-2 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted transition-colors duration-state-change`}
         >
           <ArrowLeftIcon className="w-3.5 h-3.5" />
           <span>Back</span>
@@ -171,11 +171,11 @@ export function AssetPickerPopover({
         <span>Upload figures</span>
       </button>
 
-      <div className="flex items-center justify-between gap-space-2 px-space-1 pt-0.5">
+      <div className="flex items-center justify-between gap-space-2 px-space-1 pt-space-1">
         <div
           role="group"
           aria-label="Filter figures by type"
-          className="w-full grid grid-cols-3 items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
+          className="w-full grid grid-cols-3 items-center gap-space-3 md:gap-space-1 p-space-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
         >
           {(
             [
@@ -224,7 +224,7 @@ export function AssetPickerPopover({
       )}
 
       {visibleEntries.length === 0 ? (
-        <div className="px-space-3 py-space-4 text-center flex flex-col items-center gap-1.5">
+        <div className="px-space-3 py-space-4 text-center flex flex-col items-center gap-space-2">
           <PhotoIcon className="w-5 h-5 text-text-muted dark:text-dark-on-surface-muted" />
           <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted">
             {entries.length === 0
@@ -246,7 +246,7 @@ export function AssetPickerPopover({
             <div
               role="group"
               aria-label="Figure view mode"
-              className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0"
+              className="inline-flex items-center gap-space-3 md:gap-space-1 p-space-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0"
             >
               <button
                 id="btn-asset-picker-view-list"
@@ -282,7 +282,7 @@ export function AssetPickerPopover({
           </div>
 
           {visibleEntries.length > 4 && (
-            <div className="px-space-1 pt-0.5">
+            <div className="px-space-1 pt-space-1">
               <FormInput
                 type="search"
                 density="none"
@@ -290,7 +290,7 @@ export function AssetPickerPopover({
                 placeholder="Filter figures…"
                 value={filterQuery}
                 onChange={(e) => setFilterQuery(e.target.value)}
-                className="min-h-space-11 md:min-h-[30px] px-space-2"
+                className="min-h-space-11 md:min-h-[36px] px-space-2"
               />
             </div>
           )}
@@ -303,8 +303,8 @@ export function AssetPickerPopover({
             style={{ scrollbarGutter: 'auto' }}
             className={
               viewMode === 'grid' && filteredEntries.length > 0
-                ? 'max-h-56 overflow-y-auto grid grid-cols-2 gap-1.5'
-                : 'max-h-56 overflow-y-auto flex flex-col gap-0.5'
+                ? 'max-h-56 overflow-y-auto grid grid-cols-2 gap-space-3 md:gap-space-2'
+                : 'max-h-56 overflow-y-auto flex flex-col gap-space-3 md:gap-space-1'
             }
           >
             {filteredEntries.length === 0 ? (
@@ -369,11 +369,11 @@ export function AssetPickerPopover({
                 };
 
                 const statusTag = entry.svgNeedsSanitize ? (
-                  <span className="px-1 py-0.5 rounded-sm bg-light-danger-bg dark:bg-dark-danger-bg text-[10px] leading-none text-light-on-danger-bg dark:text-dark-on-danger-bg shrink-0">
+                  <span className="px-1 py-space-1 rounded-sm bg-light-danger-bg dark:bg-dark-danger-bg text-[10px] leading-none text-light-on-danger-bg dark:text-dark-on-danger-bg shrink-0">
                     Needs sanitize
                   </span>
                 ) : entry.isRaster ? (
-                  <span className="px-1 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-[10px] leading-none text-light-on-warning-bg dark:text-dark-on-warning-bg shrink-0">
+                  <span className="px-1 py-space-1 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-[10px] leading-none text-light-on-warning-bg dark:text-dark-on-warning-bg shrink-0">
                     Digital only
                   </span>
                 ) : null;
@@ -387,13 +387,13 @@ export function AssetPickerPopover({
                       aria-selected={isSelected}
                       title={`${entry.id} — Click to select, double-click to insert`}
                       {...itemEvents}
-                      className={`${FOCUS_RING} p-1.5 rounded-sm border text-left flex flex-col gap-1 transition-colors duration-state-change ${
+                      className={`${FOCUS_RING} p-space-2 rounded-sm border text-left flex flex-col gap-1 transition-colors duration-state-change ${
                         isSelected
                           ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary/50 dark:border-dark-primary/50'
                           : 'bg-light-canvas/60 dark:bg-dark-canvas/60 border-border-subtle dark:border-dark-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
                       }`}
                     >
-                      <span className="aspect-[4/3] w-full rounded-sm bg-light-surface border border-border-subtle flex items-center justify-center overflow-hidden p-0.5">
+                      <span className="aspect-[4/3] w-full rounded-sm bg-light-surface border border-border-subtle flex items-center justify-center overflow-hidden p-space-1">
                         {thumbSrc ? (
                           <img
                             src={thumbSrc}
@@ -426,13 +426,13 @@ export function AssetPickerPopover({
                     aria-selected={isSelected}
                     title={`${entry.id} — Click to select, double-click to insert`}
                     {...itemEvents}
-                    className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-10 px-space-2 py-1 rounded-sm border flex items-center gap-space-2 text-left transition-colors duration-state-change ${
+                    className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[44px] px-space-2 py-1 rounded-sm border flex items-center gap-space-2 text-left transition-colors duration-state-change ${
                       isSelected
                         ? 'bg-light-surface-tint dark:bg-dark-surface-tint border-light-primary/40 dark:border-dark-primary/40'
                         : 'border-transparent hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted'
                     }`}
                   >
-                    <span className="w-8 h-8 shrink-0 rounded-sm bg-light-surface border border-border-subtle flex items-center justify-center overflow-hidden p-0.5">
+                    <span className="w-8 h-8 shrink-0 rounded-sm bg-light-surface border border-border-subtle flex items-center justify-center overflow-hidden p-space-1">
                       {thumbSrc ? (
                         <img
                           src={thumbSrc}
@@ -447,7 +447,7 @@ export function AssetPickerPopover({
                       <span className="font-code text-code-md text-light-on-surface dark:text-dark-on-surface truncate">
                         {entry.id}
                       </span>
-                      <span className="flex items-center gap-1.5">
+                      <span className="flex items-center gap-space-2">
                         <span className="text-[11px] text-text-muted dark:text-dark-on-surface-muted tabular-nums">
                           {kindLabel ? `${kindLabel} · ` : ''}
                           {formatLabel} · {formatAssetBytes(entry.estimatedBytes)}
@@ -462,7 +462,7 @@ export function AssetPickerPopover({
           </div>
 
           {selectedEntries.length > 0 && (
-            <div className="pt-1.5 mt-0.5 border-t border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+            <div className="pt-space-2 mt-space-1 border-t border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-3 md:gap-space-2">
               <button
                 type="button"
                 onClick={() => setSelection(clearSelection())}
