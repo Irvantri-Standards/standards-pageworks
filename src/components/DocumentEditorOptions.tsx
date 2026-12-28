@@ -90,7 +90,7 @@ export function DocumentEditorOptions({
           id="editor-options-popover"
           role="region"
           aria-label="Editor options and word count"
-          className="absolute right-0 top-full mt-1 z-30 w-56 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1.5 flex flex-col gap-0.5"
+          className="absolute right-0 top-full mt-1 z-30 w-56 max-w-[calc(100vw-16px)] bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-space-1 flex flex-col gap-space-3 md:gap-space-1"
         >
           <button
             id="toggle-paper-width"
@@ -98,18 +98,18 @@ export function DocumentEditorOptions({
             aria-pressed={paperWidth}
             title="Constrain editor to A4 paper width (210mm)"
             onClick={onTogglePaperWidth}
-            className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+            className="w-full min-h-space-11 md:min-h-[30px] px-space-2 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
           >
             <span>Paper width</span>
             <span
               aria-hidden="true"
-              className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
+              className={`inline-flex items-center w-7 h-4 border-2 border-transparent rounded-sm transition-colors duration-state-change shrink-0 ${
                 paperWidth
                   ? 'bg-light-primary dark:bg-dark-primary justify-end'
                   : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
               }`}
             >
-              <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+              <span className="w-3 h-3 rounded-sm bg-white shadow-card" />
             </span>
           </button>
 
@@ -120,18 +120,18 @@ export function DocumentEditorOptions({
                 type="button"
                 aria-pressed={showLineNumbers}
                 onClick={onToggleLineNumbers}
-                className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+                className="w-full min-h-space-11 md:min-h-[30px] px-space-2 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
               >
                 <span>Line numbers</span>
                 <span
                   aria-hidden="true"
-                  className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
+                  className={`inline-flex items-center w-7 h-4 border-2 border-transparent rounded-sm transition-colors duration-state-change shrink-0 ${
                     showLineNumbers
                       ? 'bg-light-primary dark:bg-dark-primary justify-end'
                       : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
                   }`}
                 >
-                  <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+                  <span className="w-3 h-3 rounded-sm bg-white shadow-card" />
                 </span>
               </button>
 
@@ -141,44 +141,43 @@ export function DocumentEditorOptions({
                 aria-pressed={autoWrap}
                 title="Wrap long lines automatically"
                 onClick={onToggleAutoWrap}
-                className="w-full min-h-space-11 md:min-h-[30px] px-2.5 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+                className="w-full min-h-space-11 md:min-h-[30px] px-space-2 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
               >
                 <span>Auto-wrap</span>
                 <span
                   aria-hidden="true"
-                  className={`inline-flex items-center w-7 h-4 p-0.5 rounded-full transition-colors duration-state-change shrink-0 ${
+                  className={`inline-flex items-center w-7 h-4 border-2 border-transparent rounded-sm transition-colors duration-state-change shrink-0 ${
                     autoWrap
                       ? 'bg-light-primary dark:bg-dark-primary justify-end'
                       : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
                   }`}
                 >
-                  <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+                  <span className="w-3 h-3 rounded-sm bg-white shadow-card" />
                 </span>
               </button>
             </>
           )}
 
-          {/* Document setting. Transparent borders reproduce the sibling toggles' 10px / 2px
-              insets without off-4px spacing utilities (check:static T2 ratchet). */}
-          <div className="mt-1 pt-1 border-t border-border-subtle dark:border-dark-surface-muted">
+          {/* Document settings use the same row padding and switch geometry as the view options above. */}
+          <div className="mt-1 pt-1 flex flex-col gap-space-3 md:gap-space-1 border-t border-border-subtle dark:border-dark-surface-muted">
             <button
               id="toggle-running-header-section"
               type="button"
               aria-pressed={showRunningHeaderSection}
               title="Show the current section name in the running header of every body page"
               onClick={onToggleRunningHeaderSection}
-              className="w-full min-h-space-11 md:min-h-[30px] px-2 border-x-2 border-transparent py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
+              className="w-full min-h-space-11 md:min-h-[30px] px-space-2 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change"
             >
               <span>Section name in header</span>
               <span
                 aria-hidden="true"
-                className={`inline-flex items-center w-7 h-4 border-2 border-transparent rounded-full transition-colors duration-state-change shrink-0 ${
+                className={`inline-flex items-center w-7 h-4 border-2 border-transparent rounded-sm transition-colors duration-state-change shrink-0 ${
                   showRunningHeaderSection
                     ? 'bg-light-primary dark:bg-dark-primary justify-end'
                     : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
                 }`}
               >
-                <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+                <span className="w-3 h-3 rounded-sm bg-white shadow-card" />
               </span>
             </button>
 
@@ -193,18 +192,18 @@ export function DocumentEditorOptions({
                   : 'Show a diagonal status watermark on every body page (E02 §5.3.3)'
               }
               onClick={onToggleReviewWatermark}
-              className="w-full min-h-space-11 md:min-h-[30px] px-2 border-x-2 border-transparent py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
+              className="w-full min-h-space-11 md:min-h-[30px] px-space-2 py-1 rounded-sm flex items-center justify-between gap-space-3 text-left text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] transition-colors duration-state-change disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
             >
               <span>Review watermark</span>
               <span
                 aria-hidden="true"
-                className={`inline-flex items-center w-7 h-4 border-2 border-transparent rounded-full transition-colors duration-state-change shrink-0 ${
+                className={`inline-flex items-center w-7 h-4 border-2 border-transparent rounded-sm transition-colors duration-state-change shrink-0 ${
                   showReviewWatermark
                     ? 'bg-light-primary dark:bg-dark-primary justify-end'
                     : 'bg-border-subtle dark:bg-dark-surface-muted justify-start'
                 }`}
               >
-                <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+                <span className="w-3 h-3 rounded-sm bg-white shadow-card" />
               </span>
             </button>
             {reviewWatermarkDisabled && (
@@ -220,7 +219,7 @@ export function DocumentEditorOptions({
                 ? `${sectionWordCount} section words · ${sectionLineCount} lines · ${totalRealisedWords} total document words`
                 : `${totalRealisedWords} total document words`
             }
-            className="mt-1 pt-1.5 px-2.5 pb-0.5 border-t border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums"
+            className="mt-space-1 pt-space-2 px-space-2 pb-space-1 border-t border-border-subtle dark:border-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted tabular-nums"
           >
             {isProse ? (
               <span>

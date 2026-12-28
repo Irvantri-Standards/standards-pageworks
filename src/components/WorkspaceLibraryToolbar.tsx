@@ -48,7 +48,7 @@ export function WorkspaceLibraryToolbar({
           </h2>
         )}
 
-        <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted flex flex-wrap items-center gap-x-space-2 gap-y-0.5 tabular-nums">
+        <p className="text-body-md text-text-muted dark:text-dark-on-surface-muted flex flex-wrap items-center gap-x-space-2 gap-y-space-1 tabular-nums">
           <span>
             {stats.total} {stats.total === 1 ? 'folio' : 'folios'}
           </span>
@@ -82,7 +82,7 @@ export function WorkspaceLibraryToolbar({
       </div>
 
       {itemCount > 0 && (
-        <div className="flex flex-wrap items-center gap-space-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-space-3 md:gap-space-2 shrink-0">
           <div className="flex-1 min-w-[148px] sm:flex-initial sm:w-44">
             <CustomSelect
               triggerId="filter-format-trigger"

@@ -154,7 +154,7 @@ export function SlideSheetBody({
               <span className="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary font-code text-code-md inline-flex items-center justify-center shrink-0 tabular-nums">
                 {idx + 1}
               </span>
-              <p className="text-body-lg text-light-on-surface pt-0.5">
+              <p className="text-body-lg text-light-on-surface pt-space-1">
                 {l.replace(/^\d+[.)]\s*/, '')}
               </p>
             </div>
