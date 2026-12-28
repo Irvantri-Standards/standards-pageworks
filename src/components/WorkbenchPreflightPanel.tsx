@@ -50,7 +50,7 @@ export function WorkbenchPreflightPanel({
         <span className="text-label-lg text-light-deep dark:text-dark-deep truncate">
           {group.label}
         </span>
-        <span className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg text-[11px] font-semibold tabular-nums shrink-0">
+        <span className="px-space-2 py-space-1 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg text-[11px] font-semibold tabular-nums shrink-0">
           {group.items.length}
         </span>
       </div>
@@ -61,7 +61,7 @@ export function WorkbenchPreflightPanel({
             key={`${group.id}-${idx}`}
             className="py-space-2 first:pt-0 last:pb-0 flex items-start justify-between gap-space-2"
           >
-            <div className="flex flex-col gap-0.5 min-w-0">
+            <div className="flex flex-col gap-space-1 min-w-0">
               {entry.issue.standard && (
                 <span className="font-code text-[11px] leading-[15px] font-semibold text-status-warning">
                   {entry.issue.standard}
@@ -74,7 +74,7 @@ export function WorkbenchPreflightPanel({
             <button
               type="button"
               onClick={entry.onFix}
-              className={`${FOCUS_RING} shrink-0 min-h-space-11 md:min-h-[28px] px-space-2 rounded-sm bg-light-control dark:bg-dark-control text-label-sm text-light-on-control dark:text-dark-on-control hover:bg-light-control-hover dark:hover:bg-dark-control-hover transition-colors duration-state-change cursor-pointer`}
+              className={`${FOCUS_RING} shrink-0 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-control dark:bg-dark-control text-label-sm text-light-on-control dark:text-dark-on-control hover:bg-light-control-hover dark:hover:bg-dark-control-hover transition-colors duration-state-change cursor-pointer`}
             >
               {entry.actionLabel || 'Fix'}
             </button>
@@ -98,8 +98,8 @@ export function WorkbenchPreflightPanel({
           className="pt-space-2 flex flex-col gap-space-3"
         >
           <div className="flex items-start gap-space-2 min-w-0">
-            <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0 mt-0.5" />
-            <div className="flex flex-col gap-0.5 min-w-0">
+            <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0 mt-space-1" />
+            <div className="flex flex-col gap-space-1 min-w-0">
               <p className="text-label-lg text-light-deep dark:text-dark-deep">
                 Ready for PDF export
               </p>

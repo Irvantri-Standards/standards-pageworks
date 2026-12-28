@@ -161,7 +161,7 @@ export function WorkbenchRightSidebar({
   };
 
   const railBtnClass = (active: boolean) =>
-    `${FOCUS_RING} group relative inline-flex items-center justify-center w-9 h-9 rounded-sm transition-colors duration-state-change cursor-pointer ${
+    `${FOCUS_RING} group relative inline-flex items-center justify-center w-space-11 h-space-11 md:w-9 md:h-9 rounded-sm transition-colors duration-state-change cursor-pointer ${
       active
         ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong'
         : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control hover:text-light-on-control dark:hover:text-dark-on-control'
@@ -226,7 +226,7 @@ export function WorkbenchRightSidebar({
   );
 
   const renderSecondaryPanelIcons = () => (
-    <div className="flex flex-col items-center gap-space-2">
+    <div className="flex flex-col items-center gap-space-3 md:gap-space-2">
       <button
         id={kind === 'document' ? 'btn-pages-tab-preflight' : 'btn-deck-tab-preflight'}
         type="button"
@@ -241,7 +241,7 @@ export function WorkbenchRightSidebar({
         <ShieldCheckIcon className="w-5 h-5" />
         {preflightCheckCount > 0 && (
           <span
-            className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-warning"
+            className="absolute top-space-1 right-space-1 w-2 h-2 rounded-none bg-status-warning"
             aria-hidden="true"
           />
         )}
@@ -264,7 +264,7 @@ export function WorkbenchRightSidebar({
         <ArrowDownTrayIcon className="w-5 h-5" />
         {preflightCheckCount > 0 && (
           <span
-            className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-warning"
+            className="absolute top-space-1 right-space-1 w-2 h-2 rounded-none bg-status-warning"
             aria-hidden="true"
           />
         )}
@@ -301,7 +301,7 @@ export function WorkbenchRightSidebar({
       data-active-panel={effectiveActivePanel ?? 'none'}
       className={`chrome-rail shrink-0 flex flex-row min-h-0 transition-transform duration-surface-enter ease-surface-enter ${
         compact
-          ? `absolute inset-y-0 right-0 z-30 max-w-[92vw] shadow-[-12px_0_32px_rgba(15,23,42,0.18)] ${
+          ? `absolute inset-y-0 right-0 z-30 max-w-[92vw] shadow-dialog ${
               compactOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
             }`
           : state.isPinned && effectiveActivePanel
@@ -349,7 +349,7 @@ export function WorkbenchRightSidebar({
               className="absolute inset-y-0 -left-1.5 z-10 w-1.5 cursor-col-resize bg-transparent hover:bg-light-primary/25 dark:hover:bg-dark-primary/25 active:bg-light-primary dark:active:bg-dark-primary focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary flex items-center justify-center group transition-colors duration-state-change"
             >
               <span
-                className="w-0.5 h-8 rounded-full bg-border-structural opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
+                className="w-0.5 h-8 rounded-sm bg-border-structural opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change"
                 aria-hidden="true"
               />
             </div>
@@ -360,16 +360,16 @@ export function WorkbenchRightSidebar({
             {/* Single Top Row: Pin/Close on left, Panel Title (+ badge) on right */}
             <div
               id="right-panel-header"
-              className="editor-sidebar-header h-12 px-space-4 flex items-center justify-between gap-space-2 shrink-0"
+              className="editor-sidebar-header min-h-12 px-space-4 flex items-center justify-between gap-space-2 shrink-0"
             >
-              <div id="right-panel-actions" className="-ml-space-1 flex items-center gap-space-1 shrink-0">
+              <div id="right-panel-actions" className="flex items-center gap-space-3 md:gap-space-1 shrink-0">
                 {compact ? (
                   <button
                     type="button"
                     onClick={onCloseCompact}
                     aria-label="Close right sidebar"
                     title="Close right sidebar"
-                    className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control hover:text-light-on-control dark:hover:text-dark-on-control transition-colors duration-state-change cursor-pointer`}
+                    className={`${FOCUS_RING} inline-flex items-center justify-center w-space-11 h-space-11 md:w-[30px] md:h-[30px] rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control hover:text-light-on-control dark:hover:text-dark-on-control transition-colors duration-state-change cursor-pointer`}
                   >
                     <CloseIcon className="w-4 h-4" />
                   </button>
@@ -382,7 +382,7 @@ export function WorkbenchRightSidebar({
                     aria-label={state.isPinned ? 'Unpin right sidebar' : 'Pin right sidebar'}
                     title={state.isPinned ? 'Unpin right sidebar' : 'Pin right sidebar'}
                     aria-pressed={state.isPinned}
-                    className={`${FOCUS_RING} inline-flex items-center justify-center w-8 h-8 rounded-sm transition-colors duration-state-change cursor-pointer ${
+                    className={`${FOCUS_RING} inline-flex items-center justify-center w-space-11 h-space-11 md:w-[30px] md:h-[30px] rounded-sm transition-colors duration-state-change cursor-pointer ${
                       state.isPinned
                         ? 'bg-light-tint-strong dark:bg-dark-tint-strong text-light-on-tint-strong dark:text-dark-on-tint-strong hover:bg-light-control-hover dark:hover:bg-dark-control-hover'
                         : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control dark:hover:bg-dark-control hover:text-light-on-control dark:hover:text-dark-on-control'
@@ -396,11 +396,11 @@ export function WorkbenchRightSidebar({
               <div className="flex items-center gap-space-2 min-w-0">
                 {effectiveActivePanel !== 'preview' &&
                   (preflightCheckCount > 0 ? (
-                    <span className="px-1.5 py-0.5 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg text-[11px] font-semibold tabular-nums shrink-0">
+                    <span className="px-space-2 py-space-1 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg text-[11px] font-semibold tabular-nums shrink-0">
                       {preflightCheckCount} check{preflightCheckCount === 1 ? '' : 's'}
                     </span>
                   ) : (
-                    <span className="px-1.5 py-0.5 rounded-sm bg-light-success-bg dark:bg-dark-success-bg text-light-on-success-bg dark:text-dark-on-success-bg text-[11px] font-semibold shrink-0">
+                    <span className="px-space-2 py-space-1 rounded-sm bg-light-success-bg dark:bg-dark-success-bg text-light-on-success-bg dark:text-dark-on-success-bg text-[11px] font-semibold shrink-0">
                       {effectiveActivePanel === 'preflight' ? 'Pass' : 'Ready'}
                     </span>
                   ))}
@@ -450,7 +450,7 @@ export function WorkbenchRightSidebar({
             {/* Bottom Folio Identity + Status Footer (mirrors left sidebar Updated footer) */}
             <div
               id="right-panel-footer"
-              className="shrink-0 px-space-4 py-space-3 flex items-center"
+              className="shrink-0 px-space-4 py-space-2 flex items-center"
             >
               <button
                 id="btn-right-folio-status"
@@ -463,7 +463,7 @@ export function WorkbenchRightSidebar({
                   if (compact) onCloseCompact();
                 }}
                 title={kind === 'document' ? 'Edit Cover metadata' : 'Edit deck metadata'}
-                className={`${FOCUS_RING} w-full inline-flex items-center justify-between gap-space-2 rounded-sm px-space-1 py-0.5 hover:bg-light-control dark:hover:bg-dark-control transition-colors duration-state-change cursor-pointer min-w-0`}
+                className={`${FOCUS_RING} w-full min-h-space-11 md:min-h-[30px] inline-flex items-center justify-between gap-space-2 rounded-sm px-space-1 py-space-1 hover:bg-light-control dark:hover:bg-dark-control transition-colors duration-state-change cursor-pointer min-w-0`}
               >
                 <span className="font-code text-[12px] leading-4 font-semibold text-light-primary dark:text-dark-primary truncate">
                   {folioCode}
