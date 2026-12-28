@@ -74,7 +74,7 @@ export function WorkbenchPreflightPanel({
             <button
               type="button"
               onClick={entry.onFix}
-              className={`${FOCUS_RING} shrink-0 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-control dark:bg-dark-control text-label-sm text-light-on-control dark:text-dark-on-control hover:bg-light-control-hover dark:hover:bg-dark-control-hover transition-colors duration-state-change cursor-pointer`}
+              className={`${FOCUS_RING} shrink-0 min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-0 px-space-2 rounded-sm bg-light-control dark:bg-dark-control text-label-sm text-light-on-control dark:text-dark-on-control hover:bg-light-control-hover dark:hover:bg-dark-control-hover transition-colors duration-state-change cursor-pointer`}
             >
               {entry.actionLabel || 'Fix'}
             </button>
