@@ -68,7 +68,7 @@ export function EditorCompactHeader({
           type="button"
           onClick={onOpenIdentity}
           title={isDeck ? 'Deck settings' : 'Cover'}
-          className={`${FOCUS_RING} inline-flex items-center gap-space-1 min-h-space-11 px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 min-w-0 max-w-full transition-colors duration-state-change`}
+          className={`${FOCUS_RING} inline-flex items-center gap-space-1 min-h-space-11 min-w-space-11 md:min-w-0 px-space-2 rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-primary/15 max-w-full transition-colors duration-state-change`}
         >
           <span className="font-headline text-label-lg text-light-deep dark:text-dark-deep truncate">
             {folioTitle}
@@ -98,11 +98,11 @@ export function EditorCompactHeader({
           type="button"
           data-primary-action="true"
           onClick={onOpenExport}
-          className={`${FOCUS_RING} inline-flex items-center justify-center gap-space-1 min-h-space-11 px-space-3 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-action hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover transition-colors duration-state-change whitespace-nowrap`}
+          className={`${FOCUS_RING} inline-flex items-center justify-center gap-space-1 min-h-space-11 px-space-1 min-[360px]:px-space-3 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-sm shadow-action hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover transition-colors duration-state-change whitespace-nowrap`}
         >
           <span className="text-label-lg">Export</span>
           {totalChecks > 0 && (
-            <span className="inline-flex items-center justify-center px-space-2 py-space-1 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/85 dark:text-dark-primary font-semibold text-label-sm tabular-nums">
+            <span className="inline-flex items-center justify-center px-space-1 min-[360px]:px-space-2 py-space-1 rounded-sm bg-light-on-primary/20 dark:bg-dark-on-primary/85 dark:text-dark-primary font-semibold text-label-sm tabular-nums">
               {totalChecks}
             </span>
           )}
