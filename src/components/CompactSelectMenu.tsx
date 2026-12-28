@@ -111,7 +111,7 @@ export function CompactSelectMenu({
           selectedOption?.toneClassName || 'text-light-deep dark:text-dark-deep'
         } ${triggerClassName}`}
       >
-        <span className="inline-flex items-center gap-1.5 min-w-0">
+        <span className="inline-flex items-center gap-space-2 min-w-0">
           {selectedOption?.icon && <span className="shrink-0">{selectedOption.icon}</span>}
           {!hideTriggerLabel && <span className="truncate">{displayLabel}</span>}
           {triggerBadge}
@@ -128,7 +128,7 @@ export function CompactSelectMenu({
           style={shiftX !== 0 ? { transform: `translateX(${shiftX}px)` } : undefined}
           className={`absolute top-full mt-1 z-40 ${
             fullWidth ? 'min-w-full' : 'min-w-[144px]'
-          } w-max max-w-[calc(100vw-16px)] max-h-64 overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1 scroll-py-1 flex flex-col gap-0.5 ${
+          } w-max max-w-[calc(100vw-16px)] max-h-64 overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-1 scroll-py-1 flex flex-col gap-space-3 md:gap-space-1 ${
             align === 'end' ? 'right-0' : 'left-0'
           }`}
         >
@@ -158,13 +158,13 @@ export function CompactSelectMenu({
                         : 'cursor-pointer text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint'
                 }`}
               >
-                <span className="inline-flex items-center gap-1.5 min-w-0">
+                <span className="inline-flex items-center gap-space-2 min-w-0">
                   {opt.icon && <span className="shrink-0">{opt.icon}</span>}
                   <span className="truncate">{opt.label}</span>
                 </span>
                 {opt.badgeCount !== undefined && (
                   <span
-                    className={`inline-flex items-center justify-center min-w-[18px] px-1 py-0.5 rounded-sm text-[11px] leading-[14px] font-medium tabular-nums shrink-0 ${
+                    className={`inline-flex items-center justify-center min-w-[18px] px-1 py-space-1 rounded-sm text-[11px] leading-[14px] font-medium tabular-nums shrink-0 ${
                       opt.badgeClassName ||
                       'bg-light-surface-muted dark:bg-dark-surface-muted text-text-muted dark:text-dark-on-surface-muted'
                     }`}

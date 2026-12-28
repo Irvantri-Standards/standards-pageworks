@@ -144,7 +144,7 @@ export function AssetInspectDialog({
       <div className="w-full max-h-[88vh] flex flex-col overflow-hidden">
         {/* Header */}
         <div className="shrink-0 px-space-5 py-space-3 border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-3">
-          <div className="min-w-0 flex flex-col gap-0.5">
+          <div className="min-w-0 flex flex-col gap-space-1">
             <div className="flex items-center gap-2 min-w-0">
               <h2
                 id="pw-asset-inspect-title"
@@ -153,7 +153,7 @@ export function AssetInspectDialog({
               >
                 {entry.id}
               </h2>
-              <span className="shrink-0 px-1.5 py-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
+              <span className="shrink-0 px-space-2 py-space-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                 {entry.isRaster ? 'Image' : 'Vector'}
               </span>
             </div>
@@ -218,28 +218,28 @@ export function AssetInspectDialog({
                 Normative status (E05)
               </span>
               {entry.svgNeedsSanitize ? (
-                <div className="flex items-start gap-1.5 text-body-md text-light-on-danger-bg dark:text-dark-on-danger-bg">
-                  <WarningIcon className="w-4 h-4 text-status-danger shrink-0 mt-0.5" />
+                <div className="flex items-start gap-space-2 text-body-md text-light-on-danger-bg dark:text-dark-on-danger-bg">
+                  <WarningIcon className="w-4 h-4 text-status-danger shrink-0 mt-space-1" />
                   <span>
                     Needs SVG sanitization ({entry.svgIssueSummary || 'E05 §5.6.4'}).
                   </span>
                 </div>
               ) : entry.isRaster ? (
-                <div className="flex items-start gap-1.5 text-body-md text-light-on-warning-bg dark:text-dark-on-warning-bg">
-                  <WarningIcon className="w-4 h-4 text-status-warning shrink-0 mt-0.5" />
+                <div className="flex items-start gap-space-2 text-body-md text-light-on-warning-bg dark:text-dark-on-warning-bg">
+                  <WarningIcon className="w-4 h-4 text-status-warning shrink-0 mt-space-1" />
                   <span>
                     Digital only — raster PNG/JPEG blocks press PDF export (E05 §5.6.2). Replace with an SVG to unblock.
                   </span>
                 </div>
               ) : (
-                <div className="flex items-start gap-1.5 text-body-md text-light-on-surface dark:text-dark-on-surface">
-                  <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0 mt-0.5" />
+                <div className="flex items-start gap-space-2 text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0 mt-space-1" />
                   <span>Vector SVG ready for both digital and press PDF output.</span>
                 </div>
               )}
             </div>
 
-            <div className="p-space-3 rounded-md bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted flex flex-col gap-1.5">
+            <div className="p-space-3 rounded-md bg-light-canvas dark:bg-dark-canvas border border-border-subtle dark:border-dark-surface-muted flex flex-col gap-space-2">
               <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted">
                 {currentDocId ? 'Used in folio & workspace' : 'Used across workspace'}
               </span>
@@ -249,9 +249,9 @@ export function AssetInspectDialog({
                     Not referenced in any folio yet.
                   </span>
                 ) : (
-                  <div className="flex flex-col gap-space-2">
+                  <div className="flex flex-col gap-space-3 md:gap-space-2">
                     {entry.usages.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap gap-space-3 md:gap-space-2">
                         {entry.usages.map((u) => (
                           <button
                             key={u.sectionId}
@@ -270,7 +270,7 @@ export function AssetInspectDialog({
                       </div>
                     )}
                     {otherDocUsages.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap gap-space-3 md:gap-space-2">
                         {otherDocUsages.map((doc) => (
                           <button
                             key={doc.docId}
@@ -301,7 +301,7 @@ export function AssetInspectDialog({
                   Not referenced in any folio yet.
                 </span>
               ) : (
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-space-3 md:gap-space-2">
                   {otherDocUsages.map((doc) => (
                     <button
                       key={doc.docId}
@@ -313,7 +313,7 @@ export function AssetInspectDialog({
                         onOpenDocument(doc.docId);
                       }}
                       title={`Open ${doc.code} · ${doc.title} (${doc.status})`}
-                      className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-label-sm text-light-primary dark:text-dark-primary hover:underline tabular-nums disabled:cursor-default`}
+                      className={`${FOCUS_RING} inline-flex items-center gap-space-2 min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm bg-light-surface-tint dark:bg-dark-surface-tint text-label-sm text-light-primary dark:text-dark-primary hover:underline tabular-nums disabled:cursor-default`}
                     >
                       <span className="font-code">{doc.code}</span>
                       <span className="truncate max-w-[140px]">{doc.title}</span>
@@ -327,13 +327,13 @@ export function AssetInspectDialog({
 
           {/* SVG Normative Tools */}
           {entry.format === 'svg' && (
-            <div className="flex flex-wrap items-center gap-space-2">
+            <div className="flex flex-wrap items-center gap-space-3 md:gap-space-2">
               {entry.svgNeedsSanitize && (
                 <button
                   id="btn-asset-inspect-sanitize"
                   type="button"
                   onClick={() => onSvgAction(entry.id, 'sanitize')}
-                  className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg border border-status-warning/30 text-label-lg hover:opacity-90 transition-opacity duration-state-change`}
+                  className={`${FOCUS_RING} inline-flex items-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-warning-bg dark:bg-dark-warning-bg text-light-on-warning-bg dark:text-dark-on-warning-bg border border-status-warning/30 text-label-lg hover:opacity-90 transition-opacity duration-state-change`}
                 >
                   <WarningIcon className="w-4 h-4" />
                   <span>Sanitize SVG</span>
@@ -343,7 +343,7 @@ export function AssetInspectDialog({
                 id="btn-asset-inspect-preset"
                 type="button"
                 onClick={() => onSvgAction(entry.id, 'preset')}
-                className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint transition-colors duration-state-change`}
+                className={`${FOCUS_RING} inline-flex items-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-3 rounded-sm bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-border-default dark:border-dark-surface-muted text-label-lg hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint transition-colors duration-state-change`}
               >
                 <AdjustmentsHorizontalIcon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
                 <span>Apply normative vector preset</span>
@@ -353,12 +353,12 @@ export function AssetInspectDialog({
         </div>
 
         {/* Action Footer */}
-        <div className="shrink-0 px-space-5 py-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center justify-between gap-space-2">
-          <div className="flex flex-wrap items-center gap-1">
+        <div className="shrink-0 px-space-5 py-space-3 border-t border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center justify-between gap-space-3 md:gap-space-2">
+          <div className="flex flex-wrap items-center gap-space-3 md:gap-space-1">
             <button
               type="button"
               onClick={() => onCopyMarkdown(entry)}
-              className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[36px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+              className={`${FOCUS_RING} inline-flex items-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
             >
               <DuplicateIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
               <span>Copy Markdown</span>
@@ -369,7 +369,7 @@ export function AssetInspectDialog({
                 closeTransferringFocus();
                 onStartRename(entry);
               }}
-              className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[36px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+              className={`${FOCUS_RING} inline-flex items-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
             >
               <PencilIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
               <span>Rename</span>
@@ -377,7 +377,7 @@ export function AssetInspectDialog({
             <button
               type="button"
               onClick={() => onTriggerReplace(entry.id)}
-              className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[36px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+              className={`${FOCUS_RING} inline-flex items-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
             >
               <ArrowPathIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
               <span>Replace figure</span>
@@ -385,7 +385,7 @@ export function AssetInspectDialog({
             <button
               type="button"
               onClick={() => onDownload(entry)}
-              className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[36px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
+              className={`${FOCUS_RING} inline-flex items-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-2 rounded-sm text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted`}
             >
               <ArrowDownTrayIcon className="w-4 h-4 text-text-muted dark:text-dark-on-surface-muted" />
               <span>Download figure</span>
@@ -396,7 +396,7 @@ export function AssetInspectDialog({
                 closeTransferringFocus();
                 onRequestDelete(entry);
               }}
-              className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[36px] px-space-2 rounded-sm text-label-sm text-status-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg`}
+              className={`${FOCUS_RING} inline-flex items-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-2 rounded-sm text-label-sm text-status-danger dark:text-dark-danger hover:bg-light-danger-bg dark:hover:bg-dark-danger-bg`}
             >
               <TrashIcon className="w-4 h-4" />
               <span>Delete</span>
@@ -417,7 +417,7 @@ export function AssetInspectDialog({
                 closeTransferringFocus();
                 onInsert(entry);
               }}
-              className={`${FOCUS_RING} inline-flex items-center gap-1.5 min-h-space-11 md:min-h-[36px] px-space-4 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-lg hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-state-change`}
+              className={`${FOCUS_RING} inline-flex items-center gap-space-2 min-h-space-11 md:min-h-[36px] px-space-4 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-lg hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-state-change`}
             >
               <PlusIcon className="w-4 h-4" />
               <span>Insert at cursor</span>

@@ -110,7 +110,7 @@ export function WorkspacePreviewRail({
         aria-label="Preview panel"
         className="chrome-rail hidden lg:flex w-72 xl:w-[336px] shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex-col min-h-0"
       >
-        <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+        <div className="shrink-0 min-h-[44px] px-space-3 py-space-2 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
           <span className="text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
             Preview
           </span>
@@ -145,7 +145,7 @@ export function WorkspacePreviewRail({
         aria-label="Preview panel"
         className="chrome-rail hidden lg:flex w-72 xl:w-[336px] shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex-col min-h-0"
       >
-        <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+        <div className="shrink-0 min-h-[44px] px-space-3 py-space-2 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
           <div className="flex items-center gap-space-2 min-w-0">
             <span className="text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap tabular-nums">
               {selectedItems.length} folios selected
@@ -165,19 +165,19 @@ export function WorkspacePreviewRail({
 
         <div className="flex-1 min-h-0 overflow-y-auto p-space-3 flex flex-col gap-space-3">
           <dl className="divide-y divide-border-subtle dark:divide-dark-surface-muted border-y border-border-subtle dark:border-dark-surface-muted text-body-md">
-            <div className="py-1.5 flex items-center justify-between gap-space-3">
+            <div className="py-space-2 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">Documents</dt>
               <dd className="text-body-md font-medium text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {multiStats.formalCount}
               </dd>
             </div>
-            <div className="py-1.5 flex items-center justify-between gap-space-3">
+            <div className="py-space-2 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">Decks</dt>
               <dd className="text-body-md font-medium text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {multiStats.deckCount}
               </dd>
             </div>
-            <div className="py-1.5 flex items-center justify-between gap-space-3">
+            <div className="py-space-2 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">Approved</dt>
               <dd className="text-body-md font-medium text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {multiStats.approvedCount} of {multiStats.total}
@@ -313,7 +313,7 @@ export function WorkspacePreviewRail({
       aria-label="Preview panel"
       className="chrome-rail hidden lg:flex w-72 xl:w-[336px] shrink-0 bg-light-surface-muted dark:bg-dark-surface border-l border-border-subtle dark:border-dark-surface-muted flex-col min-h-0"
     >
-      <div className="shrink-0 min-h-[44px] px-space-3 py-1.5 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
+      <div className="shrink-0 min-h-[44px] px-space-3 py-space-2 bg-light-surface dark:bg-dark-surface border-b border-border-subtle dark:border-dark-surface-muted flex items-center justify-between gap-space-2">
         <div className="flex items-center gap-space-2 min-w-0">
           <span className="text-label-lg text-light-deep dark:text-dark-deep whitespace-nowrap">
             {isDeck ? 'Slide preview' : 'Cover preview'}
@@ -340,7 +340,7 @@ export function WorkspacePreviewRail({
           {isDeck && singleItem.presentation && firstSlide ? (
             <div
               style={{ width: `${Math.round(availW)}px`, height: `${slideH}px` }}
-              className="relative shrink-0 overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.10)] rounded-sm"
+              className="relative shrink-0 overflow-hidden shadow-popover rounded-none"
             >
               <article
                 aria-label="Deck opening slide preview"
@@ -382,7 +382,7 @@ export function WorkspacePreviewRail({
           ) : singleItem.draft && coverSec ? (
             <div
               style={{ width: `${a4TargetW}px`, height: `${a4H}px` }}
-              className="relative shrink-0 overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.10)] rounded-sm"
+              className="relative shrink-0 overflow-hidden shadow-popover rounded-none"
             >
               <A4PageFrame
                 role="cover"
@@ -415,7 +415,7 @@ export function WorkspacePreviewRail({
               <p className="font-code text-code-md text-light-primary dark:text-dark-primary tabular-nums">
                 {singleItem.code} · {singleSummary.version}
               </p>
-              <h3 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep text-balance mt-0.5">
+              <h3 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep text-balance mt-space-1">
                 {singleItem.title || getUntitledFolioTitle(singleItem.mode)}
               </h3>
             </div>
@@ -423,25 +423,25 @@ export function WorkspacePreviewRail({
           </div>
 
           <dl className="divide-y divide-border-subtle dark:divide-dark-surface-muted border-y border-border-subtle dark:border-dark-surface-muted text-body-md">
-            <div className="py-1.5 flex items-center justify-between gap-space-3">
+            <div className="py-space-2 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">Format</dt>
               <dd className="text-light-on-surface dark:text-dark-on-surface font-medium">
                 {formatFolioFormatLabel(singleItem.mode)}
               </dd>
             </div>
-            <div className="py-1.5 flex items-center justify-between gap-space-3">
+            <div className="py-space-2 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">Owner</dt>
               <dd className="text-light-on-surface dark:text-dark-on-surface truncate">
                 {singleSummary.owner}
               </dd>
             </div>
-            <div className="py-1.5 flex items-center justify-between gap-space-3">
+            <div className="py-space-2 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">Structure</dt>
               <dd className="text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {singleSummary.unitCountLabel}
               </dd>
             </div>
-            <div className="py-1.5 flex items-center justify-between gap-space-3">
+            <div className="py-space-2 flex items-center justify-between gap-space-3">
               <dt className="text-text-muted dark:text-dark-on-surface-muted">Updated</dt>
               <dd className="text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {formatTimestamp(singleItem.updatedAt || singleItem.createdAt)}
@@ -465,7 +465,7 @@ export function WorkspacePreviewRail({
                   {singleSummary.issueCount} {singleSummary.issueCount === 1 ? 'check' : 'checks'} remaining
                 </span>
               </div>
-              <ul className="pl-space-5 list-disc text-body-md text-light-on-surface dark:text-dark-on-surface flex flex-col gap-0.5">
+              <ul className="pl-space-5 list-disc text-body-md text-light-on-surface dark:text-dark-on-surface flex flex-col gap-space-1">
                 {singleSummary.topIssues.map((msg, i) => (
                   <li key={i} className="leading-snug break-words">
                     {msg}
