@@ -200,7 +200,7 @@ export function ContentsSettingsPanel({
         className="min-h-0 overflow-y-auto irvantri-card-blue bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md p-space-6 shadow-card flex flex-col gap-space-5"
       >
         <div className="flex items-start gap-space-3">
-          <ListBulletIcon className="w-6 h-6 text-light-primary dark:text-dark-primary mt-0.5" />
+          <ListBulletIcon className="w-6 h-6 text-light-primary dark:text-dark-primary mt-space-1" />
           <div className="flex flex-col gap-space-1">
             <h2 className="font-headline text-headline-sm text-light-deep dark:text-dark-deep">
               Table of Contents
@@ -213,7 +213,7 @@ export function ContentsSettingsPanel({
 
         <div className="flex flex-col divide-y divide-border-subtle dark:divide-dark-surface-muted border-t border-border-subtle dark:border-dark-surface-muted">
           <div className="py-space-4 flex flex-col gap-space-3">
-            <label className="flex items-start justify-between gap-space-4 cursor-pointer">
+            <label className="min-h-space-11 flex items-start justify-between gap-space-4 cursor-pointer">
               <span className="flex flex-col gap-space-1">
                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                   Table of Contents
@@ -257,7 +257,7 @@ export function ContentsSettingsPanel({
           </div>
 
           <div className="py-space-4">
-            <label className="flex items-start justify-between gap-space-4 cursor-pointer">
+            <label className="min-h-space-11 flex items-start justify-between gap-space-4 cursor-pointer">
               <span className="flex flex-col gap-space-1">
                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                   List of Figures
@@ -282,7 +282,7 @@ export function ContentsSettingsPanel({
           </div>
 
           <div className="pt-space-4">
-            <label className="flex items-start justify-between gap-space-4 cursor-pointer">
+            <label className="min-h-space-11 flex items-start justify-between gap-space-4 cursor-pointer">
               <span className="flex flex-col gap-space-1">
                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                   List of Tables
