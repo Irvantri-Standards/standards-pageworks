@@ -120,7 +120,7 @@ export function PresentationOutlineRail({
                   id="btn-add-slide"
                   type="button"
                   onClick={onAddSlide}
-                  className={`${FOCUS_RING} -mr-1.5 text-light-primary dark:text-dark-primary hover:text-light-primary-hover dark:hover:text-dark-primary-hover text-label-sm px-1.5 py-0.5 rounded-sm transition-colors duration-state-change shrink-0 cursor-pointer`}
+                  className={`${FOCUS_RING} -mr-1.5 inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[30px] px-space-2 text-light-primary dark:text-dark-primary hover:text-light-primary-hover dark:hover:text-dark-primary-hover text-label-sm rounded-sm transition-colors duration-state-change shrink-0 cursor-pointer`}
                 >
                   + Add
                 </button>
@@ -184,7 +184,7 @@ export function PresentationOutlineRail({
                       type="button"
                       aria-current={isActive ? 'page' : undefined}
                       onClick={() => onSelectSlide(slide.id)}
-                      className={`${FOCUS_RING} flex-1 min-w-0 min-h-space-11 md:min-h-[32px] px-[7px] py-1 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change cursor-pointer ${
+                      className={`${FOCUS_RING} flex-1 min-w-0 min-h-space-11 md:min-h-[30px] px-[7px] py-1 rounded-sm flex items-center justify-between gap-space-2 text-left transition-colors duration-state-change cursor-pointer ${
                         isActive
                           ? 'text-light-on-tint-strong dark:text-dark-on-tint-strong font-medium'
                           : 'text-light-on-surface dark:text-dark-on-surface'
@@ -216,10 +216,10 @@ export function PresentationOutlineRail({
                           openSlideMenu(slide.id, e.currentTarget, initialFocus);
                         });
                       }}
-                      className={`${FOCUS_RING} inline-flex items-center justify-center rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control-hover dark:hover:bg-dark-control-hover hover:text-light-on-control dark:hover:text-dark-on-control transition-all duration-state-change cursor-pointer overflow-hidden ${
+                      className={`${FOCUS_RING} inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] rounded-sm shrink-0 text-text-muted dark:text-dark-on-surface-muted hover:bg-light-control-hover dark:hover:bg-dark-control-hover hover:text-light-on-control dark:hover:text-dark-on-control transition-all duration-state-change cursor-pointer overflow-hidden ${
                         slideMenu?.id === slide.id
-                          ? 'min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-[26px] md:w-[26px] mr-0.5 opacity-100'
-                          : 'min-h-space-11 min-w-space-11 md:min-h-[28px] md:min-w-0 md:w-0 md:opacity-0 md:group-hover:w-[26px] md:group-hover:mr-0.5 md:group-hover:opacity-100 md:group-focus-within:w-[26px] md:group-focus-within:mr-0.5 md:group-focus-within:opacity-100'
+                          ? 'md:min-w-[30px] md:w-[30px] mr-0.5 opacity-100'
+                          : 'md:min-w-0 md:w-0 md:opacity-0 md:group-hover:w-[30px] md:group-hover:mr-0.5 md:group-hover:opacity-100 md:group-focus-within:w-[30px] md:group-focus-within:mr-0.5 md:group-focus-within:opacity-100'
                       }`}
                     >
                       <EllipsisVerticalIcon className="w-4 h-4" />
