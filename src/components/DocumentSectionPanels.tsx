@@ -875,7 +875,7 @@ export function DocumentSectionPanels({
           <button
             type="button"
             onClick={() => setFigureError(null)}
-            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] px-space-2 py-0.5 rounded-sm text-label-sm hover:underline shrink-0"
+            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm hover:underline shrink-0"
           >
             Dismiss
           </button>
@@ -890,7 +890,7 @@ export function DocumentSectionPanels({
           <button
             type="button"
             onClick={() => setDiagramNotice(null)}
-            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] px-space-2 py-0.5 rounded-sm text-label-sm hover:underline shrink-0"
+            className="focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm hover:underline shrink-0"
           >
             Dismiss
           </button>
@@ -916,7 +916,7 @@ export function DocumentSectionPanels({
       <div
         role="toolbar"
         aria-label="Insert document blocks"
-        className="shrink-0 pb-space-2 border-b border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center gap-space-1"
+        className="shrink-0 pb-space-2 border-b border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center gap-space-3 md:gap-space-1"
       >
         <span className="text-label-sm text-text-muted dark:text-dark-on-surface-muted mr-space-2">
           Insert
@@ -924,7 +924,7 @@ export function DocumentSectionPanels({
         <button
           type="button"
           onClick={() => insertSlashSnippet('table')}
-          className="px-space-2 py-1 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+          className="inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
         >
           Table
         </button>
@@ -932,14 +932,14 @@ export function DocumentSectionPanels({
           type="button"
           aria-haspopup="dialog"
           onClick={(e) => openAnchoredSubView('figure', e.currentTarget)}
-          className="px-space-2 py-1 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+          className="inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
         >
           Figure
         </button>
         <button
           type="button"
           onClick={() => insertSlashSnippet('callout')}
-          className="px-space-2 py-1 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+          className="inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
         >
           Callout
         </button>
@@ -953,14 +953,14 @@ export function DocumentSectionPanels({
               : 'Insert cross-reference'
           }
           onClick={(e) => openAnchoredSubView('xref', e.currentTarget)}
-          className="px-space-2 py-1 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep disabled:opacity-40 disabled:cursor-not-allowed text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+          className="inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep disabled:opacity-40 disabled:cursor-not-allowed text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
         >
           Cross-reference
         </button>
         <button
           type="button"
           onClick={() => insertSlashSnippet('signoff')}
-          className="px-space-2 py-1 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+          className="inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
         >
           Sign-off
         </button>
@@ -1028,7 +1028,7 @@ export function DocumentSectionPanels({
             isPointerInEditorRef.current = false;
             updateActiveLineTrigger('cursor');
           }}
-          className={`relative flex-1 min-h-0 flex items-stretch gap-space-4 rounded-md pl-7 sm:pl-0 transition-colors duration-state-change ${
+          className={`relative flex-1 min-h-0 flex items-stretch gap-space-4 rounded-md pl-12 md:pl-0 transition-colors duration-state-change ${
             isDraggingFigure
               ? 'outline-2 outline-dashed outline-light-primary dark:outline-dark-primary -outline-offset-2 bg-light-surface-tint/40 dark:bg-dark-surface-tint/40'
               : ''
@@ -1082,7 +1082,7 @@ export function DocumentSectionPanels({
               setSlashQuery('');
               setSlashOpen((prev) => !prev);
             }}
-            className={`absolute left-0 sm:-left-7 z-20 w-6 h-6 rounded-sm bg-transparent focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] items-center justify-center transition-colors duration-state-change ${
+            className={`absolute left-0 md:-left-8 z-20 w-space-11 h-space-11 md:w-[30px] md:h-[30px] rounded-sm bg-transparent focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] items-center justify-center transition-colors duration-state-change ${
               slashOpen
                 ? 'inline-flex text-light-primary dark:text-dark-primary bg-light-surface-tint/70 dark:bg-dark-surface-tint/70'
                 : showSlashBtn
@@ -1254,7 +1254,7 @@ export function DocumentSectionPanels({
                 maxHeight: `${slashMenuPos.maxHeight}px`,
                 scrollbarGutter: 'auto',
               }}
-              className="fixed z-30 w-[344px] max-w-[calc(100vw-16px)] min-w-0 overflow-x-hidden overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-2 flex flex-col gap-1"
+              className="fixed z-30 w-[344px] max-w-[calc(100vw-16px)] min-w-0 overflow-x-hidden overflow-y-auto bg-light-surface dark:bg-dark-surface border border-border-subtle dark:border-dark-surface-muted rounded-md shadow-popover p-2 flex flex-col gap-space-3 md:gap-space-1"
             >
               {slashSubView === 'figure' ? (
                 <AssetPickerPopover
@@ -1308,7 +1308,7 @@ export function DocumentSectionPanels({
                               className="shrink-0 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-4 py-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
                             >
                               {item.icon}
-                              <span className="flex flex-col gap-0.5 min-w-0">
+                              <span className="flex flex-col gap-space-1 min-w-0">
                                 <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                                   {item.title}
                                 </span>
@@ -1345,7 +1345,7 @@ export function DocumentSectionPanels({
                                 className="shrink-0 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-4 py-space-3 flex items-center gap-space-3 rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-transparent"
                               >
                                 {item.icon}
-                                <span className="flex flex-col gap-0.5 min-w-0">
+                                <span className="flex flex-col gap-space-1 min-w-0">
                                   <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                                     {item.title}
                                   </span>
@@ -1358,7 +1358,7 @@ export function DocumentSectionPanels({
                           ) : (
                             <div
                               style={{ scrollbarGutter: 'auto' }}
-                              className="shrink-0 flex flex-col gap-0.5 max-h-64 overflow-y-auto"
+                              className="shrink-0 flex flex-col gap-space-3 md:gap-space-1 max-h-64 overflow-y-auto"
                               role="group"
                               aria-label="Cross-reference target"
                             >
@@ -1379,7 +1379,7 @@ export function DocumentSectionPanels({
                                   type="button"
                                   role="menuitem"
                                   onClick={() => insertSlashSnippet('xref', t.id)}
-                                  className="shrink-0 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-4 py-space-3 flex flex-col gap-0.5 justify-center rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
+                                  className="shrink-0 focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] w-full min-h-space-11 px-space-4 py-space-3 flex flex-col gap-space-1 justify-center rounded-sm text-left hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint"
                                 >
                                   <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">
                                     {t.label}

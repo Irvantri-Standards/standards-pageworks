@@ -248,7 +248,7 @@ export function A4PreviewPane({
             : undefined
         }
         style={{ width: `${scaledW}px`, height: `${scaledH}px` }}
-        className={`a4-stage relative shrink-0 overflow-hidden bg-light-surface shadow-[0_1px_3px_rgba(15,23,42,0.06),0_12px_32px_rgba(15,23,42,0.09)] rounded-[2px] ${
+        className={`a4-stage relative shrink-0 overflow-hidden bg-light-surface shadow-popover rounded-none ${
           interactive ? 'cursor-pointer' : ''
         } ${
           showActiveRing
@@ -314,8 +314,8 @@ export function A4PreviewPane({
       className="flex-1 min-h-0 flex flex-col"
     >
       {/* Preview Stage Controls */}
-      <div className="shrink-0 min-h-9 mt-space-1 px-space-4 flex flex-wrap items-center justify-between gap-x-space-2 gap-y-space-1">
-        <div className="flex items-center gap-space-1 shrink-0">
+      <div className="shrink-0 min-h-9 mt-space-1 px-space-4 flex flex-wrap items-center justify-between gap-space-3 md:gap-space-2">
+        <div className="flex items-center gap-space-3 md:gap-space-1 shrink-0">
           {previewMode === 'single' && totalPrintablePages > 1 && (
             <button
               type="button"
@@ -353,47 +353,49 @@ export function A4PreviewPane({
           )}
         </div>
 
-        <div
-          role="group"
-          aria-label="Preview view mode"
-          className="inline-flex items-center p-[2px] rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0"
-        >
-          {PREVIEW_MODE_OPTIONS.map((opt) => {
-            const selected = previewMode === opt.id;
-            return (
-              <button
-                key={opt.id}
-                id={`btn-preview-mode-${opt.id}`}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => setPreviewMode(opt.id)}
-                className={`${FOCUS_RING} px-space-2 py-[3px] rounded-sm text-[11px] font-medium transition-colors duration-state-change cursor-pointer ${
-                  selected
-                    ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary font-semibold'
-                    : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
-                }`}
-              >
-                {opt.label}
-              </button>
-            );
-          })}
-        </div>
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-space-3 md:flex-nowrap md:gap-space-2">
+          <div
+            role="group"
+            aria-label="Preview view mode"
+            className="inline-flex items-center p-space-1 gap-space-3 md:gap-0 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted shrink-0"
+          >
+            {PREVIEW_MODE_OPTIONS.map((opt) => {
+              const selected = previewMode === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  id={`btn-preview-mode-${opt.id}`}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setPreviewMode(opt.id)}
+                  className={`${FOCUS_RING} inline-flex items-center justify-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-[11px] font-medium transition-colors duration-state-change cursor-pointer ${
+                    selected
+                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary font-semibold'
+                      : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
 
-        <button
-          id="btn-preview-zoom-toggle"
-          type="button"
-          aria-expanded={zoomBarOpen}
-          aria-label={`Preview zoom ${scalePercent}%. Toggle zoom controls`}
-          title={zoomBarOpen ? 'Hide zoom controls' : 'Adjust preview zoom'}
-          onClick={() => setZoomBarOpen((prev) => !prev)}
-          className={`${FOCUS_RING} min-w-[38px] px-space-2 py-space-1 rounded-sm text-[11px] tabular-nums transition-colors duration-state-change cursor-pointer ${
-            zoomBarOpen
-              ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
-              : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
-          }`}
-        >
-          {scalePercent}%
-        </button>
+          <button
+            id="btn-preview-zoom-toggle"
+            type="button"
+            aria-expanded={zoomBarOpen}
+            aria-label={`Preview zoom ${scalePercent}%. Toggle zoom controls`}
+            title={zoomBarOpen ? 'Hide zoom controls' : 'Adjust preview zoom'}
+            onClick={() => setZoomBarOpen((prev) => !prev)}
+            className={`${FOCUS_RING} inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[38px] px-space-2 rounded-sm text-[11px] tabular-nums transition-colors duration-state-change cursor-pointer ${
+              zoomBarOpen
+                ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
+                : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
+            }`}
+          >
+            {scalePercent}%
+          </button>
+        </div>
       </div>
 
       {zoomBarOpen && (

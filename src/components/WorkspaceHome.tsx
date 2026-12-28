@@ -830,12 +830,12 @@ export function WorkspaceHome({
                 <div className="rounded-t-md px-space-4 py-space-2 bg-light-canvas/60 dark:bg-dark-canvas/60 border-b border-border-subtle dark:border-dark-surface-muted flex flex-wrap items-center justify-between gap-space-2">
                   <TabList
                     aria-label="Workspace views"
-                    className="inline-flex items-center gap-0.5 p-0.5 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
+                    className="inline-flex items-center gap-space-3 md:gap-space-1 p-space-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted"
                   >
                     <Tab
                       id="btn-home-tab-documents"
                       value="documents"
-                      className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm text-label-lg inline-flex items-center gap-1.5 transition-colors duration-state-change whitespace-nowrap ${
+                      className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm text-label-lg inline-flex items-center gap-space-2 transition-colors duration-state-change whitespace-nowrap ${
                         homeTab === 'documents'
                           ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
                           : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -847,7 +847,7 @@ export function WorkspaceHome({
                     <Tab
                       id="btn-home-tab-assets"
                       value="assets"
-                      className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm text-label-lg inline-flex items-center gap-1.5 transition-colors duration-state-change whitespace-nowrap ${
+                      className={`focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px] min-h-space-11 md:min-h-[30px] px-space-3 rounded-sm text-label-lg inline-flex items-center gap-space-2 transition-colors duration-state-change whitespace-nowrap ${
                         homeTab === 'assets'
                           ? 'bg-light-surface dark:bg-dark-surface text-light-deep dark:text-dark-deep shadow-card'
                           : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -943,7 +943,7 @@ export function WorkspaceHome({
               onClick={() => setPreviewOpen(true)}
               aria-label="Open preview panel"
               title="Open preview panel"
-              className="hidden lg:inline-flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-20 w-5 h-10 rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-action transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
+              className="hidden lg:inline-flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-20 w-[30px] h-[36px] rounded-l-md bg-light-surface dark:bg-dark-surface border border-r-0 border-border-subtle dark:border-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-tint dark:hover:bg-dark-surface-tint shadow-action transition-colors duration-state-change focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary focus-visible:outline-offset-[1px]"
             >
               <ChevronLeftIcon className="w-3.5 h-3.5" />
             </button>

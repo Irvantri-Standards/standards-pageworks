@@ -120,7 +120,7 @@ export function PresentationExportPanel({
           className="p-space-3 bg-light-success-bg dark:bg-dark-success-bg rounded-md border border-status-success/25 flex flex-col gap-space-2"
         >
           <div className="flex items-start gap-space-2 min-w-0">
-            <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0 mt-0.5" />
+            <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0 mt-space-1" />
             <p className="text-[12px] leading-[17px] text-light-on-success-bg dark:text-dark-on-success-bg">
               16:9 print dialog opened for {deck.code} {deck.version}. Choose Save as PDF, Margins:
               None, Background graphics: On.
@@ -140,7 +140,7 @@ export function PresentationExportPanel({
           role="status"
           className="p-space-3 bg-light-success-bg dark:bg-dark-success-bg rounded-md border border-status-success/25 flex items-start gap-space-2"
         >
-          <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0 mt-0.5" />
+          <CheckCircleIcon className="w-4 h-4 text-status-success shrink-0 mt-space-1" />
           <p className="text-[12px] leading-[17px] font-medium text-light-on-success-bg dark:text-dark-on-success-bg">
             All checks pass — ready for 16:9 PDF export
           </p>
@@ -162,13 +162,13 @@ export function PresentationExportPanel({
               <button
                 type="button"
                 onClick={onOpenPreflight}
-                className={`${FOCUS_RING} shrink-0 px-space-2 py-0.5 rounded-sm text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface/70 dark:hover:bg-dark-surface/60 transition-colors duration-state-change cursor-pointer`}
+                className={`${FOCUS_RING} shrink-0 inline-flex items-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-label-sm text-light-primary dark:text-dark-primary hover:bg-light-surface/70 dark:hover:bg-dark-surface/60 transition-colors duration-state-change cursor-pointer`}
               >
                 Preflight
               </button>
             )}
           </div>
-          <div className="flex flex-col gap-space-2 max-h-56 overflow-y-auto">
+          <div className="flex flex-col gap-space-3 md:gap-space-2 max-h-56 overflow-y-auto">
             {allIssues.map(({ slide, issue }, idx) => (
               <div
                 key={`${slide.id}-${idx}`}
