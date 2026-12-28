@@ -315,7 +315,8 @@ export function A4PreviewPane({
     >
       {/* Preview Stage Controls */}
       <div className="shrink-0 min-h-9 mt-space-1 px-space-4 flex flex-wrap items-center justify-between gap-space-3 md:gap-space-2">
-        <div className="flex items-center gap-space-3 md:gap-space-1 shrink-0">
+        {/* Keep desktop row wrapping independent of whether the navigation arrows are visible. */}
+        <div className="flex shrink-0 items-center gap-space-3 md:min-h-[30px] md:min-w-0 md:grow md:basis-40 md:gap-space-1">
           {previewMode === 'single' && totalPrintablePages > 1 && (
             <button
               type="button"
@@ -335,7 +336,7 @@ export function A4PreviewPane({
                 ? pagePosLabel
                 : `Excluded from PDF (${totalPrintablePages} printable pages)`
             }
-            className="text-[11px] font-medium text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap"
+            className="text-[11px] font-medium text-text-muted dark:text-dark-on-surface-muted tabular-nums whitespace-nowrap md:truncate"
           >
             {pagePosLabel}
           </span>
@@ -368,9 +369,9 @@ export function A4PreviewPane({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setPreviewMode(opt.id)}
-                  className={`${FOCUS_RING} inline-flex items-center justify-center min-h-space-11 md:min-h-[30px] px-space-2 rounded-sm text-[11px] font-medium transition-colors duration-state-change cursor-pointer ${
+                  className={`${FOCUS_RING} inline-flex items-center justify-center min-w-space-11 min-h-space-11 md:min-w-0 md:min-h-[30px] px-space-2 rounded-sm text-[11px] font-medium transition-colors duration-state-change cursor-pointer ${
                     selected
-                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary font-semibold'
+                      ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                       : 'text-text-muted dark:text-dark-on-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
                   }`}
                 >
@@ -387,7 +388,7 @@ export function A4PreviewPane({
             aria-label={`Preview zoom ${scalePercent}%. Toggle zoom controls`}
             title={zoomBarOpen ? 'Hide zoom controls' : 'Adjust preview zoom'}
             onClick={() => setZoomBarOpen((prev) => !prev)}
-            className={`${FOCUS_RING} inline-flex items-center justify-center min-h-space-11 min-w-space-11 md:min-h-[30px] md:min-w-[38px] px-space-2 rounded-sm text-[11px] tabular-nums transition-colors duration-state-change cursor-pointer ${
+            className={`${FOCUS_RING} inline-flex items-center justify-center shrink-0 w-space-12 min-h-space-11 md:min-h-[30px] px-space-1 rounded-sm text-[11px] tabular-nums whitespace-nowrap transition-colors duration-state-change cursor-pointer ${
               zoomBarOpen
                 ? 'bg-light-surface-tint dark:bg-dark-surface-tint text-light-primary dark:text-dark-primary'
                 : 'text-text-muted dark:text-dark-on-surface-muted hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted hover:text-light-deep dark:hover:text-dark-deep'
